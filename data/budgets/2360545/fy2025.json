@@ -1,0 +1,1976 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2360545",
+  "placeName": "Portland",
+  "cycle": "fy2025",
+  "cycleLabel": "Fiscal year 2025 (July 1, 2024 to June 30, 2025)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2025-resolve",
+      "title": "Fiscal Year 2025 Appropriation Resolve",
+      "publisher": "City of Portland, Maine (Finance Department)",
+      "url": "https://content.civicplus.com/api/assets/me-portland/747c6490-fe06-49a9-ac6b-e20ee859f762?cache=1800",
+      "format": "pdf",
+      "sha256": "91f2a9ee6fff5daf81c92d0f197335807454d5052308fe104fd645d3db7a3954",
+      "bytes": 2185767,
+      "retrieved": "2026-12-14",
+      "pages": 7,
+      "sourceId": "budgets-2360545-fy2025-resolve"
+    },
+    {
+      "id": "finance-committee-page",
+      "title": "Finance Committee (City Budget) web page",
+      "publisher": "City of Portland, Maine",
+      "url": "https://www.portlandmaine.gov/finance-committee",
+      "format": "html",
+      "sha256": "7f855e0c3458901500ec9ca310ada1ca816adc818bf644ab5f48e6fe47f5a46f",
+      "bytes": 1230759,
+      "retrieved": "2026-12-14",
+      "pages": null,
+      "sourceId": "budgets-2360545-finance-committee-page"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2024-04-08",
+      "label": "City Manager's FY 2025 Recommended Budget presented to the City Council and referred to the Finance Committee",
+      "status": "held",
+      "receipt": {
+        "doc": "finance-committee-page",
+        "page": null,
+        "pageLabel": "Finance Committee web page",
+        "table": "Finance Committee web page",
+        "row": null,
+        "column": null,
+        "quote": "presented to City Council and referred to Finance Committee on April 8, 2024"
+      }
+    },
+    {
+      "kind": "committee_report",
+      "date": "2024-05-16",
+      "label": "Finance Committee approves its recommended FY 2025 budget",
+      "status": "held",
+      "receipt": {
+        "doc": "finance-committee-page",
+        "page": null,
+        "pageLabel": "Finance Committee web page",
+        "table": "Finance Committee web page",
+        "row": null,
+        "column": null,
+        "quote": "approved unanimously by the Finance Committee on May 16, 2024"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2025-adopted",
+      "fiscalYear": 2025,
+      "stage": "adopted",
+      "stageLabel": "Appropriation Resolve (City Council)",
+      "role": "budget_year",
+      "columnLabel": "Fiscal Year 2025 Appropriation Resolve: FY25",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "city-and-schools",
+          "basis": "Total City and Schools Expenditures: the General Fund with the County Tax and Metro Assessment, the Enterprise Funds (Fish Pier, Sewer, Stormwater, Jetport) and the School Department's budget, which the Council appropriates; debt service paid by the General Fund for School and Enterprise borrowing is charged back to those funds and so counted twice",
+          "value": {
+            "amount": 507072823,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 5,
+              "pageLabel": "PDF page 5 (Comparative Budget Plan FY 2025)",
+              "table": "Comparative Budget Plan FY 2025: Total City and Schools Expenditures by fund",
+              "row": "TOTAL CITY AND SCHOOL EXPENDITURES",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "city-funds",
+          "basis": "Total City Expenditures: the General Fund with the County Tax and Metro Assessment, and the Enterprise Funds (Fish Pier, Sewer, Stormwater, Jetport); the School Department is not included",
+          "value": {
+            "amount": 353027056,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 4,
+              "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+              "table": "Comparative Budget Plan FY 2025: Total City Expenditures",
+              "row": "TOTAL CITY EXPENDITURES",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-and-assessments",
+          "basis": "General Fund spending by department, plus the County Tax and the Metro (Greater Portland Transit District) assessment the City pays from the General Fund (Total General Fund and Assessments)",
+          "value": {
+            "amount": 276426771,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 3,
+              "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+              "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+              "row": "Total General Fund and Assessments",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "enterprise-funds",
+          "basis": "Enterprise Fund spending (Fish Pier, Sewer, Stormwater, Jetport), including the Jetport's anticipated surplus line",
+          "value": {
+            "amount": 76600285,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 4,
+              "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+              "table": "Comparative Budget Plan FY 2025: Enterprise Fund Expenditures",
+              "row": "Total Enterprise Fund Expenditures",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-and-assessments",
+          "basis": "Budgeted revenue estimate of the General Fund by source, including the property tax levy and the fund balance used (or restored); it equals General Fund spending with assessments",
+          "value": {
+            "amount": 276426771,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 1,
+              "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+              "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+              "row": "Total General Fund Revenues",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "basisKey": "enterprise-funds",
+          "basis": "Budgeted revenue estimate of the Enterprise Funds by source, including fund balance used (or surplus)",
+          "value": {
+            "amount": 76600285,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 4,
+              "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+              "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: Enterprise Fund Revenues)",
+              "row": "Total Enterprise Fund Revenues",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "city-employees",
+          "basis": "Total City Employees (FTE): General Fund departments and the Sewer, Stormwater and Jetport funds; School Department staff are not included",
+          "value": {
+            "amount": 1526.8,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Staffing FTE Change)",
+              "table": "Staffing FTE Change: Total City Employees",
+              "row": "Total City Employees:",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "general-fund-employees",
+          "basis": "General Fund FTE by department",
+          "value": {
+            "amount": 1422.8,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Staffing FTE Change)",
+              "table": "Staffing FTE Change: General Fund",
+              "row": "General Fund Subtotal:",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "non_general_fund",
+          "basisKey": "enterprise-fund-employees",
+          "basis": "Enterprise Fund FTE (Sewer, Stormwater, Jetport)",
+          "value": {
+            "amount": 104,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Staffing FTE Change)",
+              "table": "Staffing FTE Change: Enterprise Funds",
+              "row": "Enterprise Subtotal:",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-city-and-schools-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "city-and-schools",
+          "precision": 1,
+          "title": "Comparative Budget Plan FY 2025: Total City and Schools Expenditures by fund",
+          "total": {
+            "amount": 507072823,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 5,
+              "pageLabel": "PDF page 5 (Comparative Budget Plan FY 2025)",
+              "table": "Comparative Budget Plan FY 2025: Total City and Schools Expenditures by fund",
+              "row": "TOTAL CITY AND SCHOOL EXPENDITURES",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund-and-assessments",
+              "name": "General Fund and Assessments",
+              "original": "Total General Fund and Assessments",
+              "amount": 276426771,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: Total City and Schools Expenditures by fund",
+                "row": "Total General Fund and Assessments",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "fish-pier",
+              "name": "Fish Pier",
+              "original": "Fish Pier",
+              "amount": 417706,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: Total City and Schools Expenditures by fund",
+                "row": "Fish Pier",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "sewer",
+              "name": "Sewer",
+              "original": "Total Sewer",
+              "amount": 33740031,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: Total City and Schools Expenditures by fund",
+                "row": "Total Sewer",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "stormwater",
+              "name": "Stormwater",
+              "original": "Total Stormwater",
+              "amount": 7511058,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: Total City and Schools Expenditures by fund",
+                "row": "Total Stormwater",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "jetport",
+              "name": "Jetport",
+              "original": "Total Jetport",
+              "amount": 34931490,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: Total City and Schools Expenditures by fund",
+                "row": "Total Jetport",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "school-department",
+              "name": "School Department",
+              "original": "Public Schools",
+              "amount": 154045767,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 5,
+                "pageLabel": "PDF page 5 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: Total City and Schools Expenditures by fund",
+                "row": "Public Schools",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-and-assessments",
+          "precision": 1,
+          "title": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+          "total": {
+            "amount": 276426771,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 3,
+              "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+              "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+              "row": "Total General Fund and Assessments",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 495202,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "City Council",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 811842,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "City Clerk",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 1496731,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Executive",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 644687,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Assessor",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Total Finance",
+              "amount": 2386226,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Finance",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 1166929,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Legal",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 1614127,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Human Resources",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "parking",
+              "name": "Parking",
+              "original": "Total Parking/Garages",
+              "amount": 2625452,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Parking/Garages",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "housing-and-economic-development",
+              "name": "Housing and Economic Development",
+              "original": "Total Housing & Economic Development",
+              "amount": 1776866,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Housing & Economic Development",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Total Police",
+              "amount": 19789900,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Police",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Total Fire",
+              "amount": 21829643,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Fire",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "dispatch-services",
+              "name": "Dispatch Services",
+              "original": "Dispatch Services",
+              "amount": 3804750,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Dispatch Services",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "planning-and-urban-development",
+              "name": "Planning and Urban Development",
+              "original": "Total Planning & Urban Development",
+              "amount": 1738786,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Planning & Urban Development",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Total Permitting & Licensing",
+              "amount": 2949833,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Permitting & Licensing",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "information-technologies",
+              "name": "Information Technologies",
+              "original": "Information Technologies",
+              "amount": 3419321,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Information Technologies",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Total Public Works",
+              "amount": 18487119,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Public Works",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "parks-recreation-and-facilities",
+              "name": "Parks, Recreation and Facilities",
+              "original": "Total Parks Rec & Facilities",
+              "amount": 12573872,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Parks Rec & Facilities",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "public-buildings-and-waterfront",
+              "name": "Public Buildings and Waterfront",
+              "original": "Total Public Buildings & Waterfront",
+              "amount": 7645016,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Public Buildings & Waterfront",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Total HHS",
+              "amount": 53287772,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total HHS",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 60312600,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Debt Service",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "public-library",
+              "name": "Public Library",
+              "original": "Public Library",
+              "amount": 4891900,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Public Library",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "pension",
+              "name": "Pension",
+              "original": "Pension",
+              "amount": 11471999,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Pension",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Total Employee Benefits",
+              "amount": 26558532,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Employee Benefits",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "contingency",
+              "name": "Contingency",
+              "original": "Contingency",
+              "amount": 250000,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Contingency",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "liability-insurance",
+              "name": "Liability Insurance",
+              "original": "Liability Insurance",
+              "amount": 1190750,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Liability Insurance",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "memberships-contributions",
+              "name": "Memberships/Contributions",
+              "original": "Total Memberships/Contributions",
+              "amount": 617844,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Total Memberships/Contributions",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "wage-adjustment",
+              "name": "Wage Adjustment",
+              "original": "Wage Adjustment",
+              "amount": 1082547,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Wage Adjustment",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "county-tax",
+              "name": "County Tax",
+              "original": "County Tax",
+              "amount": 8414304,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "County Tax",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "metro-assessment",
+              "name": "Metro Assessment",
+              "original": "Metro Assessment",
+              "amount": 3092221,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: City General Fund Expenditures",
+                "row": "Metro Assessment",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-enterprise-funds-by-fund",
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "dimension": "fund",
+          "basisKey": "enterprise-funds",
+          "precision": 1,
+          "title": "Comparative Budget Plan FY 2025: Enterprise Fund Expenditures",
+          "total": {
+            "amount": 76600285,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 4,
+              "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+              "table": "Comparative Budget Plan FY 2025: Enterprise Fund Expenditures",
+              "row": "Total Enterprise Fund Expenditures",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          },
+          "lines": [
+            {
+              "key": "fish-pier",
+              "name": "Fish Pier",
+              "original": "Fish Pier",
+              "amount": 417706,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: Enterprise Fund Expenditures",
+                "row": "Fish Pier",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "sewer",
+              "name": "Sewer",
+              "original": "Total Sewer",
+              "amount": 33740031,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: Enterprise Fund Expenditures",
+                "row": "Total Sewer",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "stormwater",
+              "name": "Stormwater",
+              "original": "Total Stormwater",
+              "amount": 7511058,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: Enterprise Fund Expenditures",
+                "row": "Total Stormwater",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "jetport",
+              "name": "Jetport",
+              "original": "Total Jetport",
+              "amount": 34931490,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Comparative Budget Plan FY 2025: Enterprise Fund Expenditures",
+                "row": "Total Jetport",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-and-assessments",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+          "total": {
+            "amount": 276426771,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 1,
+              "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+              "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+              "row": "Total General Fund Revenues",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 107915686,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+                "row": "Property Taxes",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "other-local-taxes",
+              "name": "Other Local Taxes",
+              "original": "Other Local Taxes",
+              "amount": 2320022,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+                "row": "Other Local Taxes",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 7430794,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+                "row": "Licenses & Permits",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "intergovernmental-revenue",
+              "name": "Intergovernmental Revenue",
+              "original": "Intergovernmental Revenue",
+              "amount": 33937410,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+                "row": "Intergovernmental Revenue",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 43475199,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+                "row": "Charges for Services",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "fines-forfeits-and-penalties",
+              "name": "Fines, Forfeits and Penalties",
+              "original": "Fines, Forfeits and Penalties",
+              "amount": 2396804,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+                "row": "Fines, Forfeits and Penalties",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "use-of-money-and-property",
+              "name": "Use of Money and Property",
+              "original": "Use of Money and Property",
+              "amount": 17230269,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+                "row": "Use of Money and Property",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "other-sources",
+              "name": "Other Sources",
+              "original": "Other Sources",
+              "amount": 57520587,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+                "row": "Other Sources",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "fund-balance-use-restoration",
+              "name": "Fund Balance Use / (Restoration)",
+              "original": "Fund Balance Use / (Restoration)",
+              "amount": 4200000,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)",
+                "row": "Fund Balance Use / (Restoration)",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-enterprise-funds-by-source",
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "dimension": "source",
+          "basisKey": "enterprise-funds",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: Enterprise Fund Revenues)",
+          "total": {
+            "amount": 76600285,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 4,
+              "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+              "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: Enterprise Fund Revenues)",
+              "row": "Total Enterprise Fund Revenues",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          },
+          "lines": [
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 7200,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: Enterprise Fund Revenues)",
+                "row": "Licenses & Permits",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 123200,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: Enterprise Fund Revenues)",
+                "row": "Intergovernmental",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 40189434,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: Enterprise Fund Revenues)",
+                "row": "Charges for Services",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "use-of-money-and-property",
+              "name": "Use of Money and Property",
+              "original": "Use of Money and Property",
+              "amount": 34662302,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: Enterprise Fund Revenues)",
+                "row": "Use of Money and Property",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "other-sources",
+              "name": "Other Sources",
+              "original": "Other Sources",
+              "amount": 537760,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: Enterprise Fund Revenues)",
+                "row": "Other Sources",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "fund-balance-use-surplus",
+              "name": "Fund Balance Use / (Surplus)",
+              "original": "Fund Balance Use / (Surplus)",
+              "amount": 1080389,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Comparative Budget Plan FY 2025)",
+                "table": "Budgeted revenue estimate (Comparative Budget Plan FY 2025: Enterprise Fund Revenues)",
+                "row": "Fund Balance Use / (Surplus)",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-general-fund",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-employees",
+          "precision": 0.1,
+          "title": "Staffing FTE Change: General Fund",
+          "total": {
+            "amount": 1422.8,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Staffing FTE Change)",
+              "table": "Staffing FTE Change: General Fund",
+              "row": "General Fund Subtotal:",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 8.3,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "City Clerk",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 13,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Executive",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 6.9,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Assessor",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 25.6,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Finance",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Legal",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 14.6,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Human Resources",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "parking",
+              "name": "Parking",
+              "original": "Parking",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Parking",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "housing-and-economic-dev",
+              "name": "Housing and Economic Dev.",
+              "original": "Housing & Economic Dev.",
+              "amount": 14.8,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Housing & Economic Dev.",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 190,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Police",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 229,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Fire",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "dispatch-services",
+              "name": "Dispatch Services",
+              "original": "Dispatch Services",
+              "amount": 37,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Dispatch Services",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "planning-and-urban-dev",
+              "name": "Planning and Urban Dev.",
+              "original": "Planning & Urban Dev.",
+              "amount": 17,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Planning & Urban Dev.",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Permitting & Inspections",
+              "amount": 40,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Permitting & Inspections",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "information-technologies",
+              "name": "Information Technologies",
+              "original": "Information Technologies",
+              "amount": 19.1,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Information Technologies",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 135.5,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Public Works",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 134.8,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Parks & Recreation",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "public-bldgs-and-waterfront",
+              "name": "Public Bldgs and Waterfront",
+              "original": "Public Bldgs & Waterfront",
+              "amount": 26.6,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Public Bldgs & Waterfront",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "hhs-administration",
+              "name": "HHS Administration",
+              "original": "HHS Administration",
+              "amount": 6,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "HHS Administration",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "public-health",
+              "name": "Public Health",
+              "original": "Public Health",
+              "amount": 40.6,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Public Health",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 221.8,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Social Services",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "barron-center",
+              "name": "Barron Center",
+              "original": "Barron Center",
+              "amount": 204.2,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: General Fund",
+                "row": "Barron Center",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-enterprise-funds",
+          "measure": "positions",
+          "scope": "non_general_fund",
+          "dimension": "department",
+          "basisKey": "enterprise-fund-employees",
+          "precision": 0.1,
+          "title": "Staffing FTE Change: Enterprise Funds",
+          "total": {
+            "amount": 104,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Staffing FTE Change)",
+              "table": "Staffing FTE Change: Enterprise Funds",
+              "row": "Enterprise Subtotal:",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          },
+          "lines": [
+            {
+              "key": "sewer-fund",
+              "name": "Sewer Fund",
+              "original": "Sewer Fund",
+              "amount": 34,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Enterprise Funds",
+                "row": "Sewer Fund",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "stormwater-fund",
+              "name": "Stormwater Fund",
+              "original": "Stormwater Fund",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Enterprise Funds",
+                "row": "Stormwater Fund",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "jetport-fund",
+              "name": "Jetport Fund",
+              "original": "Jetport Fund",
+              "amount": 60,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Enterprise Funds",
+                "row": "Jetport Fund",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-all-funds",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "city-employees",
+          "precision": 0.1,
+          "title": "Staffing FTE Change: Total City Employees",
+          "total": {
+            "amount": 1526.8,
+            "receipt": {
+              "doc": "fy2025-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Staffing FTE Change)",
+              "table": "Staffing FTE Change: Total City Employees",
+              "row": "Total City Employees:",
+              "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 8.3,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "City Clerk",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 13,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Executive",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 6.9,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Assessor",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 25.6,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Finance",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Legal",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 14.6,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Human Resources",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "parking",
+              "name": "Parking",
+              "original": "Parking",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Parking",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "housing-and-economic-dev",
+              "name": "Housing and Economic Dev.",
+              "original": "Housing & Economic Dev.",
+              "amount": 14.8,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Housing & Economic Dev.",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 190,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Police",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 229,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Fire",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "dispatch-services",
+              "name": "Dispatch Services",
+              "original": "Dispatch Services",
+              "amount": 37,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Dispatch Services",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "planning-and-urban-dev",
+              "name": "Planning and Urban Dev.",
+              "original": "Planning & Urban Dev.",
+              "amount": 17,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Planning & Urban Dev.",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Permitting & Inspections",
+              "amount": 40,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Permitting & Inspections",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "information-technologies",
+              "name": "Information Technologies",
+              "original": "Information Technologies",
+              "amount": 19.1,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Information Technologies",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 135.5,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Public Works",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 134.8,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Parks & Recreation",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "public-bldgs-and-waterfront",
+              "name": "Public Bldgs and Waterfront",
+              "original": "Public Bldgs & Waterfront",
+              "amount": 26.6,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Public Bldgs & Waterfront",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "hhs-administration",
+              "name": "HHS Administration",
+              "original": "HHS Administration",
+              "amount": 6,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "HHS Administration",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "public-health",
+              "name": "Public Health",
+              "original": "Public Health",
+              "amount": 40.6,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Public Health",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 221.8,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Social Services",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "barron-center",
+              "name": "Barron Center",
+              "original": "Barron Center",
+              "amount": 204.2,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Barron Center",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "sewer-fund",
+              "name": "Sewer Fund",
+              "original": "Sewer Fund",
+              "amount": 34,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Sewer Fund",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "stormwater-fund",
+              "name": "Stormwater Fund",
+              "original": "Stormwater Fund",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Stormwater Fund",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            },
+            {
+              "key": "jetport-fund",
+              "name": "Jetport Fund",
+              "original": "Jetport Fund",
+              "amount": 60,
+              "receipt": {
+                "doc": "fy2025-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Staffing FTE Change)",
+                "table": "Staffing FTE Change: Total City Employees",
+                "row": "Jetport Fund",
+                "column": "Fiscal Year 2025 Appropriation Resolve: FY25"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The stage comes from the edition: the file is the City's \"Fiscal Year 2025 Appropriation Resolve\", which prints the adopted budget's comparative summary. Its columns are headed only \"FY25\", so each figure's column is recorded as \"Fiscal Year 2025 Appropriation Resolve: FY25\".",
+        "General Fund departments are recorded at the department's own row; where a department prints its divisions, they were checked to add up exactly to that row.",
+        "Revenue figures are the budget's estimates of revenue, not collections. The General Fund's sources include the property tax levy and the fund balance used, so General Fund revenue equals General Fund spending with assessments.",
+        "Positions are full-time equivalents from the staffing page; School Department staff are not included. Health and Human Services and the fund subtotals are left out of the lines so that nothing is counted twice.",
+        "The file's pages are footed \"FY25-FC\" with the date May 16, 2024: the Finance Committee's recommendation of that day, which the Council adopted: its totals equal the FY 2025 budget as the FY 2026 resolve restates it, which the place file requires."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2025-adopted-spending-city-and-schools-by-fund",
+      "description": "fy2025-adopted: the 6 lines of \"Comparative Budget Plan FY 2025: Total City and Schools Expenditures by fund\" add up to its stated total of 507,072,823 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-city-and-schools-by-fund",
+      "description": "fy2025-adopted: the total of \"Comparative Budget Plan FY 2025: Total City and Schools Expenditures by fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-spending-general-fund-by-department",
+      "description": "fy2025-adopted: the 29 lines of \"Comparative Budget Plan FY 2025: City General Fund Expenditures\" add up to its stated total of 276,426,771 (within the book's rounding, 15)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-general-fund-by-department",
+      "description": "fy2025-adopted: the total of \"Comparative Budget Plan FY 2025: City General Fund Expenditures\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-spending-enterprise-funds-by-fund",
+      "description": "fy2025-adopted: the 4 lines of \"Comparative Budget Plan FY 2025: Enterprise Fund Expenditures\" add up to its stated total of 76,600,285 (within the book's rounding, 2.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-enterprise-funds-by-fund",
+      "description": "fy2025-adopted: the total of \"Comparative Budget Plan FY 2025: Enterprise Fund Expenditures\" equals the snapshot's spending non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-revenue-general-fund-by-source",
+      "description": "fy2025-adopted: the 9 lines of \"Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)\" add up to its stated total of 276,426,771 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-revenue-general-fund-by-source",
+      "description": "fy2025-adopted: the total of \"Budgeted revenue estimate (Comparative Budget Plan FY 2025: City General Fund Revenues)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-revenue-enterprise-funds-by-source",
+      "description": "fy2025-adopted: the 6 lines of \"Budgeted revenue estimate (Comparative Budget Plan FY 2025: Enterprise Fund Revenues)\" add up to its stated total of 76,600,285 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-revenue-enterprise-funds-by-source",
+      "description": "fy2025-adopted: the total of \"Budgeted revenue estimate (Comparative Budget Plan FY 2025: Enterprise Fund Revenues)\" equals the snapshot's revenue non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-positions-general-fund",
+      "description": "fy2025-adopted: the 21 lines of \"Staffing FTE Change: General Fund\" add up to its stated total of 1,422.8 (within the book's rounding, 1.1)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-positions-general-fund",
+      "description": "fy2025-adopted: the total of \"Staffing FTE Change: General Fund\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-positions-enterprise-funds",
+      "description": "fy2025-adopted: the 3 lines of \"Staffing FTE Change: Enterprise Funds\" add up to its stated total of 104 (within the book's rounding, 0.2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-positions-enterprise-funds",
+      "description": "fy2025-adopted: the total of \"Staffing FTE Change: Enterprise Funds\" equals the snapshot's positions non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-positions-all-funds",
+      "description": "fy2025-adopted: the 24 lines of \"Staffing FTE Change: Total City Employees\" add up to its stated total of 1,526.8 (within the book's rounding, 1.25)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-positions-all-funds",
+      "description": "fy2025-adopted: the total of \"Staffing FTE Change: Total City Employees\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-adopted-spending",
+      "description": "fy2025-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2025-adopted-spending",
+      "description": "fy2025-adopted: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-adopted-positions",
+      "description": "fy2025-adopted: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2025-adopted-positions",
+      "description": "fy2025-adopted: general fund plus other funds equals all funds (positions)",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-adopted",
+      "description": "fy2025-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-adopted",
+      "description": "fy2025-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "The date the City Council adopted the budget is not recorded: the resolve files print the budget's tables but not the vote, and the Council's agenda portal (CivicClerk) refuses Claude's agents in its robots.txt, so its minutes were not read.",
+    "The City Manager's FY 2025 Recommended Budget Blue Book is a scanned image, so the proposal is not recorded."
+  ]
+}

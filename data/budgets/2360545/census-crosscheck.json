@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2360545",
+  "comparisons": [
+    {
+      "fiscalYear": 2024,
+      "budget": {
+        "amount": 477152126,
+        "snapshot": "fy2024-adopted",
+        "cycle": "fy2024",
+        "basis": "Total City and Schools Expenditures: the General Fund with the County Tax and Metro Assessment, the Enterprise Funds (Fish Pier, Sewer, Stormwater, Jetport) and the School Department's budget, which the Council appropriates; debt service paid by the General Fund for School and Enterprise borrowing is charged back to those funds and so counted twice"
+      },
+      "census": {
+        "amount": 487859000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 0.978,
+      "differences": [
+        "The budget counts debt service twice where the General Fund pays bonds for the School Department and the Enterprise Funds and charges them back; Census counts each payment once.",
+        "The Enterprise Funds (sewer, stormwater, the Jetport and the fish pier) are in both: Census counts sewerage and airports as general functions.",
+        "The County Tax and the Metro assessment are in the budget; Census counts them as payments to other governments.",
+        "Capital projects paid from bonds (the Capital Improvement Plan) are outside the operating budget and in Census's spending; Census also counts spending from grants and special revenue funds the budget does not appropriate.",
+        "The budget is the plan set before the year; Census records what was spent."
+      ]
+    }
+  ],
+  "unavailable": null
+}

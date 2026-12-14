@@ -96,6 +96,7 @@ import { SIOUX_FALLS } from "../siouxfalls/4659020.ts";
 import { FARGO } from "../fargo/3825700.ts";
 import { BURLINGTON } from "../burlington/5010675.ts";
 import { BILLINGS } from "../billings/3006550.ts";
+import { PORTLAND_ME } from "../portlandme/2360545.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -193,4 +194,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   FARGO,
   BURLINGTON,
   BILLINGS,
+  PORTLAND_ME,
 ];

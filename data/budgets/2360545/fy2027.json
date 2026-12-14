@@ -1,0 +1,3849 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2360545",
+  "placeName": "Portland",
+  "cycle": "fy2027",
+  "cycleLabel": "Fiscal year 2027 (July 1, 2026 to June 30, 2027)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2027-resolve",
+      "title": "Fiscal Year 2027 Appropriation Resolve",
+      "publisher": "City of Portland, Maine (Finance Department)",
+      "url": "https://content.civicplus.com/api/assets/me-portland/4b1e5f19-0b8e-4f0d-ac62-6b4572f79b12?cache=1800",
+      "format": "pdf",
+      "sha256": "277bd98ccf07179c1664845e8b3e5e557c48e36e50ec2ab7fea14a20617fe7a0",
+      "bytes": 149578,
+      "retrieved": "2026-12-14",
+      "pages": 7,
+      "sourceId": "budgets-2360545-fy2027-resolve"
+    },
+    {
+      "id": "fy2027-recommended",
+      "title": "FY27 City Manager's Recommended Budget Blue Book Summary",
+      "publisher": "City of Portland, Maine (Finance Department)",
+      "url": "https://content.civicplus.com/api/assets/me-portland/595067a8-b510-498e-9da1-49cabe483e7c?cache=1800",
+      "format": "pdf",
+      "sha256": "aced66fda99ddcdcd97fafc68cbdab3f85ea13b6eca9ea492f9a43f634168198",
+      "bytes": 919072,
+      "retrieved": "2026-12-14",
+      "pages": 18,
+      "sourceId": "budgets-2360545-fy2027-recommended"
+    },
+    {
+      "id": "finance-committee-page",
+      "title": "Finance Committee (City Budget) web page",
+      "publisher": "City of Portland, Maine",
+      "url": "https://www.portlandmaine.gov/finance-committee",
+      "format": "html",
+      "sha256": "7f855e0c3458901500ec9ca310ada1ca816adc818bf644ab5f48e6fe47f5a46f",
+      "bytes": 1230759,
+      "retrieved": "2026-12-14",
+      "pages": null,
+      "sourceId": "budgets-2360545-finance-committee-page"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2026-04-13",
+      "label": "City Manager submits the FY 2027 Recommended Budget to the Mayor and City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2027-recommended",
+        "page": 2,
+        "pageLabel": "PDF page 2 (City Manager's transmittal memo)",
+        "table": "City Manager's transmittal memo",
+        "row": null,
+        "column": null,
+        "quote": "Date: April 13, 2026 Re: City Manager’s FY27 Recommended Budget"
+      }
+    },
+    {
+      "kind": "hearing",
+      "date": "2026-05-14",
+      "label": "Finance Committee public hearing and vote to refer the recommended budget to the City Council (as scheduled)",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "finance-committee-page",
+        "page": null,
+        "pageLabel": "Finance Committee web page",
+        "table": "Finance Committee web page",
+        "row": null,
+        "column": null,
+        "quote": "May 14, 2026 - Finance Committee - Budget Review Continues, review of final questions and answers, scheduled Public Hearing"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "City Manager's Recommended Budget",
+      "role": "budget_year",
+      "columnLabel": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "city-and-schools",
+          "basis": "Total City and Schools Expenditures: the General Fund with the County Tax and Metro Assessment, the Enterprise Funds (Fish Pier, Sewer, Stormwater, Jetport) and the School Department's budget, which the Council appropriates; debt service paid by the General Fund for School and Enterprise borrowing is charged back to those funds and so counted twice",
+          "value": {
+            "amount": 530174174,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 15,
+              "pageLabel": "PDF page 15 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+              "row": "Total City & Schools Expenditures",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "city-funds",
+          "basis": "Total City Expenditures: the General Fund with the County Tax and Metro Assessment, and the Enterprise Funds (Fish Pier, Sewer, Stormwater, Jetport); the School Department is not included",
+          "value": {
+            "amount": 363927435,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 15,
+              "pageLabel": "PDF page 15 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: Total City Expenditures",
+              "row": "Total City Expenditures",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-and-assessments",
+          "basis": "General Fund spending by department, plus the County Tax and the Metro (Greater Portland Transit District) assessment the City pays from the General Fund (Total General Fund and Assessments)",
+          "value": {
+            "amount": 278485488,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 14,
+              "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+              "row": "Total General Fund & Assessments",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "enterprise-funds",
+          "basis": "Enterprise Fund spending (Fish Pier, Sewer, Stormwater, Jetport), including the Jetport's anticipated surplus line",
+          "value": {
+            "amount": 85441947,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 15,
+              "pageLabel": "PDF page 15 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+              "row": "Total Enterprise Fund Expenditures",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-and-assessments",
+          "basis": "Budgeted revenue estimate of the General Fund by source, including the property tax levy and the fund balance used (or restored); it equals General Fund spending with assessments",
+          "value": {
+            "amount": 278485488,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 11,
+              "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+              "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+              "row": "Total General Fund Revenues",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "basisKey": "enterprise-funds",
+          "basis": "Budgeted revenue estimate of the Enterprise Funds by source, including fund balance used (or surplus)",
+          "value": {
+            "amount": 85441947,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 14,
+              "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+              "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+              "row": "Total Enterprise Fund Revenues",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "city-employees",
+          "basis": "Total City Employees (FTE): General Fund departments and the Sewer, Stormwater and Jetport funds; School Department staff are not included",
+          "value": {
+            "amount": 1484.2,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 18,
+              "pageLabel": "PDF page 18 (Authorized Employees)",
+              "table": "Authorized Employees: Total City Employees",
+              "row": "Total City Employees:",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "general-fund-employees",
+          "basis": "General Fund FTE by department",
+          "value": {
+            "amount": 1374.2,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 18,
+              "pageLabel": "PDF page 18 (Authorized Employees)",
+              "table": "Authorized Employees: General Fund",
+              "row": "General Fund Total:",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "non_general_fund",
+          "basisKey": "enterprise-fund-employees",
+          "basis": "Enterprise Fund FTE (Sewer, Stormwater, Jetport)",
+          "value": {
+            "amount": 110,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 18,
+              "pageLabel": "PDF page 18 (Authorized Employees)",
+              "table": "Authorized Employees: Enterprise Funds",
+              "row": "Enterprise Fund Total:",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-city-and-schools-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "city-and-schools",
+          "precision": 1,
+          "title": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+          "total": {
+            "amount": 530174174,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 15,
+              "pageLabel": "PDF page 15 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+              "row": "Total City & Schools Expenditures",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund-and-assessments",
+              "name": "General Fund and Assessments",
+              "original": "Total General Fund & Assessments",
+              "amount": 278485488,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Total General Fund & Assessments",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "fish-pier",
+              "name": "Fish Pier",
+              "original": "Fish Pier",
+              "amount": 1824207,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Fish Pier",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "sewer",
+              "name": "Sewer",
+              "original": "Sewer",
+              "amount": 35232583,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Sewer",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "stormwater",
+              "name": "Stormwater",
+              "original": "Stormwater",
+              "amount": 8789986,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Stormwater",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "jetport",
+              "name": "Jetport",
+              "original": "Jetport",
+              "amount": 39595171,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 15,
+                "pageLabel": "PDF page 15 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Jetport",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "school-department",
+              "name": "School Department",
+              "original": "Total School Expenses",
+              "amount": 166246739,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 15,
+                "pageLabel": "PDF page 15 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Total School Expenses",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-and-assessments",
+          "precision": 1,
+          "title": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+          "total": {
+            "amount": 278485488,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 14,
+              "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+              "row": "Total General Fund & Assessments",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 530310,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "City Council",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1013064,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "City Clerk",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 1684371,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Executive",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 868512,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Assessor",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 2604055,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Finance",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 1398180,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Legal",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 1724097,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Human Resources",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "parking",
+              "name": "Parking",
+              "original": "Parking",
+              "amount": 2840335,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Parking",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "housing-and-economic-development",
+              "name": "Housing and Economic Development",
+              "original": "Housing & Econ. Development",
+              "amount": 1969035,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Housing & Econ. Development",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 24093632,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 12,
+                "pageLabel": "PDF page 12 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Police",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 24246027,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 12,
+                "pageLabel": "PDF page 12 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Fire",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "dispatch-services",
+              "name": "Dispatch Services",
+              "original": "Dispatch Services",
+              "amount": 4898506,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 12,
+                "pageLabel": "PDF page 12 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Dispatch Services",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "planning-and-urban-development",
+              "name": "Planning and Urban Development",
+              "original": "Planning & Urban Development",
+              "amount": 1792153,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 12,
+                "pageLabel": "PDF page 12 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Planning & Urban Development",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Permitting & Licensing",
+              "amount": 3538488,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 12,
+                "pageLabel": "PDF page 12 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Permitting & Licensing",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "information-technologies",
+              "name": "Information Technologies",
+              "original": "Information Technologies",
+              "amount": 3424116,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 12,
+                "pageLabel": "PDF page 12 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Information Technologies",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 20224052,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 12,
+                "pageLabel": "PDF page 12 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Public Works",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "parks-recreation-and-facilities",
+              "name": "Parks, Recreation and Facilities",
+              "original": "Parks Rec & Facilities",
+              "amount": 14422328,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 13,
+                "pageLabel": "PDF page 13 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Parks Rec & Facilities",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "public-buildings-and-waterfront",
+              "name": "Public Buildings and Waterfront",
+              "original": "Public Buildings & Waterfront",
+              "amount": 7957414,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 13,
+                "pageLabel": "PDF page 13 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Public Buildings & Waterfront",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "HHS",
+              "amount": 47385454,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 13,
+                "pageLabel": "PDF page 13 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "HHS",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 40028844,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 13,
+                "pageLabel": "PDF page 13 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Debt Service",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "public-library",
+              "name": "Public Library",
+              "original": "Public Library",
+              "amount": 5393315,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 13,
+                "pageLabel": "PDF page 13 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Public Library",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "pension",
+              "name": "Pension",
+              "original": "Pension",
+              "amount": 12021999,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 13,
+                "pageLabel": "PDF page 13 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Pension",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 38016087,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 13,
+                "pageLabel": "PDF page 13 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Employee Benefits",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "contingency",
+              "name": "Contingency",
+              "original": "Contingency",
+              "amount": 250000,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 13,
+                "pageLabel": "PDF page 13 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Contingency",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "liability-insurance",
+              "name": "Liability Insurance",
+              "original": "Liability Insurance",
+              "amount": 1296908,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 13,
+                "pageLabel": "PDF page 13 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Liability Insurance",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "memberships-contributions",
+              "name": "Memberships/Contributions",
+              "original": "Memberships/Contributions",
+              "amount": 686452,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Memberships/Contributions",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "wage-adjustment",
+              "name": "Wage Adjustment",
+              "original": "Wage Adjustment",
+              "amount": 184211,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Wage Adjustment",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "county-tax",
+              "name": "County Tax",
+              "original": "County Tax",
+              "amount": 10395163,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "County Tax",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "metro-assessment",
+              "name": "Metro Assessment",
+              "original": "Metro Assessment",
+              "amount": 3598380,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Metro Assessment",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-enterprise-funds-by-fund",
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "dimension": "fund",
+          "basisKey": "enterprise-funds",
+          "precision": 1,
+          "title": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+          "total": {
+            "amount": 85441947,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 15,
+              "pageLabel": "PDF page 15 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+              "row": "Total Enterprise Fund Expenditures",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "fish-pier",
+              "name": "Fish Pier",
+              "original": "Fish Pier",
+              "amount": 1824207,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+                "row": "Fish Pier",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "sewer",
+              "name": "Sewer",
+              "original": "Sewer",
+              "amount": 35232583,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+                "row": "Sewer",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "stormwater",
+              "name": "Stormwater",
+              "original": "Stormwater",
+              "amount": 8789986,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+                "row": "Stormwater",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "jetport",
+              "name": "Jetport",
+              "original": "Jetport",
+              "amount": 39595171,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 15,
+                "pageLabel": "PDF page 15 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+                "row": "Jetport",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-and-assessments",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+          "total": {
+            "amount": 278485488,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 11,
+              "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+              "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+              "row": "Total General Fund Revenues",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 121722845,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Property Taxes",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "other-local-taxes",
+              "name": "Other Local Taxes",
+              "original": "Other Local Taxes",
+              "amount": 1866477,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Other Local Taxes",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 9797172,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Licenses & Permits",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "intergovernmental-revenue",
+              "name": "Intergovernmental Revenue",
+              "original": "Intergovernmental Revenue",
+              "amount": 22976434,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Intergovernmental Revenue",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 49283995,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Charges for Services",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "fines-forfeits-and-penalties",
+              "name": "Fines, Forfeits and Penalties",
+              "original": "Fines, Forfeits and Penalties",
+              "amount": 2620635,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Fines, Forfeits and Penalties",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "use-of-money-and-property",
+              "name": "Use of Money and Property",
+              "original": "Use of Money and Property",
+              "amount": 18505077,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Use of Money and Property",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "other-sources",
+              "name": "Other Sources",
+              "original": "Other Sources",
+              "amount": 47712853,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Other Sources",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "fund-balance-use-restoration",
+              "name": "Fund Balance Use / (Restoration)",
+              "original": "Fund Balance Use / (Restoration)",
+              "amount": 4000000,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 11,
+                "pageLabel": "PDF page 11 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Fund Balance Use / (Restoration)",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-enterprise-funds-by-source",
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "dimension": "source",
+          "basisKey": "enterprise-funds",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+          "total": {
+            "amount": 85441947,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 14,
+              "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+              "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+              "row": "Total Enterprise Fund Revenues",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 5300,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+                "row": "Licenses & Permits",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 42285183,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+                "row": "Charges for Services",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "use-of-money-and-property",
+              "name": "Use of Money and Property",
+              "original": "Use of Money and Property",
+              "amount": 40254435,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+                "row": "Use of Money and Property",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "other-sources",
+              "name": "Other Sources",
+              "original": "Other Sources",
+              "amount": 546260,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+                "row": "Other Sources",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "fund-balance-use-surplus",
+              "name": "Fund Balance Use / (Surplus)",
+              "original": "Fund Balance Use / (Surplus)",
+              "amount": 2350769,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 14,
+                "pageLabel": "PDF page 14 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+                "row": "Fund Balance Use / (Surplus)",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-general-fund",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-employees",
+          "precision": 0.1,
+          "title": "Authorized Employees: General Fund",
+          "total": {
+            "amount": 1374.2,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 18,
+              "pageLabel": "PDF page 18 (Authorized Employees)",
+              "table": "Authorized Employees: General Fund",
+              "row": "General Fund Total:",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 8,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "City Clerk",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 13,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Executive",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 7.9,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Assessor",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 25.6,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Finance",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Legal",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 15,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Human Resources",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "parking",
+              "name": "Parking",
+              "original": "Parking",
+              "amount": 29.8,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Parking",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "housing-econ-developmen",
+              "name": "Housing/Econ. Developmen",
+              "original": "Housing/Econ. Developmen",
+              "amount": 16,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Housing/Econ. Developmen",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 182,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Police",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 229,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Fire",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "dispatch-services",
+              "name": "Dispatch Services",
+              "original": "Dispatch Services",
+              "amount": 38,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Dispatch Services",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "planning-urban-developme",
+              "name": "Planning/Urban Developme",
+              "original": "Planning/Urban Developme",
+              "amount": 17,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Planning/Urban Developme",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "permitting-inspections",
+              "name": "Permitting/Inspections",
+              "original": "Permitting/Inspections",
+              "amount": 41,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Permitting/Inspections",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "information-technologies",
+              "name": "Information Technologies",
+              "original": "Information Technologies",
+              "amount": 19,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Information Technologies",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 137.8,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Public Works",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 134.9,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Parks & Recreation",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "public-buildings-waterfron",
+              "name": "Public Buildings/Waterfron",
+              "original": "Public Buildings/Waterfron",
+              "amount": 33.9,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Public Buildings/Waterfron",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "hhs-administration",
+              "name": "HHS - Administration",
+              "original": "HHS - Administration",
+              "amount": 6,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "HHS - Administration",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "hhs-public-health",
+              "name": "HHS - Public Health",
+              "original": "HHS - Public Health",
+              "amount": 32.2,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "HHS - Public Health",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "hhs-social-services",
+              "name": "HHS - Social Services",
+              "original": "HHS - Social Services",
+              "amount": 175.4,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "HHS - Social Services",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "barron-center",
+              "name": "Barron Center",
+              "original": "Barron Center",
+              "amount": 203.7,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Barron Center",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-enterprise-funds",
+          "measure": "positions",
+          "scope": "non_general_fund",
+          "dimension": "department",
+          "basisKey": "enterprise-fund-employees",
+          "precision": 0.1,
+          "title": "Authorized Employees: Enterprise Funds",
+          "total": {
+            "amount": 110,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 18,
+              "pageLabel": "PDF page 18 (Authorized Employees)",
+              "table": "Authorized Employees: Enterprise Funds",
+              "row": "Enterprise Fund Total:",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "sewer-fund",
+              "name": "Sewer Fund",
+              "original": "Sewer Fund",
+              "amount": 34,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Enterprise Funds",
+                "row": "Sewer Fund",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "stormwater-fund",
+              "name": "Stormwater Fund",
+              "original": "Stormwater Fund",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Enterprise Funds",
+                "row": "Stormwater Fund",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "jetport-fund",
+              "name": "Jetport Fund",
+              "original": "Jetport Fund",
+              "amount": 66,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Enterprise Funds",
+                "row": "Jetport Fund",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-all-funds",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "city-employees",
+          "precision": 0.1,
+          "title": "Authorized Employees: Total City Employees",
+          "total": {
+            "amount": 1484.2,
+            "receipt": {
+              "doc": "fy2027-recommended",
+              "page": 18,
+              "pageLabel": "PDF page 18 (Authorized Employees)",
+              "table": "Authorized Employees: Total City Employees",
+              "row": "Total City Employees:",
+              "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 8,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "City Clerk",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 13,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Executive",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 7.9,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Assessor",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 25.6,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Finance",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Legal",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 15,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Human Resources",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "parking",
+              "name": "Parking",
+              "original": "Parking",
+              "amount": 29.8,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Parking",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "housing-econ-developmen",
+              "name": "Housing/Econ. Developmen",
+              "original": "Housing/Econ. Developmen",
+              "amount": 16,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Housing/Econ. Developmen",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 182,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Police",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 229,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Fire",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "dispatch-services",
+              "name": "Dispatch Services",
+              "original": "Dispatch Services",
+              "amount": 38,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Dispatch Services",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "planning-urban-developme",
+              "name": "Planning/Urban Developme",
+              "original": "Planning/Urban Developme",
+              "amount": 17,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Planning/Urban Developme",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "permitting-inspections",
+              "name": "Permitting/Inspections",
+              "original": "Permitting/Inspections",
+              "amount": 41,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Permitting/Inspections",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "information-technologies",
+              "name": "Information Technologies",
+              "original": "Information Technologies",
+              "amount": 19,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Information Technologies",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 137.8,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Public Works",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 134.9,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Parks & Recreation",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "public-buildings-waterfron",
+              "name": "Public Buildings/Waterfron",
+              "original": "Public Buildings/Waterfron",
+              "amount": 33.9,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Public Buildings/Waterfron",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "hhs-administration",
+              "name": "HHS - Administration",
+              "original": "HHS - Administration",
+              "amount": 6,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "HHS - Administration",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "hhs-public-health",
+              "name": "HHS - Public Health",
+              "original": "HHS - Public Health",
+              "amount": 32.2,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "HHS - Public Health",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "hhs-social-services",
+              "name": "HHS - Social Services",
+              "original": "HHS - Social Services",
+              "amount": 175.4,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "HHS - Social Services",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "barron-center",
+              "name": "Barron Center",
+              "original": "Barron Center",
+              "amount": 203.7,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Barron Center",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "sewer-fund",
+              "name": "Sewer Fund",
+              "original": "Sewer Fund",
+              "amount": 34,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Sewer Fund",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "stormwater-fund",
+              "name": "Stormwater Fund",
+              "original": "Stormwater Fund",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Stormwater Fund",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            },
+            {
+              "key": "jetport-fund",
+              "name": "Jetport Fund",
+              "original": "Jetport Fund",
+              "amount": 66,
+              "receipt": {
+                "doc": "fy2027-recommended",
+                "page": 18,
+                "pageLabel": "PDF page 18 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Jetport Fund",
+                "column": "FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The stage comes from the edition: the City Manager's Recommended Budget (\"Blue Book\"). Its columns are headed \"CM Recommended FY27\", so each figure's column is recorded as \"FY27 City Manager's Recommended Budget Blue Book Summary: CM Recommended FY27\".",
+        "General Fund departments are recorded at the department's own row; where a department prints its divisions, they were checked to add up exactly to that row.",
+        "Revenue figures are the budget's estimates of revenue, not collections. The General Fund's sources include the property tax levy and the fund balance used, so General Fund revenue equals General Fund spending with assessments.",
+        "Positions are full-time equivalents from the staffing page; School Department staff are not included. Health and Human Services and the fund subtotals are left out of the lines so that nothing is counted twice."
+      ]
+    },
+    {
+      "id": "fy2027-adopted",
+      "fiscalYear": 2027,
+      "stage": "adopted",
+      "stageLabel": "Appropriation Resolve (City Council)",
+      "role": "budget_year",
+      "columnLabel": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "city-and-schools",
+          "basis": "Total City and Schools Expenditures: the General Fund with the County Tax and Metro Assessment, the Enterprise Funds (Fish Pier, Sewer, Stormwater, Jetport) and the School Department's budget, which the Council appropriates; debt service paid by the General Fund for School and Enterprise borrowing is charged back to those funds and so counted twice",
+          "value": {
+            "amount": 531253473,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 5,
+              "pageLabel": "PDF page 5 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+              "row": "Total City & Schools Expenditures",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "city-funds",
+          "basis": "Total City Expenditures: the General Fund with the County Tax and Metro Assessment, and the Enterprise Funds (Fish Pier, Sewer, Stormwater, Jetport); the School Department is not included",
+          "value": {
+            "amount": 364252435,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 5,
+              "pageLabel": "PDF page 5 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: Total City Expenditures",
+              "row": "Total City Expenditures",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-and-assessments",
+          "basis": "General Fund spending by department, plus the County Tax and the Metro (Greater Portland Transit District) assessment the City pays from the General Fund (Total General Fund and Assessments)",
+          "value": {
+            "amount": 278810488,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 4,
+              "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+              "row": "Total General Fund & Assessments",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "enterprise-funds",
+          "basis": "Enterprise Fund spending (Fish Pier, Sewer, Stormwater, Jetport), including the Jetport's anticipated surplus line",
+          "value": {
+            "amount": 85441947,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 5,
+              "pageLabel": "PDF page 5 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+              "row": "Total Enterprise Fund Expenditures",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-and-assessments",
+          "basis": "Budgeted revenue estimate of the General Fund by source, including the property tax levy and the fund balance used (or restored); it equals General Fund spending with assessments",
+          "value": {
+            "amount": 278810488,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 1,
+              "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+              "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+              "row": "Total General Fund Revenues",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "basisKey": "enterprise-funds",
+          "basis": "Budgeted revenue estimate of the Enterprise Funds by source, including fund balance used (or surplus)",
+          "value": {
+            "amount": 85441947,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 4,
+              "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+              "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+              "row": "Total Enterprise Fund Revenues",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "city-employees",
+          "basis": "Total City Employees (FTE): General Fund departments and the Sewer, Stormwater and Jetport funds; School Department staff are not included",
+          "value": {
+            "amount": 1486.2,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Authorized Employees)",
+              "table": "Authorized Employees: Total City Employees",
+              "row": "Total City Employees:",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "general-fund-employees",
+          "basis": "General Fund FTE by department",
+          "value": {
+            "amount": 1376.2,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Authorized Employees)",
+              "table": "Authorized Employees: General Fund",
+              "row": "General Fund Total:",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "non_general_fund",
+          "basisKey": "enterprise-fund-employees",
+          "basis": "Enterprise Fund FTE (Sewer, Stormwater, Jetport)",
+          "value": {
+            "amount": 110,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Authorized Employees)",
+              "table": "Authorized Employees: Enterprise Funds",
+              "row": "Enterprise Fund Total:",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-city-and-schools-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "city-and-schools",
+          "precision": 1,
+          "title": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+          "total": {
+            "amount": 531253473,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 5,
+              "pageLabel": "PDF page 5 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+              "row": "Total City & Schools Expenditures",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund-and-assessments",
+              "name": "General Fund and Assessments",
+              "original": "Total General Fund & Assessments",
+              "amount": 278810488,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Total General Fund & Assessments",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "fish-pier",
+              "name": "Fish Pier",
+              "original": "Fish Pier",
+              "amount": 1824207,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Fish Pier",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "sewer",
+              "name": "Sewer",
+              "original": "Sewer",
+              "amount": 35232583,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Sewer",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "stormwater",
+              "name": "Stormwater",
+              "original": "Stormwater",
+              "amount": 8789986,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Stormwater",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "jetport",
+              "name": "Jetport",
+              "original": "Jetport",
+              "amount": 39595171,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 5,
+                "pageLabel": "PDF page 5 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Jetport",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "school-department",
+              "name": "School Department",
+              "original": "Total School Expenses",
+              "amount": 167001038,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 5,
+                "pageLabel": "PDF page 5 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund",
+                "row": "Total School Expenses",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-and-assessments",
+          "precision": 1,
+          "title": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+          "total": {
+            "amount": 278810488,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 4,
+              "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+              "row": "Total General Fund & Assessments",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 530310,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "City Council",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1013064,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "City Clerk",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 1684371,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Executive",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 868512,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Assessor",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 2604055,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Finance",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 1398180,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Legal",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 1724097,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Human Resources",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "parking",
+              "name": "Parking",
+              "original": "Parking",
+              "amount": 2794735,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Parking",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "housing-and-economic-development",
+              "name": "Housing and Economic Development",
+              "original": "Housing & Econ. Development",
+              "amount": 1969035,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Housing & Econ. Development",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 24078632,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Police",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 24246027,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Fire",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "dispatch-services",
+              "name": "Dispatch Services",
+              "original": "Dispatch Services",
+              "amount": 4898506,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Dispatch Services",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "planning-and-urban-development",
+              "name": "Planning and Urban Development",
+              "original": "Planning & Urban Development",
+              "amount": 1792153,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Planning & Urban Development",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Permitting & Licensing",
+              "amount": 3538488,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Permitting & Licensing",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "information-technologies",
+              "name": "Information Technologies",
+              "original": "Information Technologies",
+              "amount": 3424116,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Information Technologies",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 20224052,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 2,
+                "pageLabel": "PDF page 2 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Public Works",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "parks-recreation-and-facilities",
+              "name": "Parks, Recreation and Facilities",
+              "original": "Parks Rec & Facilities",
+              "amount": 14422328,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Parks Rec & Facilities",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "public-buildings-and-waterfront",
+              "name": "Public Buildings and Waterfront",
+              "original": "Public Buildings & Waterfront",
+              "amount": 7957414,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Public Buildings & Waterfront",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "HHS",
+              "amount": 47834854,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "HHS",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 40028844,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Debt Service",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "public-library",
+              "name": "Public Library",
+              "original": "Public Library",
+              "amount": 5393315,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Public Library",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "pension",
+              "name": "Pension",
+              "original": "Pension",
+              "amount": 12030249,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Pension",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 38044037,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Employee Benefits",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "contingency",
+              "name": "Contingency",
+              "original": "Contingency",
+              "amount": 250000,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Contingency",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "liability-insurance",
+              "name": "Liability Insurance",
+              "original": "Liability Insurance",
+              "amount": 1296908,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 3,
+                "pageLabel": "PDF page 3 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Liability Insurance",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "memberships-contributions",
+              "name": "Memberships/Contributions",
+              "original": "Memberships/Contributions",
+              "amount": 686452,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Memberships/Contributions",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "wage-adjustment",
+              "name": "Wage Adjustment",
+              "original": "Wage Adjustment",
+              "amount": 184211,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Wage Adjustment",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "county-tax",
+              "name": "County Tax",
+              "original": "County Tax",
+              "amount": 10295163,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "County Tax",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "metro-assessment",
+              "name": "Metro Assessment",
+              "original": "Metro Assessment",
+              "amount": 3598380,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: City General Fund Expenditures",
+                "row": "Metro Assessment",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-enterprise-funds-by-fund",
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "dimension": "fund",
+          "basisKey": "enterprise-funds",
+          "precision": 1,
+          "title": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+          "total": {
+            "amount": 85441947,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 5,
+              "pageLabel": "PDF page 5 (Budget Appropriations & Comparative Summary)",
+              "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+              "row": "Total Enterprise Fund Expenditures",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "fish-pier",
+              "name": "Fish Pier",
+              "original": "Fish Pier",
+              "amount": 1824207,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+                "row": "Fish Pier",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "sewer",
+              "name": "Sewer",
+              "original": "Sewer",
+              "amount": 35232583,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+                "row": "Sewer",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "stormwater",
+              "name": "Stormwater",
+              "original": "Stormwater",
+              "amount": 8789986,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+                "row": "Stormwater",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "jetport",
+              "name": "Jetport",
+              "original": "Jetport",
+              "amount": 39595171,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 5,
+                "pageLabel": "PDF page 5 (Budget Appropriations & Comparative Summary)",
+                "table": "Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures",
+                "row": "Jetport",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-and-assessments",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+          "total": {
+            "amount": 278810488,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 1,
+              "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+              "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+              "row": "Total General Fund Revenues",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 121485845,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Property Taxes",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "other-local-taxes",
+              "name": "Other Local Taxes",
+              "original": "Other Local Taxes",
+              "amount": 1866477,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Other Local Taxes",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 9797172,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Licenses & Permits",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "intergovernmental-revenue",
+              "name": "Intergovernmental Revenue",
+              "original": "Intergovernmental Revenue",
+              "amount": 23026434,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Intergovernmental Revenue",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 49295995,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Charges for Services",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "fines-forfeits-and-penalties",
+              "name": "Fines, Forfeits and Penalties",
+              "original": "Fines, Forfeits and Penalties",
+              "amount": 2620635,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Fines, Forfeits and Penalties",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "use-of-money-and-property",
+              "name": "Use of Money and Property",
+              "original": "Use of Money and Property",
+              "amount": 19005077,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Use of Money and Property",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "other-sources",
+              "name": "Other Sources",
+              "original": "Other Sources",
+              "amount": 47712853,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Other Sources",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "fund-balance-use-restoration",
+              "name": "Fund Balance Use / (Restoration)",
+              "original": "Fund Balance Use / (Restoration)",
+              "amount": 4000000,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 1,
+                "pageLabel": "PDF page 1 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)",
+                "row": "Fund Balance Use / (Restoration)",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-enterprise-funds-by-source",
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "dimension": "source",
+          "basisKey": "enterprise-funds",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+          "total": {
+            "amount": 85441947,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 4,
+              "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+              "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+              "row": "Total Enterprise Fund Revenues",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 5300,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+                "row": "Licenses & Permits",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 42285183,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+                "row": "Charges for Services",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "use-of-money-and-property",
+              "name": "Use of Money and Property",
+              "original": "Use of Money and Property",
+              "amount": 40254435,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+                "row": "Use of Money and Property",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "other-sources",
+              "name": "Other Sources",
+              "original": "Other Sources",
+              "amount": 546260,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+                "row": "Other Sources",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            },
+            {
+              "key": "fund-balance-use-surplus",
+              "name": "Fund Balance Use / (Surplus)",
+              "original": "Fund Balance Use / (Surplus)",
+              "amount": 2350769,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 4,
+                "pageLabel": "PDF page 4 (Budget Appropriations & Comparative Summary)",
+                "table": "Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)",
+                "row": "Fund Balance Use / (Surplus)",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-general-fund",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-employees",
+          "precision": 0.1,
+          "title": "Authorized Employees: General Fund",
+          "total": {
+            "amount": 1376.2,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Authorized Employees)",
+              "table": "Authorized Employees: General Fund",
+              "row": "General Fund Total:",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 8,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "City Clerk",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 13,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Executive",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 7.9,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Assessor",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 25.6,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Finance",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Legal",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 15,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Human Resources",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "parking",
+              "name": "Parking",
+              "original": "Parking",
+              "amount": 28.8,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Parking",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "housing-and-economic-development",
+              "name": "Housing and Economic Development",
+              "original": "Housing & Econ. Development",
+              "amount": 16,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Housing & Econ. Development",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 182,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Police",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 229,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Fire",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "dispatch-services",
+              "name": "Dispatch Services",
+              "original": "Dispatch Services",
+              "amount": 38,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Dispatch Services",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "planning-and-urban-dev",
+              "name": "Planning and Urban Dev.",
+              "original": "Planning & Urban Dev.",
+              "amount": 17,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Planning & Urban Dev.",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Permitting & Inspections",
+              "amount": 41,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Permitting & Inspections",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "information-technologies",
+              "name": "Information Technologies",
+              "original": "Information Technologies",
+              "amount": 19,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Information Technologies",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 137.8,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Public Works",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 134.9,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Parks & Recreation",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "public-buildings-and-waterfront",
+              "name": "Public Buildings and Waterfront",
+              "original": "Public Buildings & Waterfront",
+              "amount": 33.9,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Public Buildings & Waterfront",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "hhs-administration",
+              "name": "HHS - Administration",
+              "original": "HHS - Administration",
+              "amount": 6,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "HHS - Administration",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "hhs-public-health",
+              "name": "HHS - Public Health",
+              "original": "HHS - Public Health",
+              "amount": 32.2,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "HHS - Public Health",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "hhs-social-services",
+              "name": "HHS - Social Services",
+              "original": "HHS - Social Services",
+              "amount": 178.4,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "HHS - Social Services",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "barron-center",
+              "name": "Barron Center",
+              "original": "Barron Center",
+              "amount": 203.7,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: General Fund",
+                "row": "Barron Center",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-enterprise-funds",
+          "measure": "positions",
+          "scope": "non_general_fund",
+          "dimension": "department",
+          "basisKey": "enterprise-fund-employees",
+          "precision": 0.1,
+          "title": "Authorized Employees: Enterprise Funds",
+          "total": {
+            "amount": 110,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Authorized Employees)",
+              "table": "Authorized Employees: Enterprise Funds",
+              "row": "Enterprise Fund Total:",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "sewer-fund",
+              "name": "Sewer Fund",
+              "original": "Sewer Fund",
+              "amount": 34,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Enterprise Funds",
+                "row": "Sewer Fund",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "stormwater-fund",
+              "name": "Stormwater Fund",
+              "original": "Stormwater Fund",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Enterprise Funds",
+                "row": "Stormwater Fund",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "jetport-fund",
+              "name": "Jetport Fund",
+              "original": "Jetport Fund",
+              "amount": 66,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Enterprise Funds",
+                "row": "Jetport Fund",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-all-funds",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "city-employees",
+          "precision": 0.1,
+          "title": "Authorized Employees: Total City Employees",
+          "total": {
+            "amount": 1486.2,
+            "receipt": {
+              "doc": "fy2027-resolve",
+              "page": 7,
+              "pageLabel": "PDF page 7 (Authorized Employees)",
+              "table": "Authorized Employees: Total City Employees",
+              "row": "Total City Employees:",
+              "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 8,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "City Clerk",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 13,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Executive",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 7.9,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Assessor",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 25.6,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Finance",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Legal",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 15,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Human Resources",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "parking",
+              "name": "Parking",
+              "original": "Parking",
+              "amount": 28.8,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Parking",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "housing-and-economic-development",
+              "name": "Housing and Economic Development",
+              "original": "Housing & Econ. Development",
+              "amount": 16,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Housing & Econ. Development",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 182,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Police",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 229,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Fire",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "dispatch-services",
+              "name": "Dispatch Services",
+              "original": "Dispatch Services",
+              "amount": 38,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Dispatch Services",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "planning-and-urban-dev",
+              "name": "Planning and Urban Dev.",
+              "original": "Planning & Urban Dev.",
+              "amount": 17,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Planning & Urban Dev.",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Permitting & Inspections",
+              "amount": 41,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Permitting & Inspections",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "information-technologies",
+              "name": "Information Technologies",
+              "original": "Information Technologies",
+              "amount": 19,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Information Technologies",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 137.8,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Public Works",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 134.9,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Parks & Recreation",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "public-buildings-and-waterfront",
+              "name": "Public Buildings and Waterfront",
+              "original": "Public Buildings & Waterfront",
+              "amount": 33.9,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Public Buildings & Waterfront",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "hhs-administration",
+              "name": "HHS - Administration",
+              "original": "HHS - Administration",
+              "amount": 6,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "HHS - Administration",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "hhs-public-health",
+              "name": "HHS - Public Health",
+              "original": "HHS - Public Health",
+              "amount": 32.2,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "HHS - Public Health",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "hhs-social-services",
+              "name": "HHS - Social Services",
+              "original": "HHS - Social Services",
+              "amount": 178.4,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "HHS - Social Services",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "barron-center",
+              "name": "Barron Center",
+              "original": "Barron Center",
+              "amount": 203.7,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Barron Center",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "sewer-fund",
+              "name": "Sewer Fund",
+              "original": "Sewer Fund",
+              "amount": 34,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Sewer Fund",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "stormwater-fund",
+              "name": "Stormwater Fund",
+              "original": "Stormwater Fund",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Stormwater Fund",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            },
+            {
+              "key": "jetport-fund",
+              "name": "Jetport Fund",
+              "original": "Jetport Fund",
+              "amount": 66,
+              "receipt": {
+                "doc": "fy2027-resolve",
+                "page": 7,
+                "pageLabel": "PDF page 7 (Authorized Employees)",
+                "table": "Authorized Employees: Total City Employees",
+                "row": "Jetport Fund",
+                "column": "Fiscal Year 2027 Appropriation Resolve: FY27"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The stage comes from the edition: the file is the City's \"Fiscal Year 2027 Appropriation Resolve\", which prints the adopted budget's comparative summary. Its columns are headed only \"FY27 Budget\", so each figure's column is recorded as \"Fiscal Year 2027 Appropriation Resolve: FY27 Budget\".",
+        "General Fund departments are recorded at the department's own row; where a department prints its divisions, they were checked to add up exactly to that row.",
+        "Revenue figures are the budget's estimates of revenue, not collections. The General Fund's sources include the property tax levy and the fund balance used, so General Fund revenue equals General Fund spending with assessments.",
+        "Positions are full-time equivalents from the staffing page; School Department staff are not included. Health and Human Services and the fund subtotals are left out of the lines so that nothing is counted twice.",
+        "The file prints a \"Final Valuation\" of $20,423,000,000 and a City tax rate of $5.95, set after the Council's vote; its figures differ from the City Manager's recommendation (Total City Expenditures $364,252,435 against $363,927,435 recommended; a property tax levy of $121,485,845 against $121,722,845), which the place file requires."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2027-proposed-spending-city-and-schools-by-fund",
+      "description": "fy2027-proposed: the 6 lines of \"Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund\" add up to its stated total of 530,174,174 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-spending-city-and-schools-by-fund",
+      "description": "fy2027-proposed: the total of \"Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-spending-general-fund-by-department",
+      "description": "fy2027-proposed: the 29 lines of \"Budget Appropriations & Comparative Summary: City General Fund Expenditures\" add up to its stated total of 278,485,488 (within the book's rounding, 15)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-spending-general-fund-by-department",
+      "description": "fy2027-proposed: the total of \"Budget Appropriations & Comparative Summary: City General Fund Expenditures\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-spending-enterprise-funds-by-fund",
+      "description": "fy2027-proposed: the 4 lines of \"Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures\" add up to its stated total of 85,441,947 (within the book's rounding, 2.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-spending-enterprise-funds-by-fund",
+      "description": "fy2027-proposed: the total of \"Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures\" equals the snapshot's spending non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-revenue-general-fund-by-source",
+      "description": "fy2027-proposed: the 9 lines of \"Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)\" add up to its stated total of 278,485,488 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-revenue-general-fund-by-source",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-revenue-enterprise-funds-by-source",
+      "description": "fy2027-proposed: the 5 lines of \"Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)\" add up to its stated total of 85,441,947 (within the book's rounding, 3)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-revenue-enterprise-funds-by-source",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)\" equals the snapshot's revenue non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-positions-general-fund",
+      "description": "fy2027-proposed: the 21 lines of \"Authorized Employees: General Fund\" add up to its stated total of 1,374.2 (within the book's rounding, 1.1)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-positions-general-fund",
+      "description": "fy2027-proposed: the total of \"Authorized Employees: General Fund\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-positions-enterprise-funds",
+      "description": "fy2027-proposed: the 3 lines of \"Authorized Employees: Enterprise Funds\" add up to its stated total of 110 (within the book's rounding, 0.2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-positions-enterprise-funds",
+      "description": "fy2027-proposed: the total of \"Authorized Employees: Enterprise Funds\" equals the snapshot's positions non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-positions-all-funds",
+      "description": "fy2027-proposed: the 24 lines of \"Authorized Employees: Total City Employees\" add up to its stated total of 1,484.2 (within the book's rounding, 1.25)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-positions-all-funds",
+      "description": "fy2027-proposed: the total of \"Authorized Employees: Total City Employees\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-spending",
+      "description": "fy2027-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2027-proposed-spending",
+      "description": "fy2027-proposed: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-positions",
+      "description": "fy2027-proposed: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2027-proposed-positions",
+      "description": "fy2027-proposed: general fund plus other funds equals all funds (positions)",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-spending-city-and-schools-by-fund",
+      "description": "fy2027-adopted: the 6 lines of \"Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund\" add up to its stated total of 531,253,473 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-spending-city-and-schools-by-fund",
+      "description": "fy2027-adopted: the total of \"Budget Appropriations & Comparative Summary: Total City and Schools Expenditures by fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-spending-general-fund-by-department",
+      "description": "fy2027-adopted: the 29 lines of \"Budget Appropriations & Comparative Summary: City General Fund Expenditures\" add up to its stated total of 278,810,488 (within the book's rounding, 15)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-spending-general-fund-by-department",
+      "description": "fy2027-adopted: the total of \"Budget Appropriations & Comparative Summary: City General Fund Expenditures\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-spending-enterprise-funds-by-fund",
+      "description": "fy2027-adopted: the 4 lines of \"Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures\" add up to its stated total of 85,441,947 (within the book's rounding, 2.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-spending-enterprise-funds-by-fund",
+      "description": "fy2027-adopted: the total of \"Budget Appropriations & Comparative Summary: Enterprise Fund Expenditures\" equals the snapshot's spending non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-revenue-general-fund-by-source",
+      "description": "fy2027-adopted: the 9 lines of \"Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)\" add up to its stated total of 278,810,488 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-revenue-general-fund-by-source",
+      "description": "fy2027-adopted: the total of \"Budgeted revenue estimate (Budget Appropriations & Comparative Summary: City General Fund Revenues)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-revenue-enterprise-funds-by-source",
+      "description": "fy2027-adopted: the 5 lines of \"Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)\" add up to its stated total of 85,441,947 (within the book's rounding, 3)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-revenue-enterprise-funds-by-source",
+      "description": "fy2027-adopted: the total of \"Budgeted revenue estimate (Budget Appropriations & Comparative Summary: Enterprise Fund Revenues)\" equals the snapshot's revenue non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-positions-general-fund",
+      "description": "fy2027-adopted: the 21 lines of \"Authorized Employees: General Fund\" add up to its stated total of 1,376.2 (within the book's rounding, 1.1)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-positions-general-fund",
+      "description": "fy2027-adopted: the total of \"Authorized Employees: General Fund\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-positions-enterprise-funds",
+      "description": "fy2027-adopted: the 3 lines of \"Authorized Employees: Enterprise Funds\" add up to its stated total of 110 (within the book's rounding, 0.2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-positions-enterprise-funds",
+      "description": "fy2027-adopted: the total of \"Authorized Employees: Enterprise Funds\" equals the snapshot's positions non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-positions-all-funds",
+      "description": "fy2027-adopted: the 24 lines of \"Authorized Employees: Total City Employees\" add up to its stated total of 1,486.2 (within the book's rounding, 1.25)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-positions-all-funds",
+      "description": "fy2027-adopted: the total of \"Authorized Employees: Total City Employees\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-adopted-spending",
+      "description": "fy2027-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2027-adopted-spending",
+      "description": "fy2027-adopted: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-adopted-positions",
+      "description": "fy2027-adopted: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2027-adopted-positions",
+      "description": "fy2027-adopted: general fund plus other funds equals all funds (positions)",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-adopted",
+      "description": "fy2027-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-adopted",
+      "description": "fy2027-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    },
+    {
+      "id": "second-reading-alternate",
+      "description": "4 figure(s) pdfplumber cannot confirm were confirmed by an exact pdftotext -raw re-read of the same table row in the same book instead: pdfplumber spaces the first digit of some FTE figures on the FY 2027 Blue Book's staffing page from the rest (\"1 82.0\" for 182.0, \"3 2.2\" for 32.2); pdftotext -raw reads the rows whole",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "The date the City Council adopted the budget is not recorded: the resolve files print the budget's tables but not the vote, and the Council's agenda portal (CivicClerk) refuses Claude's agents in its robots.txt, so its minutes were not read."
+  ]
+}
