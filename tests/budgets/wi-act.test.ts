@@ -18,6 +18,8 @@ import {
   type ScheduleVeto,
 } from "../../pipeline/budgets/wi/act.ts";
 import { ENACTED_ACTS, VETOES } from "../../pipeline/budgets/wi/55.ts";
+import { millions, readRevenueTable } from "../../pipeline/budgets/wi/revenue.ts";
+import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import { hasPdfplumber } from "../../pipeline/budgets/lib/pdf.ts";
 import { ROOT, hasPdftotext, rawCached } from "./raw-cache.ts";
 
@@ -234,4 +236,64 @@ describe.skipIf(!canScan)("declared vetoes are every red or boxed amount in the 
       120_000,
     );
   }
+});
+
+// The Budget in Brief's "General Purpose Revenue Estimates Under Governor's Recommendations"
+// (pipeline/budgets/wi/revenue.ts), and the alias that reads its "Estimate" columns as the
+// Governor's proposal (pipeline/budgets/wi/aliases.ts).
+const REVENUE_PAGE = [
+  "  TABLE 12 GENERAL PURPOSE REVENUE ESTIMATES UNDER GOVERNOR'S RECOMMENDATIONS",
+  "                                    ($ in millions)",
+  "",
+  "                                   Actual         Estimate       Estimate       Estimate",
+  "",
+  "Current Law Estimates               FY20           FY21           FY22           FY23",
+  "",
+  "Individual Income                   $8,742.3        $8,640.0       $9,319.3       $9,652.6",
+  "Excise",
+  "  Cigarette                              $523.5       $507.0         $494.0         $483.0",
+  "  Marijuana                                                                          $52.9",
+  "Insurance Companies                      $217.4       $211.0         $218.0         $226.0",
+  "Total GPR Taxes                    $9,483.2        $9,358.0       $10,031.3      $10,414.5",
+  "Change Over Prior Year",
+  "Amount                                                $569.3         $807.5         $843.9",
+  "                                   133",
+].join("\n");
+
+describe("Budget in Brief revenue estimates", () => {
+  it("places each figure in the column it is printed in, and keeps the rows' group", () => {
+    const t = readRevenueTable(REVENUE_PAGE);
+    expect(t.number).toBe("12");
+    expect(t.columns).toEqual(["Actual FY20", "Estimate FY21", "Estimate FY22", "Estimate FY23"]);
+    expect(t.rows.map((r) => [r.group, r.label])).toEqual([
+      [null, "Individual Income"],
+      ["Excise", "Cigarette"],
+      ["Excise", "Marijuana"],
+      [null, "Insurance Companies"],
+    ]);
+    // A tax the Governor proposes to create prints in its budget year only.
+    expect(t.rows[2]?.figures).toEqual([null, null, null, "$52.9"]);
+    expect(millions(t.rows[2]?.figures[2] ?? null)).toBe(0);
+    expect(millions(t.total.figures[3] ?? null)).toBe(10_414_500_000);
+  });
+
+  it("refuses a table with no total row", () => {
+    expect(() => readRevenueTable(REVENUE_PAGE.replace("Total GPR Taxes", "All Taxes"))).toThrow(
+      /total row prints 0 figures|no "Total GPR Taxes"/,
+    );
+  });
+
+  it("reads the table's Estimate columns as the Governor's proposal, named with the edition", () => {
+    expect(
+      aliasStage(
+        "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26",
+      ),
+    ).toBe("proposed");
+    expect(
+      aliasStage(
+        "2025-27 Executive Budget (Budget in Brief), Table 11: General Purpose Tax Revenue Estimates: Estimate FY26",
+      ),
+    ).toBeNull();
+    expect(aliasStage("Estimate FY26")).toBeNull();
+  });
 });

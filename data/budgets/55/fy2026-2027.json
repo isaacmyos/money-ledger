@@ -30,6 +30,18 @@
       "retrieved": "2026-12-12",
       "pages": 9,
       "sourceId": "budgets-55-governor-budget-message-2025-27"
+    },
+    {
+      "id": "doa-budget-in-brief-2025-27",
+      "title": "State of Wisconsin Budget in Brief, February 2025 (Governor's 2025-27 budget recommendations)",
+      "publisher": "Wisconsin Department of Administration, State Budget Office",
+      "url": "https://doa.wi.gov/budget/SBO/2025-27%20Budget%20in%20Brief%20UEK.pdf",
+      "format": "pdf",
+      "sha256": "7a40b3ec77021cca703aca7a9cf45f57b886c8505f9c0b91d9f26bb593ba458f",
+      "bytes": 2714021,
+      "retrieved": "2026-12-14",
+      "pages": 167,
+      "sourceId": "budgets-55-doa-budget-in-brief-2025-27"
     }
   ],
   "events": [
@@ -123,6 +135,23 @@
               "table": "Summary of GPR Positions, Governor's Recommendations - FY26",
               "row": "TOTALS",
               "column": "FY26 Recommended"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "gpr-tax-revenue",
+          "basis": "Budgeted revenue estimate: general purpose revenue (GPR) taxes for the fiscal year under the Governor's recommendations, as the Budget in Brief's table prints them (in millions to one decimal): the Legislative Fiscal Bureau's January estimates under current law with the Governor's tax changes. Departmental revenues and tribal gaming revenue, which the general fund also receives, are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 24515900000,
+            "receipt": {
+              "doc": "doa-budget-in-brief-2025-27",
+              "page": 152,
+              "pageLabel": "printed page 149",
+              "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+              "row": "Total GPR Taxes",
+              "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
             }
           }
         }
@@ -2869,11 +2898,188 @@
               }
             }
           ]
+        },
+        {
+          "id": "gpr-tax-revenue-by-tax",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "gpr-tax-revenue",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+          "total": {
+            "amount": 24515900000,
+            "receipt": {
+              "doc": "doa-budget-in-brief-2025-27",
+              "page": 152,
+              "pageLabel": "printed page 149",
+              "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+              "row": "Total GPR Taxes",
+              "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income",
+              "name": "Individual Income",
+              "original": "Individual Income",
+              "amount": 12391600000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Individual Income",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+              }
+            },
+            {
+              "key": "general-sales-and-use",
+              "name": "General Sales and Use",
+              "original": "General Sales and Use",
+              "amount": 8047500000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "General Sales and Use",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+              }
+            },
+            {
+              "key": "corporation-franchise-and-income",
+              "name": "Corporation Franchise and Income",
+              "original": "Corporation Franchise and Income",
+              "amount": 2742200000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Corporation Franchise and Income",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+              }
+            },
+            {
+              "key": "public-utility",
+              "name": "Public Utility",
+              "original": "Public Utility",
+              "amount": 404000000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Public Utility",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+              }
+            },
+            {
+              "key": "cigarette",
+              "name": "Cigarette",
+              "original": "Cigarette",
+              "amount": 350100000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Cigarette",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+              }
+            },
+            {
+              "key": "tobacco-products",
+              "name": "Tobacco Products",
+              "original": "Tobacco Products",
+              "amount": 85000000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Tobacco Products",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+              }
+            },
+            {
+              "key": "vapor-products",
+              "name": "Vapor Products",
+              "original": "Vapor Products",
+              "amount": 22300000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Vapor Products",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+              }
+            },
+            {
+              "key": "liquor-and-wine",
+              "name": "Liquor and Wine",
+              "original": "Liquor and Wine",
+              "amount": 74000000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Liquor and Wine",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+              }
+            },
+            {
+              "key": "beer",
+              "name": "Beer",
+              "original": "Beer",
+              "amount": 8200000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Beer",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+              }
+            },
+            {
+              "key": "insurance-companies",
+              "name": "Insurance Companies",
+              "original": "Insurance Companies",
+              "amount": 270000000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Insurance Companies",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 121000000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Miscellaneous",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY26"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "The Governor's recommendations for 2025-27, from the Department of Administration's statewide summaries in the Executive Budget: each agency's appropriations and positions in the budget year's \"Recommended\" column.",
-        "General purpose revenue (GPR) is shown as the general fund: it is the general fund's appropriations from general taxes; federal and program revenue appropriated from the general fund are counted with all funds only."
+        "General purpose revenue (GPR) is shown as the general fund: it is the general fund's appropriations from general taxes; federal and program revenue appropriated from the general fund are counted with all funds only.",
+        "Revenue is the budgeted revenue estimate of general purpose revenue taxes under the Governor's recommendations, from the Budget in Brief (the table heads the year \"Estimate\"). It is a plan, not what was collected."
       ]
     },
     {
@@ -2949,6 +3155,23 @@
               "table": "Summary of GPR Positions, Governor's Recommendations - FY27",
               "row": "TOTALS",
               "column": "FY27 Recommended"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "gpr-tax-revenue",
+          "basis": "Budgeted revenue estimate: general purpose revenue (GPR) taxes for the fiscal year under the Governor's recommendations, as the Budget in Brief's table prints them (in millions to one decimal): the Legislative Fiscal Bureau's January estimates under current law with the Governor's tax changes. Departmental revenues and tribal gaming revenue, which the general fund also receives, are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 24604000000,
+            "receipt": {
+              "doc": "doa-budget-in-brief-2025-27",
+              "page": 152,
+              "pageLabel": "printed page 149",
+              "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+              "row": "Total GPR Taxes",
+              "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
             }
           }
         }
@@ -5667,11 +5890,202 @@
               }
             }
           ]
+        },
+        {
+          "id": "gpr-tax-revenue-by-tax",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "gpr-tax-revenue",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+          "total": {
+            "amount": 24604000000,
+            "receipt": {
+              "doc": "doa-budget-in-brief-2025-27",
+              "page": 152,
+              "pageLabel": "printed page 149",
+              "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+              "row": "Total GPR Taxes",
+              "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income",
+              "name": "Individual Income",
+              "original": "Individual Income",
+              "amount": 12882800000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Individual Income",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            },
+            {
+              "key": "general-sales-and-use",
+              "name": "General Sales and Use",
+              "original": "General Sales and Use",
+              "amount": 8223300000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "General Sales and Use",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            },
+            {
+              "key": "corporation-franchise-and-income",
+              "name": "Corporation Franchise and Income",
+              "original": "Corporation Franchise and Income",
+              "amount": 2114100000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Corporation Franchise and Income",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            },
+            {
+              "key": "public-utility",
+              "name": "Public Utility",
+              "original": "Public Utility",
+              "amount": 392500000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Public Utility",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            },
+            {
+              "key": "cigarette",
+              "name": "Cigarette",
+              "original": "Cigarette",
+              "amount": 328900000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Cigarette",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            },
+            {
+              "key": "tobacco-products",
+              "name": "Tobacco Products",
+              "original": "Tobacco Products",
+              "amount": 84000000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Tobacco Products",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            },
+            {
+              "key": "vapor-products",
+              "name": "Vapor Products",
+              "original": "Vapor Products",
+              "amount": 33600000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Vapor Products",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            },
+            {
+              "key": "liquor-and-wine",
+              "name": "Liquor and Wine",
+              "original": "Liquor and Wine",
+              "amount": 76000000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Liquor and Wine",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            },
+            {
+              "key": "beer",
+              "name": "Beer",
+              "original": "Beer",
+              "amount": 8100000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Beer",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            },
+            {
+              "key": "marijuana",
+              "name": "Marijuana",
+              "original": "Marijuana",
+              "amount": 56700000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Marijuana",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            },
+            {
+              "key": "insurance-companies",
+              "name": "Insurance Companies",
+              "original": "Insurance Companies",
+              "amount": 275000000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Insurance Companies",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 129000000,
+              "receipt": {
+                "doc": "doa-budget-in-brief-2025-27",
+                "page": 152,
+                "pageLabel": "printed page 149",
+                "table": "Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)",
+                "row": "Miscellaneous",
+                "column": "2025-27 Executive Budget (Budget in Brief), Table 12: General Purpose Revenue Estimates Under Governor's Recommendations: Estimate FY27"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "The Governor's recommendations for 2025-27, from the Department of Administration's statewide summaries in the Executive Budget: each agency's appropriations and positions in the budget year's \"Recommended\" column.",
-        "General purpose revenue (GPR) is shown as the general fund: it is the general fund's appropriations from general taxes; federal and program revenue appropriated from the general fund are counted with all funds only."
+        "General purpose revenue (GPR) is shown as the general fund: it is the general fund's appropriations from general taxes; federal and program revenue appropriated from the general fund are counted with all funds only.",
+        "Revenue is the budgeted revenue estimate of general purpose revenue taxes under the Governor's recommendations, from the Budget in Brief (the table heads the year \"Estimate\"). It is a plan, not what was collected."
       ]
     }
   ],
@@ -5724,6 +6138,16 @@
     {
       "id": "total-fy2026-proposed-spending-all-funds-by-funding-source",
       "description": "fy2026-proposed: the total of \"Table 1: State Budget Summary by Funding Source (in thousands of dollars)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-gpr-tax-revenue-by-tax",
+      "description": "fy2026-proposed: the 11 lines of \"Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)\" add up to its stated total of 24,515,900,000 (within the book's rounding, 600,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-gpr-tax-revenue-by-tax",
+      "description": "fy2026-proposed: the total of \"Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
@@ -5797,6 +6221,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2027-proposed-gpr-tax-revenue-by-tax",
+      "description": "fy2027-proposed: the 12 lines of \"Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)\" add up to its stated total of 24,604,000,000 (within the book's rounding, 650,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-gpr-tax-revenue-by-tax",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (Table 12: General Purpose Revenue Estimates Under Governor's Recommendations)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2027-proposed-spending",
       "description": "fy2027-proposed: general fund spending is no more than all-funds spending",
       "passed": true
@@ -5834,7 +6268,7 @@
   ],
   "notes": [
     "Each fiscal year of the biennium is its own snapshot, read from its own column; the two years are never added together.",
-    "Revenue is not recorded: the Executive Budget prints the budget years' revenue under columns headed \"Estimate\", and the act's General Fund Summary prints the Legislature's tax estimates before the Governor's vetoes.",
+    "Revenue is recorded for the Governor's proposal only, as the Budget in Brief's general purpose revenue tax estimates under his recommendations. The enacted act's General Fund Summary prints the Legislature's revenue estimates before the Governor's vetoes, some of which change taxes, and no revenue total (its \"Total Available\" includes the opening balance), so no adopted revenue is recorded.",
     "The dates of the Joint Committee on Finance's action and of the two houses' votes are not recorded: the Legislature's bill history pages (docs.legis.wisconsin.gov) refuse this pipeline's connections.",
     "The enacted budget (2025 Wisconsin Act 15, 2025 Senate Bill 45) is not recorded: the act is published on docs.legis.wisconsin.gov (https://docs.legis.wisconsin.gov/2025/related/acts/15.pdf), which resets the connection from this pipeline's workspace (the TLS handshake is reset after the proxy's tunnel is established), as does the Legislative Fiscal Bureau's site, legis.wisconsin.gov/lfb. The Department of Administration posts no copy of it."
   ]

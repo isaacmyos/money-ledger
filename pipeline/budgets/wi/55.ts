@@ -31,9 +31,20 @@
 //   58 only. The cycles' proposals, and the dates their sources give, are recorded.
 // - Adopted positions: the act appropriates money; positions are authorized in the agencies'
 //   budgets, and no statewide count is printed in the act.
-// - Revenue: the Executive Budget's revenue tables head the budget years "Estimate FY26", which
-//   the stage check refuses (no alias asked for); the act's General Fund Summary prints the
-//   Legislature's tax estimates before the Governor's vetoes, some of which change taxes.
+// - Adopted revenue: the act's General Fund Summary (s. 20.005 (1)) prints the Legislature's
+//   revenue estimates before the Governor's vetoes, some of which change taxes, and prints no
+//   revenue total (its "Total Available" includes the opening balance).
+// - Proposed revenue for 2017-19: the Budget in Brief's Table 25 prints the "Liquor and Wine" and
+//   "Tobacco Products" labels swapped (its actual FY16 column gives Liquor and Wine 76.1 and Tobacco
+//   Products 50.0, where Table 24 above it, current law, gives Tobacco Products 76.1 and Liquor and
+//   Wine 50.0), so the table cannot be recorded as printed.
+//
+// Proposed revenue (2019-21 on): the Budget in Brief's table "General Purpose Revenue Estimates
+// Under Governor's Recommendations" (read by ./revenue.ts), general purpose revenue taxes by tax
+// for each budget year: the Legislative Fiscal Bureau's January estimates under current law with
+// the Governor's tax changes. It is recorded as "Budgeted revenue estimate (...)" under the lead's
+// revenue ruling (docs/budgets-requests.md); its columns are headed "Estimate FY26", so the column,
+// named with its edition, needs the alias in ./aliases.ts.
 // - Dates of the Legislature's votes: the bill history pages are on docs.legis.wisconsin.gov.
 import type {
   BudgetCite,
@@ -41,11 +52,13 @@ import type {
   BudgetLine,
   BudgetSnapshot,
   BudgetTable,
+  BudgetTotal,
   BudgetValue,
 } from "../../../schema/budgets.ts";
 import { layoutTable, quotedEvent } from "../lib/build.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
+import { millions, readRevenueTable } from "./revenue.ts";
 import {
   amountOf,
   pageLabel as actPageLabel,
@@ -156,6 +169,30 @@ const MESSAGE_2123 = doc(
   GOVERNOR,
   "2021-23%20Gov.%20Evers%202021-23%20Biennial%20Budget%20Message.pdf",
   "2021-23-budget-message.pdf",
+  2022,
+);
+const BRIEF_2527 = doc(
+  "doa-budget-in-brief-2025-27",
+  "State of Wisconsin Budget in Brief, February 2025 (Governor's 2025-27 budget recommendations)",
+  DOA,
+  "2025-27%20Budget%20in%20Brief%20UEK.pdf",
+  "2025-27-budget-in-brief.pdf",
+  2026,
+);
+const BRIEF_2325 = doc(
+  "doa-budget-in-brief-2023-25",
+  "State of Wisconsin Budget in Brief (Governor's 2023-25 budget recommendations)",
+  DOA,
+  "2023-25%20Budget%20in%20Brief%20ASE.pdf",
+  "2023-25-budget-in-brief.pdf",
+  2024,
+);
+const BRIEF_2123 = doc(
+  "doa-budget-in-brief-2021-23",
+  "State of Wisconsin Budget in Brief (Governor's 2021-23 budget recommendations)",
+  DOA,
+  "2021-23%20Budget%20in%20Brief.pdf",
+  "2021-23-budget-in-brief.pdf",
   2022,
 );
 const BRIEF_1921 = doc(
@@ -437,6 +474,81 @@ interface Proposal {
   appropriations: DocumentSpec;
   positions: DocumentSpec;
   fundingSource: boolean;
+  /** The Budget in Brief's GPR revenue estimates under the Governor's recommendations, or why not. */
+  revenue: { brief: DocumentSpec; page: number } | { none: string };
+}
+
+// ---- proposed revenue: the Budget in Brief ----
+
+const REVENUE_BASIS_KEY = "gpr-tax-revenue";
+
+const REVENUE_BASIS =
+  "Budgeted revenue estimate: general purpose revenue (GPR) taxes for the fiscal year under the Governor's recommendations, as the Budget in Brief's table prints them (in millions to one decimal): the Legislative Fiscal Bureau's January estimates under current law with the Governor's tax changes. Departmental revenues and tribal gaming revenue, which the general fund also receives, are not included. An estimate, not actual collections.";
+
+/** The printed folio at the foot of a Budget in Brief page. */
+function briefFolio(text: string, page: number): string {
+  const folio = /\n\s*(\d{1,3})\s*$/.exec(text.trimEnd())?.[1];
+  return folio ? `printed page ${folio}` : `PDF page ${page}`;
+}
+
+function proposedRevenue(
+  ctx: PlaceContext,
+  p: Proposal,
+  year: number,
+): { table: BudgetTable; total: BudgetTotal } | null {
+  if ("none" in p.revenue) return null;
+  const { brief, page } = p.revenue;
+  const text = ctx.pageText(brief.id, page);
+  const read = readRevenueTable(text);
+  const header = `Estimate FY${String(year).slice(2)}`;
+  const col = read.columns.indexOf(header);
+  if (col < 0 || read.columns.lastIndexOf(header) !== col)
+    throw new Error(
+      `${brief.id} p${page}: no single column "${header}" (${read.columns.join("; ")})`,
+    );
+  const printedTable = `Table ${read.number}: General Purpose Revenue Estimates Under Governor's Recommendations`;
+  const title = `Budgeted revenue estimate (${printedTable})`;
+  const column = `${p.biennium} Executive Budget (Budget in Brief), ${printedTable}: ${header}`;
+  const pageLabel = briefFolio(text, page);
+  const cite = (row: string): BudgetCite => ({
+    doc: brief.id,
+    page,
+    pageLabel,
+    table: title,
+    row,
+    column,
+  });
+  const lines: BudgetLine[] = [];
+  for (const r of read.rows) {
+    const amount = millions(r.figures[col] ?? null);
+    if (amount === 0) continue;
+    const { name, key } = normalizeLabel(r.label);
+    lines.push({ key, name, original: r.label, amount, receipt: cite(r.label) });
+  }
+  const table: BudgetTable = {
+    id: "gpr-tax-revenue-by-tax",
+    measure: "revenue",
+    scope: "general_fund",
+    dimension: "source",
+    basisKey: REVENUE_BASIS_KEY,
+    precision: 100_000,
+    title,
+    total: {
+      amount: millions(read.total.figures[col] ?? null),
+      receipt: cite(read.total.label),
+    },
+    lines,
+  };
+  return {
+    table,
+    total: {
+      measure: "revenue",
+      scope: "general_fund",
+      basisKey: REVENUE_BASIS_KEY,
+      basis: REVENUE_BASIS,
+      value: table.total,
+    },
+  };
 }
 
 function proposedSnapshot(ctx: PlaceContext, p: Proposal, year: number): BudgetSnapshot {
@@ -452,6 +564,13 @@ function proposedSnapshot(ctx: PlaceContext, p: Proposal, year: number): BudgetS
   ];
   if (!p.fundingSource)
     notes.push("This year's summaries print no table by funding source, so none is recorded.");
+  const revenue = proposedRevenue(ctx, p, year);
+  if (revenue) {
+    tables.push(revenue.table);
+    notes.push(
+      'Revenue is the budgeted revenue estimate of general purpose revenue taxes under the Governor\'s recommendations, from the Budget in Brief (the table heads the year "Estimate"). It is a plan, not what was collected.',
+    );
+  } else if ("none" in p.revenue) notes.push(p.revenue.none);
   return {
     id: `fy${year}-proposed`,
     fiscalYear: year,
@@ -488,6 +607,7 @@ function proposedSnapshot(ctx: PlaceContext, p: Proposal, year: number): BudgetS
         basis: BASIS.gprPositions,
         value: gprPos.table.total,
       },
+      ...(revenue ? [revenue.total] : []),
     ],
     tables,
     notes,
@@ -843,6 +963,7 @@ const BIENNIA: Biennium[] = [
       appropriations: SUMMARIES_2527,
       positions: SUMMARIES_2527,
       fundingSource: true,
+      revenue: { brief: BRIEF_2527, page: 152 },
     },
     enacted: null,
     events: (ctx) => [
@@ -873,6 +994,7 @@ const BIENNIA: Biennium[] = [
       appropriations: SUMMARIES_2325,
       positions: SUMMARIES_2325,
       fundingSource: true,
+      revenue: { brief: BRIEF_2325, page: 143 },
     },
     enacted: {
       act: ACT_19,
@@ -932,6 +1054,7 @@ const BIENNIA: Biennium[] = [
       appropriations: SUMMARIES_2123,
       positions: SUMMARIES_2123,
       fundingSource: true,
+      revenue: { brief: BRIEF_2123, page: 139 },
     },
     enacted: {
       act: ACT_58,
@@ -991,6 +1114,7 @@ const BIENNIA: Biennium[] = [
       appropriations: SUMMARIES_1921,
       positions: SUMMARIES_1921,
       fundingSource: true,
+      revenue: { brief: BRIEF_1921, page: 106 },
     },
     enacted: null,
     events: (ctx) => [
@@ -1032,6 +1156,9 @@ const BIENNIA: Biennium[] = [
       appropriations: APPROPRIATIONS_1719,
       positions: POSITIONS_1719,
       fundingSource: false,
+      revenue: {
+        none: 'Revenue is not recorded: the Budget in Brief\'s Table 25 (General Purpose Revenue Estimates Under Governor\'s Recommendations) prints the "Liquor and Wine" and "Tobacco Products" labels swapped (its actual FY16 column gives Liquor and Wine $76.1 million and Tobacco Products $50.0 million, where Table 24, current law, gives Tobacco Products $76.1 million and Liquor and Wine $50.0 million), so it cannot be recorded as printed.',
+      },
     },
     enacted: null,
     events: (ctx) => [
@@ -1071,7 +1198,7 @@ function cycle(ctx: PlaceContext, b: Biennium): CycleDraft {
     snapshots,
     notes: [
       "Each fiscal year of the biennium is its own snapshot, read from its own column; the two years are never added together.",
-      "Revenue is not recorded: the Executive Budget prints the budget years' revenue under columns headed \"Estimate\", and the act's General Fund Summary prints the Legislature's tax estimates before the Governor's vetoes.",
+      "Revenue is recorded for the Governor's proposal only, as the Budget in Brief's general purpose revenue tax estimates under his recommendations. The enacted act's General Fund Summary prints the Legislature's revenue estimates before the Governor's vetoes, some of which change taxes, and no revenue total (its \"Total Available\" includes the opening balance), so no adopted revenue is recorded.",
       "The dates of the Joint Committee on Finance's action and of the two houses' votes are not recorded: the Legislature's bill history pages (docs.legis.wisconsin.gov) refuse this pipeline's connections.",
       ...b.notes,
     ],
@@ -1097,6 +1224,9 @@ export const WISCONSIN: PlaceBudgetSpec = {
     MESSAGE_2527,
     MESSAGE_2325,
     MESSAGE_2123,
+    BRIEF_2527,
+    BRIEF_2325,
+    BRIEF_2123,
     BRIEF_1921,
     BRIEF_1719,
     VETO_1921,
