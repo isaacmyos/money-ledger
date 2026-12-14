@@ -1,0 +1,1020 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5414600",
+  "placeName": "Charleston",
+  "cycle": "fy2024",
+  "cycleLabel": "Fiscal year 2024 (July 1, 2023 to June 30, 2024)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2024-adopted",
+      "title": "City of Charleston Municipal Budget, July 1, 2023 - June 30, 2024: adopted budget (Approved March 20, 2023)",
+      "publisher": "City of Charleston, West Virginia (Finance Department)",
+      "url": "https://www.charlestonwv.gov/sites/default/files/documents/2023-06/Municipal%20Budget%20July%201%2C%202023%20-%20June%2030%2C%202024.pdf",
+      "format": "pdf",
+      "sha256": "9314d74468d0782b341e46320324985fe8be59dcaafb1fe2e6ed06ab23e2f6db",
+      "bytes": 1980421,
+      "retrieved": "2026-12-14",
+      "pages": 181,
+      "sourceId": "budgets-5414600-fy2024-adopted"
+    }
+  ],
+  "events": [
+    {
+      "kind": "adopted",
+      "date": "2023-03-20",
+      "label": "City Council approves the FY 2024 General Fund budget on March 20, 2023",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2024-adopted",
+        "page": 1,
+        "pageLabel": "cover",
+        "table": "Cover",
+        "row": null,
+        "column": null,
+        "quote": "Approved March 20, 2023"
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2023-07-01",
+      "label": "Fiscal year 2024 begins on July 1, 2023",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2024-adopted",
+        "page": 1,
+        "pageLabel": "cover",
+        "table": "Cover",
+        "row": null,
+        "column": null,
+        "quote": "July 1, 2023"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2024-adopted",
+      "fiscalYear": 2024,
+      "stage": "adopted",
+      "stageLabel": "Municipal budget as approved by City Council (March 20, 2023)",
+      "role": "budget_year",
+      "columnLabel": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund expenditures as the budget book's General Fund Expenditure Summary totals them (TOTAL EXPENDITURES): every department, including transfers to other funds, contributions to other governments and agencies, retiree health care, debt service and capital outlay. The Coal Severance, Employee Healthcare Reserve, Coliseum and Convention Center and Parking System funds the book also presents are not included",
+          "value": {
+            "amount": 111573427,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 7,
+              "pageLabel": "printed page 6",
+              "table": "General Fund Expenditure Summary",
+              "row": "TOTAL EXPENDITURES",
+              "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund revenue as the General Fund Revenue Summary totals it (Total Revenue): taxes, fees and permits, transfers in from other funds, and reimbursements. The budgeted use of fund balance, which the book adds to Total Revenue to make Total Available, is not included",
+          "value": {
+            "amount": 108073427,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 5,
+              "pageLabel": "printed page 4",
+              "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+              "row": "Total Revenue",
+              "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "general-fund-employees",
+          "basis": "General Fund employees as the General Fund Expenditure Summary counts them (Total Employees): elected officials (the Mayor, City Council and other elected offices) and regular full-time employees, whole positions",
+          "value": {
+            "amount": 758,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 6,
+              "pageLabel": "printed page 5",
+              "table": "General Fund Expenditure Summary (employees)",
+              "row": "Total Employees",
+              "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-category",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "General Fund Expenditure Summary",
+          "total": {
+            "amount": 111573427,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 7,
+              "pageLabel": "printed page 6",
+              "table": "General Fund Expenditure Summary",
+              "row": "TOTAL EXPENDITURES",
+              "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024"
+            }
+          },
+          "lines": [
+            {
+              "key": "personal-services",
+              "name": "Personal Services",
+              "original": "TOTAL PERSONAL SERVICES",
+              "amount": 78039947,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "printed page 5",
+                "table": "General Fund Expenditure Summary",
+                "row": "TOTAL PERSONAL SERVICES",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024"
+              }
+            },
+            {
+              "key": "contractual-services",
+              "name": "Contractual Services",
+              "original": "TOTAL CONTRACTUAL",
+              "amount": 11908618,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "printed page 5",
+                "table": "General Fund Expenditure Summary",
+                "row": "TOTAL CONTRACTUAL",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024"
+              }
+            },
+            {
+              "key": "commodities",
+              "name": "Commodities",
+              "original": "TOTAL COMMODITIES",
+              "amount": 5459850,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "printed page 6",
+                "table": "General Fund Expenditure Summary",
+                "row": "TOTAL COMMODITIES",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital Outlay",
+              "original": "TOTAL CAPITAL OUTLAY",
+              "amount": 6310596,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "printed page 6",
+                "table": "General Fund Expenditure Summary",
+                "row": "TOTAL CAPITAL OUTLAY",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024"
+              }
+            },
+            {
+              "key": "contributions-and-other",
+              "name": "Contributions and Other",
+              "original": "TOTAL CONTRIBUTIONS & OTH.",
+              "amount": 9854416,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "printed page 6",
+                "table": "General Fund Expenditure Summary",
+                "row": "TOTAL CONTRIBUTIONS & OTH.",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Revenue Summary)",
+          "total": {
+            "amount": 108073427,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 5,
+              "pageLabel": "printed page 4",
+              "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+              "row": "Total Revenue",
+              "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 17700000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Property Taxes",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "gas-and-oil-severance-tax",
+              "name": "Gas and Oil Severance Tax",
+              "original": "Gas & Oil Severance Tax",
+              "amount": 200000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Gas & Oil Severance Tax",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "utility-tax",
+              "name": "Utility Tax",
+              "original": "Utility Tax",
+              "amount": 2750000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Utility Tax",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "business-and-occupation-tax",
+              "name": "Business and Occupation Tax",
+              "original": "Business & Occupation Tax",
+              "amount": 47800000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Business & Occupation Tax",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "consumer-sales-tax-liquor",
+              "name": "Consumer Sales Tax - Liquor",
+              "original": "Consumer Sales Tax - Liquor",
+              "amount": 1000000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Consumer Sales Tax - Liquor",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "animal-control",
+              "name": "Animal Control",
+              "original": "Animal Control",
+              "amount": 5500,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Animal Control",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "hotel-occupancy-tax",
+              "name": "Hotel Occupancy Tax",
+              "original": "Hotel Occupancy Tax",
+              "amount": 3000000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Hotel Occupancy Tax",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "amusement-tax",
+              "name": "Amusement Tax",
+              "original": "Amusement Tax",
+              "amount": 250000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Amusement Tax",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "loading-zone-fees",
+              "name": "Loading Zone Fees",
+              "original": "Loading Zone Fees",
+              "amount": 25000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Loading Zone Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "property-citations",
+              "name": "Property Citations",
+              "original": "Property Citations",
+              "amount": 2000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Property Citations",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "licenses",
+              "name": "Licenses",
+              "original": "Licenses",
+              "amount": 95000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Licenses",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "building-permits",
+              "name": "Building Permits",
+              "original": "Building Permits",
+              "amount": 450000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Building Permits",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "miscellaneous-permits",
+              "name": "Miscellaneous Permits",
+              "original": "Miscellaneous Permits",
+              "amount": 5000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Miscellaneous Permits",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 600000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Franchise Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "inspection-fees",
+              "name": "Inspection Fees",
+              "original": "Inspection Fees",
+              "amount": 90000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Inspection Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "irp-fees",
+              "name": "IRP Fees",
+              "original": "IRP Fees",
+              "amount": 625000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "IRP Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "liquor-and-wine-licenses",
+              "name": "Liquor and Wine Licenses",
+              "original": "Liquor & Wine Licenses",
+              "amount": 45000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Liquor & Wine Licenses",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "cemetery-revenues",
+              "name": "Cemetery Revenues",
+              "original": "Cemetery Revenues",
+              "amount": 175000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Cemetery Revenues",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "dog-fees",
+              "name": "Dog Fees",
+              "original": "Dog Fees",
+              "amount": 100,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Dog Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 55000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Parks & Recreation",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "city-service-fee",
+              "name": "City Service Fee",
+              "original": "City Service Fee",
+              "amount": 7400000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "City Service Fee",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "rents-concessions-leases",
+              "name": "Rents, Concessions, Leases",
+              "original": "Rents, Concessions, Leases",
+              "amount": 825000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Rents, Concessions, Leases",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "jail-fees",
+              "name": "Jail Fees",
+              "original": "Jail Fees",
+              "amount": 2500,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Jail Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "plan-review-fees",
+              "name": "Plan Review Fees",
+              "original": "Plan Review Fees",
+              "amount": 40000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Plan Review Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "fire-protection-fees",
+              "name": "Fire Protection Fees",
+              "original": "Fire Protection Fees",
+              "amount": 2000000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Fire Protection Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "planning-permit-appl-fee",
+              "name": "Planning - Permit Appl. Fee",
+              "original": "Planning - Permit Appl. Fee",
+              "amount": 10000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Planning - Permit Appl. Fee",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "street-closure-fees",
+              "name": "Street Closure Fees",
+              "original": "Street Closure Fees",
+              "amount": 6000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Street Closure Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "processing-fees",
+              "name": "Processing Fees",
+              "original": "Processing Fees",
+              "amount": 500,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Processing Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "ambulance-levy",
+              "name": "Ambulance Levy",
+              "original": "Ambulance Levy",
+              "amount": 3066000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Ambulance Levy",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "ambulance-fees",
+              "name": "Ambulance Fees",
+              "original": "Ambulance Fees",
+              "amount": 2800000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Ambulance Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 100000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Federal Grants",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "contributions-from-others",
+              "name": "Contributions from Others",
+              "original": "Contributions from Others",
+              "amount": 125000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Contributions from Others",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "pilot",
+              "name": "Pilot",
+              "original": "PILOT",
+              "amount": 90000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "PILOT",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "gaming-revenue",
+              "name": "Gaming Revenue",
+              "original": "Gaming Revenue",
+              "amount": 215000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Gaming Revenue",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 500000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Interest",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "sale-of-fixed-assets",
+              "name": "Sale of Fixed Assets",
+              "original": "Sale of Fixed Assets",
+              "amount": 250000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Sale of Fixed Assets",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "insurance-claims",
+              "name": "Insurance Claims",
+              "original": "Insurance Claims",
+              "amount": 50000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Insurance Claims",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "recycling-revenue",
+              "name": "Recycling Revenue",
+              "original": "Recycling Revenue",
+              "amount": 20000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Recycling Revenue",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "video-lottery",
+              "name": "Video Lottery",
+              "original": "Video Lottery",
+              "amount": 200000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Video Lottery",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "miscellaneous-revenue",
+              "name": "Miscellaneous Revenue",
+              "original": "Miscellaneous Revenue",
+              "amount": 150000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Miscellaneous Revenue",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "health-insurance-reserve",
+              "name": "Health Insurance Reserve",
+              "original": "Health Insurance Reserve",
+              "amount": 918299,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Health Insurance Reserve",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "landfill-incinerator-fees",
+              "name": "Landfill/Incinerator Fees",
+              "original": "Landfill/Incinerator Fees",
+              "amount": 3600000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Landfill/Incinerator Fees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "municipal-court-fund",
+              "name": "Municipal Court Fund",
+              "original": "Municipal Court Fund",
+              "amount": 300000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Municipal Court Fund",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "municipal-stablization",
+              "name": "Municipal Stablization",
+              "original": "Municipal Stablization",
+              "amount": 2237528,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Municipal Stablization",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "uniform-pension-reserve",
+              "name": "Uniform Pension Reserve",
+              "original": "Uniform Pension Reserve",
+              "amount": 7275000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Uniform Pension Reserve",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "american-rescue-plan",
+              "name": "American Rescue Plan",
+              "original": "American Rescue Plan",
+              "amount": 200000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "American Rescue Plan",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "charges-to-other-funds",
+              "name": "Charges to Other Funds",
+              "original": "Charges to Other Funds",
+              "amount": 420000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Charges to Other Funds",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            },
+            {
+              "key": "other-reimbursements",
+              "name": "Other Reimbursements",
+              "original": "Other Reimbursements",
+              "amount": 400000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Other Reimbursements",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Revenue Summary: Estimated FY 2024"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund-employees",
+          "precision": 0.01,
+          "title": "General Fund Expenditure Summary (employees)",
+          "total": {
+            "amount": 758,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 6,
+              "pageLabel": "printed page 5",
+              "table": "General Fund Expenditure Summary (employees)",
+              "row": "Total Employees",
+              "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024"
+            }
+          },
+          "lines": [
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "printed page 5",
+                "table": "General Fund Expenditure Summary (employees)",
+                "row": "Elected Officials",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024"
+              }
+            },
+            {
+              "key": "regular-employees",
+              "name": "Regular Employees",
+              "original": "Regular Employees",
+              "amount": 729,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "printed page 5",
+                "table": "General Fund Expenditure Summary (employees)",
+                "row": "Regular Employees",
+                "column": "Municipal Budget FY 2024, Approved March 20, 2023: General Fund Expenditure Summary: Approved FY 2024"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The approved book heads the budget year's spending column \"Approved FY 2024\"; the stage comes from the book's cover (\"Approved March 20, 2023\"). Its General Fund spending, $111,573,427, equals the \"Original FY 2024\" column of the FY 2025 book's General Fund Expenditure Summary by Department, the budget as originally adopted.",
+        "The General Fund Revenue Summary heads the budget year \"Estimated FY 2024\": the adopted budget's revenue estimate."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2024-adopted-spending-by-category",
+      "description": "fy2024-adopted: the 5 lines of \"General Fund Expenditure Summary\" add up to its stated total of 111,573,427 (within the book's rounding, 3)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-spending-by-category",
+      "description": "fy2024-adopted: the total of \"General Fund Expenditure Summary\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-revenue-by-source",
+      "description": "fy2024-adopted: the 48 lines of \"Budgeted revenue estimate (General Fund Revenue Summary)\" add up to its stated total of 108,073,427 (within the book's rounding, 24.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-revenue-by-source",
+      "description": "fy2024-adopted: the total of \"Budgeted revenue estimate (General Fund Revenue Summary)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-positions",
+      "description": "fy2024-adopted: the 2 lines of \"General Fund Expenditure Summary (employees)\" add up to its stated total of 758 (within the book's rounding, 0.02)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-positions",
+      "description": "fy2024-adopted: the total of \"General Fund Expenditure Summary (employees)\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-adopted",
+      "description": "fy2024-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-adopted",
+      "description": "fy2024-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Only the edition approved by City Council is posted for FY 2024; the Mayor's proposal is not, so this cycle has no proposed figures."
+  ]
+}

@@ -1,0 +1,1808 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5414600",
+  "placeName": "Charleston",
+  "cycle": "fy2027",
+  "cycleLabel": "Fiscal year 2027 (July 1, 2026 to June 30, 2027)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2027-proposed",
+      "title": "City of Charleston Municipal Budget, July 1, 2026 - June 30, 2027: Mayor's proposed budget (Presented March 2, 2026)",
+      "publisher": "City of Charleston, West Virginia (Finance Department)",
+      "url": "https://www.charlestonwv.gov/sites/default/files/documents/2026-06/FY%202027%20City%20of%20Charleston%20Municipal%20Budget.pdf",
+      "format": "pdf",
+      "sha256": "7e4844994cda4d5379fe5f1fcfc770a0f5655dd1fd90c5f968a4df5857ab58ea",
+      "bytes": 2290045,
+      "retrieved": "2026-12-14",
+      "pages": 152,
+      "sourceId": "budgets-5414600-fy2027-proposed"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2026-03-02",
+      "label": "The Mayor presents the FY 2027 budget to City Council on March 2, 2026",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2027-proposed",
+        "page": 1,
+        "pageLabel": "cover",
+        "table": "Cover",
+        "row": null,
+        "column": null,
+        "quote": "Presented March 2, 2026"
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2026-07-01",
+      "label": "Fiscal year 2027 begins on July 1, 2026",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2027-proposed",
+        "page": 1,
+        "pageLabel": "cover",
+        "table": "Cover",
+        "row": null,
+        "column": null,
+        "quote": "July 1, 2026"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Mayor's proposed budget (presented to City Council March 2, 2026)",
+      "role": "budget_year",
+      "columnLabel": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund expenditures as the budget book's General Fund Expenditure Summary totals them (TOTAL EXPENDITURES): every department, including transfers to other funds, contributions to other governments and agencies, retiree health care, debt service and capital outlay. The Coal Severance, Employee Healthcare Reserve, Coliseum and Convention Center and Parking System funds the book also presents are not included",
+          "value": {
+            "amount": 113629000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 8,
+              "pageLabel": "printed page 7",
+              "table": "General Fund Expenditure Summary",
+              "row": "TOTAL EXPENDITURES",
+              "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund revenue as the General Fund Revenue Summary totals it (Total Revenue): taxes, fees and permits, transfers in from other funds, and reimbursements. The budgeted use of fund balance, which the book adds to Total Revenue to make Total Available, is not included",
+          "value": {
+            "amount": 110629000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 5,
+              "pageLabel": "printed page 4",
+              "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+              "row": "Total Revenue",
+              "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "general-fund-employees",
+          "basis": "General Fund employees as the General Fund Expenditure Summary counts them (Total Employees): elected officials (the Mayor, City Council and other elected offices) and regular full-time employees, whole positions",
+          "value": {
+            "amount": 762,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 6,
+              "pageLabel": "printed page 5",
+              "table": "General Fund Expenditure Summary (employees)",
+              "row": "Total Employees",
+              "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-category",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "General Fund Expenditure Summary",
+          "total": {
+            "amount": 113629000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 8,
+              "pageLabel": "printed page 7",
+              "table": "General Fund Expenditure Summary",
+              "row": "TOTAL EXPENDITURES",
+              "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "personal-services",
+              "name": "Personal Services",
+              "original": "TOTAL PERSONAL SERVICES",
+              "amount": 73017413,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 6,
+                "pageLabel": "printed page 5",
+                "table": "General Fund Expenditure Summary",
+                "row": "TOTAL PERSONAL SERVICES",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "contractual-services",
+              "name": "Contractual Services",
+              "original": "TOTAL CONTRACTUAL",
+              "amount": 13637107,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 7,
+                "pageLabel": "printed page 6",
+                "table": "General Fund Expenditure Summary",
+                "row": "TOTAL CONTRACTUAL",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "commodities",
+              "name": "Commodities",
+              "original": "TOTAL COMMODITIES",
+              "amount": 5762970,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 8,
+                "pageLabel": "printed page 7",
+                "table": "General Fund Expenditure Summary",
+                "row": "TOTAL COMMODITIES",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital Outlay",
+              "original": "TOTAL CAPITAL OUTLAY",
+              "amount": 7943235,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 8,
+                "pageLabel": "printed page 7",
+                "table": "General Fund Expenditure Summary",
+                "row": "TOTAL CAPITAL OUTLAY",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "contributions-and-other",
+              "name": "Contributions and Other",
+              "original": "TOTAL CONTRIBUTIONS & OTH.",
+              "amount": 13268275,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 8,
+                "pageLabel": "printed page 7",
+                "table": "General Fund Expenditure Summary",
+                "row": "TOTAL CONTRIBUTIONS & OTH.",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "General Fund Expenditure Summary by Department",
+          "total": {
+            "amount": 113629000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 10,
+              "pageLabel": "printed page 9",
+              "table": "General Fund Expenditure Summary by Department",
+              "row": "TOTAL EXPENDITURES",
+              "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Mayor's Office",
+              "amount": 755904,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Mayor's Office",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "care-office",
+              "name": "CARE Office",
+              "original": "CARE Office",
+              "amount": 393877,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "CARE Office",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 522509,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "City Council",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 2318666,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "City Manager",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "city-treasurer",
+              "name": "City Treasurer",
+              "original": "City Treasurer",
+              "amount": 221594,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "City Treasurer",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "city-collector",
+              "name": "City Collector",
+              "original": "City Collector",
+              "amount": 1448839,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "City Collector",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 223799,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "City Clerk",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 566887,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Municipal Court",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 1573065,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Legal",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "accounting",
+              "name": "Accounting",
+              "original": "Accounting",
+              "amount": 578807,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Accounting",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "engineering",
+              "name": "Engineering",
+              "original": "Engineering",
+              "amount": 807479,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Engineering",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "engineering-stormwater",
+              "name": "Engineering - Stormwater",
+              "original": "Engineering - Stormwater",
+              "amount": 204667,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Engineering - Stormwater",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "moecd",
+              "name": "Moecd",
+              "original": "MOECD",
+              "amount": 632911,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "MOECD",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 722288,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Human Resources",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "main-street",
+              "name": "Main Street",
+              "original": "Main Street",
+              "amount": 75000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Main Street",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 82950,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Debt Service",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 2351235,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Development Services",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "mailroom",
+              "name": "Mailroom",
+              "original": "Mailroom",
+              "amount": 245293,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Mailroom",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "capitol-market",
+              "name": "Capitol Market",
+              "original": "Capitol Market",
+              "amount": 30000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Capitol Market",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "intergovenmental-council",
+              "name": "Intergovenmental Council",
+              "original": "Intergovenmental Council",
+              "amount": 20000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Intergovenmental Council",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "elections",
+              "name": "Elections",
+              "original": "Elections",
+              "amount": 80000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Elections",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "information-systems",
+              "name": "Information Systems",
+              "original": "Information Systems",
+              "amount": 2099360,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Information Systems",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 1448545,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "General Services",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "retiree-health",
+              "name": "Retiree Health",
+              "original": "Retiree Health",
+              "amount": 4000000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Retiree Health",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "constituent-services",
+              "name": "Constituent Services",
+              "original": "Constituent Services",
+              "amount": 482752,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Constituent Services",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "transfers-to-other-funds",
+              "name": "Transfers to Other Funds",
+              "original": "Transfers to Other Funds",
+              "amount": 4375000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Transfers to Other Funds",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "morris-street-building",
+              "name": "Morris Street Building",
+              "original": "Morris Street Building",
+              "amount": 469822,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Morris Street Building",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "wellness-clinic",
+              "name": "Wellness Clinic",
+              "original": "Wellness Clinic",
+              "amount": 1079463,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Wellness Clinic",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 452201,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Public Works",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "public-grounds",
+              "name": "Public Grounds",
+              "original": "Public Grounds",
+              "amount": 1897431,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Public Grounds",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "carriage-trail",
+              "name": "Carriage Trail",
+              "original": "Carriage Trail",
+              "amount": 80398,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Carriage Trail",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "contingency",
+              "name": "Contingency",
+              "original": "Contingency",
+              "amount": 541151,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Contingency",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "police-uniform",
+              "name": "Police - Uniform",
+              "original": "Police - Uniform",
+              "amount": 24369856,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Police - Uniform",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "police-civilian",
+              "name": "Police - Civilian",
+              "original": "Police - Civilian",
+              "amount": 1716743,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Police - Civilian",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "fire-uniform",
+              "name": "Fire - Uniform",
+              "original": "Fire - Uniform",
+              "amount": 23986112,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Fire - Uniform",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "fire-civilian",
+              "name": "Fire- Civilian",
+              "original": "Fire- Civilian",
+              "amount": 206099,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Fire- Civilian",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "traffic-engineering",
+              "name": "Traffic Engineering",
+              "original": "Traffic Engineering",
+              "amount": 1845265,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Traffic Engineering",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "emergency-management",
+              "name": "Emergency Management",
+              "original": "Emergency Management",
+              "amount": 150973,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Emergency Management",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "street-department",
+              "name": "Street Department",
+              "original": "Street Department",
+              "amount": 5476375,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Street Department",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "equipment-maintenance",
+              "name": "Equipment Maintenance",
+              "original": "Equipment Maintenance",
+              "amount": 4021188,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Equipment Maintenance",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "refuse-and-recycling",
+              "name": "Refuse and Recycling",
+              "original": "Refuse & Recycling",
+              "amount": 4316236,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 9,
+                "pageLabel": "printed page 8",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Refuse & Recycling",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "health-department",
+              "name": "Health Department",
+              "original": "Health Department",
+              "amount": 100000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Health Department",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "parks-and-rec",
+              "name": "Parks and Rec",
+              "original": "Parks & Rec",
+              "amount": 3373469,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Parks & Rec",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "cvb",
+              "name": "Cvb",
+              "original": "CVB",
+              "amount": 1600000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "CVB",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "fairs-and-festivals",
+              "name": "Fairs and Festivals",
+              "original": "Fairs & Festivals",
+              "amount": 335000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Fairs & Festivals",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "arts-contributions",
+              "name": "Arts Contributions",
+              "original": "Arts Contributions",
+              "amount": 85000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Arts Contributions",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "public-art",
+              "name": "Public Art",
+              "original": "Public Art",
+              "amount": 212925,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Public Art",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "cccc-contributions",
+              "name": "CCCC Contributions",
+              "original": "CCCC Contributions",
+              "amount": 500000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "CCCC Contributions",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "charleston-area-alliance",
+              "name": "Charleston Area Alliance",
+              "original": "Charleston Area Alliance",
+              "amount": 100000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Charleston Area Alliance",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 1032174,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Library",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "applachian-power-park",
+              "name": "Applachian Power Park",
+              "original": "Applachian Power Park",
+              "amount": 274600,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Applachian Power Park",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "spring-hill-cemetery",
+              "name": "Spring Hill Cemetery",
+              "original": "Spring Hill Cemetery",
+              "amount": 1201857,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Spring Hill Cemetery",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "capital-general-government",
+              "name": "Capital - General Government",
+              "original": "Capital - General Government",
+              "amount": 694575,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Capital - General Government",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "capital-public-safety",
+              "name": "Capital - Public Safety",
+              "original": "Capital - Public Safety",
+              "amount": 4448660,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Capital - Public Safety",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "capital-streets",
+              "name": "Capital - Streets",
+              "original": "Capital - Streets",
+              "amount": 1797000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Capital - Streets",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "capital-health-and-sanitation",
+              "name": "Capital - Health and Sanitation",
+              "original": "Capital - Health & Sanitation",
+              "amount": 720000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Capital - Health & Sanitation",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "captial-parks-and-rec",
+              "name": "Captial - Parks and Rec",
+              "original": "Captial - Parks & Rec",
+              "amount": 250500,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Captial - Parks & Rec",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "capital-social-services",
+              "name": "Capital - Social Services",
+              "original": "Capital - Social Services",
+              "amount": 32500,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 10,
+                "pageLabel": "printed page 9",
+                "table": "General Fund Expenditure Summary by Department",
+                "row": "Capital - Social Services",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary by Department: Proposed FY 2027"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Revenue Summary)",
+          "total": {
+            "amount": 110629000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 5,
+              "pageLabel": "printed page 4",
+              "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+              "row": "Total Revenue",
+              "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 18700000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Property Taxes",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "gas-and-oil-severance-tax",
+              "name": "Gas and Oil Severance Tax",
+              "original": "Gas & Oil Severance Tax",
+              "amount": 175000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Gas & Oil Severance Tax",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "utility-tax",
+              "name": "Utility Tax",
+              "original": "Utility Tax",
+              "amount": 3200000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Utility Tax",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "business-and-occupation-tax",
+              "name": "Business and Occupation Tax",
+              "original": "Business & Occupation Tax",
+              "amount": 53660000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Business & Occupation Tax",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "consumer-sales-tax-liquor",
+              "name": "Consumer Sales Tax - Liquor",
+              "original": "Consumer Sales Tax - Liquor",
+              "amount": 1000000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Consumer Sales Tax - Liquor",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "animal-control",
+              "name": "Animal Control",
+              "original": "Animal Control",
+              "amount": 5000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Animal Control",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "hotel-occupancy-tax",
+              "name": "Hotel Occupancy Tax",
+              "original": "Hotel Occupancy Tax",
+              "amount": 3200000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Hotel Occupancy Tax",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "amusement-tax",
+              "name": "Amusement Tax",
+              "original": "Amusement Tax",
+              "amount": 250000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Amusement Tax",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "property-citations",
+              "name": "Property Citations",
+              "original": "Property Citations",
+              "amount": 2000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Property Citations",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "licenses",
+              "name": "Licenses",
+              "original": "Licenses",
+              "amount": 90000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Licenses",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "building-permits",
+              "name": "Building Permits",
+              "original": "Building Permits",
+              "amount": 450000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Building Permits",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "miscellaneous-permits",
+              "name": "Miscellaneous Permits",
+              "original": "Miscellaneous Permits",
+              "amount": 50000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Miscellaneous Permits",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 450000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Franchise Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "inspection-fees",
+              "name": "Inspection Fees",
+              "original": "Inspection Fees",
+              "amount": 87000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Inspection Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "irp-fees",
+              "name": "IRP Fees",
+              "original": "IRP Fees",
+              "amount": 725000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "IRP Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "liquor-and-wine-licenses",
+              "name": "Liquor and Wine Licenses",
+              "original": "Liquor & Wine Licenses",
+              "amount": 45000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Liquor & Wine Licenses",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "cemetery-revenues",
+              "name": "Cemetery Revenues",
+              "original": "Cemetery Revenues",
+              "amount": 175000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Cemetery Revenues",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "dog-fees",
+              "name": "Dog Fees",
+              "original": "Dog Fees",
+              "amount": 100,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Dog Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 50000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Parks & Recreation",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "city-service-fee",
+              "name": "City Service Fee",
+              "original": "City Service Fee",
+              "amount": 7100000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "City Service Fee",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "rents-concessions-leases",
+              "name": "Rents, Concessions, Leases",
+              "original": "Rents, Concessions, Leases",
+              "amount": 425000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Rents, Concessions, Leases",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "jail-fees",
+              "name": "Jail Fees",
+              "original": "Jail Fees",
+              "amount": 2500,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Jail Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "fire-protection-fees",
+              "name": "Fire Protection Fees",
+              "original": "Fire Protection Fees",
+              "amount": 1975000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Fire Protection Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "zoning-enforcement-fees",
+              "name": "Zoning Enforcement Fees",
+              "original": "Zoning Enforcement Fees",
+              "amount": 10000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Zoning Enforcement Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "street-closure-fees",
+              "name": "Street Closure Fees",
+              "original": "Street Closure Fees",
+              "amount": 6000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Street Closure Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "processing-fees",
+              "name": "Processing Fees",
+              "original": "Processing Fees",
+              "amount": 650,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Processing Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "ambulance-levy",
+              "name": "Ambulance Levy",
+              "original": "Ambulance Levy",
+              "amount": 3450000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Ambulance Levy",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "ambulance-fees",
+              "name": "Ambulance Fees",
+              "original": "Ambulance Fees",
+              "amount": 3500000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Ambulance Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "contributions-from-others",
+              "name": "Contributions from Others",
+              "original": "Contributions from Others",
+              "amount": 125000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Contributions from Others",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "pilot",
+              "name": "Pilot",
+              "original": "PILOT",
+              "amount": 90000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "PILOT",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "gaming-revenue",
+              "name": "Gaming Revenue",
+              "original": "Gaming Revenue",
+              "amount": 210000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Gaming Revenue",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 500000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Interest",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "sale-of-fixed-assets",
+              "name": "Sale of Fixed Assets",
+              "original": "Sale of Fixed Assets",
+              "amount": 175000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Sale of Fixed Assets",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "insurance-claims",
+              "name": "Insurance Claims",
+              "original": "Insurance Claims",
+              "amount": 50000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Insurance Claims",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "election-filing-fees",
+              "name": "Election Filing Fees",
+              "original": "Election Filing Fees",
+              "amount": 250,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Election Filing Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "recycling-revenue",
+              "name": "Recycling Revenue",
+              "original": "Recycling Revenue",
+              "amount": 20000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Recycling Revenue",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "video-lottery",
+              "name": "Video Lottery",
+              "original": "Video Lottery",
+              "amount": 180000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Video Lottery",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "miscellaneous-revenue",
+              "name": "Miscellaneous Revenue",
+              "original": "Miscellaneous Revenue",
+              "amount": 200500,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 4,
+                "pageLabel": "printed page 3",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Miscellaneous Revenue",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "landfill-incinerator-fees",
+              "name": "Landfill/Incinerator Fees",
+              "original": "Landfill/Incinerator Fees",
+              "amount": 2050000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Landfill/Incinerator Fees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "municipal-court-fund",
+              "name": "Municipal Court Fund",
+              "original": "Municipal Court Fund",
+              "amount": 250000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Municipal Court Fund",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "uniform-pension-reserve",
+              "name": "Uniform Pension Reserve",
+              "original": "Uniform Pension Reserve",
+              "amount": 7100000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Uniform Pension Reserve",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "american-rescue-plan",
+              "name": "American Rescue Plan",
+              "original": "American Rescue Plan",
+              "amount": 75000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "American Rescue Plan",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "charges-to-other-funds",
+              "name": "Charges to Other Funds",
+              "original": "Charges to Other Funds",
+              "amount": 420000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Charges to Other Funds",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            },
+            {
+              "key": "other-reimbursements",
+              "name": "Other Reimbursements",
+              "original": "Other Reimbursements",
+              "amount": 400000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 5,
+                "pageLabel": "printed page 4",
+                "table": "Budgeted revenue estimate (General Fund Revenue Summary)",
+                "row": "Other Reimbursements",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Revenue Summary: Estimated FY 2027"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund-employees",
+          "precision": 0.01,
+          "title": "General Fund Expenditure Summary (employees)",
+          "total": {
+            "amount": 762,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 6,
+              "pageLabel": "printed page 5",
+              "table": "General Fund Expenditure Summary (employees)",
+              "row": "Total Employees",
+              "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 6,
+                "pageLabel": "printed page 5",
+                "table": "General Fund Expenditure Summary (employees)",
+                "row": "Elected Officials",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027"
+              }
+            },
+            {
+              "key": "regular-employees",
+              "name": "Regular Employees",
+              "original": "Regular Employees",
+              "amount": 733,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 6,
+                "pageLabel": "printed page 5",
+                "table": "General Fund Expenditure Summary (employees)",
+                "row": "Regular Employees",
+                "column": "Municipal Budget FY 2027, Presented March 2, 2026: General Fund Expenditure Summary: Proposed FY 2027"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The book posted on the City's site for FY 2027 is the edition the Mayor presented to City Council on March 2, 2026 (its cover reads \"Presented March 2, 2026\"), recorded as the proposal. No edition as approved by City Council is posted, so FY 2027 has no adopted figures.",
+        "The General Fund Revenue Summary heads the budget year \"Estimated FY 2027\": the proposal's budgeted revenue estimate."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2027-proposed-spending-by-category",
+      "description": "fy2027-proposed: the 5 lines of \"General Fund Expenditure Summary\" add up to its stated total of 113,629,000 (within the book's rounding, 3)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-spending-by-category",
+      "description": "fy2027-proposed: the total of \"General Fund Expenditure Summary\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-spending-by-department",
+      "description": "fy2027-proposed: the 58 lines of \"General Fund Expenditure Summary by Department\" add up to its stated total of 113,629,000 (within the book's rounding, 29.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-spending-by-department",
+      "description": "fy2027-proposed: the total of \"General Fund Expenditure Summary by Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-revenue-by-source",
+      "description": "fy2027-proposed: the 44 lines of \"Budgeted revenue estimate (General Fund Revenue Summary)\" add up to its stated total of 110,629,000 (within the book's rounding, 22.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-revenue-by-source",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (General Fund Revenue Summary)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-positions",
+      "description": "fy2027-proposed: the 2 lines of \"General Fund Expenditure Summary (employees)\" add up to its stated total of 762 (within the book's rounding, 0.02)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-positions",
+      "description": "fy2027-proposed: the total of \"General Fund Expenditure Summary (employees)\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "City Council's approval of the FY 2027 budget is not recorded: the City's site does not post the approved edition, Council's journals since 2019 are on a host (charlestonwv.civicclerk.com) whose robots.txt disallows Claude's agents, and the State Auditor's site (www.wvsao.gov), where approved municipal budgets are filed, reset the connection."
+  ]
+}
