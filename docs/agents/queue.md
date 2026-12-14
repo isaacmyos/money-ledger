@@ -61,8 +61,8 @@ reason (robots.txt, terms, a bot block, no usable route, a declined build, or he
 | 54 | West Virginia | done | pdf/web | todo | pdf/web (blocked) |
 | 55 | Wisconsin | done | pdf/web | todo | MR (blocked) |
 | 56 | Wyoming | done | pdf/web | todo | MR (blocked) |
-| 0137000 | Huntsville | todo | pdf/web (blocked) | todo | — |
-| 0203000 | Anchorage | todo | pdf/web (blocked) | todo | — |
+| 0137000 | Huntsville | todo | pdf/web (blocked) | todo | — (blocked) |
+| 0203000 | Anchorage | todo | pdf/web (blocked) | done | MR |
 | 0446000 | Mesa | done | MR | done | MR |
 | 0455000 | Phoenix | done | pdf/web | done | MR |
 | 0477000 | Tucson | done | — (blocked) | todo | — (blocked) |
@@ -96,8 +96,8 @@ reason (robots.txt, terms, a bot block, no usable route, a declined build, or he
 | 3006550 | Billings | done | pdf/web | todo | — (blocked) |
 | 3137000 | Omaha | todo | — (blocked) | todo | — (blocked) |
 | 3240000 | Las Vegas | done | MR | done | MR |
-| 3345140 | Manchester | todo | pdf/web (blocked) | todo | pdf/web |
-| 3451000 | Newark | todo | — (blocked) | todo | — |
+| 3345140 | Manchester | todo | pdf/web (blocked) | done | pdf/web |
+| 3451000 | Newark | todo | — (blocked) | todo | — (blocked) |
 | 3502000 | Albuquerque | done | pdf/web | todo | MR (blocked) |
 | 3651000 | New York City | done | MR | todo | MR (blocked) |
 | 3712000 | Charlotte | done | MR | todo | — (blocked) |

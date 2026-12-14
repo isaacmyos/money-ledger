@@ -13,7 +13,9 @@
       "years": "FY2009-FY2027 (FY2027 data through 2026-08-31 per the earlier verified pass; FY2009-FY2026 downloads)",
       "update_frequency": "monthly (current-year file)",
       "notes": "Individual payment level. Workspace gets HTTP 403 on all nh.gov, business.nh.gov, das.nh.gov and data.nh.gov hosts; gc.nh.gov times out. Facts here come from the verified data/transparency/33.json record. Builder needs a browser to fetch the zips. Some vendor names redacted by law.",
-      "ids": ["https://www.nh.gov/transparentnh/where-the-money-goes/fiscal-yr-downloads.htm"]
+      "ids": ["https://www.nh.gov/transparentnh/where-the-money-goes/fiscal-yr-downloads.htm"],
+      "blocked": true,
+      "blockedReason": "www.nh.gov and business.nh.gov answer the workspace with an Access Denied 403 (checked December 14, 2026)."
     },
     "budget_enacted": {
       "exists": "yes",
@@ -24,7 +26,9 @@
       "years": "FY2026-2027 biennium (earlier biennia on the same LBA pages)",
       "update_frequency": "biennial",
       "notes": "gc.nh.gov timed out from the workspace. Excel versions exist per the earlier verified pass. Also on the TransparentNH site (blocked).",
-      "ids": []
+      "ids": [],
+      "blocked": true,
+      "blockedReason": "gc.nh.gov accepts the connection but never completes the secure handshake for requests from the workspace (checked December 14, 2026); www.gencourt.state.nh.us redirects there."
     },
     "budget_proposed": {
       "exists": "yes",
