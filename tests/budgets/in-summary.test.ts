@@ -12,6 +12,12 @@ import {
   plainText,
   readAgencySummary,
 } from "../../pipeline/budgets/in/summary.ts";
+import {
+  millions,
+  readSurplusRevenues,
+  withoutFootnote,
+} from "../../pipeline/budgets/in/surplus.ts";
+import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 
 const row = (label: string, figures: string[]) =>
   `                General Fund`.replace("General Fund", label).padEnd(56) +
@@ -204,5 +210,97 @@ describe("Indiana Agency Summary reader", () => {
   it("takes the stage from the edition", () => {
     expect(editionStage("As Submitted")).toBe("proposed");
     expect(editionStage("As Passed")).toBe("adopted");
+  });
+});
+
+// The General Fund Surplus Statement's revenue block (pipeline/budgets/in/surplus.ts) and the
+// aliases that read its "Estimated" columns by edition (pipeline/budgets/in/aliases.ts).
+const SURPLUS = [
+  "                                         Governor's Recommended Budget",
+  "                                       GENERAL FUND SURPLUS STATEMENT",
+  "                                             (Millions of Dollars)",
+  "",
+  "                                                           Actual      Estimated     Estimated Estimated",
+  "                                                          FY 2024       FY 2025       FY 2026   FY 2027",
+  "Beginning Balance                                         2,926.2       2,551.3      2,531.2     2,971.5",
+  "",
+  "Current Year Revenues",
+  "     Forecasted Revenue                                  21,484.6      22,460.5     23,192.4 23,263.8",
+  "     Governor's Recommended Tax Cuts and Credits1             -             -         (265.9)  (436.2)",
+  "                                        2",
+  "     Ongoing Revenue Impacts from Recommended Budget 2        -             -            1.7      1.7",
+  "     Ongoing Revenue Impacts from HEA 1001-20252              -             -          390.3    400.9",
+  "",
+  "Total Current Year Revenues                              21,484.6      22,460.5     23,318.5    23,229.0",
+  "      Growth Rate                                            1.5%          4.3%         2.1%       -0.4%",
+].join("\n");
+
+describe("Indiana General Fund Surplus Statement", () => {
+  it("reads the revenue block's rows and total, column headers stacked", () => {
+    const r = readSurplusRevenues(SURPLUS);
+    expect(r.columns).toEqual([
+      "Actual FY 2024",
+      "Estimated FY 2025",
+      "Estimated FY 2026",
+      "Estimated FY 2027",
+    ]);
+    expect(r.rows.map((x) => x.label)).toEqual([
+      "Forecasted Revenue",
+      "Governor's Recommended Tax Cuts and Credits",
+      "Ongoing Revenue Impacts from Recommended Budget",
+      "Ongoing Revenue Impacts from HEA 1001-2025",
+    ]);
+    expect(r.rows[1]?.printed).toBe("Governor's Recommended Tax Cuts and Credits1");
+    expect(r.rows.map((x) => millions(x.figures[2] as string))).toEqual([
+      23_192_400_000, -265_900_000, 1_700_000, 390_300_000,
+    ]);
+    expect(millions(r.total.figures[3] as string)).toBe(23_229_000_000);
+  });
+
+  it("drops footnote marks, and only footnote marks", () => {
+    expect(withoutFootnote("Miscellaneous Unforecasted Revenue1")).toBe(
+      "Miscellaneous Unforecasted Revenue",
+    );
+    expect(withoutFootnote("2025 Regular Session Outside Acts3")).toBe(
+      "2025 Regular Session Outside Acts",
+    );
+    expect(withoutFootnote("Ongoing Revenue Impacts from HEA 1001-2023")).toBe(
+      "Ongoing Revenue Impacts from HEA 1001-2023",
+    );
+    expect(withoutFootnote("Surplus Lottery Revenue per IC 4-30-17-3")).toBe(
+      "Surplus Lottery Revenue per IC 4-30-17-3",
+    );
+  });
+
+  it("refuses a row with a missing figure and a block with no total", () => {
+    expect(() => readSurplusRevenues(SURPLUS.replace("23,192.4 23,263.8", "23,192.4"))).toThrow(
+      /does not end in 4 figures/,
+    );
+    expect(() => readSurplusRevenues(SURPLUS.replace("Total Current Year", "Total"))).toThrow(
+      /does not end in 4 figures|no "Total Current Year Revenues"/,
+    );
+  });
+
+  it("reads the statement's Estimated columns by the edition named with them", () => {
+    expect(
+      aliasStage(
+        "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2026",
+      ),
+    ).toBe("proposed");
+    expect(
+      aliasStage(
+        "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2026",
+      ),
+    ).toBe("adopted");
+    // Without the edition, or with another column, the header stays refused.
+    expect(aliasStage("General Fund Surplus Statement, Estimated FY 2026")).toBeNull();
+    expect(
+      aliasStage(
+        "List of Appropriations, As Passed: General Fund Surplus Statement, Actual FY 2024",
+      ),
+    ).toBeNull();
+    expect(
+      aliasStage("Governor's budget report, As Submitted: Revenue Forecast, Estimated FY 2026"),
+    ).toBeNull();
   });
 });

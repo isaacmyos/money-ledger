@@ -54,6 +54,18 @@
       "retrieved": "2026-12-12",
       "pages": 20,
       "sourceId": "budgets-18-sba-list-of-appropriations-introduction-2025"
+    },
+    {
+      "id": "sba-general-fund-surplus-statement-as-submitted-2025",
+      "title": "State of Indiana Budget Report for the Biennium July 1, 2025 to June 30, 2027: General Fund Surplus Statement (As Submitted, the Governor's Recommended Budget)",
+      "publisher": "Indiana State Budget Agency",
+      "url": "https://www.in.gov/dA/8c067df0ce/AS_2025_Surplus-Statement_FY26-27.pdf?language_id=1",
+      "format": "pdf",
+      "sha256": "34afd55076e43151df4d439f52f91730ce7b84903ef1eae927c3885139131eab",
+      "bytes": 733316,
+      "retrieved": "2026-12-14",
+      "pages": 1,
+      "sourceId": "budgets-18-sba-general-fund-surplus-statement-as-submitted-2025"
     }
   ],
   "events": [
@@ -128,6 +140,23 @@
               "table": "Agency Summary: General Fund by agency",
               "row": "GRAND TOTALS: General Fund",
               "column": "Recommended Budget FY26"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "in-sba-surplus-current-year-revenues",
+          "basis": "Budgeted revenue estimate: the General Fund's current-year revenue on which the Governor's recommended budget is built, as SBA's General Fund Surplus Statement prints it (\"Total Current Year Revenues\", in millions to one decimal): the official revenue forecast plus the hospital and quality assessment fees, unforecasted revenue and the revenue effects of the Governor's recommendations. The beginning balance, reversions and transfers from reserves are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 23320500000,
+            "receipt": {
+              "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+              "page": 1,
+              "pageLabel": "the statement's one page",
+              "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+              "row": "Total Current Year Revenues",
+              "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2026"
             }
           }
         }
@@ -3880,12 +3909,105 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "in-sba-surplus-current-year-revenues",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+          "total": {
+            "amount": 23320500000,
+            "receipt": {
+              "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+              "page": 1,
+              "pageLabel": "the statement's one page",
+              "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+              "row": "Total Current Year Revenues",
+              "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2026"
+            }
+          },
+          "lines": [
+            {
+              "key": "forecasted-revenue",
+              "name": "Forecasted Revenue",
+              "original": "Forecasted Revenue",
+              "amount": 23192400000,
+              "receipt": {
+                "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+                "page": 1,
+                "pageLabel": "the statement's one page",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Forecasted Revenue",
+                "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2026"
+              }
+            },
+            {
+              "key": "governors-recommended-tax-cuts-and-credits",
+              "name": "Governor's Recommended Tax Cuts and Credits",
+              "original": "Governor's Recommended Tax Cuts and Credits1",
+              "amount": -265900000,
+              "receipt": {
+                "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+                "page": 1,
+                "pageLabel": "the statement's one page",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Governor's Recommended Tax Cuts and Credits1",
+                "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2026"
+              }
+            },
+            {
+              "key": "hospital-assessment-fees-haf",
+              "name": "Hospital Assessment Fees (HAF)",
+              "original": "Hospital Assessment Fees (HAF)",
+              "amount": 301500000,
+              "receipt": {
+                "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+                "page": 1,
+                "pageLabel": "the statement's one page",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Hospital Assessment Fees (HAF)",
+                "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2026"
+              }
+            },
+            {
+              "key": "quality-assessment-fees-qaf",
+              "name": "Quality Assessment Fees (QAF)",
+              "original": "Quality Assessment Fees (QAF)",
+              "amount": 43400000,
+              "receipt": {
+                "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+                "page": 1,
+                "pageLabel": "the statement's one page",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Quality Assessment Fees (QAF)",
+                "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2026"
+              }
+            },
+            {
+              "key": "miscellaneous-unforecasted-revenue",
+              "name": "Miscellaneous Unforecasted Revenue",
+              "original": "Miscellaneous Unforecasted Revenue2",
+              "amount": 49100000,
+              "receipt": {
+                "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+                "page": 1,
+                "pageLabel": "the statement's one page",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Miscellaneous Unforecasted Revenue2",
+                "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2026"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "Read from the Agency Summary of the Governor's budget report as submitted to the State Budget Committee (SBA's As Submitted budget): the Governor's recommended budget for the fiscal year, not the agencies' own submitted requests printed beside it.",
         "An agency's all-funds figure is its printed total row, or, where it has one fund type (or its other fund rows print 0), its one fund row.",
-        "Not recorded: revenue (the act appropriates but does not adopt revenue, and SBA prints the General Fund revenue as \"Forecasted\") and positions (no count of budgeted positions or FTE is printed)."
+        "Revenue is the budgeted revenue estimate of the General Fund in SBA's General Fund Surplus Statement of the Governor's recommended budget (the statement heads the year \"Estimated\"): the revenue forecast the budget is built on, with the fees, unforecasted revenue and law changes the statement adds. It is a plan, not what was collected.",
+        "Not recorded: positions (no count of budgeted positions or FTE is printed)."
       ]
     },
     {
@@ -3927,6 +4049,23 @@
               "table": "Agency Summary: General Fund by agency",
               "row": "GRAND TOTALS: General Fund",
               "column": "Passed Budget FY26"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "in-sba-surplus-current-year-revenues",
+          "basis": "Budgeted revenue estimate: the General Fund's current-year revenue on which the budget as passed is built, as SBA's General Fund Surplus Statement prints it (\"Total Current Year Revenues\", in millions to one decimal): the official revenue forecast plus the hospital and quality assessment fees, unforecasted revenue and the revenue effects of the budget bill and other acts of the session. The beginning balance, reversions and transfers from reserves are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 22992900000,
+            "receipt": {
+              "doc": "sba-list-of-appropriations-introduction-2025",
+              "page": 13,
+              "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+              "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+              "row": "Total Current Year Revenues",
+              "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2026"
             }
           }
         }
@@ -6923,12 +7062,119 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "in-sba-surplus-current-year-revenues",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+          "total": {
+            "amount": 22992900000,
+            "receipt": {
+              "doc": "sba-list-of-appropriations-introduction-2025",
+              "page": 13,
+              "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+              "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+              "row": "Total Current Year Revenues",
+              "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2026"
+            }
+          },
+          "lines": [
+            {
+              "key": "forecasted-revenue",
+              "name": "Forecasted Revenue",
+              "original": "Forecasted Revenue",
+              "amount": 22228400000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Forecasted Revenue",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2026"
+              }
+            },
+            {
+              "key": "hospital-assessment-fees-haf",
+              "name": "Hospital Assessment Fees (HAF)",
+              "original": "Hospital Assessment Fees (HAF)",
+              "amount": 306500000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Hospital Assessment Fees (HAF)",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2026"
+              }
+            },
+            {
+              "key": "quality-assessment-fees-qaf",
+              "name": "Quality Assessment Fees (QAF)",
+              "original": "Quality Assessment Fees (QAF)",
+              "amount": 43400000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Quality Assessment Fees (QAF)",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2026"
+              }
+            },
+            {
+              "key": "miscellaneous-unforecasted-revenue",
+              "name": "Miscellaneous Unforecasted Revenue",
+              "original": "Miscellaneous Unforecasted Revenue1",
+              "amount": 48600000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Miscellaneous Unforecasted Revenue1",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2026"
+              }
+            },
+            {
+              "key": "ongoing-revenue-impacts-from-hea-1001-2025",
+              "name": "Ongoing Revenue Impacts from HEA 1001-2025",
+              "original": "Ongoing Revenue Impacts from HEA 1001-20252",
+              "amount": 390300000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Ongoing Revenue Impacts from HEA 1001-20252",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2026"
+              }
+            },
+            {
+              "key": "2025-regular-session-outside-acts",
+              "name": "2025 Regular Session Outside Acts",
+              "original": "2025 Regular Session Outside Acts3",
+              "amount": -24300000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "2025 Regular Session Outside Acts3",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2026"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "Read from the Agency Summary of SBA's list of appropriations made by the General Assembly (SBA's As Passed budget), the fiscal year's Passed Budget column.",
         "An agency's all-funds figure is its printed total row, or, where it has one fund type (or its other fund rows print 0), its one fund row.",
-        "Not recorded: revenue (the act appropriates but does not adopt revenue, and SBA prints the General Fund revenue as \"Forecasted\") and positions (no count of budgeted positions or FTE is printed)."
+        "Revenue is the budgeted revenue estimate of the General Fund in SBA's General Fund Surplus Statement of the budget as passed (the statement heads the year \"Estimated\"): the revenue forecast the budget is built on, with the fees, unforecasted revenue and law changes the statement adds. It is a plan, not what was collected.",
+        "Not recorded: positions (no count of budgeted positions or FTE is printed)."
       ]
     },
     {
@@ -6970,6 +7216,23 @@
               "table": "Agency Summary: General Fund by agency",
               "row": "GRAND TOTALS: General Fund",
               "column": "Recommended Budget FY27"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "in-sba-surplus-current-year-revenues",
+          "basis": "Budgeted revenue estimate: the General Fund's current-year revenue on which the Governor's recommended budget is built, as SBA's General Fund Surplus Statement prints it (\"Total Current Year Revenues\", in millions to one decimal): the official revenue forecast plus the hospital and quality assessment fees, unforecasted revenue and the revenue effects of the Governor's recommendations. The beginning balance, reversions and transfers from reserves are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 23227400000,
+            "receipt": {
+              "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+              "page": 1,
+              "pageLabel": "the statement's one page",
+              "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+              "row": "Total Current Year Revenues",
+              "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2027"
             }
           }
         }
@@ -10722,12 +10985,105 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "in-sba-surplus-current-year-revenues",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+          "total": {
+            "amount": 23227400000,
+            "receipt": {
+              "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+              "page": 1,
+              "pageLabel": "the statement's one page",
+              "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+              "row": "Total Current Year Revenues",
+              "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "forecasted-revenue",
+              "name": "Forecasted Revenue",
+              "original": "Forecasted Revenue",
+              "amount": 23263800000,
+              "receipt": {
+                "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+                "page": 1,
+                "pageLabel": "the statement's one page",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Forecasted Revenue",
+                "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2027"
+              }
+            },
+            {
+              "key": "governors-recommended-tax-cuts-and-credits",
+              "name": "Governor's Recommended Tax Cuts and Credits",
+              "original": "Governor's Recommended Tax Cuts and Credits1",
+              "amount": -436200000,
+              "receipt": {
+                "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+                "page": 1,
+                "pageLabel": "the statement's one page",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Governor's Recommended Tax Cuts and Credits1",
+                "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2027"
+              }
+            },
+            {
+              "key": "hospital-assessment-fees-haf",
+              "name": "Hospital Assessment Fees (HAF)",
+              "original": "Hospital Assessment Fees (HAF)",
+              "amount": 306000000,
+              "receipt": {
+                "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+                "page": 1,
+                "pageLabel": "the statement's one page",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Hospital Assessment Fees (HAF)",
+                "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2027"
+              }
+            },
+            {
+              "key": "quality-assessment-fees-qaf",
+              "name": "Quality Assessment Fees (QAF)",
+              "original": "Quality Assessment Fees (QAF)",
+              "amount": 44700000,
+              "receipt": {
+                "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+                "page": 1,
+                "pageLabel": "the statement's one page",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Quality Assessment Fees (QAF)",
+                "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2027"
+              }
+            },
+            {
+              "key": "miscellaneous-unforecasted-revenue",
+              "name": "Miscellaneous Unforecasted Revenue",
+              "original": "Miscellaneous Unforecasted Revenue2",
+              "amount": 49100000,
+              "receipt": {
+                "doc": "sba-general-fund-surplus-statement-as-submitted-2025",
+                "page": 1,
+                "pageLabel": "the statement's one page",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Miscellaneous Unforecasted Revenue2",
+                "column": "Governor's budget report, As Submitted: General Fund Surplus Statement, Estimated FY 2027"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "Read from the Agency Summary of the Governor's budget report as submitted to the State Budget Committee (SBA's As Submitted budget): the Governor's recommended budget for the fiscal year, not the agencies' own submitted requests printed beside it.",
         "An agency's all-funds figure is its printed total row, or, where it has one fund type (or its other fund rows print 0), its one fund row.",
-        "Not recorded: revenue (the act appropriates but does not adopt revenue, and SBA prints the General Fund revenue as \"Forecasted\") and positions (no count of budgeted positions or FTE is printed)."
+        "Revenue is the budgeted revenue estimate of the General Fund in SBA's General Fund Surplus Statement of the Governor's recommended budget (the statement heads the year \"Estimated\"): the revenue forecast the budget is built on, with the fees, unforecasted revenue and law changes the statement adds. It is a plan, not what was collected.",
+        "Not recorded: positions (no count of budgeted positions or FTE is printed)."
       ]
     },
     {
@@ -10769,6 +11125,23 @@
               "table": "Agency Summary: General Fund by agency",
               "row": "GRAND TOTALS: General Fund",
               "column": "Passed Budget FY27"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "in-sba-surplus-current-year-revenues",
+          "basis": "Budgeted revenue estimate: the General Fund's current-year revenue on which the budget as passed is built, as SBA's General Fund Surplus Statement prints it (\"Total Current Year Revenues\", in millions to one decimal): the official revenue forecast plus the hospital and quality assessment fees, unforecasted revenue and the revenue effects of the budget bill and other acts of the session. The beginning balance, reversions and transfers from reserves are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 23010700000,
+            "receipt": {
+              "doc": "sba-list-of-appropriations-introduction-2025",
+              "page": 13,
+              "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+              "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+              "row": "Total Current Year Revenues",
+              "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2027"
             }
           }
         }
@@ -13765,12 +14138,119 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "in-sba-surplus-current-year-revenues",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+          "total": {
+            "amount": 23010700000,
+            "receipt": {
+              "doc": "sba-list-of-appropriations-introduction-2025",
+              "page": 13,
+              "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+              "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+              "row": "Total Current Year Revenues",
+              "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "forecasted-revenue",
+              "name": "Forecasted Revenue",
+              "original": "Forecasted Revenue",
+              "amount": 22258600000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Forecasted Revenue",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2027"
+              }
+            },
+            {
+              "key": "hospital-assessment-fees-haf",
+              "name": "Hospital Assessment Fees (HAF)",
+              "original": "Hospital Assessment Fees (HAF)",
+              "amount": 312600000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Hospital Assessment Fees (HAF)",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2027"
+              }
+            },
+            {
+              "key": "quality-assessment-fees-qaf",
+              "name": "Quality Assessment Fees (QAF)",
+              "original": "Quality Assessment Fees (QAF)",
+              "amount": 44700000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Quality Assessment Fees (QAF)",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2027"
+              }
+            },
+            {
+              "key": "miscellaneous-unforecasted-revenue",
+              "name": "Miscellaneous Unforecasted Revenue",
+              "original": "Miscellaneous Unforecasted Revenue1",
+              "amount": 48600000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Miscellaneous Unforecasted Revenue1",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2027"
+              }
+            },
+            {
+              "key": "ongoing-revenue-impacts-from-hea-1001-2025",
+              "name": "Ongoing Revenue Impacts from HEA 1001-2025",
+              "original": "Ongoing Revenue Impacts from HEA 1001-20252",
+              "amount": 400900000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "Ongoing Revenue Impacts from HEA 1001-20252",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2027"
+              }
+            },
+            {
+              "key": "2025-regular-session-outside-acts",
+              "name": "2025 Regular Session Outside Acts",
+              "original": "2025 Regular Session Outside Acts3",
+              "amount": -54700000,
+              "receipt": {
+                "doc": "sba-list-of-appropriations-introduction-2025",
+                "page": 13,
+                "pageLabel": "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+                "table": "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)",
+                "row": "2025 Regular Session Outside Acts3",
+                "column": "List of Appropriations, As Passed: General Fund Surplus Statement, Estimated FY 2027"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "Read from the Agency Summary of SBA's list of appropriations made by the General Assembly (SBA's As Passed budget), the fiscal year's Passed Budget column.",
         "An agency's all-funds figure is its printed total row, or, where it has one fund type (or its other fund rows print 0), its one fund row.",
-        "Not recorded: revenue (the act appropriates but does not adopt revenue, and SBA prints the General Fund revenue as \"Forecasted\") and positions (no count of budgeted positions or FTE is printed)."
+        "Revenue is the budgeted revenue estimate of the General Fund in SBA's General Fund Surplus Statement of the budget as passed (the statement heads the year \"Estimated\"): the revenue forecast the budget is built on, with the fees, unforecasted revenue and law changes the statement adds. It is a plan, not what was collected.",
+        "Not recorded: positions (no count of budgeted positions or FTE is printed)."
       ]
     }
   ],
@@ -13803,6 +14283,16 @@
     {
       "id": "total-fy2026-proposed-spending-all-funds-by-fund",
       "description": "fy2026-proposed: the total of \"Agency Summary: grand totals by fund type\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-revenue-general-fund-by-source",
+      "description": "fy2026-proposed: the 5 lines of \"Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)\" add up to its stated total of 23,320,500,000 (within the book's rounding, 300,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-revenue-general-fund-by-source",
+      "description": "fy2026-proposed: the total of \"Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
@@ -13851,6 +14341,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2026-adopted-revenue-general-fund-by-source",
+      "description": "fy2026-adopted: the 6 lines of \"Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)\" add up to its stated total of 22,992,900,000 (within the book's rounding, 350,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-revenue-general-fund-by-source",
+      "description": "fy2026-adopted: the total of \"Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2026-adopted-spending",
       "description": "fy2026-adopted: general fund spending is no more than all-funds spending",
       "passed": true
@@ -13893,6 +14393,16 @@
     {
       "id": "total-fy2027-proposed-spending-all-funds-by-fund",
       "description": "fy2027-proposed: the total of \"Agency Summary: grand totals by fund type\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-revenue-general-fund-by-source",
+      "description": "fy2027-proposed: the 5 lines of \"Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)\" add up to its stated total of 23,227,400,000 (within the book's rounding, 300,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-revenue-general-fund-by-source",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
@@ -13941,6 +14451,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2027-adopted-revenue-general-fund-by-source",
+      "description": "fy2027-adopted: the 6 lines of \"Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)\" add up to its stated total of 23,010,700,000 (within the book's rounding, 350,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-revenue-general-fund-by-source",
+      "description": "fy2027-adopted: the total of \"Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2027-adopted-spending",
       "description": "fy2027-adopted: general fund spending is no more than all-funds spending",
       "passed": true
@@ -13968,6 +14488,11 @@
     {
       "id": "second-reading",
       "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    },
+    {
+      "id": "second-reading-alternate",
+      "description": "2 figure(s) pdfplumber cannot confirm were confirmed by an exact pdftotext -raw re-read of the same table row in the same book instead: pdfplumber sets the first digit of two figures of the 2025 Governor's statement's \"Hospital Assessment Fees (HAF)\" row apart (\"3 01.5\", \"3 06.0\"); the pdftotext -raw re-read of the row prints them whole.",
       "passed": true
     }
   ],

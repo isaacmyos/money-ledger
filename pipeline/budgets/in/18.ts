@@ -16,10 +16,20 @@
 // their total, and grand totals of each. Each snapshot records all funds and General Fund by
 // agency, all funds by fund type, and the all-funds and General Fund totals.
 //
+// Revenue: the General Fund revenue each edition's budget is built on, from SBA's General Fund
+// Surplus Statement printed with it (read by ./surplus.ts): the "Current Year Revenues" block, whose
+// first row is the official revenue forecast (the forecast presented to the State Budget Committee
+// before the edition) and whose other rows add the hospital and quality assessment fees,
+// unforecasted revenue and the revenue effects of the budget bill and other acts. It is recorded as
+// "Budgeted revenue estimate (...)" under the lead's revenue ruling (docs/budgets-requests.md): the
+// statement heads the budget years "Estimated FY 2026", so the column, named with its edition,
+// needs the aliases in ./aliases.ts. The As Passed statement for 2025 is the one printed in SBA's
+// Introduction to the list of appropriations; the others are SBA's separate statement files.
+//
 // Not recorded, and why:
-// - Revenue. The budget act appropriates; it does not adopt revenue. SBA's Summary of State
-//   Revenues by Source prints the General Fund rows as "General Fund Forecasted" (the April revenue
-//   forecast), which the method does not record as a budget figure.
+// - Revenue by tax. SBA's Summary of State Revenues by Source and its forecast summary print
+//   General Fund revenue by source, but only the surplus statement prints the revenue each
+//   edition's budget is built on, in both editions.
 // - Positions. Neither edition prints a count of budgeted positions or FTE.
 // - SBA's "Detailed Budget Data" workbook (the Excel file of the as-passed budget) lists line items
 //   with no agency or grand totals; agency figures from it would have to be added up here, so the
@@ -50,6 +60,7 @@ import {
   type Edition,
   type SummaryRow,
 } from "./summary.ts";
+import { millions, readSurplusRevenues, type SurplusRow } from "./surplus.ts";
 
 const SBA = "Indiana State Budget Agency";
 const TERMS =
@@ -59,6 +70,18 @@ const DA = "https://www.in.gov/dA";
 /** Renames that are spacing only: SBA prints one agency's name without spaces. */
 const ALIASES: Readonly<Record<string, string>> = {
   IndianaDestinationDevelopmentCorporation: "Indiana Destination Development Corporation",
+};
+
+/**
+ * Revenue rows SBA prints two ways. In a budget year's column the "Actual (Forecasted)" row is the
+ * forecast (the actual applies to the statement's actual years only); the fees are printed singular
+ * in 2017 and 2019.
+ */
+const REVENUE_ALIASES: Readonly<Record<string, string>> = {
+  "Actual (Forecasted) Revenue": "Forecasted Revenue",
+  "Actual/Forecasted Revenue": "Forecasted Revenue",
+  "Hospital Assessment Fee (HAF)": "Hospital Assessment Fees (HAF)",
+  "Quality Assessment Fee (QAF)": "Quality Assessment Fees (QAF)",
 };
 
 type Stage = BudgetSnapshot["stage"];
@@ -84,7 +107,15 @@ interface Biennium {
   agencyTablesFoot: boolean;
   presentation: { doc: DocumentSpec; date: string; quote: string } | null;
   start: { doc: DocumentSpec; page: number; pageLabel: string; table: string };
+  /** Each edition's General Fund Surplus Statement (the revenue block is read). */
+  revenue: { submitted: Statement; passed: Statement };
   notes: { cycle: string[]; proposed: string[]; adopted: string[] };
+}
+
+interface Statement {
+  doc: DocumentSpec;
+  page: number;
+  pageLabel: string;
 }
 
 // ---- documents ----
@@ -143,6 +174,42 @@ function titlePage(session: number, path: string, what: string): DocumentSpec {
   };
 }
 
+function submittedSurplus(session: number, path: string): Statement {
+  return {
+    doc: {
+      id: `sba-general-fund-surplus-statement-as-submitted-${session}`,
+      title: `State of Indiana Budget Report for the Biennium ${range(session)}: General Fund Surplus Statement (As Submitted, the Governor's Recommended Budget)`,
+      publisher: SBA,
+      url: `${DA}/${path}?language_id=1`,
+      format: "pdf",
+      file: `general-fund-surplus-statement-as-submitted-${session}.pdf`,
+      coversYear: session + 1,
+      terms: TERMS,
+    },
+    page: 1,
+    pageLabel: "the statement's one page",
+  };
+}
+
+function passedSurplus(session: number, path: string): Statement {
+  return {
+    doc: {
+      id: `sba-general-fund-surplus-statement-as-passed-${session}`,
+      title: `List of Appropriations Made by the Regular Session of the ${session} Indiana General Assembly for the Biennium ${range(session)}: General Fund Surplus Statement (As Passed)`,
+      publisher: SBA,
+      url: `${DA}/${path}?language_id=1`,
+      format: "pdf",
+      file: `general-fund-surplus-statement-as-passed-${session}.pdf`,
+      coversYear: session + 1,
+      terms: TERMS,
+    },
+    page: 1,
+    pageLabel: "the statement's one page",
+  };
+}
+
+const INTRODUCTION_2025 = titlePage(2025, "d94ede5ed9/Introduction-2025.pdf", "introduction");
+
 const recommended = (fy: number) => `Recommended Budget FY${String(fy).slice(2)}`;
 const passed = (fy: number) => `Passed Budget FY${String(fy).slice(2)}`;
 
@@ -172,10 +239,18 @@ const BIENNIA: Biennium[] = [
       quote: "Presented to the State Budget Committee January 16, 2025",
     },
     start: {
-      doc: titlePage(2025, "d94ede5ed9/Introduction-2025.pdf", "introduction"),
+      doc: INTRODUCTION_2025,
       page: 2,
       pageLabel: "title page (PDF page 2)",
       table: "Title page",
+    },
+    revenue: {
+      submitted: submittedSurplus(2025, "8c067df0ce/AS_2025_Surplus-Statement_FY26-27.pdf"),
+      passed: {
+        doc: INTRODUCTION_2025,
+        page: 13,
+        pageLabel: "PDF page 13 of the Introduction (General Fund Surplus Statement)",
+      },
     },
     notes: {
       cycle: [
@@ -215,6 +290,10 @@ const BIENNIA: Biennium[] = [
       pageLabel: "title page",
       table: "Title page",
     },
+    revenue: {
+      submitted: submittedSurplus(2023, "6f9aa3a078/AS_2023_FY24-25-Surplus-Statement.pdf"),
+      passed: passedSurplus(2023, "889435269a/3.1-General-Fund-Surplus-Statement.pdf"),
+    },
     notes: { cycle: [], proposed: [], adopted: [] },
   },
   {
@@ -246,6 +325,13 @@ const BIENNIA: Biennium[] = [
       page: 1,
       pageLabel: "title page",
       table: "Title page",
+    },
+    revenue: {
+      submitted: submittedSurplus(
+        2021,
+        "f1d95740f2/AS_2021_FY22-23-General-Fund-Surplus-Statement.pdf",
+      ),
+      passed: passedSurplus(2021, "fbf10c6c8b/3-General-Fund-Surplus-Statement.pdf"),
     },
     notes: { cycle: [], proposed: [], adopted: [] },
   },
@@ -279,6 +365,13 @@ const BIENNIA: Biennium[] = [
       pageLabel: "title page",
       table: "Title page",
     },
+    revenue: {
+      submitted: submittedSurplus(
+        2019,
+        "c339aa8ce9/AS_2019_FY20-21-General-Fund-Surplus-Statement.pdf",
+      ),
+      passed: passedSurplus(2019, "db795b478b/AP_2019_1_1_1_4_Surplus_Statement.pdf"),
+    },
     notes: { cycle: [], proposed: [], adopted: [] },
   },
   {
@@ -302,6 +395,10 @@ const BIENNIA: Biennium[] = [
       page: 1,
       pageLabel: "title page",
       table: "Title page",
+    },
+    revenue: {
+      submitted: submittedSurplus(2017, "48ebebcc83/AS_2017_Annual_Surplus_Statement.pdf"),
+      passed: passedSurplus(2017, "35510f9859/AP_2017_1_1_1_4_Surplus_Statement.pdf"),
     },
     notes: {
       cycle: [
@@ -469,6 +566,78 @@ function fundTable(
   };
 }
 
+// ---- revenue: the General Fund Surplus Statement ----
+
+const REVENUE_BASIS_KEY = "in-sba-surplus-current-year-revenues";
+
+const REVENUE_TITLE =
+  "Budgeted revenue estimate (General Fund Surplus Statement: Current Year Revenues)";
+
+const REVENUE_BASIS = (stage: Stage) =>
+  `Budgeted revenue estimate: the General Fund's current-year revenue on which the ${stage === "proposed" ? "Governor's recommended budget" : "budget as passed"} is built, as SBA's General Fund Surplus Statement prints it ("Total Current Year Revenues", in millions to one decimal): the official revenue forecast plus the hospital and quality assessment fees, unforecasted revenue and the revenue effects of ${stage === "proposed" ? "the Governor's recommendations" : "the budget bill and other acts of the session"}. The beginning balance, reversions and transfers from reserves are not included. An estimate, not actual collections.`;
+
+/** The edition's name in a revenue column, which decides its stage (see ./aliases.ts). */
+const REVENUE_EDITION: Record<Edition, string> = {
+  "As Submitted": "Governor's budget report, As Submitted",
+  "As Passed": "List of Appropriations, As Passed",
+};
+
+function revenueTable(
+  ctx: PlaceContext,
+  e: Edn,
+  statement: Statement,
+  fy: number,
+): { table: BudgetTable; total: BudgetTotal } {
+  const doc = statement.doc.id;
+  const text = ctx.pageText(doc, statement.page);
+  // The page must be the edition's own statement: the Governor's says it is his recommended budget.
+  if (/recommended budget/i.test(text) !== (e.edition === "As Submitted"))
+    throw new Error(`${doc} p${statement.page}: not the ${e.edition} surplus statement`);
+  const read = readSurplusRevenues(text);
+  const found = read.columns.flatMap((c, i) => (c === `Estimated FY ${fy}` ? [i] : []));
+  const col = found[0];
+  if (found.length !== 1 || col === undefined)
+    throw new Error(`${doc}: ${found.length} columns headed "Estimated FY ${fy}"`);
+  const column = `${REVENUE_EDITION[e.edition]}: General Fund Surplus Statement, ${read.columns[col]}`;
+  const cite = (r: SurplusRow): BudgetCite => ({
+    doc,
+    page: statement.page,
+    pageLabel: statement.pageLabel,
+    table: REVENUE_TITLE,
+    row: r.printed,
+    column,
+  });
+  const lines: BudgetLine[] = [];
+  for (const r of read.rows) {
+    const amount = millions(r.figures[col] as string);
+    if (amount === 0) continue;
+    const { name, key } = normalizeLabel(r.label, REVENUE_ALIASES);
+    lines.push({ key, name, original: r.printed, amount, receipt: cite(r) });
+  }
+  const table: BudgetTable = {
+    id: "revenue-general-fund-by-source",
+    measure: "revenue",
+    scope: "general_fund",
+    dimension: "source",
+    basisKey: REVENUE_BASIS_KEY,
+    precision: 100_000,
+    title: REVENUE_TITLE,
+    total: { amount: millions(read.total.figures[col] as string), receipt: cite(read.total) },
+    lines,
+  };
+  const stage = editionStage(e.edition);
+  return {
+    table,
+    total: {
+      measure: "revenue",
+      scope: "general_fund",
+      basisKey: REVENUE_BASIS_KEY,
+      basis: REVENUE_BASIS(stage),
+      value: table.total,
+    },
+  };
+}
+
 const dollars = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 /**
@@ -493,7 +662,8 @@ const COMMON_NOTES = (edition: Edition): string[] => [
     ? "Read from the Agency Summary of the Governor's budget report as submitted to the State Budget Committee (SBA's As Submitted budget): the Governor's recommended budget for the fiscal year, not the agencies' own submitted requests printed beside it."
     : "Read from the Agency Summary of SBA's list of appropriations made by the General Assembly (SBA's As Passed budget), the fiscal year's Passed Budget column.",
   "An agency's all-funds figure is its printed total row, or, where it has one fund type (or its other fund rows print 0), its one fund row.",
-  'Not recorded: revenue (the act appropriates but does not adopt revenue, and SBA prints the General Fund revenue as "Forecasted") and positions (no count of budgeted positions or FTE is printed).',
+  `Revenue is the budgeted revenue estimate of the General Fund in SBA's General Fund Surplus Statement ${edition === "As Submitted" ? "of the Governor's recommended budget" : "of the budget as passed"} (the statement heads the year "Estimated"): the revenue forecast the budget is built on, with the fees, unforecasted revenue and law changes the statement adds. It is a plan, not what was collected.`,
+  "Not recorded: positions (no count of budgeted positions or FTE is printed).",
 ];
 
 function column(summary: AgencySummary, header: string, doc: string): number {
@@ -558,6 +728,14 @@ function snapshot(ctx: PlaceContext, b: Biennium, e: Edn, i: 0 | 1): BudgetSnaps
     tables.push(all, general);
   } else notes.push(unfootedNote(summary, col, header));
   tables.push(fund);
+  const revenue = revenueTable(
+    ctx,
+    e,
+    stage === "proposed" ? b.revenue.submitted : b.revenue.passed,
+    fy,
+  );
+  tables.push(revenue.table);
+  totals.push(revenue.total);
   const session = `the ${b.session} session`;
   return {
     id: `fy${fy}-${stage}`,
@@ -645,12 +823,50 @@ export const INDIANA: PlaceBudgetSpec = {
   placeId: "18",
   placeName: "Indiana",
   fiscalYearStartMonth: 7,
-  documents: BIENNIA.flatMap((b) => [
-    b.submitted.doc,
-    b.passed.doc,
-    ...(b.presentation ? [b.presentation.doc] : []),
-    b.start.doc,
-  ]),
+  documents: [
+    ...new Map(
+      BIENNIA.flatMap((b) => [
+        b.submitted.doc,
+        b.passed.doc,
+        ...(b.presentation ? [b.presentation.doc] : []),
+        b.start.doc,
+        b.revenue.submitted.doc,
+        b.revenue.passed.doc,
+      ]).map((d) => [d.id, d]),
+    ).values(),
+  ],
+  // pdfplumber reads some rows of three statements with each figure's first digit set apart
+  // ("Hospital Assessment Fees (HAF) 295.2 297.0 3 01.5 3 06.0"); pdftotext -raw prints them whole.
+  secondReadingAlternates: [
+    {
+      doc: "sba-general-fund-surplus-statement-as-submitted-2025",
+      table: REVENUE_TITLE,
+      method: "pdftotext-raw",
+      reason:
+        'pdfplumber sets the first digit of two figures of the 2025 Governor\'s statement\'s "Hospital Assessment Fees (HAF)" row apart ("3 01.5", "3 06.0"); the pdftotext -raw re-read of the row prints them whole.',
+    },
+    {
+      doc: "sba-general-fund-surplus-statement-as-submitted-2017",
+      table: REVENUE_TITLE,
+      method: "pdftotext-raw",
+      reason:
+        'pdfplumber sets the first digit of each figure of the 2017 Governor\'s statement\'s "Hospital Assessment Fee (HAF)" row apart ("1 60.0"); the pdftotext -raw re-read of the row prints them whole.',
+    },
+    {
+      doc: "sba-general-fund-surplus-statement-as-submitted-2021",
+      table: REVENUE_TITLE,
+      method: "pdftotext-raw",
+      reason:
+        'pdfplumber sets the first digit of each figure of the 2021 Governor\'s statement\'s "Hospital Assessment Fees (HAF)" row apart ("2 20.0"); the pdftotext -raw re-read of the row prints them whole.',
+    },
+    {
+      doc: "sba-general-fund-surplus-statement-as-passed-2021",
+      table: REVENUE_TITLE,
+      method: "pdftotext-raw",
+      reason:
+        'pdfplumber sets the first digit of each figure of the 2021 As Passed statement\'s "Quality Assessment Fees (QAF)" and "Miscellaneous Unforecasted Revenue" rows apart ("4 3.9", "1 5.4"); the pdftotext -raw re-read of the rows prints them whole.',
+    },
+  ],
   cycles: (ctx) => BIENNIA.map((b) => cycle(ctx, b)),
   census: {
     comparisons: [
