@@ -1,0 +1,1556 @@
+{
+  "schemaVersion": 1,
+  "placeId": "05",
+  "placeName": "Arkansas",
+  "cycle": "fy2026",
+  "cycleLabel": "FY 2026 (July 1, 2025 to June 30, 2026)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "blr-2025r",
+      "title": "2025 Regular Session Fiscal Legislation Summary (Bureau of Legislative Research: the fiscal legislation enacted, with the Revenue Stabilization Act, Act 1018 of 2025)",
+      "publisher": "Arkansas Bureau of Legislative Research",
+      "url": "https://arkleg.state.ar.us/Home/FTPDocument?path=%2Fassembly%2F2025%2F2025R%2FDocuments%2F2025+Regular+Session+-+Fiscal+Legislation+Summary.pdf",
+      "format": "pdf",
+      "sha256": "ff8399584638ca0043ce487452e09631ab304c1f459842df93ef757ccf36341c",
+      "bytes": 3413610,
+      "retrieved": "2026-12-14",
+      "pages": 70,
+      "sourceId": "budgets-05-blr-2025r"
+    },
+    {
+      "id": "bill-2025r",
+      "title": "SB637, the Revenue Stabilization Act enacted as Act 1018 of 2025: bill status history",
+      "publisher": "Arkansas State Legislature (arkleg.state.ar.us)",
+      "url": "https://arkleg.state.ar.us/Bills/Detail?id=SB637&ddBienniumSession=2025%2F2025R",
+      "format": "html",
+      "sha256": "3a1331bbb42730dd4bdcfe2b5bc394e20f02b347a54444f9f9dae82d8e69a129",
+      "bytes": 69645,
+      "retrieved": "2026-12-14",
+      "pages": null,
+      "sourceId": "budgets-05-bill-2025r"
+    }
+  ],
+  "events": [
+    {
+      "kind": "floor_vote",
+      "date": "2025-04-15",
+      "label": "Senate passes the bill (SB637)",
+      "status": "held",
+      "receipt": {
+        "doc": "bill-2025r",
+        "page": null,
+        "pageLabel": "Bill Status History",
+        "table": "Bill Status History",
+        "row": null,
+        "column": null,
+        "quote": "Senate 4/15/2025 2:34:38 PM Read the third time and passed. Senate Votes"
+      }
+    },
+    {
+      "kind": "floor_vote",
+      "date": "2025-04-16",
+      "label": "House passes the bill (SB637)",
+      "status": "held",
+      "receipt": {
+        "doc": "bill-2025r",
+        "page": null,
+        "pageLabel": "Bill Status History",
+        "table": "Bill Status History",
+        "row": null,
+        "column": null,
+        "quote": "House 4/16/2025 12:04:19 PM Read the third time and passed and ordered transmitted to the Senate. House Votes"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2025-04-23",
+      "label": "SB637 becomes Act 1018, the Revenue Stabilization Act (SB637)",
+      "status": "held",
+      "receipt": {
+        "doc": "bill-2025r",
+        "page": null,
+        "pageLabel": "Bill Status History",
+        "table": "Bill Status History",
+        "row": null,
+        "column": null,
+        "quote": "Senate 4/23/2025 4:55:13 PM Notification that SB637 is now Act 1018"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2026-adopted",
+      "fiscalYear": 2026,
+      "stage": "adopted",
+      "stageLabel": "Revenue Stabilization Act (Act 1018 of 2025), as enacted",
+      "role": "budget_year",
+      "columnLabel": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\"",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "rsa-general-revenue",
+          "basis": "General revenue allocated to fund accounts (agencies, institutions of higher education and local aid) for the fiscal year: net general revenue available for distribution under the Revenue Stabilization Law; special revenues, federal funds, cash funds, trust funds and other funds, and the year's surplus, are outside it",
+          "value": {
+            "amount": 6493998981,
+            "receipt": {
+              "doc": "blr-2025r",
+              "page": 12,
+              "pageLabel": "printed page 6",
+              "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+              "row": "GENERAL REVENUE DISTRIBUTED TO AGENCIES AND INSTITUTIONS",
+              "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+            }
+          }
+        },
+        {
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "basisKey": "appropriated-positions",
+          "basis": "Positions authorized by the session's appropriation acts for state executive departments, independent agencies and constitutional offices, and institutions of higher education (a cap, not a count of filled positions)",
+          "value": {
+            "amount": 76022,
+            "receipt": {
+              "doc": "blr-2025r",
+              "page": 23,
+              "pageLabel": "printed page 17",
+              "table": "Appropriated Position Totals",
+              "row": "Total State Government Posititions Authorized",
+              "column": "2025 session appropriation acts, as enacted: FY2026 Appropriated Positions"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "fy2026-adopted-rsa",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "rsa-general-revenue",
+          "precision": 1,
+          "title": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+          "total": {
+            "amount": 6493998981,
+            "receipt": {
+              "doc": "blr-2025r",
+              "page": 12,
+              "pageLabel": "printed page 6",
+              "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+              "row": "GENERAL REVENUE DISTRIBUTED TO AGENCIES AND INSTITUTIONS",
+              "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+            }
+          },
+          "lines": [
+            {
+              "key": "division-of-elementary-and-secondary-education-public-school-fund",
+              "name": "Division of Elementary and Secondary Education (Public School Fund)",
+              "original": "Division of Elementary & Secondary Education",
+              "amount": 2443582431,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Division of Elementary & Secondary Education",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "state-library-public-school-fund",
+              "name": "State Library (Public School Fund)",
+              "original": "State Library",
+              "amount": 5641919,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "State Library",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "career-and-technical-education",
+              "name": "Career and Technical Education",
+              "original": "Career and Technical Education",
+              "amount": 26883872,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Career and Technical Education",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "career-and-tech-ed-adult-education",
+              "name": "Career and Tech Ed. - Adult Education",
+              "original": "Career & Tech Ed. - Adult Education",
+              "amount": 8489176,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Career & Tech Ed. - Adult Education",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "division-of-elementary-and-secondary-education-general-education-fund",
+              "name": "Division of Elementary and Secondary Education (General Education Fund)",
+              "original": "Division of Elementary & Secondary Education",
+              "amount": 18282199,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Division of Elementary & Secondary Education",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "div-of-academic-facilities-and-transportation",
+              "name": "Div of Academic Facilities and Transportation",
+              "original": "Div of Academic Facilities & Transportation",
+              "amount": 3052280,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Div of Academic Facilities & Transportation",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "educational-television",
+              "name": "Educational Television",
+              "original": "Educational Television",
+              "amount": 5986636,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Educational Television",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "school-for-the-blind",
+              "name": "School for the Blind",
+              "original": "School for the Blind",
+              "amount": 8392869,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "School for the Blind",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "school-for-the-deaf",
+              "name": "School for the Deaf",
+              "original": "School for the Deaf",
+              "amount": 12098079,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "School for the Deaf",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "state-library-general-education-fund",
+              "name": "State Library (General Education Fund)",
+              "original": "State Library",
+              "amount": 3923088,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "State Library",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "rehabilitation-services",
+              "name": "Rehabilitation Services",
+              "original": "Rehabilitation Services",
+              "amount": 11942101,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Rehabilitation Services",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "child-care-grant",
+              "name": "Child Care Grant",
+              "original": "Child Care Grant",
+              "amount": 7056193,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Child Care Grant",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "child-care-early-childhood-education",
+              "name": "Child Care/Early Childhood Education",
+              "original": "Child Care/Early Childhood Education",
+              "amount": 2589553,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Child Care/Early Childhood Education",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "northwest-ti",
+              "name": "Northwest TI",
+              "original": "Northwest TI",
+              "amount": 3388836,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Northwest TI",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "dhs-administration",
+              "name": "DHS Administration",
+              "original": "DHS Administration",
+              "amount": 25037046,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "DHS Administration",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "children-and-family-services",
+              "name": "Children and Family Services",
+              "original": "Children and Family Services",
+              "amount": 139733393,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Children and Family Services",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "youth-services",
+              "name": "Youth Services",
+              "original": "Youth Services",
+              "amount": 53431260,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Youth Services",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "developmental-disabilities-services",
+              "name": "Developmental Disabilities Services",
+              "original": "Developmental Disabilities Services",
+              "amount": 65603057,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Developmental Disabilities Services",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "medical-services",
+              "name": "Medical Services",
+              "original": "Medical Services",
+              "amount": 2564587,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Medical Services",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "dhs-grants-medicaid",
+              "name": "DHS - Grants (Medicaid)",
+              "original": "DHS - Grants (Medicaid)",
+              "amount": 1402725705,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "DHS - Grants (Medicaid)",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "aging-adult-and-behavioral-health",
+              "name": "Aging, Adult and Behavioral Health",
+              "original": "Aging, Adult and Behavioral Health",
+              "amount": 104981456,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Aging, Adult and Behavioral Health",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "provider-services-and-quality-assurance",
+              "name": "Provider Services and Quality Assurance",
+              "original": "Provider Services and Quality Assurance",
+              "amount": 5998017,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Provider Services and Quality Assurance",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "county-operations",
+              "name": "County Operations",
+              "original": "County Operations",
+              "amount": 58700789,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "County Operations",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "division-of-arkansas-heritage",
+              "name": "Division of Arkansas Heritage",
+              "original": "Division of Arkansas Heritage",
+              "amount": 7755838,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Division of Arkansas Heritage",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "department-of-agriculture",
+              "name": "Department of Agriculture",
+              "original": "Department of Agriculture",
+              "amount": 19870371,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Department of Agriculture",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "department-of-labor-and-licensing",
+              "name": "Department of Labor and Licensing",
+              "original": "Department of Labor and Licensing",
+              "amount": 4019479,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Department of Labor and Licensing",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "division-of-higher-education",
+              "name": "Division of Higher Education",
+              "original": "Division of Higher Education",
+              "amount": 12066588,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Division of Higher Education",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "higher-education-grants",
+              "name": "Higher Education Grants",
+              "original": "Higher Education Grants",
+              "amount": 43619625,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Higher Education Grants",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "economic-development-commission",
+              "name": "Economic Development Commission",
+              "original": "Economic Development Commission",
+              "amount": 20660189,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Economic Development Commission",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "division-of-correction",
+              "name": "Division of Correction",
+              "original": "Division of Correction",
+              "amount": 343674492,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Division of Correction",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "div-of-correction-medical-contract",
+              "name": "Div. of Correction - Medical Contract",
+              "original": "Div. of Correction - Medical Contract",
+              "amount": 139398915,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Div. of Correction - Medical Contract",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "division-of-community-correction",
+              "name": "Division of Community Correction",
+              "original": "Division of Community Correction",
+              "amount": 107773354,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Division of Community Correction",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "department-of-the-military",
+              "name": "Department of the Military",
+              "original": "Department of the Military",
+              "amount": 8931344,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Department of the Military",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "parks-and-tourism",
+              "name": "Parks and Tourism",
+              "original": "Parks and Tourism",
+              "amount": 22082257,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Parks and Tourism",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "division-of-environmental-quality",
+              "name": "Division of Environmental Quality",
+              "original": "Division of Environmental Quality",
+              "amount": 4297361,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Division of Environmental Quality",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "miscellaneous-agencies",
+              "name": "Miscellaneous Agencies",
+              "original": "Miscellaneous Agencies",
+              "amount": 83280732,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Miscellaneous Agencies",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "county-aid",
+              "name": "County Aid",
+              "original": "County Aid",
+              "amount": 21428616,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 10,
+                "pageLabel": "printed page 4",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "County Aid",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "county-jail-reimbursement",
+              "name": "County Jail Reimbursement",
+              "original": "County Jail Reimbursement",
+              "amount": 34800000,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "County Jail Reimbursement",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "crime-information-center",
+              "name": "Crime Information Center",
+              "original": "Crime Information Center",
+              "amount": 2204581,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Crime Information Center",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "child-support-enforcement",
+              "name": "Child Support Enforcement",
+              "original": "Child Support Enforcement",
+              "amount": 13288801,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Child Support Enforcement",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Department of Health",
+              "amount": 82752300,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Department of Health",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "performance-fund",
+              "name": "Performance Fund",
+              "original": "Performance Fund",
+              "amount": 3150000,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Performance Fund",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "municipal-aid",
+              "name": "Municipal Aid",
+              "original": "Municipal Aid",
+              "amount": 29372099,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Municipal Aid",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "division-of-arkansas-state-police",
+              "name": "Division of Arkansas State Police",
+              "original": "Division of Arkansas State Police",
+              "amount": 94140872,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Division of Arkansas State Police",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "div-of-workforce-services-new-hire-registry",
+              "name": "Div. of Workforce Services - New Hire Registry",
+              "original": "Div. of Workforce Services - New Hire Registry",
+              "amount": 150000,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Div. of Workforce Services - New Hire Registry",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "div-of-workforce-services-adult-education",
+              "name": "Div. of Workforce Services - Adult Education",
+              "original": "Div. of Workforce Services - Adult Education",
+              "amount": 1057391,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Div. of Workforce Services - Adult Education",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "div-of-workforce-services-manuf-extens-netwk",
+              "name": "Div. of Workforce Services - Manuf . Extens. Netwk",
+              "original": "Div. of Workforce Services - Manuf . Extens. Netwk",
+              "amount": 679545,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Div. of Workforce Services - Manuf . Extens. Netwk",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "commerce-state-services-for-the-blind",
+              "name": "Commerce State Services for the Blind",
+              "original": "Commerce State Services for the Blind",
+              "amount": 1972456,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Commerce State Services for the Blind",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "skills-development-fund",
+              "name": "Skills Development Fund",
+              "original": "Skills Development Fund",
+              "amount": 3608348,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Skills Development Fund",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "dese-education-freedom-accounts",
+              "name": "DESE - Education Freedom Accounts",
+              "original": "DESE - Education Freedom Accounts",
+              "amount": 187487318,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "DESE - Education Freedom Accounts",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "sustainable-bldng-maint-prog-for-inst-of-higher-ed-revolving-loan",
+              "name": "Sustainable Bldng Maint. Prog for Inst. of Higher Ed. Revolving Loan",
+              "original": "Sustainable Bldng Maint. Prog for Inst. of Higher Ed. Revolving Loan",
+              "amount": 2881420,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Sustainable Bldng Maint. Prog for Inst. of Higher Ed. Revolving Loan",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "arkansas-state-university",
+              "name": "Arkansas State University",
+              "original": "Arkansas State University",
+              "amount": 62862957,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Arkansas State University",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "arkansas-tech-university",
+              "name": "Arkansas Tech University",
+              "original": "Arkansas Tech University",
+              "amount": 35628929,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Arkansas Tech University",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "henderson-state-university",
+              "name": "Henderson State University",
+              "original": "Henderson State University",
+              "amount": 18457299,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Henderson State University",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "southern-arkansas-university",
+              "name": "Southern Arkansas University",
+              "original": "Southern Arkansas University",
+              "amount": 17733361,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Southern Arkansas University",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-fayetteville",
+              "name": "UA - Fayetteville",
+              "original": "UA - Fayetteville",
+              "amount": 136032727,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Fayetteville",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-system",
+              "name": "UA - System",
+              "original": "UA - System",
+              "amount": 3479474,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - System",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-archeological-survey",
+              "name": "UA - Archeological Survey",
+              "original": "UA - Archeological Survey",
+              "amount": 2369274,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Archeological Survey",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-agriculture",
+              "name": "UA - Agriculture",
+              "original": "UA - Agriculture",
+              "amount": 65800138,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Agriculture",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-clinton-school",
+              "name": "UA - Clinton School",
+              "original": "UA - Clinton School",
+              "amount": 2336896,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Clinton School",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-criminal-justice-institute",
+              "name": "UA - Criminal Justice Institute",
+              "original": "UA - Criminal Justice Institute",
+              "amount": 2458634,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Criminal Justice Institute",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-math-science-and-arts-school",
+              "name": "UA - Math, Science and Arts School",
+              "original": "UA - Math, Science and Arts School",
+              "amount": 1133048,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Math, Science and Arts School",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-fort-smith",
+              "name": "UA - Fort Smith",
+              "original": "UA - Fort Smith",
+              "amount": 20886786,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Fort Smith",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-little-rock",
+              "name": "UA - Little Rock",
+              "original": "UA - Little Rock",
+              "amount": 58929169,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Little Rock",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-medical-sciences",
+              "name": "UA - Medical Sciences",
+              "original": "UA - Medical Sciences",
+              "amount": 93012881,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Medical Sciences",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "uams-child-abuse-rape-domestic-violence",
+              "name": "UAMS - Child Abuse/Rape/Domestic Violence",
+              "original": "UAMS - Child Abuse/Rape/Domestic Violence",
+              "amount": 350000,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UAMS - Child Abuse/Rape/Domestic Violence",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "uams-pediatrics-psychiatric-research",
+              "name": "UAMS - Pediatrics/Psychiatric Research",
+              "original": "UAMS - Pediatrics/Psychiatric Research",
+              "amount": 1985100,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UAMS - Pediatrics/Psychiatric Research",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "uams-indigent-care",
+              "name": "UAMS - Indigent Care",
+              "original": "UAMS - Indigent Care",
+              "amount": 5438340,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UAMS - Indigent Care",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-monticello",
+              "name": "UA - Monticello",
+              "original": "UA - Monticello",
+              "amount": 16362815,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Monticello",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-pine-bluff",
+              "name": "UA - Pine Bluff",
+              "original": "UA - Pine Bluff",
+              "amount": 21464639,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Pine Bluff",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ua-pine-bluff-1890-land-grant-state-match",
+              "name": "UA - Pine Bluff 1890 Land Grant State Match",
+              "original": "UA - Pine Bluff 1890 Land Grant State Match",
+              "amount": 5800000,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "UA - Pine Bluff 1890 Land Grant State Match",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "university-of-central-arkansas",
+              "name": "University of Central Arkansas",
+              "original": "University of Central Arkansas",
+              "amount": 55018565,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "University of Central Arkansas",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "arkansas-northeastern-college",
+              "name": "Arkansas Northeastern College",
+              "original": "Arkansas Northeastern College",
+              "amount": 8845933,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Arkansas Northeastern College",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "arkansas-state-university-beebe",
+              "name": "Arkansas State University - Beebe",
+              "original": "Arkansas State University - Beebe",
+              "amount": 11333296,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Arkansas State University - Beebe",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "arkansas-state-university-mountain-home",
+              "name": "Arkansas State University - Mountain Home",
+              "original": "Arkansas State University - Mountain Home",
+              "amount": 3571700,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Arkansas State University - Mountain Home",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "arkansas-state-university-newport",
+              "name": "Arkansas State University - Newport",
+              "original": "Arkansas State University - Newport",
+              "amount": 6451670,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Arkansas State University - Newport",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "cossatot-cc-of-ua",
+              "name": "Cossatot CC of UA",
+              "original": "Cossatot CC of UA",
+              "amount": 3750333,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Cossatot CC of UA",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "east-arkansas-community-college",
+              "name": "East Arkansas Community College",
+              "original": "East Arkansas Community College",
+              "amount": 8708498,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "East Arkansas Community College",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "arkansas-state-university-mid-south",
+              "name": "Arkansas State University - Mid-South",
+              "original": "Arkansas State University - Mid-South",
+              "amount": 4058019,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Arkansas State University - Mid-South",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "asu-mid-south-ar-delta-training-and-ed-consortium-adtec",
+              "name": "ASU - Mid-South AR Delta Training and Ed. Consortium (ADTEC)",
+              "original": "ASU - Mid-South AR Delta Training & Ed. Consortium (ADTEC)",
+              "amount": 1527000,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "ASU - Mid-South AR Delta Training & Ed. Consortium (ADTEC)",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "national-park-college",
+              "name": "National Park College",
+              "original": "National Park College",
+              "amount": 8995082,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 11,
+                "pageLabel": "printed page 5",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "National Park College",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "north-arkansas-college",
+              "name": "North Arkansas College",
+              "original": "North Arkansas College",
+              "amount": 7529669,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "North Arkansas College",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "northwest-arkansas-community-college",
+              "name": "NorthWest Arkansas Community College",
+              "original": "NorthWest Arkansas Community College",
+              "amount": 11479213,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "NorthWest Arkansas Community College",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "phillips-community-college-of-the-ua",
+              "name": "Phillips Community College of the UA",
+              "original": "Phillips Community College of the UA",
+              "amount": 8756310,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Phillips Community College of the UA",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "u-of-a-community-college-at-rich-mountain",
+              "name": "U of A - Community College at Rich Mountain",
+              "original": "U of A - Community College at Rich Mountain",
+              "amount": 3656930,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "U of A - Community College at Rich Mountain",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "sau-tech",
+              "name": "SAU-Tech",
+              "original": "SAU-Tech",
+              "amount": 5525530,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "SAU-Tech",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "sau-tech-environmental-training-academy",
+              "name": "SAU-Tech - Environmental Training Academy",
+              "original": "SAU-Tech - Environmental Training Academy",
+              "amount": 375036,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "SAU-Tech - Environmental Training Academy",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "sau-tech-fire-training-academy",
+              "name": "SAU-Tech - Fire Training Academy",
+              "original": "SAU-Tech - Fire Training Academy",
+              "amount": 1780943,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "SAU-Tech - Fire Training Academy",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "south-arkansas-college",
+              "name": "South Arkansas College",
+              "original": "South Arkansas College",
+              "amount": 5962675,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "South Arkansas College",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "u-of-a-community-college-at-batesville",
+              "name": "U of A - Community College at Batesville",
+              "original": "U of A - Community College at Batesville",
+              "amount": 4318464,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "U of A - Community College at Batesville",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "u-of-a-cc-at-hope-texarkana",
+              "name": "U of A - CC at Hope-Texarkana",
+              "original": "U of A - CC at Hope-Texarkana",
+              "amount": 4554683,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "U of A - CC at Hope-Texarkana",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "u-of-a-community-college-at-morrilton",
+              "name": "U of A - Community College at Morrilton",
+              "original": "U of A - Community College at Morrilton",
+              "amount": 5073879,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "U of A - Community College at Morrilton",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "black-river",
+              "name": "Black River",
+              "original": "Black River",
+              "amount": 7187648,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Black River",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "asu-three-rivers",
+              "name": "ASU Three Rivers",
+              "original": "ASU Three Rivers",
+              "amount": 3347546,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "ASU Three Rivers",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "ozarka-college",
+              "name": "Ozarka College",
+              "original": "Ozarka College",
+              "amount": 3183318,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Ozarka College",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "u-of-a-pulaski-tech",
+              "name": "U of A - Pulaski Tech",
+              "original": "U of A - Pulaski Tech",
+              "amount": 14694332,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "U of A - Pulaski Tech",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            },
+            {
+              "key": "southeast-arkansas-college",
+              "name": "Southeast Arkansas College",
+              "original": "Southeast Arkansas College",
+              "amount": 5301408,
+              "receipt": {
+                "doc": "blr-2025r",
+                "page": 12,
+                "pageLabel": "printed page 6",
+                "table": "Revenue Stabilization Act FY2026 General Revenue Allocations",
+                "row": "Southeast Arkansas College",
+                "column": "Act 1018 of 2025 (Revenue Stabilization Act, as enacted): FY2026 \"A\""
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "General revenue only: the Revenue Stabilization Act allocates the state's general revenue; agencies' special revenue, federal, cash and other funds are appropriated in their own acts and are not in these figures.",
+        "Vetoes: the Revenue Stabilization Act is recorded as enacted. Its bill status history records no veto (the place file checks), and DFA's and BLR's veto books list no veto of a Revenue Stabilization Act, so nothing is subtracted.",
+        "Authorized positions (cap): the appropriated position total the session's acts authorize, as BLR's summary prints it.",
+        "The FY 2026 allocations are all in category \"A\", the only column the act funds."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2026-adopted-fy2026-adopted-rsa",
+      "description": "fy2026-adopted: the 97 lines of \"Revenue Stabilization Act FY2026 General Revenue Allocations\" add up to its stated total of 6,493,998,981 (within the book's rounding, 49)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-fy2026-adopted-rsa",
+      "description": "fy2026-adopted: the total of \"Revenue Stabilization Act FY2026 General Revenue Allocations\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2026-adopted",
+      "description": "fy2026-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2026-adopted",
+      "description": "fy2026-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "No proposed snapshot: the Governor's Balanced Budget of November 21, 2024 is posted on arkleg.state.ar.us as scanned images with no text, and this pipeline does not do OCR."
+  ]
+}

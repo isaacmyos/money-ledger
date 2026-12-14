@@ -99,6 +99,7 @@ import { BILLINGS } from "../billings/3006550.ts";
 import { PORTLAND_ME } from "../portlandme/2360545.ts";
 import { JACKSON_MS } from "../jacksonms/2836000.ts";
 import { CHEYENNE } from "../cheyenne/5613900.ts";
+import { ARKANSAS } from "../ar/05.ts";
 import { CHARLESTON_WV } from "../charlestonwv/5414600.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
@@ -201,4 +202,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   JACKSON_MS,
   CHARLESTON_WV,
   CHEYENNE,
+  ARKANSAS,
 ];
