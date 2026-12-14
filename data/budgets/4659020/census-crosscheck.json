@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4659020",
+  "comparisons": [
+    {
+      "fiscalYear": 2023,
+      "budget": {
+        "amount": 645072036,
+        "snapshot": "fy2023-adopted",
+        "cycle": "fy2023",
+        "basis": "Every City fund in the budget book's total, as the All Funds Breakdown by Category's Total Expenditures prints it: the General Fund, the Sales/Use Tax (capital) Fund, the Entertainment Tax, Housing, Transit, Storm Drainage, 911 Dispatch, TIF and memorial funds, the enterprise funds (power and distribution, parking, landfill, water, water reclamation), the internal service funds (facilities, fleet, health benefits, workers' compensation, technology, risk management) and the pension and trust funds (benefit payments). Transfers between funds are counted in the paying fund and again where the money is spent, and charges between funds (internal service) twice; capital is the budget year's part of the capital program."
+      },
+      "census": {
+        "amount": 512789000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 1.258,
+      "differences": [
+        "The budget is a plan adopted before the year; Census counts what was spent.",
+        "Transfers between funds ($12,283,599 of transfers out in the 2023 book) are counted twice in the budget's total; Census counts each dollar once.",
+        "Internal service funds (facilities, fleet, health benefits, workers' compensation, technology, risk management: $66,051,883 of 2023 budgeted expenditures) are charged to the departments and budgeted again in their own funds; Census does not count them separately.",
+        "Pension trust funds (the Employees' Retirement System and Firefighters' Pension, $48,716,147 in 2023, mostly benefit payments) are in the book and outside Census general expenditure.",
+        "Utilities (water, water reclamation, power and distribution: $126,690,425 of 2023 budgeted expenditures) are in the book; Census reports water and electric utilities outside general expenditure (sewerage and solid waste are inside it).",
+        "Capital: the book carries the budget year's part of the capital program; Census counts the year's capital outlay, including projects budgeted in earlier years and bond-funded work.",
+        "Debt service: the book counts principal and interest; Census counts interest as expenditure and principal outside it."
+      ]
+    }
+  ],
+  "unavailable": null
+}
