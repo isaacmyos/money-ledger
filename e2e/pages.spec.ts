@@ -273,8 +273,9 @@ test.describe("without JavaScript", () => {
     await expect(page.locator(".hero-seg")).toBeHidden();
     await page.locator('a[href="#spending-rest"]').click();
     await expect(page.locator("#spending-rest")).toBeVisible();
+    // The compare page's popular pairs are pre-rendered pages.
     await page.goto("/compare/");
-    await page.getByRole("link", { name: "Iowa and Minnesota" }).click();
+    await page.getByRole("link", { name: "Minnesota and Wisconsin" }).click();
     await expect(page.locator("#compare-result .cmp-row").first()).toBeVisible();
   });
 });

@@ -935,3 +935,66 @@
     columns: 3;
   }
 }
+
+/* A long ranked list in a full-width card: two columns on wide screens, read down each. */
+@media (min-width: 1024px) {
+  .rank--cols .rank-list:not(.rank-list--apart) {
+    columns: 2;
+    column-gap: var(--space-48);
+  }
+
+  .rank--cols .rank-list li {
+    break-inside: avoid;
+  }
+
+  .rank--cols .rank-head {
+    display: none;
+  }
+}
+
+/* Phones: the first ten rows, then "Show all" (a checkbox, so no script is needed). */
+.rank-all,
+.rank-more {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .rank-all {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rank--limit10:has(.rank-all:not(:checked))
+    .rank-list:not(.rank-list--apart)
+    > li:nth-child(n + 11) {
+    display: none;
+  }
+
+  .rank-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    margin-top: var(--space-8);
+    padding: 0 var(--space-16);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-full);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+
+  .rank-all:checked + .rank-more {
+    display: none;
+  }
+
+  .rank-all:focus-visible + .rank-more {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .rank-list li {
+    padding: 6px 0;
+    row-gap: 3px;
+  }
+}

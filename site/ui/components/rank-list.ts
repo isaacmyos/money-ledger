@@ -35,6 +35,13 @@ export interface RankListProps {
   outlierNote?: string | undefined;
   /** A bounded box that scrolls inside the page, with the column words kept in view. */
   bounded?: boolean | undefined;
+  /** Two columns on wide screens, for a long list in a full-width card. */
+  columns?: boolean | undefined;
+  /**
+   * On narrow screens, the first rows only until the reader asks for all: a checkbox, so it
+   * works without JavaScript. `noun` names the rows ("Show all 50 states").
+   */
+  phoneLimit?: { rows: number; noun: string } | undefined;
 }
 
 const key = (s: string): string => s.toLowerCase();
@@ -71,5 +78,11 @@ export function rankList(p: RankListProps): string {
       ? ""
       : `${p.outlierNote === undefined ? "" : `<p class="rank-note">${esc(p.outlierNote)}</p>`}<ul class="rank-list rank-list--apart" role="list">${apart.map((r) => row(r, null, max)).join("")}</ul>`;
   const sort = `<div class="seg rank-sort js-only" role="group" aria-label="Order"><button type="button" aria-pressed="true" data-sort="rank">Highest first</button><button type="button" aria-pressed="false" data-sort="name">A to Z</button></div>`;
-  return `<div class="rank${p.bounded === true ? " rank--bounded" : ""}" id="${esc(p.id)}">${sort}<div class="rank-box"${p.bounded === true ? ` tabindex="0" role="region" aria-label="${esc(p.label)}"` : ""}><p class="rank-head" aria-hidden="true"><span>${esc(p.nameLabel)}</span><span>${esc(p.valueLabel)}</span></p><ul class="rank-list" role="list" aria-label="${esc(p.label)}">${items}</ul>${extra}</div></div>`;
+  const mods = `${p.bounded === true ? " rank--bounded" : ""}${p.columns === true ? " rank--cols" : ""}`;
+  const more =
+    p.phoneLimit === undefined || main.length <= p.phoneLimit.rows
+      ? ""
+      : `<input class="rank-all" type="checkbox" id="${esc(p.id)}-all"><label class="rank-more" for="${esc(p.id)}-all">Show all ${main.length} ${esc(p.phoneLimit.noun)}</label>`;
+  const limited = more === "" ? "" : ` rank--limit${p.phoneLimit?.rows ?? ""}`;
+  return `<div class="rank${mods}${limited}" id="${esc(p.id)}">${sort}<div class="rank-box"${p.bounded === true ? ` tabindex="0" role="region" aria-label="${esc(p.label)}"` : ""}><p class="rank-head" aria-hidden="true"><span>${esc(p.nameLabel)}</span><span>${esc(p.valueLabel)}</span></p><ul class="rank-list" role="list" aria-label="${esc(p.label)}">${items}</ul>${more}${extra}</div></div>`;
 }

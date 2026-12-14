@@ -4,8 +4,9 @@
 import type { IndexEntry } from "../../schema/types.ts";
 import { page } from "../ui/components/frame.ts";
 import { card, grid, kpis, linkCard, note, stack, type Kpi } from "../ui/components/kit.ts";
-import { linkList, searchField } from "../ui/components/layout.ts";
+import { searchField } from "../ui/components/layout.ts";
 import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";
+import { rankList } from "../ui/components/rank-list.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
 import { figure } from "../ui/figure.ts";
 import { date, fiscalYear, money, show } from "../ui/format.ts";
@@ -14,6 +15,7 @@ import { buckets } from "./buckets.ts";
 import { cities, federalFile, series, states, value, type SiteData } from "./data.ts";
 import { comparePath } from "./neighbors.ts";
 import { headline } from "./place.ts";
+import { commonYear, rowOf } from "./places.ts";
 import { chip, chips, receiptRows, sourceRows } from "./receipts.ts";
 
 const FEDERAL_FY = { startMonth: 10, endMonth: 9 };
@@ -140,13 +142,15 @@ function map(data: SiteData): string {
     },
     valueLabel: "Spending per resident",
     level: 2,
+    // The ranked list further down the page has the same values.
+    list: false,
   })}</div>`;
 }
 
 export function renderHome(data: SiteData, index: readonly IndexEntry[]): string {
   const names = index.filter((e) => e.kind !== "federal").map((e) => e.name);
   const hasCities = cities(data).length > 0;
-  const stateLinks = states(data).map((s) => ({ label: s.place.name, href: `/${s.place.slug}/` }));
+  const stateYear = commonYear(states(data), "state_and_local");
   const { tiles, sl } = nationalKpis(data);
   const us = federalFile(data);
   const fedLatest =
@@ -201,11 +205,18 @@ ${stack(
   ),
   card({
     id: "all",
-    title: "Every state",
-    body: linkList({
-      items: [{ label: "Federal government", href: "/federal/" }, ...stateLinks],
-      short: true,
-      label: "Every state",
+    title: `Every state, ${stateYear === null ? "latest year" : `fiscal ${stateYear}`}`,
+    cap: 'State and local governments together, spending per resident. The federal government has its own pages: <a href="/federal/">Federal</a>.',
+    body: rankList({
+      id: "all-states",
+      label: "States by state and local spending per resident",
+      nameLabel: "State",
+      valueLabel: "Per resident",
+      rows: states(data).map((s) => rowOf(s, "state_and_local", stateYear)),
+      outlierNote:
+        "The District of Columbia is a city and a state at once, so it sits apart; the bars are scaled to the highest state.",
+      columns: true,
+      phoneLimit: { rows: 10, noun: "states" },
     }),
   }),
   note(

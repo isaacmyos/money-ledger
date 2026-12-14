@@ -11,7 +11,7 @@ import { cities, states, type SiteData } from "./data.ts";
 import { headline } from "./place.ts";
 
 /** The year most rows share, said once in the heading; a row in another year says its own. */
-function commonYear(files: readonly PlaceFile[], scope: Scope): number | null {
+export function commonYear(files: readonly PlaceFile[], scope: Scope): number | null {
   const counts = new Map<number, number>();
   for (const f of files) {
     const y = headline(f, scope)?.year;
@@ -21,7 +21,7 @@ function commonYear(files: readonly PlaceFile[], scope: Scope): number | null {
 }
 
 /** A place's row: spending per resident in its latest year, flagged when estimated. */
-function rowOf(file: PlaceFile, scope: Scope, year: number | null, state?: string): RankRow {
+export function rowOf(file: PlaceFile, scope: Scope, year: number | null, state?: string): RankRow {
   const lead = headline(file, scope);
   const per = lead?.perResident ?? null;
   const notes = [
@@ -88,7 +88,7 @@ ${stack(
       {
         label: "Federal government",
         href: "/federal/",
-        meta: "What it took in and spent, the deficit, debt and money to states",
+        meta: "Receipts, spending, deficit and debt",
       },
     ],
   }),
