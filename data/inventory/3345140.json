@@ -20,22 +20,26 @@
       "url": "https://www.manchesternh.gov/Departments/Finance/Budget-Info",
       "format": "PDF budget books",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2023-FY2026",
       "update_frequency": "annual",
       "notes": "FY2026: https://www.manchesternh.gov/Portals/2/Departments/finance/Budget%20Books/Budget%20Book%202026.pdf. FY2025: .../finance/FY25%20Budget%20Book.pdf. Quarterly financial reports (unaudited, PDF) through FY2026 Q4 at /Departments/Finance/Quarterly-Financial-Reports. The FY2027 book was not listed.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "www.manchesternh.gov robots.txt disallows /Portals/ (every budget file) for all agents except gsa-crawler (checked 2026-12-14)."
     },
     "budget_proposed": {
       "exists": "unknown",
       "url": "https://www.manchesternh.gov/Departments/Finance/Budget-Info",
       "format": "PDF",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": null,
       "update_frequency": "annual; fiscal year runs July-June",
       "notes": "No proposed-budget document or process timeline found on the finance page; the Mayor's proposal and Board of Aldermen votes are probably on the city clerk and mayor pages.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "www.manchesternh.gov robots.txt disallows /Portals/ (every budget file) for all agents except gsa-crawler (checked 2026-12-14)."
     },
     "payroll": {
       "exists": "unknown",
