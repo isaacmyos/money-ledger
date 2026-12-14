@@ -180,3 +180,90 @@ export function sheetColumn(
   }
   throw new Error(`${sheet.name}: no total row ${spec.end}`);
 }
+
+// ---- the Appropriations Report's chart of General Fund revenue sources ----
+//
+// From FY 2022-23 the report's "Sources of General Fund Revenue" chart prints, under its title
+// ("Projected General Fund Revenue FY 2026-27 (in Millions)") and its total ("Total of $18,434.1
+// million"), one bar per source: the amount ("$10,372.3"), the share ("56.3%") and the label, which
+// may wrap over two or three lines set between the amount and the share. The place file declares
+// each label's printed lines; the reader requires every text line of the chart to be one of them,
+// and pairs each label with the amount printed nearest its first line (at most two lines away, one
+// amount per label). The chart ends at its footnote ("1 ..." or "[1] ...").
+
+export interface ChartLabel {
+  /** The label's printed lines, in order. */
+  lines: string[];
+}
+
+export interface ChartBar {
+  /** The label as printed, its lines joined with one space. */
+  label: string;
+  /** The amount as printed, in millions ("10,372.3"). */
+  amount: string;
+}
+
+export interface RevenueChart {
+  /** The chart's title line as printed. */
+  title: string;
+  /** The printed total, in millions ("18,434.1"). */
+  total: string;
+  bars: ChartBar[];
+  /** The chart's footnote, its first line. */
+  footnote: string;
+}
+
+const AMOUNT = /\$(\d[\d,]*\.\d)\b/g;
+const SHARE = /\b\d{1,3}\.\d%/g;
+
+export function readRevenueChart(pageText: string, labels: ChartLabel[]): RevenueChart {
+  const lines = pageText.split("\n");
+  const titleAt = lines.findIndex((l) =>
+    /^\s*Projected General Fund Revenue FY \d{4}-\d{2}.*\(in Millions\)\s*$/.test(l),
+  );
+  if (titleAt < 0)
+    throw new Error("no chart title (Projected General Fund Revenue ... in Millions)");
+  const totalLine = lines[titleAt + 1] ?? "";
+  const total = /^\s*Total of \$(\d[\d,]*\.\d) million\s*$/.exec(totalLine)?.[1];
+  if (!total) throw new Error(`no "Total of $... million" line under the title`);
+  const end = lines.findIndex((l, i) => i > titleAt + 1 && /^\s*(\[1\]|1) \S/.test(l));
+  if (end < 0) throw new Error("no footnote closing the chart");
+  const amounts: { line: number; amount: string }[] = [];
+  const texts: { line: number; text: string }[] = [];
+  for (let i = titleAt + 2; i < end; i++) {
+    const l = lines[i] as string;
+    for (const m of l.matchAll(AMOUNT)) amounts.push({ line: i, amount: m[1] as string });
+    const text = l.replace(AMOUNT, " ").replace(SHARE, " ").replace(/\s+/g, " ").trim();
+    if (text !== "") texts.push({ line: i, text });
+  }
+  const expected = labels.flatMap((l) => l.lines);
+  const printed = texts.map((t) => t.text);
+  if (JSON.stringify([...printed].sort()) !== JSON.stringify([...expected].sort()))
+    throw new Error(
+      `chart labels ${JSON.stringify(printed)} are not the declared ${JSON.stringify(expected)}`,
+    );
+  if (amounts.length !== labels.length)
+    throw new Error(`${amounts.length} amounts for ${labels.length} labels`);
+  const used = new Set<number>();
+  const bars = labels.map((label) => {
+    const first = texts.find((t) => t.text === label.lines[0]);
+    if (!first) throw new Error(`label "${label.lines[0]}" not printed`);
+    const nearest = amounts
+      .map((a, i) => ({ ...a, i, distance: Math.abs(a.line - first.line) }))
+      .sort((a, b) => a.distance - b.distance);
+    const best = nearest[0];
+    if (!best || best.distance > 2 || nearest[1]?.distance === best.distance)
+      throw new Error(`no single amount within two lines of "${label.lines[0]}"`);
+    if (used.has(best.i)) throw new Error(`the amount $${best.amount} is nearest two labels`);
+    used.add(best.i);
+    return { label: label.lines.join(" "), amount: best.amount, line: best.line };
+  });
+  // In the order the chart prints its bars.
+  bars.sort((a, b) => a.line - b.line);
+  return {
+    title: (lines[titleAt] as string).trim(),
+    total,
+    bars: bars.map(({ label, amount }) => ({ label, amount })),
+    footnote: (lines[end] as string).trim(),
+  };
+}

@@ -8,10 +8,12 @@ import {
   cellNumber,
   departmentName,
   figureNumber,
+  readRevenueChart,
   readRows,
   sheetColumn,
   type Sheet,
 } from "../../pipeline/budgets/co/readers.ts";
+import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import { COLORADO } from "../../pipeline/budgets/co/08.ts";
 
 const row = (label: string, figures: string[]) =>
@@ -231,4 +233,75 @@ describe("Colorado's Census differences", () => {
       expect(text).toContain(`$${(rf as number).toLocaleString("en-US")}`);
     },
   );
+});
+
+// The Appropriations Report's chart of General Fund revenue sources (FY 2026-27's layout), and the
+// alias that reads it as the adopted budget's revenue estimate (pipeline/budgets/co/aliases.ts).
+const CHART = [
+  " Source of General Fund Revenue",
+  " Projected General Fund Revenue FY 2026-27 [1] (in Millions)",
+  " Total of $18,434.1 million",
+  "",
+  "                                                                       $10,372.3",
+  "           Individual Income Tax",
+  "                                                                         56.3%",
+  "                                             $757.9",
+  "       Insurance Premium Taxes",
+  "                                              4.1%",
+  "   Taxes on Cigarettes, Tobacco,",
+  "                                           $533.3",
+  "     Retail Marijuana, Liquor,",
+  "                                            2.9%",
+  "      Firearms, Ammunition",
+  "                                         $53.2",
+  "                         All Other",
+  "                                         0.3%",
+  "",
+  " [1] The Office of State Planning and Budgeting March 2026 Economic and Revenue Forecast was used",
+].join("\n");
+
+const LABELS = [
+  { lines: ["Individual Income Tax"] },
+  { lines: ["Insurance Premium Taxes"] },
+  { lines: ["All Other"] },
+  { lines: ["Taxes on Cigarettes, Tobacco,", "Retail Marijuana, Liquor,", "Firearms, Ammunition"] },
+];
+
+describe("readRevenueChart", () => {
+  it("pairs each declared label with the amount printed nearest it, in the chart's order", () => {
+    const chart = readRevenueChart(CHART, LABELS);
+    expect(chart.total).toBe("18,434.1");
+    expect(chart.bars).toEqual([
+      { label: "Individual Income Tax", amount: "10,372.3" },
+      { label: "Insurance Premium Taxes", amount: "757.9" },
+      {
+        label: "Taxes on Cigarettes, Tobacco, Retail Marijuana, Liquor, Firearms, Ammunition",
+        amount: "533.3",
+      },
+      { label: "All Other", amount: "53.2" },
+    ]);
+  });
+
+  it("refuses a label it was not told of, and a chart with an amount too many", () => {
+    expect(() => readRevenueChart(CHART.replace("All Other", "Other Taxes"), LABELS)).toThrow(
+      /not the declared/,
+    );
+    expect(() => readRevenueChart(CHART.replace("0.3%", "$0.3"), LABELS)).toThrow(
+      /5 amounts for 4 labels/,
+    );
+  });
+
+  it("reads the chart's column as the adopted budget's, and only for its own year", () => {
+    expect(
+      aliasStage(
+        "Appropriations Report FY 2026-27, Sources of General Fund Revenue: Projected General Fund Revenue FY 2026-27 (in Millions)",
+      ),
+    ).toBe("adopted");
+    expect(
+      aliasStage(
+        "Appropriations Report FY 2026-27, Sources of General Fund Revenue: Projected General Fund Revenue FY 2027-28 (in Millions)",
+      ),
+    ).toBeNull();
+    expect(aliasStage("Projected General Fund Revenue FY 2026-27 (in Millions)")).toBeNull();
+  });
 });

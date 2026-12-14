@@ -20,10 +20,19 @@
 //   bill (the Long Bill and other bills) as of the end of the session. Dates come from the Long
 //   Bill's page on leg.colorado.gov (bill history).
 //
+// Revenue (adopted, FY 2022-23 on): the Appropriations Report's chart "Sources of General Fund
+// Revenue", the General Fund revenue by source for the budget year in the March revenue forecast
+// the report's footnote says the budget was based on ("Projected General Fund Revenue FY 2026-27 (in
+// Millions)", with its printed total), read by readRevenueChart in ./readers.ts. It is recorded as
+// "Budgeted revenue estimate (...)" under the lead's revenue ruling (docs/budgets-requests.md); the
+// edition (the Appropriations Report) gives the stage, through the alias in ./aliases.ts, since
+// "Projected" is refused by the general "not a budget" words.
+//
 // Not used, and why:
-// - Revenue: every General Fund revenue table in both documents is a forecast (OSPB's or
-//   Legislative Council Staff's quarterly forecast, "Projected General Fund Revenue"), which the
-//   stage check refuses; no revenue is recorded.
+// - Revenue for FY 2020-21 and FY 2021-22: the reports' chart prints each source's share in percent
+//   and the total only, so there is no table of amounts that adds up.
+// - Revenue in the Governor's requests: the letters describe OSPB's September forecast in prose and
+//   charts, and the budget tables print no revenue; no proposed revenue is recorded.
 // - The FY 2022-23 request (November 1, 2021): its budget tables (Attachment 7) are images. The FY
 //   2021-22 and earlier requests were not read. Those cycles have the adopted budget only.
 // - OSPB's "Placeholders & Obligations" rows (General Fund transfers, the TABOR refund, capital
@@ -46,8 +55,10 @@ import {
   cellNumber,
   departmentName,
   figureNumber,
+  readRevenueChart,
   readRows,
   readWorkbook,
+  type ChartLabel,
   sheetColumn,
   type Row,
   type Sheet,
@@ -309,7 +320,7 @@ interface Meta {
   id: string;
   measure: BudgetMeasure;
   scope: BudgetScope;
-  dimension: "department" | "fund";
+  dimension: "department" | "fund" | "source";
   basisKey: string;
   precision: number;
   title: string;
@@ -507,6 +518,21 @@ function adopted(ctx: PlaceContext, fy: AdoptedYear): BudgetSnapshot {
     notes.push(
       "The table's footnote: the General Fund column includes funds from the CARE subfund in the General Fund (federal coronavirus relief money).",
     );
+  const totals = [
+    totalOf(all, ADOPTED_BASIS.all),
+    totalOf(general, exempt ? ADOPTED_BASIS.generalExempt : ADOPTED_BASIS.general),
+    totalOf(fte, ADOPTED_BASIS.fte),
+  ];
+  const tables = [all, byFund, general, fte];
+  if (isRevenueYear(fy)) {
+    const revenue = adoptedRevenue(ctx, fy);
+    totals.push(revenue.total);
+    tables.push(revenue.table);
+    notes.push(revenue.note);
+  } else
+    notes.push(
+      "Revenue is not recorded: this report's chart of General Fund revenue sources prints each source's share in percent and the total only, not the amounts.",
+    );
   return {
     id: `fy${fy}-adopted`,
     fiscalYear: fy,
@@ -515,13 +541,121 @@ function adopted(ctx: PlaceContext, fy: AdoptedYear): BudgetSnapshot {
       "Appropriated (Long Bill and other bills, as JBC staff's Appropriations Report summarizes them)",
     role: "budget_year",
     columnLabel: spec.title,
-    totals: [
-      totalOf(all, ADOPTED_BASIS.all),
-      totalOf(general, exempt ? ADOPTED_BASIS.generalExempt : ADOPTED_BASIS.general),
-      totalOf(fte, ADOPTED_BASIS.fte),
-    ],
-    tables: [all, byFund, general, fte],
+    totals,
+    tables,
     notes,
+  };
+}
+
+// ---- adopted revenue: the report's chart of General Fund revenue sources ----
+
+const REVENUE_YEARS = [2023, 2024, 2025, 2026, 2027] as const;
+type RevenueYear = (typeof REVENUE_YEARS)[number];
+
+const label = (...lines: string[]): ChartLabel => ({ lines });
+
+const OLD_EXCISE = label("Taxes on Cigarettes, Tobacco,", "Retail Marijuana, & Liquor");
+
+/** Each report's chart: its page, the forecast its footnote names, and its labels as printed. */
+const REVENUE_CHART: Record<RevenueYear, { page: number; forecast: string; labels: ChartLabel[] }> =
+  {
+    2023: {
+      page: 22,
+      forecast: "Legislative Council Staff March 2022 Economic and Revenue Forecast",
+      labels: [OLD_EXCISE],
+    },
+    2024: {
+      page: 22,
+      forecast: "Office of State Planning and Budgeting March 2023 Economic and Revenue Forecast",
+      labels: [OLD_EXCISE],
+    },
+    2025: {
+      page: 22,
+      forecast: "Office of State Planning and Budgeting March 2024 Economic and Revenue Forecast",
+      labels: [label("Taxes on Cigarettes,", "Tobacco,…")],
+    },
+    2026: {
+      page: 17,
+      forecast: "Office of State Planning and Budgeting March 2025 Economic and Revenue Forecast",
+      labels: [
+        label("Taxes on Cigarettes, Tobacco, Retail", "Marijuana, Liquor, Firearms,", "Ammunition"),
+      ],
+    },
+    2027: {
+      page: 15,
+      forecast: "Office of State Planning and Budgeting March 2026 Economic and Revenue Forecast",
+      labels: [
+        label("Taxes on Cigarettes, Tobacco,", "Retail Marijuana, Liquor,", "Firearms, Ammunition"),
+      ],
+    },
+  };
+
+const COMMON_LABELS = [
+  label("Individual Income Tax"),
+  label("Sales & Use Tax"),
+  label("Corporate Income Tax"),
+  label("Insurance Premium Taxes"),
+  label("All Other"),
+];
+
+const isRevenueYear = (fy: number): fy is RevenueYear =>
+  (REVENUE_YEARS as readonly number[]).includes(fy);
+
+const REVENUE_TITLE =
+  "Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)";
+
+const REVENUE_BASIS =
+  "Budgeted revenue estimate: gross General Fund revenue for the fiscal year by source in the March revenue forecast on which the General Assembly based the budget, as the Appropriations Report's chart prints it (in millions to one decimal), before income tax credited to the State Education Fund and other diversions, and before the session's legislation. An estimate, not actual collections.";
+
+const millions = (printed: string) => Math.round(Number(printed.replace(/,/g, "")) * 1_000_000);
+
+function adoptedRevenue(
+  ctx: PlaceContext,
+  fy: RevenueYear,
+): { table: BudgetTable; total: BudgetTotal; note: string } {
+  const spec = REVENUE_CHART[fy];
+  const doc = reportId(fy);
+  const text = ctx.pageText(doc, spec.page);
+  const chart = readRevenueChart(text, [...COMMON_LABELS, ...spec.labels]);
+  if (!chart.title.includes(`FY ${fyLabel(fy)}`))
+    throw new Error(`${doc} p${spec.page}: chart "${chart.title}" is not for FY ${fyLabel(fy)}`);
+  const footnote = text.replace(/\s+/g, " ");
+  if (
+    !footnote.includes(spec.forecast) ||
+    !footnote.includes(`used as the basis for the FY ${fyLabel(fy)} budget`)
+  )
+    throw new Error(`${doc} p${spec.page}: the footnote does not name the ${spec.forecast}`);
+  const column = `Appropriations Report FY ${fyLabel(fy)}, Sources of General Fund Revenue: Projected General Fund Revenue FY ${fyLabel(fy)} (in Millions)`;
+  const pageLabel = reportFolio(text, spec.page);
+  const cite = (row: string): BudgetCite => ({
+    doc,
+    page: spec.page,
+    pageLabel,
+    table: REVENUE_TITLE,
+    row,
+    column,
+  });
+  const meta: Meta = {
+    id: "general-fund-revenue-by-source",
+    measure: "revenue",
+    scope: "general_fund",
+    dimension: "source",
+    basisKey: "gf-revenue-forecast",
+    precision: 100_000,
+    title: REVENUE_TITLE,
+  };
+  const lines = chart.bars.map((b) =>
+    line(meta, b.label, b.label, millions(b.amount), cite(b.label)),
+  );
+  const table: BudgetTable = {
+    ...meta,
+    total: { amount: millions(chart.total), receipt: cite(`Total of $${chart.total} million`) },
+    lines,
+  };
+  return {
+    table,
+    total: totalOf(table, REVENUE_BASIS),
+    note: `Revenue is the budgeted revenue estimate of the General Fund from the report's chart "Sources of General Fund Revenue": the ${spec.forecast}, which the report says was used as the basis for the FY ${fyLabel(fy)} budget. It does not reflect the session's legislation, and it is a plan, not what was collected.${chart.bars.some((b) => b.label.includes("…")) ? " The chart cuts one label short; it is recorded as printed." : ""}`,
   };
 }
 

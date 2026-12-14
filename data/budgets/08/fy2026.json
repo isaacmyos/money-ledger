@@ -1486,6 +1486,23 @@
               "column": "FTE"
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "gf-revenue-forecast",
+          "basis": "Budgeted revenue estimate: gross General Fund revenue for the fiscal year by source in the March revenue forecast on which the General Assembly based the budget, as the Appropriations Report's chart prints it (in millions to one decimal), before income tax credited to the State Education Fund and other diversions, and before the session's legislation. An estimate, not actual collections.",
+          "value": {
+            "amount": 17974800000,
+            "receipt": {
+              "doc": "jbc-appropriations-report-fy2026",
+              "page": 17,
+              "pageLabel": "printed page 12",
+              "table": "Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)",
+              "row": "Total of $17,974.8 million",
+              "column": "Appropriations Report FY 2025-26, Sources of General Fund Revenue: Projected General Fund Revenue FY 2025-26 (in Millions)"
+            }
+          }
         }
       ],
       "tables": [
@@ -2584,12 +2601,119 @@
               }
             }
           ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "gf-revenue-forecast",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)",
+          "total": {
+            "amount": 17974800000,
+            "receipt": {
+              "doc": "jbc-appropriations-report-fy2026",
+              "page": 17,
+              "pageLabel": "printed page 12",
+              "table": "Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)",
+              "row": "Total of $17,974.8 million",
+              "column": "Appropriations Report FY 2025-26, Sources of General Fund Revenue: Projected General Fund Revenue FY 2025-26 (in Millions)"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income-tax",
+              "name": "Individual Income Tax",
+              "original": "Individual Income Tax",
+              "amount": 9815000000,
+              "receipt": {
+                "doc": "jbc-appropriations-report-fy2026",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)",
+                "row": "Individual Income Tax",
+                "column": "Appropriations Report FY 2025-26, Sources of General Fund Revenue: Projected General Fund Revenue FY 2025-26 (in Millions)"
+              }
+            },
+            {
+              "key": "sales-and-use-tax",
+              "name": "Sales and Use Tax",
+              "original": "Sales & Use Tax",
+              "amount": 4778300000,
+              "receipt": {
+                "doc": "jbc-appropriations-report-fy2026",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)",
+                "row": "Sales & Use Tax",
+                "column": "Appropriations Report FY 2025-26, Sources of General Fund Revenue: Projected General Fund Revenue FY 2025-26 (in Millions)"
+              }
+            },
+            {
+              "key": "corporate-income-tax",
+              "name": "Corporate Income Tax",
+              "original": "Corporate Income Tax",
+              "amount": 2109500000,
+              "receipt": {
+                "doc": "jbc-appropriations-report-fy2026",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)",
+                "row": "Corporate Income Tax",
+                "column": "Appropriations Report FY 2025-26, Sources of General Fund Revenue: Projected General Fund Revenue FY 2025-26 (in Millions)"
+              }
+            },
+            {
+              "key": "taxes-on-cigarettes-tobacco-retail-marijuana-liquor-firearms-ammunition",
+              "name": "Taxes on Cigarettes, Tobacco, Retail Marijuana, Liquor, Firearms, Ammunition",
+              "original": "Taxes on Cigarettes, Tobacco, Retail Marijuana, Liquor, Firearms, Ammunition",
+              "amount": 560100000,
+              "receipt": {
+                "doc": "jbc-appropriations-report-fy2026",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)",
+                "row": "Taxes on Cigarettes, Tobacco, Retail Marijuana, Liquor, Firearms, Ammunition",
+                "column": "Appropriations Report FY 2025-26, Sources of General Fund Revenue: Projected General Fund Revenue FY 2025-26 (in Millions)"
+              }
+            },
+            {
+              "key": "insurance-premium-taxes",
+              "name": "Insurance Premium Taxes",
+              "original": "Insurance Premium Taxes",
+              "amount": 635000000,
+              "receipt": {
+                "doc": "jbc-appropriations-report-fy2026",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)",
+                "row": "Insurance Premium Taxes",
+                "column": "Appropriations Report FY 2025-26, Sources of General Fund Revenue: Projected General Fund Revenue FY 2025-26 (in Millions)"
+              }
+            },
+            {
+              "key": "all-other",
+              "name": "All Other",
+              "original": "All Other",
+              "amount": 76900000,
+              "receipt": {
+                "doc": "jbc-appropriations-report-fy2026",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)",
+                "row": "All Other",
+                "column": "Appropriations Report FY 2025-26, Sources of General Fund Revenue: Projected General Fund Revenue FY 2025-26 (in Millions)"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "From JBC staff's Appropriations Report for FY 2025-26, which summarizes the appropriations for the fiscal year made by every bill of the session (the Long Bill, SB25-206, and other bills) as of the session's end. Supplemental appropriations made in the next session are not included.",
         "Total Funds counts reappropriated funds, which one state agency receives from another agency's appropriation, a second time.",
-        "The table does not say whether its General Fund column includes General Fund Exempt (Referendum C) appropriations."
+        "The table does not say whether its General Fund column includes General Fund Exempt (Referendum C) appropriations.",
+        "Revenue is the budgeted revenue estimate of the General Fund from the report's chart \"Sources of General Fund Revenue\": the Office of State Planning and Budgeting March 2025 Economic and Revenue Forecast, which the report says was used as the basis for the FY 2025-26 budget. It does not reflect the session's legislation, and it is a plan, not what was collected."
       ]
     }
   ],
@@ -2677,6 +2801,16 @@
     {
       "id": "total-fy2026-adopted-fte-by-department",
       "description": "fy2026-adopted: the total of \"FY 2025-26 Operating Appropriations\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-general-fund-revenue-by-source",
+      "description": "fy2026-adopted: the 6 lines of \"Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)\" add up to its stated total of 17,974,800,000 (within the book's rounding, 350,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-general-fund-revenue-by-source",
+      "description": "fy2026-adopted: the total of \"Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
