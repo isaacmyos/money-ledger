@@ -14,4 +14,16 @@ export const ALIASES: readonly StageAlias[] = [
     meaning:
       "A fiscal year's column of the appropriation sections of an enacted Connecticut budget act (public or special act)",
   },
+  // The Governor's budget book prints the revenue the proposal is built on in its "GENERAL FUND
+  // REVENUES" schedule, column "Net Projected Revenue" (current-rate revenue plus the Governor's
+  // proposed changes). "Projected" is the general "not a budget" word, but under the standing revenue
+  // ruling a budget's revenue is always an estimate; the stage comes from the edition, the Governor's
+  // book, which the place file records in the label. Listed for the lead in docs/budgets-requests.md.
+  {
+    pattern: /^Governor's Budget, General Fund Revenues: Net Projected Revenue FY (19|20)\d{2}$/,
+    stage: "proposed",
+    publisher: "Connecticut Office of Policy and Management",
+    meaning:
+      "A budget year's net projected General Fund revenue in the Governor's budget book: the budgeted revenue estimate of the proposal",
+  },
 ];

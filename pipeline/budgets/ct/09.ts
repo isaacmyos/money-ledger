@@ -11,6 +11,9 @@
 // - Adopted: the budget act as passed and signed (Public Act 25-168, Public Act 23-204, Special Act
 //   21-15), published by the General Assembly (cga.ct.gov). Its sections 1 to 12 appropriate each
 //   fund; its closing sections adopt the revenue estimates that support them.
+// - Proposed revenue: the Governor's "GENERAL FUND REVENUES" schedule in Section A of the same book
+//   (./governor-revenue.ts), column "Net Projected Revenue" of each budget year, in millions: the
+//   revenue the proposal is built on, recorded as the budgeted revenue estimate.
 // Both print each fund's agencies with an AGENCY TOTAL, the fund's total, its lapses and its net
 // appropriation, in two columns, one per fiscal year ("2025-2026", "2026-2027"); each year is its
 // own snapshot. Pages are PDF indexes; pageLabel gives the printed folio.
@@ -28,9 +31,10 @@
 //   the enacted budget as of the end of the session, including later acts (its FY 26 General Fund is
 //   $169,000 above Public Act 25-168), and neither its title nor its columns ("FY 26 $",
 //   "Legislative FY 26") name the adopted stage.
-// - The Governor's revenue schedules print "Net Projected Revenue" in millions, which the stage
-//   check refuses ("projected"), so proposed revenue is not recorded. Positions are not printed in
-//   the budget acts and are not recorded at either stage.
+// - The Governor's Special Transportation Fund revenue schedule: the proposal prints revenue for
+//   the General Fund and that fund only, not for every appropriated fund, so only the General Fund
+//   schedule is recorded (./governor-revenue.ts). Positions are not printed in the budget acts and
+//   are not recorded at either stage.
 //
 // www.cga.ct.gov serves its certificate without the GoDaddy intermediate ("Go Daddy Secure
 // Certificate Authority - G2"), so curl cannot verify it with the default trust store. It verifies
@@ -56,6 +60,7 @@ import {
   type FundSection,
   type RevenueSection,
 } from "./appropriations.ts";
+import { readGovernorRevenue, REVENUE_SUBTOTAL, REVENUE_TOTAL } from "./governor-revenue.ts";
 
 const OPM = "Connecticut Office of Policy and Management";
 const CGA = "Connecticut General Assembly";
@@ -73,6 +78,8 @@ interface Bill {
   funds: [number, number];
   /** PDF pages holding the revenue-estimate sections, when the bill has them. */
   revenue: [number, number] | null;
+  /** The Governor's book: the PDF page of its GENERAL FUND REVENUES schedule (the next page continues it). */
+  revenueSchedule: number | null;
   /** Running heads and footers. */
   noise: RegExp[];
   /** The printed folio of a PDF page. */
@@ -156,12 +163,18 @@ const billStatus = (
   terms: TERMS,
 });
 
-function proposedBill(doc: DocumentSpec, funds: [number, number], short: string): Bill {
+function proposedBill(
+  doc: DocumentSpec,
+  funds: [number, number],
+  revenueSchedule: number,
+  short: string,
+): Bill {
   return {
     doc,
     stage: "proposed",
     funds,
     revenue: null,
+    revenueSchedule,
     noise: BOOK_NOISE,
     pageLabel: (ctx, page) => bookPageLabel(ctx, doc.id, page),
     short,
@@ -181,6 +194,7 @@ function adoptedBill(
     stage: "adopted",
     funds,
     revenue,
+    revenueSchedule: null,
     noise: ACT_NOISE,
     pageLabel: (ctx, page) => actPageLabel(ctx, doc.id, page),
     short,
@@ -305,7 +319,7 @@ const BIENNIA: Biennium[] = [
     cycle: "fy2026-2027",
     years: [2026, 2027],
     columns: ["2025-2026", "2026-2027"],
-    proposed: proposedBill(GOV_2627, [185, 209], "Governor's Budget, Section C"),
+    proposed: proposedBill(GOV_2627, [185, 209], 48, "Governor's Budget, Section C"),
     adopted: adoptedBill(PA_25_168, [1, 40], [738, 744], "Public Act No. 25-168"),
     billStatus: HB_7287,
     events: (ctx) =>
@@ -337,7 +351,7 @@ const BIENNIA: Biennium[] = [
     cycle: "fy2024-2025",
     years: [2024, 2025],
     columns: ["2023-2024", "2024-2025"],
-    proposed: proposedBill(GOV_2425, [221, 243], "Governor's Budget, Section C"),
+    proposed: proposedBill(GOV_2425, [221, 243], 78, "Governor's Budget, Section C"),
     adopted: adoptedBill(PA_23_204, [1, 40], [813, 819], "Public Act No. 23-204"),
     billStatus: HB_6941,
     events: (ctx) =>
@@ -369,7 +383,7 @@ const BIENNIA: Biennium[] = [
     cycle: "fy2022-2023",
     years: [2022, 2023],
     columns: ["2021-2022", "2022-2023"],
-    proposed: proposedBill(GOV_2223, [179, 200], "Governor's Budget, Section C"),
+    proposed: proposedBill(GOV_2223, [179, 200], 42, "Governor's Budget, Section C"),
     adopted: adoptedBill(SA_21_15, [1, 35], [71, 76], "Special Act No. 21-15"),
     billStatus: HB_6689,
     events: (ctx) =>
@@ -406,6 +420,7 @@ const BIENNIA: Biennium[] = [
 const SPENDING_BASIS = "ct-gross-appropriations";
 const NET_BASIS = "ct-net-appropriations";
 const REVENUE_BASIS = "ct-revenue-estimates";
+const GOVERNOR_REVENUE_BASIS = "ct-governor-net-projected-revenue";
 
 const BASIS_TEXT = {
   gross: (scope: string) =>
@@ -697,10 +712,80 @@ function revenueTables(
   };
 }
 
+/**
+ * The Governor's General Fund revenue by source for one budget year: the schedule's "Net Projected
+ * Revenue" column (current-rate revenue plus the proposed changes), in millions, recorded as the
+ * budgeted revenue estimate. Subtotal rows are not lines; "Total - General Fund Revenues" is the
+ * total; the revenue cap deduction printed below it is not part of it.
+ */
+function governorRevenueTables(
+  ctx: PlaceContext,
+  b: Biennium,
+  bill: Bill,
+  column: Column,
+): { tables: BudgetTable[]; totals: BudgetTotal[] } {
+  if (bill.revenueSchedule === null) return { tables: [], totals: [] };
+  const first = bill.revenueSchedule;
+  const schedule = readGovernorRevenue(
+    ctx.pageText(bill.doc.id, first),
+    ctx.pageText(bill.doc.id, first + 1),
+    b.years,
+  );
+  const year = b.years[column];
+  // The first year's net column is printed on the schedule's first page, the second year's on the next.
+  const page = first + column;
+  const header = `Governor's Budget, General Fund Revenues: Net Projected Revenue FY ${year}`;
+  const title = `Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY ${year}`;
+  const cite = (row: string): BudgetCite => ({
+    doc: bill.doc.id,
+    page,
+    pageLabel: bill.pageLabel(ctx, page),
+    table: title,
+    row,
+    column: header,
+  });
+  const dollars = (millions: number) => Math.round(millions * 10) * 100_000;
+  const end = schedule.rows.findIndex((r) => r.label === REVENUE_TOTAL);
+  if (end < 0) throw new Error(`${bill.doc.id}: no "${REVENUE_TOTAL}" row`);
+  const lines = schedule.rows.slice(0, end).flatMap((r) => {
+    if (REVENUE_SUBTOTAL.test(r.label)) return [];
+    const amount = dollars(r.net[column]);
+    return amount === 0
+      ? []
+      : [lineFrom(r.label, normalizeLabel(r.label).name, amount, cite(r.label))];
+  });
+  const total = schedule.rows[end] as { label: string; net: [number, number] };
+  const table: BudgetTable = {
+    id: "revenue-general-fund-by-source",
+    measure: "revenue",
+    scope: "general_fund",
+    dimension: "source",
+    basisKey: GOVERNOR_REVENUE_BASIS,
+    precision: 100_000,
+    title,
+    total: { amount: dollars(total.net[column]), receipt: cite(total.label) },
+    lines,
+  };
+  return {
+    tables: [table],
+    totals: [
+      {
+        measure: "revenue",
+        scope: "general_fund",
+        basisKey: GOVERNOR_REVENUE_BASIS,
+        basis:
+          "Budgeted revenue estimate of the Governor's proposal: net projected General Fund revenue (revenue at current rates plus the proposed revenue changes), by source, net of the refunds, credits and transfers the schedule subtracts (the transfer to the Budget Reserve Fund among them), before the revenue cap deduction. Printed in millions of dollars to one decimal.",
+        value: table.total,
+      },
+    ],
+  };
+}
+
 const COMMON_NOTES: Record<Stage, string[]> = {
   proposed: [
     "Read from Section C of the Governor's budget book, the Governor's proposed appropriations bill. By law the Governor's bill carries the Legislative and Judicial branches' requested amounts, and subtracts the Governor's recommended reductions to them as lapses (\"Reduce Legislative Branch Funding\", \"Adjust Requested Funding\"), so those agencies' lines are their requests and the net total is the Governor's.",
-    'Not recorded for the proposal: revenue (the Governor\'s revenue schedules are in millions and headed "Net Projected Revenue") and positions (not printed in the bill).',
+    'Revenue is the Governor\'s General Fund revenue schedule in Section A of the same book ("GENERAL FUND REVENUES", in millions), column "Net Projected Revenue": revenue at current rates plus the Governor\'s proposed changes, the revenue the proposal is built on. It is recorded as the budgeted revenue estimate. The book prints revenue only for the General Fund and the Special Transportation Fund, so no all-funds revenue is recorded for the proposal.',
+    "Positions are not printed in the Governor's bill and are not recorded.",
   ],
   adopted: [
     "Read from the budget act as signed. Agencies with a single account and no AGENCY TOTAL row are recorded at that account.",
@@ -718,20 +803,23 @@ function snapshot(ctx: PlaceContext, b: Biennium, bill: Bill, column: Column): B
     noise: bill.noise,
   } satisfies BillPages);
   const spending = spendingTables(ctx, bill, funds, column, columnLabel);
-  const revenue = bill.revenue
-    ? revenueTables(
-        ctx,
-        bill,
-        readRevenueSections({
-          pageText: (p) => ctx.pageText(bill.doc.id, p),
-          first: bill.revenue[0],
-          last: bill.revenue[1],
-          noise: bill.noise,
-        }),
-        column,
-        columnLabel,
-      )
-    : { tables: [], totals: [] };
+  const revenue =
+    bill.revenueSchedule !== null
+      ? governorRevenueTables(ctx, b, bill, column)
+      : bill.revenue
+        ? revenueTables(
+            ctx,
+            bill,
+            readRevenueSections({
+              pageText: (p) => ctx.pageText(bill.doc.id, p),
+              first: bill.revenue[0],
+              last: bill.revenue[1],
+              noise: bill.noise,
+            }),
+            column,
+            columnLabel,
+          )
+        : { tables: [], totals: [] };
   return {
     id: `fy${year}-${bill.stage}`,
     fiscalYear: year,

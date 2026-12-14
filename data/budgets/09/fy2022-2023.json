@@ -336,6 +336,23 @@
               "column": "2021-2022"
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ct-governor-net-projected-revenue",
+          "basis": "Budgeted revenue estimate of the Governor's proposal: net projected General Fund revenue (revenue at current rates plus the proposed revenue changes), by source, net of the refunds, credits and transfers the schedule subtracts (the transfer to the Budget Reserve Fund among them), before the revenue cap deduction. Printed in millions of dollars to one decimal.",
+          "value": {
+            "amount": 20729500000,
+            "receipt": {
+              "doc": "governors-budget-fy2022-2023",
+              "page": 42,
+              "pageLabel": "printed page A-8",
+              "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+              "row": "Total - General Fund Revenues",
+              "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+            }
+          }
         }
       ],
       "tables": [
@@ -1327,12 +1344,441 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ct-governor-net-projected-revenue",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+          "total": {
+            "amount": 20729500000,
+            "receipt": {
+              "doc": "governors-budget-fy2022-2023",
+              "page": 42,
+              "pageLabel": "printed page A-8",
+              "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+              "row": "Total - General Fund Revenues",
+              "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+            }
+          },
+          "lines": [
+            {
+              "key": "pit-withholding",
+              "name": "PIT - Withholding",
+              "original": "PIT - Withholding",
+              "amount": 7184600000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "PIT - Withholding",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "pit-estimates-and-finals",
+              "name": "PIT - Estimates and Finals",
+              "original": "PIT - Estimates and Finals",
+              "amount": 2589100000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "PIT - Estimates and Finals",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "sales-and-use-tax",
+              "name": "Sales and Use Tax",
+              "original": "Sales & Use Tax",
+              "amount": 4513800000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Sales & Use Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "corporation-tax",
+              "name": "Corporation Tax",
+              "original": "Corporation Tax",
+              "amount": 1090700000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Corporation Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "pass-through-entity-tax",
+              "name": "Pass-Through Entity Tax",
+              "original": "Pass-Through Entity Tax",
+              "amount": 1233300000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Pass-Through Entity Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "public-service-tax",
+              "name": "Public Service Tax",
+              "original": "Public Service Tax",
+              "amount": 272800000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Public Service Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "inheritance-and-estate-tax",
+              "name": "Inheritance and Estate Tax",
+              "original": "Inheritance & Estate Tax",
+              "amount": 154400000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Inheritance & Estate Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "insurance-companies-tax",
+              "name": "Insurance Companies Tax",
+              "original": "Insurance Companies Tax",
+              "amount": 224700000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Insurance Companies Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "cigarettes-tax",
+              "name": "Cigarettes Tax",
+              "original": "Cigarettes Tax",
+              "amount": 317700000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Cigarettes Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "real-estate-conveyance-tax",
+              "name": "Real Estate Conveyance Tax",
+              "original": "Real Estate Conveyance Tax",
+              "amount": 237400000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Real Estate Conveyance Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "alcoholic-beverages-tax",
+              "name": "Alcoholic Beverages Tax",
+              "original": "Alcoholic Beverages Tax",
+              "amount": 73600000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Alcoholic Beverages Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "admissions-and-dues-tax",
+              "name": "Admissions and Dues Tax",
+              "original": "Admissions & Dues Tax",
+              "amount": 36400000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Admissions & Dues Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "health-provider-tax",
+              "name": "Health Provider Tax",
+              "original": "Health Provider Tax",
+              "amount": 989200000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Health Provider Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "miscellaneous-tax",
+              "name": "Miscellaneous Tax",
+              "original": "Miscellaneous Tax",
+              "amount": 65200000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Miscellaneous Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "less-refunds-of-tax",
+              "name": "Less Refunds of Tax",
+              "original": "Less Refunds of Tax",
+              "amount": -1571700000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Less Refunds of Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "less-earned-income-tax-credit",
+              "name": "Less Earned Income Tax Credit",
+              "original": "Less Earned Income Tax Credit",
+              "amount": -104000000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Less Earned Income Tax Credit",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "less-r-and-d-credit-exchange",
+              "name": "Less R and D Credit Exchange",
+              "original": "Less R&D Credit Exchange",
+              "amount": -6600000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Less R&D Credit Exchange",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "transfers-special-revenue",
+              "name": "Transfers-Special Revenue",
+              "original": "Transfers-Special Revenue",
+              "amount": 373300000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Transfers-Special Revenue",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "indian-gaming-payments",
+              "name": "Indian Gaming Payments",
+              "original": "Indian Gaming Payments",
+              "amount": 232600000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Indian Gaming Payments",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "licenses-permits-fees",
+              "name": "Licenses, Permits, Fees",
+              "original": "Licenses, Permits, Fees",
+              "amount": 366500000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Licenses, Permits, Fees",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "sales-of-commodities",
+              "name": "Sales of Commodities",
+              "original": "Sales of Commodities",
+              "amount": 25900000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Sales of Commodities",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "rents-fines-escheats",
+              "name": "Rents, Fines, Escheats",
+              "original": "Rents, Fines, Escheats",
+              "amount": 160000000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Rents, Fines, Escheats",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "investment-income",
+              "name": "Investment Income",
+              "original": "Investment Income",
+              "amount": 6600000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Investment Income",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 245400000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Miscellaneous",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "less-refunds-of-payments",
+              "name": "Less Refunds of Payments",
+              "original": "Less Refunds of Payments",
+              "amount": -62600000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Less Refunds of Payments",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 1549700000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Federal Grants",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "transfer-from-tobacco-settlement",
+              "name": "Transfer From Tobacco Settlement",
+              "original": "Transfer From Tobacco Settlement",
+              "amount": 113100000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Transfer From Tobacco Settlement",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "transfers-from-to-other-funds",
+              "name": "Transfers From/(To) Other Funds",
+              "original": "Transfers From/(To) Other Funds",
+              "amount": 730400000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Transfers From/(To) Other Funds",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            },
+            {
+              "key": "transfer-to-brf-volatility",
+              "name": "Transfer to BRF - Volatility",
+              "original": "Transfer to BRF - Volatility",
+              "amount": -312000000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 42,
+                "pageLabel": "printed page A-8",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022",
+                "row": "Transfer to BRF - Volatility",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2022"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "General Fund lapses subtracted from gross to net appropriations: Unallocated Lapse (-48,215,570); Unallocated Lapse - Judicial (-5,000,000); CREATES Savings Initiative Lapse (-20,000,000); Adjust Requested Funding - Legislative (-20,641,454); Adjust Requested Funding - Judicial (-3,796,050).",
         "Read from Section C of the Governor's budget book, the Governor's proposed appropriations bill. By law the Governor's bill carries the Legislative and Judicial branches' requested amounts, and subtracts the Governor's recommended reductions to them as lapses (\"Reduce Legislative Branch Funding\", \"Adjust Requested Funding\"), so those agencies' lines are their requests and the net total is the Governor's.",
-        "Not recorded for the proposal: revenue (the Governor's revenue schedules are in millions and headed \"Net Projected Revenue\") and positions (not printed in the bill)."
+        "Revenue is the Governor's General Fund revenue schedule in Section A of the same book (\"GENERAL FUND REVENUES\", in millions), column \"Net Projected Revenue\": revenue at current rates plus the Governor's proposed changes, the revenue the proposal is built on. It is recorded as the budgeted revenue estimate. The book prints revenue only for the General Fund and the Special Transportation Fund, so no all-funds revenue is recorded for the proposal.",
+        "Positions are not printed in the Governor's bill and are not recorded."
       ]
     },
     {
@@ -3556,6 +4002,23 @@
               "column": "2022-2023"
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ct-governor-net-projected-revenue",
+          "basis": "Budgeted revenue estimate of the Governor's proposal: net projected General Fund revenue (revenue at current rates plus the proposed revenue changes), by source, net of the refunds, credits and transfers the schedule subtracts (the transfer to the Budget Reserve Fund among them), before the revenue cap deduction. Printed in millions of dollars to one decimal.",
+          "value": {
+            "amount": 21402900000,
+            "receipt": {
+              "doc": "governors-budget-fy2022-2023",
+              "page": 43,
+              "pageLabel": "printed page A-9",
+              "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+              "row": "Total - General Fund Revenues",
+              "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+            }
+          }
         }
       ],
       "tables": [
@@ -4547,13 +5010,442 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ct-governor-net-projected-revenue",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+          "total": {
+            "amount": 21402900000,
+            "receipt": {
+              "doc": "governors-budget-fy2022-2023",
+              "page": 43,
+              "pageLabel": "printed page A-9",
+              "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+              "row": "Total - General Fund Revenues",
+              "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "pit-withholding",
+              "name": "PIT - Withholding",
+              "original": "PIT - Withholding",
+              "amount": 7490600000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "PIT - Withholding",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "pit-estimates-and-finals",
+              "name": "PIT - Estimates and Finals",
+              "original": "PIT - Estimates and Finals",
+              "amount": 2651500000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "PIT - Estimates and Finals",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "sales-and-use-tax",
+              "name": "Sales and Use Tax",
+              "original": "Sales & Use Tax",
+              "amount": 4546100000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Sales & Use Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "corporation-tax",
+              "name": "Corporation Tax",
+              "original": "Corporation Tax",
+              "amount": 1098500000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Corporation Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "pass-through-entity-tax",
+              "name": "Pass-Through Entity Tax",
+              "original": "Pass-Through Entity Tax",
+              "amount": 1301500000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Pass-Through Entity Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "public-service-tax",
+              "name": "Public Service Tax",
+              "original": "Public Service Tax",
+              "amount": 279800000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Public Service Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "inheritance-and-estate-tax",
+              "name": "Inheritance and Estate Tax",
+              "original": "Inheritance & Estate Tax",
+              "amount": 150200000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Inheritance & Estate Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "insurance-companies-tax",
+              "name": "Insurance Companies Tax",
+              "original": "Insurance Companies Tax",
+              "amount": 220400000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Insurance Companies Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "cigarettes-tax",
+              "name": "Cigarettes Tax",
+              "original": "Cigarettes Tax",
+              "amount": 301200000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Cigarettes Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "real-estate-conveyance-tax",
+              "name": "Real Estate Conveyance Tax",
+              "original": "Real Estate Conveyance Tax",
+              "amount": 244800000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Real Estate Conveyance Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "alcoholic-beverages-tax",
+              "name": "Alcoholic Beverages Tax",
+              "original": "Alcoholic Beverages Tax",
+              "amount": 74000000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Alcoholic Beverages Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "admissions-and-dues-tax",
+              "name": "Admissions and Dues Tax",
+              "original": "Admissions & Dues Tax",
+              "amount": 39900000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Admissions & Dues Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "health-provider-tax",
+              "name": "Health Provider Tax",
+              "original": "Health Provider Tax",
+              "amount": 991300000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Health Provider Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "miscellaneous-tax",
+              "name": "Miscellaneous Tax",
+              "original": "Miscellaneous Tax",
+              "amount": 77400000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Miscellaneous Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "less-refunds-of-tax",
+              "name": "Less Refunds of Tax",
+              "original": "Less Refunds of Tax",
+              "amount": -1627700000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Less Refunds of Tax",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "less-earned-income-tax-credit",
+              "name": "Less Earned Income Tax Credit",
+              "original": "Less Earned Income Tax Credit",
+              "amount": -107000000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Less Earned Income Tax Credit",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "less-r-and-d-credit-exchange",
+              "name": "Less R and D Credit Exchange",
+              "original": "Less R&D Credit Exchange",
+              "amount": -6800000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Less R&D Credit Exchange",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "transfers-special-revenue",
+              "name": "Transfers-Special Revenue",
+              "original": "Transfers-Special Revenue",
+              "amount": 380800000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Transfers-Special Revenue",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "indian-gaming-payments",
+              "name": "Indian Gaming Payments",
+              "original": "Indian Gaming Payments",
+              "amount": 275700000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Indian Gaming Payments",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "licenses-permits-fees",
+              "name": "Licenses, Permits, Fees",
+              "original": "Licenses, Permits, Fees",
+              "amount": 339400000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Licenses, Permits, Fees",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "sales-of-commodities",
+              "name": "Sales of Commodities",
+              "original": "Sales of Commodities",
+              "amount": 26600000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Sales of Commodities",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "rents-fines-escheats",
+              "name": "Rents, Fines, Escheats",
+              "original": "Rents, Fines, Escheats",
+              "amount": 164400000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Rents, Fines, Escheats",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "investment-income",
+              "name": "Investment Income",
+              "original": "Investment Income",
+              "amount": 7400000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Investment Income",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 237900000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Miscellaneous",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "less-refunds-of-payments",
+              "name": "Less Refunds of Payments",
+              "original": "Less Refunds of Payments",
+              "amount": -63800000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Less Refunds of Payments",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 1596600000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Federal Grants",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "transfer-from-tobacco-settlement",
+              "name": "Transfer From Tobacco Settlement",
+              "original": "Transfer From Tobacco Settlement",
+              "amount": 112200000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Transfer From Tobacco Settlement",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "transfers-from-to-other-funds",
+              "name": "Transfers From/(To) Other Funds",
+              "original": "Transfers From/(To) Other Funds",
+              "amount": 938600000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Transfers From/(To) Other Funds",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            },
+            {
+              "key": "transfer-to-brf-volatility",
+              "name": "Transfer to BRF - Volatility",
+              "original": "Transfer to BRF - Volatility",
+              "amount": -338600000,
+              "receipt": {
+                "doc": "governors-budget-fy2022-2023",
+                "page": 43,
+                "pageLabel": "printed page A-9",
+                "table": "Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023",
+                "row": "Transfer to BRF - Volatility",
+                "column": "Governor's Budget, General Fund Revenues: Net Projected Revenue FY 2023"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "Governor's Budget, Section C, Section 3: sums appropriated from the BANKING FUND prints a row \"Adjust Requested Funding - Judicial\" of 18,106 under no agency, just above the fund's total, which does not include it (printed page C-17). It is not a line of any table.",
         "General Fund lapses subtracted from gross to net appropriations: Unallocated Lapse (-48,215,570); Unallocated Lapse - Judicial (-5,000,000); CREATES Savings Initiative Lapse (-115,000,000); Adjust Requested Funding - Legislative (-23,166,501); Adjust Requested Funding - Elections, Ethics and Freedom of (1,042); Adjust Requested Funding - Judicial (-2,198,558).",
         "Read from Section C of the Governor's budget book, the Governor's proposed appropriations bill. By law the Governor's bill carries the Legislative and Judicial branches' requested amounts, and subtracts the Governor's recommended reductions to them as lapses (\"Reduce Legislative Branch Funding\", \"Adjust Requested Funding\"), so those agencies' lines are their requests and the net total is the Governor's.",
-        "Not recorded for the proposal: revenue (the Governor's revenue schedules are in millions and headed \"Net Projected Revenue\") and positions (not printed in the bill)."
+        "Revenue is the Governor's General Fund revenue schedule in Section A of the same book (\"GENERAL FUND REVENUES\", in millions), column \"Net Projected Revenue\": revenue at current rates plus the Governor's proposed changes, the revenue the proposal is built on. It is recorded as the budgeted revenue estimate. The book prints revenue only for the General Fund and the Special Transportation Fund, so no all-funds revenue is recorded for the proposal.",
+        "Positions are not printed in the Governor's bill and are not recorded."
       ]
     },
     {
@@ -6585,6 +7477,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2022-proposed-revenue-general-fund-by-source",
+      "description": "fy2022-proposed: the 29 lines of \"Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022\" add up to its stated total of 20,729,500,000 (within the book's rounding, 1,500,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-revenue-general-fund-by-source",
+      "description": "fy2022-proposed: the total of \"Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2022\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2022-proposed-spending",
       "description": "fy2022-proposed: general fund spending is no more than all-funds spending",
       "passed": true
@@ -6677,6 +7579,16 @@
     {
       "id": "total-fy2023-proposed-spending-all-funds-by-fund",
       "description": "fy2023-proposed: the total of \"Governor's Budget, Section C, Sections 1 to 9: total appropriated from each fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-revenue-general-fund-by-source",
+      "description": "fy2023-proposed: the 29 lines of \"Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023\" add up to its stated total of 21,402,900,000 (within the book's rounding, 1,500,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-revenue-general-fund-by-source",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (Governor's Budget, Section A, GENERAL FUND REVENUES, in millions): Net Projected Revenue FY 2023\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
