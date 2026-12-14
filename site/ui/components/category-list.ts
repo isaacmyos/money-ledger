@@ -29,6 +29,8 @@ export interface CategoryListProps {
   period?: string | undefined;
   /** What the rows are: categories (the default) or programs. */
   noun?: Noun;
+  /** Read aloud but not shown: the card around the list already says what it is. */
+  quietTitle?: boolean | undefined;
 }
 
 function bar(fraction: number): string {
@@ -93,7 +95,7 @@ ${bar(scale(split.restAmount))}`;
   const missing = splitNotes(split, { zeros: true, period: p.period });
   const sub = p.description === undefined ? "" : `<p class="block-sub">${esc(p.description)}</p>`;
   return `<section class="block">
-<header class="block-head">${heading(p.level ?? 3, p.title, "block-title")}${sub}</header>
+${p.quietTitle === true && sub === "" ? heading(p.level ?? 3, p.title, "sr") : `<header class="block-head">${heading(p.level ?? 3, p.title, "block-title")}${sub}</header>`}
 <ol class="cats">
 ${rows.join("\n")}
 </ol>

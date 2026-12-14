@@ -131,9 +131,10 @@ export function trendPair(data: SiteData, p: TrendPairProps): string {
   const years = p.points.map((pt) => pt.year);
   const last = Math.max(...years);
   const lead = p.description === undefined ? "" : `${p.description} `;
+  // The two views carry distinct titles, so a page never has two identical headings.
   const actual = trendChart({
     id: `${p.id}-actual`,
-    title: p.title,
+    title: `${p.title}, in actual dollars`,
     description: `${lead}In each year's dollars, as reported.`,
     points: p.points,
     valueLabel: p.valueLabel,
@@ -158,7 +159,7 @@ export function trendPair(data: SiteData, p: TrendPairProps): string {
   const gap = d.gapShort(years);
   const adjusted = trendChart({
     id: p.id,
-    title: p.title,
+    title: `${p.title}, after inflation`,
     description: `${lead}Adjusted for inflation, in ${d.label}.${gap === null ? "" : ` ${gap}`}`,
     points: p.points.map((pt) => ({
       year: pt.year,

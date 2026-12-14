@@ -212,3 +212,79 @@
 .cmp-label a {
   color: inherit;
 }
+
+/* ---------- The bare page: pickers beside a map of states to click ---------- */
+
+.pick {
+  display: grid;
+  gap: var(--space-24);
+  align-items: start;
+  margin-bottom: var(--space-32);
+}
+
+.pick-title {
+  margin-bottom: var(--space-12);
+  font-size: var(--text-17);
+}
+
+.pick .picker-states {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.picker-add {
+  justify-self: start;
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.picker-add[hidden],
+.picker label[hidden] {
+  display: none;
+}
+
+.map-state.is-picked .map-shape,
+.map-state.is-picked .map-chip {
+  fill: var(--map-5);
+}
+
+.map-state.is-picked .map-label {
+  fill: var(--map-ink-5);
+}
+
+/* With a comparison shown, the map and the second scope switch give way to the result. */
+.pick.has-result .pick-map,
+.pick.has-result fieldset {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .pick {
+    grid-template-columns: minmax(18rem, 2fr) minmax(0, 3fr);
+    gap: var(--space-48);
+  }
+}
+
+/* States not chosen are neutral, so the chosen ones stand out. */
+.pick-map .map-b1 {
+  fill: var(--track);
+  background: var(--track);
+}
+
+.pick-map .map-ink-1 {
+  fill: var(--ink-2);
+}
+
+/* The error notice: the compare page's, when its figures fail to load. */
+.notice--error {
+  background: var(--attention-wash);
+}
+
+.notice--error .notice-icon {
+  color: var(--attention);
+}

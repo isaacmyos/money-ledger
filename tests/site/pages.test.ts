@@ -453,12 +453,15 @@ describe("design review, December 2026", () => {
     expect(chips).toContain("Census 2024 · population");
   });
 
-  it("lists only related pairs under a comparison, and every pair on the landing page", () => {
+  it("lists only related pairs under a comparison, and a few suggestions on the landing page", () => {
     const pair = text(page("compare/mn-wi"));
     expect(pair).toContain("Iowa and Minnesota");
     expect(pair).not.toContain("Alabama and Florida");
-    expect(pair).toContain("Every common comparison");
-    expect(text(page("compare"))).toContain("Alabama and Florida");
+    // The landing page leads with the pickers and the map, not a wall of every pair.
+    const landing = page("compare");
+    expect(landing).toContain('id="pick-map"');
+    expect(text(landing)).toContain("California and Texas");
+    expect(text(landing)).not.toContain("Alabama and Florida");
   });
 
   it("says each function in a comparison has its own scale", () => {

@@ -129,7 +129,7 @@
 .switch {
   display: grid;
   gap: var(--space-8);
-  padding-bottom: var(--space-48);
+  padding-bottom: var(--space-16);
 }
 
 .switch-note {
@@ -189,54 +189,6 @@
 .links[hidden],
 .links [hidden] {
   display: none;
-}
-
-/* Short labels (state names) take two columns from the smallest phones up, so a list of 51
-   states is half as long to scroll past. */
-.links--short {
-  columns: 2;
-  column-gap: var(--space-16);
-}
-
-.links--short li {
-  break-inside: avoid;
-}
-
-.links--short li:first-child .link-row {
-  border-top: 1px solid var(--line);
-}
-
-/* In two narrow columns the chevron costs a line break ("District of / Columbia") and adds
-   nothing: every row is plainly a link. */
-@media (max-width: 639px) {
-  .links--short .link-chevron {
-    display: none;
-  }
-}
-
-@media (min-width: 640px) {
-  .links--short {
-    column-gap: var(--space-32);
-  }
-
-  .links--dense {
-    columns: 2;
-    column-gap: var(--space-32);
-  }
-
-  .links--dense li {
-    break-inside: avoid;
-  }
-
-  .links--dense li:first-child .link-row {
-    border-top: 1px solid var(--line);
-  }
-}
-
-@media (min-width: 1024px) {
-  .links--dense {
-    columns: 3;
-  }
 }
 
 /* ---------- Prose ---------- */

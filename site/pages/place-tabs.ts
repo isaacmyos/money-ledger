@@ -816,12 +816,13 @@ function renderCategoryTab(c: Context, kind: "spending" | "revenue"): string {
         ),
       })
     : "";
+  // The year's breakdown beside its trend (two columns on wide screens, as the federal tabs),
+  // so both sit in the first screen; then the groups and the full table.
   const body = `${head}${stack(
-    hundred,
+    grid(2, hundred, trendCard(c, kind)),
     kind === "revenue" ? revenueMix(c) : responsibilities(c),
     everyRow(c, kind),
     kind === "revenue" ? federalAidPointer(c) : "",
-    trendCard(c, kind),
   )}`;
   return frame(
     c,

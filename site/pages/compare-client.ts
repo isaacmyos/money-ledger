@@ -5,7 +5,6 @@ import "../ui/interactions.ts";
 import type { CompareData } from "./compare-data.ts";
 import { compareTitle, parsePick, pickQuery, renderComparison } from "./compare-view.ts";
 import { errorState } from "../ui/components/notices.ts";
-import { icon } from "../ui/icons.ts";
 
 async function run(): Promise<void> {
   const result = document.getElementById("compare-result");
@@ -19,7 +18,7 @@ async function run(): Promise<void> {
   } catch {
     result.innerHTML = errorState({
       title: "This comparison didn't load",
-      body: "Something went wrong fetching the figures. Reload the page, or choose one of the common comparisons below.",
+      body: "Something went wrong fetching the figures. Reload the page, or choose one of the popular comparisons below.",
       level: 2,
       live: true,
     });
@@ -29,7 +28,8 @@ async function run(): Promise<void> {
   result.innerHTML = renderComparison(data, pick, {
     scopeHref: (scope) => pickQuery(pick.slugs, scope),
   });
-  if (pick.slugs.length >= 2) foldPairs();
+  // A comparison on the bare page: the map gives way, so the result is near the top.
+  if (pick.slugs.length >= 2) document.querySelector(".pick")?.classList.add("has-result");
   const fold = document.getElementById("picker");
   if (pick.slugs.length >= 2 && fold instanceof HTMLDetailsElement) {
     fold.open = false;
@@ -48,28 +48,89 @@ async function run(): Promise<void> {
     selects.forEach((select, i) => {
       select.value = pick.slugs[i] ?? "";
     });
+    selects[0]?.dispatchEvent(new Event("change"));
     for (const radio of form.querySelectorAll<HTMLInputElement>('input[name="scope"]'))
       radio.checked = radio.value === pick.scope;
   }
 }
 
 /**
- * Under a comparison the bare page's list of every pair (130 rows) would bury the footer; it
- * gives way to one link back to it, as the pre-rendered pair pages have.
+ * The pickers and the map are one choice: clicking a state adds it to the first empty picker (or
+ * takes it out), the chips list the picks, and "Add another state" shows a third and fourth
+ * picker. The selects stay the form's fields, so Compare submits them as before.
  */
-function foldPairs(): void {
-  const common = document.getElementById("common");
-  if (common === null) return;
-  for (const el of common.querySelectorAll<HTMLElement>(".find, #pairs, #pairs-status"))
-    el.hidden = true;
-  const intro = common.querySelector(".section-intro");
-  if (intro !== null) intro.textContent = "Neighboring states and popular pairs, ready to open.";
-  const more = document.createElement("ul");
-  more.className = "links";
-  more.innerHTML = `<li><a class="link-row" href="/compare/#common"><span class="link-label">Every common comparison</span>${icon("chevron", "icon link-chevron")}</a></li>`;
-  common.append(more);
+function initPicker(): void {
+  const form = document.getElementById("compare-form");
+  if (!(form instanceof HTMLFormElement)) return;
+  const selects = [...form.querySelectorAll("select")];
+  const labels = selects.map((s) => s.closest("label") as HTMLElement);
+  const add = document.getElementById("picker-add");
+  const status = document.getElementById("picker-status");
+  const states = [...document.querySelectorAll<SVGAElement>("#pick-map .map-state")];
+  const slugOf = (a: Element) => (a.getAttribute("href") ?? "").replace(/\//g, "");
+  const say = (text: string) => {
+    if (status !== null) status.textContent = text;
+  };
+  const sync = () => {
+    selects.forEach((s, i) => {
+      if (s.value !== "" && labels[i] !== undefined) labels[i].hidden = false;
+    });
+    const picked = new Set(selects.map((s) => s.value).filter((v) => v !== ""));
+    for (const a of states) {
+      const on = picked.has(slugOf(a));
+      a.classList.toggle("is-picked", on);
+      a.setAttribute("aria-pressed", String(on));
+      // A toggle's name is the state alone ("MN, Minnesota"); pressed says whether it's chosen.
+      const title = a.querySelector("title");
+      if (title !== null) title.textContent = (title.textContent ?? "").replace(/: .*$/, "");
+    }
+    const hidden = labels.findIndex((l) => l.hidden);
+    if (add !== null) add.hidden = hidden === -1;
+  };
+  const reveal = () => {
+    const next = labels.find((l) => l.hidden);
+    if (next !== undefined) next.hidden = false;
+    return next?.querySelector("select") ?? null;
+  };
+  for (const a of states) {
+    // Without JavaScript each state is a link to its page; here it is a toggle.
+    a.setAttribute("role", "button");
+    a.addEventListener("keydown", (event) => {
+      if (event.key !== " ") return;
+      event.preventDefault();
+      a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    });
+    a.addEventListener("click", (event) => {
+      event.preventDefault();
+      const slug = slugOf(a);
+      const name = a.querySelector("title")?.textContent?.split(", ")[1] ?? slug;
+      const has = selects.find((s) => s.value === slug);
+      if (has !== undefined) {
+        has.value = "";
+        say(`${name} removed`);
+      } else {
+        const empty =
+          selects.find((s) => s.value === "" && !(s.closest("label") as HTMLElement).hidden) ??
+          reveal();
+        if (empty === null || empty === undefined) {
+          say("Up to 4 states: take one out first");
+          return;
+        }
+        empty.value = slug;
+        say(`${name} added`);
+      }
+      sync();
+    });
+  }
+  add?.addEventListener("click", () => {
+    reveal()?.focus();
+    sync();
+  });
+  for (const s of selects) s.addEventListener("change", sync);
+  sync();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initPicker();
   void run();
 });

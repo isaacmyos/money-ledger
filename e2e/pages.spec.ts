@@ -206,9 +206,19 @@ test.describe("interaction", () => {
     await expect(page.locator("h1")).toHaveText("California, Texas and New York compared");
     await expect(page.locator("#compare-result .cmp-row")).not.toHaveCount(0);
     await expect(page.locator(".switch [aria-current=page]")).toHaveText("State government");
-    // The list of every pair gives way to one link under a comparison.
-    await expect(page.locator("#pairs")).toBeHidden();
-    await expect(page.getByRole("link", { name: "Every common comparison" })).toBeVisible();
+    // The map gives way to the result; the third picker shows its pick.
+    await expect(page.locator("#pick-map")).toBeHidden();
+    await expect(page.locator("#compare-form select").nth(2)).toHaveValue("ny");
+  });
+
+  test("clicking states on the compare map picks them", async ({ page }) => {
+    await page.goto("/compare/");
+    for (const fips of ["27", "55"])
+      await page.locator(`#pick-map .map-state[data-fips="${fips}"]`).click();
+    await expect(page.locator('#pick-map [aria-pressed="true"]')).toHaveCount(2);
+    await expect(page.locator("#compare-form select").nth(1)).toHaveValue("wi");
+    await page.locator('#pick-map .map-state[data-fips="55"]').press("Enter");
+    await expect(page.locator("#compare-form select").nth(1)).toHaveValue("");
   });
 });
 

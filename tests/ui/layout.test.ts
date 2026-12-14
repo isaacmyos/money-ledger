@@ -13,7 +13,7 @@ import {
 import { receiptBody } from "../../site/ui/components/receipt.ts";
 import { figure } from "../../site/ui/figure.ts";
 import { show } from "../../site/ui/format.ts";
-import { uiCss } from "../../site/ui/assets.ts";
+import { cssPart, uiCss } from "../../site/ui/assets.ts";
 
 const SOURCE: Source = {
   id: "s",
@@ -60,7 +60,8 @@ describe("layout components", () => {
     // Short labels (state names) take two columns even on a phone, and are dense on wide screens.
     const short = linkList({ items: [{ label: "Iowa", href: "/ia/" }], short: true });
     expect(short).toContain('class="links links--dense links--short"');
-    expect(uiCss()).toMatch(/\.links--short \{\s*columns: 2;/);
+    // Only the home page has one, so its rules live in extra.css with the map.
+    expect(cssPart("extra")).toMatch(/\.links--short \{\s*columns: 2;/);
     const field = searchField({
       id: "q",
       label: "Search",

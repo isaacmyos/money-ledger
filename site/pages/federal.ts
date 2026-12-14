@@ -275,8 +275,8 @@ function categories(data: SiteData, latest: FinanceRecord): { out: string; inn: 
   const label = fy(latest.fiscalYear);
   const { parts, negatives } = outlayParts(data, latest);
   const out = categoryList({
-    title: "Where the money goes",
-    description: `${label.replace(/^f/, "F")} net outlays by Treasury's budget functions.`,
+    title: `Net outlays by budget function, ${label}`,
+    quietTitle: true,
     parts,
     drawerId: "outlays-rest",
     context: `, ${label}`,
@@ -290,8 +290,8 @@ function categories(data: SiteData, latest: FinanceRecord): { out: string; inn: 
     receipts.length === 0
       ? ""
       : categoryList({
-          title: "Where the money comes from",
-          description: `${label.replace(/^f/, "F")} receipts by source.`,
+          title: `Receipts by source, ${label}`,
+          quietTitle: true,
           parts: receipts,
           drawerId: "receipts-rest",
           context: `, ${label}`,
@@ -610,8 +610,17 @@ export function renderFederalPages(data: SiteData): { path: string; html: string
         }),
       ),
     )}`,
-    revenue: `${pageHead({ title: "Where federal money comes from", sub: `${esc(label.replace(/^f/, "F"))} receipts by Treasury's categories.` })}${stack(
-      inn === "" ? "" : card({ id: "receipts", title: "Every source", body: inn }),
+    // The breakdown beside its trend: two columns on wide screens, one on phones (.g2).
+    revenue: `${pageHead({ title: "Where federal money comes from" })}${grid(
+      2,
+      inn === ""
+        ? ""
+        : card({
+            id: "receipts",
+            title: "Every source",
+            cap: `${esc(label.replace(/^f/, "F"))} receipts by Treasury's categories.`,
+            body: inn,
+          }),
       tr === null
         ? ""
         : card({
@@ -621,8 +630,14 @@ export function renderFederalPages(data: SiteData): { path: string; html: string
             body: tr.receipts,
           }),
     )}`,
-    spending: `${pageHead({ title: "Where federal money goes", sub: `${esc(label.replace(/^f/, "F"))} net outlays by Treasury's budget functions.` })}${stack(
-      card({ id: "outlays", title: "Every function", body: out }),
+    spending: `${pageHead({ title: "Where federal money goes" })}${grid(
+      2,
+      card({
+        id: "outlays",
+        title: "Every function",
+        cap: `${esc(label.replace(/^f/, "F"))} net outlays by Treasury's budget functions.`,
+        body: out,
+      }),
       tr === null
         ? ""
         : card({

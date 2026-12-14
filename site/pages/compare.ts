@@ -2,8 +2,8 @@
 // and a few popular pairs are pre-rendered (/compare/ia-mn/), so comparing works without
 // JavaScript; with it, the picker renders any pick from /compare/data.json in the browser.
 import { page } from "../ui/components/frame.ts";
-import { linkList, pageIntro, searchField, section } from "../ui/components/layout.ts";
-import { emptyState } from "../ui/components/notices.ts";
+import { pageIntro, section } from "../ui/components/layout.ts";
+import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";
 import { esc } from "../ui/html.ts";
 import { compareData, type CompareData, type CompareScope } from "./compare-data.ts";
 import { compareTitle, MAX_PICKS, renderComparison } from "./compare-view.ts";
@@ -15,8 +15,8 @@ import type { RenderedPage } from "./place.ts";
 /** The compare page's one script: the site's interactions plus the comparison renderer. */
 export const COMPARE_JS_PATH = "/compare.js";
 
-/** The picker; on a page that already shows a comparison it folds away behind "Change states". */
-function picker(data: CompareData, picked: readonly string[], scope: CompareScope): string {
+/** The state pickers: two shown, two more one tap away ("Add another state"). */
+function pickerForm(data: CompareData, picked: readonly string[], scope: CompareScope): string {
   const selects = Array.from({ length: MAX_PICKS }, (_, i) => {
     const options = data.places
       .map(
@@ -25,7 +25,8 @@ function picker(data: CompareData, picked: readonly string[], scope: CompareScop
       )
       .join("");
     const optional = i >= 2 ? " (optional)" : "";
-    return `<label>State ${i + 1}${optional}<select name="s"><option value="">Choose a state</option>${options}</select></label>`;
+    const more = i >= 2 && picked[i] === undefined ? " hidden" : "";
+    return `<label${more}>State ${i + 1}${optional}<select name="s"><option value="">Choose a state</option>${options}</select></label>`;
   }).join("");
   const scopes = (["state_and_local", "state_government"] as const)
     .map(
@@ -33,59 +34,88 @@ function picker(data: CompareData, picked: readonly string[], scope: CompareScop
         `<label><input type="radio" name="scope" value="${s}"${s === scope ? " checked" : ""}><span>${esc(SCOPE_LABELS[s].short)}</span></label>`,
     )
     .join("");
-  const form = `<form class="picker" action="/compare/" method="get" id="compare-form">
+  return `<form class="picker" action="/compare/" method="get" id="compare-form">
 <div class="picker-states">${selects}</div>
+<button class="picker-add" type="button" id="picker-add">+ Add another state</button>
 <fieldset><legend>Which governments</legend><div class="segmented">${scopes}</div></fieldset>
 <div class="picker-actions"><button class="button" type="submit">Compare</button></div>
+<p class="sr" id="picker-status" aria-live="polite"></p>
 </form>`;
-  // Open on the bare page; folded once a comparison shows (compare-client folds it after rendering).
-  return `<details class="picker-fold js-only" id="picker"${picked.length === 0 ? " open" : ""}><summary>${picked.length === 0 ? "Choose states" : "Change states"}</summary>${form}</details>`;
-}
-
-function pairItems(data: CompareData, only?: (pair: readonly [string, string]) => boolean) {
-  const names = new Map(data.places.map((p) => [p.slug, p.name]));
-  return commonPairs(new Set(names.keys()))
-    .filter((pair) => only === undefined || only(pair))
-    .map(([a, b]) => {
-      const [first, second] = [names.get(a) ?? a, names.get(b) ?? b].sort();
-      return { label: `${first} and ${second}`, href: comparePath([a, b]) };
-    })
-    .sort((x, y) => (x.label < y.label ? -1 : x.label > y.label ? 1 : 0));
 }
 
 /**
- * Under a comparison, only the pairs that share a state with it, then the way to all of them: the
- * full list of every neighboring pair is a page of its own, not a footnote to this one.
+ * The bare page: pickers beside a map to click states on. Without JavaScript the map's states
+ * link to their own pages, and the suggestions are pre-rendered comparisons.
  */
-function relatedPairs(data: CompareData, picked: readonly string[]): string {
-  const current = comparePath([...picked]);
-  const items = pairItems(
-    data,
-    ([a, b]) => (picked.includes(a) || picked.includes(b)) && comparePath([a, b]) !== current,
-  );
-  return section({
-    id: "common",
-    title: "More comparisons",
-    intro: "Each of these states beside its neighbors.",
-    body: linkList({
-      items: [...items, { label: "Every common comparison", href: "/compare/#common" }],
-      dense: true,
-      label: "More comparisons",
-    }),
+function pickerPanel(data: CompareData): string {
+  const slugOf = new Map(data.places.map((p) => [p.name, p.slug]));
+  const values: Record<string, MapValue> = {};
+  for (const p of US_MAP_PLACES) {
+    const slug = slugOf.get(p.name);
+    values[p.fips] = {
+      bucket: slug === undefined ? null : 0,
+      label: slug === undefined ? "not on this site" : "its page",
+      href: slug === undefined ? "/places/" : `/${slug}/`,
+    };
+  }
+  const map = usMap({
+    id: "pick-map",
+    title: "Or click states on the map",
+    values,
+    legend: { title: "States on the map", buckets: ["Not chosen", "Chosen"] },
+    valueLabel: "Chosen",
+    level: 2,
+    list: false,
   });
+  return `<div class="pick">
+<div class="pick-form js-only"><h2 class="pick-title">Choose 2 to 4 states</h2>${pickerForm(data, [], "state_and_local")}</div>
+<div class="pick-map">${map}</div>
+</div>`;
 }
 
-function pairList(data: CompareData): string {
-  const items = pairItems(data);
-  return section({
-    id: "common",
-    title: "Common comparisons",
-    intro: "Neighboring states, and a few large states people often compare.",
-    body: `${searchField({ id: "pair-search", label: "Find a state", placeholder: "Type a state's name", action: "/compare/", filters: "pairs" })}
-<p class="sr" id="pairs-status" aria-live="polite"></p>
-${linkList({ items, id: "pairs", dense: true, label: "Common comparisons" })}
-<div id="pairs-empty" hidden>${emptyState({ title: "No comparison with that name", body: "Try another spelling, or pick any states with the form above.", level: 3 })}</div>`,
-  });
+/** On a comparison's page the picker folds away behind "Change states". */
+function picker(data: CompareData, picked: readonly string[], scope: CompareScope): string {
+  return `<details class="picker-fold js-only" id="picker"><summary>Change states</summary>${pickerForm(data, picked, scope)}</details>`;
+}
+
+/** A few pre-rendered comparisons as chips: pairs people often look at. */
+const SUGGESTED: readonly (readonly [string, string])[] = [
+  ["ca", "tx"],
+  ["fl", "ny"],
+  ["ca", "ny"],
+  ["fl", "tx"],
+  ["mn", "wi"],
+  ["il", "in"],
+];
+
+function pairChips(
+  data: CompareData,
+  pairs: readonly (readonly [string, string])[],
+  label: string,
+): string {
+  const names = new Map(data.places.map((p) => [p.slug, p.name]));
+  const known = new Set(commonPairs(new Set(names.keys())).map(([a, b]) => comparePath([a, b])));
+  const links = pairs
+    .filter(([a, b]) => known.has(comparePath([a, b])))
+    .map(([a, b]) => {
+      const [first, second] = [names.get(a) ?? a, names.get(b) ?? b].sort();
+      return `<a href="${esc(comparePath([a, b]))}">${esc(`${first} and ${second}`)}</a>`;
+    });
+  return links.length === 0
+    ? ""
+    : `<nav class="jump" aria-label="${esc(label)}">${links.join("")}</nav>`;
+}
+
+/** Under a comparison: the other pre-rendered pairs that share one of its states. */
+function relatedPairs(data: CompareData, picked: readonly string[]): string {
+  const current = comparePath([...picked]);
+  const pairs = commonPairs(new Set(data.places.map((p) => p.slug))).filter(
+    ([a, b]) => (picked.includes(a) || picked.includes(b)) && comparePath([a, b]) !== current,
+  );
+  const chips = pairChips(data, pairs, "More comparisons");
+  return chips === ""
+    ? ""
+    : section({ id: "common", title: "Compare with neighbors", body: chips });
 }
 
 function comparePage(
@@ -97,10 +127,9 @@ function comparePage(
   result: string,
 ): string {
   const body = `${pageIntro({ context: "Compare", title, lede: "Spending per resident, side by side, for the same year and the same governments." })}
-${picker(data, picked, scope)}
-<noscript><p class="block-note">Picking any states needs JavaScript. Every common pair has its own page${picked.length === 0 ? " below" : ", listed below"}.</p></noscript>
+${picked.length === 0 ? pickerPanel(data) : picker(data, picked, scope)}
 <div id="compare-result" class="compare-result">${result}</div>
-${picked.length === 0 ? pairList(data) : relatedPairs(data, picked)}`;
+${picked.length === 0 ? `<noscript><p class="block-note">Picking any states needs JavaScript. These comparisons have pages of their own:</p></noscript>${section({ id: "common", title: "Popular comparisons", body: pairChips(data, SUGGESTED, "Popular comparisons") })}` : relatedPairs(data, picked)}`;
   // A pair has a page per scope; the state-government one says so in its tab title, so the two
   // never share a title in a browser tab, a bookmark or a search result (review M2).
   const tabTitle =

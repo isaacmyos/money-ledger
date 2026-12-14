@@ -1015,6 +1015,12 @@ html:not(.js) .js-only {
   gap: var(--space-16);
 }
 
+/* The chart/table toggle sits beside the title when they fit on one line. */
+.chart-head > .block-head {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
 .chart {
   position: relative;
   touch-action: pan-y;
@@ -1244,26 +1250,9 @@ html:not(.js) .js-only {
 }
 
 /* Missing data is drawn as an outline: a gap where a number would be, not a filled block. */
-.notice--missing {
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-
 .card .notice {
   border-radius: var(--radius-tile);
   background: var(--bg);
-}
-
-.card .notice--missing {
-  background: none;
-}
-
-.notice--error {
-  background: var(--attention-wash);
-}
-
-.notice--error .notice-icon {
-  color: var(--attention);
 }
 
 .notice--empty {
