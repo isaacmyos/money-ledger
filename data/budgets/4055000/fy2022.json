@@ -1,0 +1,1764 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4055000",
+  "placeName": "Oklahoma City",
+  "cycle": "fy2022",
+  "cycleLabel": "FY 2021-22 (July 1, 2021 to June 30, 2022)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2022-adopted",
+      "title": "The City of Oklahoma City, Adopted Budget (Fiscal Year 2021-22)",
+      "publisher": "City of Oklahoma City, Oklahoma (Finance Department, Budget Office)",
+      "url": "https://www.okc.gov/files/assets/city/v/1/finance/documents/budget/fy22-adopted-budget.pdf",
+      "format": "pdf",
+      "sha256": "cb137d3ba36ad65a1d135afcee9a5c37397282c7b60338d87c11641f250230d1",
+      "bytes": 98185819,
+      "retrieved": "2026-12-14",
+      "pages": 556,
+      "sourceId": "budgets-4055000-fy2022-adopted"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2022-adopted",
+      "fiscalYear": 2022,
+      "stage": "adopted",
+      "stageLabel": "FY 2021-22 Adopted Budget (adopted by the City Council)",
+      "role": "budget_year",
+      "columnLabel": "Adopted FY22",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "okc-all-funds",
+          "basis": "Every appropriated City fund in the budget, as the book's Total All Funds: operating funds (the General Fund, internal service funds, special revenue funds and enterprise funds) and non-operating funds (capital improvement funds such as the MAPS 4 Program Fund, the Debt Service Fund, the Grants Management Fund and others), net of the interfund transfers the Expenditure Summary Table subtracts (transfers between operating funds and transfers to non-operating funds). It includes amounts appropriated from fund balance, so capital funds carry their whole available balance. The City's public trusts (water and wastewater, airports, transit and others) adopt their own budgets and are outside it, apart from the City funds' payments to them.",
+          "value": {
+            "amount": 1648566649,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 37,
+              "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+              "row": "Total Expenditures",
+              "column": "Adopted FY22"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "okc-general-fund-operating",
+          "basis": "The General Fund's operating budget by department, as the General Fund Budget by Department table prints it, including Non-Departmental Operating (citywide costs and transfers out). The General Fund's non-operating component (\"General Fund - MAPS 4\", the transfer of the MAPS 4 sales tax to the MAPS 4 Program Fund) is outside it.",
+          "value": {
+            "amount": 496438808,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 68,
+              "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+              "table": "General Fund Budget by Department",
+              "row": "Total Expenses",
+              "column": "Adopted FY22"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "okc-all-funds-revenue",
+          "basis": "Budgeted revenue estimate of every appropriated City fund, as the book's Revenue Overview totals it: taxes, fees and charges, transfers in, other revenue and federal grants, plus the fund balance appropriated (its own line, \"Fund Balance\"). The total equals Total All Funds expenditures.",
+          "value": {
+            "amount": 1648566649,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 37,
+              "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+              "row": "Total Revenue",
+              "column": "Adopted FY22"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "okc-general-fund-operating-revenue",
+          "basis": "Budgeted revenue estimate of the General Fund's operating budget, as the Revenue Detail Table's \"Total General Fund - Operating\": its category totals (taxes, franchise and utility fees, licenses and permits, administrative charges, other service charges, fines, other revenue, transfers) plus any fund balance appropriated. The General Fund - MAPS 4 revenue is outside it.",
+          "value": {
+            "amount": 496438808,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 53,
+              "pageLabel": "PDF page 53 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+              "row": "Total General Fund - Operating**",
+              "column": "Adopted FY22"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "okc-positions",
+          "basis": "Budgeted positions by department, all funds, as the Budgeted Positions by Department table's Subtotal (grant-funded positions of Planning, Police and, where printed, Fire included). Positions are counted in full-time equivalents to the hundredth as printed. Positions frozen or added below the Subtotal in some books are not included.",
+          "value": {
+            "amount": 4866,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 66,
+              "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted Positions by Department",
+              "row": "Subtotal",
+              "column": "FY22 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-category",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "okc-all-funds",
+          "precision": 1,
+          "title": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+          "total": {
+            "amount": 1648566649,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 37,
+              "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+              "row": "Total Expenditures",
+              "column": "Adopted FY22"
+            }
+          },
+          "lines": [
+            {
+              "key": "personal-services",
+              "name": "Personal Services",
+              "original": "Personal Services",
+              "amount": 536452718,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Personal Services",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "other-services",
+              "name": "Other Services",
+              "original": "Other Services",
+              "amount": 442197664,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Other Services",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "supplies",
+              "name": "Supplies",
+              "original": "Supplies",
+              "amount": 81759473,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Supplies",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "capital",
+              "name": "Capital",
+              "original": "Capital",
+              "amount": 393739161,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Capital",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 120746539,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Debt Service",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": 73671094,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Transfers",
+                "column": "Adopted FY22"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "okc-all-funds",
+          "precision": 1,
+          "title": "Expenditure Summary Table (all funds, by fund)",
+          "total": {
+            "amount": 1648566649,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 70,
+              "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Expenditure Summary Table (all funds, by fund)",
+              "row": "Total All Funds",
+              "column": "Adopted FY22"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund-operating",
+              "name": "General Fund (operating)",
+              "original": "General Fund*",
+              "amount": 496438808,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "General Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "internal-service-fund-operating",
+              "name": "Internal Service Fund (operating)",
+              "original": "Internal Service Fund*",
+              "amount": 55962138,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Internal Service Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "court-admin-and-training-fund",
+              "name": "Court Admin. and Training Fund",
+              "original": "Court Admin. and Training Fund",
+              "amount": 227000,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Court Admin. and Training Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "emergency-management-fund",
+              "name": "Emergency Management Fund",
+              "original": "Emergency Management Fund",
+              "amount": 9567491,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Emergency Management Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "fire-sales-tax-fund",
+              "name": "Fire Sales Tax Fund",
+              "original": "Fire Sales Tax Fund",
+              "amount": 47102384,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Fire Sales Tax Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "hotel-motel-tax-fund-operating",
+              "name": "Hotel/Motel Tax Fund (operating)",
+              "original": "Hotel/Motel Tax Fund*",
+              "amount": 11482102,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Hotel/Motel Tax Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "maps-3-use-tax-fund-operating",
+              "name": "MAPS 3 Use Tax Fund (operating)",
+              "original": "MAPS 3 Use Tax Fund*",
+              "amount": 4472309,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 3 Use Tax Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "maps-4-use-tax-fund-operating",
+              "name": "MAPS 4 Use Tax Fund (operating)",
+              "original": "MAPS 4 Use Tax Fund*",
+              "amount": 1740752,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 4 Use Tax Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "medical-service-program-fund",
+              "name": "Medical Service Program Fund",
+              "original": "Medical Service Program Fund",
+              "amount": 6882212,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Medical Service Program Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "police-sales-tax-fund-operating",
+              "name": "Police Sales Tax Fund (operating)",
+              "original": "Police Sales Tax Fund*",
+              "amount": 44942380,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Police Sales Tax Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "zoo-sales-tax-fund",
+              "name": "Zoo Sales Tax Fund",
+              "original": "Zoo Sales Tax Fund",
+              "amount": 14932948,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Zoo Sales Tax Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "airports-fund",
+              "name": "Airports Fund",
+              "original": "Airports Fund",
+              "amount": 20814028,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Airports Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "stormwater-drainage-utility-fund-operating",
+              "name": "Stormwater Drainage Utility Fund (operating)",
+              "original": "Stormwater Drainage Utility Fund*",
+              "amount": 19478636,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Stormwater Drainage Utility Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "public-trans-and-parking-fund",
+              "name": "Public Trans. and Parking Fund",
+              "original": "Public Trans. and Parking Fund",
+              "amount": 4835397,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Public Trans. and Parking Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "utilities-fund",
+              "name": "Utilities Fund",
+              "original": "Utilities Fund",
+              "amount": 110192137,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Utilities Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "less-interfund-transfers-1",
+              "name": "Less Interfund Transfers (1)",
+              "original": "Less Interfund Transfers (1)",
+              "amount": -102898134,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Less Interfund Transfers (1)",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "better-streets-safer-city-sales-tax-fund",
+              "name": "Better Streets, Safer City Sales Tax Fund",
+              "original": "Better Streets, Safer City Sales Tax Fund",
+              "amount": 137211598,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Better Streets, Safer City Sales Tax Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "better-streets-safer-city-use-tax-fund",
+              "name": "Better Streets, Safer City Use Tax Fund",
+              "original": "Better Streets, Safer City Use Tax Fund",
+              "amount": 30595666,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Better Streets, Safer City Use Tax Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "capital-improvement-projects-fund",
+              "name": "Capital Improvement Projects Fund",
+              "original": "Capital Improvement Projects Fund",
+              "amount": 63544472,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Capital Improvement Projects Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "city-and-sch-cap-proj-use-tax-fund",
+              "name": "City and Sch Cap Proj Use Tax Fund",
+              "original": "City and Sch Cap Proj Use Tax Fund",
+              "amount": 3541887,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "City and Sch Cap Proj Use Tax Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "hotel-motel-tax-fund-non-operating",
+              "name": "Hotel/Motel Tax Fund (non-operating)",
+              "original": "Hotel/Motel Tax Fund*",
+              "amount": 8370344,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Hotel/Motel Tax Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "impact-fees-fund",
+              "name": "Impact Fees Fund",
+              "original": "Impact Fees Fund",
+              "amount": 37308943,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Impact Fees Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "internal-service-funds-non-operating",
+              "name": "Internal Service Funds (non-operating)",
+              "original": "Internal Service Funds*",
+              "amount": 2531768,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Internal Service Funds*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "maps-operations-fund-non-operating",
+              "name": "MAPS Operations Fund (non-operating)",
+              "original": "MAPS Operations Fund*",
+              "amount": 2317433,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS Operations Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "maps-sales-tax-fund",
+              "name": "MAPS Sales Tax Fund",
+              "original": "MAPS Sales Tax Fund",
+              "amount": 159782,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS Sales Tax Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "maps-3-sales-tax-fund",
+              "name": "MAPS 3 Sales Tax Fund",
+              "original": "MAPS 3 Sales Tax Fund",
+              "amount": 113436024,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 3 Sales Tax Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "maps-3-use-tax-fund-non-operating",
+              "name": "MAPS 3 Use Tax Fund (non-operating)",
+              "original": "MAPS 3 Use Tax Fund*",
+              "amount": 4221033,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 3 Use Tax Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "maps-4-program-fund",
+              "name": "MAPS 4 Program Fund",
+              "original": "MAPS 4 Program Fund",
+              "amount": 118789806,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 4 Program Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "maps-4-use-tax-fund-non-operating",
+              "name": "MAPS 4 Use Tax Fund (non-operating)",
+              "original": "MAPS 4 Use Tax Fund*",
+              "amount": 39703764,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 4 Use Tax Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "ocmaps-sales-tax-fund",
+              "name": "OCMAPS Sales Tax Fund",
+              "original": "OCMAPS Sales Tax Fund",
+              "amount": 1959528,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OCMAPS Sales Tax Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "okc-sports-facilities-sales-tax-fund",
+              "name": "OKC Sports Facilities Sales Tax Fund",
+              "original": "OKC Sports Facilities Sales Tax Fund",
+              "amount": 50373,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Sports Facilities Sales Tax Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "okc-sports-facilities-use-tax-fund",
+              "name": "OKC Sports Facilities Use Tax Fund",
+              "original": "OKC Sports Facilities Use Tax Fund",
+              "amount": 98652,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Sports Facilities Use Tax Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "okc-tax-increment-financing-fund",
+              "name": "OKC Tax Increment Financing Fund",
+              "original": "OKC Tax Increment Financing Fund",
+              "amount": 1790144,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Tax Increment Financing Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "police-sales-tax-fund-non-operating",
+              "name": "Police Sales Tax Fund (non-operating)",
+              "original": "Police Sales Tax Fund*",
+              "amount": 2625925,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Police Sales Tax Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "police-fire-cap-equip-sales-tax-fund",
+              "name": "Police/Fire Cap Equip Sales Tax Fund",
+              "original": "Police/Fire Cap Equip Sales Tax Fund",
+              "amount": 2502962,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Police/Fire Cap Equip Sales Tax Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "stormwater-drainage-utility-fund-non-operating",
+              "name": "Stormwater Drainage Utility Fund (non-operating)",
+              "original": "Stormwater Drainage Utility Fund*",
+              "amount": 9087334,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Stormwater Drainage Utility Fund*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "asset-forfeiture-fund",
+              "name": "Asset Forfeiture Fund",
+              "original": "Asset Forfeiture Fund",
+              "amount": 3972087,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Asset Forfeiture Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "debt-service-fund",
+              "name": "Debt Service Fund",
+              "original": "Debt Service Fund",
+              "amount": 120736539,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Debt Service Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "general-fund-maps-4-non-operating",
+              "name": "General Fund - MAPS 4 (non-operating)",
+              "original": "General Fund - MAPS 4*",
+              "amount": 117103316,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "General Fund - MAPS 4*",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "grants-management-fund",
+              "name": "Grants Management Fund",
+              "original": "Grants Management Fund",
+              "amount": 188445158,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Grants Management Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "okc-improv-and-special-assess-dist",
+              "name": "OKC Improv. and Special Assess Dist.",
+              "original": "OKC Improv. and Special Assess Dist.",
+              "amount": 4543720,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Improv. and Special Assess Dist.",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "special-purpose-fund",
+              "name": "Special Purpose Fund",
+              "original": "Special Purpose Fund",
+              "amount": 11332573,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Special Purpose Fund",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "less-interfund-transfers-2",
+              "name": "Less Interfund Transfers (2)",
+              "original": "Less Interfund Transfers (2)",
+              "amount": -123586770,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Less Interfund Transfers (2)",
+                "column": "Adopted FY22"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "okc-general-fund-operating",
+          "precision": 1,
+          "title": "General Fund Budget by Department",
+          "total": {
+            "amount": 496438808,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 68,
+              "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+              "table": "General Fund Budget by Department",
+              "row": "Total Expenses",
+              "column": "Adopted FY22"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 1265883,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "City Auditor",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1177227,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "City Clerk",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 3608420,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "City Manager",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 19635828,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Development Services",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 9537282,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Finance",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 110983904,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Fire",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 5167187,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "General Services",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 4088652,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Human Resources",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor & Council",
+              "amount": 1238035,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Mayor & Council",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "municipal-counselor",
+              "name": "Municipal Counselor",
+              "original": "Municipal Counselor",
+              "amount": 7818815,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Municipal Counselor",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 8466806,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Municipal Court",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "non-departmental-operating",
+              "name": "Non-Departmental Operating",
+              "original": "Non-Departmental Operating",
+              "amount": 75248894,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Non-Departmental Operating",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 32332751,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Parks & Recreation",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Planning",
+              "amount": 4486002,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Planning",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 156461454,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Police",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "public-transportation-and-parking",
+              "name": "Public Transportation and Parking",
+              "original": "Public Transportation and Parking",
+              "amount": 20645507,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Public Transportation and Parking",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 34276161,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 68,
+                "pageLabel": "PDF page 68 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Public Works",
+                "column": "Adopted FY22"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "okc-all-funds-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+          "total": {
+            "amount": 1648566649,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 37,
+              "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+              "row": "Total Revenue",
+              "column": "Adopted FY22"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Taxes",
+              "amount": 699535260,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Taxes",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "fees-and-charges",
+              "name": "Fees and Charges",
+              "original": "Fees & Charges",
+              "amount": 233230817,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Fees & Charges",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 54904029,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Transfers In",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "other-revenue",
+              "name": "Other Revenue",
+              "original": "Other Revenue",
+              "amount": 32131261,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Other Revenue",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 188445158,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Federal Grants",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "fund-balance",
+              "name": "Fund Balance",
+              "original": "Fund Balance",
+              "amount": 440320124,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 37,
+                "pageLabel": "PDF page 37 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Fund Balance",
+                "column": "Adopted FY22"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "okc-general-fund-operating-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+          "total": {
+            "amount": 496438808,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 53,
+              "pageLabel": "PDF page 53 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+              "row": "Total General Fund - Operating**",
+              "column": "Adopted FY22"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Total Taxes",
+              "amount": 356881947,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 51,
+                "pageLabel": "PDF page 51 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Taxes",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "franchise-utility-fees",
+              "name": "Franchise/Utility Fees",
+              "original": "Total Franchise/Utility Fees",
+              "amount": 41180634,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 51,
+                "pageLabel": "PDF page 51 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Franchise/Utility Fees",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "licenses-permits-and-fees",
+              "name": "Licenses, Permits, and Fees",
+              "original": "Total Licenses, Permits, & Fees",
+              "amount": 14397317,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 52,
+                "pageLabel": "PDF page 52 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Licenses, Permits, & Fees",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "administrative-charges",
+              "name": "Administrative Charges",
+              "original": "Total Administrative Charges",
+              "amount": 23206344,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 52,
+                "pageLabel": "PDF page 52 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Administrative Charges",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "other-service-charges",
+              "name": "Other Service Charges",
+              "original": "Total Other Service Charges",
+              "amount": 41303597,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 52,
+                "pageLabel": "PDF page 52 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Other Service Charges",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "fines",
+              "name": "Fines",
+              "original": "Total Fines",
+              "amount": 13380590,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 53,
+                "pageLabel": "PDF page 53 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Fines",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "other-revenue",
+              "name": "Other Revenue",
+              "original": "Total Other Revenue",
+              "amount": 6029695,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 53,
+                "pageLabel": "PDF page 53 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Other Revenue",
+                "column": "Adopted FY22"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Total Transfers",
+              "amount": 58684,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 53,
+                "pageLabel": "PDF page 53 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Transfers",
+                "column": "Adopted FY22"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "okc-positions",
+          "precision": 0.01,
+          "title": "Budgeted Positions by Department",
+          "total": {
+            "amount": 4866,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 66,
+              "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted Positions by Department",
+              "row": "Subtotal",
+              "column": "FY22 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "airports",
+              "name": "Airports",
+              "original": "Airports",
+              "amount": 131,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Airports",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 7,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "City Auditor",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "City Clerk",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 47.4,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "City Manager",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 190,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Development Services",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 87,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Finance",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 1039,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Fire",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 71,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "General Services",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 33,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Human Resources",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 116,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Information Technology",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor and Council",
+              "amount": 6.6,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Mayor and Council",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "municipal-counselor",
+              "name": "Municipal Counselor",
+              "original": "Municipal Counselor",
+              "amount": 56,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Municipal Counselor",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 62,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Municipal Court",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 183,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Parks and Recreation",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Planning",
+              "amount": 28.93,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Planning",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "planning-grants",
+              "name": "Planning Grants",
+              "original": "Planning Grants",
+              "amount": 19.07,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Planning Grants",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 1542,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Police",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "public-transportation-and-parking",
+              "name": "Public Transportation and Parking",
+              "original": "Public Transportation and Parking",
+              "amount": 37,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Public Transportation and Parking",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 417,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Public Works",
+                "column": "FY22 Adopted"
+              }
+            },
+            {
+              "key": "utilities",
+              "name": "Utilities",
+              "original": "Utilities",
+              "amount": 784,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 66,
+                "pageLabel": "PDF page 66 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Utilities",
+                "column": "FY22 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from The City of Oklahoma City, Adopted Budget (Fiscal Year 2021-22); the stage is the book's edition. Every figure is from the budget year's \"Adopted FY22\" column (the header prints \"Adopted\" over \"FY22\"); the positions table heads it \"FY22 Adopted\".",
+        "The all-funds tables (the Consolidated Overview and the Expenditure Summary Table) print the same total. The Expenditure Summary Table lists each fund once for its operating part and, for funds marked \"*\", again for its non-operating part (named \"(operating)\" and \"(non-operating)\" here); its two \"Less Interfund Transfers\" rows are negative lines, as printed.",
+        "The book prints no all-funds table by department: the General Fund is shown by department and all funds by fund and by category."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2022-adopted-spending-by-category",
+      "description": "fy2022-adopted: the 6 lines of \"Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview\" add up to its stated total of 1,648,566,649 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-spending-by-category",
+      "description": "fy2022-adopted: the total of \"Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-spending-by-fund",
+      "description": "fy2022-adopted: the 43 lines of \"Expenditure Summary Table (all funds, by fund)\" add up to its stated total of 1,648,566,649 (within the book's rounding, 22)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-spending-by-fund",
+      "description": "fy2022-adopted: the total of \"Expenditure Summary Table (all funds, by fund)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-general-fund-by-department",
+      "description": "fy2022-adopted: the 17 lines of \"General Fund Budget by Department\" add up to its stated total of 496,438,808 (within the book's rounding, 9)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-general-fund-by-department",
+      "description": "fy2022-adopted: the total of \"General Fund Budget by Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-revenue-by-source",
+      "description": "fy2022-adopted: the 6 lines of \"Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)\" add up to its stated total of 1,648,566,649 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-revenue-by-source",
+      "description": "fy2022-adopted: the total of \"Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-general-fund-revenue-by-source",
+      "description": "fy2022-adopted: the 8 lines of \"Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)\" add up to its stated total of 496,438,808 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-general-fund-revenue-by-source",
+      "description": "fy2022-adopted: the total of \"Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-positions-by-department",
+      "description": "fy2022-adopted: the 20 lines of \"Budgeted Positions by Department\" add up to its stated total of 4,866 (within the book's rounding, 0.11)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-positions-by-department",
+      "description": "fy2022-adopted: the total of \"Budgeted Positions by Department\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-adopted-spending",
+      "description": "fy2022-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-adopted-revenue",
+      "description": "fy2022-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2022-adopted",
+      "description": "fy2022-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2022-adopted",
+      "description": "fy2022-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "5dc40c5e5ed3adb1e610e411424d6988d6e20a1482373d2718b9f72bfd6a4f24"
+    }
+  ],
+  "notes": [
+    "Oklahoma City's budget is proposed by the City Manager and adopted by the City Council for every appropriated City fund, operating and non-operating (capital funds included), under the Oklahoma Municipal Budget Act. The City's public trusts adopt their own budgets and are outside these figures.",
+    "The books' \"operating budget\" (the Expenditure Summary Table's \"Total Operating Funds\", after transfers between operating funds), which the City's releases quote, is a part of the all-funds total recorded here; it is not recorded separately.",
+    "Revenue tables are the books' budgeted revenue estimates, recorded under the lead's ruling and labeled \"Budgeted revenue estimate (...)\"; the all-funds revenue includes the fund balance appropriated, as the book prints it. They are not collections.",
+    "Only the adopted book is posted for FY 2022, and no City release about its adoption was found; no dates are recorded."
+  ]
+}

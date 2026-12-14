@@ -1,0 +1,1806 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4055000",
+  "placeName": "Oklahoma City",
+  "cycle": "fy2023",
+  "cycleLabel": "FY 2022-23 (July 1, 2022 to June 30, 2023)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2023-adopted",
+      "title": "The City of Oklahoma City, Adopted Budget (Fiscal Year 2022-23)",
+      "publisher": "City of Oklahoma City, Oklahoma (Finance Department, Budget Office)",
+      "url": "https://www.okc.gov/files/assets/city/v/1/finance/documents/budget/fy23-adopted-budget.pdf",
+      "format": "pdf",
+      "sha256": "56825bc51d6c24ca22af1ac7e5b089413a5b9183a414ee4607080755d220fba1",
+      "bytes": 68721501,
+      "retrieved": "2026-12-14",
+      "pages": 571,
+      "sourceId": "budgets-4055000-fy2023-adopted"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2023-adopted",
+      "fiscalYear": 2023,
+      "stage": "adopted",
+      "stageLabel": "FY 2022-23 Adopted Budget (adopted by the City Council)",
+      "role": "budget_year",
+      "columnLabel": "Adopted FY23",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "okc-all-funds",
+          "basis": "Every appropriated City fund in the budget, as the book's Total All Funds: operating funds (the General Fund, internal service funds, special revenue funds and enterprise funds) and non-operating funds (capital improvement funds such as the MAPS 4 Program Fund, the Debt Service Fund, the Grants Management Fund and others), net of the interfund transfers the Expenditure Summary Table subtracts (transfers between operating funds and transfers to non-operating funds). It includes amounts appropriated from fund balance, so capital funds carry their whole available balance. The City's public trusts (water and wastewater, airports, transit and others) adopt their own budgets and are outside it, apart from the City funds' payments to them.",
+          "value": {
+            "amount": 1836069415,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 38,
+              "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+              "row": "Total Expenditures",
+              "column": "Adopted FY23"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "okc-general-fund-operating",
+          "basis": "The General Fund's operating budget by department, as the General Fund Budget by Department table prints it, including Non-Departmental Operating (citywide costs and transfers out). The General Fund's non-operating component (\"General Fund - MAPS 4\", the transfer of the MAPS 4 sales tax to the MAPS 4 Program Fund) is outside it.",
+          "value": {
+            "amount": 557097492,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 69,
+              "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+              "table": "General Fund Budget by Department",
+              "row": "Total Expenses",
+              "column": "Adopted FY23"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "okc-all-funds-revenue",
+          "basis": "Budgeted revenue estimate of every appropriated City fund, as the book's Revenue Overview totals it: taxes, fees and charges, transfers in, other revenue and federal grants, plus the fund balance appropriated (its own line, \"Fund Balance\"). The total equals Total All Funds expenditures.",
+          "value": {
+            "amount": 1836069415,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 38,
+              "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+              "row": "Total Revenue",
+              "column": "Adopted FY23"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "okc-general-fund-operating-revenue",
+          "basis": "Budgeted revenue estimate of the General Fund's operating budget, as the Revenue Detail Table's \"Total General Fund - Operating\": its category totals (taxes, franchise and utility fees, licenses and permits, administrative charges, other service charges, fines, other revenue, transfers) plus any fund balance appropriated. The General Fund - MAPS 4 revenue is outside it.",
+          "value": {
+            "amount": 557097492,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 54,
+              "pageLabel": "PDF page 54 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+              "row": "Total General Fund - Operating**",
+              "column": "Adopted FY23"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "okc-positions",
+          "basis": "Budgeted positions by department, all funds, as the Budgeted Positions by Department table's Subtotal (grant-funded positions of Planning, Police and, where printed, Fire included). Positions are counted in full-time equivalents to the hundredth as printed. Positions frozen or added below the Subtotal in some books are not included.",
+          "value": {
+            "amount": 4989,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 67,
+              "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted Positions by Department",
+              "row": "Subtotal",
+              "column": "FY23 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-category",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "okc-all-funds",
+          "precision": 1,
+          "title": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+          "total": {
+            "amount": 1836069415,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 38,
+              "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+              "row": "Total Expenditures",
+              "column": "Adopted FY23"
+            }
+          },
+          "lines": [
+            {
+              "key": "personal-services",
+              "name": "Personal Services",
+              "original": "Personal Services",
+              "amount": 579313095,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Personal Services",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "other-services",
+              "name": "Other Services",
+              "original": "Other Services",
+              "amount": 423509165,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Other Services",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "supplies",
+              "name": "Supplies",
+              "original": "Supplies",
+              "amount": 98413677,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Supplies",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "capital",
+              "name": "Capital",
+              "original": "Capital",
+              "amount": 444748717,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Capital",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 125894695,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Debt Service",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": 164190066,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Transfers",
+                "column": "Adopted FY23"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "okc-all-funds",
+          "precision": 1,
+          "title": "Expenditure Summary Table (all funds, by fund)",
+          "total": {
+            "amount": 1836069415,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 71,
+              "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Expenditure Summary Table (all funds, by fund)",
+              "row": "Total All Funds",
+              "column": "Adopted FY23"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund-operating",
+              "name": "General Fund (operating)",
+              "original": "General Fund*",
+              "amount": 557097492,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "General Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "internal-service-fund-operating",
+              "name": "Internal Service Fund (operating)",
+              "original": "Internal Service Fund*",
+              "amount": 65600054,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Internal Service Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "court-admin-and-training-fund",
+              "name": "Court Admin. and Training Fund",
+              "original": "Court Admin. and Training Fund",
+              "amount": 227000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Court Admin. and Training Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "emergency-management-fund",
+              "name": "Emergency Management Fund",
+              "original": "Emergency Management Fund",
+              "amount": 10189106,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Emergency Management Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "fire-sales-tax-fund",
+              "name": "Fire Sales Tax Fund",
+              "original": "Fire Sales Tax Fund",
+              "amount": 49443185,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Fire Sales Tax Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "hotel-motel-tax-fund-operating",
+              "name": "Hotel/Motel Tax Fund (operating)",
+              "original": "Hotel/Motel Tax Fund*",
+              "amount": 14545879,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Hotel/Motel Tax Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "maps-3-use-tax-fund-operating",
+              "name": "MAPS 3 Use Tax Fund (operating)",
+              "original": "MAPS 3 Use Tax Fund*",
+              "amount": 893947,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 3 Use Tax Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "maps-4-use-tax-fund-operating",
+              "name": "MAPS 4 Use Tax Fund (operating)",
+              "original": "MAPS 4 Use Tax Fund*",
+              "amount": 16833097,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 4 Use Tax Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "medical-service-program-fund",
+              "name": "Medical Service Program Fund",
+              "original": "Medical Service Program Fund",
+              "amount": 7343152,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Medical Service Program Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "police-sales-tax-fund-operating",
+              "name": "Police Sales Tax Fund (operating)",
+              "original": "Police Sales Tax Fund*",
+              "amount": 49515656,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Police Sales Tax Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "zoo-sales-tax-fund",
+              "name": "Zoo Sales Tax Fund",
+              "original": "Zoo Sales Tax Fund",
+              "amount": 16757366,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Zoo Sales Tax Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "airports-fund",
+              "name": "Airports Fund",
+              "original": "Airports Fund",
+              "amount": 22404283,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Airports Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "stormwater-drainage-utility-fund-operating",
+              "name": "Stormwater Drainage Utility Fund (operating)",
+              "original": "Stormwater Drainage Utility Fund*",
+              "amount": 20299321,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Stormwater Drainage Utility Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "public-trans-and-parking-fund",
+              "name": "Public Trans. and Parking Fund",
+              "original": "Public Trans. and Parking Fund",
+              "amount": 6040938,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Public Trans. and Parking Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "utilities-fund",
+              "name": "Utilities Fund",
+              "original": "Utilities Fund",
+              "amount": 115762022,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Utilities Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "less-interfund-transfers-1",
+              "name": "Less Interfund Transfers (1)",
+              "original": "Less Interfund Transfers (1)",
+              "amount": -114677783,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 70,
+                "pageLabel": "PDF page 70 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Less Interfund Transfers (1)",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "better-streets-safer-city-sales-tax-fund",
+              "name": "Better Streets, Safer City Sales Tax Fund",
+              "original": "Better Streets, Safer City Sales Tax Fund",
+              "amount": 102157287,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Better Streets, Safer City Sales Tax Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "better-streets-safer-city-use-tax-fund",
+              "name": "Better Streets, Safer City Use Tax Fund",
+              "original": "Better Streets, Safer City Use Tax Fund",
+              "amount": 12515291,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Better Streets, Safer City Use Tax Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "capital-improvement-projects-fund",
+              "name": "Capital Improvement Projects Fund",
+              "original": "Capital Improvement Projects Fund",
+              "amount": 127790830,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Capital Improvement Projects Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "city-and-sch-cap-proj-use-tax-fund",
+              "name": "City and Sch Cap Proj Use Tax Fund",
+              "original": "City and Sch Cap Proj Use Tax Fund",
+              "amount": 2572931,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "City and Sch Cap Proj Use Tax Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "hotel-motel-tax-fund-non-operating",
+              "name": "Hotel/Motel Tax Fund (non-operating)",
+              "original": "Hotel/Motel Tax Fund*",
+              "amount": 12308968,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Hotel/Motel Tax Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "impact-fees-fund",
+              "name": "Impact Fees Fund",
+              "original": "Impact Fees Fund",
+              "amount": 51130670,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Impact Fees Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "internal-service-funds-non-operating",
+              "name": "Internal Service Funds (non-operating)",
+              "original": "Internal Service Funds*",
+              "amount": 3486995,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Internal Service Funds*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "maps-operations-fund-non-operating",
+              "name": "MAPS Operations Fund (non-operating)",
+              "original": "MAPS Operations Fund*",
+              "amount": 2236116,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS Operations Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "maps-sales-tax-fund",
+              "name": "MAPS Sales Tax Fund",
+              "original": "MAPS Sales Tax Fund",
+              "amount": 159908,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS Sales Tax Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "maps-3-sales-tax-fund",
+              "name": "MAPS 3 Sales Tax Fund",
+              "original": "MAPS 3 Sales Tax Fund",
+              "amount": 80615195,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 3 Sales Tax Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "maps-3-use-tax-fund-non-operating",
+              "name": "MAPS 3 Use Tax Fund (non-operating)",
+              "original": "MAPS 3 Use Tax Fund*",
+              "amount": 3516804,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 3 Use Tax Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "maps-4-program-fund",
+              "name": "MAPS 4 Program Fund",
+              "original": "MAPS 4 Program Fund",
+              "amount": 250412959,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 4 Program Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "maps-4-use-tax-fund-non-operating",
+              "name": "MAPS 4 Use Tax Fund (non-operating)",
+              "original": "MAPS 4 Use Tax Fund*",
+              "amount": 56879977,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 4 Use Tax Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "ocmaps-sales-tax-fund",
+              "name": "OCMAPS Sales Tax Fund",
+              "original": "OCMAPS Sales Tax Fund",
+              "amount": 429030,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OCMAPS Sales Tax Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "okc-sports-facilities-sales-tax-fund",
+              "name": "OKC Sports Facilities Sales Tax Fund",
+              "original": "OKC Sports Facilities Sales Tax Fund",
+              "amount": 36375,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Sports Facilities Sales Tax Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "okc-sports-facilities-use-tax-fund",
+              "name": "OKC Sports Facilities Use Tax Fund",
+              "original": "OKC Sports Facilities Use Tax Fund",
+              "amount": 3693,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Sports Facilities Use Tax Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "okc-tax-increment-financing-fund",
+              "name": "OKC Tax Increment Financing Fund",
+              "original": "OKC Tax Increment Financing Fund",
+              "amount": 209305,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Tax Increment Financing Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "police-sales-tax-fund-non-operating",
+              "name": "Police Sales Tax Fund (non-operating)",
+              "original": "Police Sales Tax Fund*",
+              "amount": 4422853,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Police Sales Tax Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "police-fire-cap-equip-sales-tax-fund",
+              "name": "Police/Fire Cap Equip Sales Tax Fund",
+              "original": "Police/Fire Cap Equip Sales Tax Fund",
+              "amount": 2434098,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Police/Fire Cap Equip Sales Tax Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "stormwater-drainage-utility-fund-non-operating",
+              "name": "Stormwater Drainage Utility Fund (non-operating)",
+              "original": "Stormwater Drainage Utility Fund*",
+              "amount": 11897917,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Stormwater Drainage Utility Fund*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "street-and-alley-fund",
+              "name": "Street and Alley Fund",
+              "original": "Street and Alley Fund",
+              "amount": 103,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Street and Alley Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "asset-forfeiture-fund",
+              "name": "Asset Forfeiture Fund",
+              "original": "Asset Forfeiture Fund",
+              "amount": 4561789,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Asset Forfeiture Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "debt-service-fund",
+              "name": "Debt Service Fund",
+              "original": "Debt Service Fund",
+              "amount": 125884695,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Debt Service Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "general-fund-maps-4-non-operating",
+              "name": "General Fund - MAPS 4 (non-operating)",
+              "original": "General Fund - MAPS 4*",
+              "amount": 132062015,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "General Fund - MAPS 4*",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "grants-management-fund",
+              "name": "Grants Management Fund",
+              "original": "Grants Management Fund",
+              "amount": 117189173,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Grants Management Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "okc-improv-and-special-assess-dist",
+              "name": "OKC Improv. and Special Assess Dist.",
+              "original": "OKC Improv. and Special Assess Dist.",
+              "amount": 5142058,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Improv. and Special Assess Dist.",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "special-assessment-districts-fund",
+              "name": "Special Assessment Districts Fund",
+              "original": "Special Assessment Districts Fund",
+              "amount": 1754000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Special Assessment Districts Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "special-purpose-fund",
+              "name": "Special Purpose Fund",
+              "original": "Special Purpose Fund",
+              "amount": 24495183,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Special Purpose Fund",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "less-interfund-transfers-2",
+              "name": "Less Interfund Transfers (2)",
+              "original": "Less Interfund Transfers (2)",
+              "amount": -138511518,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 71,
+                "pageLabel": "PDF page 71 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Less Interfund Transfers (2)",
+                "column": "Adopted FY23"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "okc-general-fund-operating",
+          "precision": 1,
+          "title": "General Fund Budget by Department",
+          "total": {
+            "amount": 557097492,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 69,
+              "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+              "table": "General Fund Budget by Department",
+              "row": "Total Expenses",
+              "column": "Adopted FY23"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 1445923,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "City Auditor",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1287683,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "City Clerk",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 4063682,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "City Manager",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 19560736,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Development Services",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 9801150,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Finance",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 118439966,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Fire",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 5957496,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "General Services",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 4573199,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Human Resources",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor & Council",
+              "amount": 1281123,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Mayor & Council",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "municipal-counselor",
+              "name": "Municipal Counselor",
+              "original": "Municipal Counselor",
+              "amount": 8315666,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Municipal Counselor",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 8949175,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Municipal Court",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "non-departmental-operating",
+              "name": "Non-Departmental Operating",
+              "original": "Non-Departmental Operating",
+              "amount": 101209410,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Non-Departmental Operating",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 35954720,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Parks & Recreation",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Planning",
+              "amount": 5917482,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Planning",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 163911659,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Police",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "public-transportation-and-parking",
+              "name": "Public Transportation and Parking",
+              "original": "Public Transportation and Parking",
+              "amount": 30610906,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Public Transportation and Parking",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 35817516,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 69,
+                "pageLabel": "PDF page 69 (the printed folio is in a font pdftotext cannot read)",
+                "table": "General Fund Budget by Department",
+                "row": "Public Works",
+                "column": "Adopted FY23"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "okc-all-funds-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+          "total": {
+            "amount": 1836069415,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 38,
+              "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+              "row": "Total Revenue",
+              "column": "Adopted FY23"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Taxes",
+              "amount": 780356324,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Taxes",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "fees-and-charges",
+              "name": "Fees and Charges",
+              "original": "Fees & Charges",
+              "amount": 263397243,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Fees & Charges",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 78152989,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Transfers In",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "other-revenue",
+              "name": "Other Revenue",
+              "original": "Other Revenue",
+              "amount": 33042824,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Other Revenue",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 117189173,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Federal Grants",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "fund-balance",
+              "name": "Fund Balance",
+              "original": "Fund Balance",
+              "amount": 563930862,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 38,
+                "pageLabel": "PDF page 38 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Fund Balance",
+                "column": "Adopted FY23"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "okc-general-fund-operating-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+          "total": {
+            "amount": 557097492,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 54,
+              "pageLabel": "PDF page 54 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+              "row": "Total General Fund - Operating**",
+              "column": "Adopted FY23"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Total Taxes",
+              "amount": 402373118,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "PDF page 52 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Taxes",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "franchise-utility-fees",
+              "name": "Franchise/Utility Fees",
+              "original": "Total Franchise/Utility Fees",
+              "amount": 45985654,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "PDF page 52 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Franchise/Utility Fees",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "licenses-permits-and-fees",
+              "name": "Licenses, Permits, and Fees",
+              "original": "Total Licenses, Permits, & Fees",
+              "amount": 15973557,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "PDF page 53 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Licenses, Permits, & Fees",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "administrative-charges",
+              "name": "Administrative Charges",
+              "original": "Total Administrative Charges",
+              "amount": 24224698,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "PDF page 53 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Administrative Charges",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "other-service-charges",
+              "name": "Other Service Charges",
+              "original": "Total Other Service Charges",
+              "amount": 44766367,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "PDF page 53 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Other Service Charges",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "fines",
+              "name": "Fines",
+              "original": "Total Fines",
+              "amount": 14671003,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 54,
+                "pageLabel": "PDF page 54 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Fines",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "other-revenue",
+              "name": "Other Revenue",
+              "original": "Total Other Revenue",
+              "amount": 9034333,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 54,
+                "pageLabel": "PDF page 54 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Other Revenue",
+                "column": "Adopted FY23"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Total Transfers",
+              "amount": 68762,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 54,
+                "pageLabel": "PDF page 54 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Transfers",
+                "column": "Adopted FY23"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "okc-positions",
+          "precision": 0.01,
+          "title": "Budgeted Positions by Department",
+          "total": {
+            "amount": 4989,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 67,
+              "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+              "table": "Budgeted Positions by Department",
+              "row": "Subtotal",
+              "column": "FY23 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "airports",
+              "name": "Airports",
+              "original": "Airports",
+              "amount": 144,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Airports",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 8,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "City Auditor",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "City Clerk",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 52.4,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "City Manager",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 190,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Development Services",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 90,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Finance",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 1061,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Fire",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 80,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "General Services",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 34,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Human Resources",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 123,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Information Technology",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor and Council",
+              "amount": 6.6,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Mayor and Council",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "municipal-counselor",
+              "name": "Municipal Counselor",
+              "original": "Municipal Counselor",
+              "amount": 58,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Municipal Counselor",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 65,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Municipal Court",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 186,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Parks and Recreation",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Planning",
+              "amount": 38.7,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Planning",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "planning-grants",
+              "name": "Planning Grants",
+              "original": "Planning Grants",
+              "amount": 21.3,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Planning Grants",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 1564,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Police",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "police-grants",
+              "name": "Police Grants",
+              "original": "Police Grants",
+              "amount": 3,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Police Grants",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "public-transportation-and-parking",
+              "name": "Public Transportation and Parking",
+              "original": "Public Transportation and Parking",
+              "amount": 46,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Public Transportation and Parking",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 400,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Public Works",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "utilities",
+              "name": "Utilities",
+              "original": "Utilities",
+              "amount": 808,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the printed folio is in a font pdftotext cannot read)",
+                "table": "Budgeted Positions by Department",
+                "row": "Utilities",
+                "column": "FY23 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from The City of Oklahoma City, Adopted Budget (Fiscal Year 2022-23); the stage is the book's edition. Every figure is from the budget year's \"Adopted FY23\" column (the header prints \"Adopted\" over \"FY23\"); the positions table heads it \"FY23 Adopted\".",
+        "The all-funds tables (the Consolidated Overview and the Expenditure Summary Table) print the same total. The Expenditure Summary Table lists each fund once for its operating part and, for funds marked \"*\", again for its non-operating part (named \"(operating)\" and \"(non-operating)\" here); its two \"Less Interfund Transfers\" rows are negative lines, as printed.",
+        "The book prints no all-funds table by department: the General Fund is shown by department and all funds by fund and by category."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-adopted-spending-by-category",
+      "description": "fy2023-adopted: the 6 lines of \"Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview\" add up to its stated total of 1,836,069,415 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-by-category",
+      "description": "fy2023-adopted: the total of \"Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-spending-by-fund",
+      "description": "fy2023-adopted: the 45 lines of \"Expenditure Summary Table (all funds, by fund)\" add up to its stated total of 1,836,069,415 (within the book's rounding, 23)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-by-fund",
+      "description": "fy2023-adopted: the total of \"Expenditure Summary Table (all funds, by fund)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-fund-by-department",
+      "description": "fy2023-adopted: the 17 lines of \"General Fund Budget by Department\" add up to its stated total of 557,097,492 (within the book's rounding, 9)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-fund-by-department",
+      "description": "fy2023-adopted: the total of \"General Fund Budget by Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-revenue-by-source",
+      "description": "fy2023-adopted: the 6 lines of \"Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)\" add up to its stated total of 1,836,069,415 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-revenue-by-source",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-fund-revenue-by-source",
+      "description": "fy2023-adopted: the 8 lines of \"Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)\" add up to its stated total of 557,097,492 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-fund-revenue-by-source",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-positions-by-department",
+      "description": "fy2023-adopted: the 21 lines of \"Budgeted Positions by Department\" add up to its stated total of 4,989 (within the book's rounding, 0.11)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-positions-by-department",
+      "description": "fy2023-adopted: the total of \"Budgeted Positions by Department\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-spending",
+      "description": "fy2023-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-revenue",
+      "description": "fy2023-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-adopted",
+      "description": "fy2023-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-adopted",
+      "description": "fy2023-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "7840a3e8bf82272e173ad70604f87f485254854f5ebbb7a8ea51c7ef66efcdbb"
+    }
+  ],
+  "notes": [
+    "Oklahoma City's budget is proposed by the City Manager and adopted by the City Council for every appropriated City fund, operating and non-operating (capital funds included), under the Oklahoma Municipal Budget Act. The City's public trusts adopt their own budgets and are outside these figures.",
+    "The books' \"operating budget\" (the Expenditure Summary Table's \"Total Operating Funds\", after transfers between operating funds), which the City's releases quote, is a part of the all-funds total recorded here; it is not recorded separately.",
+    "Revenue tables are the books' budgeted revenue estimates, recorded under the lead's ruling and labeled \"Budgeted revenue estimate (...)\"; the all-funds revenue includes the fund balance appropriated, as the book prints it. They are not collections.",
+    "Only the adopted book is posted for FY 2023. The City's adoption release (\"Oklahoma City Council adopts 2023 budget\", published June 8, 2022) says the Council adopted the budget \"on Tuesday\" without a date; no date is recorded."
+  ]
+}

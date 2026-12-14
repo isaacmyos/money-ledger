@@ -1,0 +1,1875 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4055000",
+  "placeName": "Oklahoma City",
+  "cycle": "fy2024",
+  "cycleLabel": "FY 2023-24 (July 1, 2023 to June 30, 2024)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2024-adopted",
+      "title": "The City of Oklahoma City, Adopted Budget (Fiscal Year 2023-24)",
+      "publisher": "City of Oklahoma City, Oklahoma (Finance Department, Budget Office)",
+      "url": "https://www.okc.gov/files/assets/city/v/1/finance/documents/budget/fy24-adopted-budget.pdf",
+      "format": "pdf",
+      "sha256": "4f1047025bbee1a5ce7dff8c3e6524ac8bffafc7088c6a80b5d2b8f2db0943a8",
+      "bytes": 72616780,
+      "retrieved": "2026-12-14",
+      "pages": 571,
+      "sourceId": "budgets-4055000-fy2024-adopted"
+    },
+    {
+      "id": "news-fy2024-proposed",
+      "title": "City of Oklahoma City news release: Residents have through June 4 to weigh in on OKC's proposed 2024 budget (May 31, 2023)",
+      "publisher": "City of Oklahoma City, Oklahoma (Office of Public Information and Marketing)",
+      "url": "https://www.okc.gov/News-articles/Residents-have-through-June-4-to-weigh-in-on-OKC%E2%80%99s-proposed-2024-budget",
+      "format": "html",
+      "sha256": "fdba6e3feb25017b1661e5356aad93dbd5b416fa7ace6dff2658433ee83ef5f0",
+      "bytes": 99680,
+      "retrieved": "2026-12-14",
+      "pages": null,
+      "sourceId": "budgets-4055000-news-fy2024-proposed"
+    },
+    {
+      "id": "news-fy2024-adopted",
+      "title": "City of Oklahoma City news release: Oklahoma City Council adopts 2024 budget (June 6, 2023)",
+      "publisher": "City of Oklahoma City, Oklahoma (Office of Public Information and Marketing)",
+      "url": "https://www.okc.gov/News-articles/Oklahoma-City-Council-adopts-2024-budget",
+      "format": "html",
+      "sha256": "5cae065fbcf4510dc80cb71924cfff7a0ecd0a3a0df99aeda1ff7cf3e487a332",
+      "bytes": 97992,
+      "retrieved": "2026-12-14",
+      "pages": null,
+      "sourceId": "budgets-4055000-news-fy2024-adopted"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2023-05-02",
+      "label": "City Manager Craig Freeman's proposed budget presented to the City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "news-fy2024-proposed",
+        "page": null,
+        "pageLabel": "news release",
+        "table": "Residents have through June 4 to weigh in on OKC's proposed 2024 budget (May 31, 2023)",
+        "row": null,
+        "column": null,
+        "quote": "proposed budget was presented to Oklahoma City Council on May 2."
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2023-06-06",
+      "label": "City Council adopts the FY 2024 budget (the release is posted 06/06/2023, a Tuesday, and says the Council adopted it \"on Tuesday\")",
+      "status": "held",
+      "receipt": {
+        "doc": "news-fy2024-adopted",
+        "page": null,
+        "pageLabel": "news release",
+        "table": "Oklahoma City Council adopts 2024 budget (June 6, 2023)",
+        "row": null,
+        "column": null,
+        "quote": "The Oklahoma City Council on Tuesday adopted the City Manager"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2024-adopted",
+      "fiscalYear": 2024,
+      "stage": "adopted",
+      "stageLabel": "FY 2023-24 Adopted Budget (adopted by the City Council)",
+      "role": "budget_year",
+      "columnLabel": "Adopted FY24",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "okc-all-funds",
+          "basis": "Every appropriated City fund in the budget, as the book's Total All Funds: operating funds (the General Fund, internal service funds, special revenue funds and enterprise funds) and non-operating funds (capital improvement funds such as the MAPS 4 Program Fund, the Debt Service Fund, the Grants Management Fund and others), net of the interfund transfers the Expenditure Summary Table subtracts (transfers between operating funds and transfers to non-operating funds). It includes amounts appropriated from fund balance, so capital funds carry their whole available balance. The City's public trusts (water and wastewater, airports, transit and others) adopt their own budgets and are outside it, apart from the City funds' payments to them.",
+          "value": {
+            "amount": 1906106962,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 39,
+              "pageLabel": "printed page B-1",
+              "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+              "row": "Total Expenditures",
+              "column": "Adopted FY24"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "okc-general-fund-operating",
+          "basis": "The General Fund's operating budget by department, as the General Fund Budget by Department table prints it, including Non-Departmental Operating (citywide costs and transfers out). The General Fund's non-operating component (\"General Fund - MAPS 4\", the transfer of the MAPS 4 sales tax to the MAPS 4 Program Fund) is outside it.",
+          "value": {
+            "amount": 604329755,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 70,
+              "pageLabel": "printed page B-32",
+              "table": "General Fund Budget by Department",
+              "row": "Total Expenses",
+              "column": "Adopted FY24"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "okc-all-funds-revenue",
+          "basis": "Budgeted revenue estimate of every appropriated City fund, as the book's Revenue Overview totals it: taxes, fees and charges, transfers in, other revenue and federal grants, plus the fund balance appropriated (its own line, \"Fund Balance\"). The total equals Total All Funds expenditures.",
+          "value": {
+            "amount": 1906106962,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 39,
+              "pageLabel": "printed page B-1",
+              "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+              "row": "Total Revenue",
+              "column": "Adopted FY24"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "okc-general-fund-operating-revenue",
+          "basis": "Budgeted revenue estimate of the General Fund's operating budget, as the Revenue Detail Table's \"Total General Fund - Operating\": its category totals (taxes, franchise and utility fees, licenses and permits, administrative charges, other service charges, fines, other revenue, transfers) plus any fund balance appropriated. The General Fund - MAPS 4 revenue is outside it.",
+          "value": {
+            "amount": 604329755,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 55,
+              "pageLabel": "printed page B-17",
+              "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+              "row": "Total General Fund - Operating**",
+              "column": "Adopted FY24"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "okc-positions",
+          "basis": "Budgeted positions by department, all funds, as the Budgeted Positions by Department table's Subtotal (grant-funded positions of Planning, Police and, where printed, Fire included). Positions are counted in full-time equivalents to the hundredth as printed. Positions frozen or added below the Subtotal in some books are not included.",
+          "value": {
+            "amount": 5108,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 68,
+              "pageLabel": "printed page B-30",
+              "table": "Budgeted Positions by Department",
+              "row": "Subtotal",
+              "column": "FY24 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-category",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "okc-all-funds",
+          "precision": 1,
+          "title": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+          "total": {
+            "amount": 1906106962,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 39,
+              "pageLabel": "printed page B-1",
+              "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+              "row": "Total Expenditures",
+              "column": "Adopted FY24"
+            }
+          },
+          "lines": [
+            {
+              "key": "personal-services",
+              "name": "Personal Services",
+              "original": "Personal Services",
+              "amount": 617225878,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Personal Services",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "other-services",
+              "name": "Other Services",
+              "original": "Other Services",
+              "amount": 409683786,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Other Services",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "supplies",
+              "name": "Supplies",
+              "original": "Supplies",
+              "amount": 101434576,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Supplies",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "capital",
+              "name": "Capital",
+              "original": "Capital",
+              "amount": 519858423,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Capital",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 160588216,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Debt Service",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": 97316083,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview",
+                "row": "Transfers",
+                "column": "Adopted FY24"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "okc-all-funds",
+          "precision": 1,
+          "title": "Expenditure Summary Table (all funds, by fund)",
+          "total": {
+            "amount": 1906106962,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 72,
+              "pageLabel": "printed page B-34",
+              "table": "Expenditure Summary Table (all funds, by fund)",
+              "row": "Total All Funds",
+              "column": "Adopted FY24"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund-operating",
+              "name": "General Fund (operating)",
+              "original": "General Fund*",
+              "amount": 604329755,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "General Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "internal-service-fund-operating",
+              "name": "Internal Service Fund (operating)",
+              "original": "Internal Service Fund*",
+              "amount": 78766479,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Internal Service Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "court-admin-and-training-fund",
+              "name": "Court Admin. and Training Fund",
+              "original": "Court Admin. and Training Fund",
+              "amount": 127000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Court Admin. and Training Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "emergency-management-fund",
+              "name": "Emergency Management Fund",
+              "original": "Emergency Management Fund",
+              "amount": 10542347,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Emergency Management Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "fire-sales-tax-fund",
+              "name": "Fire Sales Tax Fund",
+              "original": "Fire Sales Tax Fund",
+              "amount": 56638474,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Fire Sales Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "hotel-motel-tax-fund-operating",
+              "name": "Hotel/Motel Tax Fund (operating)",
+              "original": "Hotel/Motel Tax Fund*",
+              "amount": 14740995,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Hotel/Motel Tax Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "maps-3-use-tax-fund-operating",
+              "name": "MAPS 3 Use Tax Fund (operating)",
+              "original": "MAPS 3 Use Tax Fund*",
+              "amount": 459378,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 3 Use Tax Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "maps-4-use-tax-fund-operating",
+              "name": "MAPS 4 Use Tax Fund (operating)",
+              "original": "MAPS 4 Use Tax Fund*",
+              "amount": 17642288,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 4 Use Tax Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "medical-service-program-fund",
+              "name": "Medical Service Program Fund",
+              "original": "Medical Service Program Fund",
+              "amount": 14106352,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Medical Service Program Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "ocmaps-sales-tax-fund-operating",
+              "name": "OCMAPS Sales Tax Fund (operating)",
+              "original": "OCMAPS Sales Tax Fund",
+              "amount": 49944,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OCMAPS Sales Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "police-sales-tax-fund-operating",
+              "name": "Police Sales Tax Fund (operating)",
+              "original": "Police Sales Tax Fund*",
+              "amount": 53486471,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Police Sales Tax Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "zoo-sales-tax-fund",
+              "name": "Zoo Sales Tax Fund",
+              "original": "Zoo Sales Tax Fund",
+              "amount": 19087397,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Zoo Sales Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "airports-fund",
+              "name": "Airports Fund",
+              "original": "Airports Fund",
+              "amount": 25336624,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Airports Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "stormwater-drainage-utility-fund-operating",
+              "name": "Stormwater Drainage Utility Fund (operating)",
+              "original": "Stormwater Drainage Utility Fund*",
+              "amount": 22588461,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Stormwater Drainage Utility Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "public-trans-and-parking-fund",
+              "name": "Public Trans. and Parking Fund",
+              "original": "Public Trans. and Parking Fund",
+              "amount": 6827204,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Public Trans. and Parking Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "utilities-fund",
+              "name": "Utilities Fund",
+              "original": "Utilities Fund",
+              "amount": 108825141,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Utilities Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "less-interfund-transfers-1",
+              "name": "Less Interfund Transfers (1)",
+              "original": "Less Interfund Transfers (1)",
+              "amount": -129274717,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 71,
+                "pageLabel": "printed page B-33",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Less Interfund Transfers (1)",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "better-streets-safer-city-sales-tax-fund",
+              "name": "Better Streets, Safer City Sales Tax Fund",
+              "original": "Better Streets, Safer City Sales Tax Fund",
+              "amount": 83120189,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Better Streets, Safer City Sales Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "better-streets-safer-city-use-tax-fund",
+              "name": "Better Streets, Safer City Use Tax Fund",
+              "original": "Better Streets, Safer City Use Tax Fund",
+              "amount": 2281115,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Better Streets, Safer City Use Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "capital-improvement-projects-fund",
+              "name": "Capital Improvement Projects Fund",
+              "original": "Capital Improvement Projects Fund",
+              "amount": 152144095,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Capital Improvement Projects Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "city-and-sch-cap-proj-use-tax-fund",
+              "name": "City and Sch Cap Proj Use Tax Fund",
+              "original": "City and Sch Cap Proj Use Tax Fund",
+              "amount": 2739300,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "City and Sch Cap Proj Use Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "hotel-motel-tax-fund-non-operating",
+              "name": "Hotel/Motel Tax Fund (non-operating)",
+              "original": "Hotel/Motel Tax Fund*",
+              "amount": 17519417,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Hotel/Motel Tax Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "impact-fees-fund",
+              "name": "Impact Fees Fund",
+              "original": "Impact Fees Fund",
+              "amount": 57570386,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Impact Fees Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "internal-service-funds-non-operating",
+              "name": "Internal Service Funds (non-operating)",
+              "original": "Internal Service Funds*",
+              "amount": 4950033,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Internal Service Funds*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "maps-operations-fund-non-operating",
+              "name": "MAPS Operations Fund (non-operating)",
+              "original": "MAPS Operations Fund*",
+              "amount": 4387491,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS Operations Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "maps-sales-tax-fund",
+              "name": "MAPS Sales Tax Fund",
+              "original": "MAPS Sales Tax Fund",
+              "amount": 328290,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS Sales Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "maps-3-sales-tax-fund",
+              "name": "MAPS 3 Sales Tax Fund",
+              "original": "MAPS 3 Sales Tax Fund",
+              "amount": 45747733,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 3 Sales Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "maps-3-use-tax-fund-non-operating",
+              "name": "MAPS 3 Use Tax Fund (non-operating)",
+              "original": "MAPS 3 Use Tax Fund*",
+              "amount": 3492097,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 3 Use Tax Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "maps-4-program-fund",
+              "name": "MAPS 4 Program Fund",
+              "original": "MAPS 4 Program Fund",
+              "amount": 225340754,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 4 Program Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "maps-4-use-tax-fund-non-operating",
+              "name": "MAPS 4 Use Tax Fund (non-operating)",
+              "original": "MAPS 4 Use Tax Fund*",
+              "amount": 77732048,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "MAPS 4 Use Tax Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "ocmaps-sales-tax-fund-non-operating",
+              "name": "OCMAPS Sales Tax Fund (non-operating)",
+              "original": "OCMAPS Sales Tax Fund",
+              "amount": 31341,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OCMAPS Sales Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "okc-sports-facilities-sales-tax-fund",
+              "name": "OKC Sports Facilities Sales Tax Fund",
+              "original": "OKC Sports Facilities Sales Tax Fund",
+              "amount": 24160,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Sports Facilities Sales Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "okc-sports-facilities-use-tax-fund",
+              "name": "OKC Sports Facilities Use Tax Fund",
+              "original": "OKC Sports Facilities Use Tax Fund",
+              "amount": 3793,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Sports Facilities Use Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "okc-tax-increment-financing-fund",
+              "name": "OKC Tax Increment Financing Fund",
+              "original": "OKC Tax Increment Financing Fund",
+              "amount": 5800000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Tax Increment Financing Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "police-sales-tax-fund-non-operating",
+              "name": "Police Sales Tax Fund (non-operating)",
+              "original": "Police Sales Tax Fund*",
+              "amount": 4422853,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Police Sales Tax Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "police-fire-cap-equip-sales-tax-fund",
+              "name": "Police/Fire Cap Equip Sales Tax Fund",
+              "original": "Police/Fire Cap Equip Sales Tax Fund",
+              "amount": 1543495,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Police/Fire Cap Equip Sales Tax Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "stormwater-drainage-utility-fund-non-operating",
+              "name": "Stormwater Drainage Utility Fund (non-operating)",
+              "original": "Stormwater Drainage Utility Fund*",
+              "amount": 12130675,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Stormwater Drainage Utility Fund*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "street-and-alley-fund",
+              "name": "Street and Alley Fund",
+              "original": "Street and Alley Fund",
+              "amount": 100,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Street and Alley Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "asset-forfeiture-fund",
+              "name": "Asset Forfeiture Fund",
+              "original": "Asset Forfeiture Fund",
+              "amount": 3261989,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Asset Forfeiture Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "debt-service-fund",
+              "name": "Debt Service Fund",
+              "original": "Debt Service Fund",
+              "amount": 160578216,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Debt Service Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "general-fund-maps-4-non-operating",
+              "name": "General Fund - MAPS 4 (non-operating)",
+              "original": "General Fund - MAPS 4*",
+              "amount": 145775659,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "General Fund - MAPS 4*",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "grants-management-fund",
+              "name": "Grants Management Fund",
+              "original": "Grants Management Fund",
+              "amount": 108356382,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Grants Management Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "okc-improv-and-special-assess-dist",
+              "name": "OKC Improv. and Special Assess Dist.",
+              "original": "OKC Improv. and Special Assess Dist.",
+              "amount": 6045519,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "OKC Improv. and Special Assess Dist.",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "special-assessment-districts-fund",
+              "name": "Special Assessment Districts Fund",
+              "original": "Special Assessment Districts Fund",
+              "amount": 1997000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Special Assessment Districts Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "special-purpose-fund",
+              "name": "Special Purpose Fund",
+              "original": "Special Purpose Fund",
+              "amount": 26835455,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Special Purpose Fund",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "less-interfund-transfers-2",
+              "name": "Less Interfund Transfers (2)",
+              "original": "Less Interfund Transfers (2)",
+              "amount": -152332216,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 72,
+                "pageLabel": "printed page B-34",
+                "table": "Expenditure Summary Table (all funds, by fund)",
+                "row": "Less Interfund Transfers (2)",
+                "column": "Adopted FY24"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "okc-general-fund-operating",
+          "precision": 1,
+          "title": "General Fund Budget by Department",
+          "total": {
+            "amount": 604329755,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 70,
+              "pageLabel": "printed page B-32",
+              "table": "General Fund Budget by Department",
+              "row": "Total Expenses",
+              "column": "Adopted FY24"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 1516654,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "City Auditor",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1361120,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "City Clerk",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 4948195,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "City Manager",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 20957654,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Development Services",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 10432277,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Finance",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 125220206,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Fire",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 6290980,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "General Services",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 5202402,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Human Resources",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor & Council",
+              "amount": 1315973,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Mayor & Council",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "municipal-counselor",
+              "name": "Municipal Counselor",
+              "original": "Municipal Counselor",
+              "amount": 9277718,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Municipal Counselor",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 9476559,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Municipal Court",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "non-departmental-operating",
+              "name": "Non-Departmental Operating",
+              "original": "Non-Departmental Operating",
+              "amount": 110078798,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Non-Departmental Operating",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 42913857,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Parks & Recreation",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Planning",
+              "amount": 6432395,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Planning",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 172847772,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Police",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "public-transportation-and-parking",
+              "name": "Public Transportation and Parking",
+              "original": "Public Transportation and Parking",
+              "amount": 38723253,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Public Transportation and Parking",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 37333942,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 70,
+                "pageLabel": "printed page B-32",
+                "table": "General Fund Budget by Department",
+                "row": "Public Works",
+                "column": "Adopted FY24"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "okc-all-funds-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+          "total": {
+            "amount": 1906106962,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 39,
+              "pageLabel": "printed page B-1",
+              "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+              "row": "Total Revenue",
+              "column": "Adopted FY24"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Taxes",
+              "amount": 884839609,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Taxes",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "fees-and-charges",
+              "name": "Fees and Charges",
+              "original": "Fees & Charges",
+              "amount": 290301646,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Fees & Charges",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 20932003,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Transfers In",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "other-revenue",
+              "name": "Other Revenue",
+              "original": "Other Revenue",
+              "amount": 43241745,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Other Revenue",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 108356382,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Federal Grants",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "fund-balance",
+              "name": "Fund Balance",
+              "original": "Fund Balance",
+              "amount": 558435577,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 39,
+                "pageLabel": "printed page B-1",
+                "table": "Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)",
+                "row": "Fund Balance",
+                "column": "Adopted FY24"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "okc-general-fund-operating-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+          "total": {
+            "amount": 604329755,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 55,
+              "pageLabel": "printed page B-17",
+              "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+              "row": "Total General Fund - Operating**",
+              "column": "Adopted FY24"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Total Taxes",
+              "amount": 441191945,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 53,
+                "pageLabel": "printed page B-15",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Taxes",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "franchise-utility-fees",
+              "name": "Franchise/Utility Fees",
+              "original": "Total Franchise/Utility Fees",
+              "amount": 55368664,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 53,
+                "pageLabel": "printed page B-15",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Franchise/Utility Fees",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "licenses-permits-and-fees",
+              "name": "Licenses, Permits, and Fees",
+              "original": "Total Licenses, Permits, & Fees",
+              "amount": 14827137,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 53,
+                "pageLabel": "printed page B-15",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Licenses, Permits, & Fees",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "administrative-charges",
+              "name": "Administrative Charges",
+              "original": "Total Administrative Charges",
+              "amount": 26170737,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 54,
+                "pageLabel": "printed page B-16",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Administrative Charges",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "other-service-charges",
+              "name": "Other Service Charges",
+              "original": "Total Other Service Charges",
+              "amount": 44071496,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 54,
+                "pageLabel": "printed page B-16",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Other Service Charges",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "fines",
+              "name": "Fines",
+              "original": "Total Fines",
+              "amount": 11987183,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 55,
+                "pageLabel": "printed page B-17",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Fines",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "other-revenue",
+              "name": "Other Revenue",
+              "original": "Total Other Revenue",
+              "amount": 10649071,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 55,
+                "pageLabel": "printed page B-17",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Other Revenue",
+                "column": "Adopted FY24"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Total Transfers",
+              "amount": 63522,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 55,
+                "pageLabel": "printed page B-17",
+                "table": "Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)",
+                "row": "Total Transfers",
+                "column": "Adopted FY24"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "okc-positions",
+          "precision": 0.01,
+          "title": "Budgeted Positions by Department",
+          "total": {
+            "amount": 5108,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 68,
+              "pageLabel": "printed page B-30",
+              "table": "Budgeted Positions by Department",
+              "row": "Subtotal",
+              "column": "FY24 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "airports",
+              "name": "Airports",
+              "original": "Airports",
+              "amount": 149,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Airports",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 8,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "City Auditor",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "City Clerk",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 56.4,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "City Manager",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 195,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Development Services",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 91,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Finance",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 1111,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Fire",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 80,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "General Services",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 36,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Human Resources",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 131,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Information Technology",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor and Council",
+              "amount": 6.6,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Mayor and Council",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "municipal-counselor",
+              "name": "Municipal Counselor",
+              "original": "Municipal Counselor",
+              "amount": 61,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Municipal Counselor",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 65,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Municipal Court",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 187,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Parks and Recreation",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Planning",
+              "amount": 39.8,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Planning",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "planning-grants",
+              "name": "Planning Grants",
+              "original": "Planning Grants",
+              "amount": 21.2,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Planning Grants",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 1578.35,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Police",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "police-grants",
+              "name": "Police Grants",
+              "original": "Police Grants",
+              "amount": 2.65,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Police Grants",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "public-transportation-and-parking",
+              "name": "Public Transportation and Parking",
+              "original": "Public Transportation and Parking",
+              "amount": 50,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Public Transportation and Parking",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 404,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Public Works",
+                "column": "FY24 Adopted"
+              }
+            },
+            {
+              "key": "utilities",
+              "name": "Utilities",
+              "original": "Utilities",
+              "amount": 825,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 68,
+                "pageLabel": "printed page B-30",
+                "table": "Budgeted Positions by Department",
+                "row": "Utilities",
+                "column": "FY24 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from The City of Oklahoma City, Adopted Budget (Fiscal Year 2023-24); the stage is the book's edition. Every figure is from the budget year's \"Adopted FY24\" column (the header prints \"Adopted\" over \"FY24\"); the positions table heads it \"FY24 Adopted\".",
+        "The all-funds tables (the Consolidated Overview and the Expenditure Summary Table) print the same total. The Expenditure Summary Table lists each fund once for its operating part and, for funds marked \"*\", again for its non-operating part (named \"(operating)\" and \"(non-operating)\" here); its two \"Less Interfund Transfers\" rows are negative lines, as printed.",
+        "The book prints no all-funds table by department: the General Fund is shown by department and all funds by fund and by category."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2024-adopted-spending-by-category",
+      "description": "fy2024-adopted: the 6 lines of \"Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview\" add up to its stated total of 1,906,106,962 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-spending-by-category",
+      "description": "fy2024-adopted: the total of \"Consolidated Overview, Revenue and Expenditure Summary for All Funds: Expenditure Overview\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-spending-by-fund",
+      "description": "fy2024-adopted: the 46 lines of \"Expenditure Summary Table (all funds, by fund)\" add up to its stated total of 1,906,106,962 (within the book's rounding, 23.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-spending-by-fund",
+      "description": "fy2024-adopted: the total of \"Expenditure Summary Table (all funds, by fund)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-general-fund-by-department",
+      "description": "fy2024-adopted: the 17 lines of \"General Fund Budget by Department\" add up to its stated total of 604,329,755 (within the book's rounding, 9)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-general-fund-by-department",
+      "description": "fy2024-adopted: the total of \"General Fund Budget by Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-revenue-by-source",
+      "description": "fy2024-adopted: the 6 lines of \"Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)\" add up to its stated total of 1,906,106,962 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-revenue-by-source",
+      "description": "fy2024-adopted: the total of \"Budgeted revenue estimate (Consolidated Overview, Revenue and Expenditure Summary for All Funds: Revenue Overview)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-general-fund-revenue-by-source",
+      "description": "fy2024-adopted: the 8 lines of \"Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)\" add up to its stated total of 604,329,755 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-general-fund-revenue-by-source",
+      "description": "fy2024-adopted: the total of \"Budgeted revenue estimate (Revenue Detail Table: General Fund, operating, by category)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-positions-by-department",
+      "description": "fy2024-adopted: the 21 lines of \"Budgeted Positions by Department\" add up to its stated total of 5,108 (within the book's rounding, 0.11)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-positions-by-department",
+      "description": "fy2024-adopted: the total of \"Budgeted Positions by Department\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-spending",
+      "description": "fy2024-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-revenue",
+      "description": "fy2024-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-adopted",
+      "description": "fy2024-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-adopted",
+      "description": "fy2024-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "ecf1df7130ed46e4e7396ca5b4923a9be53cd04ed1c0d93de58af896973fee25"
+    }
+  ],
+  "notes": [
+    "Oklahoma City's budget is proposed by the City Manager and adopted by the City Council for every appropriated City fund, operating and non-operating (capital funds included), under the Oklahoma Municipal Budget Act. The City's public trusts adopt their own budgets and are outside these figures.",
+    "The books' \"operating budget\" (the Expenditure Summary Table's \"Total Operating Funds\", after transfers between operating funds), which the City's releases quote, is a part of the all-funds total recorded here; it is not recorded separately.",
+    "Revenue tables are the books' budgeted revenue estimates, recorded under the lead's ruling and labeled \"Budgeted revenue estimate (...)\"; the all-funds revenue includes the fund balance appropriated, as the book prints it. They are not collections.",
+    "Only the adopted book is posted for FY 2024; the proposed book is not linked from the City's pages read."
+  ]
+}
