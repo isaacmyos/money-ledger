@@ -1,0 +1,261 @@
+{
+  "worker": "checkbooks-anchorage",
+  "entries": [
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0?f=json",
+      "label": "Anchorage Open Checkbook expenditure table",
+      "path": "data/raw/checkbooks/0203000/layer-info.json",
+      "retrieved": "2026-12-14",
+      "sha256": "05dfe05756db7fc27f5426ad40d7bcc33c97e9f750170f88db2e611f49215f56",
+      "bytes": 7934
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Fiscal_Year,Duplicate,SourceFile&orderByFields=Fiscal_Year,Duplicate,SourceFile&f=json",
+      "label": "Anchorage checkbook by year, flag and source file",
+      "path": "data/raw/checkbooks/0203000/years.json",
+      "retrieved": "2026-12-14",
+      "sha256": "04ff2feffa07c053d6960d31df85efa6343a917c4f2d009c3f874568331eda88",
+      "bytes": 2619
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Fiscal_Year,G_L_Account&orderByFields=Fiscal_Year,G_L_Account&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook by year and account page 1",
+      "path": "data/raw/checkbooks/0203000/scope/gl-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e49a2681aa5c4a967cc865d56d0e59a1f3f7215162a01651297933f20e3f50a6",
+      "bytes": 238330
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Fiscal_Year,G_L_Account&orderByFields=Fiscal_Year,G_L_Account&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook by year and account page 2",
+      "path": "data/raw/checkbooks/0203000/scope/gl-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "443e0375b2699d6ca6273497166ff084683044d9b62c4e96c67449b730561dfb",
+      "bytes": 25117
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Anchorage checkbook 2023 total",
+      "path": "data/raw/checkbooks/0203000/fy2023/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9aa105f04f3626a944f6b4117478e7efe678bd26eb353baf40f7c2d662b70c61",
+      "bytes": 446
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Business_Area,Fund,G_L_Account&orderByFields=Business_Area,Fund,G_L_Account&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2023 ledger page 1",
+      "path": "data/raw/checkbooks/0203000/fy2023/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e9a1ae894d00614a55b2df615fdf6fb772e0dcb334fda3c8fb8238464b6777fc",
+      "bytes": 339939
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Business_Area,Fund,G_L_Account&orderByFields=Business_Area,Fund,G_L_Account&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2023 ledger page 2",
+      "path": "data/raw/checkbooks/0203000/fy2023/ledger-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "925a8833976bde3f3a6509412e3079d3ba816fac3a0b533cf47999e8b7a8a789",
+      "bytes": 94665
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Month_Fiscal_Period&orderByFields=Month_Fiscal_Period&f=json",
+      "label": "Anchorage checkbook 2023 by fiscal period",
+      "path": "data/raw/checkbooks/0203000/fy2023/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8348105d8ab038d571bbfef78cbc687124c2294062172560e189a68231c5f4bc",
+      "bytes": 1829
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2023 payees page 1",
+      "path": "data/raw/checkbooks/0203000/fy2023/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "5b8f0bbcfd0e82aba40c7e7bc807e6d96e53c01b13ee1dc4da297750eadc6f71",
+      "bytes": 154524
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2023 payees page 2",
+      "path": "data/raw/checkbooks/0203000/fy2023/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e2cc140051c5372b9187dfc68ad29fa174c04656ac59a470d6bd20c2adad2a81",
+      "bytes": 155619
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2023 payees page 3",
+      "path": "data/raw/checkbooks/0203000/fy2023/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8f9c7023f2e85227bbaeb5ce9bb9cd2ddbaa579f11d88af1bce66fff40bd5a87",
+      "bytes": 157172
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2023 payees page 4",
+      "path": "data/raw/checkbooks/0203000/fy2023/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f2a98155661edf975b3e1934eea726681d3421e55cbc94c2ce018a8716b90c0d",
+      "bytes": 34102
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Anchorage checkbook 2024 total",
+      "path": "data/raw/checkbooks/0203000/fy2024/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "84a0293ba4161bdaf983347477e99cdb98e270232f62f1364fd6a355a5cbd883",
+      "bytes": 446
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Business_Area,Fund,G_L_Account&orderByFields=Business_Area,Fund,G_L_Account&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2024 ledger page 1",
+      "path": "data/raw/checkbooks/0203000/fy2024/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a8c2a9d62bd5306bc95609c7d95c61e093c72aff5e6cc5e4f1d994eb84ba7454",
+      "bytes": 338787
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Business_Area,Fund,G_L_Account&orderByFields=Business_Area,Fund,G_L_Account&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2024 ledger page 2",
+      "path": "data/raw/checkbooks/0203000/fy2024/ledger-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6ff4e0235ece919d3a2fbf7ca9a0dd1e1605c6af6feba8f209dbf4970acbca5a",
+      "bytes": 94995
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Month_Fiscal_Period&orderByFields=Month_Fiscal_Period&f=json",
+      "label": "Anchorage checkbook 2024 by fiscal period",
+      "path": "data/raw/checkbooks/0203000/fy2024/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "0b5a31b0bf875cb7917c5af566b6e60c05fcf3e557a71e5dff4ec37021eec571",
+      "bytes": 1730
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2024 payees page 1",
+      "path": "data/raw/checkbooks/0203000/fy2024/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "81414ba429eca2e45de50f8f15fc7d4e5a07ce27a165c0762dfec0e730d7b49c",
+      "bytes": 154263
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2024 payees page 2",
+      "path": "data/raw/checkbooks/0203000/fy2024/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "11721e38989fe18b36fde7804b20c992b1de9c7368904a0cc143ee291eef8ab0",
+      "bytes": 152913
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2024 payees page 3",
+      "path": "data/raw/checkbooks/0203000/fy2024/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "fa54698b8b663ee0c3490d52ec0e8df7eca8722f7cf9e169f737cb3e41d669af",
+      "bytes": 156512
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2024 payees page 4",
+      "path": "data/raw/checkbooks/0203000/fy2024/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6b8a681b3634bb5654e3ccc5fb970a2e4b5f6dce5949b90e6d6ed369d5f13793",
+      "bytes": 156806
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2024 payees page 5",
+      "path": "data/raw/checkbooks/0203000/fy2024/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "132158d70f146a517fd4260f2f0bff3a295acc11fe501b3c0a06beeac5e4d15b",
+      "bytes": 2250
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Anchorage checkbook 2025 total",
+      "path": "data/raw/checkbooks/0203000/fy2025/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "88cc7bdd26069857df6e85142627112deda09e8be6019a05ad427f90abfca992",
+      "bytes": 446
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Business_Area,Fund,G_L_Account&orderByFields=Business_Area,Fund,G_L_Account&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2025 ledger page 1",
+      "path": "data/raw/checkbooks/0203000/fy2025/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "141db44eca8431ea618e81ef0a5b380aaa135e73659e96d095f867b0ad6060be",
+      "bytes": 339198
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Business_Area,Fund,G_L_Account&orderByFields=Business_Area,Fund,G_L_Account&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2025 ledger page 2",
+      "path": "data/raw/checkbooks/0203000/fy2025/ledger-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "7c9647c9ef05bd09b27a573fa42c4c1707c4fef7807c363a8631cfa39c30c5cc",
+      "bytes": 69906
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Month_Fiscal_Period&orderByFields=Month_Fiscal_Period&f=json",
+      "label": "Anchorage checkbook 2025 by fiscal period",
+      "path": "data/raw/checkbooks/0203000/fy2025/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "5ff9fe92180d4c9e3aef6064716d59470d2b0fc45a470fd0bdd32d1d48a100be",
+      "bytes": 1734
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2025 payees page 1",
+      "path": "data/raw/checkbooks/0203000/fy2025/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1a0ffb424f45637d8ad8bf91b6e14e78bef30d1d2fedcdba2f9ce25edc94d012",
+      "bytes": 154350
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2025 payees page 2",
+      "path": "data/raw/checkbooks/0203000/fy2025/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f2403359795071d4306a48c6b260db78fb46d1e697f7880950370e7f8c31386f",
+      "bytes": 152842
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2025 payees page 3",
+      "path": "data/raw/checkbooks/0203000/fy2025/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "04ff8fa7217ba63a3463b15f7cee4d17787857acd1bfedd3ee79446e64dde6f8",
+      "bytes": 156336
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2025 payees page 4",
+      "path": "data/raw/checkbooks/0203000/fy2025/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "3111e4364b36f7eaed17b0d50239a471c6af7eacf566e7fe26f4e8c158fb07fd",
+      "bytes": 155587
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Vendor_Name&orderByFields=Vendor_Name&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook 2025 payees page 5",
+      "path": "data/raw/checkbooks/0203000/fy2025/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "d62130562726679df971fc41ab5346947fb536195e21b75874f9dc29eb7446d3",
+      "bytes": 51345
+    },
+    {
+      "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Vendor_Name%20IS%20NOT%20NULL%20AND%20Vendor_Name%3C%3E''&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Fiscal_Year,Fund&orderByFields=Fiscal_Year,Fund&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Anchorage checkbook vendor-named rows by year and fund page 1",
+      "path": "data/raw/checkbooks/0203000/scope/vendor-funds-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c58c496d5df980350e2f302f399eac811e476304aa39858ddbff6299f3910eb5",
+      "bytes": 97333
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/400a5c30b05f43b2a7050f3e6fd8cf26?f=json",
+      "label": "Anchorage Open Checkbook service item metadata",
+      "path": "data/raw/checkbooks/0203000/item-metadata.json",
+      "retrieved": "2026-12-14",
+      "sha256": "5cb2f55b7316b03b4da406ec83a152352c6f730a5a4342e201860bc2cfac9561",
+      "bytes": 1382
+    }
+  ]
+}
