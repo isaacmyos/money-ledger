@@ -48,6 +48,7 @@ import {
   show,
   showPerPerson,
   surfaceText,
+  wholeChange,
   type Display,
 } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
@@ -570,8 +571,7 @@ function cantShow(c: Context): string {
 function renderOverview(c: Context): string {
   const body = `${firstScreen(c)}
 ${switcher(c)}
-${stack(overviewKpis(c), grid(2, whereItGoes(c), whereItComesFrom(c)), linkCards(c), compareChips(c), cantShow(c))}
-<p class="end-asof">${asof(c)}</p>`;
+${stack(overviewKpis(c), grid(2, whereItGoes(c), whereItComesFrom(c)), linkCards(c), compareChips(c), cantShow(c))}`;
   const label = placeLabel(c.data, c.file);
   const scopeWords =
     c.file.place.kind === "city" ? c.govNoun : SCOPE_LABELS[c.scope].short.toLowerCase();
@@ -718,9 +718,7 @@ function everyRow(c: Context, kind: "spending" | "revenue"): string {
           }),
           words(perRes),
           share === null ? `<span class="muted">—</span>` : esc(percent(share)),
-          change === null
-            ? `<span class="muted">Not compared</span>`
-            : esc(`${change >= 0 ? "+" : "−"}${Math.round(Math.abs(change) * 100)}%`),
+          change === null ? `<span class="muted">Not compared</span>` : esc(wholeChange(change)),
           spark === "" ? "" : spark,
         ],
         values: { amount: a.kind === "value" ? a.amount : null, change },

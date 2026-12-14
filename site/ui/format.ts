@@ -159,6 +159,14 @@ export function change(fraction: number): string {
   return `${signOf(p, true)}${digits(roundHalfUp(abs, 1), 1)}%`;
 }
 
+/** A change in whole percent, for table columns (0.021 -> "+2%"). Rounds to 0 as "0%", never "−0%". */
+export function wholeChange(fraction: number): string {
+  assertFinite(fraction, "Change");
+  const whole = roundHalfUp(Math.abs(fraction) * 100, 0);
+  if (whole === 0) return "0%";
+  return `${signOf(fraction, true)}${digits(whole, 0)}%`;
+}
+
 /** Whole counts such as population: 5,717,184. */
 export function count(n: number): string {
   assertFinite(n, "Count");
@@ -222,7 +230,10 @@ export function yearRange(first: number, last: number): string {
   return `${Math.min(first, last)} to ${Math.max(first, last)}`;
 }
 
-/** "2026-12-11" -> "December 11, 2026". Parsed by hand so time zones can't shift the day. */
+/**
+ * "2026-12-11" -> "December 11, 2026". Parsed by hand so time zones can't shift the day. The month
+ * stays with its day; the year may wrap after the comma, so a narrow tile never splits "2026".
+ */
 export function date(iso: string, form: "long" | "short" = "long"): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
   if (match === null) throw new RangeError(`Expected an ISO date, got "${iso}"`);
@@ -232,7 +243,7 @@ export function date(iso: string, form: "long" | "short" = "long"): string {
     throw new RangeError(`Expected an ISO date, got "${iso}"`);
   }
   const name = form === "short" ? month.slice(0, 3) : month;
-  return `${name}${NBSP}${Number(d)},${NBSP}${y}`;
+  return `${name}${NBSP}${Number(d)}, ${y}`;
 }
 
 export interface Comparison {

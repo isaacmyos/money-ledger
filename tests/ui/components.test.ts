@@ -469,7 +469,7 @@ describe("components", () => {
     expect(emptyState({ title: "No places match", body: "b" })).toContain("notice--empty");
     expect(errorState({ title: "e", body: "b", live: true })).toContain('role="alert"');
     expect(dataStamp({ through: "fiscal 2024", updated: "2026-12-11" })).toContain(
-      "December\u00A011,\u00A02026",
+      "December\u00A011, 2026",
     );
     expect(drawer({ id: "d", title: "t", body: "" })).toContain('<form method="dialog">');
     expect(drawerLink({ target: "d", content: "x" })).toContain('aria-haspopup="dialog"');

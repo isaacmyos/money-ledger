@@ -15,6 +15,7 @@ import {
   show,
   showPerPerson,
   surfaceText,
+  wholeChange,
   yearRange,
 } from "../../site/ui/format.ts";
 
@@ -154,6 +155,16 @@ describe("percent", () => {
   });
 });
 
+describe("wholeChange", () => {
+  it("is signed and whole, and never shows a minus zero", () => {
+    expect(wholeChange(0.021)).toBe("+2%");
+    expect(wholeChange(-0.116)).toBe(`${MINUS}12%`);
+    expect(wholeChange(-0.004)).toBe("0%");
+    expect(wholeChange(0.004)).toBe("0%");
+    expect(wholeChange(1.5)).toBe("+150%");
+  });
+});
+
 describe("change", () => {
   it("is always signed with one decimal", () => {
     expect(change(0.031)).toBe("+3.1%");
@@ -218,14 +229,14 @@ describe("line breaks", () => {
   it("never split a number from its unit or a month from its year", () => {
     expect(money(54_900_000_000, { words: true })).not.toContain(" ");
     expect(fiscalYear(2024, { startMonth: 7, endMonth: 6 })).not.toContain(" ");
-    expect(date("2026-12-11")).not.toContain(" ");
+    expect(date("2026-12-11")).toMatch(/^December\u00a011, 2026$/);
   });
 });
 
 describe("dates", () => {
   it("formats ISO dates without time zone drift", () => {
-    expect(date("2026-12-11")).toBe(`December${NBSP}11,${NBSP}2026`);
-    expect(date("2026-01-01T00:00:00Z", "short")).toBe(`Jan${NBSP}1,${NBSP}2026`);
+    expect(date("2026-12-11")).toBe(`December${NBSP}11, 2026`);
+    expect(date("2026-01-01T00:00:00Z", "short")).toBe(`Jan${NBSP}1, 2026`);
   });
   it("refuses things that aren't dates", () => {
     expect(() => date("yesterday")).toThrow(RangeError);

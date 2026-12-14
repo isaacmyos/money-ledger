@@ -54,7 +54,7 @@ import {
 import { sortTable } from "../ui/components/sort-table.ts";
 import { trendChart } from "../ui/components/trend-chart.ts";
 import { figure } from "../ui/figure.ts";
-import { count, date, money, percent, show, type Display } from "../ui/format.ts";
+import { count, date, money, percent, show, wholeChange, type Display } from "../ui/format.ts";
 import { esc as escape } from "../ui/html.ts";
 import { MONTHS } from "../ui/format.ts";
 import { noteHtml } from "../ui/words.ts";
@@ -64,6 +64,7 @@ import { deflator } from "./inflation.ts";
 import { spendingLabel } from "./labels.ts";
 import type { Context } from "./place.ts";
 import { chips, sourceChip, sourceRows } from "./receipts.ts";
+import { scopeBase } from "./tabs.ts";
 import { shortenedNames, shownName } from "./shortened.ts";
 
 /**
@@ -305,9 +306,7 @@ export function agenciesTab(c: Context): string {
             return adj.kind === "value" && adj.amount > 0 ? a.amount / adj.amount - 1 : null;
           })();
     const pctWords = (n: number | null) =>
-      n === null
-        ? `<span class="muted">Not compared</span>`
-        : esc(`${n >= 0 ? "+" : "−"}${Math.round(Math.abs(n) * 100)}%`);
+      n === null ? `<span class="muted">Not compared</span>` : esc(wholeChange(n));
     const trend = sparkline(
       recent.map((x) => x.byAgency.find((b) => b.id === a.id)?.amount ?? null),
     );
@@ -392,7 +391,7 @@ export function agenciesTab(c: Context): string {
                 ),
                 change === null
                   ? `<span class="muted">Not compared</span>`
-                  : esc(`${change >= 0 ? "+" : "−"}${Math.round(Math.abs(change) * 100)}%`),
+                  : esc(wholeChange(change)),
                 trend,
               ],
               values: { amount: p.amount, change },
@@ -1159,7 +1158,7 @@ export function workforceTab(c: Context): string {
     const sorted = [...groups].sort((a, b) => b[1].employees - a[1].employees);
     const max = Math.max(0, ...sorted.map(([, g]) => g.employees));
     const kind = c.file.place.kind === "city" ? "city" : "state";
-    const spendingHref = `/${c.scope === "state_and_local" ? `${c.file.place.slug}/state-and-local` : c.file.place.slug}/spending/`;
+    const spendingHref = `/${scopeBase(c.file, c.scope)}/spending/`;
     byFunction = card({
       id: "by-function",
       title: "By function",

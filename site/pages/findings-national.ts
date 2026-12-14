@@ -47,10 +47,8 @@ function rows(data: SiteData, entries: readonly Entry[]): SortRow[] {
         : [where, `${capital(period.short)}${period.twoYears ? ", one audit of two years" : ""}`]
             .filter((s) => s !== "")
             .join(" · ");
-    const href =
-      latest === null
-        ? `/${place.place.slug}/#audit-findings`
-        : `/${findingsPath(place.place.slug)}/`;
+    // Every place has an Audits tab; without an audit it says why.
+    const href = `/${findingsPath(place.place.slug)}/`;
     const head = `<a href="${esc(href)}">${esc(place.place.name)}</a><span class="st-sub">${esc(sub)}</span>`;
     if (latest === null)
       return [

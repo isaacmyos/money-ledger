@@ -9,9 +9,9 @@ describe("plainWords (review M8)", () => {
     );
     expect(plainWords("the FY2025 ACFR")).toBe("the fiscal 2025 ACFR");
     expect(plainWords("data runs through 2026-11-30, 12 days")).toBe(
-      "data runs through November 30, 2026, 12 days",
+      "data runs through November 30, 2026, 12 days",
     );
-    expect(plainWords("updated 12/10/2026.")).toBe("updated December 10, 2026.");
+    expect(plainWords("updated 12/10/2026.")).toBe("updated December 10, 2026.");
     expect(plainWords("K-12 education")).toBe("K–12 education");
     expect(plainWords("for Salt Lake City City (Census")).toBe("for Salt Lake City (Census");
   });
