@@ -12,8 +12,10 @@
       "reachable_from_workspace": true,
       "years": "vendor payments for fiscal years 2022-2025 per the page text",
       "update_frequency": "unknown (CKAN record updated 2025-02-24)",
-      "notes": "City of Milwaukee Open Checkbook, contact checkbook@milwaukee.gov. The page loads (HTTP 200) but is a JavaScript dashboard; whether OpenGov exposes a CSV export or an API was not determined. Listed on the open data portal as dataset city-of-milwaukee-open-checkbook (resource 2e7b97f6-bfd4-4a07-9bc6-f36f6c50ce8f, no datastore).",
-      "dataset_ids": ["city-of-milwaukee-open-checkbook"]
+      "notes": "City of Milwaukee Open Checkbook, contact checkbook@milwaukee.gov. The page loads (HTTP 200) but is a JavaScript dashboard; whether OpenGov exposes a CSV export or an API was not determined. Listed on the open data portal as dataset city-of-milwaukee-open-checkbook (resource 2e7b97f6-bfd4-4a07-9bc6-f36f6c50ce8f, no datastore). December 14, 2026: OpenGov report 66975 on milwaukee.opengov.com loads rows with POST /api/transactions/v1/query; CSV and export are POST too; robots.txt on stories.opengov.com is 404 and on milwaukee.opengov.com has comments only.",
+      "dataset_ids": ["city-of-milwaukee-open-checkbook"],
+      "blocked": true,
+      "blockedReason": "Milwaukee's Open Checkbook on OpenGov hands out payment rows only through form posts (its table, CSV download and export all use POST requests), and the city's open-data copy is behind a bot block (checked December 14, 2026)."
     },
     "budget_enacted": {
       "exists": "yes",

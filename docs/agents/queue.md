@@ -123,5 +123,5 @@ reason (robots.txt, terms, a bot block, no usable route, a declined build, or he
 | 5182000 | Virginia Beach | done | pdf/web | todo | — (blocked) |
 | 5363000 | Seattle | done | MR | todo | — (blocked) |
 | 5414600 | Charleston | done | pdf/web | todo | — (blocked) |
-| 5553000 | Milwaukee | todo | pdf/web (blocked) | todo | pdf/web |
+| 5553000 | Milwaukee | todo | pdf/web (blocked) | todo | pdf/web (blocked) |
 | 5613900 | Cheyenne | done | — (blocked) | todo | — (blocked) |
