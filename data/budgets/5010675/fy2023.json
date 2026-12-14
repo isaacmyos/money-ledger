@@ -1,0 +1,718 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5010675",
+  "placeName": "Burlington",
+  "cycle": "fy2023",
+  "cycleLabel": "Fiscal year 2023 (July 1, 2022 to June 30, 2023)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2023-proposed-general-fund",
+      "title": "City of Burlington, Vermont, Mayor's Proposed Budget for Fiscal Year 2023: 4 - Total General Fund Budget (Budget Worksheet Report)",
+      "publisher": "City of Burlington, Vermont (Clerk/Treasurer's Office)",
+      "url": "https://www.burlingtonvt.gov/DocumentCenter/View/1834/4---Total-General-Fund-Budget",
+      "format": "pdf",
+      "sha256": "109fd45ee093c63e6054f88b6371da7d725b8a54fda81e73095cdc4923a60c35",
+      "bytes": 3303656,
+      "retrieved": "2026-12-14",
+      "pages": 66,
+      "sourceId": "budgets-5010675-fy2023-proposed-general-fund"
+    },
+    {
+      "id": "fy2023-mayors-memo",
+      "title": "Fiscal Year 2023 Budget Memo (the Mayor's proposed budget)",
+      "publisher": "City of Burlington, Vermont (Office of the Mayor)",
+      "url": "https://www.burlingtonvt.gov/DocumentCenter/View/1832/1---Fiscal-Year-2023-Budget-Memo",
+      "format": "pdf",
+      "sha256": "c54209554bd1f8fe3e597d0f14c8ad0eeefb24495ae674f783d107012b454f44",
+      "bytes": 336726,
+      "retrieved": "2026-12-14",
+      "pages": 6,
+      "sourceId": "budgets-5010675-fy2023-mayors-memo"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2022-06-23",
+      "label": "Mayor's proposed FY23 budget delivered to the City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2023-mayors-memo",
+        "page": 1,
+        "pageLabel": "PDF page 1 of the Mayor's memo",
+        "table": "Mayor's budget memo",
+        "row": null,
+        "column": null,
+        "quote": "Date: June 23, 2022 Re: Fiscal Year 2023 Budget Memo"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2023-proposed",
+      "fiscalYear": 2023,
+      "stage": "proposed",
+      "stageLabel": "Mayor's proposed budget (as presented to the City Council on June 23, 2022)",
+      "role": "budget_year",
+      "columnLabel": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-worksheet-proposed",
+          "basis": "General Fund expense (the worksheet's EXPENSE section total), including transfers out to other funds, debt service and the General Fund's share of capital; the General Fund only",
+          "value": {
+            "amount": 96479381,
+            "receipt": {
+              "doc": "fy2023-proposed-general-fund",
+              "page": 66,
+              "pageLabel": "PDF page 66",
+              "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+              "row": "EXPENSES Total",
+              "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-worksheet-proposed",
+          "basis": "General Fund revenue (the worksheet's REVENUE section total), including property taxes, transfers in from other funds and any use of fund balance the budget plans; the General Fund only",
+          "value": {
+            "amount": 96479381,
+            "receipt": {
+              "doc": "fy2023-proposed-general-fund",
+              "page": 18,
+              "pageLabel": "PDF page 18",
+              "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+              "row": "REVENUES Total",
+              "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-worksheet-proposed",
+          "precision": 1,
+          "title": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+          "total": {
+            "amount": 96479381,
+            "receipt": {
+              "doc": "fy2023-proposed-general-fund",
+              "page": 66,
+              "pageLabel": "PDF page 66",
+              "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+              "row": "EXPENSES Total",
+              "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "Department Total: 00 - Non-Departmental",
+              "amount": 19960599,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 19,
+                "pageLabel": "PDF page 19",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 00 - Non-Departmental",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "regional-programs",
+              "name": "Regional Programs",
+              "original": "Department Total: 01 - Regional Programs",
+              "amount": 2862774,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 21,
+                "pageLabel": "PDF page 21",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 01 - Regional Programs",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Department Total: 02 - Mayor's Office",
+              "amount": 477358,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 22,
+                "pageLabel": "PDF page 22",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 02 - Mayor's Office",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "Department Total: 03 - City Council",
+              "amount": 194500,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 22,
+                "pageLabel": "PDF page 22",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 03 - City Council",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "clerk-treasurer",
+              "name": "Clerk/Treasurer",
+              "original": "Department Total: 04 - Clerk/Treasurer",
+              "amount": 3823733,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 24,
+                "pageLabel": "PDF page 24",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 04 - Clerk/Treasurer",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "Department Total: 05 - City Attorney",
+              "amount": 1255910,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 25,
+                "pageLabel": "PDF page 25",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 05 - City Attorney",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Department Total: 06 - Planning",
+              "amount": 889979,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 26,
+                "pageLabel": "PDF page 26",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 06 - Planning",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "city-assessor",
+              "name": "City Assessor",
+              "original": "Department Total: 07 - City Assessor",
+              "amount": 619046,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 26,
+                "pageLabel": "PDF page 26",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 07 - City Assessor",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Department Total: 08 - Human Resources",
+              "amount": 1160886,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 27,
+                "pageLabel": "PDF page 27",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 08 - Human Resources",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "racial-equity-inclusion-and-belonging",
+              "name": "Racial Equity, Inclusion and Belonging",
+              "original": "Department Total: 09 - REIB",
+              "amount": 1822813,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 28,
+                "pageLabel": "PDF page 28",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 09 - REIB",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Department Total: 10 - Information Technology",
+              "amount": 2378065,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 29,
+                "pageLabel": "PDF page 29",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 10 - Information Technology",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "department-of-business-and-workforce-development",
+              "name": "Department of Business and Workforce Development",
+              "original": "Department Total: 12 - Dpt. of Business & Workforce Dev",
+              "amount": 1574582,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 30,
+                "pageLabel": "PDF page 30",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 12 - Dpt. of Business & Workforce Dev",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Department Total: 15 - Fire",
+              "amount": 13796592,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 15 - Fire",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Department Total: 17 - Police",
+              "amount": 16507178,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 35,
+                "pageLabel": "PDF page 35",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 17 - Police",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Department Total: 19 - Public Works",
+              "amount": 9902841,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 41,
+                "pageLabel": "PDF page 41",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 19 - Public Works",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Department Total: 20 - Permitting and Inspections",
+              "amount": 2302280,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 43,
+                "pageLabel": "PDF page 43",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 20 - Permitting and Inspections",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "fletcher-free-library",
+              "name": "Fletcher Free Library",
+              "original": "Department Total: 21 - Fletcher Free Library",
+              "amount": 2493630,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 44,
+                "pageLabel": "PDF page 44",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 21 - Fletcher Free Library",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Department Total: 23 - Parks and Recreation",
+              "amount": 9369749,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 58,
+                "pageLabel": "PDF page 58",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 23 - Parks and Recreation",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "burlington-city-arts",
+              "name": "Burlington City Arts",
+              "original": "Department Total: 27 - Burlington City Arts",
+              "amount": 3462632,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 61,
+                "pageLabel": "PDF page 61",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 27 - Burlington City Arts",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "community-and-economic-development-office-general-fund",
+              "name": "Community and Economic Development Office (General Fund)",
+              "original": "Department Total: 38 - CEDO General Fund",
+              "amount": 1624234,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 66,
+                "pageLabel": "PDF page 66",
+                "table": "FY23 Budget Worksheet (GF): General Fund expense, department totals",
+                "row": "Department Total: 38 - CEDO General Fund",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-department",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-worksheet-proposed",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+          "total": {
+            "amount": 96479381,
+            "receipt": {
+              "doc": "fy2023-proposed-general-fund",
+              "page": 18,
+              "pageLabel": "PDF page 18",
+              "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+              "row": "REVENUES Total",
+              "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "Department Total: 00 - Non-Departmental",
+              "amount": 65992619,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 2,
+                "pageLabel": "PDF page 2",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 00 - Non-Departmental",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Department Total: 02 - Mayor's Office",
+              "amount": 3000,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 3,
+                "pageLabel": "PDF page 3",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 02 - Mayor's Office",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "clerk-treasurer",
+              "name": "Clerk/Treasurer",
+              "original": "Department Total: 04 - Clerk/Treasurer",
+              "amount": 4385605,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 3,
+                "pageLabel": "PDF page 3",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 04 - Clerk/Treasurer",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "Department Total: 05 - City Attorney",
+              "amount": 260889,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 4,
+                "pageLabel": "PDF page 4",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 05 - City Attorney",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Department Total: 06 - Planning",
+              "amount": 90000,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 4,
+                "pageLabel": "PDF page 4",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 06 - Planning",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "city-assessor",
+              "name": "City Assessor",
+              "original": "Department Total: 07 - City Assessor",
+              "amount": 103066,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 4,
+                "pageLabel": "PDF page 4",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 07 - City Assessor",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "racial-equity-inclusion-and-belonging",
+              "name": "Racial Equity, Inclusion and Belonging",
+              "original": "Department Total: 09 - REIB",
+              "amount": 1200000,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 4,
+                "pageLabel": "PDF page 4",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 09 - REIB",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Department Total: 10 - Information Technology",
+              "amount": 500000,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 5,
+                "pageLabel": "PDF page 5",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 10 - Information Technology",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "department-of-business-and-workforce-development",
+              "name": "Department of Business and Workforce Development",
+              "original": "Department Total: 12 - Dpt. of Business & Workforce Dev",
+              "amount": 1390000,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 5,
+                "pageLabel": "PDF page 5",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 12 - Dpt. of Business & Workforce Dev",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Department Total: 15 - Fire",
+              "amount": 2505000,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 5,
+                "pageLabel": "PDF page 5",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 15 - Fire",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Department Total: 17 - Police",
+              "amount": 1506000,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 6,
+                "pageLabel": "PDF page 6",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 17 - Police",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Department Total: 19 - Public Works",
+              "amount": 6687917,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 8,
+                "pageLabel": "PDF page 8",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 19 - Public Works",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Department Total: 20 - Permitting and Inspections",
+              "amount": 3775700,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 9,
+                "pageLabel": "PDF page 9",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 20 - Permitting and Inspections",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "fletcher-free-library",
+              "name": "Fletcher Free Library",
+              "original": "Department Total: 21 - Fletcher Free Library",
+              "amount": 50000,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 9,
+                "pageLabel": "PDF page 9",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 21 - Fletcher Free Library",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Department Total: 23 - Parks and Recreation",
+              "amount": 5209031,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 23 - Parks and Recreation",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "burlington-city-arts",
+              "name": "Burlington City Arts",
+              "original": "Department Total: 27 - Burlington City Arts",
+              "amount": 2135840,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 17,
+                "pageLabel": "PDF page 17",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 27 - Burlington City Arts",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            },
+            {
+              "key": "community-and-economic-development-office-general-fund",
+              "name": "Community and Economic Development Office (General Fund)",
+              "original": "Department Total: 38 - CEDO General Fund",
+              "amount": 684714,
+              "receipt": {
+                "doc": "fy2023-proposed-general-fund",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)",
+                "row": "Department Total: 38 - CEDO General Fund",
+                "column": "Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The worksheet is posted with the Mayor's memo of June 23, 2022 (\"Herein is the Mayor's proposed budget for Fiscal Year 2023\"). Its budget-year column, \"2023 Mayor's Budget\", names no stage; the stage comes from the edition, and the column is recorded with the edition in front (\"Mayor's Proposed Budget for Fiscal Year 2023: 2023 Mayor's Budget\").",
+        "General Fund only. The worksheet prints no summary table: the department lines are its department total rows, each cited on its page, and the totals are its EXPENSE and REVENUE section totals. Departments printing $0 for the year are left out."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-proposed-spending-general-fund-by-department",
+      "description": "fy2023-proposed: the 20 lines of \"FY23 Budget Worksheet (GF): General Fund expense, department totals\" add up to its stated total of 96,479,381 (within the book's rounding, 10.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-spending-general-fund-by-department",
+      "description": "fy2023-proposed: the total of \"FY23 Budget Worksheet (GF): General Fund expense, department totals\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-revenue-general-fund-by-department",
+      "description": "fy2023-proposed: the 17 lines of \"Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)\" add up to its stated total of 96,479,381 (within the book's rounding, 9)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-revenue-general-fund-by-department",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (FY23 Budget Worksheet (GF): General Fund revenue, department totals)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-proposed",
+      "description": "fy2023-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-proposed",
+      "description": "fy2023-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "587bf95d48640ea9cbe474bba6501a27d4d7ba9b2719b8d1156898581009b1ee"
+    }
+  ],
+  "notes": [
+    "The City Council's adopted budget for fiscal year 2023 is not recorded. The Council adopts \"the Mayor's Budget\" by resolution with the changes the resolution lists, and the City posts no adopted worksheet or book for the year; the adopted figures are printed nowhere the pipeline can read, and they are not derived here.",
+    "Dates are from the Mayor's memo. The Council's vote on the appropriation resolution is not dated in any document read, so no adoption event is recorded."
+  ]
+}

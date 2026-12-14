@@ -1,0 +1,720 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5010675",
+  "placeName": "Burlington",
+  "cycle": "fy2025",
+  "cycleLabel": "Fiscal year 2025 (July 1, 2024 to June 30, 2025)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2025-proposed-general-fund",
+      "title": "City of Burlington, Vermont, Mayor's Proposed Budget for Fiscal Year 2025: 4 - Total General Fund Budget (Budget Worksheet Report)",
+      "publisher": "City of Burlington, Vermont (Clerk/Treasurer's Office)",
+      "url": "https://www.burlingtonvt.gov/DocumentCenter/View/1727/4--Total-General-Fund-Budget",
+      "format": "pdf",
+      "sha256": "9ed62df6fd837a9449d344cff5bad860f5cc44a69421c571d1eed3290b5b4b39",
+      "bytes": 4528374,
+      "retrieved": "2026-12-14",
+      "pages": 111,
+      "sourceId": "budgets-5010675-fy2025-proposed-general-fund"
+    },
+    {
+      "id": "fy2025-mayors-memo",
+      "title": "Mayor's FY25 Budget Memo: Proposed Fiscal Year 2025 Budget",
+      "publisher": "City of Burlington, Vermont (Office of the Mayor)",
+      "url": "https://www.burlingtonvt.gov/DocumentCenter/View/8670/Mayors-FY25-Budget-Memo",
+      "format": "pdf",
+      "sha256": "76bf8ee275ae73553ac26054a09422d329c351525ae8ef4048c913d8b9524891",
+      "bytes": 404144,
+      "retrieved": "2026-12-14",
+      "pages": 8,
+      "sourceId": "budgets-5010675-fy2025-mayors-memo"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2024-06-10",
+      "label": "Mayor presents the FY25 budget, with updated figures, to the City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2025-mayors-memo",
+        "page": 2,
+        "pageLabel": "PDF page 2 of the Mayor's memo",
+        "table": "Mayor's budget memo",
+        "row": null,
+        "column": null,
+        "quote": "on June 10th, I presented the budget with updated information to the City Council"
+      }
+    },
+    {
+      "kind": "proposed_filed",
+      "date": "2024-06-24",
+      "label": "Mayor's proposed FY25 budget delivered to the City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2025-mayors-memo",
+        "page": 1,
+        "pageLabel": "PDF page 1 of the Mayor's memo",
+        "table": "Mayor's budget memo",
+        "row": null,
+        "column": null,
+        "quote": "Date: June 24, 2024 Re: Proposed Fiscal Year 2025 Budget"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2025-proposed",
+      "fiscalYear": 2025,
+      "stage": "proposed",
+      "stageLabel": "Mayor's proposed budget (as presented to the City Council on June 24, 2024)",
+      "role": "budget_year",
+      "columnLabel": "2025 Department Requested",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-worksheet-proposed",
+          "basis": "General Fund expense (the worksheet's EXPENSE section total), including transfers out to other funds, debt service and the General Fund's share of capital; the General Fund only",
+          "value": {
+            "amount": 108176243,
+            "receipt": {
+              "doc": "fy2025-proposed-general-fund",
+              "page": 111,
+              "pageLabel": "PDF page 111",
+              "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+              "row": "EXPENSE TOTALS",
+              "column": "2025 Department Requested"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-worksheet-proposed",
+          "basis": "General Fund revenue (the worksheet's REVENUE section total), including property taxes, transfers in from other funds and any use of fund balance the budget plans; the General Fund only",
+          "value": {
+            "amount": 108221033,
+            "receipt": {
+              "doc": "fy2025-proposed-general-fund",
+              "page": 30,
+              "pageLabel": "PDF page 30",
+              "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+              "row": "REVENUE TOTALS",
+              "column": "2025 Department Requested"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-worksheet-proposed",
+          "precision": 1,
+          "title": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+          "total": {
+            "amount": 108176243,
+            "receipt": {
+              "doc": "fy2025-proposed-general-fund",
+              "page": 111,
+              "pageLabel": "PDF page 111",
+              "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+              "row": "EXPENSE TOTALS",
+              "column": "2025 Department Requested"
+            }
+          },
+          "lines": [
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "Department 00 - Non-Departmental Totals",
+              "amount": 23034923,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 00 - Non-Departmental Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "regional-programs",
+              "name": "Regional Programs",
+              "original": "Department 01 - Regional Programs Totals",
+              "amount": 2927276,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 35,
+                "pageLabel": "PDF page 35",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 01 - Regional Programs Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Department 02 - Mayor's Office Totals",
+              "amount": 686077,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 36,
+                "pageLabel": "PDF page 36",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 02 - Mayor's Office Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "Department 03 - City Council Totals",
+              "amount": 174163,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 37,
+                "pageLabel": "PDF page 37",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 03 - City Council Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "clerk-treasurer",
+              "name": "Clerk/Treasurer",
+              "original": "Department 04 - Clerk/Treasurer Totals",
+              "amount": 3524843,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 39,
+                "pageLabel": "PDF page 39",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 04 - Clerk/Treasurer Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "Department 05 - City Attorney Totals",
+              "amount": 1399876,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 40,
+                "pageLabel": "PDF page 40",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 05 - City Attorney Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Department 06 - Planning Totals",
+              "amount": 770124,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 42,
+                "pageLabel": "PDF page 42",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 06 - Planning Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "city-assessor",
+              "name": "City Assessor",
+              "original": "Department 07 - City Assessor Totals",
+              "amount": 402866,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 43,
+                "pageLabel": "PDF page 43",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 07 - City Assessor Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Department 08 - Human Resources Totals",
+              "amount": 1593810,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 45,
+                "pageLabel": "PDF page 45",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 08 - Human Resources Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "racial-equity-inclusion-and-belonging",
+              "name": "Racial Equity, Inclusion and Belonging",
+              "original": "Department 09 - REIB Totals",
+              "amount": 715568,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 47,
+                "pageLabel": "PDF page 47",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 09 - REIB Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Department 10 - Information Technology Totals",
+              "amount": 1995576,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 48,
+                "pageLabel": "PDF page 48",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 10 - Information Technology Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "department-of-business-and-workforce-development",
+              "name": "Department of Business and Workforce Development",
+              "original": "Department 12 - Dpt. of Business & Workforce Dev Totals",
+              "amount": 1221321,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 51,
+                "pageLabel": "PDF page 51",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 12 - Dpt. of Business & Workforce Dev Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Department 15 - Fire Totals",
+              "amount": 17114028,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 55,
+                "pageLabel": "PDF page 55",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 15 - Fire Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Department 17 - Police Totals",
+              "amount": 21069855,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 62,
+                "pageLabel": "PDF page 62",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 17 - Police Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Department 19 - Public Works Totals",
+              "amount": 10458493,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 19 - Public Works Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Department 20 - Permitting and Inspections Totals",
+              "amount": 2388186,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 74,
+                "pageLabel": "PDF page 74",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 20 - Permitting and Inspections Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "fletcher-free-library",
+              "name": "Fletcher Free Library",
+              "original": "Department 21 - Fletcher Free Library Totals",
+              "amount": 3036228,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 76,
+                "pageLabel": "PDF page 76",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 21 - Fletcher Free Library Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Department 23 - Parks and Recreation Totals",
+              "amount": 10956193,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 99,
+                "pageLabel": "PDF page 99",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 23 - Parks and Recreation Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "burlington-city-arts",
+              "name": "Burlington City Arts",
+              "original": "Department 27 - Burlington City Arts Totals",
+              "amount": 3443684,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 105,
+                "pageLabel": "PDF page 105",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 27 - Burlington City Arts Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "community-and-economic-development-office-general-fund",
+              "name": "Community and Economic Development Office (General Fund)",
+              "original": "Department 38 - CEDO General Fund Totals",
+              "amount": 1263153,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 111,
+                "pageLabel": "PDF page 111",
+                "table": "Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals",
+                "row": "Department 38 - CEDO General Fund Totals",
+                "column": "2025 Department Requested"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-department",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-worksheet-proposed",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+          "total": {
+            "amount": 108221033,
+            "receipt": {
+              "doc": "fy2025-proposed-general-fund",
+              "page": 30,
+              "pageLabel": "PDF page 30",
+              "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+              "row": "REVENUE TOTALS",
+              "column": "2025 Department Requested"
+            }
+          },
+          "lines": [
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "Department 00 - Non-Departmental Totals",
+              "amount": 76590429,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 3,
+                "pageLabel": "PDF page 3",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 00 - Non-Departmental Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "clerk-treasurer",
+              "name": "Clerk/Treasurer",
+              "original": "Department 04 - Clerk/Treasurer Totals",
+              "amount": 3960377,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 5,
+                "pageLabel": "PDF page 5",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 04 - Clerk/Treasurer Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "Department 05 - City Attorney Totals",
+              "amount": 267549,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 6,
+                "pageLabel": "PDF page 6",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 05 - City Attorney Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Department 06 - Planning Totals",
+              "amount": 14000,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 6,
+                "pageLabel": "PDF page 6",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 06 - Planning Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "city-assessor",
+              "name": "City Assessor",
+              "original": "Department 07 - City Assessor Totals",
+              "amount": 10000,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 6,
+                "pageLabel": "PDF page 6",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 07 - City Assessor Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Department 08 - Human Resources Totals",
+              "amount": 30000,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 6,
+                "pageLabel": "PDF page 6",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 08 - Human Resources Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "racial-equity-inclusion-and-belonging",
+              "name": "Racial Equity, Inclusion and Belonging",
+              "original": "Department 09 - REIB Totals",
+              "amount": 304000,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 09 - REIB Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "department-of-business-and-workforce-development",
+              "name": "Department of Business and Workforce Development",
+              "original": "Department 12 - Dpt. of Business & Workforce Dev Totals",
+              "amount": 950070,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 8,
+                "pageLabel": "PDF page 8",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 12 - Dpt. of Business & Workforce Dev Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Department 15 - Fire Totals",
+              "amount": 4536769,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 9,
+                "pageLabel": "PDF page 9",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 15 - Fire Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Department 17 - Police Totals",
+              "amount": 3218752,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 17 - Police Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Department 19 - Public Works Totals",
+              "amount": 6541731,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 19 - Public Works Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Department 20 - Permitting and Inspections Totals",
+              "amount": 3772651,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 20 - Permitting and Inspections Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "fletcher-free-library",
+              "name": "Fletcher Free Library",
+              "original": "Department 21 - Fletcher Free Library Totals",
+              "amount": 33000,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 21 - Fletcher Free Library Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Department 23 - Parks and Recreation Totals",
+              "amount": 5937550,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 24,
+                "pageLabel": "PDF page 24",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 23 - Parks and Recreation Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "burlington-city-arts",
+              "name": "Burlington City Arts",
+              "original": "Department 27 - Burlington City Arts Totals",
+              "amount": 1887500,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 28,
+                "pageLabel": "PDF page 28",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 27 - Burlington City Arts Totals",
+                "column": "2025 Department Requested"
+              }
+            },
+            {
+              "key": "community-and-economic-development-office-general-fund",
+              "name": "Community and Economic Development Office (General Fund)",
+              "original": "Department 38 - CEDO General Fund Totals",
+              "amount": 166655,
+              "receipt": {
+                "doc": "fy2025-proposed-general-fund",
+                "page": 30,
+                "pageLabel": "PDF page 30",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)",
+                "row": "Department 38 - CEDO General Fund Totals",
+                "column": "2025 Department Requested"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The worksheet heads its budget year \"2025 Department Requested\", the name of a version in the City's budget system, but the document is the one posted with the Mayor's memo of June 24, 2024 (\"Proposed Fiscal Year 2025 Budget\") and was made on June 20, 2024. The stage comes from that edition, not the header.",
+        "General Fund only. The worksheet prints no summary table: the department lines are its department total rows, each cited on its page, and the totals are its EXPENSE and REVENUE section totals. Departments printing $0 for the year are left out."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2025-proposed-spending-general-fund-by-department",
+      "description": "fy2025-proposed: the 20 lines of \"Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals\" add up to its stated total of 108,176,243 (within the book's rounding, 10.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-spending-general-fund-by-department",
+      "description": "fy2025-proposed: the total of \"Budget Worksheet Report, Budget Year 2025: General Fund expense, department totals\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-revenue-general-fund-by-department",
+      "description": "fy2025-proposed: the 16 lines of \"Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)\" add up to its stated total of 108,221,033 (within the book's rounding, 8.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-revenue-general-fund-by-department",
+      "description": "fy2025-proposed: the total of \"Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2025: General Fund revenue, department totals)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-proposed",
+      "description": "fy2025-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-proposed",
+      "description": "fy2025-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "2e0cb766694ca5914cad981957e4ff3726af8585192070cc97deb53e70607495"
+    }
+  ],
+  "notes": [
+    "The City Council's adopted budget for fiscal year 2025 is not recorded. The Council adopts \"the Mayor's Budget\" by resolution with the changes the resolution lists, and the City posts no adopted worksheet or book for the year; the adopted figures are printed nowhere the pipeline can read, and they are not derived here.",
+    "Dates are from the Mayor's memo. The Council's vote on the appropriation resolution is not dated in any document read, so no adoption event is recorded.",
+    "Fiscal year 2024 has no cycle: its General Fund worksheet (\"2024 Department Requested\") prints cents in its Public Works department totals and in both section totals ($101,075,483.73 of expense, $101,079,367.94 of revenue), and the checks take whole dollars only."
+  ]
+}

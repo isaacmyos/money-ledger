@@ -1,0 +1,649 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5010675",
+  "placeName": "Burlington",
+  "cycle": "fy2026",
+  "cycleLabel": "Fiscal year 2026 (July 1, 2025 to June 30, 2026)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2026-proposed-general-fund",
+      "title": "City of Burlington, Vermont, Mayor's Proposed Budget for Fiscal Year 2026: 4 - Total General Fund Budget (Budget Worksheet Report)",
+      "publisher": "City of Burlington, Vermont (Clerk/Treasurer's Office)",
+      "url": "https://www.burlingtonvt.gov/DocumentCenter/View/9021/4---Total-General-Fund-Budget",
+      "format": "pdf",
+      "sha256": "f218276358139a5e074b4528bc5d2789931f57bfbf24843c20341a479debcd3b",
+      "bytes": 1169677,
+      "retrieved": "2026-12-14",
+      "pages": 77,
+      "sourceId": "budgets-5010675-fy2026-proposed-general-fund"
+    },
+    {
+      "id": "fy2026-mayors-memo",
+      "title": "Mayor's FY26 Budget Memo: Proposed Fiscal Year 2026 Budget",
+      "publisher": "City of Burlington, Vermont (Office of the Mayor)",
+      "url": "https://www.burlingtonvt.gov/DocumentCenter/View/9048/Mayors-FY26-Budget-Memo",
+      "format": "pdf",
+      "sha256": "b5b828937a37354eaf1ffa0a3fcfdae977a24017087f14da06597ca025ab79b8",
+      "bytes": 640541,
+      "retrieved": "2026-12-14",
+      "pages": 13,
+      "sourceId": "budgets-5010675-fy2026-mayors-memo"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2025-06-02",
+      "label": "Mayor presents the FY26 budget to the Board of Finance and the City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-mayors-memo",
+        "page": 3,
+        "pageLabel": "PDF page 3 of the Mayor's memo",
+        "table": "Mayor's budget memo",
+        "row": null,
+        "column": null,
+        "quote": "on June 2, I presented my FY26 budget to Board of Finance and City Council"
+      }
+    },
+    {
+      "kind": "proposed_filed",
+      "date": "2025-06-25",
+      "label": "Mayor's final proposed FY26 budget delivered to the City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-mayors-memo",
+        "page": 1,
+        "pageLabel": "PDF page 1 of the Mayor's memo",
+        "table": "Mayor's budget memo",
+        "row": null,
+        "column": null,
+        "quote": "Date: June 25, 2025 Re: Proposed Fiscal Year 2026 Budget"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2026-proposed",
+      "fiscalYear": 2026,
+      "stage": "proposed",
+      "stageLabel": "Mayor's final proposed budget (as presented to the City Council on June 25, 2025)",
+      "role": "budget_year",
+      "columnLabel": "2026 Department Requested",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-worksheet-proposed",
+          "basis": "General Fund expense (the worksheet's EXPENSE section total), including transfers out to other funds, debt service and the General Fund's share of capital; the General Fund only",
+          "value": {
+            "amount": 107093396,
+            "receipt": {
+              "doc": "fy2026-proposed-general-fund",
+              "page": 77,
+              "pageLabel": "PDF page 77",
+              "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+              "row": "EXPENSE TOTALS",
+              "column": "2026 Department Requested"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-worksheet-proposed",
+          "basis": "General Fund revenue (the worksheet's REVENUE section total), including property taxes, transfers in from other funds and any use of fund balance the budget plans; the General Fund only",
+          "value": {
+            "amount": 107093396,
+            "receipt": {
+              "doc": "fy2026-proposed-general-fund",
+              "page": 21,
+              "pageLabel": "PDF page 21",
+              "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+              "row": "REVENUE TOTALS",
+              "column": "2026 Department Requested"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-worksheet-proposed",
+          "precision": 1,
+          "title": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+          "total": {
+            "amount": 107093396,
+            "receipt": {
+              "doc": "fy2026-proposed-general-fund",
+              "page": 77,
+              "pageLabel": "PDF page 77",
+              "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+              "row": "EXPENSE TOTALS",
+              "column": "2026 Department Requested"
+            }
+          },
+          "lines": [
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "Department 00 - Non-Departmental Totals",
+              "amount": 25520935,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 22,
+                "pageLabel": "PDF page 22",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 00 - Non-Departmental Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "regional-programs",
+              "name": "Regional Programs",
+              "original": "Department 01 - Regional Programs Totals",
+              "amount": 813547,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 24,
+                "pageLabel": "PDF page 24",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 01 - Regional Programs Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Department 02 - Mayor's Office Totals",
+              "amount": 892595,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 25,
+                "pageLabel": "PDF page 25",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 02 - Mayor's Office Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "Department 03 - City Council Totals",
+              "amount": 302060,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 25,
+                "pageLabel": "PDF page 25",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 03 - City Council Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "clerk-treasurer",
+              "name": "Clerk/Treasurer",
+              "original": "Department 04 - Clerk/Treasurer Totals",
+              "amount": 3410289,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 27,
+                "pageLabel": "PDF page 27",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 04 - Clerk/Treasurer Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "Department 05 - City Attorney Totals",
+              "amount": 1384947,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 28,
+                "pageLabel": "PDF page 28",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 05 - City Attorney Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Department 06 - Planning Totals",
+              "amount": 698479,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 29,
+                "pageLabel": "PDF page 29",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 06 - Planning Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "city-assessor",
+              "name": "City Assessor",
+              "original": "Department 07 - City Assessor Totals",
+              "amount": 422323,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 30,
+                "pageLabel": "PDF page 30",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 07 - City Assessor Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Department 08 - Human Resources Totals",
+              "amount": 1625497,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 08 - Human Resources Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "racial-equity-inclusion-and-belonging",
+              "name": "Racial Equity, Inclusion and Belonging",
+              "original": "Department 09 - REIB Totals",
+              "amount": 798186,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 33,
+                "pageLabel": "PDF page 33",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 09 - REIB Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Department 10 - Information Technology Totals",
+              "amount": 2732518,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 34,
+                "pageLabel": "PDF page 34",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 10 - Information Technology Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Department 15 - Fire Totals",
+              "amount": 18083714,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 39,
+                "pageLabel": "PDF page 39",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 15 - Fire Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Department 17 - Police Totals",
+              "amount": 20261734,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 44,
+                "pageLabel": "PDF page 44",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 17 - Police Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Department 19 - Public Works Totals",
+              "amount": 11059426,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 49,
+                "pageLabel": "PDF page 49",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 19 - Public Works Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Department 20 - Permitting and Inspections Totals",
+              "amount": 2331519,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 52,
+                "pageLabel": "PDF page 52",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 20 - Permitting and Inspections Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "fletcher-free-library",
+              "name": "Fletcher Free Library",
+              "original": "Department 21 - Fletcher Free Library Totals",
+              "amount": 3037262,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 54,
+                "pageLabel": "PDF page 54",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 21 - Fletcher Free Library Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Department 23 - Parks and Recreation Totals",
+              "amount": 10534157,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 69,
+                "pageLabel": "PDF page 69",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 23 - Parks and Recreation Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "burlington-city-arts",
+              "name": "Burlington City Arts",
+              "original": "Department 27 - Burlington City Arts Totals",
+              "amount": 3184208,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 73,
+                "pageLabel": "PDF page 73",
+                "table": "Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals",
+                "row": "Department 27 - Burlington City Arts Totals",
+                "column": "2026 Department Requested"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-department",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-worksheet-proposed",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+          "total": {
+            "amount": 107093396,
+            "receipt": {
+              "doc": "fy2026-proposed-general-fund",
+              "page": 21,
+              "pageLabel": "PDF page 21",
+              "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+              "row": "REVENUE TOTALS",
+              "column": "2026 Department Requested"
+            }
+          },
+          "lines": [
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "Department 00 - Non-Departmental Totals",
+              "amount": 78356203,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 2,
+                "pageLabel": "PDF page 2",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 00 - Non-Departmental Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Department 02 - Mayor's Office Totals",
+              "amount": 69413,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 3,
+                "pageLabel": "PDF page 3",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 02 - Mayor's Office Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "clerk-treasurer",
+              "name": "Clerk/Treasurer",
+              "original": "Department 04 - Clerk/Treasurer Totals",
+              "amount": 3912280,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 4,
+                "pageLabel": "PDF page 4",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 04 - Clerk/Treasurer Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "Department 05 - City Attorney Totals",
+              "amount": 226653,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 4,
+                "pageLabel": "PDF page 4",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 05 - City Attorney Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Department 06 - Planning Totals",
+              "amount": 30000,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 4,
+                "pageLabel": "PDF page 4",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 06 - Planning Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "racial-equity-inclusion-and-belonging",
+              "name": "Racial Equity, Inclusion and Belonging",
+              "original": "Department 09 - REIB Totals",
+              "amount": 40000,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 5,
+                "pageLabel": "PDF page 5",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 09 - REIB Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Department 15 - Fire Totals",
+              "amount": 3450637,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 15 - Fire Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Department 17 - Police Totals",
+              "amount": 1958403,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 8,
+                "pageLabel": "PDF page 8",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 17 - Police Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Department 19 - Public Works Totals",
+              "amount": 7254074,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 19 - Public Works Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Department 20 - Permitting and Inspections Totals",
+              "amount": 4105356,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 20 - Permitting and Inspections Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "fletcher-free-library",
+              "name": "Fletcher Free Library",
+              "original": "Department 21 - Fletcher Free Library Totals",
+              "amount": 33000,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 21 - Fletcher Free Library Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Department 23 - Parks and Recreation Totals",
+              "amount": 5894792,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 23 - Parks and Recreation Totals",
+                "column": "2026 Department Requested"
+              }
+            },
+            {
+              "key": "burlington-city-arts",
+              "name": "Burlington City Arts",
+              "original": "Department 27 - Burlington City Arts Totals",
+              "amount": 1762585,
+              "receipt": {
+                "doc": "fy2026-proposed-general-fund",
+                "page": 20,
+                "pageLabel": "PDF page 20",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)",
+                "row": "Department 27 - Burlington City Arts Totals",
+                "column": "2026 Department Requested"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The worksheet heads its budget year \"2026 Department Requested\", the name of a version in the City's budget system, but the document is the one posted with the Mayor's memo of June 25, 2025 (\"Proposed Fiscal Year 2026 Budget\", \"this final budget proposal for FY26\") and was printed on June 24, 2025, before the Council's final action. The stage comes from that edition, not the header.",
+        "General Fund only. The worksheet prints no summary table: the department lines are its department total rows, each cited on its page, and the totals are its EXPENSE and REVENUE section totals. Departments printing $0 for the year are left out."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2026-proposed-spending-general-fund-by-department",
+      "description": "fy2026-proposed: the 18 lines of \"Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals\" add up to its stated total of 107,093,396 (within the book's rounding, 9.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-spending-general-fund-by-department",
+      "description": "fy2026-proposed: the total of \"Budget Worksheet Report, Budget Year 2026: General Fund expense, department totals\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-revenue-general-fund-by-department",
+      "description": "fy2026-proposed: the 13 lines of \"Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)\" add up to its stated total of 107,093,396 (within the book's rounding, 7)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-revenue-general-fund-by-department",
+      "description": "fy2026-proposed: the total of \"Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2026: General Fund revenue, department totals)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2026-proposed",
+      "description": "fy2026-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2026-proposed",
+      "description": "fy2026-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "faa95381849e610b1c45fbfb4d576be7b207c38f56e5018013b94c5cde824131"
+    }
+  ],
+  "notes": [
+    "The City Council's adopted budget for fiscal year 2026 is not recorded. The Council adopts \"the Mayor's Budget\" by resolution with the changes the resolution lists, and the City posts no adopted worksheet or book for the year; the adopted figures are printed nowhere the pipeline can read, and they are not derived here.",
+    "Dates are from the Mayor's memo. The Council's vote on the appropriation resolution is not dated in any document read, so no adoption event is recorded."
+  ]
+}

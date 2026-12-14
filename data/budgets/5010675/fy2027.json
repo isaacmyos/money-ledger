@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5010675",
+  "placeName": "Burlington",
+  "cycle": "fy2027",
+  "cycleLabel": "Fiscal year 2027 (July 1, 2026 to June 30, 2027)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2027-proposed-general-fund",
+      "title": "City of Burlington, Vermont, Mayor's Proposed Budget for Fiscal Year 2027: 6 - Total General Fund Budget (Budget Worksheet Report)",
+      "publisher": "City of Burlington, Vermont (Clerk/Treasurer's Office)",
+      "url": "https://www.burlingtonvt.gov/DocumentCenter/View/12143/6---Total-General-Fund-Budget",
+      "format": "pdf",
+      "sha256": "ac91c7d0a14662b1ff861b7aeeac94fea3efa8b27d6b8518aea01b45b64d553f",
+      "bytes": 895148,
+      "retrieved": "2026-12-14",
+      "pages": 74,
+      "sourceId": "budgets-5010675-fy2027-proposed-general-fund"
+    },
+    {
+      "id": "fy2027-mayors-memo",
+      "title": "Mayor's FY27 Budget Memo: Proposed Fiscal Year 2027 Budget",
+      "publisher": "City of Burlington, Vermont (Office of the Mayor)",
+      "url": "https://www.burlingtonvt.gov/DocumentCenter/View/12156/Mayors-FY27-Budget-Memo",
+      "format": "pdf",
+      "sha256": "bfc81b50bec24ef6c8d67c7bf1295fe56ad0a0048c53c0f7cb4ba1e87d8b8e17",
+      "bytes": 310562,
+      "retrieved": "2026-12-14",
+      "pages": 6,
+      "sourceId": "budgets-5010675-fy2027-mayors-memo"
+    },
+    {
+      "id": "fy2027-proposed-ftes",
+      "title": "City of Burlington, Vermont, Mayor's Proposed Budget for Fiscal Year 2027: 5 - Budgeted FTEs City Wide",
+      "publisher": "City of Burlington, Vermont (Clerk/Treasurer's Office)",
+      "url": "https://www.burlingtonvt.gov/DocumentCenter/View/12142/5---Budgeted-FTEs-City-Wide",
+      "format": "pdf",
+      "sha256": "f26f4a86faf5dd9c35d4b76163bed51dd56a84f0d85dd1e09d2e2f1f80417727",
+      "bytes": 429934,
+      "retrieved": "2026-12-14",
+      "pages": 1,
+      "sourceId": "budgets-5010675-fy2027-proposed-ftes"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2026-05-18",
+      "label": "Mayor and Chief Administrative Officer present the proposed FY27 budget to the Board of Finance",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2027-mayors-memo",
+        "page": 2,
+        "pageLabel": "PDF page 2 of the Mayor's memo",
+        "table": "Mayor's budget memo",
+        "row": null,
+        "column": null,
+        "quote": "On May 18th, CAO Schad and I presented my proposed FY27 budget to the Board of Finance."
+      }
+    },
+    {
+      "kind": "proposed_filed",
+      "date": "2026-06-15",
+      "label": "Mayor's final proposed FY27 budget delivered to the City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2027-mayors-memo",
+        "page": 1,
+        "pageLabel": "PDF page 1 of the Mayor's memo",
+        "table": "Mayor's budget memo",
+        "row": null,
+        "column": null,
+        "quote": "Date: June 15, 2026 Re: Proposed Fiscal Year 2027 Budget"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Mayor's Recommended Budget (as presented to the City Council on June 15, 2026)",
+      "role": "budget_year",
+      "columnLabel": "2027 Mayors Recommended",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-worksheet-proposed",
+          "basis": "General Fund expense (the worksheet's EXPENSE section total), including transfers out to other funds, debt service and the General Fund's share of capital; the General Fund only",
+          "value": {
+            "amount": 112708523,
+            "receipt": {
+              "doc": "fy2027-proposed-general-fund",
+              "page": 74,
+              "pageLabel": "PDF page 74",
+              "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+              "row": "EXPENSE TOTALS",
+              "column": "2027 Mayors Recommended"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-worksheet-proposed",
+          "basis": "General Fund revenue (the worksheet's REVENUE section total), including property taxes, transfers in from other funds and any use of fund balance the budget plans; the General Fund only",
+          "value": {
+            "amount": 112708523,
+            "receipt": {
+              "doc": "fy2027-proposed-general-fund",
+              "page": 19,
+              "pageLabel": "PDF page 19",
+              "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+              "row": "REVENUE TOTALS",
+              "column": "2027 Mayors Recommended"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "budgeted-fte",
+          "basis": "General Fund budgeted full-time-equivalent positions",
+          "value": {
+            "amount": 450.7,
+            "receipt": {
+              "doc": "fy2027-proposed-ftes",
+              "page": 1,
+              "pageLabel": "PDF page 1",
+              "table": "City-Wide Full Time Equivalent (FTE) Budgeted Positions",
+              "row": "General Fund - Grand Total",
+              "column": "FY27"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "budgeted-fte",
+          "basis": "City-wide budgeted full-time-equivalent positions: the General Fund, the special revenue funds (Church Street Marketplace, Traffic, Parking Facilities, Community and Economic Development Office) and the enterprise funds (Burlington Electric Department, Burlington International Airport, Water Resources)",
+          "value": {
+            "amount": 758.6,
+            "receipt": {
+              "doc": "fy2027-proposed-ftes",
+              "page": 1,
+              "pageLabel": "PDF page 1",
+              "table": "City-Wide Full Time Equivalent (FTE) Budgeted Positions",
+              "row": "CITY-WIDE GRAND TOTAL",
+              "column": "FY27"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-worksheet-proposed",
+          "precision": 1,
+          "title": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+          "total": {
+            "amount": 112708523,
+            "receipt": {
+              "doc": "fy2027-proposed-general-fund",
+              "page": 74,
+              "pageLabel": "PDF page 74",
+              "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+              "row": "EXPENSE TOTALS",
+              "column": "2027 Mayors Recommended"
+            }
+          },
+          "lines": [
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "Department 00 - Non-Departmental Totals",
+              "amount": 25702455,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 21,
+                "pageLabel": "PDF page 21",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 00 - Non-Departmental Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "regional-programs",
+              "name": "Regional Programs",
+              "original": "Department 01 - Regional Programs Totals",
+              "amount": 1546480,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 23,
+                "pageLabel": "PDF page 23",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 01 - Regional Programs Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Department 02 - Mayor's Office Totals",
+              "amount": 633210,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 23,
+                "pageLabel": "PDF page 23",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 02 - Mayor's Office Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "Department 03 - City Council Totals",
+              "amount": 297290,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 24,
+                "pageLabel": "PDF page 24",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 03 - City Council Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "department-of-finance-and-administration",
+              "name": "Department of Finance and Administration",
+              "original": "Department 04 - Dept of Finance & Adminstration Totals",
+              "amount": 9057237,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 28,
+                "pageLabel": "PDF page 28",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 04 - Dept of Finance & Adminstration Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "Department 05 - City Attorney Totals",
+              "amount": 1352089,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 29,
+                "pageLabel": "PDF page 29",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 05 - City Attorney Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Department 06 - Planning Totals",
+              "amount": 684359,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 30,
+                "pageLabel": "PDF page 30",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 06 - Planning Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "racial-equity-inclusion-and-belonging",
+              "name": "Racial Equity, Inclusion and Belonging",
+              "original": "Department 09 - REIB Totals",
+              "amount": 829373,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 34,
+                "pageLabel": "PDF page 34",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 09 - REIB Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Department 15 - Fire Totals",
+              "amount": 20718651,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 39,
+                "pageLabel": "PDF page 39",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 15 - Fire Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Department 17 - Police Totals",
+              "amount": 21379391,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 44,
+                "pageLabel": "PDF page 44",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 17 - Police Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Department 19 - Public Works Totals",
+              "amount": 10982819,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 49,
+                "pageLabel": "PDF page 49",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 19 - Public Works Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Department 20 - Permitting and Inspections Totals",
+              "amount": 2434391,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 51,
+                "pageLabel": "PDF page 51",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 20 - Permitting and Inspections Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "fletcher-free-library",
+              "name": "Fletcher Free Library",
+              "original": "Department 21 - Fletcher Free Library Totals",
+              "amount": 3266372,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 53,
+                "pageLabel": "PDF page 53",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 21 - Fletcher Free Library Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Department 23 - Parks and Recreation Totals",
+              "amount": 10741908,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 67,
+                "pageLabel": "PDF page 67",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 23 - Parks and Recreation Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "burlington-city-arts",
+              "name": "Burlington City Arts",
+              "original": "Department 27 - Burlington City Arts Totals",
+              "amount": 3082498,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 71,
+                "pageLabel": "PDF page 71",
+                "table": "Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals",
+                "row": "Department 27 - Burlington City Arts Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-department",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-worksheet-proposed",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+          "total": {
+            "amount": 112708523,
+            "receipt": {
+              "doc": "fy2027-proposed-general-fund",
+              "page": 19,
+              "pageLabel": "PDF page 19",
+              "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+              "row": "REVENUE TOTALS",
+              "column": "2027 Mayors Recommended"
+            }
+          },
+          "lines": [
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "Department 00 - Non-Departmental Totals",
+              "amount": 82784676,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 2,
+                "pageLabel": "PDF page 2",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 00 - Non-Departmental Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "regional-programs",
+              "name": "Regional Programs",
+              "original": "Department 01 - Regional Programs Totals",
+              "amount": 960000,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 3,
+                "pageLabel": "PDF page 3",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 01 - Regional Programs Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "department-of-finance-and-administration",
+              "name": "Department of Finance and Administration",
+              "original": "Department 04 - Dept of Finance & Adminstration Totals",
+              "amount": 4162809,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 4,
+                "pageLabel": "PDF page 4",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 04 - Dept of Finance & Adminstration Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "Department 05 - City Attorney Totals",
+              "amount": 219545,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 4,
+                "pageLabel": "PDF page 4",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 05 - City Attorney Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "racial-equity-inclusion-and-belonging",
+              "name": "Racial Equity, Inclusion and Belonging",
+              "original": "Department 09 - REIB Totals",
+              "amount": 40000,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 5,
+                "pageLabel": "PDF page 5",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 09 - REIB Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Department 15 - Fire Totals",
+              "amount": 4102155,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 6,
+                "pageLabel": "PDF page 6",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 15 - Fire Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Department 17 - Police Totals",
+              "amount": 1692039,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 8,
+                "pageLabel": "PDF page 8",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 17 - Police Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Department 19 - Public Works Totals",
+              "amount": 7679195,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 9,
+                "pageLabel": "PDF page 9",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 19 - Public Works Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Department 20 - Permitting and Inspections Totals",
+              "amount": 3586000,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 20 - Permitting and Inspections Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "fletcher-free-library",
+              "name": "Fletcher Free Library",
+              "original": "Department 21 - Fletcher Free Library Totals",
+              "amount": 28000,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 21 - Fletcher Free Library Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Department 23 - Parks and Recreation Totals",
+              "amount": 5705669,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 17,
+                "pageLabel": "PDF page 17",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 23 - Parks and Recreation Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            },
+            {
+              "key": "burlington-city-arts",
+              "name": "Burlington City Arts",
+              "original": "Department 27 - Burlington City Arts Totals",
+              "amount": 1748435,
+              "receipt": {
+                "doc": "fy2027-proposed-general-fund",
+                "page": 19,
+                "pageLabel": "PDF page 19",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)",
+                "row": "Department 27 - Burlington City Arts Totals",
+                "column": "2027 Mayors Recommended"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The posted documents are the Mayor's final budget as presented to the City Council on June 15, 2026 (the Mayor's memo: \"Proposed Fiscal Year 2027 Budget\"; the City's page heads them \"Budget Documents (DRAFT)\"). The memo says changes negotiated with the Council's caucuses after the May 18 presentation \"are incorporated into this final budget\". The May 18, 2026 version presented to the Board of Finance is not posted.",
+        "The memo gives the General Fund as \"$112.6M\"; the worksheet's expense and revenue totals are $112,708,523 each.",
+        "General Fund only. The worksheet prints no summary table: the department lines are its department total rows, each cited on its page, and the totals are its EXPENSE and REVENUE section totals. Departments printing $0 for the year are left out.",
+        "Positions are the city-wide FTE list posted with the budget (\"5 - Budgeted FTEs City Wide\"), column \"FY27\"; that header names no stage, and the stage comes from the edition. Only its General Fund and city-wide totals are recorded."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2027-proposed-spending-general-fund-by-department",
+      "description": "fy2027-proposed: the 15 lines of \"Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals\" add up to its stated total of 112,708,523 (within the book's rounding, 8)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-spending-general-fund-by-department",
+      "description": "fy2027-proposed: the total of \"Budget Worksheet Report, Budget Year 2027: General Fund expense, department totals\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-revenue-general-fund-by-department",
+      "description": "fy2027-proposed: the 12 lines of \"Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)\" add up to its stated total of 112,708,523 (within the book's rounding, 6.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-revenue-general-fund-by-department",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (Budget Worksheet Report, Budget Year 2027: General Fund revenue, department totals)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-positions",
+      "description": "fy2027-proposed: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "3187dd6244fa4c34bee7a34b6214cac7031683cecc8175152a4b668476fdb4bd"
+    }
+  ],
+  "notes": [
+    "The City Council's adopted budget for fiscal year 2027 is not recorded. The Council adopts \"the Mayor's Budget\" by resolution with the changes the resolution lists, and the City posts no adopted worksheet or book for the year; the adopted figures are printed nowhere the pipeline can read, and they are not derived here.",
+    "Dates are from the Mayor's memo. The Council's vote on the appropriation resolution is not dated in any document read, so no adoption event is recorded."
+  ]
+}

@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5010675",
+  "placeName": "Burlington",
+  "cycle": "fy2022",
+  "cycleLabel": "Fiscal year 2022 (July 1, 2021 to June 30, 2022)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2022-proposed-general-fund",
+      "title": "City of Burlington, Vermont, Mayor's Proposed Budget for Fiscal Year 2022: 4. General Fund Budget -v2 (Budget Worksheet Report)",
+      "publisher": "City of Burlington, Vermont (Clerk/Treasurer's Office)",
+      "url": "https://www.burlingtonvt.gov/DocumentCenter/View/1878/4-General-Fund-Budget--v2",
+      "format": "pdf",
+      "sha256": "841e2edccbd425f53bac397d8c3ffc4bca9081b66fc3bb4c27da536fed75eada",
+      "bytes": 3064729,
+      "retrieved": "2026-12-14",
+      "pages": 62,
+      "sourceId": "budgets-5010675-fy2022-proposed-general-fund"
+    },
+    {
+      "id": "fy2022-mayors-memo",
+      "title": "Mayor's Memo: Fiscal Year 2022 Proposed Budget",
+      "publisher": "City of Burlington, Vermont (Office of the Mayor)",
+      "url": "https://www.burlingtonvt.gov/DocumentCenter/View/1882/6-12-21-Mayors-Proposed-Budget-FY-22",
+      "format": "pdf",
+      "sha256": "b599a30aa5ed76ce8cbde0d6428ebafdd4c574d25c7078d06e21986f874a038e",
+      "bytes": 543462,
+      "retrieved": "2026-12-14",
+      "pages": 8,
+      "sourceId": "budgets-5010675-fy2022-mayors-memo"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2021-06-11",
+      "label": "Mayor's proposed FY22 budget delivered to the City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2022-mayors-memo",
+        "page": 1,
+        "pageLabel": "PDF page 1 of the Mayor's memo",
+        "table": "Mayor's budget memo",
+        "row": null,
+        "column": null,
+        "quote": "Date: June 11, 2021 Re: Fiscal Year 2022 Proposed Budget"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2022-proposed",
+      "fiscalYear": 2022,
+      "stage": "proposed",
+      "stageLabel": "Mayor's proposed budget (presented to the City Council on June 11, 2021; worksheet version 2)",
+      "role": "budget_year",
+      "columnLabel": "2022 Mayors Recommended",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-worksheet-proposed",
+          "basis": "General Fund expense (the worksheet's EXPENSE section total), including transfers out to other funds, debt service and the General Fund's share of capital; the General Fund only",
+          "value": {
+            "amount": 87533144,
+            "receipt": {
+              "doc": "fy2022-proposed-general-fund",
+              "page": 62,
+              "pageLabel": "PDF page 62",
+              "table": "Budget Worksheet Report: General Fund expense, department totals",
+              "row": "EXPENSES Total",
+              "column": "2022 Mayors Recommended"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-worksheet-proposed",
+          "basis": "General Fund revenue (the worksheet's REVENUE section total), including property taxes, transfers in from other funds and any use of fund balance the budget plans; the General Fund only",
+          "value": {
+            "amount": 87533144,
+            "receipt": {
+              "doc": "fy2022-proposed-general-fund",
+              "page": 17,
+              "pageLabel": "PDF page 17",
+              "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+              "row": "REVENUES Total",
+              "column": "2022 Mayors Recommended"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-worksheet-proposed",
+          "precision": 1,
+          "title": "Budget Worksheet Report: General Fund expense, department totals",
+          "total": {
+            "amount": 87533144,
+            "receipt": {
+              "doc": "fy2022-proposed-general-fund",
+              "page": 62,
+              "pageLabel": "PDF page 62",
+              "table": "Budget Worksheet Report: General Fund expense, department totals",
+              "row": "EXPENSES Total",
+              "column": "2022 Mayors Recommended"
+            }
+          },
+          "lines": [
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "Department Total: 00 - Non-Departmental",
+              "amount": 17681901,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 00 - Non-Departmental",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "regional-programs",
+              "name": "Regional Programs",
+              "original": "Department Total: 01 - Regional Programs",
+              "amount": 3290357,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 20,
+                "pageLabel": "PDF page 20",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 01 - Regional Programs",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Department Total: 02 - Mayor's Office",
+              "amount": 477435,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 21,
+                "pageLabel": "PDF page 21",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 02 - Mayor's Office",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "Department Total: 03 - City Council",
+              "amount": 194500,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 21,
+                "pageLabel": "PDF page 21",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 03 - City Council",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "clerk-treasurer",
+              "name": "Clerk/Treasurer",
+              "original": "Department Total: 04 - Clerk/Treasurer",
+              "amount": 3063867,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 23,
+                "pageLabel": "PDF page 23",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 04 - Clerk/Treasurer",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "Department Total: 05 - City Attorney",
+              "amount": 1201997,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 24,
+                "pageLabel": "PDF page 24",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 05 - City Attorney",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Department Total: 06 - Planning",
+              "amount": 888285,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 25,
+                "pageLabel": "PDF page 25",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 06 - Planning",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "city-assessor",
+              "name": "City Assessor",
+              "original": "Department Total: 07 - City Assessor",
+              "amount": 491337,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 25,
+                "pageLabel": "PDF page 25",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 07 - City Assessor",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Department Total: 08 - Human Resources",
+              "amount": 1013149,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 26,
+                "pageLabel": "PDF page 26",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 08 - Human Resources",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "racial-equity-inclusion-and-belonging",
+              "name": "Racial Equity, Inclusion and Belonging",
+              "original": "Department Total: 09 - REIB",
+              "amount": 1700445,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 27,
+                "pageLabel": "PDF page 27",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 09 - REIB",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Department Total: 10 - Information Technology",
+              "amount": 1595039,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 27,
+                "pageLabel": "PDF page 27",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 10 - Information Technology",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Department Total: 15 - Fire",
+              "amount": 13421540,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 30,
+                "pageLabel": "PDF page 30",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 15 - Fire",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Department Total: 17 - Police",
+              "amount": 16200441,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 17 - Police",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Department Total: 19 - Public Works",
+              "amount": 8620288,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 38,
+                "pageLabel": "PDF page 38",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 19 - Public Works",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Department Total: 20 - Permitting and Inspections",
+              "amount": 2069221,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 40,
+                "pageLabel": "PDF page 40",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 20 - Permitting and Inspections",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "fletcher-free-library",
+              "name": "Fletcher Free Library",
+              "original": "Department Total: 21 - Fletcher Free Library",
+              "amount": 2362495,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 41,
+                "pageLabel": "PDF page 41",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 21 - Fletcher Free Library",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Department Total: 23 - Parks and Recreation",
+              "amount": 8349323,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 54,
+                "pageLabel": "PDF page 54",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 23 - Parks and Recreation",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "burlington-city-arts",
+              "name": "Burlington City Arts",
+              "original": "Department Total: 27 - Burlington City Arts",
+              "amount": 2689407,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 57,
+                "pageLabel": "PDF page 57",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 27 - Burlington City Arts",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "community-and-economic-development-office-general-fund",
+              "name": "Community and Economic Development Office (General Fund)",
+              "original": "Department Total: 38 - CEDO General Fund",
+              "amount": 2222117,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 62,
+                "pageLabel": "PDF page 62",
+                "table": "Budget Worksheet Report: General Fund expense, department totals",
+                "row": "Department Total: 38 - CEDO General Fund",
+                "column": "2022 Mayors Recommended"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-department",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-worksheet-proposed",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+          "total": {
+            "amount": 87533144,
+            "receipt": {
+              "doc": "fy2022-proposed-general-fund",
+              "page": 17,
+              "pageLabel": "PDF page 17",
+              "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+              "row": "REVENUES Total",
+              "column": "2022 Mayors Recommended"
+            }
+          },
+          "lines": [
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "Department Total: 00 - Non-Departmental",
+              "amount": 60267779,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 2,
+                "pageLabel": "PDF page 2",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 00 - Non-Departmental",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "regional-programs",
+              "name": "Regional Programs",
+              "original": "Department Total: 01 - Regional Programs",
+              "amount": 5000000,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 2,
+                "pageLabel": "PDF page 2",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 01 - Regional Programs",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "clerk-treasurer",
+              "name": "Clerk/Treasurer",
+              "original": "Department Total: 04 - Clerk/Treasurer",
+              "amount": 3309624,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 3,
+                "pageLabel": "PDF page 3",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 04 - Clerk/Treasurer",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "Department Total: 05 - City Attorney",
+              "amount": 250000,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 3,
+                "pageLabel": "PDF page 3",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 05 - City Attorney",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "city-assessor",
+              "name": "City Assessor",
+              "original": "Department Total: 07 - City Assessor",
+              "amount": 203251,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 4,
+                "pageLabel": "PDF page 4",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 07 - City Assessor",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "racial-equity-inclusion-and-belonging",
+              "name": "Racial Equity, Inclusion and Belonging",
+              "original": "Department Total: 09 - REIB",
+              "amount": 432000,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 4,
+                "pageLabel": "PDF page 4",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 09 - REIB",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Department Total: 15 - Fire",
+              "amount": 1993000,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 5,
+                "pageLabel": "PDF page 5",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 15 - Fire",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Department Total: 17 - Police",
+              "amount": 1446000,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 6,
+                "pageLabel": "PDF page 6",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 17 - Police",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Department Total: 19 - Public Works",
+              "amount": 5370095,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 8,
+                "pageLabel": "PDF page 8",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 19 - Public Works",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "permitting-and-inspections",
+              "name": "Permitting and Inspections",
+              "original": "Department Total: 20 - Permitting and Inspections",
+              "amount": 3570200,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 8,
+                "pageLabel": "PDF page 8",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 20 - Permitting and Inspections",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "fletcher-free-library",
+              "name": "Fletcher Free Library",
+              "original": "Department Total: 21 - Fletcher Free Library",
+              "amount": 55200,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 9,
+                "pageLabel": "PDF page 9",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 21 - Fletcher Free Library",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Department Total: 23 - Parks and Recreation",
+              "amount": 3492395,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 23 - Parks and Recreation",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "burlington-city-arts",
+              "name": "Burlington City Arts",
+              "original": "Department Total: 27 - Burlington City Arts",
+              "amount": 1295250,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 27 - Burlington City Arts",
+                "column": "2022 Mayors Recommended"
+              }
+            },
+            {
+              "key": "community-and-economic-development-office-general-fund",
+              "name": "Community and Economic Development Office (General Fund)",
+              "original": "Department Total: 38 - CEDO General Fund",
+              "amount": 848350,
+              "receipt": {
+                "doc": "fy2022-proposed-general-fund",
+                "page": 17,
+                "pageLabel": "PDF page 17",
+                "table": "Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)",
+                "row": "Department Total: 38 - CEDO General Fund",
+                "column": "2022 Mayors Recommended"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The City posts the worksheet as \"4. General Fund Budget -v2\", made on June 25, 2021, two weeks after the Mayor's memo (\"Fiscal Year 2022 Proposed Budget\", June 11, 2021); it heads its budget year \"2022 Mayors Recommended\". It is recorded as the proposal; the Council's adopted edition is not posted.",
+        "General Fund only. The worksheet prints no summary table: the department lines are its department total rows, each cited on its page, and the totals are its EXPENSE and REVENUE section totals. Departments printing $0 for the year are left out."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2022-proposed-spending-general-fund-by-department",
+      "description": "fy2022-proposed: the 19 lines of \"Budget Worksheet Report: General Fund expense, department totals\" add up to its stated total of 87,533,144 (within the book's rounding, 10)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-spending-general-fund-by-department",
+      "description": "fy2022-proposed: the total of \"Budget Worksheet Report: General Fund expense, department totals\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-revenue-general-fund-by-department",
+      "description": "fy2022-proposed: the 14 lines of \"Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)\" add up to its stated total of 87,533,144 (within the book's rounding, 7.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-revenue-general-fund-by-department",
+      "description": "fy2022-proposed: the total of \"Budgeted revenue estimate (Budget Worksheet Report: General Fund revenue, department totals)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2022-proposed",
+      "description": "fy2022-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2022-proposed",
+      "description": "fy2022-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "183d84af3015360f424372025d28d5f36215c1d12fe9d8b2e16e11c3a0b14538"
+    }
+  ],
+  "notes": [
+    "The City Council's adopted budget for fiscal year 2022 is not recorded. The Council adopts \"the Mayor's Budget\" by resolution with the changes the resolution lists, and the City posts no adopted worksheet or book for the year; the adopted figures are printed nowhere the pipeline can read, and they are not derived here.",
+    "Dates are from the Mayor's memo. The Council's vote on the appropriation resolution is not dated in any document read, so no adoption event is recorded."
+  ]
+}
