@@ -1,0 +1,29 @@
+{
+  "worker": "checkbooks-detroit",
+  "entries": [
+    {
+      "url": "https://hub.arcgis.com/api/v3/datasets/b064cbf3fd4c4ebc9ca74d15739a0820_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1",
+      "label": "Detroit Open Checkbook Payments CSV",
+      "path": "data/raw/checkbooks/2622000/open-checkbook-payments.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "e8d44897c6ddd6be5df42eb8732001de29abd3fa453331594272fcb725f90e1e",
+      "bytes": 133684973
+    },
+    {
+      "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/Vendor_Spending/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22invoice_payment_dist_amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=fiscal_year&orderByFields=fiscal_year&f=json",
+      "label": "Detroit Open Checkbook table totals",
+      "path": "data/raw/checkbooks/2622000/table-totals.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c8742383b8a00c107313f20f1c8ad519a06830d69bb3ea579be038db310f94b9",
+      "bytes": 835
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/b064cbf3fd4c4ebc9ca74d15739a0820?f=json",
+      "label": "Detroit Open Checkbook item metadata",
+      "path": "data/raw/checkbooks/2622000/item-metadata.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1b4ed71fcd4070719f412732c4ef1746583a67c943f0ba0ddf101ae23b7026da",
+      "bytes": 1804
+    }
+  ]
+}
