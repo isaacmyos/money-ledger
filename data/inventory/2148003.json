@@ -22,7 +22,9 @@
       "reachable_from_workspace": false,
       "years": null,
       "update_frequency": "Annual (fiscal year July-June)",
-      "notes": "louisvilleky.gov returns 403 to the workspace, so the budget pages could not be read. No adopted-budget dataset found on the open data Hub (searches for budget returned only COVID/CARES reports). Builders should use a browser. Expenditures by FY already give actuals by agency."
+      "notes": "louisvilleky.gov returns 403 to the workspace, so the budget pages could not be read. No adopted-budget dataset found on the open data Hub (searches for budget returned only COVID/CARES reports). Builders should use a browser. Expenditures by FY already give actuals by agency.",
+      "blocked": true,
+      "blockedReason": "louisvilleky.gov answers robots.txt with a Cloudflare 403; the open-data portal has no edition-labeled budget (checked 2026-12-14). Lead: its payments datasets are a checkbook lead."
     },
     "budget_proposed": {
       "exists": "unknown",
@@ -32,7 +34,9 @@
       "reachable_from_workspace": false,
       "years": null,
       "update_frequency": "Annual",
-      "notes": "Blocked (403). Mayor normally presents the proposed budget in spring and Metro Council adopts by end of June; the FY2028 cycle timeline was not verified."
+      "notes": "Blocked (403). Mayor normally presents the proposed budget in spring and Metro Council adopts by end of June; the FY2028 cycle timeline was not verified.",
+      "blocked": true,
+      "blockedReason": "louisvilleky.gov answers robots.txt with a Cloudflare 403; the open-data portal has no edition-labeled budget (checked 2026-12-14). Lead: its payments datasets are a checkbook lead."
     },
     "payroll": {
       "exists": "yes",
