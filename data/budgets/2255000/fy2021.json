@@ -1,0 +1,4971 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2255000",
+  "placeName": "New Orleans",
+  "cycle": "fy2021",
+  "cycleLabel": "Fiscal year 2021 (January 1 to December 31, 2021)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2021-adopted",
+      "title": "City of New Orleans 2021 Adopted Budget Book",
+      "publisher": "City of New Orleans, Louisiana (Chief Administrative Office, Budget)",
+      "url": "https://nola.gov/nola/media/Mayor-s-Office/Budget/2021/City-of-New-Orleans-2021-Adopted-Budget-Book.pdf",
+      "format": "pdf",
+      "sha256": "f1160c0b02330e0dec0e291dd243e09b775c447316fbc57fb6599e72bc0e5755",
+      "bytes": 5890400,
+      "retrieved": "2026-12-14",
+      "pages": 554,
+      "sourceId": "budgets-2255000-fy2021-adopted"
+    },
+    {
+      "id": "fy2021-proposed",
+      "title": "City of New Orleans 2021 Proposed Annual Operating Budget in Brief",
+      "publisher": "City of New Orleans, Louisiana (Chief Administrative Office, Budget)",
+      "url": "https://nola.gov/nola/media/Mayor-s-Office/Budget/2021/FY21-Budget-in-Brief_Final.pdf",
+      "format": "pdf",
+      "sha256": "9e76bfc71bd40590128a1dc46a65f879d56997261f43b0a2733c5a73e9fb9351",
+      "bytes": 4484507,
+      "retrieved": "2026-12-14",
+      "pages": 251,
+      "sourceId": "budgets-2255000-fy2021-proposed"
+    }
+  ],
+  "events": [
+    {
+      "kind": "adopted",
+      "date": "2020-11-19",
+      "label": "City Council adopts the 2021 operating budget",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2021-adopted",
+        "page": 48,
+        "pageLabel": "printed page 41",
+        "table": "Fiscal Year 2021 Budget Highlights",
+        "row": null,
+        "column": null,
+        "quote": "The City’s FY2021 annual operating budget was adopted by the City Council on November 19, 2020."
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2021-01-01",
+      "label": "Fiscal year 2021 begins",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2021-adopted",
+        "page": 27,
+        "pageLabel": "printed page 20",
+        "table": "General Financial Policies",
+        "row": null,
+        "column": null,
+        "quote": "The City Charter, Section 6-106, establishes the fiscal year for the budget as the calendar year."
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2021-proposed",
+      "fiscalYear": 2021,
+      "stage": "proposed",
+      "stageLabel": "Proposed Annual Operating Budget (Budget in Brief)",
+      "role": "budget_year",
+      "columnLabel": "2021 Proposed Total",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-budget",
+          "basis": "Appropriations of every fund in the annual operating budget (the General Fund, special revenue, trust and grant funds, the Library, Downtown Development District and housing funds), as Total Expenditures by Department and Total Expenditures by Fund Source print them. Transfers between funds are counted in both funds; capital projects appropriated in the separate capital budget, and the Sewerage and Water Board and other component units, are not included.",
+          "value": {
+            "amount": 1127875999,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 66,
+              "pageLabel": "printed page 66",
+              "table": "Total Agency Expenditures by Fund",
+              "row": "Total Expenditures",
+              "column": "2021 Proposed Total"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund appropriations, including the City's payments to the courts, the Sheriff and other outside agencies, as Total Departmental Expenditures - General Fund prints them.",
+          "value": {
+            "amount": 633550814,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 63,
+              "pageLabel": "printed page 63",
+              "table": "Statement of Expenditures, General Fund",
+              "row": "Total",
+              "column": "2021 Proposed Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "non-general-funds",
+          "basis": "Appropriations of every operating fund other than the General Fund, as Total Departmental Expenditures - Non-General Fund prints them.",
+          "value": {
+            "amount": 494325185,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 66,
+              "pageLabel": "printed page 66",
+              "table": "Total Agency Expenditures by Fund",
+              "row": "Total Expenditures",
+              "column": "Non-General Fund 2021 Proposed"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "fy2021-proposed-departments-all-funds",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "operating-budget",
+          "precision": 1,
+          "title": "Total Agency Expenditures by Fund",
+          "total": {
+            "amount": 1127875999,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 66,
+              "pageLabel": "printed page 66",
+              "table": "Total Agency Expenditures by Fund",
+              "row": "Total Expenditures",
+              "column": "2021 Proposed Total"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 17846845,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "City Council",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 99654112,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Office of the Mayor",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "Chief Administrative Office",
+              "amount": 43455884,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Chief Administrative Office",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "law-department",
+              "name": "Law Department",
+              "original": "Law Department",
+              "amount": 7933375,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Law Department",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "fire-department",
+              "name": "Fire Department",
+              "original": "Fire Department",
+              "amount": 110212048,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Fire Department",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 6384871,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Safety and Permits",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 177816365,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Police",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 31630088,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Sanitation",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "health-department",
+              "name": "Health Department",
+              "original": "Health Department",
+              "amount": 47247753,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Health Department",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "human-services",
+              "name": "Human Services",
+              "original": "Human Services",
+              "amount": 5631857,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Human Services",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 49216905,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Finance",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 8963361,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Property Management",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 2415534,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Civil Service",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 33999903,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Public Works",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 10450411,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Parks and Parkways",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 20790147,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Library",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "historic-dist-landmarks-comm",
+              "name": "Historic Dist. Landmarks Comm.",
+              "original": "Historic Dist. Landmarks Comm.",
+              "amount": 683321,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Historic Dist. Landmarks Comm.",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "vieux-carr-commission",
+              "name": "Vieux Carré Commission",
+              "original": "Vieux Carré Commission",
+              "amount": 328570,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Vieux Carré Commission",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "alcoholic-beverage-control-board",
+              "name": "Alcoholic Beverage Control Board",
+              "original": "Alcoholic Beverage Control Board",
+              "amount": 1500,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Alcoholic Beverage Control Board",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "city-planning-commission",
+              "name": "City Planning Commission",
+              "original": "City Planning Commission",
+              "amount": 1504326,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "City Planning Commission",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "mosquito-control-board",
+              "name": "Mosquito Control Board",
+              "original": "Mosquito Control Board",
+              "amount": 3280789,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Mosquito Control Board",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "n-o-museum-of-art",
+              "name": "N. O. Museum of Art",
+              "original": "N. O. Museum of Art",
+              "amount": 305851,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "N. O. Museum of Art",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "misc",
+              "name": "Misc",
+              "original": "Misc",
+              "amount": 58864335,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Misc",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "ethics-review-board",
+              "name": "Ethics Review Board",
+              "original": "Ethics Review Board",
+              "amount": 253420,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Ethics Review Board",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "office-of-independ-police-monitor",
+              "name": "Office of Independ. Police Monitor",
+              "original": "Office of Independ. Police Monitor",
+              "amount": 1013681,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Office of Independ. Police Monitor",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 76246030,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Office of Comm. Dev.",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "workforce-investment",
+              "name": "Workforce Investment",
+              "original": "Workforce Investment",
+              "amount": 13484194,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Workforce Investment",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 978835,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Economic Development",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "nhood-hsing-improv",
+              "name": "N'hood Hsing Improv",
+              "original": "N'hood Hsing Improv",
+              "amount": 12942061,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "N'hood Hsing Improv",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 200000000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Intergovernmental",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "district-attorney",
+              "name": "District Attorney",
+              "original": "District Attorney",
+              "amount": 5742423,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "District Attorney",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 2631449,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Coroner's Office",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "juvenile-court",
+              "name": "Juvenile Court",
+              "original": "Juvenile Court",
+              "amount": 2159788,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Juvenile Court",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "first-city-courts",
+              "name": "First City Courts",
+              "original": "First City Courts",
+              "amount": 6000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "First City Courts",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "civil-court",
+              "name": "Civil Court",
+              "original": "Civil Court",
+              "amount": 14400,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Civil Court",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "municipal-and-traffic-court",
+              "name": "Municipal and Traffic Court",
+              "original": "Municipal and Traffic Court",
+              "amount": 6059103,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Municipal and Traffic Court",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "criminal-district-court",
+              "name": "Criminal District Court",
+              "original": "Criminal District Court",
+              "amount": 5529598,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Criminal District Court",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "clerk-of-criminal-district-court",
+              "name": "Clerk of Criminal District Court",
+              "original": "Clerk of Criminal District Court",
+              "amount": 4850605,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Clerk of Criminal District Court",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "registrar-of-voters",
+              "name": "Registrar of Voters",
+              "original": "Registrar of Voters",
+              "amount": 308756,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Registrar of Voters",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "judicial-retirement",
+              "name": "Judicial Retirement",
+              "original": "Judicial Retirement",
+              "amount": 364000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Judicial Retirement",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "office-of-the-inspector-general",
+              "name": "Office of the Inspector General",
+              "original": "Office of the Inspector General",
+              "amount": 3484529,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Office of the Inspector General",
+                "column": "2021 Proposed Total"
+              }
+            },
+            {
+              "key": "criminal-sheriff",
+              "name": "Criminal Sheriff",
+              "original": "Criminal Sheriff",
+              "amount": 53188976,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Criminal Sheriff",
+                "column": "2021 Proposed Total"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2021-proposed-departments-general-fund",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Statement of Expenditures, General Fund",
+          "total": {
+            "amount": 633550814,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 63,
+              "pageLabel": "printed page 63",
+              "table": "Statement of Expenditures, General Fund",
+              "row": "Total",
+              "column": "2021 Proposed Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "Chief Administrative Office",
+              "amount": 40553495,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Chief Administrative Office",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 8334845,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "City Council",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "law-department",
+              "name": "Law Department",
+              "original": "Law Department",
+              "amount": 4801478,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Law Department",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "fire-department",
+              "name": "Fire Department",
+              "original": "Fire Department",
+              "amount": 108649504,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Fire Department",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 6384871,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Safety and Permits",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 164249786,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Police",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 31630088,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Sanitation",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "human-services",
+              "name": "Human Services",
+              "original": "Human Services",
+              "amount": 5631857,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Human Services",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 20223267,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Office of the Mayor",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 8313361,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Property Management",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 2415534,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Civil Service",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 9390338,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Parks and Parkways",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "health-department",
+              "name": "Health Department",
+              "original": "Health Department",
+              "amount": 18669720,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Health Department",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "historic-district-landmarks-commission",
+              "name": "Historic District Landmarks Commission",
+              "original": "Historic District Landmarks Commission",
+              "amount": 683321,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Historic District Landmarks Commission",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "vieux-carr-commission",
+              "name": "Vieux Carré Commission",
+              "original": "Vieux Carré Commission",
+              "amount": 328570,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Vieux Carré Commission",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "alcoholic-beverage-control-board",
+              "name": "Alcoholic Beverage Control Board",
+              "original": "Alcoholic Beverage Control Board",
+              "amount": 1500,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Alcoholic Beverage Control Board",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-planning-commission",
+              "name": "City Planning Commission",
+              "original": "City Planning Commission",
+              "amount": 1504326,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "City Planning Commission",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "mosquito-control-board",
+              "name": "Mosquito Control Board",
+              "original": "Mosquito Control Board",
+              "amount": 2173926,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Mosquito Control Board",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "new-orleans-museum-of-art",
+              "name": "New Orleans Museum of Art",
+              "original": "New Orleans Museum of Art",
+              "amount": 305851,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "New Orleans Museum of Art",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 39984463,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Miscellaneous",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "ethics-review-board",
+              "name": "Ethics Review Board",
+              "original": "Ethics Review Board",
+              "amount": 253420,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Ethics Review Board",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "office-of-independent-police-monitor",
+              "name": "Office of Independent Police Monitor",
+              "original": "Office of Independent Police Monitor",
+              "amount": 1013681,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Office of Independent Police Monitor",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "office-of-community-development",
+              "name": "Office of Community Development",
+              "original": "Office of Community Development",
+              "amount": 250000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Office of Community Development",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "district-attorney",
+              "name": "District Attorney",
+              "original": "District Attorney",
+              "amount": 5742423,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "District Attorney",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 46216905,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Finance",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "first-city-courts",
+              "name": "First City Courts",
+              "original": "First City Courts",
+              "amount": 6000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "First City Courts",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "civil-court",
+              "name": "Civil Court",
+              "original": "Civil Court",
+              "amount": 14400,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Civil Court",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "criminal-district-court",
+              "name": "Criminal District Court",
+              "original": "Criminal District Court",
+              "amount": 5529598,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Criminal District Court",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "clerk-of-criminal-district-court",
+              "name": "Clerk of Criminal District Court",
+              "original": "Clerk of Criminal District Court",
+              "amount": 4850605,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Clerk of Criminal District Court",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "registrar-of-voters",
+              "name": "Registrar of Voters",
+              "original": "Registrar of Voters",
+              "amount": 308756,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Registrar of Voters",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "office-of-the-inspector-general",
+              "name": "Office of the Inspector General",
+              "original": "Office of the Inspector General",
+              "amount": 3484529,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Office of the Inspector General",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 27247080,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Public Works",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 2631449,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Coroner's Office",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "criminal-sheriff",
+              "name": "Criminal Sheriff",
+              "original": "Criminal Sheriff",
+              "amount": 53188976,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Criminal Sheriff",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "judicial-retirement",
+              "name": "Judicial Retirement",
+              "original": "Judicial Retirement",
+              "amount": 364000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Judicial Retirement",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "juvenile-court",
+              "name": "Juvenile Court",
+              "original": "Juvenile Court",
+              "amount": 2159788,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Juvenile Court",
+                "column": "2021 Proposed Budget"
+              }
+            },
+            {
+              "key": "municipal-and-traffic-court",
+              "name": "Municipal and Traffic Court",
+              "original": "Municipal and Traffic Court",
+              "amount": 6059103,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 63,
+                "pageLabel": "printed page 63",
+                "table": "Statement of Expenditures, General Fund",
+                "row": "Municipal and Traffic Court",
+                "column": "2021 Proposed Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2021-proposed-departments-non-general-fund",
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "dimension": "department",
+          "basisKey": "non-general-funds",
+          "precision": 1,
+          "title": "Total Agency Expenditures by Fund",
+          "total": {
+            "amount": 494325185,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 66,
+              "pageLabel": "printed page 66",
+              "table": "Total Agency Expenditures by Fund",
+              "row": "Total Expenditures",
+              "column": "Non-General Fund 2021 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 9512000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "City Council",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 79430845,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Office of the Mayor",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "Chief Administrative Office",
+              "amount": 2902389,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Chief Administrative Office",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "law-department",
+              "name": "Law Department",
+              "original": "Law Department",
+              "amount": 3131897,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Law Department",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "fire-department",
+              "name": "Fire Department",
+              "original": "Fire Department",
+              "amount": 1562544,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Fire Department",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 13566579,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Police",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "health-department",
+              "name": "Health Department",
+              "original": "Health Department",
+              "amount": 28578033,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Health Department",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 3000000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Finance",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 650000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Property Management",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 6752823,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Public Works",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 1060073,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Parks and Parkways",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 20790147,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Library",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "mosquito-control-board",
+              "name": "Mosquito Control Board",
+              "original": "Mosquito Control Board",
+              "amount": 1106863,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Mosquito Control Board",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "misc",
+              "name": "Misc",
+              "original": "Misc",
+              "amount": 18879872,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Misc",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 75996030,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Office of Comm. Dev.",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "workforce-investment",
+              "name": "Workforce Investment",
+              "original": "Workforce Investment",
+              "amount": 13484194,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Workforce Investment",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 978835,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Economic Development",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "nhood-hsing-improv",
+              "name": "N'hood Hsing Improv",
+              "original": "N'hood Hsing Improv",
+              "amount": 12942061,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 65,
+                "pageLabel": "printed page 65",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "N'hood Hsing Improv",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 200000000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 66,
+                "pageLabel": "printed page 66",
+                "table": "Total Agency Expenditures by Fund",
+                "row": "Intergovernmental",
+                "column": "Non-General Fund 2021 Proposed"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from the 2021 Proposed Annual Operating Budget in Brief, the only 2021 proposal the City posts. It prints spending by agency (all funds, General Fund and other funds) but no table by fund source and no positions for the budget year, and its General Fund revenue statement sets each category's subtotal on a line without the category's name, so revenue is not recorded for the proposal."
+      ]
+    },
+    {
+      "id": "fy2021-adopted",
+      "fiscalYear": 2021,
+      "stage": "adopted",
+      "stageLabel": "Adopted Annual Operating Budget",
+      "role": "budget_year",
+      "columnLabel": "Adopted FY21",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-budget",
+          "basis": "Appropriations of every fund in the annual operating budget (the General Fund, special revenue, trust and grant funds, the Library, Downtown Development District and housing funds), as Total Expenditures by Department and Total Expenditures by Fund Source print them. Transfers between funds are counted in both funds; capital projects appropriated in the separate capital budget, and the Sewerage and Water Board and other component units, are not included.",
+          "value": {
+            "amount": 1144264306,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 90,
+              "pageLabel": "printed page 83",
+              "table": "Total Expenditures by Department",
+              "row": "Total Expenditures",
+              "column": "Adopted FY21"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund appropriations, including the City's payments to the courts, the Sheriff and other outside agencies, as Total Departmental Expenditures - General Fund prints them.",
+          "value": {
+            "amount": 633800814,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 86,
+              "pageLabel": "printed page 79",
+              "table": "Total Departmental Expenditures - General Fund",
+              "row": "Total Expenditures",
+              "column": "Adopted FY21"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "non-general-funds",
+          "basis": "Appropriations of every operating fund other than the General Fund, as Total Departmental Expenditures - Non-General Fund prints them.",
+          "value": {
+            "amount": 510463492,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 88,
+              "pageLabel": "printed page 81",
+              "table": "Total Departmental Expenditures - Non-General Fund",
+              "row": "Total Expenditures",
+              "column": "Adopted FY21"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "operating-budget-sources",
+          "basis": "Budgeted revenue estimate: the sources the operating budget expects for every fund (Total Revenues by Fund, \"Total Funding\"), including the fund balance each fund appropriates. An estimate adopted with the budget, not money collected.",
+          "value": {
+            "amount": 1144264306,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 60,
+              "pageLabel": "printed page 53",
+              "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+              "row": "Total Funding",
+              "column": "Adopted FY21"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-sources",
+          "basis": "Budgeted revenue estimate: the Revenue Estimating Conference's General Fund estimate by category (Statement of Revenues, General Fund), including transfers from other funds and the fund balance appropriated (Other Financing Sources). An estimate, not money collected.",
+          "value": {
+            "amount": 633800814,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 68,
+              "pageLabel": "printed page 61",
+              "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+              "row": "Total General Fund",
+              "column": "Adopted FY21"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "positions",
+          "basis": "Positions budgeted in every fund, as the book's personnel schedule counts them (to the hundredth of a full-time equivalent in the 2019 books, in whole positions from 2021).",
+          "value": {
+            "amount": 4675,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 94,
+              "pageLabel": "printed page 87",
+              "table": "Total Detailed Personnel Schedule by Department",
+              "row": "Total",
+              "column": "Adopted FY21"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "general-fund-positions",
+          "basis": "Positions budgeted in the General Fund (Detailed Personnel Schedule by Department - General Fund).",
+          "value": {
+            "amount": 4009,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 92,
+              "pageLabel": "printed page 85",
+              "table": "Detailed Personnel Schedule by Department - General Fund",
+              "row": "Total",
+              "column": "Adopted FY21"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "non_general_fund",
+          "basisKey": "non-general-fund-positions",
+          "basis": "Positions budgeted in funds other than the General Fund (Detailed Personnel Schedule by Department - Non-General Fund).",
+          "value": {
+            "amount": 666,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 93,
+              "pageLabel": "printed page 86",
+              "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+              "row": "Total",
+              "column": "Adopted FY21"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "fy2021-adopted-departments-all-funds",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "operating-budget",
+          "precision": 1,
+          "title": "Total Expenditures by Department",
+          "total": {
+            "amount": 1144264306,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 90,
+              "pageLabel": "printed page 83",
+              "table": "Total Expenditures by Department",
+              "row": "Total Expenditures",
+              "column": "Adopted FY21"
+            }
+          },
+          "lines": [
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 18151854,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Council",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 102856660,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Mayor",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 43455884,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "CAO",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 7933375,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Law",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 117016984,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Fire",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 6384871,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Safety and Permits",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 177816365,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Police",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 31630088,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Sanitation",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 47523445,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Health",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "human-services",
+              "name": "Human Services",
+              "original": "Human Services",
+              "amount": 7215960,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Human Services",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 49216905,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Finance",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 8963361,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Property Management",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 2415534,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Civil Service",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 34725422,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Public Works",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 10450411,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Parks and Parkways",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 20788639,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Library",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "historic-district-landmarks-commission",
+              "name": "Historic District Landmarks Commission",
+              "original": "HDLC",
+              "amount": 683321,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "HDLC",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "vieux-carre-commission",
+              "name": "Vieux Carre Commission",
+              "original": "VCC",
+              "amount": 328570,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "VCC",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "alcoholic-bvg-ctrl-bd",
+              "name": "Alcoholic Bvg Ctrl. Bd.",
+              "original": "Alcoholic Bvg Ctrl. Bd.",
+              "amount": 1500,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Alcoholic Bvg Ctrl. Bd.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "city-planning-comm",
+              "name": "City Planning Comm.",
+              "original": "City Planning Comm.",
+              "amount": 1504326,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "City Planning Comm.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 3280789,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "museum-of-art",
+              "name": "Museum of Art",
+              "original": "Museum of Art",
+              "amount": 305851,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Museum of Art",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 60665358,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Miscellaneous",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 3484529,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "General Services",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "ethics-review-board",
+              "name": "Ethics Review Board",
+              "original": "Ethics Review Board",
+              "amount": 253420,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Ethics Review Board",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "office-of-ind-police-mon",
+              "name": "Office of Ind. Police Mon.",
+              "original": "Office of Ind. Police Mon.",
+              "amount": 1013681,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Office of Ind. Police Mon.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 81876127,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Office of Comm. Dev.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "workforce-invst-act",
+              "name": "Workforce Invst. Act",
+              "original": "Workforce Invst. Act",
+              "amount": 13484194,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Workforce Invst. Act",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "economic-dev-fund",
+              "name": "Economic Dev. Fund",
+              "original": "Economic Dev. Fund",
+              "amount": 978835,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Economic Dev. Fund",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "nhood-hsg-imprv-fnd",
+              "name": "N'hood Hsg Imprv. Fnd",
+              "original": "N'hood Hsg Imprv. Fnd",
+              "amount": 12942061,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "N'hood Hsg Imprv. Fnd",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 200000000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Intergovernmental",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "district-attorney",
+              "name": "District Attorney",
+              "original": "District Attorney",
+              "amount": 5442423,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "District Attorney",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 2631449,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Coroner's Office",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "juvenile-court",
+              "name": "Juvenile Court",
+              "original": "Juvenile Court",
+              "amount": 2159788,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Juvenile Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "first-city-courts",
+              "name": "First City Courts",
+              "original": "First City Courts",
+              "amount": 6000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "First City Courts",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "civil-court",
+              "name": "Civil Court",
+              "original": "Civil Court",
+              "amount": 14400,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 89,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Department",
+                "row": "Civil Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "municipal-and-traffic-court",
+              "name": "Municipal and Traffic Court",
+              "original": "Municipal and Traffic Court",
+              "amount": 6059103,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 90,
+                "pageLabel": "printed page 83",
+                "table": "Total Expenditures by Department",
+                "row": "Municipal and Traffic Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "criminal-district-court",
+              "name": "Criminal District Court",
+              "original": "Criminal District Court",
+              "amount": 5529598,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 90,
+                "pageLabel": "printed page 83",
+                "table": "Total Expenditures by Department",
+                "row": "Criminal District Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "criminal-sheriff",
+              "name": "Criminal Sheriff",
+              "original": "Criminal Sheriff",
+              "amount": 50049864,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 90,
+                "pageLabel": "printed page 83",
+                "table": "Total Expenditures by Department",
+                "row": "Criminal Sheriff",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "clrk-of-crim-dist-crt",
+              "name": "Clrk of Crim. Dist. Crt",
+              "original": "Clrk of Crim. Dist. Crt",
+              "amount": 4350605,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 90,
+                "pageLabel": "printed page 83",
+                "table": "Total Expenditures by Department",
+                "row": "Clrk of Crim. Dist. Crt",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "registrar-of-voters",
+              "name": "Registrar of Voters",
+              "original": "Registrar of Voters",
+              "amount": 308756,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 90,
+                "pageLabel": "printed page 83",
+                "table": "Total Expenditures by Department",
+                "row": "Registrar of Voters",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "judicial-retirement",
+              "name": "Judicial Retirement",
+              "original": "Judicial Retirement",
+              "amount": 364000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 90,
+                "pageLabel": "printed page 83",
+                "table": "Total Expenditures by Department",
+                "row": "Judicial Retirement",
+                "column": "Adopted FY21"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2021-adopted-funds",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating-budget",
+          "precision": 1,
+          "title": "Total Expenditures by Fund Source",
+          "total": {
+            "amount": 1144264306,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 72,
+              "pageLabel": "printed page 65",
+              "table": "Total Expenditures by Fund Source",
+              "row": "Total Expenditures",
+              "column": "Adopted FY21"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 633800814,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "General Fund",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "wisner-fund",
+              "name": "Wisner Fund",
+              "original": "Wisner Fund",
+              "amount": 450357,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Wisner Fund",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "downtown-development-district",
+              "name": "Downtown Development District",
+              "original": "Downtown Development District",
+              "amount": 9957434,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Downtown Development District",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "housing-and-urban-development",
+              "name": "Housing and Urban Development",
+              "original": "Housing and Urban Development",
+              "amount": 80574273,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Housing and Urban Development",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "self-generated-spc-rev-trust-funds",
+              "name": "Self Generated, Spc Rev,. Trust Funds",
+              "original": "Self Generated, Spc Rev,. Trust Funds",
+              "amount": 57906548,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Self Generated, Spc Rev,. Trust Funds",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 18963058,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Library",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "local-law-enforce-grants",
+              "name": "Local Law Enforce. Grants",
+              "original": "Local Law Enforce. Grants",
+              "amount": 1396780,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Local Law Enforce. Grants",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 90734431,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Federal Grants",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "state-and-local-foundations-grants",
+              "name": "State and Local Foundations Grants",
+              "original": "State & Local Foundations Grants",
+              "amount": 36559715,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "State & Local Foundations Grants",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "grants-contrib-and-fund-transfers",
+              "name": "Grants, Contrib., and Fund Transfers",
+              "original": "Grants, Contrib., & Fund Transfers",
+              "amount": 200000000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Grants, Contrib., & Fund Transfers",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "economic-development-fund",
+              "name": "Economic Development Fund",
+              "original": "Economic Development Fund",
+              "amount": 978835,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Economic Development Fund",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "housing-improvement-fund",
+              "name": "Housing Improvement Fund",
+              "original": "Housing Improvement Fund",
+              "amount": 12942061,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 72,
+                "pageLabel": "printed page 65",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Housing Improvement Fund",
+                "column": "Adopted FY21"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2021-adopted-departments-general-fund",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Total Departmental Expenditures - General Fund",
+          "total": {
+            "amount": 633800814,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 86,
+              "pageLabel": "printed page 79",
+              "table": "Total Departmental Expenditures - General Fund",
+              "row": "Total Expenditures",
+              "column": "Adopted FY21"
+            }
+          },
+          "lines": [
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 8889854,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Council",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 20473267,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Mayor",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 40553495,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "CAO",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 4801478,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Law",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 108649504,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Fire",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 6384871,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Safety and Permits",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 164249786,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Police",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 31630088,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Sanitation",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 18669720,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Health",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "human-services",
+              "name": "Human Services",
+              "original": "Human Services",
+              "amount": 7215960,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Human Services",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 46216905,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Finance",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 8313361,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Property Management",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 2415534,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Civil Service",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 27247080,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Public Works",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 9390338,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Parks and Parkways",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "historic-district-landmarks-commission",
+              "name": "Historic District Landmarks Commission",
+              "original": "HDLC",
+              "amount": 683321,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "HDLC",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "vieux-carre-commission",
+              "name": "Vieux Carre Commission",
+              "original": "VCC",
+              "amount": 328570,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "VCC",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "alcoholic-bvg-ctrl-bd",
+              "name": "Alcoholic Bvg Ctrl. Bd.",
+              "original": "Alcoholic Bvg Ctrl. Bd.",
+              "amount": 1500,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Alcoholic Bvg Ctrl. Bd.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "city-planning-comm",
+              "name": "City Planning Comm.",
+              "original": "City Planning Comm.",
+              "amount": 1504326,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "City Planning Comm.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 2173926,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "museum-of-art",
+              "name": "Museum of Art",
+              "original": "Museum of Art",
+              "amount": 305851,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Museum of Art",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 41784463,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Miscellaneous",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 3484529,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "General Services",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "ethics-review-board",
+              "name": "Ethics Review Board",
+              "original": "Ethics Review Board",
+              "amount": 253420,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Ethics Review Board",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "office-of-ind-police-mon",
+              "name": "Office of Ind. Police Mon.",
+              "original": "Office of Ind. Police Mon.",
+              "amount": 1013681,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Office of Ind. Police Mon.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 250000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Office of Comm. Dev.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "district-attorney",
+              "name": "District Attorney",
+              "original": "District Attorney",
+              "amount": 5442423,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "District Attorney",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 2631449,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Coroner's Office",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "juvenile-court",
+              "name": "Juvenile Court",
+              "original": "Juvenile Court",
+              "amount": 2159788,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Juvenile Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "first-city-courts",
+              "name": "First City Courts",
+              "original": "First City Courts",
+              "amount": 6000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "First City Courts",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "civil-court",
+              "name": "Civil Court",
+              "original": "Civil Court",
+              "amount": 14400,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Civil Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "municipal-and-traffic-court",
+              "name": "Municipal and Traffic Court",
+              "original": "Municipal and Traffic Court",
+              "amount": 6059103,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Municipal and Traffic Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "criminal-district-court",
+              "name": "Criminal District Court",
+              "original": "Criminal District Court",
+              "amount": 5529598,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Criminal District Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "criminal-sheriff",
+              "name": "Criminal Sheriff",
+              "original": "Criminal Sheriff",
+              "amount": 50049864,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Criminal Sheriff",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "clrk-of-crim-dist-crt",
+              "name": "Clrk of Crim. Dist. Crt",
+              "original": "Clrk of Crim. Dist. Crt",
+              "amount": 4350605,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Clrk of Crim. Dist. Crt",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "registrar-of-voters",
+              "name": "Registrar of Voters",
+              "original": "Registrar of Voters",
+              "amount": 308756,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 85,
+                "pageLabel": "printed page 78",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Registrar of Voters",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "judicial-retirement",
+              "name": "Judicial Retirement",
+              "original": "Judicial Retirement",
+              "amount": 364000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 86,
+                "pageLabel": "printed page 79",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Judicial Retirement",
+                "column": "Adopted FY21"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2021-adopted-departments-non-general-fund",
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "dimension": "department",
+          "basisKey": "non-general-funds",
+          "precision": 1,
+          "title": "Total Departmental Expenditures - Non-General Fund",
+          "total": {
+            "amount": 510463492,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 88,
+              "pageLabel": "printed page 81",
+              "table": "Total Departmental Expenditures - Non-General Fund",
+              "row": "Total Expenditures",
+              "column": "Adopted FY21"
+            }
+          },
+          "lines": [
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 9262000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Council",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 82383393,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Mayor",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 2902389,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "CAO",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 3131897,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Law",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 8367480,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Fire",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 13566579,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Police",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 28853725,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Health",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 3000000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Finance",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 650000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Property Management",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 7478342,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Public Works",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 1060073,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Parks and Parkways",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 20788639,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Library",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 1106863,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 18880895,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Miscellaneous",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 81626127,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Office of Comm. Dev.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "workforce-invst-act",
+              "name": "Workforce Invst. Act",
+              "original": "Workforce Invst. Act",
+              "amount": 13484194,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Workforce Invst. Act",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "economic-dev-fund",
+              "name": "Economic Dev. Fund",
+              "original": "Economic Dev. Fund",
+              "amount": 978835,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Economic Dev. Fund",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "nhood-hsg-imprv-fnd",
+              "name": "N'hood Hsg Imprv. Fnd",
+              "original": "N'hood Hsg Imprv. Fnd",
+              "amount": 12942061,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "N'hood Hsg Imprv. Fnd",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 200000000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 87,
+                "pageLabel": "printed page 80",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Intergovernmental",
+                "column": "Adopted FY21"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2021-adopted-revenue-all-funds",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating-budget-sources",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Total Revenues by Fund)",
+          "total": {
+            "amount": 1144264306,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 60,
+              "pageLabel": "printed page 53",
+              "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+              "row": "Total Funding",
+              "column": "Adopted FY21"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 633800814,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "General Fund",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "self-generated-spc-rev-trust-funds",
+              "name": "Self Generated, Spc Rev,. Trust Funds",
+              "original": "Self Generated, Spc Rev,. Trust Funds",
+              "amount": 765000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Self Generated, Spc Rev,. Trust Funds",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "housing-and-urban-development",
+              "name": "Housing and Urban Development",
+              "original": "Housing and Urban Development",
+              "amount": 80574273,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Housing and Urban Development",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "wisner-fund",
+              "name": "Wisner Fund",
+              "original": "Wisner Fund",
+              "amount": 450357,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Wisner Fund",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 18963058,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Library",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "local-law-enforce-grants",
+              "name": "Local Law Enforce. Grants",
+              "original": "Local Law Enforce. Grants",
+              "amount": 1396780,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Local Law Enforce. Grants",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 90734431,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Federal Grants",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "state-and-local-foundations-grants",
+              "name": "State and Local Foundations Grants",
+              "original": "State & Local Foundations Grants",
+              "amount": 36559715,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "State & Local Foundations Grants",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "grants-contrib-and-fund-transfers",
+              "name": "Grants, Contrib., and Fund Transfers",
+              "original": "Grants, Contrib., & Fund Transfers",
+              "amount": 200000000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Grants, Contrib., & Fund Transfers",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "special-revenue-funds",
+              "name": "Special Revenue Funds",
+              "original": "Special Revenue Funds",
+              "amount": 57141548,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Special Revenue Funds",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "downtown-development-district",
+              "name": "Downtown Development District",
+              "original": "Downtown Development District",
+              "amount": 9957434,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Downtown Development District",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "economic-development-fund",
+              "name": "Economic Development Fund",
+              "original": "Economic Development Fund",
+              "amount": 978835,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Economic Development Fund",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "housing-trust-fund",
+              "name": "Housing Trust Fund",
+              "original": "Housing Trust Fund",
+              "amount": 12942061,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 60,
+                "pageLabel": "printed page 53",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Housing Trust Fund",
+                "column": "Adopted FY21"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2021-adopted-revenue-general-fund",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-sources",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+          "total": {
+            "amount": 633800814,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 68,
+              "pageLabel": "printed page 61",
+              "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+              "row": "Total General Fund",
+              "column": "Adopted FY21"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Total Taxes",
+              "amount": 380895011,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 66,
+                "pageLabel": "printed page 59",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Taxes",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Total Licenses & Permits",
+              "amount": 74206926,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 67,
+                "pageLabel": "printed page 60",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Licenses & Permits",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "intergovernmental-revenue",
+              "name": "Intergovernmental Revenue",
+              "original": "Total Intergovermental Revenue",
+              "amount": 30180813,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 67,
+                "pageLabel": "printed page 60",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Intergovermental Revenue",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "service-charges",
+              "name": "Service Charges",
+              "original": "Total Services Charges",
+              "amount": 94541542,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 68,
+                "pageLabel": "printed page 61",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Services Charges",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Total Fines & Forfeits",
+              "amount": 27835634,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 68,
+                "pageLabel": "printed page 61",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Fines & Forfeits",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "miscellaneous-revenue",
+              "name": "Miscellaneous Revenue",
+              "original": "Total Misc. Revenue",
+              "amount": 15028928,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 68,
+                "pageLabel": "printed page 61",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Misc. Revenue",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Total Other Financing",
+              "amount": 11111960,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 68,
+                "pageLabel": "printed page 61",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Other Financing",
+                "column": "Adopted FY21"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2021-adopted-positions-all-funds",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "positions",
+          "precision": 0.01,
+          "title": "Total Detailed Personnel Schedule by Department",
+          "total": {
+            "amount": 4675,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 94,
+              "pageLabel": "printed page 87",
+              "table": "Total Detailed Personnel Schedule by Department",
+              "row": "Total",
+              "column": "Adopted FY21"
+            }
+          },
+          "lines": [
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 71,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Council",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 237,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Mayor",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 108,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "CAO",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 65,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Law",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 607,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Fire",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 98,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Safety and Permits",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 1593,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Police",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 68,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Sanitation",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 233,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Health",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "human-services",
+              "name": "Human Services",
+              "original": "Human Services",
+              "amount": 76,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Human Services",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 129,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Finance",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 79,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Property Management",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 26,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Civil Service",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 198,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Public Works",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 153,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Parks and Parkways",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 223,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Library",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "historic-district-landmarks-commission",
+              "name": "Historic District Landmarks Commission",
+              "original": "HDLC",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "HDLC",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "vieux-carre-commission",
+              "name": "Vieux Carre Commission",
+              "original": "VCC",
+              "amount": 4,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "VCC",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "city-planning-comm",
+              "name": "City Planning Comm.",
+              "original": "City Planning Comm.",
+              "amount": 20,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "City Planning Comm.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 36,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 280,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Miscellaneous",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 15,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "General Services",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "ethics-review-board",
+              "name": "Ethics Review Board",
+              "original": "Ethics Review Board",
+              "amount": 2,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Ethics Review Board",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "office-of-ind-police-mon",
+              "name": "Office of Ind. Police Mon.",
+              "original": "Office of Ind. Police Mon.",
+              "amount": 7,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Office of Ind. Police Mon.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 82,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Office of Comm. Dev.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "workforce-invst-act",
+              "name": "Workforce Invst. Act",
+              "original": "Workforce Invst. Act",
+              "amount": 5,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Workforce Invst. Act",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "economic-dev-fund",
+              "name": "Economic Dev. Fund",
+              "original": "Economic Dev. Fund",
+              "amount": 3,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Economic Dev. Fund",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "nhood-hsg-imprv-fnd",
+              "name": "N'hood Hsg Imprv. Fnd",
+              "original": "N'hood Hsg Imprv. Fnd",
+              "amount": 4,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "N'hood Hsg Imprv. Fnd",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Coroner's Office",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "juvenile-court",
+              "name": "Juvenile Court",
+              "original": "Juvenile Court",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Juvenile Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "municipal-and-traffic-court",
+              "name": "Municipal and Traffic Court",
+              "original": "Municipal and Traffic Court",
+              "amount": 100,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Municipal and Traffic Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "clrk-of-crim-dist-crt",
+              "name": "Clrk of Crim. Dist. Crt",
+              "original": "Clrk of Crim. Dist. Crt",
+              "amount": 85,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 94,
+                "pageLabel": "printed page 87",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Clrk of Crim. Dist. Crt",
+                "column": "Adopted FY21"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2021-adopted-positions-general-fund",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-positions",
+          "precision": 0.01,
+          "title": "Detailed Personnel Schedule by Department - General Fund",
+          "total": {
+            "amount": 4009,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 92,
+              "pageLabel": "printed page 85",
+              "table": "Detailed Personnel Schedule by Department - General Fund",
+              "row": "Total",
+              "column": "Adopted FY21"
+            }
+          },
+          "lines": [
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 71,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Council",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 117,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Mayor",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 107,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "CAO",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 53,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Law",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 582,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Fire",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 98,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Safety and Permits",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 1552,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Police",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 68,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Sanitation",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 173,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Health",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "human-services",
+              "name": "Human Services",
+              "original": "Human Services",
+              "amount": 76,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Human Services",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 128,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Finance",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 79,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Property Management",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 26,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Civil Service",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 198,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Public Works",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 151,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Parks and Parkways",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "historic-district-landmarks-commission",
+              "name": "Historic District Landmarks Commission",
+              "original": "HDLC",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "HDLC",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "vieux-carre-commission",
+              "name": "Vieux Carre Commission",
+              "original": "VCC",
+              "amount": 4,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "VCC",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "city-planning-comm",
+              "name": "City Planning Comm.",
+              "original": "City Planning Comm.",
+              "amount": 20,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "City Planning Comm.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 31,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 198,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Miscellaneous",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 15,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "General Services",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "ethics-review-board",
+              "name": "Ethics Review Board",
+              "original": "Ethics Review Board",
+              "amount": 2,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Ethics Review Board",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "office-of-ind-police-mon",
+              "name": "Office of Ind. Police Mon.",
+              "original": "Office of Ind. Police Mon.",
+              "amount": 7,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Office of Ind. Police Mon.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Coroner's Office",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "juvenile-court",
+              "name": "Juvenile Court",
+              "original": "Juvenile Court",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Juvenile Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "municipal-and-traffic-court",
+              "name": "Municipal and Traffic Court",
+              "original": "Municipal and Traffic Court",
+              "amount": 100,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Municipal and Traffic Court",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "clrk-of-crim-dist-crt",
+              "name": "Clrk of Crim. Dist. Crt",
+              "original": "Clrk of Crim. Dist. Crt",
+              "amount": 85,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 92,
+                "pageLabel": "printed page 85",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Clrk of Crim. Dist. Crt",
+                "column": "Adopted FY21"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2021-adopted-positions-non-general-fund",
+          "measure": "positions",
+          "scope": "non_general_fund",
+          "dimension": "department",
+          "basisKey": "non-general-fund-positions",
+          "precision": 0.01,
+          "title": "Detailed Personnel Schedule by Department - Non-General Fund",
+          "total": {
+            "amount": 666,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 93,
+              "pageLabel": "printed page 86",
+              "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+              "row": "Total",
+              "column": "Adopted FY21"
+            }
+          },
+          "lines": [
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 120,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Mayor",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 1,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "CAO",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 12,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Law",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 25,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Fire",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 41,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Police",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 60,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Health",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 1,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Finance",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 2,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Parks and Parkways",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 223,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Library",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 5,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 82,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Miscellaneous",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 82,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Office of Comm. Dev.",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "workforce-invst-act",
+              "name": "Workforce Invst. Act",
+              "original": "Workforce Invst. Act",
+              "amount": 5,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Workforce Invst. Act",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "economic-dev-fund",
+              "name": "Economic Dev. Fund",
+              "original": "Economic Dev. Fund",
+              "amount": 3,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Economic Dev. Fund",
+                "column": "Adopted FY21"
+              }
+            },
+            {
+              "key": "nhood-hsg-imprv-fnd",
+              "name": "N'hood Hsg Imprv. Fnd",
+              "original": "N'hood Hsg Imprv. Fnd",
+              "amount": 4,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 93,
+                "pageLabel": "printed page 86",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "N'hood Hsg Imprv. Fnd",
+                "column": "Adopted FY21"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Figures are the book's \"Adopted FY21\" column; the same tables print the Mayor's proposal in a \"Proposed FY21\" column, which is not read here (the proposal is read from the proposed book where one is posted)."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2021-proposed-fy2021-proposed-departments-all-funds",
+      "description": "fy2021-proposed: the 42 lines of \"Total Agency Expenditures by Fund\" add up to its stated total of 1,127,875,999 (within the book's rounding, 21.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-proposed-fy2021-proposed-departments-all-funds",
+      "description": "fy2021-proposed: the total of \"Total Agency Expenditures by Fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-proposed-fy2021-proposed-departments-general-fund",
+      "description": "fy2021-proposed: the 37 lines of \"Statement of Expenditures, General Fund\" add up to its stated total of 633,550,814 (within the book's rounding, 19)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-proposed-fy2021-proposed-departments-general-fund",
+      "description": "fy2021-proposed: the total of \"Statement of Expenditures, General Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-proposed-fy2021-proposed-departments-non-general-fund",
+      "description": "fy2021-proposed: the 19 lines of \"Total Agency Expenditures by Fund\" add up to its stated total of 494,325,185 (within the book's rounding, 10)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-proposed-fy2021-proposed-departments-non-general-fund",
+      "description": "fy2021-proposed: the total of \"Total Agency Expenditures by Fund\" equals the snapshot's spending non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-proposed-spending",
+      "description": "fy2021-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2021-proposed-spending",
+      "description": "fy2021-proposed: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2021-proposed",
+      "description": "fy2021-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2021-proposed",
+      "description": "fy2021-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-fy2021-adopted-departments-all-funds",
+      "description": "fy2021-adopted: the 42 lines of \"Total Expenditures by Department\" add up to its stated total of 1,144,264,306 (within the book's rounding, 21.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-fy2021-adopted-departments-all-funds",
+      "description": "fy2021-adopted: the total of \"Total Expenditures by Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-fy2021-adopted-funds",
+      "description": "fy2021-adopted: the 12 lines of \"Total Expenditures by Fund Source\" add up to its stated total of 1,144,264,306 (within the book's rounding, 6.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-fy2021-adopted-funds",
+      "description": "fy2021-adopted: the total of \"Total Expenditures by Fund Source\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-fy2021-adopted-departments-general-fund",
+      "description": "fy2021-adopted: the 37 lines of \"Total Departmental Expenditures - General Fund\" add up to its stated total of 633,800,814 (within the book's rounding, 19)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-fy2021-adopted-departments-general-fund",
+      "description": "fy2021-adopted: the total of \"Total Departmental Expenditures - General Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-fy2021-adopted-departments-non-general-fund",
+      "description": "fy2021-adopted: the 19 lines of \"Total Departmental Expenditures - Non-General Fund\" add up to its stated total of 510,463,492 (within the book's rounding, 10)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-fy2021-adopted-departments-non-general-fund",
+      "description": "fy2021-adopted: the total of \"Total Departmental Expenditures - Non-General Fund\" equals the snapshot's spending non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-fy2021-adopted-revenue-all-funds",
+      "description": "fy2021-adopted: the 13 lines of \"Budgeted revenue estimate (Total Revenues by Fund)\" add up to its stated total of 1,144,264,306 (within the book's rounding, 7)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-fy2021-adopted-revenue-all-funds",
+      "description": "fy2021-adopted: the total of \"Budgeted revenue estimate (Total Revenues by Fund)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-fy2021-adopted-revenue-general-fund",
+      "description": "fy2021-adopted: the 7 lines of \"Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)\" add up to its stated total of 633,800,814 (within the book's rounding, 4)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-fy2021-adopted-revenue-general-fund",
+      "description": "fy2021-adopted: the total of \"Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-fy2021-adopted-positions-all-funds",
+      "description": "fy2021-adopted: the 32 lines of \"Total Detailed Personnel Schedule by Department\" add up to its stated total of 4,675 (within the book's rounding, 0.17)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-fy2021-adopted-positions-all-funds",
+      "description": "fy2021-adopted: the total of \"Total Detailed Personnel Schedule by Department\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-fy2021-adopted-positions-general-fund",
+      "description": "fy2021-adopted: the 27 lines of \"Detailed Personnel Schedule by Department - General Fund\" add up to its stated total of 4,009 (within the book's rounding, 0.14)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-fy2021-adopted-positions-general-fund",
+      "description": "fy2021-adopted: the total of \"Detailed Personnel Schedule by Department - General Fund\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-fy2021-adopted-positions-non-general-fund",
+      "description": "fy2021-adopted: the 15 lines of \"Detailed Personnel Schedule by Department - Non-General Fund\" add up to its stated total of 666 (within the book's rounding, 0.08)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-fy2021-adopted-positions-non-general-fund",
+      "description": "fy2021-adopted: the total of \"Detailed Personnel Schedule by Department - Non-General Fund\" equals the snapshot's positions non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-adopted-spending",
+      "description": "fy2021-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2021-adopted-spending",
+      "description": "fy2021-adopted: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-adopted-revenue",
+      "description": "fy2021-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-adopted-positions",
+      "description": "fy2021-adopted: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2021-adopted-positions",
+      "description": "fy2021-adopted: general fund plus other funds equals all funds (positions)",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2021-adopted",
+      "description": "fy2021-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2021-adopted",
+      "description": "fy2021-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": []
+}

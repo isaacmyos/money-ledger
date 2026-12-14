@@ -1,0 +1,4644 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2255000",
+  "placeName": "New Orleans",
+  "cycle": "fy2023",
+  "cycleLabel": "Fiscal year 2023 (January 1 to December 31, 2023)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2023-adopted",
+      "title": "City of New Orleans 2023 Adopted Operating Budget Book",
+      "publisher": "City of New Orleans, Louisiana (Chief Administrative Office, Budget)",
+      "url": "https://nola.gov/nola/media/Mayor-s-Office/Budget/2023/2023-Budget-Book-City-of-New-Orleans-Compiled-Budget-Book.pdf",
+      "format": "pdf",
+      "sha256": "8908e5989123b61b2a1f99c3910e8e77ea532cb4e8b13435414cf659c957faaa",
+      "bytes": 7088864,
+      "retrieved": "2026-12-14",
+      "pages": 578,
+      "sourceId": "budgets-2255000-fy2023-adopted"
+    },
+    {
+      "id": "fy2023-proposed",
+      "title": "City of New Orleans 2023 Proposed Annual Operating Budget",
+      "publisher": "City of New Orleans, Louisiana (Chief Administrative Office, Budget)",
+      "url": "https://nola.gov/nola/media/Mayor-s-Office/Budget/2023/2023-Proposed-Budget-Book-City-of-New-Orleans-Compiled-Budget-Book.pdf",
+      "format": "pdf",
+      "sha256": "9e519cb06f3d6e64a219c941fc00d755118077dc9a1e77c9e643ac1d58831852",
+      "bytes": 6905723,
+      "retrieved": "2026-12-14",
+      "pages": 565,
+      "sourceId": "budgets-2255000-fy2023-proposed"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2022-11-01",
+      "label": "Charter deadline for the Mayor to submit the proposed 2023 budget to the City Council",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "fy2023-proposed",
+        "page": 67,
+        "pageLabel": "printed page 59",
+        "table": "The Budget Calendar",
+        "row": null,
+        "column": null,
+        "quote": "The Mayor submits the proposed budget to City Council. The City Charter mandates this submission on or before November 1."
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2023-01-01",
+      "label": "Fiscal year 2023 begins",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2023-adopted",
+        "page": 52,
+        "pageLabel": "printed page 44",
+        "table": "General Financial Policies",
+        "row": null,
+        "column": null,
+        "quote": "The City Charter, Section 6-106, establishes the fiscal year for the budget as the calendar year."
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2023-proposed",
+      "fiscalYear": 2023,
+      "stage": "proposed",
+      "stageLabel": "Proposed Annual Operating Budget",
+      "role": "budget_year",
+      "columnLabel": "Proposed 2023",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-budget",
+          "basis": "Appropriations of every fund in the annual operating budget (the General Fund, special revenue, trust and grant funds, the Library, Downtown Development District and housing funds), as Total Expenditures by Department and Total Expenditures by Fund Source print them. Transfers between funds are counted in both funds; capital projects appropriated in the separate capital budget, and the Sewerage and Water Board and other component units, are not included.",
+          "value": {
+            "amount": 1474153974,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 90,
+              "pageLabel": "printed page 82",
+              "table": "Total Expenditures by Fund Source",
+              "row": "Total Expenditures",
+              "column": "Proposed 2023"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund appropriations, including the City's payments to the courts, the Sheriff and other outside agencies, as Total Departmental Expenditures - General Fund prints them.",
+          "value": {
+            "amount": 736470921,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 104,
+              "pageLabel": "printed page 96",
+              "table": "Total Departmental Expenditures - General Fund",
+              "row": "Total Expenditures",
+              "column": "Proposed 2023"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "operating-budget-sources",
+          "basis": "Budgeted revenue estimate: the sources the operating budget expects for every fund (Total Revenues by Fund, \"Total Funding\"), including the fund balance each fund appropriates. An estimate adopted with the budget, not money collected.",
+          "value": {
+            "amount": 1474153974,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 83,
+              "pageLabel": "printed page 75",
+              "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+              "row": "Total Funding",
+              "column": "Proposed 2023"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-sources",
+          "basis": "Budgeted revenue estimate: the Revenue Estimating Conference's General Fund estimate by category (Statement of Revenues, General Fund), including transfers from other funds and the fund balance appropriated (Other Financing Sources). An estimate, not money collected.",
+          "value": {
+            "amount": 736470921,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 86,
+              "pageLabel": "printed page 78",
+              "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+              "row": "Total General Fund",
+              "column": "Proposed 2023"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "fy2023-proposed-funds",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating-budget",
+          "precision": 1,
+          "title": "Total Expenditures by Fund Source",
+          "total": {
+            "amount": 1474153974,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 90,
+              "pageLabel": "printed page 82",
+              "table": "Total Expenditures by Fund Source",
+              "row": "Total Expenditures",
+              "column": "Proposed 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 736470921,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "General Fund",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "wisner-fund",
+              "name": "Wisner Fund",
+              "original": "Wisner Fund",
+              "amount": 759469,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Wisner Fund",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "downtown-development-district",
+              "name": "Downtown Development District",
+              "original": "Downtown Development District",
+              "amount": 11956645,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Downtown Development District",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "housing-and-urban-development",
+              "name": "Housing and Urban Development",
+              "original": "Housing and Urban Development",
+              "amount": 80978459,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Housing and Urban Development",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "self-generated-spc-rev-trust-funds",
+              "name": "Self Generated, Spc Rev,. Trust Funds",
+              "original": "Self Generated, Spc Rev,. Trust Funds",
+              "amount": 108345227,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Self Generated, Spc Rev,. Trust Funds",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 25130286,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Library",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "local-law-enforce-grants",
+              "name": "Local Law Enforce. Grants",
+              "original": "Local Law Enforce. Grants",
+              "amount": 396610,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Local Law Enforce. Grants",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 174926336,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Federal Grants",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "state-and-local-foundations-grants",
+              "name": "State and Local Foundations Grants",
+              "original": "State & Local Foundations Grants",
+              "amount": 31990236,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "State & Local Foundations Grants",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "grants-contrib-and-fund-transfers",
+              "name": "Grants, Contrib., and Fund Transfers",
+              "original": "Grants, Contrib., & Fund Transfers",
+              "amount": 300000000,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Grants, Contrib., & Fund Transfers",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "economic-development-fund",
+              "name": "Economic Development Fund",
+              "original": "Economic Development Fund",
+              "amount": 500043,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Economic Development Fund",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "housing-improvement-fund",
+              "name": "Housing Improvement Fund",
+              "original": "Housing Improvement Fund",
+              "amount": 2699742,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 90,
+                "pageLabel": "printed page 82",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Housing Improvement Fund",
+                "column": "Proposed 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-proposed-departments-general-fund",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Total Departmental Expenditures - General Fund",
+          "total": {
+            "amount": 736470921,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 104,
+              "pageLabel": "printed page 96",
+              "table": "Total Departmental Expenditures - General Fund",
+              "row": "Total Expenditures",
+              "column": "Proposed 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 14163486,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Council",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 26403047,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Mayor",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 52906483,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "CAO",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 6947127,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Law",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 127451786,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Fire",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 6617991,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Safety and Permits",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 154895980,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Police",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 50078727,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Sanitation",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 24568590,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Health",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "juvenile-justice-intervention-center",
+              "name": "Juvenile Justice Intervention Center",
+              "original": "Juvenile Justice Intervention Center",
+              "amount": 7670100,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Juvenile Justice Intervention Center",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 59846544,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Finance",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 10318621,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Property Management",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 2889193,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Civil Service",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 23302244,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Public Works",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 10665974,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Parks and Parkways",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "historic-district-landmarks-commission",
+              "name": "Historic District Landmarks Commission",
+              "original": "Historic District Landmarks Commission",
+              "amount": 847833,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Historic District Landmarks Commission",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "vieux-carr-commission",
+              "name": "Vieux Carré Commission",
+              "original": "Vieux Carré Commission",
+              "amount": 600303,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Vieux Carré Commission",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "city-planning-comm",
+              "name": "City Planning Comm.",
+              "original": "City Planning Comm.",
+              "amount": 2096682,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "City Planning Comm.",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 2618772,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Mosquito Control Bd.",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "museum-of-art",
+              "name": "Museum of Art",
+              "original": "Museum of Art",
+              "amount": 305851,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Museum of Art",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 51673989,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Miscellaneous",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "office-of-the-inspector-general",
+              "name": "Office of the Inspector General",
+              "original": "Office of the Inspector General",
+              "amount": 4120794,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Office of the Inspector General",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "ethics-review-board",
+              "name": "Ethics Review Board",
+              "original": "Ethics Review Board",
+              "amount": 292395,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Ethics Review Board",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "office-of-ind-police-mon",
+              "name": "Office of Ind. Police Mon.",
+              "original": "Office of Ind. Police Mon.",
+              "amount": 1169582,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Office of Ind. Police Mon.",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "economic-dev-fund",
+              "name": "Economic Dev. Fund",
+              "original": "Economic Dev. Fund",
+              "amount": 363835,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Economic Dev. Fund",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "district-attorney",
+              "name": "District Attorney",
+              "original": "District Attorney",
+              "amount": 9561389,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "District Attorney",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 4088285,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Coroner's Office",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "juvenile-court",
+              "name": "Juvenile Court",
+              "original": "Juvenile Court",
+              "amount": 2916314,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Juvenile Court",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "first-city-courts",
+              "name": "First City Courts",
+              "original": "First City Courts",
+              "amount": 6000,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "First City Courts",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "civil-court",
+              "name": "Civil Court",
+              "original": "Civil Court",
+              "amount": 14400,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Civil Court",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "municipal-and-traffic-court",
+              "name": "Municipal and Traffic Court",
+              "original": "Municipal and Traffic Court",
+              "amount": 9479223,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Municipal and Traffic Court",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "criminal-district-court",
+              "name": "Criminal District Court",
+              "original": "Criminal District Court",
+              "amount": 6157398,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Criminal District Court",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "criminal-sheriff",
+              "name": "Criminal Sheriff",
+              "original": "Criminal Sheriff",
+              "amount": 55749864,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Criminal Sheriff",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "clrk-of-crim-dist-crt",
+              "name": "Clrk of Crim. Dist. Crt",
+              "original": "Clrk of Crim. Dist. Crt",
+              "amount": 4881308,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Clrk of Crim. Dist. Crt",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "registrar-of-voters",
+              "name": "Registrar of Voters",
+              "original": "Registrar of Voters",
+              "amount": 436811,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Registrar of Voters",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "judicial-retirement",
+              "name": "Judicial Retirement",
+              "original": "Judicial Retirement",
+              "amount": 364000,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 103,
+                "pageLabel": "printed page 95",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Judicial Retirement",
+                "column": "Proposed 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-proposed-revenue-all-funds",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating-budget-sources",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Total Revenues by Fund)",
+          "total": {
+            "amount": 1474153974,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 83,
+              "pageLabel": "printed page 75",
+              "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+              "row": "Total Funding",
+              "column": "Proposed 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 736470921,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "General Fund",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "housing-and-urban-development",
+              "name": "Housing and Urban Development",
+              "original": "Housing and Urban Development",
+              "amount": 80978459,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Housing and Urban Development",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "wisner-fund",
+              "name": "Wisner Fund",
+              "original": "Wisner Fund",
+              "amount": 759469,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Wisner Fund",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 25130286,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Library",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "local-law-enforce-grants",
+              "name": "Local Law Enforce. Grants",
+              "original": "Local Law Enforce. Grants",
+              "amount": 396610,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Local Law Enforce. Grants",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 174926336,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Federal Grants",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "state-and-local-foundations-grants",
+              "name": "State and Local Foundations Grants",
+              "original": "State & Local Foundations Grants",
+              "amount": 31990236,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "State & Local Foundations Grants",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "grants-contrib-and-fund-transfers",
+              "name": "Grants, Contrib., and Fund Transfers",
+              "original": "Grants, Contrib., & Fund Transfers",
+              "amount": 300000000,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Grants, Contrib., & Fund Transfers",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "special-revenue-funds",
+              "name": "Special Revenue Funds",
+              "original": "Special Revenue Funds",
+              "amount": 108345227,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Special Revenue Funds",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "downtown-development-district",
+              "name": "Downtown Development District",
+              "original": "Downtown Development District",
+              "amount": 11956645,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Downtown Development District",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "economic-development-fund",
+              "name": "Economic Development Fund",
+              "original": "Economic Development Fund",
+              "amount": 500043,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Economic Development Fund",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "housing-trust-fund",
+              "name": "Housing Trust Fund",
+              "original": "Housing Trust Fund",
+              "amount": 2699742,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 83,
+                "pageLabel": "printed page 75",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Housing Trust Fund",
+                "column": "Proposed 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-proposed-revenue-general-fund",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-sources",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+          "total": {
+            "amount": 736470921,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 86,
+              "pageLabel": "printed page 78",
+              "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+              "row": "Total General Fund",
+              "column": "Proposed 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Total Taxes",
+              "amount": 493563004,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 84,
+                "pageLabel": "printed page 76",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Taxes",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Total Licenses & Permits",
+              "amount": 68233777,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Licenses & Permits",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "intergovernmental-revenue",
+              "name": "Intergovernmental Revenue",
+              "original": "Total Intergovermental Revenue",
+              "amount": 32967310,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Intergovermental Revenue",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "service-charges",
+              "name": "Service Charges",
+              "original": "Total Services Charges",
+              "amount": 86926187,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Services Charges",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Total Fines & Forfeits",
+              "amount": 29890940,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 86,
+                "pageLabel": "printed page 78",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Fines & Forfeits",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "miscellaneous-revenue",
+              "name": "Miscellaneous Revenue",
+              "original": "Total Misc. Revenue",
+              "amount": 10781562,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 86,
+                "pageLabel": "printed page 78",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Misc. Revenue",
+                "column": "Proposed 2023"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Total Other Financing",
+              "amount": 14108141,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 86,
+                "pageLabel": "printed page 78",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Other Financing",
+                "column": "Proposed 2023"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The 2023 Proposed book's Total Expenditures by Department (PDF pages 107 and 108, printed pages 99 and 100) does not add up: its department figures sum to $1,471,612,811 while its Total Expenditures row prints $1,474,153,974 (the figure the adopted book prints for the adopted budget), $2,541,163 more. The proposal's all-funds total is taken from Total Expenditures by Fund Source, whose funds add up to its printed total.",
+        "The 2023 Proposed book's Total Departmental Expenditures - Non-General Fund (PDF pages 105 and 106) does not add up: its department figures sum to $737,683,198 while its total row prints $737,683,053, $145 less.",
+        "The proposed book prints no positions for the budget year (its Detailed Personnel Schedules show only the prior year's adopted positions), so positions are not recorded for the proposal."
+      ]
+    },
+    {
+      "id": "fy2023-adopted",
+      "fiscalYear": 2023,
+      "stage": "adopted",
+      "stageLabel": "Adopted Annual Operating Budget",
+      "role": "budget_year",
+      "columnLabel": "Adopted 2023",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-budget",
+          "basis": "Appropriations of every fund in the annual operating budget (the General Fund, special revenue, trust and grant funds, the Library, Downtown Development District and housing funds), as Total Expenditures by Department and Total Expenditures by Fund Source print them. Transfers between funds are counted in both funds; capital projects appropriated in the separate capital budget, and the Sewerage and Water Board and other component units, are not included.",
+          "value": {
+            "amount": 1474153974,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 110,
+              "pageLabel": "printed page 102",
+              "table": "Total Expenditures by Department",
+              "row": "Total Expenditures",
+              "column": "Adopted 2023"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund appropriations, including the City's payments to the courts, the Sheriff and other outside agencies, as Total Departmental Expenditures - General Fund prints them.",
+          "value": {
+            "amount": 887673921,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 106,
+              "pageLabel": "printed page 98",
+              "table": "Total Departmental Expenditures - General Fund",
+              "row": "Total Expenditures",
+              "column": "Adopted 2023"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "non-general-funds",
+          "basis": "Appropriations of every operating fund other than the General Fund, as Total Departmental Expenditures - Non-General Fund prints them.",
+          "value": {
+            "amount": 586480053,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 108,
+              "pageLabel": "printed page 100",
+              "table": "Total Departmental Expenditures - Non-General Fund",
+              "row": "Total Expenditures",
+              "column": "Adopted 2023"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "operating-budget-sources",
+          "basis": "Budgeted revenue estimate: the sources the operating budget expects for every fund (Total Revenues by Fund, \"Total Funding\"), including the fund balance each fund appropriates. An estimate adopted with the budget, not money collected.",
+          "value": {
+            "amount": 1474153974,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 85,
+              "pageLabel": "printed page 77",
+              "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+              "row": "Total Funding",
+              "column": "Adopted 2023"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-sources",
+          "basis": "Budgeted revenue estimate: the Revenue Estimating Conference's General Fund estimate by category (Statement of Revenues, General Fund), including transfers from other funds and the fund balance appropriated (Other Financing Sources). An estimate, not money collected.",
+          "value": {
+            "amount": 887673921,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 88,
+              "pageLabel": "printed page 80",
+              "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+              "row": "Total General Fund",
+              "column": "Adopted 2023"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "positions",
+          "basis": "Positions budgeted in every fund, as the book's personnel schedule counts them (to the hundredth of a full-time equivalent in the 2019 books, in whole positions from 2021).",
+          "value": {
+            "amount": 4297,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 114,
+              "pageLabel": "printed page 106",
+              "table": "Total Detailed Personnel Schedule by Department",
+              "row": "Total",
+              "column": "Adopted 2023"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "general-fund-positions",
+          "basis": "Positions budgeted in the General Fund (Detailed Personnel Schedule by Department - General Fund).",
+          "value": {
+            "amount": 3432,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 112,
+              "pageLabel": "printed page 104",
+              "table": "Detailed Personnel Schedule by Department - General Fund",
+              "row": "Total",
+              "column": "Adopted 2023"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "non_general_fund",
+          "basisKey": "non-general-fund-positions",
+          "basis": "Positions budgeted in funds other than the General Fund (Detailed Personnel Schedule by Department - Non-General Fund).",
+          "value": {
+            "amount": 866,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 113,
+              "pageLabel": "printed page 105",
+              "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+              "row": "Total",
+              "column": "Adopted 2023"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "fy2023-adopted-departments-all-funds",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "operating-budget",
+          "precision": 1,
+          "title": "Total Expenditures by Department",
+          "total": {
+            "amount": 1474153974,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 110,
+              "pageLabel": "printed page 102",
+              "table": "Total Expenditures by Department",
+              "row": "Total Expenditures",
+              "column": "Adopted 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 35500486,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Council",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 155876670,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Mayor",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 105063253,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "CAO",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 17133050,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Law",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 138640752,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Fire",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 10760493,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Safety and Permits",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 208956813,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Police",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 51760727,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Sanitation",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 90104503,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Health",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "juvenile-justice-intervention-center",
+              "name": "Juvenile Justice Intervention Center",
+              "original": "JJIC",
+              "amount": 7670100,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "JJIC",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 164141544,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Finance",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 11003042,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Property Management",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 2889193,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Civil Service",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 64361563,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Public Works",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 16033621,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Parks and Parkways",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 24975860,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Library",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "historic-district-landmarks-commission",
+              "name": "Historic District Landmarks Commission",
+              "original": "Historic District Landmarks Commission",
+              "amount": 847833,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Historic District Landmarks Commission",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "vieux-carre-commission",
+              "name": "Vieux Carre Commission",
+              "original": "Vieux Carre Commission",
+              "amount": 600303,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Vieux Carre Commission",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "city-planning-comm",
+              "name": "City Planning Comm.",
+              "original": "City Planning Comm.",
+              "amount": 2196905,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "City Planning Comm.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 5214759,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "museum-of-art",
+              "name": "Museum of Art",
+              "original": "Museum of Art",
+              "amount": 305851,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Museum of Art",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 82354677,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Miscellaneous",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-the-inspector-general",
+              "name": "Office of the Inspector General",
+              "original": "Office of the Inspector General",
+              "amount": 4120794,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Office of the Inspector General",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "ethics-review-board",
+              "name": "Ethics Review Board",
+              "original": "Ethics Review Board",
+              "amount": 292395,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Ethics Review Board",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-ind-police-mon",
+              "name": "Office of Ind. Police Mon.",
+              "original": "Office of Ind. Police Mon.",
+              "amount": 1169582,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Office of Ind. Police Mon.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 139835582,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Office of Comm. Dev.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "workforce-invst-act",
+              "name": "Workforce Invst. Act",
+              "original": "Workforce Invst. Act",
+              "amount": 17796048,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Workforce Invst. Act",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "economic-dev-fund",
+              "name": "Economic Dev. Fund",
+              "original": "Economic Dev. Fund",
+              "amount": 863878,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Economic Dev. Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "nhood-hsg-imprv-fnd",
+              "name": "N'hood Hsg Imprv. Fnd",
+              "original": "N'hood Hsg Imprv. Fnd",
+              "amount": 2707474,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "N'hood Hsg Imprv. Fnd",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 16704231,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Intergovernmental",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "district-attorney",
+              "name": "District Attorney",
+              "original": "District Attorney",
+              "amount": 9561389,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "District Attorney",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 4163285,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Coroner's Office",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "juvenile-court",
+              "name": "Juvenile Court",
+              "original": "Juvenile Court",
+              "amount": 2916314,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Juvenile Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "first-city-courts",
+              "name": "First City Courts",
+              "original": "First City Courts",
+              "amount": 6000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "First City Courts",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "civil-court",
+              "name": "Civil Court",
+              "original": "Civil Court",
+              "amount": 14400,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Civil Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "municipal-and-traffic-court",
+              "name": "Municipal and Traffic Court",
+              "original": "Municipal and Traffic Court",
+              "amount": 9479223,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 109,
+                "pageLabel": "printed page 101",
+                "table": "Total Expenditures by Department",
+                "row": "Municipal and Traffic Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "criminal-district-court",
+              "name": "Criminal District Court",
+              "original": "Criminal District Court",
+              "amount": 6699398,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 110,
+                "pageLabel": "printed page 102",
+                "table": "Total Expenditures by Department",
+                "row": "Criminal District Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "sheriff",
+              "name": "Sheriff",
+              "original": "Sheriff",
+              "amount": 55749864,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 110,
+                "pageLabel": "printed page 102",
+                "table": "Total Expenditures by Department",
+                "row": "Sheriff",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "clrk-of-crim-dist-crt",
+              "name": "Clrk of Crim. Dist. Crt",
+              "original": "Clrk of Crim. Dist. Crt",
+              "amount": 4881308,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 110,
+                "pageLabel": "printed page 102",
+                "table": "Total Expenditures by Department",
+                "row": "Clrk of Crim. Dist. Crt",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "registrar-of-voters",
+              "name": "Registrar of Voters",
+              "original": "Registrar of Voters",
+              "amount": 436811,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 110,
+                "pageLabel": "printed page 102",
+                "table": "Total Expenditures by Department",
+                "row": "Registrar of Voters",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "judicial-retirement",
+              "name": "Judicial Retirement",
+              "original": "Judicial Retirement",
+              "amount": 364000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 110,
+                "pageLabel": "printed page 102",
+                "table": "Total Expenditures by Department",
+                "row": "Judicial Retirement",
+                "column": "Adopted 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-adopted-funds",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating-budget",
+          "precision": 1,
+          "title": "Total Expenditures by Fund Source",
+          "total": {
+            "amount": 1474153974,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 92,
+              "pageLabel": "printed page 84",
+              "table": "Total Expenditures by Fund Source",
+              "row": "Total Expenditures",
+              "column": "Adopted 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 887673921,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "General Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "wisner-fund",
+              "name": "Wisner Fund",
+              "original": "Wisner Fund",
+              "amount": 759469,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Wisner Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "downtown-development-district",
+              "name": "Downtown Development District",
+              "original": "Downtown Development District",
+              "amount": 11956645,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Downtown Development District",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "housing-and-urban-development",
+              "name": "Housing and Urban Development",
+              "original": "Housing and Urban Development",
+              "amount": 81199478,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Housing and Urban Development",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "self-generated-spc-rev-trust-funds",
+              "name": "Self Generated, Spc Rev,. Trust Funds",
+              "original": "Self Generated, Spc Rev,. Trust Funds",
+              "amount": 111436585,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Self Generated, Spc Rev,. Trust Funds",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 25152000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Library",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "local-law-enforce-grants",
+              "name": "Local Law Enforce. Grants",
+              "original": "Local Law Enforce. Grants",
+              "amount": 396610,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Local Law Enforce. Grants",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 303215815,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Federal Grants",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "state-and-local-foundations-grants",
+              "name": "State and Local Foundations Grants",
+              "original": "State & Local Foundations Grants",
+              "amount": 32459435,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "State & Local Foundations Grants",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "grants-contrib-and-fund-transfers",
+              "name": "Grants, Contrib., and Fund Transfers",
+              "original": "Grants, Contrib., & Fund Transfers",
+              "amount": 16704231,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Grants, Contrib., & Fund Transfers",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "economic-development-fund",
+              "name": "Economic Development Fund",
+              "original": "Economic Development Fund",
+              "amount": 500043,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Economic Development Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "housing-improvement-fund",
+              "name": "Housing Improvement Fund",
+              "original": "Housing Improvement Fund",
+              "amount": 2699742,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 92,
+                "pageLabel": "printed page 84",
+                "table": "Total Expenditures by Fund Source",
+                "row": "Housing Improvement Fund",
+                "column": "Adopted 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-adopted-departments-general-fund",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Total Departmental Expenditures - General Fund",
+          "total": {
+            "amount": 887673921,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 106,
+              "pageLabel": "printed page 98",
+              "table": "Total Departmental Expenditures - General Fund",
+              "row": "Total Expenditures",
+              "column": "Adopted 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 15038486,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Council",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 32073731,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Mayor",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 87190414,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "CAO",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 13947127,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Law",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 127451786,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Fire",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 9117991,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Safety and Permits",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 154895980,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Police",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 51678727,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Sanitation",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 30954590,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Health",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "juvenile-justice-intervention-center",
+              "name": "Juvenile Justice Intervention Center",
+              "original": "JJIC",
+              "amount": 7670100,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "JJIC",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 161846544,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Finance",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 10318621,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Property Management",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 2889193,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Civil Service",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 23752244,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Public Works",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 14065974,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Parks and Parkways",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "historic-district-landmarks-commission",
+              "name": "Historic District Landmarks Commission",
+              "original": "Historic District Landmarks Commission",
+              "amount": 847833,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Historic District Landmarks Commission",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "vieux-carre-commission",
+              "name": "Vieux Carre Commission",
+              "original": "Vieux Carre Commission",
+              "amount": 600303,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Vieux Carre Commission",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "city-planning-comm",
+              "name": "City Planning Comm.",
+              "original": "City Planning Comm.",
+              "amount": 2096682,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "City Planning Comm.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 2618772,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "museum-of-art",
+              "name": "Museum of Art",
+              "original": "Museum of Art",
+              "amount": 305851,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Museum of Art",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 22919374,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Miscellaneous",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-the-inspector-general",
+              "name": "Office of the Inspector General",
+              "original": "Office of the Inspector General",
+              "amount": 4120794,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Office of the Inspector General",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "ethics-review-board",
+              "name": "Ethics Review Board",
+              "original": "Ethics Review Board",
+              "amount": 292395,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Ethics Review Board",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-ind-police-mon",
+              "name": "Office of Ind. Police Mon.",
+              "original": "Office of Ind. Police Mon.",
+              "amount": 1169582,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Office of Ind. Police Mon.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 14500000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Office of Comm. Dev.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "workforce-invst-act",
+              "name": "Workforce Invst. Act",
+              "original": "Workforce Invst. Act",
+              "amount": 750000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Workforce Invst. Act",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "economic-dev-fund",
+              "name": "Economic Dev. Fund",
+              "original": "Economic Dev. Fund",
+              "amount": 363835,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Economic Dev. Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "district-attorney",
+              "name": "District Attorney",
+              "original": "District Attorney",
+              "amount": 9561389,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "District Attorney",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 4088285,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Coroner's Office",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "juvenile-court",
+              "name": "Juvenile Court",
+              "original": "Juvenile Court",
+              "amount": 2916314,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Juvenile Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "first-city-courts",
+              "name": "First City Courts",
+              "original": "First City Courts",
+              "amount": 6000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "First City Courts",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "civil-court",
+              "name": "Civil Court",
+              "original": "Civil Court",
+              "amount": 14400,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Civil Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "municipal-and-traffic-court",
+              "name": "Municipal and Traffic Court",
+              "original": "Municipal and Traffic Court",
+              "amount": 9479223,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Municipal and Traffic Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "criminal-district-court",
+              "name": "Criminal District Court",
+              "original": "Criminal District Court",
+              "amount": 6699398,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Criminal District Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "sheriff",
+              "name": "Sheriff",
+              "original": "Sheriff",
+              "amount": 55749864,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Sheriff",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "clrk-of-crim-dist-crt",
+              "name": "Clrk of Crim. Dist. Crt",
+              "original": "Clrk of Crim. Dist. Crt",
+              "amount": 4881308,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 105,
+                "pageLabel": "printed page 97",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Clrk of Crim. Dist. Crt",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "registrar-of-voters",
+              "name": "Registrar of Voters",
+              "original": "Registrar of Voters",
+              "amount": 436811,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 106,
+                "pageLabel": "printed page 98",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Registrar of Voters",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "judicial-retirement",
+              "name": "Judicial Retirement",
+              "original": "Judicial Retirement",
+              "amount": 364000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 106,
+                "pageLabel": "printed page 98",
+                "table": "Total Departmental Expenditures - General Fund",
+                "row": "Judicial Retirement",
+                "column": "Adopted 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-adopted-departments-non-general-fund",
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "dimension": "department",
+          "basisKey": "non-general-funds",
+          "precision": 1,
+          "title": "Total Departmental Expenditures - Non-General Fund",
+          "total": {
+            "amount": 586480053,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 108,
+              "pageLabel": "printed page 100",
+              "table": "Total Departmental Expenditures - Non-General Fund",
+              "row": "Total Expenditures",
+              "column": "Adopted 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 20462000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Council",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 123423623,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Mayor",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 51706770,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "CAO",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 3185923,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Law",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 11188966,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Fire",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 1642502,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Safety and Permits",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 54060833,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Police",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 82000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Sanitation",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 59149913,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Health",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 2295000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Finance",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 684421,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Property Management",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 40609319,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Public Works",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 1967647,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Parks and Parkways",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 24975860,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Library",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "city-planning-comm",
+              "name": "City Planning Comm.",
+              "original": "City Planning Comm.",
+              "amount": 100223,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "City Planning Comm.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 2595987,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 25980688,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Miscellaneous",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 125335582,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Office of Comm. Dev.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "workforce-invst-act",
+              "name": "Workforce Invst. Act",
+              "original": "Workforce Invst. Act",
+              "amount": 17046048,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Workforce Invst. Act",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "economic-dev-fund",
+              "name": "Economic Dev. Fund",
+              "original": "Economic Dev. Fund",
+              "amount": 500043,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Economic Dev. Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "nhood-hsg-imprv-fnd",
+              "name": "N'hood Hsg Imprv. Fnd",
+              "original": "N'hood Hsg Imprv. Fnd",
+              "amount": 2707474,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "N'hood Hsg Imprv. Fnd",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 16704231,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Intergovernmental",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 75000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 107,
+                "pageLabel": "printed page 99",
+                "table": "Total Departmental Expenditures - Non-General Fund",
+                "row": "Coroner's Office",
+                "column": "Adopted 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-adopted-revenue-all-funds",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating-budget-sources",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Total Revenues by Fund)",
+          "total": {
+            "amount": 1474153974,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 85,
+              "pageLabel": "printed page 77",
+              "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+              "row": "Total Funding",
+              "column": "Adopted 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 887673921,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "General Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "housing-and-urban-development",
+              "name": "Housing and Urban Development",
+              "original": "Housing and Urban Development",
+              "amount": 81199478,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Housing and Urban Development",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "wisner-fund",
+              "name": "Wisner Fund",
+              "original": "Wisner Fund",
+              "amount": 759469,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Wisner Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 25152000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Library",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "local-law-enforce-grants",
+              "name": "Local Law Enforce. Grants",
+              "original": "Local Law Enforce. Grants",
+              "amount": 396610,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Local Law Enforce. Grants",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 303215815,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Federal Grants",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "state-and-local-foundations-grants",
+              "name": "State and Local Foundations Grants",
+              "original": "State & Local Foundations Grants",
+              "amount": 32459435,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "State & Local Foundations Grants",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "grants-contrib-and-fund-transfers",
+              "name": "Grants, Contrib., and Fund Transfers",
+              "original": "Grants, Contrib., & Fund Transfers",
+              "amount": 16704231,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Grants, Contrib., & Fund Transfers",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "special-revenue-funds",
+              "name": "Special Revenue Funds",
+              "original": "Special Revenue Funds",
+              "amount": 111436585,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Special Revenue Funds",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "downtown-development-district",
+              "name": "Downtown Development District",
+              "original": "Downtown Development District",
+              "amount": 11956645,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Downtown Development District",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "economic-development-fund",
+              "name": "Economic Development Fund",
+              "original": "Economic Development Fund",
+              "amount": 500043,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Economic Development Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "housing-trust-fund",
+              "name": "Housing Trust Fund",
+              "original": "Housing Trust Fund",
+              "amount": 2699742,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 85,
+                "pageLabel": "printed page 77",
+                "table": "Budgeted revenue estimate (Total Revenues by Fund)",
+                "row": "Housing Trust Fund",
+                "column": "Adopted 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-adopted-revenue-general-fund",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-sources",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+          "total": {
+            "amount": 887673921,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 88,
+              "pageLabel": "printed page 80",
+              "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+              "row": "Total General Fund",
+              "column": "Adopted 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Total Taxes",
+              "amount": 493563004,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 86,
+                "pageLabel": "printed page 78",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Taxes",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Total Licenses & Permits",
+              "amount": 68233777,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 87,
+                "pageLabel": "printed page 79",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Licenses & Permits",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "intergovernmental-revenue",
+              "name": "Intergovernmental Revenue",
+              "original": "Total Intergovermental Revenue",
+              "amount": 32967310,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 87,
+                "pageLabel": "printed page 79",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Intergovermental Revenue",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "service-charges",
+              "name": "Service Charges",
+              "original": "Total Services Charges",
+              "amount": 86926187,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 87,
+                "pageLabel": "printed page 79",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Services Charges",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Total Fines & Forfeits",
+              "amount": 29890940,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 88,
+                "pageLabel": "printed page 80",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Fines & Forfeits",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "miscellaneous-revenue",
+              "name": "Miscellaneous Revenue",
+              "original": "Total Misc. Revenue",
+              "amount": 10781562,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 88,
+                "pageLabel": "printed page 80",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Misc. Revenue",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Total Other Financing",
+              "amount": 165311141,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 88,
+                "pageLabel": "printed page 80",
+                "table": "Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)",
+                "row": "Total Other Financing",
+                "column": "Adopted 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-adopted-positions-all-funds",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "positions",
+          "precision": 0.01,
+          "title": "Total Detailed Personnel Schedule by Department",
+          "total": {
+            "amount": 4297,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 114,
+              "pageLabel": "printed page 106",
+              "table": "Total Detailed Personnel Schedule by Department",
+              "row": "Total",
+              "column": "Adopted 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 69,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Council",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 247,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Mayor",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 123,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "CAO",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 63,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Law",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 598,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Fire",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 106,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Safety and Permits",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 1199,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Police",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 60,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Sanitation",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 312,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Health",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "juvenile-justice-intervention-center",
+              "name": "Juvenile Justice Intervention Center",
+              "original": "JJIC",
+              "amount": 61,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "JJIC",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 119,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Finance",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 74,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Property Management",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 21,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Civil Service",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 150,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Public Works",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 132,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Parks and Parkways",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 201,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Library",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "historic-district-landmarks-commission",
+              "name": "Historic District Landmarks Commission",
+              "original": "Historic District Landmarks Commission",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Historic District Landmarks Commission",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "vieux-carre-commission",
+              "name": "Vieux Carre Commission",
+              "original": "Vieux Carre Commission",
+              "amount": 6,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Vieux Carre Commission",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "city-planning-comm",
+              "name": "City Planning Comm.",
+              "original": "City Planning Comm.",
+              "amount": 21,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "City Planning Comm.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 32,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 336,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Miscellaneous",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-the-inspector-general",
+              "name": "Office of the Inspector General",
+              "original": "Office of the Inspector General",
+              "amount": 13,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Office of the Inspector General",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "ethics-review-board",
+              "name": "Ethics Review Board",
+              "original": "Ethics Review Board",
+              "amount": 2,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Ethics Review Board",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-ind-police-mon",
+              "name": "Office of Ind. Police Mon.",
+              "original": "Office of Ind. Police Mon.",
+              "amount": 6,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Office of Ind. Police Mon.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 83,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Office of Comm. Dev.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "workforce-invst-act",
+              "name": "Workforce Invst. Act",
+              "original": "Workforce Invst. Act",
+              "amount": 5,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Workforce Invst. Act",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "economic-dev-fund",
+              "name": "Economic Dev. Fund",
+              "original": "Economic Dev. Fund",
+              "amount": 3,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Economic Dev. Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "nhood-hsg-imprv-fnd",
+              "name": "N'hood Hsg Imprv. Fnd",
+              "original": "N'hood Hsg Imprv. Fnd",
+              "amount": 3,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "N'hood Hsg Imprv. Fnd",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 26,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Coroner's Office",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "juvenile-court",
+              "name": "Juvenile Court",
+              "original": "Juvenile Court",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Juvenile Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "municipal-and-traffic-court",
+              "name": "Municipal and Traffic Court",
+              "original": "Municipal and Traffic Court",
+              "amount": 111,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Municipal and Traffic Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "clrk-of-crim-dist-crt",
+              "name": "Clrk of Crim. Dist. Crt",
+              "original": "Clrk of Crim. Dist. Crt",
+              "amount": 77,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 114,
+                "pageLabel": "printed page 106",
+                "table": "Total Detailed Personnel Schedule by Department",
+                "row": "Clrk of Crim. Dist. Crt",
+                "column": "Adopted 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-adopted-positions-general-fund",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-positions",
+          "precision": 0.01,
+          "title": "Detailed Personnel Schedule by Department - General Fund",
+          "total": {
+            "amount": 3432,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 112,
+              "pageLabel": "printed page 104",
+              "table": "Detailed Personnel Schedule by Department - General Fund",
+              "row": "Total",
+              "column": "Adopted 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 69,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Council",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 122,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Mayor",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 118,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "CAO",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 52,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Law",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 537,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Fire",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 83,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Safety and Permits",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 1199,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Police",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 60,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Sanitation",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 142,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Health",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "juvenile-justice-intervention-center",
+              "name": "Juvenile Justice Intervention Center",
+              "original": "JJIC",
+              "amount": 61,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "JJIC",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 119,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Finance",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "property-management",
+              "name": "Property Management",
+              "original": "Property Management",
+              "amount": 74,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Property Management",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 21,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Civil Service",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 130,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Public Works",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 115,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Parks and Parkways",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "historic-district-landmarks-commission",
+              "name": "Historic District Landmarks Commission",
+              "original": "Historic District Landmarks Commission",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Historic District Landmarks Commission",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "vieux-carre-commission",
+              "name": "Vieux Carre Commission",
+              "original": "Vieux Carre Commission",
+              "amount": 6,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Vieux Carre Commission",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "city-planning-comm",
+              "name": "City Planning Comm.",
+              "original": "City Planning Comm.",
+              "amount": 21,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "City Planning Comm.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 200,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Miscellaneous",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-the-inspector-general",
+              "name": "Office of the Inspector General",
+              "original": "Office of the Inspector General",
+              "amount": 13,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Office of the Inspector General",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "ethics-review-board",
+              "name": "Ethics Review Board",
+              "original": "Ethics Review Board",
+              "amount": 2,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Ethics Review Board",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-ind-police-mon",
+              "name": "Office of Ind. Police Mon.",
+              "original": "Office of Ind. Police Mon.",
+              "amount": 6,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Office of Ind. Police Mon.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "economic-dev-fund",
+              "name": "Economic Dev. Fund",
+              "original": "Economic Dev. Fund",
+              "amount": 1,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Economic Dev. Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "coroners-office",
+              "name": "Coroner's Office",
+              "original": "Coroner's Office",
+              "amount": 26,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Coroner's Office",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "juvenile-court",
+              "name": "Juvenile Court",
+              "original": "Juvenile Court",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Juvenile Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "municipal-and-traffic-court",
+              "name": "Municipal and Traffic Court",
+              "original": "Municipal and Traffic Court",
+              "amount": 111,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Municipal and Traffic Court",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "clrk-of-crim-dist-crt",
+              "name": "Clrk of Crim. Dist. Crt",
+              "original": "Clrk of Crim. Dist. Crt",
+              "amount": 77,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 112,
+                "pageLabel": "printed page 104",
+                "table": "Detailed Personnel Schedule by Department - General Fund",
+                "row": "Clrk of Crim. Dist. Crt",
+                "column": "Adopted 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-adopted-positions-non-general-fund",
+          "measure": "positions",
+          "scope": "non_general_fund",
+          "dimension": "department",
+          "basisKey": "non-general-fund-positions",
+          "precision": 0.01,
+          "title": "Detailed Personnel Schedule by Department - Non-General Fund",
+          "total": {
+            "amount": 866,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 113,
+              "pageLabel": "printed page 105",
+              "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+              "row": "Total",
+              "column": "Adopted 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 125,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Mayor",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "chief-administrative-office",
+              "name": "Chief Administrative Office",
+              "original": "CAO",
+              "amount": 5,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "CAO",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 11,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Law",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 61,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Fire",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "safety-and-permits",
+              "name": "Safety and Permits",
+              "original": "Safety and Permits",
+              "amount": 23,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Safety and Permits",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 171,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Health",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 20,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Public Works",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "parks-and-parkways",
+              "name": "Parks and Parkways",
+              "original": "Parks and Parkways",
+              "amount": 17,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Parks and Parkways",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 201,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Library",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "mosquito-control-bd",
+              "name": "Mosquito Control Bd.",
+              "original": "Mosquito Control Bd.",
+              "amount": 3,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Mosquito Control Bd.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 136,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Miscellaneous",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "office-of-comm-dev",
+              "name": "Office of Comm. Dev.",
+              "original": "Office of Comm. Dev.",
+              "amount": 83,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Office of Comm. Dev.",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "workforce-invst-act",
+              "name": "Workforce Invst. Act",
+              "original": "Workforce Invst. Act",
+              "amount": 5,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Workforce Invst. Act",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "economic-dev-fund",
+              "name": "Economic Dev. Fund",
+              "original": "Economic Dev. Fund",
+              "amount": 2,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "Economic Dev. Fund",
+                "column": "Adopted 2023"
+              }
+            },
+            {
+              "key": "nhood-hsg-imprv-fnd",
+              "name": "N'hood Hsg Imprv. Fnd",
+              "original": "N'hood Hsg Imprv. Fnd",
+              "amount": 3,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 113,
+                "pageLabel": "printed page 105",
+                "table": "Detailed Personnel Schedule by Department - Non-General Fund",
+                "row": "N'hood Hsg Imprv. Fnd",
+                "column": "Adopted 2023"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Figures are the book's \"Adopted 2023\" column; the same tables print the Mayor's proposal in a \"Proposed 2023\" column, which is not read here (the proposal is read from the proposed book where one is posted)."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-proposed-fy2023-proposed-funds",
+      "description": "fy2023-proposed: the 12 lines of \"Total Expenditures by Fund Source\" add up to its stated total of 1,474,153,974 (within the book's rounding, 6.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-fy2023-proposed-funds",
+      "description": "fy2023-proposed: the total of \"Total Expenditures by Fund Source\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-fy2023-proposed-departments-general-fund",
+      "description": "fy2023-proposed: the 36 lines of \"Total Departmental Expenditures - General Fund\" add up to its stated total of 736,470,921 (within the book's rounding, 18.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-fy2023-proposed-departments-general-fund",
+      "description": "fy2023-proposed: the total of \"Total Departmental Expenditures - General Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-fy2023-proposed-revenue-all-funds",
+      "description": "fy2023-proposed: the 12 lines of \"Budgeted revenue estimate (Total Revenues by Fund)\" add up to its stated total of 1,474,153,974 (within the book's rounding, 6.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-fy2023-proposed-revenue-all-funds",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (Total Revenues by Fund)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-fy2023-proposed-revenue-general-fund",
+      "description": "fy2023-proposed: the 7 lines of \"Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)\" add up to its stated total of 736,470,921 (within the book's rounding, 4)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-fy2023-proposed-revenue-general-fund",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-proposed-spending",
+      "description": "fy2023-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-proposed-revenue",
+      "description": "fy2023-proposed: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-proposed",
+      "description": "fy2023-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-proposed",
+      "description": "fy2023-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-fy2023-adopted-departments-all-funds",
+      "description": "fy2023-adopted: the 41 lines of \"Total Expenditures by Department\" add up to its stated total of 1,474,153,974 (within the book's rounding, 21)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-fy2023-adopted-departments-all-funds",
+      "description": "fy2023-adopted: the total of \"Total Expenditures by Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-fy2023-adopted-funds",
+      "description": "fy2023-adopted: the 12 lines of \"Total Expenditures by Fund Source\" add up to its stated total of 1,474,153,974 (within the book's rounding, 6.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-fy2023-adopted-funds",
+      "description": "fy2023-adopted: the total of \"Total Expenditures by Fund Source\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-fy2023-adopted-departments-general-fund",
+      "description": "fy2023-adopted: the 38 lines of \"Total Departmental Expenditures - General Fund\" add up to its stated total of 887,673,921 (within the book's rounding, 19.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-fy2023-adopted-departments-general-fund",
+      "description": "fy2023-adopted: the total of \"Total Departmental Expenditures - General Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-fy2023-adopted-departments-non-general-fund",
+      "description": "fy2023-adopted: the 23 lines of \"Total Departmental Expenditures - Non-General Fund\" add up to its stated total of 586,480,053 (within the book's rounding, 12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-fy2023-adopted-departments-non-general-fund",
+      "description": "fy2023-adopted: the total of \"Total Departmental Expenditures - Non-General Fund\" equals the snapshot's spending non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-fy2023-adopted-revenue-all-funds",
+      "description": "fy2023-adopted: the 12 lines of \"Budgeted revenue estimate (Total Revenues by Fund)\" add up to its stated total of 1,474,153,974 (within the book's rounding, 6.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-fy2023-adopted-revenue-all-funds",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (Total Revenues by Fund)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-fy2023-adopted-revenue-general-fund",
+      "description": "fy2023-adopted: the 7 lines of \"Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)\" add up to its stated total of 887,673,921 (within the book's rounding, 4)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-fy2023-adopted-revenue-general-fund",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (Statement of Revenues, General Fund: category totals)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-fy2023-adopted-positions-all-funds",
+      "description": "fy2023-adopted: the 32 lines of \"Total Detailed Personnel Schedule by Department\" add up to its stated total of 4,297 (within the book's rounding, 0.17)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-fy2023-adopted-positions-all-funds",
+      "description": "fy2023-adopted: the total of \"Total Detailed Personnel Schedule by Department\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-fy2023-adopted-positions-general-fund",
+      "description": "fy2023-adopted: the 28 lines of \"Detailed Personnel Schedule by Department - General Fund\" add up to its stated total of 3,432 (within the book's rounding, 0.15)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-fy2023-adopted-positions-general-fund",
+      "description": "fy2023-adopted: the total of \"Detailed Personnel Schedule by Department - General Fund\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-fy2023-adopted-positions-non-general-fund",
+      "description": "fy2023-adopted: the 15 lines of \"Detailed Personnel Schedule by Department - Non-General Fund\" add up to its stated total of 866 (within the book's rounding, 0.08)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-fy2023-adopted-positions-non-general-fund",
+      "description": "fy2023-adopted: the total of \"Detailed Personnel Schedule by Department - Non-General Fund\" equals the snapshot's positions non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-spending",
+      "description": "fy2023-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2023-adopted-spending",
+      "description": "fy2023-adopted: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-revenue",
+      "description": "fy2023-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-positions",
+      "description": "fy2023-adopted: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2023-adopted-positions",
+      "description": "fy2023-adopted: general fund plus other funds equals all funds (positions)",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-adopted",
+      "description": "fy2023-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-adopted",
+      "description": "fy2023-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": []
+}

@@ -83,6 +83,7 @@ import { INDIANAPOLIS } from "../indianapolis/1836000.ts";
 import { ALBUQUERQUE } from "../albuquerque/3502000.ts";
 import { DES_MOINES } from "../desmoines/1921000.ts";
 import { CHARLESTON_SC } from "../charlestonsc/4513330.ts";
+import { NEW_ORLEANS } from "../neworleans/2255000.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -167,4 +168,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   ALBUQUERQUE,
   DES_MOINES,
   CHARLESTON_SC,
+  NEW_ORLEANS,
 ];
