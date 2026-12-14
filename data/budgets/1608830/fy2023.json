@@ -1,0 +1,1332 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1608830",
+  "placeName": "Boise",
+  "cycle": "fy2023",
+  "cycleLabel": "Fiscal year 2023 (October 1, 2022 to September 30, 2023)",
+  "fiscalYearStartMonth": 10,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2023-adopted",
+      "title": "City of Boise, Idaho, FY 2023 Adopted Budget (year ending September 30, 2023)",
+      "publisher": "City of Boise, Idaho (Finance Department, Budget Office)",
+      "url": "https://www.cityofboise.org/media/15915/web-version-fy-2023-adopted-budget.pdf",
+      "format": "pdf",
+      "sha256": "83fa05a464206a375285358c7f163d14895233aa8c7973b08b4539f1894dc456",
+      "bytes": 10946289,
+      "retrieved": "2026-12-14",
+      "pages": 222,
+      "sourceId": "budgets-1608830-fy2023-adopted"
+    },
+    {
+      "id": "news-2022-06-17",
+      "title": "Mayor McLean Presents Proposed 2023 Budget (City of Boise news release, June 17, 2022)",
+      "publisher": "City of Boise, Idaho (Mayor's Office)",
+      "url": "https://www.cityofboise.org/news/mayor/2022/june/mayor-mclean-presents-proposed-2023-budget/",
+      "format": "html",
+      "sha256": "1796ed0014773482d54213f38a78e5583eac9e64b9148ae8e50919a60a476542",
+      "bytes": 15464,
+      "retrieved": "2026-12-14",
+      "pages": null,
+      "sourceId": "budgets-1608830-news-2022-06-17"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2022-06-17",
+      "label": "Mayor presents the proposed FY 2023 budget",
+      "status": "held",
+      "receipt": {
+        "doc": "news-2022-06-17",
+        "page": null,
+        "pageLabel": "news release of June 17, 2022",
+        "table": "News release",
+        "row": null,
+        "column": null,
+        "quote": "Mayor McLean Presents Proposed 2023 Budget June 17, 2022"
+      }
+    },
+    {
+      "kind": "hearing",
+      "date": "2022-07-19",
+      "label": "City Council public hearing on the budget's fee changes",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2023-adopted",
+        "page": 114,
+        "pageLabel": "printed page 112",
+        "table": "Fee Changes",
+        "row": null,
+        "column": null,
+        "quote": "The FY 2023 public hearing for proposed fee changes was held on July 19, 2022 in City Council chambers"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2023-proposed",
+      "fiscalYear": 2023,
+      "stage": "proposed",
+      "stageLabel": "Mayor's Proposed Budget",
+      "role": "budget_year",
+      "columnLabel": "The proposed FY 2023 budget for the General Fund",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "boise-general-fund-announced",
+          "basis": "The General Fund total of the Mayor's proposed budget as the Mayor's Office news release states it; the release does not break it down",
+          "value": {
+            "amount": 306028033,
+            "receipt": {
+              "doc": "news-2022-06-17",
+              "page": null,
+              "pageLabel": "news release of June 17, 2022",
+              "table": "News release: Mayor McLean Presents Proposed 2023 Budget",
+              "row": "General Fund",
+              "column": "The proposed FY 2023 budget for the General Fund"
+            }
+          }
+        }
+      ],
+      "tables": [],
+      "notes": [
+        "The Mayor's proposed FY 2023 budget book is not on the City's site; its General Fund total is recorded as the Mayor's Office news release of June 17, 2022 states it. The release gives no all-funds total and no breakdown.",
+        "The proposed General Fund total equals the adopted General Fund total in the FY 2023 Adopted Budget book; neither document says whether the Council changed items within it."
+      ]
+    },
+    {
+      "id": "fy2023-adopted",
+      "fiscalYear": 2023,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget",
+      "role": "budget_year",
+      "columnLabel": "FY 2023 Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "boise-all-funds-expenditures",
+          "basis": "Expenditures All Funds in the Four Year Summary of Revenues and Expenditures - Funds by Type: the budget of every fund (the General Fund and Capital Funds; the Airport, Geothermal, Municipal Irrigation, Solid Waste and Water Renewal enterprise funds; debt service, fleet services, health insurance, risk management, heritage, housing and trust funds), without the Budget Appropriation Contingency, which the book lists separately. Internal charges and transfers between funds are counted in the paying and the receiving fund",
+          "value": {
+            "amount": 862367206,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 50,
+              "pageLabel": "printed page 48",
+              "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+              "row": "Expenditures All Funds",
+              "column": "FY 2023 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "boise-general-fund-expenditures",
+          "basis": "General Fund total expenditures, as the General Fund Four Year Summary prints them by department and by category (the Intergovernmental line holds citywide items and transfers, and is negative in some years)",
+          "value": {
+            "amount": 306028033,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 53,
+              "pageLabel": "printed page 51",
+              "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+              "row": "Total Expenditures",
+              "column": "FY 2023 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "boise-all-funds-revenues",
+          "basis": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues All Funds): each fund's revenue for the year, including internal charges and transfers from other funds, and the General Fund's carryforward of fund balance where the General Fund budgets one; without the Budget Appropriation Contingency. An estimate, not actual collections",
+          "value": {
+            "amount": 615359516,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 49,
+              "pageLabel": "printed page 47",
+              "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+              "row": "Revenues All Funds",
+              "column": "FY 2023 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "boise-general-fund-revenues",
+          "basis": "Budgeted revenue estimate (General Fund Four Year Summary: Revenue by Category): the General Fund's revenue by category, including internal charges to other funds and the carryforward of fund balance (Carryforward/Fund Balance) the book counts in total revenue. An estimate, not actual collections",
+          "value": {
+            "amount": 306028033,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 52,
+              "pageLabel": "printed page 50",
+              "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+              "row": "Total Revenue",
+              "column": "FY 2023 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "boise-authorized-staffing",
+          "basis": "Full-time equivalent positions in the Authorized Staffing Levels section's Summary Totals by Fund: the budget year's adopted FTE total, the approved positions at the start of the fiscal year",
+          "value": {
+            "amount": 1500.02,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 155,
+              "pageLabel": "printed page 153",
+              "table": "Authorized Staffing Levels: Summary Totals by Fund",
+              "row": "General Fund",
+              "column": "FY 2023 Adopted FTE Total"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "boise-authorized-staffing",
+          "basis": "Full-time equivalent positions in the Authorized Staffing Levels section's Summary Totals by Fund: the budget year's adopted FTE total, the approved positions at the start of the fiscal year",
+          "value": {
+            "amount": 1984.99,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 155,
+              "pageLabel": "printed page 153",
+              "table": "Authorized Staffing Levels: Summary Totals by Fund",
+              "row": "Total All Funds",
+              "column": "FY 2023 Adopted FTE Total"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "boise-all-funds-expenditures",
+          "precision": 1,
+          "title": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+          "total": {
+            "amount": 862367206,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 50,
+              "pageLabel": "printed page 48",
+              "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+              "row": "Expenditures All Funds",
+              "column": "FY 2023 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 306028033,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "General Fund",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "capital-funds",
+              "name": "Capital Funds",
+              "original": "Capital Funds",
+              "amount": 105660280,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Capital Funds",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "airport",
+              "name": "Airport",
+              "original": "Airport",
+              "amount": 169488572,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Airport",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "geothermal",
+              "name": "Geothermal",
+              "original": "Geothermal",
+              "amount": 885453,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Geothermal",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "municipal-irrigation",
+              "name": "Municipal Irrigation",
+              "original": "Municipal Irrigation",
+              "amount": 45983,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Municipal Irrigation",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "solid-waste",
+              "name": "Solid Waste",
+              "original": "Solid Waste",
+              "amount": 39383756,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Solid Waste",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "water-renewal",
+              "name": "Water Renewal",
+              "original": "Water Renewal",
+              "amount": 155340859,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Water Renewal",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 2384274,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Debt Service",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "fleet-services",
+              "name": "Fleet Services",
+              "original": "Fleet Services",
+              "amount": 4102928,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Fleet Services",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "health-insurance",
+              "name": "Health Insurance",
+              "original": "Health Insurance",
+              "amount": 24012760,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Health Insurance",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "heritage",
+              "name": "Heritage",
+              "original": "Heritage",
+              "amount": 1190710,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Heritage",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "housing-hud-funds",
+              "name": "Housing - HUD Funds",
+              "original": "Housing - HUD Funds",
+              "amount": 3962659,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Housing - HUD Funds",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "housing-projects-and-special-activities",
+              "name": "Housing - Projects and Special Activities",
+              "original": "Housing - Projects and Special Activities",
+              "amount": 41016214,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Housing - Projects and Special Activities",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "housing-property-management",
+              "name": "Housing - Property Management",
+              "original": "Housing - Property Management",
+              "amount": 2353696,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Housing - Property Management",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "lm-cunningham",
+              "name": "LM Cunningham",
+              "original": "LM Cunningham",
+              "amount": 157150,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "LM Cunningham",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "risk-management",
+              "name": "Risk Management",
+              "original": "Risk Management",
+              "amount": 6353879,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Risk Management",
+                "column": "FY 2023 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-spending-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "boise-general-fund-expenditures",
+          "precision": 1,
+          "title": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+          "total": {
+            "amount": 306028033,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 53,
+              "pageLabel": "printed page 51",
+              "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+              "row": "Total Expenditures",
+              "column": "FY 2023 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "arts-and-history",
+              "name": "Arts and History",
+              "original": "Arts & History",
+              "amount": 2911581,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Arts & History",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 518942,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "City Council",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "city-council-internal-audit",
+              "name": "City Council - Internal Audit",
+              "original": "City Council - Internal Audit",
+              "amount": 420471,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "City Council - Internal Audit",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "contractual-services",
+              "name": "Contractual Services",
+              "original": "Contractual Services*",
+              "amount": 10939749,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Contractual Services*",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "finance-and-administration",
+              "name": "Finance and Administration",
+              "original": "Finance and Administration",
+              "amount": 12111064,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Finance and Administration",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 67934292,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Fire",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 5671965,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Human Resources",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 15894410,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Information Technology",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 3641983,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Intergovernmental",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 8240442,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Legal",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 15245345,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Library",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Mayor’s Office",
+              "amount": 4652284,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Mayor’s Office",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "mayor-comm-engagement",
+              "name": "Mayor - Comm. Engagement",
+              "original": "Mayor - Comm. Engagement",
+              "amount": 3124119,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Mayor - Comm. Engagement",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 42773508,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Parks and Recreation",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "planning-and-development",
+              "name": "Planning and Development",
+              "original": "Planning and Development",
+              "amount": 16966110,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Planning and Development",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 84487908,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Police",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "police-accountability",
+              "name": "Police Accountability",
+              "original": "Police Accountability",
+              "amount": 323503,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Police Accountability",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 10170357,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 53,
+                "pageLabel": "printed page 51",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department",
+                "row": "Public Works",
+                "column": "FY 2023 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-spending-by-category",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "boise-general-fund-expenditures",
+          "precision": 1,
+          "title": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category",
+          "total": {
+            "amount": 306028033,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 52,
+              "pageLabel": "printed page 50",
+              "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category",
+              "row": "Total Expenditures",
+              "column": "FY 2023 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "personnel",
+              "name": "Personnel",
+              "original": "Personnel",
+              "amount": 194068719,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category",
+                "row": "Personnel",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "maintenance-and-operations",
+              "name": "Maintenance and Operations",
+              "original": "Maintenance & Operations",
+              "amount": 110974984,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category",
+                "row": "Maintenance & Operations",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "capital-equipment",
+              "name": "Capital/Equipment",
+              "original": "Capital/Equipment",
+              "amount": 984330,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category",
+                "row": "Capital/Equipment",
+                "column": "FY 2023 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-fund",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "boise-all-funds-revenues",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+          "total": {
+            "amount": 615359516,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 49,
+              "pageLabel": "printed page 47",
+              "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+              "row": "Revenues All Funds",
+              "column": "FY 2023 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 306028033,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "General Fund",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "capital-funds",
+              "name": "Capital Funds",
+              "original": "Capital Funds",
+              "amount": 50237964,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Capital Funds",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "airport",
+              "name": "Airport",
+              "original": "Airport",
+              "amount": 47076630,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Airport",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "geothermal",
+              "name": "Geothermal",
+              "original": "Geothermal",
+              "amount": 752527,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Geothermal",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "municipal-irrigation",
+              "name": "Municipal Irrigation",
+              "original": "Municipal Irrigation",
+              "amount": 54556,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Municipal Irrigation",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "solid-waste",
+              "name": "Solid Waste",
+              "original": "Solid Waste",
+              "amount": 39942988,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Solid Waste",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "water-renewal",
+              "name": "Water Renewal",
+              "original": "Water Renewal",
+              "amount": 80361624,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Water Renewal",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 2455243,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Debt Service",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 42000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Economic Development",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "fleet-services",
+              "name": "Fleet Services",
+              "original": "Fleet Services",
+              "amount": 4075520,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Fleet Services",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "health-insurance",
+              "name": "Health Insurance",
+              "original": "Health Insurance",
+              "amount": 23981760,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Health Insurance",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "heritage",
+              "name": "Heritage",
+              "original": "Heritage",
+              "amount": 736980,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Heritage",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "housing-hud-funds",
+              "name": "Housing - HUD Funds",
+              "original": "Housing - HUD Funds",
+              "amount": 3013430,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Housing - HUD Funds",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "housing-projects-and-special-activities",
+              "name": "Housing - Projects and Special Activities",
+              "original": "Housing - Projects and Special Activities",
+              "amount": 48450000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Housing - Projects and Special Activities",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "housing-property-management",
+              "name": "Housing - Property Management",
+              "original": "Housing - Property Management",
+              "amount": 1790500,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Housing - Property Management",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "lm-cunningham",
+              "name": "LM Cunningham",
+              "original": "LM Cunningham",
+              "amount": 23000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "LM Cunningham",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "risk-management",
+              "name": "Risk Management",
+              "original": "Risk Management",
+              "amount": 6336761,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Risk Management",
+                "column": "FY 2023 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-category",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "boise-general-fund-revenues",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+          "total": {
+            "amount": 306028033,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 52,
+              "pageLabel": "printed page 50",
+              "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+              "row": "Total Revenue",
+              "column": "FY 2023 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "carryforward-fund-balance",
+              "name": "Carryforward/Fund Balance",
+              "original": "Carryforward/Fund Balance",
+              "amount": 14488785,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Carryforward/Fund Balance",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "departmental-revenue",
+              "name": "Departmental Revenue",
+              "original": "Departmental Revenue",
+              "amount": 32476071,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Departmental Revenue",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "development-fees",
+              "name": "Development Fees",
+              "original": "Development Fees",
+              "amount": 14765947,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Development Fees",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 2435911,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Fines and Forfeitures",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 5185552,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Franchise Fees",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "internal-charges",
+              "name": "Internal Charges",
+              "original": "Internal Charges",
+              "amount": 12190577,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Internal Charges",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "liquor-tax",
+              "name": "Liquor Tax",
+              "original": "Liquor Tax",
+              "amount": 4889477,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Liquor Tax",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "other-revenue",
+              "name": "Other Revenue",
+              "original": "Other Revenue",
+              "amount": 20228180,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Other Revenue",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "property-tax",
+              "name": "Property Tax",
+              "original": "Property Tax",
+              "amount": 175408533,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Property Tax",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "sales-tax",
+              "name": "Sales Tax",
+              "original": "Sales Tax",
+              "amount": 23959000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Sales Tax",
+                "column": "FY 2023 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "From the City of Boise's FY 2023 Adopted Budget book (the edition named on its pages and in the City's Budget Library); figures are the book's \"FY 2023 Adopted\" column.",
+        "Boise prints its all-funds budget by fund only; there is no all-funds table by department."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "stage-fy2023-proposed",
+      "description": "fy2023-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-proposed",
+      "description": "fy2023-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-spending-by-fund",
+      "description": "fy2023-adopted: the 16 lines of \"Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures\" add up to its stated total of 862,367,206 (within the book's rounding, 8.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-by-fund",
+      "description": "fy2023-adopted: the total of \"Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-fund-spending-by-department",
+      "description": "fy2023-adopted: the 18 lines of \"General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department\" add up to its stated total of 306,028,033 (within the book's rounding, 9.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-fund-spending-by-department",
+      "description": "fy2023-adopted: the total of \"General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-fund-spending-by-category",
+      "description": "fy2023-adopted: the 3 lines of \"General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category\" add up to its stated total of 306,028,033 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-fund-spending-by-category",
+      "description": "fy2023-adopted: the total of \"General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-revenue-by-fund",
+      "description": "fy2023-adopted: the 17 lines of \"Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)\" add up to its stated total of 615,359,516 (within the book's rounding, 9)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-revenue-by-fund",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-fund-revenue-by-category",
+      "description": "fy2023-adopted: the 10 lines of \"Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)\" add up to its stated total of 306,028,033 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-fund-revenue-by-category",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-spending",
+      "description": "fy2023-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-revenue",
+      "description": "fy2023-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-positions",
+      "description": "fy2023-adopted: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-adopted",
+      "description": "fy2023-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-adopted",
+      "description": "fy2023-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "60c31d93359d0318692a1e095c0922c24a722940f70718ea8e330995a7b52b71"
+    }
+  ],
+  "notes": [
+    "No document read dates the City Council's adoption of the budget: the adopted books do not print the budget ordinance or its date, and the Council's agenda system (boisecityid.iqm2.com) could not be read (its robots.txt answered HTTP 429).",
+    "The City Council's July public hearing is recorded from the adopted book's Fee Changes section, which dates the hearing on the year's fee changes; the City's Budget Process page says the Council holds its public hearings on the budget and on new and increased fees in July to September."
+  ]
+}

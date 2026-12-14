@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1608830",
+  "placeName": "Boise",
+  "cycle": "fy2026",
+  "cycleLabel": "Fiscal year 2026 (October 1, 2025 to September 30, 2026)",
+  "fiscalYearStartMonth": 10,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2026-adopted",
+      "title": "City of Boise, Idaho, FY 2026 Adopted Budget (year ending September 30, 2026)",
+      "publisher": "City of Boise, Idaho (Finance Department, Budget Office)",
+      "url": "https://www.cityofboise.org/media/20517/adopted-budget-2026.pdf",
+      "format": "pdf",
+      "sha256": "a0ca611f888d9b616675b9f59d7f63373f36a22d383ff4cc28edc13852aa2327",
+      "bytes": 10804147,
+      "retrieved": "2026-12-14",
+      "pages": 202,
+      "sourceId": "budgets-1608830-fy2026-adopted"
+    }
+  ],
+  "events": [
+    {
+      "kind": "hearing",
+      "date": "2025-07-15",
+      "label": "City Council public hearing on the budget's fee changes",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-adopted",
+        "page": 152,
+        "pageLabel": "printed page 150",
+        "table": "Fee Changes",
+        "row": null,
+        "column": null,
+        "quote": "the public hearing for FY 2026 prospective fee changes was held on July 15, 2025, in City Council chambers"
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2025-10-01",
+      "label": "Fiscal year 2026 begins",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-adopted",
+        "page": 26,
+        "pageLabel": "printed page 24",
+        "table": "Budget Process",
+        "row": null,
+        "column": null,
+        "quote": "The city’s fiscal year runs from October 1 through"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2026-adopted",
+      "fiscalYear": 2026,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget",
+      "role": "budget_year",
+      "columnLabel": "FY 2026 Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "boise-all-funds-expenditures",
+          "basis": "Expenditures All Funds in the Four Year Summary of Revenues and Expenditures - Funds by Type: the budget of every fund (the General Fund and Capital Funds; the Airport, Geothermal, Municipal Irrigation, Solid Waste and Water Renewal enterprise funds; debt service, fleet services, health insurance, risk management, heritage, housing and trust funds), without the Budget Appropriation Contingency, which the book lists separately. Internal charges and transfers between funds are counted in the paying and the receiving fund",
+          "value": {
+            "amount": 949120346,
+            "receipt": {
+              "doc": "fy2026-adopted",
+              "page": 50,
+              "pageLabel": "printed page 48",
+              "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+              "row": "expenditures All Funds",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "boise-general-fund-expenditures",
+          "basis": "General Fund total expenditures, as the General Fund Four Year Summary prints them by department and by category (the Intergovernmental line holds citywide items and transfers, and is negative in some years)",
+          "value": {
+            "amount": 331612320,
+            "receipt": {
+              "doc": "fy2026-adopted",
+              "page": 52,
+              "pageLabel": "printed page 50",
+              "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category",
+              "row": "total expenditures",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "boise-all-funds-revenues",
+          "basis": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues All Funds): each fund's revenue for the year, including internal charges and transfers from other funds, and the General Fund's carryforward of fund balance where the General Fund budgets one; without the Budget Appropriation Contingency. An estimate, not actual collections",
+          "value": {
+            "amount": 681170911,
+            "receipt": {
+              "doc": "fy2026-adopted",
+              "page": 49,
+              "pageLabel": "printed page 47",
+              "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+              "row": "Revenues All Funds",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "boise-general-fund-revenues",
+          "basis": "Budgeted revenue estimate (General Fund Four Year Summary: Revenue by Category): the General Fund's revenue by category, including internal charges to other funds and the carryforward of fund balance (Carryforward/Fund Balance) the book counts in total revenue. An estimate, not actual collections",
+          "value": {
+            "amount": 331612320,
+            "receipt": {
+              "doc": "fy2026-adopted",
+              "page": 52,
+              "pageLabel": "printed page 50",
+              "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+              "row": "total Revenue",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "boise-all-funds-expenditures",
+          "precision": 1,
+          "title": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+          "total": {
+            "amount": 949120346,
+            "receipt": {
+              "doc": "fy2026-adopted",
+              "page": 50,
+              "pageLabel": "printed page 48",
+              "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+              "row": "expenditures All Funds",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 331612320,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "General Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "capital-funds",
+              "name": "Capital Funds",
+              "original": "Capital Funds",
+              "amount": 51625075,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Capital Funds",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "airport",
+              "name": "Airport",
+              "original": "Airport",
+              "amount": 227551453,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Airport",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "geothermal",
+              "name": "Geothermal",
+              "original": "Geothermal",
+              "amount": 1378197,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Geothermal",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "municipal-irrigation",
+              "name": "Municipal Irrigation",
+              "original": "Municipal Irrigation",
+              "amount": 164626,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Municipal Irrigation",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "solid-waste",
+              "name": "Solid Waste",
+              "original": "Solid Waste",
+              "amount": 51134727,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Solid Waste",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "water-renewal",
+              "name": "Water Renewal",
+              "original": "Water Renewal",
+              "amount": 227703083,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Water Renewal",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fleet-services",
+              "name": "Fleet Services",
+              "original": "Fleet Services",
+              "amount": 4933964,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Fleet Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "health-insurance",
+              "name": "Health Insurance",
+              "original": "Health Insurance",
+              "amount": 33181260,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Health Insurance",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "heritage",
+              "name": "Heritage",
+              "original": "Heritage",
+              "amount": 1680000,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Heritage",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "housing-hud-funds",
+              "name": "Housing - HUD Funds",
+              "original": "Housing - HUD Funds",
+              "amount": 5157033,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Housing - HUD Funds",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "housing-projects-and-special-activities",
+              "name": "Housing Projects and Special Activities",
+              "original": "Housing Projects and Special Activities",
+              "amount": 858190,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Housing Projects and Special Activities",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "housing-property-management",
+              "name": "Housing - Property Management",
+              "original": "Housing - Property Management",
+              "amount": 2532051,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Housing - Property Management",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "lm-cunningham",
+              "name": "LM Cunningham",
+              "original": "LM Cunningham",
+              "amount": 85530,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "LM Cunningham",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "risk-management",
+              "name": "Risk Management",
+              "original": "Risk Management",
+              "amount": 9522837,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 50,
+                "pageLabel": "printed page 48",
+                "table": "Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures",
+                "row": "Risk Management",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-spending-by-category",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "boise-general-fund-expenditures",
+          "precision": 1,
+          "title": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category",
+          "total": {
+            "amount": 331612320,
+            "receipt": {
+              "doc": "fy2026-adopted",
+              "page": 52,
+              "pageLabel": "printed page 50",
+              "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category",
+              "row": "total expenditures",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "personnel",
+              "name": "Personnel",
+              "original": "personnel",
+              "amount": 234026801,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category",
+                "row": "personnel",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "maintenance-operations",
+              "name": "Maintenance/Operations",
+              "original": "Maintenance/Operations",
+              "amount": 96903997,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category",
+                "row": "Maintenance/Operations",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "capital-equipment",
+              "name": "Capital/Equipment",
+              "original": "Capital/Equipment",
+              "amount": 681522,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category",
+                "row": "Capital/Equipment",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-fund",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "boise-all-funds-revenues",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+          "total": {
+            "amount": 681170911,
+            "receipt": {
+              "doc": "fy2026-adopted",
+              "page": 49,
+              "pageLabel": "printed page 47",
+              "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+              "row": "Revenues All Funds",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 331612320,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "General Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "capital-funds",
+              "name": "Capital Funds",
+              "original": "Capital Funds",
+              "amount": 41581481,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Capital Funds",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "airport",
+              "name": "Airport",
+              "original": "Airport",
+              "amount": 97096302,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Airport",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "geothermal",
+              "name": "Geothermal",
+              "original": "Geothermal",
+              "amount": 893380,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Geothermal",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "municipal-irrigation",
+              "name": "Municipal Irrigation",
+              "original": "Municipal Irrigation",
+              "amount": 80046,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Municipal Irrigation",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "solid-waste",
+              "name": "Solid Waste",
+              "original": "Solid Waste",
+              "amount": 50457520,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Solid Waste",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "water-renewal",
+              "name": "Water Renewal",
+              "original": "Water Renewal",
+              "amount": 107125082,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Water Renewal",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "economic development",
+              "amount": 124947,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "economic development",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fleet-services",
+              "name": "Fleet Services",
+              "original": "Fleet Services",
+              "amount": 4547100,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Fleet Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "health-insurance",
+              "name": "Health Insurance",
+              "original": "Health Insurance",
+              "amount": 32520000,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Health Insurance",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "heritage",
+              "name": "Heritage",
+              "original": "Heritage",
+              "amount": 829000,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Heritage",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "housing-hud-funds",
+              "name": "Housing - HUD Funds",
+              "original": "Housing - HUD Funds",
+              "amount": 4103500,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Housing - HUD Funds",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "housing-projects-and-special-activities",
+              "name": "Housing Projects and Special Activities",
+              "original": "Housing Projects and Special Activities",
+              "amount": 193000,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Housing Projects and Special Activities",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "housing-property-management",
+              "name": "Housing - Property Management",
+              "original": "Housing - Property Management",
+              "amount": 1592951,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Housing - Property Management",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "lm-cunningham",
+              "name": "LM Cunningham",
+              "original": "LM Cunningham",
+              "amount": 48000,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "LM Cunningham",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "risk-management",
+              "name": "Risk Management",
+              "original": "Risk Management",
+              "amount": 8366282,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 49,
+                "pageLabel": "printed page 47",
+                "table": "Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)",
+                "row": "Risk Management",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-category",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "boise-general-fund-revenues",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+          "total": {
+            "amount": 331612320,
+            "receipt": {
+              "doc": "fy2026-adopted",
+              "page": 52,
+              "pageLabel": "printed page 50",
+              "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+              "row": "total Revenue",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "carryforward-fund-balance",
+              "name": "Carryforward/Fund Balance",
+              "original": "Carryforward/Fund Balance",
+              "amount": 1528034,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Carryforward/Fund Balance",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "departmental-revenue",
+              "name": "Departmental Revenue",
+              "original": "departmental Revenue",
+              "amount": 41937974,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "departmental Revenue",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "development-fees",
+              "name": "Development Fees",
+              "original": "development Fees",
+              "amount": 19600000,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "development Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 3251367,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Fines and Forfeitures",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 5931395,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Franchise Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "internal-charges",
+              "name": "Internal Charges",
+              "original": "Internal Charges",
+              "amount": 16289869,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Internal Charges",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "liquor-tax",
+              "name": "Liquor Tax",
+              "original": "Liquor tax",
+              "amount": 4481192,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Liquor tax",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "other-revenue",
+              "name": "Other Revenue",
+              "original": "other Revenue",
+              "amount": 7358523,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "other Revenue",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "property-tax",
+              "name": "Property Tax",
+              "original": "property tax",
+              "amount": 204560439,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "property tax",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "sales-tax",
+              "name": "Sales Tax",
+              "original": "Sales tax",
+              "amount": 26673527,
+              "receipt": {
+                "doc": "fy2026-adopted",
+                "page": 52,
+                "pageLabel": "printed page 50",
+                "table": "Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)",
+                "row": "Sales tax",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "From the City of Boise's FY 2026 Adopted Budget book (the edition named on its pages and in the City's Budget Library); figures are the book's \"FY 2026 Adopted\" column.",
+        "Boise prints its all-funds budget by fund only; there is no all-funds table by department.",
+        "General Fund spending by department and positions are not recorded for FY 2026: the book's Expenditures by Department table (PDF page 53, where the Contractual Services footnote runs into the rows for Contractual Services, Finance, Fire and Human Resources) and its Authorized Staffing Levels summary (PDF page 93) each carries a second text layer over the table (accessibility text that repeats or annotates the printed words), so the text read from the page merges, splits or repeats rows. The General Fund is recorded by category (personnel, maintenance and operations, capital)."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2026-adopted-spending-by-fund",
+      "description": "fy2026-adopted: the 15 lines of \"Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures\" add up to its stated total of 949,120,346 (within the book's rounding, 8)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-spending-by-fund",
+      "description": "fy2026-adopted: the total of \"Four Year Summary of Revenues and Expenditures - Funds by Type: Expenditures\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-general-fund-spending-by-category",
+      "description": "fy2026-adopted: the 3 lines of \"General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category\" add up to its stated total of 331,612,320 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-general-fund-spending-by-category",
+      "description": "fy2026-adopted: the total of \"General Fund Four Year Summary of Revenues and Expenditures: Expenditures by Category\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-revenue-by-fund",
+      "description": "fy2026-adopted: the 16 lines of \"Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)\" add up to its stated total of 681,170,911 (within the book's rounding, 8.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-revenue-by-fund",
+      "description": "fy2026-adopted: the total of \"Budgeted revenue estimate (Four Year Summary of Revenues and Expenditures - Funds by Type: Revenues)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-general-fund-revenue-by-category",
+      "description": "fy2026-adopted: the 10 lines of \"Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)\" add up to its stated total of 331,612,320 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-general-fund-revenue-by-category",
+      "description": "fy2026-adopted: the total of \"Budgeted revenue estimate (General Fund Four Year Summary of Revenues and Expenditures: Revenue by Category)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-adopted-spending",
+      "description": "fy2026-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-adopted-revenue",
+      "description": "fy2026-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2026-adopted",
+      "description": "fy2026-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2026-adopted",
+      "description": "fy2026-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "56db449b94065bdaa3f90c88109a7279516c9ad55ce1e26a79b0ee2c74655f56"
+    }
+  ],
+  "notes": [
+    "No document read dates the City Council's adoption of the budget: the adopted books do not print the budget ordinance or its date, and the Council's agenda system (boisecityid.iqm2.com) could not be read (its robots.txt answered HTTP 429).",
+    "The City Council's July public hearing is recorded from the adopted book's Fee Changes section, which dates the hearing on the year's fee changes; the City's Budget Process page says the Council holds its public hearings on the budget and on new and increased fees in July to September.",
+    "The Mayor's proposed FY 2026 budget is not recorded: the City's site does not keep the proposed budget books, and no news release about the proposal was found on cityofboise.org."
+  ]
+}
