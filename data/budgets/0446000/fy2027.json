@@ -1,0 +1,3767 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0446000",
+  "placeName": "Mesa",
+  "cycle": "fy2027",
+  "cycleLabel": "Fiscal year 2026/27 (July 1, 2026 to June 30, 2027)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2027-tentative-schedules",
+      "title": "City of Mesa, Arizona, Tentative Budget, Fiscal Year 2026/27 (Auditor General Schedules A-G)",
+      "publisher": "City of Mesa, Arizona (Office of Management and Budget)",
+      "url": "https://www.mesaaz.gov/files/assets/public/v/1/government/omb/budget/fy2627-tenative-auditor-general-final.pdf",
+      "format": "pdf",
+      "sha256": "96554e80669e8a90a5a49414197c20b0d832ff0bd957b0277e3a9d892be370f7",
+      "bytes": 1219309,
+      "retrieved": "2026-12-14",
+      "pages": 44,
+      "sourceId": "budgets-0446000-fy2027-tentative-schedules"
+    },
+    {
+      "id": "fy2027-executive-budget-plan",
+      "title": "City of Mesa, Arizona, Executive Budget Plan, Fiscal Year 2026/27",
+      "publisher": "City of Mesa, Arizona (Office of Management and Budget)",
+      "url": "https://www.mesaaz.gov/files/assets/public/v/4/government/omb/budget/2026-27-executive-budget-plan.pdf",
+      "format": "pdf",
+      "sha256": "9c6ca41d3eaa3ae33d93820ac337a7e37a04e916849748d1507e78c37f4a1c59",
+      "bytes": 47926985,
+      "retrieved": "2026-12-14",
+      "pages": 472,
+      "sourceId": "budgets-0446000-fy2027-executive-budget-plan"
+    }
+  ],
+  "events": [
+    {
+      "kind": "floor_vote",
+      "date": "2026-05-18",
+      "label": "City Council adopts the tentative budget (under Arizona law, the legal ceiling for the final budget)",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2027-executive-budget-plan",
+        "page": 83,
+        "pageLabel": "printed page 83",
+        "table": "Summary of Major Steps and Legal Deadlines in the FY 2026/27 Budget Process",
+        "row": null,
+        "column": "Date Completed",
+        "quote": "City Council adopts tentative budget None On or before the third Monday in May 18, 2026"
+      }
+    },
+    {
+      "kind": "hearing",
+      "date": "2026-06-01",
+      "label": "City Council holds the public hearing on the budget",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2027-executive-budget-plan",
+        "page": 83,
+        "pageLabel": "printed page 83",
+        "table": "Summary of Major Steps and Legal Deadlines in the FY 2026/27 Budget Process",
+        "row": null,
+        "column": "Date Completed",
+        "quote": "City Council holds public hearing and None On or before the 14th day before a adopts final budget June 1, 2026"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2026-06-01",
+      "label": "City Council adopts the final budget",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2027-executive-budget-plan",
+        "page": 37,
+        "pageLabel": "printed page 37",
+        "table": "Final Budget",
+        "row": null,
+        "column": null,
+        "quote": "On June 1st, 2026, the City Council passed and adopted the City of Mesa budget for the fiscal year ending June"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2027-tentative",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Tentative budget",
+      "role": "budget_year",
+      "columnLabel": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "budgeted-expenditures",
+          "basis": "Total budgeted expenditures of every City fund, as Arizona's all-inclusive budget prints them: the General Fund (with the Capital - General Fund), the enterprise funds (the Utility Fund for electric, gas, water, wastewater and solid waste, and Falcon Field Airport), restricted, internal service, impact fee, grant, trust, debt service, and bond and obligation (capital) funds, plus the contingency appropriation. Interfund transfers are listed separately in the schedules and are not counted; debt principal and capital projects are.",
+          "value": {
+            "amount": 2870000000,
+            "receipt": {
+              "doc": "fy2027-tentative-schedules",
+              "page": 1,
+              "pageLabel": "Schedule A, page 1 of 44",
+              "table": "Summary of Estimated Revenues and Expenditures (Schedule A)",
+              "row": "2026/27 Budget Expenditures",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: Total All Funds"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-operating",
+          "basis": "The General Fund (the operating sub-fund) by department, as the first section of the Summary of Expenditures by Fund and Department prints it, including Centralized Appropriations (negative where central costs are charged out to other funds). The Capital - General Fund, which the City counts with it in the \"General Fund\" fund type, is not included.",
+          "value": {
+            "amount": 619175313,
+            "receipt": {
+              "doc": "fy2027-tentative-schedules",
+              "page": 20,
+              "pageLabel": "Schedule E, page 20 of 44",
+              "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+              "row": "Total General Fund",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "operating-resources",
+          "basis": "Budgeted revenue estimate of every City fund (\"Total City Revenues\", the same figure as the Summary of Resources by Source's \"Operating Resources Subtotal\"): taxes (the secondary property tax included), intergovernmental revenue, charges for services (utility revenue included), licenses, fees and permits, fines, self-insurance contributions and other revenue. Bond and obligation proceeds, interfund transfers and fund balance are not included.",
+          "value": {
+            "amount": 1847245139,
+            "receipt": {
+              "doc": "fy2027-tentative-schedules",
+              "page": 17,
+              "pageLabel": "Schedule C, page 17 of 44",
+              "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)",
+              "row": "Total City Revenues",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-operating",
+          "basis": "Budgeted revenue estimate of the General Fund (the operating sub-fund) by source, as the first section of the Summary of Revenues by Fund and Source prints it. The Capital - General Fund's revenue is not included.",
+          "value": {
+            "amount": 502714819,
+            "receipt": {
+              "doc": "fy2027-tentative-schedules",
+              "page": 3,
+              "pageLabel": "Schedule C, page 3 of 44",
+              "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+              "row": "Total General Fund",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "fte-all-funds",
+          "basis": "Budgeted full-time equivalent positions of every fund, as the Full-Time Employees and Personnel Compensation schedule (Schedule G) prints them by fund type, rounded to the nearest tenth.",
+          "value": {
+            "amount": 4816.8,
+            "receipt": {
+              "doc": "fy2027-tentative-schedules",
+              "page": 44,
+              "pageLabel": "Schedule G, page 44 of 44",
+              "table": "Full-Time Employees and Personnel Compensation (Schedule G), fund type totals",
+              "row": "Total All Funds",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: Full-Time Equivalent (FTE)"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "general-fund-type",
+          "basis": "Budgeted full-time equivalent positions of the \"General Fund\" fund type (the General Fund and the Capital - General Fund), as Schedule G prints them, rounded to the nearest tenth. Central administration positions are counted here though their costs are spread among other funds.",
+          "value": {
+            "amount": 2898,
+            "receipt": {
+              "doc": "fy2027-tentative-schedules",
+              "page": 44,
+              "pageLabel": "Schedule G, page 44 of 44",
+              "table": "Full-Time Employees and Personnel Compensation (Schedule G), fund type totals",
+              "row": "Total General Fund",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: Full-Time Equivalent (FTE)"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "budgeted-expenditures",
+          "precision": 1,
+          "title": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+          "total": {
+            "amount": 2870000000,
+            "receipt": {
+              "doc": "fy2027-tentative-schedules",
+              "page": 43,
+              "pageLabel": "Schedule F, page 43 of 44",
+              "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+              "row": "Total Expenditures",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "arts-and-culture",
+              "name": "Arts and Culture",
+              "original": "Arts and Culture",
+              "amount": 29342192,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 32,
+                "pageLabel": "Schedule F, page 32 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Arts and Culture",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "business-services",
+              "name": "Business Services",
+              "original": "Business Services",
+              "amount": 17447000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 32,
+                "pageLabel": "Schedule F, page 32 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Business Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "centralized-appropriations",
+              "name": "Centralized Appropriations",
+              "original": "Centralized Appropriations",
+              "amount": 310570000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 33,
+                "pageLabel": "Schedule F, page 33 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Centralized Appropriations",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 21188000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 34,
+                "pageLabel": "Schedule F, page 34 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "City Attorney",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 1123000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 34,
+                "pageLabel": "Schedule F, page 34 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "City Auditor",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1780000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 34,
+                "pageLabel": "Schedule F, page 34 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "City Clerk",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 12540000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 34,
+                "pageLabel": "Schedule F, page 34 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "City Manager",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "code-compliance",
+              "name": "Code Compliance",
+              "original": "Code Compliance",
+              "amount": 2778000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 34,
+                "pageLabel": "Schedule F, page 34 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Code Compliance",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "community-services",
+              "name": "Community Services",
+              "original": "Community Services",
+              "amount": 60700382,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 35,
+                "pageLabel": "Schedule F, page 35 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Community Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "contingencies",
+              "name": "Contingencies",
+              "original": "Contingencies",
+              "amount": 76222000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 35,
+                "pageLabel": "Schedule F, page 35 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Contingencies",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "department-of-innovation-and-technology",
+              "name": "Department of Innovation and Technology",
+              "original": "Department of Innovation & Technology",
+              "amount": 75672591,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 35,
+                "pageLabel": "Schedule F, page 35 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Department of Innovation & Technology",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 13170472,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 36,
+                "pageLabel": "Schedule F, page 36 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Development Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 8466000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 36,
+                "pageLabel": "Schedule F, page 36 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Economic Development",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "energy-resources",
+              "name": "Energy Resources",
+              "original": "Energy Resources",
+              "amount": 63385862,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 36,
+                "pageLabel": "Schedule F, page 36 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Energy Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "engineering",
+              "name": "Engineering",
+              "original": "Engineering",
+              "amount": 12764905,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 36,
+                "pageLabel": "Schedule F, page 36 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Engineering",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "environmental-and-sustainability",
+              "name": "Environmental and Sustainability",
+              "original": "Environmental and Sustainability",
+              "amount": 4533247,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 37,
+                "pageLabel": "Schedule F, page 37 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Environmental and Sustainability",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "facilities-management",
+              "name": "Facilities Management",
+              "original": "Facilities Management",
+              "amount": 25668285,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 37,
+                "pageLabel": "Schedule F, page 37 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Facilities Management",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "falcon-field-airport",
+              "name": "Falcon Field Airport",
+              "original": "Falcon Field Airport",
+              "amount": 2963000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 37,
+                "pageLabel": "Schedule F, page 37 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Falcon Field Airport",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "financial-services",
+              "name": "Financial Services",
+              "original": "Financial Services",
+              "amount": 5281000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 37,
+                "pageLabel": "Schedule F, page 37 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Financial Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "fleet-services",
+              "name": "Fleet Services",
+              "original": "Fleet Services",
+              "amount": 67755648,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 38,
+                "pageLabel": "Schedule F, page 38 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Fleet Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 172290000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 38,
+                "pageLabel": "Schedule F, page 38 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Human Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "library-services",
+              "name": "Library Services",
+              "original": "Library Services",
+              "amount": 12595000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 38,
+                "pageLabel": "Schedule F, page 38 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Library Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor and Council",
+              "amount": 1078000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 39,
+                "pageLabel": "Schedule F, page 39 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Mayor and Council",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "mesa-fire-and-medical",
+              "name": "Mesa Fire and Medical",
+              "original": "Mesa Fire and Medical",
+              "amount": 180884375,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 39,
+                "pageLabel": "Schedule F, page 39 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Mesa Fire and Medical",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "mesa-public-safety-support",
+              "name": "Mesa Public Safety Support",
+              "original": "Mesa Public Safety Support",
+              "amount": 24337493,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 39,
+                "pageLabel": "Schedule F, page 39 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Mesa Public Safety Support",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 12013000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 39,
+                "pageLabel": "Schedule F, page 39 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Municipal Court",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "office-of-erp-management",
+              "name": "Office of ERP Management",
+              "original": "Office of ERP Management",
+              "amount": 1326913,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 39,
+                "pageLabel": "Schedule F, page 39 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Office of ERP Management",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "office-of-management-and-budget",
+              "name": "Office of Management and Budget",
+              "original": "Office of Management and Budget",
+              "amount": 2645000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 40,
+                "pageLabel": "Schedule F, page 40 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Office of Management and Budget",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "office-of-urban-transformation",
+              "name": "Office of Urban Transformation",
+              "original": "Office of Urban Transformation",
+              "amount": 2016000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 40,
+                "pageLabel": "Schedule F, page 40 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Office of Urban Transformation",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "parks-recreation-and-community-facilities",
+              "name": "Parks, Recreation and Community Facilities",
+              "original": "Parks, Recreation and Community Facilities",
+              "amount": 55434500,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 40,
+                "pageLabel": "Schedule F, page 40 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Parks, Recreation and Community Facilities",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 325105498,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 41,
+                "pageLabel": "Schedule F, page 41 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Police",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "project-management-program",
+              "name": "Project Management Program",
+              "original": "Project Management Program",
+              "amount": 973595000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 42,
+                "pageLabel": "Schedule F, page 42 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Project Management Program",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "public-information-and-communications",
+              "name": "Public Information and Communications",
+              "original": "Public Information and Communications",
+              "amount": 2733000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 42,
+                "pageLabel": "Schedule F, page 42 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Public Information and Communications",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "solid-waste",
+              "name": "Solid Waste",
+              "original": "Solid Waste",
+              "amount": 49893000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 42,
+                "pageLabel": "Schedule F, page 42 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Solid Waste",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "transit-services",
+              "name": "Transit Services",
+              "original": "Transit Services",
+              "amount": 32963712,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 42,
+                "pageLabel": "Schedule F, page 42 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Transit Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 59315000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 42,
+                "pageLabel": "Schedule F, page 42 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Transportation",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "water-resources",
+              "name": "Water Resources",
+              "original": "Water Resources",
+              "amount": 148422925,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 43,
+                "pageLabel": "Schedule F, page 43 of 44",
+                "table": "Summary of Expenditures by Department and Fund (Schedule F), department totals",
+                "row": "Water Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-operating",
+          "precision": 1,
+          "title": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+          "total": {
+            "amount": 619175313,
+            "receipt": {
+              "doc": "fy2027-tentative-schedules",
+              "page": 20,
+              "pageLabel": "Schedule E, page 20 of 44",
+              "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+              "row": "Total General Fund",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "arts-and-culture",
+              "name": "Arts and Culture",
+              "original": "Arts and Culture",
+              "amount": 200294,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Arts and Culture",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "business-services",
+              "name": "Business Services",
+              "original": "Business Services",
+              "amount": 15379506,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Business Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "centralized-appropriations",
+              "name": "Centralized Appropriations",
+              "original": "Centralized Appropriations",
+              "amount": -10060406,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Centralized Appropriations",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 8817631,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "City Attorney",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 1123000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "City Auditor",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1775242,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "City Clerk",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 11895982,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "City Manager",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "code-compliance",
+              "name": "Code Compliance",
+              "original": "Code Compliance",
+              "amount": 2605920,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Code Compliance",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "community-services",
+              "name": "Community Services",
+              "original": "Community Services",
+              "amount": 7100780,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Community Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "department-of-innovation-and-technology",
+              "name": "Department of Innovation and Technology",
+              "original": "Department of Innovation & Technology",
+              "amount": 65327719,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Department of Innovation & Technology",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 11664037,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Development Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 5538711,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Economic Development",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "energy-resources",
+              "name": "Energy Resources",
+              "original": "Energy Resources",
+              "amount": 557906,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Energy Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "engineering",
+              "name": "Engineering",
+              "original": "Engineering",
+              "amount": 11307171,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Engineering",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "environmental-and-sustainability",
+              "name": "Environmental and Sustainability",
+              "original": "Environmental and Sustainability",
+              "amount": 174081,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Environmental and Sustainability",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "facilities-management",
+              "name": "Facilities Management",
+              "original": "Facilities Management",
+              "amount": 24467959,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Facilities Management",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "financial-services",
+              "name": "Financial Services",
+              "original": "Financial Services",
+              "amount": 4994414,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Financial Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 6204260,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Human Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "library-services",
+              "name": "Library Services",
+              "original": "Library Services",
+              "amount": 12189000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Library Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor and Council",
+              "amount": 1078000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Mayor and Council",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "mesa-fire-and-medical",
+              "name": "Mesa Fire and Medical",
+              "original": "Mesa Fire and Medical",
+              "amount": 109270541,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Mesa Fire and Medical",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "mesa-public-safety-support",
+              "name": "Mesa Public Safety Support",
+              "original": "Mesa Public Safety Support",
+              "amount": 21969850,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Mesa Public Safety Support",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 11120496,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Municipal Court",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "office-of-erp-management",
+              "name": "Office of ERP Management",
+              "original": "Office of ERP Management",
+              "amount": 1326913,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Office of ERP Management",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "office-of-management-and-budget",
+              "name": "Office of Management and Budget",
+              "original": "Office of Management and Budget",
+              "amount": 2619759,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Office of Management and Budget",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "office-of-urban-transformation",
+              "name": "Office of Urban Transformation",
+              "original": "Office of Urban Transformation",
+              "amount": 1439890,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Office of Urban Transformation",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "parks-recreation-and-community-facilities",
+              "name": "Parks, Recreation and Community Facilities",
+              "original": "Parks, Recreation and Community Facilities",
+              "amount": 33122499,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Parks, Recreation and Community Facilities",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 242602411,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Police",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "project-management-program",
+              "name": "Project Management Program",
+              "original": "Project Management Program",
+              "amount": 10232293,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Project Management Program",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "public-information-and-communications",
+              "name": "Public Information and Communications",
+              "original": "Public Information and Communications",
+              "amount": 2733000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Public Information and Communications",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 256127,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Transportation",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "water-resources",
+              "name": "Water Resources",
+              "original": "Water Resources",
+              "amount": 140327,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 20,
+                "pageLabel": "Schedule E, page 20 of 44",
+                "table": "Summary of Expenditures by Fund and Department (Schedule E), General Fund",
+                "row": "Water Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-fund-type",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating-resources",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)",
+          "total": {
+            "amount": 1847245139,
+            "receipt": {
+              "doc": "fy2027-tentative-schedules",
+              "page": 17,
+              "pageLabel": "Schedule C, page 17 of 44",
+              "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)",
+              "row": "Total City Revenues",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "Total General Fund",
+              "amount": 503026892,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 4,
+                "pageLabel": "Schedule C, page 4 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)",
+                "row": "Total General Fund",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "enterprise-funds",
+              "name": "Enterprise Funds",
+              "original": "Total Enterprise Funds",
+              "amount": 579013433,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 5,
+                "pageLabel": "Schedule C, page 5 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)",
+                "row": "Total Enterprise Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "restricted-funds",
+              "name": "Restricted Funds",
+              "original": "Total Restricted Funds",
+              "amount": 428962610,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 13,
+                "pageLabel": "Schedule C, page 13 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)",
+                "row": "Total Restricted Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "internal-service-funds",
+              "name": "Internal Service Funds",
+              "original": "Total Internal Service Funds",
+              "amount": 13155866,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 14,
+                "pageLabel": "Schedule C, page 14 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)",
+                "row": "Total Internal Service Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "grant-funds",
+              "name": "Grant Funds",
+              "original": "Total Grant Funds",
+              "amount": 95776114,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 15,
+                "pageLabel": "Schedule C, page 15 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)",
+                "row": "Total Grant Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "trust-funds",
+              "name": "Trust Funds",
+              "original": "Total Trust Funds",
+              "amount": 168597488,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 16,
+                "pageLabel": "Schedule C, page 16 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)",
+                "row": "Total Trust Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "debt-service-funds",
+              "name": "Debt Service Funds",
+              "original": "Total Debt Service Funds",
+              "amount": 46393000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 16,
+                "pageLabel": "Schedule C, page 16 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)",
+                "row": "Total Debt Service Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "bond-and-obligation-funds",
+              "name": "Bond and Obligation Funds",
+              "original": "Total Bond and Obligation Funds",
+              "amount": 12319736,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 17,
+                "pageLabel": "Schedule C, page 17 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)",
+                "row": "Total Bond and Obligation Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-operating",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+          "total": {
+            "amount": 502714819,
+            "receipt": {
+              "doc": "fy2027-tentative-schedules",
+              "page": 3,
+              "pageLabel": "Schedule C, page 3 of 44",
+              "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+              "row": "Total General Fund",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "sales-and-use-taxes",
+              "name": "Sales and Use Taxes",
+              "original": "Sales and Use Taxes",
+              "amount": 202734087,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Sales and Use Taxes",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "other-taxes",
+              "name": "Other Taxes",
+              "original": "Other Taxes",
+              "amount": 42000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Other Taxes",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "federal-grants-and-reimbursements",
+              "name": "Federal Grants and Reimbursements",
+              "original": "Federal Grants & Reimbursements",
+              "amount": 547588,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Federal Grants & Reimbursements",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "state-shared-revenues",
+              "name": "State Shared Revenues",
+              "original": "State Shared Revenues",
+              "amount": 222593688,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "State Shared Revenues",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "county-and-other-governments-revenues",
+              "name": "County and Other Governments Revenues",
+              "original": "County and Other Governments Revenues",
+              "amount": 9769273,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "County and Other Governments Revenues",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "general",
+              "name": "General",
+              "original": "General",
+              "amount": 33034843,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "General",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture and Recreation",
+              "amount": 4166077,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Culture and Recreation",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "enterprise",
+              "name": "Enterprise",
+              "original": "Enterprise",
+              "amount": 1650,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Enterprise",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "business-licenses",
+              "name": "Business Licenses",
+              "original": "Business Licenses",
+              "amount": 4194000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Business Licenses",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "permits",
+              "name": "Permits",
+              "original": "Permits",
+              "amount": 11802000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Permits",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "fees",
+              "name": "Fees",
+              "original": "Fees",
+              "amount": 769409,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Fees",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "court-fees",
+              "name": "Court Fees",
+              "original": "Court Fees",
+              "amount": 2892116,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Court Fees",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "culture-and-recreation-fees",
+              "name": "Culture and Recreation Fees",
+              "original": "Culture and Recreation Fees",
+              "amount": 765,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Culture and Recreation Fees",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "court-fines",
+              "name": "Court Fines",
+              "original": "Court Fines",
+              "amount": 2655982,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Court Fines",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "other-fines",
+              "name": "Other Fines",
+              "original": "Other Fines",
+              "amount": 539246,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Other Fines",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 3120731,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Interest",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "contributions-and-donations",
+              "name": "Contributions and Donations",
+              "original": "Contributions and Donations",
+              "amount": 331000,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Contributions and Donations",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            },
+            {
+              "key": "other-revenues",
+              "name": "Other Revenues",
+              "original": "Other Revenues",
+              "amount": 3520364,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 3,
+                "pageLabel": "Schedule C, page 3 of 44",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)",
+                "row": "Other Revenues",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: FY 2026/27 Proposed Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-fund-type",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "fte-all-funds",
+          "precision": 0.1,
+          "title": "Full-Time Employees and Personnel Compensation (Schedule G), fund type totals",
+          "total": {
+            "amount": 4816.8,
+            "receipt": {
+              "doc": "fy2027-tentative-schedules",
+              "page": 44,
+              "pageLabel": "Schedule G, page 44 of 44",
+              "table": "Full-Time Employees and Personnel Compensation (Schedule G), fund type totals",
+              "row": "Total All Funds",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: Full-Time Equivalent (FTE)"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "Total General Fund",
+              "amount": 2898,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 44,
+                "pageLabel": "Schedule G, page 44 of 44",
+                "table": "Full-Time Employees and Personnel Compensation (Schedule G), fund type totals",
+                "row": "Total General Fund",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: Full-Time Equivalent (FTE)"
+              }
+            },
+            {
+              "key": "enterprise-funds",
+              "name": "Enterprise Funds",
+              "original": "Total Enterprise Funds",
+              "amount": 569,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 44,
+                "pageLabel": "Schedule G, page 44 of 44",
+                "table": "Full-Time Employees and Personnel Compensation (Schedule G), fund type totals",
+                "row": "Total Enterprise Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: Full-Time Equivalent (FTE)"
+              }
+            },
+            {
+              "key": "restricted-funds",
+              "name": "Restricted Funds",
+              "original": "Total Restricted Funds",
+              "amount": 1085.1,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 44,
+                "pageLabel": "Schedule G, page 44 of 44",
+                "table": "Full-Time Employees and Personnel Compensation (Schedule G), fund type totals",
+                "row": "Total Restricted Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: Full-Time Equivalent (FTE)"
+              }
+            },
+            {
+              "key": "internal-service-funds",
+              "name": "Internal Service Funds",
+              "original": "Total Internal Service Funds",
+              "amount": 113.2,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 44,
+                "pageLabel": "Schedule G, page 44 of 44",
+                "table": "Full-Time Employees and Personnel Compensation (Schedule G), fund type totals",
+                "row": "Total Internal Service Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: Full-Time Equivalent (FTE)"
+              }
+            },
+            {
+              "key": "grant-funds",
+              "name": "Grant Funds",
+              "original": "Total Grant Funds",
+              "amount": 48.2,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 44,
+                "pageLabel": "Schedule G, page 44 of 44",
+                "table": "Full-Time Employees and Personnel Compensation (Schedule G), fund type totals",
+                "row": "Total Grant Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: Full-Time Equivalent (FTE)"
+              }
+            },
+            {
+              "key": "trust-funds",
+              "name": "Trust Funds",
+              "original": "Total Trust Funds",
+              "amount": 29.6,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 44,
+                "pageLabel": "Schedule G, page 44 of 44",
+                "table": "Full-Time Employees and Personnel Compensation (Schedule G), fund type totals",
+                "row": "Total Trust Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: Full-Time Equivalent (FTE)"
+              }
+            },
+            {
+              "key": "bond-and-obligation-funds",
+              "name": "Bond and Obligation Funds",
+              "original": "Total Bond and Obligation Funds",
+              "amount": 73.7,
+              "receipt": {
+                "doc": "fy2027-tentative-schedules",
+                "page": 44,
+                "pageLabel": "Schedule G, page 44 of 44",
+                "table": "Full-Time Employees and Personnel Compensation (Schedule G), fund type totals",
+                "row": "Total Bond and Obligation Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Tentative: Full-Time Equivalent (FTE)"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The tentative budget is the budget the City Council tentatively adopts in May under Arizona law; it sets the legal ceiling for the final budget. It is recorded on the proposed side (stage proposed), from the Auditor General schedules the City files with it, never as an adopted budget. The City Manager's proposal that precedes it is posted only on mesa.legistar.com, which refuses this workspace (an Akamai 403 on its robots.txt), so it is not recorded."
+      ]
+    },
+    {
+      "id": "fy2027-adopted",
+      "fiscalYear": 2027,
+      "stage": "adopted",
+      "stageLabel": "Adopted budget (Executive Budget Plan)",
+      "role": "budget_year",
+      "columnLabel": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "budgeted-expenditures",
+          "basis": "Total budgeted expenditures of every City fund, as Arizona's all-inclusive budget prints them: the General Fund (with the Capital - General Fund), the enterprise funds (the Utility Fund for electric, gas, water, wastewater and solid waste, and Falcon Field Airport), restricted, internal service, impact fee, grant, trust, debt service, and bond and obligation (capital) funds, plus the contingency appropriation. Interfund transfers are listed separately in the schedules and are not counted; debt principal and capital projects are.",
+          "value": {
+            "amount": 2870000000,
+            "receipt": {
+              "doc": "fy2027-executive-budget-plan",
+              "page": 393,
+              "pageLabel": "printed page 393",
+              "table": "Summary of Expenditures by Department",
+              "row": "Total Expenditures",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-operating",
+          "basis": "The General Fund (the operating sub-fund) by department, as the first section of the Summary of Expenditures by Fund and Department prints it, including Centralized Appropriations (negative where central costs are charged out to other funds). The Capital - General Fund, which the City counts with it in the \"General Fund\" fund type, is not included.",
+          "value": {
+            "amount": 619175313,
+            "receipt": {
+              "doc": "fy2027-executive-budget-plan",
+              "page": 396,
+              "pageLabel": "printed page 396",
+              "table": "Summary of Expenditures by Fund and Department, General Fund",
+              "row": "Total General Fund",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "operating-resources",
+          "basis": "Budgeted revenue estimate of every City fund (\"Total City Revenues\", the same figure as the Summary of Resources by Source's \"Operating Resources Subtotal\"): taxes (the secondary property tax included), intergovernmental revenue, charges for services (utility revenue included), licenses, fees and permits, fines, self-insurance contributions and other revenue. Bond and obligation proceeds, interfund transfers and fund balance are not included.",
+          "value": {
+            "amount": 1847245139,
+            "receipt": {
+              "doc": "fy2027-executive-budget-plan",
+              "page": 373,
+              "pageLabel": "printed page 373",
+              "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+              "row": "Operating Resources Subtotal",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-operating",
+          "basis": "Budgeted revenue estimate of the General Fund (the operating sub-fund) by source, as the first section of the Summary of Revenues by Fund and Source prints it. The Capital - General Fund's revenue is not included.",
+          "value": {
+            "amount": 502714819,
+            "receipt": {
+              "doc": "fy2027-executive-budget-plan",
+              "page": 377,
+              "pageLabel": "printed page 377",
+              "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+              "row": "Total General Fund",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "budgeted-expenditures",
+          "precision": 1,
+          "title": "Summary of Expenditures by Department",
+          "total": {
+            "amount": 2870000000,
+            "receipt": {
+              "doc": "fy2027-executive-budget-plan",
+              "page": 393,
+              "pageLabel": "printed page 393",
+              "table": "Summary of Expenditures by Department",
+              "row": "Total Expenditures",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "arts-and-culture",
+              "name": "Arts and Culture",
+              "original": "Arts and Culture",
+              "amount": 29342192,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Arts and Culture",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "business-services",
+              "name": "Business Services",
+              "original": "Business Services",
+              "amount": 17447000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Business Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "centralized-appropriations",
+              "name": "Centralized Appropriations",
+              "original": "Centralized Appropriations",
+              "amount": 310570000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Centralized Appropriations",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 21188000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "City Attorney",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 1123000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "City Auditor",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1780000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "City Clerk",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 12540000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "City Manager",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "code-compliance",
+              "name": "Code Compliance",
+              "original": "Code Compliance",
+              "amount": 2778000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Code Compliance",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "community-services",
+              "name": "Community Services",
+              "original": "Community Services",
+              "amount": 60700382,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Community Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "contingencies",
+              "name": "Contingencies",
+              "original": "Contingencies",
+              "amount": 76222000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Contingencies",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "department-of-innovation-and-technology",
+              "name": "Department of Innovation and Technology",
+              "original": "Department of Innovation & Technology",
+              "amount": 75672591,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Department of Innovation & Technology",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 13170472,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Development Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 8466000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Economic Development",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "energy-resources",
+              "name": "Energy Resources",
+              "original": "Energy Resources",
+              "amount": 63385862,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Energy Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "engineering",
+              "name": "Engineering",
+              "original": "Engineering",
+              "amount": 12764905,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Engineering",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "environmental-and-sustainability",
+              "name": "Environmental and Sustainability",
+              "original": "Environmental and Sustainability",
+              "amount": 4533247,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Environmental and Sustainability",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "facilities-management",
+              "name": "Facilities Management",
+              "original": "Facilities Management",
+              "amount": 25668285,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Facilities Management",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "falcon-field-airport",
+              "name": "Falcon Field Airport",
+              "original": "Falcon Field Airport",
+              "amount": 2963000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Falcon Field Airport",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "financial-services",
+              "name": "Financial Services",
+              "original": "Financial Services",
+              "amount": 5281000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Financial Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "fleet-services",
+              "name": "Fleet Services",
+              "original": "Fleet Services",
+              "amount": 67755648,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Fleet Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 172290000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Human Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "library-services",
+              "name": "Library Services",
+              "original": "Library Services",
+              "amount": 12595000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Library Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor and Council",
+              "amount": 1078000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Mayor and Council",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "mesa-fire-and-medical",
+              "name": "Mesa Fire and Medical",
+              "original": "Mesa Fire and Medical",
+              "amount": 180884375,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Mesa Fire and Medical",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "mesa-public-safety-support",
+              "name": "Mesa Public Safety Support",
+              "original": "Mesa Public Safety Support",
+              "amount": 24337493,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Mesa Public Safety Support",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 12013000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Municipal Court",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "office-of-erp-management",
+              "name": "Office of ERP Management",
+              "original": "Office of ERP Management",
+              "amount": 1326913,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Office of ERP Management",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "office-of-management-and-budget",
+              "name": "Office of Management and Budget",
+              "original": "Office of Management and Budget",
+              "amount": 2645000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Office of Management and Budget",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "office-of-urban-transformation",
+              "name": "Office of Urban Transformation",
+              "original": "Office of Urban Transformation",
+              "amount": 2016000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Office of Urban Transformation",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "parks-recreation-and-community-facilities",
+              "name": "Parks, Recreation and Community Facilities",
+              "original": "Parks, Recreation and Community Facilities",
+              "amount": 55434500,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Parks, Recreation and Community Facilities",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 325105498,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Police",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "project-management-program",
+              "name": "Project Management Program",
+              "original": "Project Management Program",
+              "amount": 973595000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Project Management Program",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "public-information-and-communications",
+              "name": "Public Information and Communications",
+              "original": "Public Information and Communications",
+              "amount": 2733000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Public Information and Communications",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "solid-waste",
+              "name": "Solid Waste",
+              "original": "Solid Waste",
+              "amount": 49893000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Solid Waste",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "transit-services",
+              "name": "Transit Services",
+              "original": "Transit Services",
+              "amount": 32963712,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Transit Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 59315000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Transportation",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            },
+            {
+              "key": "water-resources",
+              "name": "Water Resources",
+              "original": "Water Resources",
+              "amount": 148422925,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 393,
+                "pageLabel": "printed page 393",
+                "table": "Summary of Expenditures by Department",
+                "row": "Water Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/2027 Adopted Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-operating",
+          "precision": 1,
+          "title": "Summary of Expenditures by Fund and Department, General Fund",
+          "total": {
+            "amount": 619175313,
+            "receipt": {
+              "doc": "fy2027-executive-budget-plan",
+              "page": 396,
+              "pageLabel": "printed page 396",
+              "table": "Summary of Expenditures by Fund and Department, General Fund",
+              "row": "Total General Fund",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "arts-and-culture",
+              "name": "Arts and Culture",
+              "original": "Arts and Culture",
+              "amount": 200294,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Arts and Culture",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "business-services",
+              "name": "Business Services",
+              "original": "Business Services",
+              "amount": 15379506,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Business Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "centralized-appropriations",
+              "name": "Centralized Appropriations",
+              "original": "Centralized Appropriations",
+              "amount": -10060406,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Centralized Appropriations",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 8817631,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "City Attorney",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 1123000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "City Auditor",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1775242,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "City Clerk",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 11895982,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "City Manager",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "code-compliance",
+              "name": "Code Compliance",
+              "original": "Code Compliance",
+              "amount": 2605920,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Code Compliance",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "community-services",
+              "name": "Community Services",
+              "original": "Community Services",
+              "amount": 7100780,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Community Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "department-of-innovation-and-technology",
+              "name": "Department of Innovation and Technology",
+              "original": "Department of Innovation & Technology",
+              "amount": 65327719,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Department of Innovation & Technology",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 11664037,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Development Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 5538711,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Economic Development",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "energy-resources",
+              "name": "Energy Resources",
+              "original": "Energy Resources",
+              "amount": 557906,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Energy Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "engineering",
+              "name": "Engineering",
+              "original": "Engineering",
+              "amount": 11307171,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Engineering",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "environmental-and-sustainability",
+              "name": "Environmental and Sustainability",
+              "original": "Environmental and Sustainability",
+              "amount": 174081,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Environmental and Sustainability",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "facilities-management",
+              "name": "Facilities Management",
+              "original": "Facilities Management",
+              "amount": 24467959,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Facilities Management",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "financial-services",
+              "name": "Financial Services",
+              "original": "Financial Services",
+              "amount": 4994414,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Financial Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 6204260,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Human Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "library-services",
+              "name": "Library Services",
+              "original": "Library Services",
+              "amount": 12189000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Library Services",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor and Council",
+              "amount": 1078000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Mayor and Council",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "mesa-fire-and-medical",
+              "name": "Mesa Fire and Medical",
+              "original": "Mesa Fire and Medical",
+              "amount": 109270541,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Mesa Fire and Medical",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "mesa-public-safety-support",
+              "name": "Mesa Public Safety Support",
+              "original": "Mesa Public Safety Support",
+              "amount": 21969850,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Mesa Public Safety Support",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 11120496,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Municipal Court",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "office-of-erp-management",
+              "name": "Office of ERP Management",
+              "original": "Office of ERP Management",
+              "amount": 1326913,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Office of ERP Management",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "office-of-management-and-budget",
+              "name": "Office of Management and Budget",
+              "original": "Office of Management and Budget",
+              "amount": 2619759,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Office of Management and Budget",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "office-of-urban-transformation",
+              "name": "Office of Urban Transformation",
+              "original": "Office of Urban Transformation",
+              "amount": 1439890,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Office of Urban Transformation",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "parks-recreation-and-community-facilities",
+              "name": "Parks, Recreation and Community Facilities",
+              "original": "Parks, Recreation and Community Facilities",
+              "amount": 33122499,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Parks, Recreation and Community Facilities",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 242602411,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Police",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "project-management-program",
+              "name": "Project Management Program",
+              "original": "Project Management Program",
+              "amount": 10232293,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Project Management Program",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "public-information-and-communications",
+              "name": "Public Information and Communications",
+              "original": "Public Information and Communications",
+              "amount": 2733000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Public Information and Communications",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 256127,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Transportation",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "water-resources",
+              "name": "Water Resources",
+              "original": "Water Resources",
+              "amount": 140327,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 396,
+                "pageLabel": "printed page 396",
+                "table": "Summary of Expenditures by Fund and Department, General Fund",
+                "row": "Water Resources",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "operating-resources",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Summary of Resources by Source)",
+          "total": {
+            "amount": 1847245139,
+            "receipt": {
+              "doc": "fy2027-executive-budget-plan",
+              "page": 373,
+              "pageLabel": "printed page 373",
+              "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+              "row": "Operating Resources Subtotal",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "sales-and-use-taxes",
+              "name": "Sales and Use Taxes",
+              "original": "Sales and Use Taxes",
+              "amount": 337890000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Sales and Use Taxes",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "secondary-property-tax-city",
+              "name": "Secondary Property Tax - City",
+              "original": "Secondary Property Tax - City",
+              "amount": 46393000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Secondary Property Tax - City",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "secondary-property-tax-community-facility-districts",
+              "name": "Secondary Property Tax - Community Facility Districts",
+              "original": "Secondary Property Tax - Community Facility Districts",
+              "amount": 5817000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Secondary Property Tax - Community Facility Districts",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "transient-occupancy-taxes",
+              "name": "Transient Occupancy Taxes",
+              "original": "Transient Occupancy Taxes",
+              "amount": 6489000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Transient Occupancy Taxes",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "other-taxes",
+              "name": "Other Taxes",
+              "original": "Other Taxes",
+              "amount": 42000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Other Taxes",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "federal-grants-and-reimbursements",
+              "name": "Federal Grants and Reimbursements",
+              "original": "Federal Grants & Reimbursements",
+              "amount": 84831863,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Federal Grants & Reimbursements",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "state-shared-revenues",
+              "name": "State Shared Revenues",
+              "original": "State Shared Revenues",
+              "amount": 280948000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "State Shared Revenues",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "state-grants-and-reimbursements",
+              "name": "State Grants and Reimbursements",
+              "original": "State Grants and Reimbursements",
+              "amount": 6947130,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "State Grants and Reimbursements",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "county-and-other-governments-revenues",
+              "name": "County and Other Governments Revenues",
+              "original": "County and Other Governments Revenues",
+              "amount": 78607749,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "County and Other Governments Revenues",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "general",
+              "name": "General",
+              "original": "General",
+              "amount": 99446000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "General",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture and Recreation",
+              "amount": 15230000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Culture and Recreation",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "enterprise",
+              "name": "Enterprise",
+              "original": "Enterprise",
+              "amount": 615227150,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Enterprise",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "business-licenses",
+              "name": "Business Licenses",
+              "original": "Business Licenses",
+              "amount": 4194000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Business Licenses",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "permits",
+              "name": "Permits",
+              "original": "Permits",
+              "amount": 11802000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Permits",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "fees",
+              "name": "Fees",
+              "original": "Fees",
+              "amount": 26416000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Fees",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "court-fees",
+              "name": "Court Fees",
+              "original": "Court Fees",
+              "amount": 5390000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Court Fees",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "culture-and-recreation-fees",
+              "name": "Culture and Recreation Fees",
+              "original": "Culture and Recreation Fees",
+              "amount": 1801000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Culture and Recreation Fees",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "court-fines",
+              "name": "Court Fines",
+              "original": "Court Fines",
+              "amount": 2966000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Court Fines",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "other-fines",
+              "name": "Other Fines",
+              "original": "Other Fines",
+              "amount": 690000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Other Fines",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "self-insurance-contributions",
+              "name": "Self Insurance Contributions",
+              "original": "Self Insurance Contributions",
+              "amount": 168153000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Self Insurance Contributions",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 16745000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Interest",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "contributions-and-donations",
+              "name": "Contributions and Donations",
+              "original": "Contributions and Donations",
+              "amount": 6936247,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Contributions and Donations",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "sale-of-property",
+              "name": "Sale of Property",
+              "original": "Sale of Property",
+              "amount": 260000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Sale of Property",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "other-revenues",
+              "name": "Other Revenues",
+              "original": "Other Revenues",
+              "amount": 24023000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 373,
+                "pageLabel": "printed page 373",
+                "table": "Budgeted revenue estimate (Summary of Resources by Source)",
+                "row": "Other Revenues",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-fund-type",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating-resources",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)",
+          "total": {
+            "amount": 1847245139,
+            "receipt": {
+              "doc": "fy2027-executive-budget-plan",
+              "page": 392,
+              "pageLabel": "printed page 392",
+              "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)",
+              "row": "Total City Revenues",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "Total General Fund",
+              "amount": 503026892,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 378,
+                "pageLabel": "printed page 378",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)",
+                "row": "Total General Fund",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "enterprise-funds",
+              "name": "Enterprise Funds",
+              "original": "Total Enterprise Funds",
+              "amount": 579013433,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 379,
+                "pageLabel": "printed page 379",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)",
+                "row": "Total Enterprise Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "restricted-funds",
+              "name": "Restricted Funds",
+              "original": "Total Restricted Funds",
+              "amount": 428962610,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 386,
+                "pageLabel": "printed page 386",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)",
+                "row": "Total Restricted Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "internal-service-funds",
+              "name": "Internal Service Funds",
+              "original": "Total Internal Service Funds",
+              "amount": 13155866,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 387,
+                "pageLabel": "printed page 387",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)",
+                "row": "Total Internal Service Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "grant-funds",
+              "name": "Grant Funds",
+              "original": "Total Grant Funds",
+              "amount": 95776114,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 389,
+                "pageLabel": "printed page 389",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)",
+                "row": "Total Grant Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "trust-funds",
+              "name": "Trust Funds",
+              "original": "Total Trust Funds",
+              "amount": 168597488,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 390,
+                "pageLabel": "printed page 390",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)",
+                "row": "Total Trust Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "debt-service-funds",
+              "name": "Debt Service Funds",
+              "original": "Total Debt Service Funds",
+              "amount": 46393000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 390,
+                "pageLabel": "printed page 390",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)",
+                "row": "Total Debt Service Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "bond-and-obligation-funds",
+              "name": "Bond and Obligation Funds",
+              "original": "Total Bond and Obligation Funds",
+              "amount": 12319736,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 392,
+                "pageLabel": "printed page 392",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)",
+                "row": "Total Bond and Obligation Funds",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-operating",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+          "total": {
+            "amount": 502714819,
+            "receipt": {
+              "doc": "fy2027-executive-budget-plan",
+              "page": 377,
+              "pageLabel": "printed page 377",
+              "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+              "row": "Total General Fund",
+              "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "sales-and-use-taxes",
+              "name": "Sales and Use Taxes",
+              "original": "Sales and Use Taxes",
+              "amount": 202734087,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Sales and Use Taxes",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "other-taxes",
+              "name": "Other Taxes",
+              "original": "Other Taxes",
+              "amount": 42000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Other Taxes",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "federal-grants-and-reimbursements",
+              "name": "Federal Grants and Reimbursements",
+              "original": "Federal Grants & Reimbursements",
+              "amount": 547588,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Federal Grants & Reimbursements",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "state-shared-revenues",
+              "name": "State Shared Revenues",
+              "original": "State Shared Revenues",
+              "amount": 222593688,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "State Shared Revenues",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "county-and-other-governments-revenues",
+              "name": "County and Other Governments Revenues",
+              "original": "County and Other Governments Revenues",
+              "amount": 9769273,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "County and Other Governments Revenues",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "general",
+              "name": "General",
+              "original": "General",
+              "amount": 33034843,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "General",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture and Recreation",
+              "amount": 4166077,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Culture and Recreation",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "enterprise",
+              "name": "Enterprise",
+              "original": "Enterprise",
+              "amount": 1650,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Enterprise",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "business-licenses",
+              "name": "Business Licenses",
+              "original": "Business Licenses",
+              "amount": 4194000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Business Licenses",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "permits",
+              "name": "Permits",
+              "original": "Permits",
+              "amount": 11802000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Permits",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "fees",
+              "name": "Fees",
+              "original": "Fees",
+              "amount": 769409,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Fees",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "court-fees",
+              "name": "Court Fees",
+              "original": "Court Fees",
+              "amount": 2892116,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Court Fees",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "culture-and-recreation-fees",
+              "name": "Culture and Recreation Fees",
+              "original": "Culture and Recreation Fees",
+              "amount": 765,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Culture and Recreation Fees",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "court-fines",
+              "name": "Court Fines",
+              "original": "Court Fines",
+              "amount": 2655982,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Court Fines",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "other-fines",
+              "name": "Other Fines",
+              "original": "Other Fines",
+              "amount": 539246,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Other Fines",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 3120731,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Interest",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "contributions-and-donations",
+              "name": "Contributions and Donations",
+              "original": "Contributions and Donations",
+              "amount": 331000,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Contributions and Donations",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            },
+            {
+              "key": "other-revenues",
+              "name": "Other Revenues",
+              "original": "Other Revenues",
+              "amount": 3520364,
+              "receipt": {
+                "doc": "fy2027-executive-budget-plan",
+                "page": 377,
+                "pageLabel": "printed page 377",
+                "table": "Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)",
+                "row": "Other Revenues",
+                "column": "City of Mesa, Fiscal Year 2026/27 - Adopted: FY 2026/27 Adopted Budget"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2027-tentative-all-by-department",
+      "description": "fy2027-tentative: the 37 lines of \"Summary of Expenditures by Department and Fund (Schedule F), department totals\" add up to its stated total of 2,870,000,000 (within the book's rounding, 19)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-tentative-all-by-department",
+      "description": "fy2027-tentative: the total of \"Summary of Expenditures by Department and Fund (Schedule F), department totals\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-tentative-general-fund-by-department",
+      "description": "fy2027-tentative: the 32 lines of \"Summary of Expenditures by Fund and Department (Schedule E), General Fund\" add up to its stated total of 619,175,313 (within the book's rounding, 16.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-tentative-general-fund-by-department",
+      "description": "fy2027-tentative: the total of \"Summary of Expenditures by Fund and Department (Schedule E), General Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-tentative-revenue-by-fund-type",
+      "description": "fy2027-tentative: the 8 lines of \"Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)\" add up to its stated total of 1,847,245,139 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-tentative-revenue-by-fund-type",
+      "description": "fy2027-tentative: the total of \"Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), fund type totals)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-tentative-general-fund-revenue-by-source",
+      "description": "fy2027-tentative: the 18 lines of \"Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)\" add up to its stated total of 502,714,819 (within the book's rounding, 9.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-tentative-general-fund-revenue-by-source",
+      "description": "fy2027-tentative: the total of \"Budgeted revenue estimate (Summary of Revenues by Fund and Source (Schedule C), General Fund)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-tentative-positions-by-fund-type",
+      "description": "fy2027-tentative: the 7 lines of \"Full-Time Employees and Personnel Compensation (Schedule G), fund type totals\" add up to its stated total of 4,816.8 (within the book's rounding, 0.4)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-tentative-positions-by-fund-type",
+      "description": "fy2027-tentative: the total of \"Full-Time Employees and Personnel Compensation (Schedule G), fund type totals\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-tentative-spending",
+      "description": "fy2027-tentative: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-tentative-revenue",
+      "description": "fy2027-tentative: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-tentative-positions",
+      "description": "fy2027-tentative: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-tentative",
+      "description": "fy2027-tentative: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-tentative",
+      "description": "fy2027-tentative: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-all-by-department",
+      "description": "fy2027-adopted: the 37 lines of \"Summary of Expenditures by Department\" add up to its stated total of 2,870,000,000 (within the book's rounding, 19)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-all-by-department",
+      "description": "fy2027-adopted: the total of \"Summary of Expenditures by Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-general-fund-by-department",
+      "description": "fy2027-adopted: the 32 lines of \"Summary of Expenditures by Fund and Department, General Fund\" add up to its stated total of 619,175,313 (within the book's rounding, 16.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-general-fund-by-department",
+      "description": "fy2027-adopted: the total of \"Summary of Expenditures by Fund and Department, General Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-revenue-by-source",
+      "description": "fy2027-adopted: the 24 lines of \"Budgeted revenue estimate (Summary of Resources by Source)\" add up to its stated total of 1,847,245,139 (within the book's rounding, 12.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-revenue-by-source",
+      "description": "fy2027-adopted: the total of \"Budgeted revenue estimate (Summary of Resources by Source)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-revenue-by-fund-type",
+      "description": "fy2027-adopted: the 8 lines of \"Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)\" add up to its stated total of 1,847,245,139 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-revenue-by-fund-type",
+      "description": "fy2027-adopted: the total of \"Budgeted revenue estimate (Summary of Revenues by Fund and Source, fund type totals)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-general-fund-revenue-by-source",
+      "description": "fy2027-adopted: the 18 lines of \"Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)\" add up to its stated total of 502,714,819 (within the book's rounding, 9.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-general-fund-revenue-by-source",
+      "description": "fy2027-adopted: the total of \"Budgeted revenue estimate (Summary of Revenues by Fund and Source, General Fund)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-adopted-spending",
+      "description": "fy2027-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-adopted-revenue",
+      "description": "fy2027-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-adopted",
+      "description": "fy2027-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-adopted",
+      "description": "fy2027-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "f57822d37ba39d3cb95f2a3bf1a80a9ca1557f767aa6081846e1da62f41cd378"
+    }
+  ],
+  "notes": [
+    "Mesa adopts one all-inclusive annual budget for every City fund, as Arizona's constitution and statutes require: the General Fund, the City-owned utilities (electric, gas, water, wastewater and solid waste, in the Utility Fund), restricted, grant, trust, debt service and capital (bond and obligation) funds and a contingency. Arizona's budget law sets the total as a ceiling on the year's expenditures.",
+    "Each year's tentative budget (May) and final budget (June) are recorded as separate snapshots; the stage comes from each document's edition, never from a column header alone.",
+    "Revenue tables are the budget's revenue estimates, recorded under the lead's ruling and labeled \"Budgeted revenue estimate (...)\"; they are not collections.",
+    "The summary of the tentative budget and the notice of the public hearing are published twice after the tentative adoption (for FY 2027, May 23 and May 30, 2026); they are not recorded as events, because the shared timeline places a notice before the Council's votes.",
+    "The final budget's Auditor General schedules posted for FY 2026/27 (fy2627-final-auditor-general.pdf, \"Fiscal Year 2026/27 - Final\") print the same figures as the tentative schedules on every page and still head the budget year's columns \"FY 2026/27 Proposed\" and say \"As of the date the proposed budget was prepared\"; they are not read as the adopted budget. The adopted snapshot comes from the Executive Budget Plan, whose schedules print \"Fiscal Year 2026/27 - Adopted\" and \"FY 2026/27 Adopted Budget\", and whose figures equal the tentative budget's in every table read here (total $2,870,000,000).",
+    "The FY 2026/27 Executive Budget Plan prints no Schedule A or Schedule G among its financial schedules; its FTE table (Figure 26, \"Budgeted FY 2026/27\") names no stage, so adopted positions are not recorded for FY 2027 (the tentative schedules' 4,816.8 FTE equals that table's total)."
+  ]
+}
