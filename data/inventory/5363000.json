@@ -9,11 +9,13 @@
       "url": "https://data.seattle.gov",
       "format": "none found",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "",
       "update_frequency": "",
       "notes": "Searched the data.seattle.gov catalog (Socrata) for checkbook, payments, vendor, purchase, expenditure and spending; no vendor-payment dataset exists. Closest are the budget datasets and Technology/Neighborhood Matching Funds. Builders should ask the City whether vendor payments are published elsewhere (Seattle Purchasing and Contracting page https://www.seattle.gov/purchasing-and-contracting has bid and contract info only).",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "Not published: data.seattle.gov's 148 datasets include no vendor payments with payees; purchasing publishes only bids and contracts (checked 2026-12-14). We contact no one."
     },
     "budget_enacted": {
       "exists": "yes",
