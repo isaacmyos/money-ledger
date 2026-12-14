@@ -27,6 +27,9 @@ Decide each snapshot's stage (proposed or adopted) from the document edition: go
 ## Revenue
 Record the budget's revenue tables even when they're headed "Estimate", "Estimated" or "Forecast". That's what a budget's revenue is. Label them "Budgeted revenue estimate (<table>)", per the lead's ruling in docs/budgets-requests.md. Skip revenue only if the book prints none.
 
+## Dates in words
+Any text a reader sees (notes, license and source descriptions, labels) writes dates in words, e.g. "December 14, 2026", never as "2026-12-14". Data fields keep ISO dates. tests/site/sentences.test.ts enforces this.
+
 ## No Chrome
 Agents don't use Chrome at all; the safety system denies it. Use only workspace downloads (curl or Node) with the honest User-Agent. Don't weaken TLS or add certificates. If a source can't be fetched that way, record it as blocked.
 

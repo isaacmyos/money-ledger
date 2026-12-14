@@ -13,6 +13,9 @@ You are a worker on "Every Tax Dollar" (repo /home/claude/money-ledger), a nonpa
 
 Always use an honest User-Agent: "EveryTaxDollarBot/1.0 (+https://github.com/isaacmyos/money-ledger)". Never spoof headers (no fake Referer or cookies), never solve CAPTCHAs, never log in. If a source refuses all three routes, stop and report it.
 
+## Dates in words
+Any text a reader sees (notes, license and source descriptions, labels) writes dates in words, e.g. "December 14, 2026", never as "2026-12-14". Data fields keep ISO dates. tests/site/sentences.test.ts enforces this.
+
 ## No Chrome
 Agents don't use Chrome at all; the safety system denies it. Use only workspace downloads (curl or Node) with the honest User-Agent. Don't weaken TLS or add certificates. If a source can't be fetched that way, record it as blocked.
 
