@@ -47,6 +47,70 @@ const PLACE_FIRST_WORDS = new Set(
   RICHMOND AURORA`.split(/\s+/),
 );
 
+/**
+ * Two-word place names: as the first two words of a payee name they name a place ("SAN FRANCISCO
+ * SYMPHONY", "LOS ANGELES COUNTY"), so neither word counts as a given name. A later word that is a
+ * given name still counts, so ambiguous names stay withheld.
+ */
+const PLACE_FIRST_PAIRS = new Set([
+  "SAN FRANCISCO",
+  "SAN DIEGO",
+  "SAN JOSE",
+  "SAN ANTONIO",
+  "SAN BERNARDINO",
+  "SAN MATEO",
+  "SAN JUAN",
+  "SAN LUIS",
+  "SAN MARCOS",
+  "SAN RAFAEL",
+  "SANTA FE",
+  "SANTA CLARA",
+  "SANTA MONICA",
+  "SANTA BARBARA",
+  "SANTA CRUZ",
+  "SANTA ANA",
+  "SANTA ROSA",
+  "LOS ANGELES",
+  "LAS VEGAS",
+  "LAS CRUCES",
+  "EL PASO",
+  "NEW YORK",
+  "NEW ORLEANS",
+  "NEW JERSEY",
+  "NEW MEXICO",
+  "NEW HAMPSHIRE",
+  "SALT LAKE",
+  "FORT WORTH",
+  "FORT COLLINS",
+  "KANSAS CITY",
+  "SIOUX FALLS",
+  "LITTLE ROCK",
+  "DES MOINES",
+  "VIRGINIA BEACH",
+  "ST LOUIS",
+  "ST PAUL",
+  "NORTH CAROLINA",
+  "SOUTH CAROLINA",
+  "NORTH DAKOTA",
+  "SOUTH DAKOTA",
+  "WEST VIRGINIA",
+  "RHODE ISLAND",
+  "BATON ROUGE",
+  "CORPUS CHRISTI",
+  "COLORADO SPRINGS",
+  "OKLAHOMA CITY",
+  "JERSEY CITY",
+  "LONG BEACH",
+  "GRAND RAPIDS",
+]);
+
+/** How many leading words name a place, and so are not read as given names. */
+function placePrefixLength(plain: string[]): number {
+  if (plain.length >= 2 && PLACE_FIRST_PAIRS.has(`${plain[0]} ${plain[1]}`)) return 2;
+  if (plain.length >= 1 && PLACE_FIRST_WORDS.has(plain[0] ?? "")) return 1;
+  return 0;
+}
+
 /** Census 1990 given names (built by given-names-build.ts), less the common words above. */
 const GIVEN: ReadonlySet<string> = new Set(
   (
@@ -222,8 +286,8 @@ function personLike(ws: string[]): string | null {
   if (plain.length < 2 || plain.length > (joined ? 6 : 4)) return null;
   if (plain[0] === "SAINT" || plain[0] === "ST") return null;
   if (plain.some((w) => PLACE_ABBREVIATIONS.has(w))) return null;
-  if (plain.some((w, i) => GIVEN.has(w) && !(i === 0 && PLACE_FIRST_WORDS.has(w))))
-    return "given_name";
+  const place = placePrefixLength(plain);
+  if (plain.some((w, i) => GIVEN.has(w) && i >= place)) return "given_name";
   const initials = plain.filter((w) => w.length === 1).length;
   if (initials >= 1 && initials < plain.length && plain.length <= 4) return "initial";
   return null;

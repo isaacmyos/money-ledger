@@ -196,6 +196,23 @@ describe("place names are not first names; Houston regressions", () => {
   });
 });
 
+describe("two-word place names are not first names (San Francisco)", () => {
+  it.each([
+    "SAN FRANCISCO SYMPHONY",
+    "SAN FRANCISCO OPERA",
+    "LOS ANGELES PHILHARMONIC",
+    "SAN JOSE WATER",
+    "LAS VEGAS VALLEY",
+  ])("%s is not read as a person", (name) => expect(isPersonLike(name), name).toBe(false));
+  it.each(["SAN FRANCISCO MARIA", "LOS ANGELES JOHN SMITH"])(
+    "%s stays withheld: a later given name still counts",
+    (name) => expect(isPersonLike(name), name).toBe(true),
+  );
+  it("a single word that is a place stays as before", () => {
+    expect(isPersonLike("HOUSTON JOHN")).toBe(true);
+  });
+});
+
 describe("a company suffix or organization word beats an honorific or a first name (Mesa)", () => {
   it.each([
     "MR Tanner Development and Construction Inc",
