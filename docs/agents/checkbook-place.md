@@ -22,6 +22,12 @@ Never accept a site's terms, disclaimer, license click-through or cookie/consent
 ## No Chrome
 Agents don't use Chrome at all; the safety system denies it. Use only workspace downloads (curl or Node) with the honest User-Agent. Never disable or weaken TLS verification. One exception is allowed: if a server leaves out its intermediate certificate, you may add that exact intermediate, downloaded from the issuing CA's official repository (the AIA URL in the server certificate), with verification still on and the chain ending at a root already in the system store, via CURL_CA_BUNDLE as Connecticut does. Never trust a self-signed or unknown root. If a source can't be fetched that way, record it as blocked.
 
+## Terms that bind by use
+If a portal's terms say that using, downloading or machine-reading the data counts as accepting them, and they put obligations on the user (indemnity, venue, warranty waivers aimed at the user), stop and report: that is the owner's decision (Sacramento ruling).
+
+## One scope per year
+Publish a year only if the source lists the same kinds of payments, with the same thresholds, all year. A year whose scope changes partway (a threshold added or lifted, a payment type starting mid-year) ranks payees wrongly: leave it out and say why (Charleston SC ruling). Likewise hold back years whose totals jump on rows the publisher doesn't explain until an outside figure can check them (Nevada ruling).
+
 ## Check robots.txt first
 Read every group that applies to us: `*`, EveryTaxDollarBot, AND any group naming Claude's agents (ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai). Our fetches are Claude-driven, so a Disallow in a Claude-named group binds us too.
 Before any download, fetch the host's robots.txt. If it disallows the paths you need for all agents or for ours, stop, record the place as blocked in your report, and don't use Chrome to get around it. Same if the only route is a one-search-at-a-time export, a login, or a backend the safety system denies.
