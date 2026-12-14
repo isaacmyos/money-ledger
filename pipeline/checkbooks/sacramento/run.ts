@@ -122,7 +122,7 @@ export function buildYear(d: SacYearData): Built {
   const payees = buildPayees(
     d.payees.map((p) => ({
       // "DELL MARKETING LP., C/O DELL USA LP": show the payee, not the mailing line.
-      name: p.payee.replace(/,?\s+C\/O\s.*$/i, ""),
+      name: p.payee.replace(/^"(.*)"$/, "$1").replace(/,?\s+C\/O\s.*$/i, ""),
       cents: p.cents,
       stateType: sacPayeeType(p.payee),
     })),
