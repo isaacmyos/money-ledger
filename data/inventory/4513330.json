@@ -13,7 +13,9 @@
       "years": "recent months and archive on the page (about 70 monthly links; earliest not checked)",
       "update_frequency": "monthly",
       "notes": "Fields: vendor, check date, description, division, amount. Sample file downloads fine: https://www.charleston-sc.gov/DocumentCenter/View/36635/STR5-24XLS (Excel, 235 KB). Each month is a separate file, so a builder must collect the links from the page.",
-      "dataset_ids": ["DocumentCenter/View/36635", "DocumentCenter/View/36712"]
+      "dataset_ids": ["DocumentCenter/View/36635", "DocumentCenter/View/36712"],
+      "blocked": true,
+      "blockedReason": "Only 2025 has all twelve monthly files, and its scope changes mid-year: January to August list no payment over $100,000 and January to April no purchase-card lines, so payee totals for the year would be misleading (built and declined, December 14, 2026; docs/checkbooks-requests.md)"
     },
     "budget_enacted": {
       "exists": "yes",
