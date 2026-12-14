@@ -1,0 +1,597 @@
+{
+  "worker": "checkbooks-austin",
+  "entries": [
+    {
+      "url": "https://austin.widen.net/content/b4kf8zwsjw/pdf/comprehensive_annual_financial_report_2014.pdf",
+      "label": "City of Austin Comprehensive Annual Financial Report, fiscal year ended September 30, 2014",
+      "path": "data/raw/checkbooks/4805000/acfr/comprehensive_annual_financial_report_2014.pdf",
+      "retrieved": "2026-12-14",
+      "sha256": "beb0236b27465599dd61e8a256771f96e67f3f5d83a532b056e2ab92a81ff362",
+      "bytes": 7247211
+    },
+    {
+      "url": "https://austin.widen.net/content/etv0g3zthq/pdf/FY2024-City-of-Austin-ACFR.pdf",
+      "label": "City of Austin Annual Comprehensive Financial Report, year ended September 30, 2024",
+      "path": "data/raw/checkbooks/4805000/acfr/FY2024-City-of-Austin-ACFR.pdf",
+      "retrieved": "2026-12-14",
+      "sha256": "438e10f9a1efce799c4139a79ce4d274ffb657c27265586382ee7c0725f5579c",
+      "bytes": 9504858
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2009'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2009/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "c636c97b50d5d408ee96623058c60b22bb807ec9bf37fb1b39dd80f295d19bb1",
+      "bytes": 2221179
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2010'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2010/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "43cd8bdd25dca96842171f04ba82199287116b350a1be50d4256bbfc0db834cc",
+      "bytes": 2220381
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2011'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2011/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "571917d87d78f56231996f22dae9e77afd50c0df1849066ab006c5facadbe632",
+      "bytes": 1605097
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2012'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2012/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "72a28070e856c87e51112bb71cdf7852ab6c79ec809eae01a030aab4c2726a18",
+      "bytes": 1508266
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2013'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2013/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "3949d1b638f250fcd4546a9fb7197f6a9b0f54a78bd9958b1d3d77f8ecd06b5d",
+      "bytes": 1456347
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2014'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2014/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "ac9da415cd70d94343423b6039a41c9906baa225bb8cf445e3aafbc1fcd8fb2a",
+      "bytes": 1429837
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2015'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2015/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "d27a4cfd29d9a7a08cd2368b6956d2b05bab7400f0ee0da022b55ffdc59999bf",
+      "bytes": 1383966
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2016'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2016/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "7ad20f784d442e79d4379a56c01e55d6122cf1df9abfa45a155855abe2bbca20",
+      "bytes": 1345594
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2017'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2017/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "a89cd28b44a81f6103fce3240d0b9de57ff1331e840102a24d709edc46bb5f2b",
+      "bytes": 1309853
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2018'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2018/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "de9a11f31fc775e529b1ee1845f2f634e9e7a4fd5133b2924c7b4156bac74351",
+      "bytes": 1271973
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2019'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2019/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "50842b763f8d86243041d28ada1b58587ada3408a42cf70f05eb95b07622f172",
+      "bytes": 1336930
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2020'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2020/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "4cae6ec69088a627139e78406608dd12e6784759c93fd57b37bf43113deab3cd",
+      "bytes": 1246271
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2021'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2021/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "a2aa21f187a0280b01fc07bdfecc6648913a54fca5b44781aadaa13961e6a349",
+      "bytes": 1105106
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2022'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2022/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "983a1aeaeff47b7d2133a2d559958a5339dc9fa65d5d189fb1176b54c6c80be6",
+      "bytes": 1111472
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2023'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2023/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "c392d7af61539a7a897f42abe28bd1f8b3123e1060820e5b9c059caf1fd23cb5",
+      "bytes": 1275969
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2024'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2024/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "8b70bfd9197f9082456c7265ea79c4199190b752a04f3b2c25d347c3f2a182fe",
+      "bytes": 1508474
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2025'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2025/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "6598f32dde69489e988d695520f637d4207b9f0402392839f9c71c72578dbdb3",
+      "bytes": 1377839
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2026'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2026/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "03dce9510a2e95e1a4e0031522c3a276995b4474930c8c332603651bdfcb9859",
+      "bytes": 1325283
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2009'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2009/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "6074394d02f185284d97402ad3ed857327701af328a66ec286a3a474e6208500",
+      "bytes": 164
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2010'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2010/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "782f6cb74ee302a11fb1d8b7d433840ec49c0aa5b8b9716b10e09440ccc41764",
+      "bytes": 163
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2011'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2011/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "bbc0eb3a9f2fb139d2f1304e41f5a481e05d5af0b5b6b8459118c6fdbb1d48f6",
+      "bytes": 163
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2012'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2012/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "9b7fea2c22b08c9d2bc24835356f2339e7d7a7682dd0d054906e9ddcb303391e",
+      "bytes": 164
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2013'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2013/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "8220ca23f02ed051a0f4bc37efc5853c680604f0c355921045a009a11652fb6a",
+      "bytes": 163
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2014'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2014/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "f3cc9bd8303e7aa9e8d1bbed2f022865adf3160b7ab5b6f4247413306fc37534",
+      "bytes": 164
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2015'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2015/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "924d354eb0162e9a511f22e68a53f45cbdf4816a2e8cd77858499d81bddaafac",
+      "bytes": 163
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2016'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2016/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "25328caefbc1ace5c00829b066fad3f850c05ddb100f65898d8799a3f2d0297c",
+      "bytes": 163
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2017'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2017/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "bbec5f929c1c5c508d9d9ddac2b0f63398c43a1e7dd630c5470a11908e58d99c",
+      "bytes": 165
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2018'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2018/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "20ce2d3c0bd99cee1d79af091806e1d4c87aeb5a63b2f5fbc516df86128699ef",
+      "bytes": 166
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2019'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2019/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "48adb23efa73d01ff55ade28d8dfdf5fa25d344047f6dcce1bc785e25065296b",
+      "bytes": 166
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2020'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2020/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "8a1edb06f65da011988004afc872c970d40d5d01dd841ad208e18706e4b8b23e",
+      "bytes": 165
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2021'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2021/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "f53963fba5f4b3bde79f8118cd4b7b5613f97903c220f0542f88b3e8446fcb06",
+      "bytes": 165
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2022'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2022/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "1f3e54922c065d610be486dd0da1b03fce77c38687a9bcc6898dc44ea838ba3f",
+      "bytes": 165
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2023'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2023/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "7b6ce588258d63aa1cee4ccd383246635909c2dfcac26f1e240bad5551ee89eb",
+      "bytes": 166
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2024'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2024/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "5cd1b9b1c22dff390ceb64c942ea9a25b2493a5fb0378e6eb24512afdf0d2b03",
+      "bytes": 133
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2025'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2025/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "bd6f845457b1817c5b6525635f164ec3a09bd451fb078aa93c0b8e05a1d4d2c9",
+      "bytes": 133
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20fy_dc%20AS%20fy_label%2C%20cvl_chk_sta_dv%20AS%20check_status%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2026'%20GROUP%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20ORDER%20BY%20fy_dc%2C%20cvl_chk_sta_dv%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2026/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "b2ff5bf88c79a4d802930b9ddd2778b7f6dfdd710e3c6361db0cf9486f5a721c",
+      "bytes": 133
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2009'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2009/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "bfa93a786ee6bdf29a2f3d1f83b6650ac56f4028eadbd96183ff08c6a48e6180",
+      "bytes": 547860
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2010'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2010/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "c5ad64bdb3f969087b2e800ced1220efc9a2db284d50d204be0bc70e1a8a180a",
+      "bytes": 589200
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2011'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2011/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "5451cc238c63d79666509850d5ad612b8a25dd5acf24b25e61c10104d9854e57",
+      "bytes": 378096
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2012'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2012/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "49b3aa501e11a4ed58ce6f08df72e0a1d204a99f508fe0e7761c04ebc156bb3c",
+      "bytes": 357671
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2013'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2013/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "c31772dbbb27b0fd45b59e86f89a40e9251f4379f0a67f7b5d793c9856185dfd",
+      "bytes": 328111
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2014'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2014/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "b1bfcda143ad5daebd6c61f657c624263cc8c34dfe4e2eef951c1a8baa275e47",
+      "bytes": 320874
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2015'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2015/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "fdb6bb420b32f06b5fe2c6bf00549bbdd243e01c0b490327cccbb4cb39dd3fd7",
+      "bytes": 314377
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2016'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2016/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "a2c023a833885c5aaf6f6a95bf4652dea72cc4feeb9e1f0aa3271f1fb3ed0a4d",
+      "bytes": 306332
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2017'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2017/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "e01ae4dfee953287e62c7545c2921349d0ef1711362bdd8869097d3f6ce246c5",
+      "bytes": 300040
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2018'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2018/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "323dde4e5b3444c991d08d204d39e555e6083f6b23948f5acb4271f63ef4d0fd",
+      "bytes": 292784
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2019'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2019/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "7cf29b4b6af5c773c2416416d7dbbf02258c7262cd48873297356cc86aa18116",
+      "bytes": 307186
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2020'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2020/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "65e732e1fa0407915c0628c586d1abd0dc57ff4dce264c892778d8b893a7ffcb",
+      "bytes": 286356
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2021'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2021/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "77e4c9bcc87c29da1f20efec26cc944df8911fc840f8bca5b2f8c7ec094fb43a",
+      "bytes": 255630
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2022'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2022/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "3f936dd6fe370050a198eee8856e9639214372fd5ef861dfba970dec7c681531",
+      "bytes": 262803
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2023'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2023/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "b65a65c8923a0e631c405afb33a974dfc0947dc3aee8a13ab77eb940ee3e1b8d",
+      "bytes": 309638
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2024'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2024/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "24cd3895ef9ef63494cad2752b30f00b89d72258927f7ed5c6019787a71ac818",
+      "bytes": 375606
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2025'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2025/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "de0ee25954fa1ba043707bd205d7877876568fbd047cd495b8e831f9f9f9f784",
+      "bytes": 346640
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2026'%20GROUP%20BY%20lgl_nm%20ORDER%20BY%20lgl_nm%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2026/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "776653c23aa706a2fb624c52d315b1b23957d828d158fd61226f2128430feec9",
+      "bytes": 337183
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2009'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2009/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "0596bbd27671f633e8ab2a793befab6d01a729fcaad543b5caf283df3764877a",
+      "bytes": 1190
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2010'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2010/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "eb998627482b479375ef835fd404b083e996d7b08027603b046ef8cb6c429d9c",
+      "bytes": 1188
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2011'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2011/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "bf8a238d4611dbb8b9509b9d0fc55af721b98edf3a4082d15efe4d60d34d4cf3",
+      "bytes": 1187
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2012'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2012/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "6aa03563f6eca81d3a00069ebca3ca171964981289c1796e320f58d7205e4346",
+      "bytes": 1189
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2013'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2013/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "53335665a7a01d44ac856431b1ad8d1c73ba9c376453dcb16afc5ee56f0e885b",
+      "bytes": 1185
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2014'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2014/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "184d0da8e17cb411665cad51a1b49ae1965e3d59900640bb557a1f16a3aa3022",
+      "bytes": 1191
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2015'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2015/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "2e35d9fd8d4b6c7cc6a425ec1c0efae82291f15e1a01b677930e413f395fb376",
+      "bytes": 1190
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2016'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2016/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "8c2321155f75170055a80eafd8c5eb1e405a0933d1a932613144add0d100b241",
+      "bytes": 1187
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2017'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2017/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "ee4833c128b0b5eb4e882c7685716b9e6e2c9ae136c24d4ae92e3fd65486a899",
+      "bytes": 1183
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2018'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2018/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "2c5fe21af1c323587b85db2c374149b1d362a870de4697b560c077d6a9f43d99",
+      "bytes": 1183
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2019'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2019/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "3e240e2bf0a5b5497373d376ae29eeedee9ee4564f25102355b4bea71087f5d5",
+      "bytes": 1185
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2020'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2020/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "3ffbe5c55fe5692510a9847795a268431fd833e8acb1efece6b6d6e1b305226d",
+      "bytes": 1187
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2021'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2021/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "d26cbf78d050a9ee6b88214551959a2fe7d835c4b2cdc03c24da1f17da80bbc9",
+      "bytes": 1186
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2022'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2022/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "d27f314dbf8022cede7b38769f8ed8a39809c4459ce70f7e237324df9e8bd6c1",
+      "bytes": 1186
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2023'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2023/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "71f221d84a6c8d1f723d244f7a8e48aa8a8e3a4b55446e79bcaa2d7437394c02",
+      "bytes": 1189
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2024'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2024/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "64f3a3e23a6e7653a4a3c3562432b9a0e883dd63d60db1868da0ceb15ec236f1",
+      "bytes": 1193
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2025'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2025/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "8eb4b55524cb2bcb7a6922b17864d21fc420648a7a3b3672fb8007c693be5893",
+      "bytes": 1190
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20per_cd%20AS%20period%2C%20cal_year%20AS%20period_year%2C%20cal_month%20AS%20period_month%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(chk_eft_iss_dt)%20AS%20first_paid%2C%20max(chk_eft_iss_dt)%20AS%20last_paid%20WHERE%20fy_dc%20%3D%20'2026'%20GROUP%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20ORDER%20BY%20per_cd%2C%20cal_year%2C%20cal_month%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/4805000/fy2026/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "c32dacb9d452a878e8891cd56409b4ecf92c092cb89318fe82acea67521e1036",
+      "bytes": 1192
+    }
+  ]
+}
