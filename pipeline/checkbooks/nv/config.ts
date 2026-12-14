@@ -46,9 +46,12 @@ export const NV = {
   rawDir: "data/raw/checkbooks/32",
   host: "https://openbudget.nv.gov",
   page: "https://openbudget.nv.gov/OpenGov/ViewActualSummary.aep?view=Function",
-  /** The first and last complete fiscal years published (FY2027, the current year, is partial). */
+  /**
+   * The first and last fiscal years built. FY2025 and FY2026 are published and complete but held
+   * back (lead ruling, December 14, 2026; NV_HELD_YEARS_NOTE); FY2027, the current year, is partial.
+   */
   firstYear: 2006,
-  lastYear: 2026,
+  lastYear: 2024,
   topPayees: 100,
   terms:
     "Public record of the State of Nevada, published by the Department of Administration's Budget Division on Nevada Open Budget (openbudget.nv.gov); no license is stated. The files are plain downloads, with no terms to accept.",
@@ -85,6 +88,13 @@ export const NV_NO_VENDOR_LABEL =
 /** The current fiscal year, published year to date, and why it is left out. */
 export const NV_PARTIAL_YEAR_NOTE =
   "FY2027 (July 2026 to June 2027) is published year to date and is left out until it is complete.";
+
+/**
+ * Why FY2025 and FY2026 are left out though published (lead ruling, December 14, 2026): their
+ * totals jump, mostly in rows coded "ADJ", and nothing outside Open Budget can check them yet.
+ */
+export const NV_HELD_YEARS_NOTE =
+  "FY2025 (July 2024 to June 2025) and FY2026 (July 2025 to June 2026) are published but held back: their totals are about $7 billion higher than FY2024's, mostly in rows with the vendor code \"ADJ\", which Open Budget does not explain. They will be added once the state's audited annual financial report for FY2025 can be compared with them.";
 
 /**
  * Readable names for department labels that readableAgencyName would spell poorly, and spellings of

@@ -32,7 +32,7 @@ const ROOT = join(import.meta.dirname, "..", "..");
 const nv = validateCheckbookFile(
   JSON.parse(readFileSync(join(ROOT, "data", "checkbooks", "32.json"), "utf8")),
 );
-const YEARS = Array.from({ length: 21 }, (_, i) => 2006 + i);
+const YEARS = Array.from({ length: 19 }, (_, i) => 2006 + i);
 const manifest = JSON.parse(
   readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-nv.json"), "utf8"),
 ) as { entries: { url: string; path: string; sha256: string }[] };
@@ -63,8 +63,6 @@ const HAND_TOTALS: Record<number, number> = {
   2022: 22_168_141_274,
   2023: 22_000_386_133,
   2024: 23_980_496_026,
-  2025: 30_846_450_621,
-  2026: 31_451_711_664,
 };
 
 /** One row as the files print it, mapped the way fetch.ts maps it. */
@@ -77,9 +75,16 @@ const category = (code: string, name: string, program: string, payee = "", vendo
   });
 
 describe("Nevada", () => {
-  it("covers FY2006-FY2026, every complete year Open Budget publishes, to the dollar", () => {
+  it("covers FY2006-FY2024 to the dollar, holding FY2025 and FY2026 back", () => {
     expect(nv.years.map((y) => y.fiscalYear)).toEqual(YEARS);
-    expect(nv.coverage.latestCompleteYear).toBe(2026);
+    expect(nv.coverage.lastYear).toBe(2024);
+    expect(nv.coverage.latestCompleteYear).toBe(2024);
+    // FY2025 and FY2026 are published but held back (lead ruling, December 14, 2026): their
+    // totals jump by about $7 billion, mostly in rows coded "ADJ".
+    const held =
+      /FY2025 .* and FY2026 .* are published but held back.*"ADJ".*audited annual financial report for FY2025/;
+    expect(nv.coverage.scope.excludes.join(" ")).toMatch(held);
+    expect(nv.notes.join(" ")).toMatch(held);
     expect(nv.coverage.missingYears).toEqual([]);
     // Open Budget's statewide summary is an independent published total: no "none" declaration.
     expect(nv.coverage.sourceTotal).toBeUndefined();
@@ -395,8 +400,8 @@ describe("Nevada", () => {
     );
     const names = new Set(nv.years.flatMap((y) => y.byAgency.map((a) => a.name)));
     expect(names.has("Uccsn")).toBe(false);
-    const fy2026 = nv.years.find((y) => y.fiscalYear === 2026)!;
-    expect(fy2026.byAgency[0]!.name).toBe("Nevada Health Authority");
+    const fy2024 = nv.years.find((y) => y.fiscalYear === 2024)!;
+    expect(fy2024.byAgency[0]!.name).toBe("Department of Health and Human Services");
   });
 
   it("reads amounts, codes and the statewide summary total", () => {

@@ -1,6 +1,6 @@
 // Nevada checkbook: npx tsx pipeline/checkbooks/nv/run.ts [--offline] [--review]
 // Reads Nevada Open Budget's yearly expenditure files (the Bulk CSV Expense Download of
-// https://openbudget.nv.gov/OpenGov/ViewActualSummary.aep) for FY2006-FY2026, the complete years
+// https://openbudget.nv.gov/OpenGov/ViewActualSummary.aep) for FY2006-FY2024 (FY2025 and FY2026 are held back), the complete years
 // published; sums them by department, object code and payee; checks each year's total against the
 // Statewide Expenditure Summary's own total; compares the years with Census and the FY2024 ACFR;
 // and writes data/checkbooks/32.json.
@@ -29,6 +29,7 @@ import {
   NV_AGENCY_NAMES,
   NV_BULK_LABELS,
   NV_NO_VENDOR_LABEL,
+  NV_HELD_YEARS_NOTE,
   NV_PARTIAL_YEAR_NOTE,
   NV_PRIVACY,
   NV_WITHHELD_LABELS,
@@ -244,6 +245,7 @@ async function main(): Promise<void> {
           "Refunds, reversals and corrections recorded as negative amounts, as published.",
         ],
         excludes: [
+          NV_HELD_YEARS_NOTE,
           `${NV_PARTIAL_YEAR_NOTE} Fiscal years before FY2006 are not published as files.`,
           "Payment dates, payment counts and individual payments: the files give each vendor's yearly total per account, so there are no months.",
           "Spending the universities and colleges make from their own funds, and the Public Employees' Retirement System's pension benefits, which are not paid through the state's accounting system.",
@@ -264,10 +266,10 @@ async function main(): Promise<void> {
       `The files are the whole expenditure ledger, so about half of the dollars (49-60% a year, counting the pooled vendors below) carry no vendor name: payroll, employer benefit costs, Medicaid claims, debt service, transfers between budget accounts and adjustments. They are shown as not itemized under "${NV_NO_VENDOR_LABEL}", with the accounting system's pooled vendors ("Intragovernmental", "EXPENDITURE OFFSET", "VENDOR FOR DRUG CO REBATES", "VENDOR FOR PAYROLL OVERPAYMENT", "Vendor for Refunds").`,
       "Each year's total equals the total of Open Budget's Statewide Expenditure Summary by Function for the same year, to the cent (the source_total check).",
       `The files record no payee type. Vendor codes are masked, but those starting with "A" are used for the state's own employees (travel and per diem reimbursements, uniform allowances, pay adjustments), so every payee with such a code is counted among individuals unless its name reads as a public body; FY2006-FY2008 pool employee reimbursements under the generic payee ${NV_WITHHELD_LABELS.map((l) => `"${l}"`).join(", ")}, also counted among individuals. Other people are found by their names (pipeline/checkbooks/lib/person.ts). The detector errs toward privacy, so some organizations are counted among individuals, among them sole proprietors doing business under a trade name, construction and engineering firms named for their founders, and a few districts and nonprofits whose names hold a given name.`,
-      "Budget account 1093, the Treasurer's Nevada College Savings Program, pays out redemptions from savings plan accounts (9807 PRINCIPAL REDEEMED) and plan fees: $0.2 billion in FY2008, rising to $3.8 billion in FY2026. They are trust fund payments for account owners, counted under Other.",
+      "Budget account 1093, the Treasurer's Nevada College Savings Program, pays out redemptions from savings plan accounts (9807 PRINCIPAL REDEEMED) and plan fees: $0.2 billion in FY2008, rising to $3.0 billion in FY2024. They are trust fund payments for account owners, counted under Other.",
       "Payments to the Public Employees' Benefits Program appear twice: as the agencies' group insurance contributions (5500 GROUP INSURANCE) and the program's pass-through of them between its own accounts (9186 and 9172, shown as transfers), and again as the claims the program pays (insurance and claims). Medicaid likewise appears as transfers to the Medicaid account and as the provider payments made from it.",
-      "FY2025 and FY2026 totals ($30.8 billion and $31.5 billion) are about $7 billion above FY2024's ($24.0 billion). In those two years rows with vendor code \"ADJ\" hold $7.8 billion and $12.6 billion, against none in FY2023 and FY2024; Open Budget does not explain the code. The totals agree with Open Budget's own statewide summary, and no Census or ACFR figure covers these years yet.",
-      "Nevada Open Budget offers the files from FY2006; FY2027, the current year, is published year to date and is left out until it is complete.",
+      NV_HELD_YEARS_NOTE,
+      `Nevada Open Budget offers the files from FY2006. ${NV_PARTIAL_YEAR_NOTE}`,
     ],
   };
   await writeOutputs(NV.st, file, sources, options.manifest);
