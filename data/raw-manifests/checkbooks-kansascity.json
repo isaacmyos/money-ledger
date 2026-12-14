@@ -1,0 +1,605 @@
+{
+  "worker": "checkbooks-kansascity",
+  "entries": [
+    {
+      "url": "https://data.kcmo.org/resource/39kh-2k2z.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20LIMIT%2050000%20OFFSET%200",
+      "label": "cy2024-span, page 1",
+      "path": "data/raw/checkbooks/2938000/datasets/cy2024-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "6cec034c98d7db7733ba35a4459e4c3c7fd3c1ee1a89224c93a25fb604e3a18c",
+      "bytes": 99
+    },
+    {
+      "url": "https://data.kcmo.org/resource/39kh-2k2z.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2024-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2024-05-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2024-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2024/jan-apr-2024-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "92b918a2452f3207c1ca526b4ea57b2e23cab448045a03510fbecebe47fdaa3b",
+      "bytes": 143
+    },
+    {
+      "url": "https://data.kcmo.org/resource/39kh-2k2z.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2024-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2025-01-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2024-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2025/may-dec-2024-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "325fc8e6f1d8d03029ceb54a8fb9364632087b0c0c5e94358bd7b1bc8cd6a16c",
+      "bytes": 144
+    },
+    {
+      "url": "https://data.kcmo.org/resource/39kh-2k2z.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2024-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2024-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2024-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2024/jan-apr-2024-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "94448b5b81669b32f0aee35203848e06380b8d08d65159a718630349f9a98461",
+      "bytes": 3623511
+    },
+    {
+      "url": "https://data.kcmo.org/resource/39kh-2k2z.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2024-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2025-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2024-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2025/may-dec-2024-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "2ae3febebcb7aeb049b9eaf2297016d481153347ce1c299222fe9799a6dda0a9",
+      "bytes": 7085787
+    },
+    {
+      "url": "https://data.kcmo.org/resource/39kh-2k2z.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2024-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2024-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2024-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2024/jan-apr-2024-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "0b770df3b079357979c5b5e6c0311c2bdde0495e226917f71422cd6b261f1619",
+      "bytes": 236361
+    },
+    {
+      "url": "https://data.kcmo.org/resource/39kh-2k2z.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2024-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2025-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2024-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2025/may-dec-2024-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "20a6ab39540af615cd38387e86bb67beff485aead69f4ef74242a39be1168c54",
+      "bytes": 472279
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4fvj-uyvc.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20LIMIT%2050000%20OFFSET%200",
+      "label": "cy2023-span, page 1",
+      "path": "data/raw/checkbooks/2938000/datasets/cy2023-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "f19aa0453c8c7d5d29ce9097384b3a535f8da559a654cbc3ba8ea4fbe29580c2",
+      "bytes": 99
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4fvj-uyvc.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2023-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2023-05-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2023-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2023/jan-apr-2023-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "d94da0edba5a1014469c16b6d622ce1f56001e5e6b9014a435af02a9beaa5af0",
+      "bytes": 142
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4fvj-uyvc.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2023-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2024-01-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2023-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2024/may-dec-2023-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "90ae32a330396a1e9b7f20505c83559376deb095dbfd58bad8784aa809b3aa5f",
+      "bytes": 144
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4fvj-uyvc.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2023-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2023-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2023-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2023/jan-apr-2023-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "b156450952d455e23de9364018319226511da2c8511afa275c3f8a42e2c758b9",
+      "bytes": 3343257
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4fvj-uyvc.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2023-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2024-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2023-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2024/may-dec-2023-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "69e71eca058fa5b66426b04d74f6f84bd3a6db4685a74fae7a68c49b6dd09a2b",
+      "bytes": 6906341
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4fvj-uyvc.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2023-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2023-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2023-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2023/jan-apr-2023-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "f9518cc4b443b3c6d6d2a18cd505bda17ddabb0c1864d8efc778c9a602600de9",
+      "bytes": 214884
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4fvj-uyvc.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2023-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2024-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2023-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2024/may-dec-2023-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "67ef4b61172120dd71cbb4dfadf7f7b52754f58d27c6598071c1492190c3ec56",
+      "bytes": 457296
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4mdg-usvj.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20LIMIT%2050000%20OFFSET%200",
+      "label": "cy2016-span, page 1",
+      "path": "data/raw/checkbooks/2938000/datasets/cy2016-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "04f27907f6d8d26f543f63afd99f53aa96fbc04d53ef116cab52964b9e00a66c",
+      "bytes": 99
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4mdg-usvj.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2016-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2017-01-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2016-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2017/may-dec-2016-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "bbd84a8693dbf4f10433d632f9f2604146feb9da3a1a1ecf1f67e41bb4e71287",
+      "bytes": 143
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4mdg-usvj.csv?$query=SELECT%20payment_no%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2016-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2017-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2016-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2017/may-dec-2016-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "5f5544ef12d264a5e304d468eabac9f15cbe31bf1bee6d09c7099c9fccc25957",
+      "bytes": 692701
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4mdg-usvj.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2016-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2017-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2016-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2017/may-dec-2016-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "f94e90a017ec3bed456b8e957f544891c7c3efe4a3736c1484c5723fdeaebb85",
+      "bytes": 9117970
+    },
+    {
+      "url": "https://data.kcmo.org/resource/4mdg-usvj.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2016-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2017-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20LIMIT%2050000%20OFFSET%2050000",
+      "label": "may-dec-2016-ledger, page 2",
+      "path": "data/raw/checkbooks/2938000/fy2017/may-dec-2016-ledger-p1.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "23560110bd53b1add34f686e329e69b491766227a78db4960ef422d0b2f7386f",
+      "bytes": 3736633
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ajsz-qffb.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20LIMIT%2050000%20OFFSET%200",
+      "label": "cy2017-span, page 1",
+      "path": "data/raw/checkbooks/2938000/datasets/cy2017-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "8205fa89ab920e31a9353bf89c96f1c909b9154f03e118065e746b54c9b5b5e6",
+      "bytes": 99
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ajsz-qffb.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2017-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2017-05-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2017-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2017/jan-apr-2017-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "e21847b0f72ef4bf6687b7b1ae3731f8eb44dd02b6302a8c1b017ab10f5b98b4",
+      "bytes": 143
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ajsz-qffb.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2017-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2018-01-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2017-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2018/may-dec-2017-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "34142762de8e1ac7886a6218be886787f77bc9c077dac92271aa1220b38e319a",
+      "bytes": 144
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ajsz-qffb.csv?$query=SELECT%20payment_no%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2017-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2017-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2017-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2017/jan-apr-2017-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "25a28a9833c891cea31e6762cdc580655ee8bd5fb333da8649d365f3dc291b26",
+      "bytes": 321107
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ajsz-qffb.csv?$query=SELECT%20payment_no%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2017-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2018-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2017-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2018/may-dec-2017-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "b525a55c31227b019b5db752f14492cfa96b541d5e006846ebe9f949ed2a176b",
+      "bytes": 712000
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ajsz-qffb.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2017-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2017-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2017-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2017/jan-apr-2017-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "c0a687051caf35b26ad25cb817246eb8a92efe8612ca5523c7aac5915342f759",
+      "bytes": 5951293
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ajsz-qffb.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2017-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2018-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2017-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2018/may-dec-2017-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "7266b5ed10e70d9441670c64194d7331b2ca20e9a0832c32eea32894a7d7f556",
+      "bytes": 9198916
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ajsz-qffb.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2017-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2018-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20LIMIT%2050000%20OFFSET%2050000",
+      "label": "may-dec-2017-ledger, page 2",
+      "path": "data/raw/checkbooks/2938000/fy2018/may-dec-2017-ledger-p1.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "b9dbc2cfa991c6203e18b24ad4fdd6095d633fe713455b0b7ec8a0f4d5e0fe49",
+      "bytes": 3488716
+    },
+    {
+      "url": "https://data.kcmo.org/resource/gbmr-uec3.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20LIMIT%2050000%20OFFSET%200",
+      "label": "cy2022-span, page 1",
+      "path": "data/raw/checkbooks/2938000/datasets/cy2022-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "9947d5a38375592e9f5c3456ad76b0afac0aaffc084b1f63f3dbf58a3d2cfd49",
+      "bytes": 99
+    },
+    {
+      "url": "https://data.kcmo.org/resource/gbmr-uec3.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2022-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2022-05-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2022-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2022/jan-apr-2022-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "2a76ff367e7b7d437f52f1fa42f4247563749839ae1a2e66d8be32892111e70e",
+      "bytes": 142
+    },
+    {
+      "url": "https://data.kcmo.org/resource/gbmr-uec3.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2022-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2023-01-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2022-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2023/may-dec-2022-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "fcb0942ce8990b58a11763014c33e088ca8755829b81ea86a4e8754054f40aab",
+      "bytes": 144
+    },
+    {
+      "url": "https://data.kcmo.org/resource/gbmr-uec3.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2022-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2022-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2022-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2022/jan-apr-2022-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "8306f80087f498eccd7d3d33bf66c34f256a5abd3a587b1eeb99bc443507c01d",
+      "bytes": 3267974
+    },
+    {
+      "url": "https://data.kcmo.org/resource/gbmr-uec3.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2022-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2023-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2022-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2023/may-dec-2022-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "31e9ff93cf7252520c57317809ad6c51960ecac7104664d699a0a0f3bad2912e",
+      "bytes": 6773388
+    },
+    {
+      "url": "https://data.kcmo.org/resource/gbmr-uec3.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2022-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2022-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2022-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2022/jan-apr-2022-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "1213bf1ca4a1ee7f41f027338664887b3fd4c8f3abe19361f15b2b5adf75ca30",
+      "bytes": 221732
+    },
+    {
+      "url": "https://data.kcmo.org/resource/gbmr-uec3.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2022-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2023-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2022-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2023/may-dec-2022-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "feb3b2230d5f80e76a5015298785217895182f2c84c9ac9eb485429b720a5099",
+      "bytes": 447852
+    },
+    {
+      "url": "https://data.kcmo.org/resource/iq96-2r3h.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20LIMIT%2050000%20OFFSET%200",
+      "label": "cy2019-span, page 1",
+      "path": "data/raw/checkbooks/2938000/datasets/cy2019-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "e210515e0fb6c15594a319b44605fe2b91387a501320e3220b4ee9f9859e2790",
+      "bytes": 99
+    },
+    {
+      "url": "https://data.kcmo.org/resource/iq96-2r3h.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2019-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2019-05-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2019-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2019/jan-apr-2019-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "9d196783f50a01fcc3a5c7d6245026585fe196e95f04d99e4a1a508b5f9c3cce",
+      "bytes": 143
+    },
+    {
+      "url": "https://data.kcmo.org/resource/iq96-2r3h.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2019-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2020-01-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2019-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2020/may-dec-2019-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "3b01107ec4fcf4d4e3f4ad5c3056f4ba5ebd05546541efc55730a813f421deb6",
+      "bytes": 144
+    },
+    {
+      "url": "https://data.kcmo.org/resource/iq96-2r3h.csv?$query=SELECT%20payment_no%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2019-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2019-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2019-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2019/jan-apr-2019-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "107f96f0b9f9ca539d39f874111b6d67f3cf39ab6308a0a8d4c4171d5de671de",
+      "bytes": 329658
+    },
+    {
+      "url": "https://data.kcmo.org/resource/iq96-2r3h.csv?$query=SELECT%20payment_no%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2019-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2020-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2019-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2020/may-dec-2019-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "7add0e71be433cb1e577306f98f5bb671fa2c7f7a9b93eb8e1b227454b5c7370",
+      "bytes": 628722
+    },
+    {
+      "url": "https://data.kcmo.org/resource/iq96-2r3h.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2019-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2019-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2019-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2019/jan-apr-2019-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "28b3bfac8629dafb918088f2ce783b00b5b15f2ea34bb004f391c0c75003aa3f",
+      "bytes": 6067697
+    },
+    {
+      "url": "https://data.kcmo.org/resource/iq96-2r3h.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2019-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2020-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2019-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2020/may-dec-2019-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "6f13e316f24f3be60911f7f0ca2fb0b5cb8828db0a825118b816ed31de08347e",
+      "bytes": 9065874
+    },
+    {
+      "url": "https://data.kcmo.org/resource/iq96-2r3h.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2019-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2020-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20LIMIT%2050000%20OFFSET%2050000",
+      "label": "may-dec-2019-ledger, page 2",
+      "path": "data/raw/checkbooks/2938000/fy2020/may-dec-2019-ledger-p1.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "83e93386493562ff8f32a3a7b6039644cfb2475fc501088e00a2778caba44624",
+      "bytes": 3347942
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ivun-83kd.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20LIMIT%2050000%20OFFSET%200",
+      "label": "cy2021-span, page 1",
+      "path": "data/raw/checkbooks/2938000/datasets/cy2021-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "8cf8249ce3df3cb5004626673f0e995591ce3f5358e10f61fb739a87e8fdff66",
+      "bytes": 98
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ivun-83kd.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2021-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2021-05-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2021-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2021/jan-apr-2021-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "028472603a3b5f8cf491a164d61e9a5af4472b1d831d4f4b741da019d50a5307",
+      "bytes": 142
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ivun-83kd.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2021-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2022-01-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2021-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2022/may-dec-2021-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "8a4e41b4448897dd6f43e753c85b0edd5c786200cde2ff306af98063d8ed14d5",
+      "bytes": 143
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ivun-83kd.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2021-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2021-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2021-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2021/jan-apr-2021-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "0670994168aefdaacfc6a375b8830430dc5b3783faaae152fc378f19d7577108",
+      "bytes": 2944905
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ivun-83kd.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2021-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2022-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2021-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2022/may-dec-2021-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "2cec1fa69eceb775afb1bd7775bc3ec2dd2430bad89143ea9b0d84093ace7b13",
+      "bytes": 6287974
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ivun-83kd.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2021-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2021-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2021-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2021/jan-apr-2021-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "d7229d4a6a2d90be6fbaa14abf93ca7990197af8a1b1c755ba5633e473ea127b",
+      "bytes": 225599
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ivun-83kd.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2021-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2022-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2021-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2022/may-dec-2021-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "a5007f6729b5b48ba0a92942ff762161e2bba0bfb8c1e34941d32817f32eb2ce",
+      "bytes": 432383
+    },
+    {
+      "url": "https://data.kcmo.org/resource/m9b5-66q2.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20LIMIT%2050000%20OFFSET%200",
+      "label": "cy2018-span, page 1",
+      "path": "data/raw/checkbooks/2938000/datasets/cy2018-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "cdd9ea0bf4cae6ea2ded2c7928c885c08149917fd8a74b5e79894b895255464a",
+      "bytes": 99
+    },
+    {
+      "url": "https://data.kcmo.org/resource/m9b5-66q2.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2018-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2018-05-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2018-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2018/jan-apr-2018-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "6760b5493aee5b34983188ae8bcb5f2bd5978197b6efd5cea2d404e8aba2714e",
+      "bytes": 143
+    },
+    {
+      "url": "https://data.kcmo.org/resource/m9b5-66q2.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2018-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2019-01-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2018-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2019/may-dec-2018-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "f572c5888fa4f590a0e2326dae48b2b5f5d757c34130da353252a46a49c71e7a",
+      "bytes": 144
+    },
+    {
+      "url": "https://data.kcmo.org/resource/m9b5-66q2.csv?$query=SELECT%20payment_no%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2018-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2018-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2018-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2018/jan-apr-2018-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "9d6b61b87296c6290080a7c6d441d7c73fa012570abcddf37f3060dd2fdd7adc",
+      "bytes": 299026
+    },
+    {
+      "url": "https://data.kcmo.org/resource/m9b5-66q2.csv?$query=SELECT%20payment_no%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2018-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2019-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2018-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2019/may-dec-2018-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "294044b0fcf830378a6010e8b371ac4d74546c4746a6d531b094dfa36397cbd0",
+      "bytes": 646029
+    },
+    {
+      "url": "https://data.kcmo.org/resource/m9b5-66q2.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2018-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2018-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2018-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2018/jan-apr-2018-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "042e0c7c8bcb3ffbb1cca035065afbfc1244f4c2ee46a2c07a120a2a2025df0d",
+      "bytes": 5894223
+    },
+    {
+      "url": "https://data.kcmo.org/resource/m9b5-66q2.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2018-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2019-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2018-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2019/may-dec-2018-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "775186e1c7a60f8db211587113061acb23610d2131092da339d2da24174cb87f",
+      "bytes": 9080482
+    },
+    {
+      "url": "https://data.kcmo.org/resource/m9b5-66q2.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(sum_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2018-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2019-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20payment_amount%20LIMIT%2050000%20OFFSET%2050000",
+      "label": "may-dec-2018-ledger, page 2",
+      "path": "data/raw/checkbooks/2938000/fy2019/may-dec-2018-ledger-p1.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "777b024a8e8052bd2ad00aa237e725668e2f0e660e616e84f37555a4680db163",
+      "bytes": 3283872
+    },
+    {
+      "url": "https://data.kcmo.org/resource/u8bc-eqh2.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20LIMIT%2050000%20OFFSET%200",
+      "label": "cy2025-span, page 1",
+      "path": "data/raw/checkbooks/2938000/datasets/cy2025-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "6849bc153160ee2c00f8f1f870bf2936916d3a78149c20246db372286cdc4f3d",
+      "bytes": 99
+    },
+    {
+      "url": "https://data.kcmo.org/resource/u8bc-eqh2.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2025-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2025-05-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2025-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2025/jan-apr-2025-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "2ce8db4ed45c62c876f0060a139a6e65f11964331a9663cb54583bcda8fc770b",
+      "bytes": 142
+    },
+    {
+      "url": "https://data.kcmo.org/resource/u8bc-eqh2.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2025-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2026-01-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2025-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2026/may-dec-2025-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "072445c2940fa40711df5ce17daa3c53317bf99814df72170628c2a50962c68c",
+      "bytes": 144
+    },
+    {
+      "url": "https://data.kcmo.org/resource/u8bc-eqh2.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2025-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2025-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2025-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2025/jan-apr-2025-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "460de7143e972560631f391caa38e8231881e3c1e8799eec6999db4f3aafa238",
+      "bytes": 3328095
+    },
+    {
+      "url": "https://data.kcmo.org/resource/u8bc-eqh2.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2025-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2026-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2025-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2026/may-dec-2025-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "b21957fa6b2955d7a0ab468aab1bfa2abfc885ca241d1d41097da879ec0a946b",
+      "bytes": 7031031
+    },
+    {
+      "url": "https://data.kcmo.org/resource/u8bc-eqh2.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2025-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2025-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2025-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2025/jan-apr-2025-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "a8b998f985f542efbf79266de2d43da42b4dfc81248e1f1e7b500bcc25544fde",
+      "bytes": 225014
+    },
+    {
+      "url": "https://data.kcmo.org/resource/u8bc-eqh2.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2025-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2026-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2025-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2026/may-dec-2025-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "921ff252469dc083bfe85f81f202f0de564aec1cc70cba78fddff98d3c0a908a",
+      "bytes": 473278
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ump5-5ufb.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20LIMIT%2050000%20OFFSET%200",
+      "label": "cy2020-span, page 1",
+      "path": "data/raw/checkbooks/2938000/datasets/cy2020-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "9a071f34662de424682d4dd09357bd72b1cb8fd4681a8a820524b719a02dbb49",
+      "bytes": 99
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ump5-5ufb.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2020-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2020-05-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2020-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2020/jan-apr-2020-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "324a2448332b35b1cea10e24ee94d6ead8efc6c2437819619f205cdc1ece464f",
+      "bytes": 143
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ump5-5ufb.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2020-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2021-01-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2020-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2021/may-dec-2020-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "351d6f59ced78d2e28ca69ae72ff4ee36fd79a08558c1972ab15264714d6002a",
+      "bytes": 144
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ump5-5ufb.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2020-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2020-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2020-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2020/jan-apr-2020-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "bae643a87a2b61fe34ab6238c0162d87eead976bb8b3daaff3921efff7ecdaed",
+      "bytes": 4393887
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ump5-5ufb.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2020-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2021-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2020-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2021/may-dec-2020-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "ee74470dea9f5fbdfe19a2e6a5e8fc82f84769f578b4fae5bb67e79d6600d545",
+      "bytes": 5616160
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ump5-5ufb.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2020-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2020-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2020-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2020/jan-apr-2020-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "d43d88fec9e91639bd88ebd1dce25b36a28b37b0877ad3b00d02335748d9977a",
+      "bytes": 264717
+    },
+    {
+      "url": "https://data.kcmo.org/resource/ump5-5ufb.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2020-05-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2021-01-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "may-dec-2020-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2021/may-dec-2020-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "b6e2b40724ba2e5bdc509730cda9216ea0796542ec0db24619c26f2c042c8829",
+      "bytes": 449374
+    },
+    {
+      "url": "https://data.kcmo.org/resource/w3zd-mhbv.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20LIMIT%2050000%20OFFSET%200",
+      "label": "cy2026-span, page 1",
+      "path": "data/raw/checkbooks/2938000/datasets/cy2026-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "8751afcb3e86f7505725a0b006dc4b267daed2fcebff086f6673242b8abbe6e9",
+      "bytes": 98
+    },
+    {
+      "url": "https://data.kcmo.org/resource/w3zd-mhbv.csv?$query=SELECT%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%2C%20count(distinct%20payment_no)%20AS%20payments%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20payment_date%20%3E%3D%20'2026-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2026-05-01T00%3A00%3A00'%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2026-span, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2026/jan-apr-2026-span-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "fbb88312e7141c52b2a0881d2d223b9806118e3b6e1d1ce36dd04acd520327a4",
+      "bytes": 143
+    },
+    {
+      "url": "https://data.kcmo.org/resource/w3zd-mhbv.csv?$query=SELECT%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%2C%20sum(payment_amount)%20AS%20line_sum%20WHERE%20payment_date%20%3E%3D%20'2026-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2026-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20payment_date%2C%20payment_method%2C%20vendor_name%2C%20fund%2C%20fund_descr%2C%20deptid%2C%20deptid_descr%2C%20account%2C%20account_descr%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2026-ledger, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2026/jan-apr-2026-ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "00027ba09ee8ad4e3ab42ca3e4535e2ce4f949f8eee9b864dce2233103587711",
+      "bytes": 3535560
+    },
+    {
+      "url": "https://data.kcmo.org/resource/w3zd-mhbv.csv?$query=SELECT%20payment_no%2C%20sum_amount%20AS%20check_total%2C%20count(*)%20AS%20line_count%20WHERE%20payment_date%20%3E%3D%20'2026-01-01T00%3A00%3A00'%20AND%20payment_date%20%3C%20'2026-05-01T00%3A00%3A00'%20GROUP%20BY%20payment_no%2C%20sum_amount%20ORDER%20BY%20payment_no%2C%20sum_amount%20LIMIT%2050000%20OFFSET%200",
+      "label": "jan-apr-2026-checks, page 1",
+      "path": "data/raw/checkbooks/2938000/fy2026/jan-apr-2026-checks-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "f9128ae19fc131115c10e497ac6468bdea8cf1263e2ed09acdd66ebca4a32d3c",
+      "bytes": 237481
+    }
+  ]
+}
