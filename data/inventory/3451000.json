@@ -24,7 +24,9 @@
       "years": null,
       "update_frequency": "annual",
       "notes": "www.newarknj.gov returns 403 to the workspace, so the budget book pages were not seen. New Jersey's Division of Local Government Services (state) also posts municipal budgets; not checked.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "www.newarknj.gov answers robots.txt with a Cloudflare 403; DLGS's statewide user-friendly budget database is self-reported, has gaps, and Newark's lines don't balance, so it can't pass the checks (checked 2026-12-14)."
     },
     "budget_proposed": {
       "exists": "unknown",
@@ -35,7 +37,9 @@
       "years": null,
       "update_frequency": null,
       "notes": "Main site blocked (403). Timeline not verified.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "www.newarknj.gov answers robots.txt with a Cloudflare 403; DLGS's statewide user-friendly budget database is self-reported, has gaps, and Newark's lines don't balance, so it can't pass the checks (checked 2026-12-14)."
     },
     "payroll": {
       "exists": "unknown",
