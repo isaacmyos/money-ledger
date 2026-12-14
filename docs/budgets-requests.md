@@ -981,3 +981,11 @@ What it reads, from the Chief Administrative Office's Proposed and Adopted Annua
 3. **For information: positions.** The 2021 to 2024 schedules count whole positions and the 2019 ones full-time equivalents to the hundredth; both are recorded as `positions`.
 
 **Lead ruling (Charleston, SC):** the "Draft" alias is approved → proposed: the Mayor's draft budget is the proposal (same as Little Rock). The links labeled "Approved" that actually serve drafts are correctly recorded as proposals, with the stage from the document itself.
+
+## San Antonio (4865000), 2026-12-14
+
+San Antonio is blocked: robots.txt closes the City's site to every agent, and the open-data portal answers with a bot check. Nothing is registered, no place file or data is written, no shared code changed, and Chrome was not used.
+
+1. **robots.txt.** `https://www.sanantonio.gov/robots.txt` (and `sanantonio.gov`'s, the same file) gives `User-agent: *` the rule `Disallow: /`; only `SiteimproveBot-Crawler` is allowed. The Office of Management and Budget's pages and the City Manager's Proposed and Council-adopted budget books are all on that host, so nothing there was requested besides robots.txt.
+2. **Bot block.** `data.sanantonio.gov` (CKAN behind Cloudflare) allows `/dataset/` in its robots.txt (it disallows `/api/` and `/datastore/` and sets `Crawl-delay: 10`, which was kept). Its dataset search pages (`/dataset/?q=budget`, `adopted`, `proposed`) and `/dataset/` answered HTTP 403 "Turnstile verification required" (`x-opengov-turnstile: required`), so the portal is treated as blocked and was not requested again. The inventory found no budget, finance or revenue package among its 166 anyway.
+3. **No other route.** The brief names only sanantonio.gov and the portal. If the City lifts the rule, or the lead names an allowed host for the books, the place can be built from the Proposed (August) and Adopted (September) books; the fiscal year runs October to September.
