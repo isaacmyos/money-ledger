@@ -320,6 +320,25 @@ const EVENTS: Record<number, (ctx: PlaceContext) => BudgetEvent[]> = {
   ],
 };
 
+/**
+ * The lead's ruling on the alias: the Council-approved worksheet counts as adopted only because its
+ * figures differ from the proposal's somewhere (and its footer says "Approved by Council", which
+ * the reader requires on every page). A copy of the proposal under another name stops the place.
+ */
+function requireDistinctEdition(snapshots: BudgetSnapshot[]): void {
+  const proposed = snapshots.find((s) => s.stage === "proposed");
+  const adopted = snapshots.find((s) => s.stage === "adopted");
+  if (!proposed || !adopted) throw new Error("the 2021 cycle needs both editions");
+  const figures = (s: BudgetSnapshot) =>
+    JSON.stringify(
+      s.tables.map((t) => [t.id, t.total.amount, t.lines.map((l) => [l.key, l.amount])]),
+    );
+  if (figures(proposed) === figures(adopted))
+    throw new Error(
+      `${adopted.id}: the Council-approved worksheet prints the proposal's figures; it may be only the recommendation`,
+    );
+}
+
 function monthWords(fiscalYear: number): string {
   return `Fiscal year ${fiscalYear} (July 1, ${fiscalYear - 1} to June 30, ${fiscalYear})`;
 }
@@ -337,12 +356,14 @@ function cycle(ctx: PlaceContext, fiscalYear: number): CycleDraft {
     notes.push(
       'Fiscal year 2024 has no cycle: its General Fund worksheet ("2024 Department Requested") prints cents in its Public Works department totals and in both section totals ($101,075,483.73 of expense, $101,079,367.94 of revenue), and the checks take whole dollars only.',
     );
+  const snapshots = reads.map((r) => snapshot(ctx, r));
+  if (adopted) requireDistinctEdition(snapshots);
   return {
     cycle: `fy${fiscalYear}`,
     cycleLabel: monthWords(fiscalYear),
     cadence: "annual",
     events: EVENTS[fiscalYear]?.(ctx) ?? [],
-    snapshots: reads.map((r) => snapshot(ctx, r)),
+    snapshots,
     notes,
   };
 }
