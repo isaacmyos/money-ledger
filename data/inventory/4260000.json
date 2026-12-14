@@ -9,14 +9,16 @@
       "url": "https://www.opendataphilly.org/datasets/city-payments/",
       "format": "CSV and Carto SQL API (https://phl.carto.com/api/v2/sql); aggregate table city_payments_aggregates_fy2017",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2017 only (July 2016 to June 2017) found in open data",
       "update_frequency": "not updated",
       "notes": "Detail dataset is a one-year snapshot; the aggregate table (2,939 rows) has fy, dept, character, sub_obj and total_transaction_amount. Dataset description says payments cannot be reconciled to financial reports and excludes salary and benefits. Current vendor payment lookup is a separate City website for vendors. Builders should check the Controller site (https://controller.phila.gov) for newer payment data; not verified.",
       "dataset_ids": [
         "city_payments_aggregates_fy2017 (Carto)",
         "opendataphilly slug city-payments"
-      ]
+      ],
+      "blocked": true,
+      "blockedReason": "City Payments' payee-level table (FY2017 only) no longer exists on phl.carto.com; only a payee-less aggregate remains; data.phila.gov answers with a CloudFront 403 (checked 2026-12-14)."
     },
     "budget_enacted": {
       "exists": "yes",
