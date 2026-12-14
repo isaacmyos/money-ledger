@@ -540,8 +540,19 @@ function oldAnchor(): void {
   if (link !== null) location.replace(key === "who-runs-what" ? `${link.href}#${key}` : link.href);
 }
 
+// A link to a folded section (a Sources year, #fy2021) opens it.
+function openTarget(): void {
+  const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  if (target instanceof HTMLDetailsElement && !target.open) {
+    target.open = true;
+    target.scrollIntoView();
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   oldAnchor();
+  openTarget();
+  addEventListener("hashchange", openTarget);
   for (const form of document.querySelectorAll<HTMLFormElement>("form.calc")) initCalc(form);
   initTheme();
   initShare();

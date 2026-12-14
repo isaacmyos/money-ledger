@@ -1113,27 +1113,53 @@ function renderSources(c: Context): string {
   const scopes = placeScopes(c.file);
   const all = scopes.flatMap((s) => series(c.file, s).map((r) => ({ s, r })));
   const years = [...new Set(all.map((x) => x.r.fiscalYear))].sort((a, b) => b - a);
+  const notesOf = (x: (typeof all)[number]) =>
+    readerNotes(x.r.notes).filter(
+      (n) => !(soleGovernment(c.file) && /^State and local governments combined\b/.test(n)),
+    );
+  // A note every year of a scope carries is said once, above the years, instead of in each.
+  const every = new Map(
+    scopes.map((s) => {
+      const records = all.filter((x) => x.s === s);
+      const counts = new Map<string, number>();
+      for (const x of records)
+        for (const n of new Set(notesOf(x))) counts.set(n, (counts.get(n) ?? 0) + 1);
+      const shared =
+        records.length < 2
+          ? []
+          : [...counts].filter(([, k]) => k === records.length).map(([n]) => n);
+      return [s, new Set(shared)] as const;
+    }),
+  );
+  const scopeHead = (s: Scope) =>
+    scopes.length > 1 ? `<h4 class="notes-scope">${esc(SCOPE_LABELS[s].short)}</h4>` : "";
+  const common = scopes
+    .map((s) => {
+      const list = [...(every.get(s) ?? [])].map((n) => `<li>${noteHtml(n)}</li>`).join("");
+      return list === "" ? "" : `${scopeHead(s)}<ul class="notes">${list}</ul>`;
+    })
+    .join("");
   const notes = years
-    .map((y) => {
+    .map((y, i) => {
+      let count = 0;
       const blocks = all
         .filter((x) => x.r.fiscalYear === y)
         .map((x) => {
-          const list = readerNotes(x.r.notes)
-            .filter(
-              (n) => !(soleGovernment(c.file) && /^State and local governments combined\b/.test(n)),
-            )
-            .map((n) => `<li>${noteHtml(n)}</li>`)
-            .join("");
-          if (list === "") return "";
-          const head =
-            scopes.length > 1 ? `<h4 class="notes-scope">${esc(SCOPE_LABELS[x.s].short)}</h4>` : "";
-          return `${head}<ul class="notes">${list}</ul>`;
+          const own = notesOf(x).filter((n) => !(every.get(x.s)?.has(n) ?? false));
+          count += own.length;
+          const list = own.map((n) => `<li>${noteHtml(n)}</li>`).join("");
+          return list === "" ? "" : `${scopeHead(x.s)}<ul class="notes">${list}</ul>`;
         })
         .join("");
       if (blocks === "") return "";
-      return `<section class="notes-year" id="fy${y}" aria-labelledby="fy${y}-h"><h3 id="fy${y}-h">${esc(capital(fiscalYear(y, c.file.place.fiscalYear)))}</h3>${blocks}</section>`;
+      // Each year folds; the newest is open. Links to a year (#fy2021) open it (interactions.ts).
+      return `<details class="notes-year" id="fy${y}"${i === 0 ? " open" : ""}><summary><h3>${esc(capital(fiscalYear(y, c.file.place.fiscalYear)))}</h3><span class="notes-count">${count} ${count === 1 ? "note" : "notes"}</span></summary>${blocks}</details>`;
     })
     .join("");
+  const everyYear =
+    common === ""
+      ? ""
+      : `<section class="notes-year notes-every" aria-labelledby="fy-every-h"><h3 id="fy-every-h">Every year</h3>${common}</section>`;
   const head = pageHead({
     above: asof(c),
     title: "Sources",
@@ -1146,7 +1172,10 @@ function renderSources(c: Context): string {
       id: "about",
       title: "About these numbers",
       cap: "Census's notes and ours, by year, newest first. Charts ring the years these notes explain.",
-      body: notes === "" ? "<p>No notes on these records.</p>" : notes,
+      body:
+        notes === "" && everyYear === ""
+          ? "<p>No notes on these records.</p>"
+          : `<div>${everyYear}${notes}</div>`,
     }),
     card({ id: "links", title: "Methods and downloads", body: links }),
     compareChips(c),

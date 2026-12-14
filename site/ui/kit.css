@@ -605,10 +605,12 @@
 
 /* ---------- Link cards ---------- */
 
+/* A link card is one figure and a line: compact, so a row of them doesn't fill a screen. */
 .lk {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  padding: 18px 20px;
   color: var(--ink);
   text-decoration: none;
   transition:
@@ -623,7 +625,7 @@
 
 .lk b {
   font-family: var(--font-display);
-  font-size: var(--text-big-link);
+  font-size: var(--text-kpi);
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-title);
   line-height: 1.05;
@@ -631,8 +633,8 @@
 
 .lk-text {
   color: var(--ink-2);
-  font-size: var(--text-15);
-  line-height: 1.5;
+  font-size: var(--text-14);
+  line-height: 1.45;
 }
 
 .lk-ext {
@@ -642,7 +644,9 @@
   align-self: center;
 }
 
-.lk--wide {
+/* A card left alone on the last row of three spans it, rather than leaving two holes. */
+.lk--wide,
+.g3 > .lk:last-child:nth-child(3n + 1) {
   grid-column: 1 / -1;
 }
 
@@ -1335,15 +1339,38 @@
   }
 }
 
+/* Sources: notes every year shares, then each year folded, newest open. */
 .notes-year + .notes-year {
-  margin-top: var(--space-24);
-  padding-top: var(--space-16);
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
   border-top: 1px solid var(--line);
 }
 
 .notes-year h3 {
-  margin-bottom: var(--space-8);
   font-size: var(--text-17);
+}
+
+.notes-year > summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-12);
+  min-height: var(--tap);
+  cursor: pointer;
+}
+
+.notes-year > summary::before {
+  content: "›";
+  color: var(--ink-2);
+  transition: rotate var(--duration) var(--ease-out);
+}
+
+.notes-year[open] > summary::before {
+  rotate: 90deg;
+}
+
+.notes-count {
+  color: var(--ink-2);
+  font-size: var(--text-14);
 }
 
 .notes-scope {
