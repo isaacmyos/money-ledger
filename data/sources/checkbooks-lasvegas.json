@@ -1,0 +1,142 @@
+[
+  {
+    "id": "lasvegas-acfr-fy2025",
+    "name": "City of Las Vegas, Annual Comprehensive Financial Report",
+    "dataset": "City of Las Vegas, Nevada, Annual Comprehensive Financial Report for the fiscal year ended June 30, 2025, statistical section, \"Changes in Fund Balances of Governmental Funds, Last Ten Fiscal Years\" (PDF page 247, printed page 219), row \"Total expenditures\", in thousands (modified accrual basis)",
+    "url": "https://files.lasvegasnevada.gov/finance/2025%20Fiscal%20Year/CLV_Annual_Comprehensive_Financial_Report-2025-final-March-5-2026.pdf",
+    "coversYear": 2025,
+    "retrieved": "2026-12-14",
+    "sha256": "4d93a3eb8319d6d29737d8beb4554700a8f8e69d5ce9df9ff0aab939781926b8",
+    "terms": "Public record of the City of Las Vegas, Nevada"
+  },
+  {
+    "id": "lasvegas-open-checkbook-copies",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57): count and sum of TRANSACTION_AMOUNT by FISCAL_YEAR for the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648) and the two copies before it (205515628 to 205901953; 205132354 to 205515627), from the table's statistics queries; with the table's row count and OBJECTID range (https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json) and the OBJECTIDs of rows dated December 10, 2026 or later around the newest copy's start, in the same cache; sha256 is of the sorted \"<sha256>  <path>\" lines of its 3 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_YEAR&orderByFields=FISCAL_YEAR&f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-14",
+    "sha256": "ac8a8ec0907c71e859adb3040a216926cbe9ff12a2e771fd8cf1afed98cdbd45",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2015",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2015': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (2 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 5 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2015'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2015,
+    "retrieved": "2026-12-14",
+    "sha256": "54f449323907e9ee31c6a529dfadbae9969c48aa39ea8e3a46ea5678eb6eeab0",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2016",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2016': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (2 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 5 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2016'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2016,
+    "retrieved": "2026-12-14",
+    "sha256": "d7054d1ee0f166308927ed7cd5fb0541932ffa249dbe667166e0f5ff4fd09ff9",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2017",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2017': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (3 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 6 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2017'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2017,
+    "retrieved": "2026-12-14",
+    "sha256": "c502a47dc3c2b81695a2f4c2ef7a31e68efe1dfdd5ca57285816116e31331836",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2018",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2018': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (2 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 5 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2018'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2018,
+    "retrieved": "2026-12-14",
+    "sha256": "54121021f6e0862017247a3808d540997f153c5c35eb81d0688aa084add9acdf",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2019",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2019': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (2 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 5 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2019'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2019,
+    "retrieved": "2026-12-14",
+    "sha256": "a2542d0f94dedd6251edd33a9646a58068adc4d9ddfc54a6ebda5d9ebe6de1b7",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2020",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2020': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (4 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 7 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2020'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2020,
+    "retrieved": "2026-12-14",
+    "sha256": "69f3e65f5d9cb1fada71f745a76696301d9a09f1c35c2a71a37fca27650e3d21",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2021",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2021': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (2 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 5 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2021'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2021,
+    "retrieved": "2026-12-14",
+    "sha256": "6a2d7701329535ab0127f1e52ee029d8bd67351d4a50a7b4ea18cd25d6c5adb0",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2022",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2022': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (2 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 5 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2022'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2022,
+    "retrieved": "2026-12-14",
+    "sha256": "4883d3508db73397d7756ffe83e750fe9ad547cf2f04346b02272dfc9e80668e",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2023",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2023': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (2 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 5 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2023,
+    "retrieved": "2026-12-14",
+    "sha256": "48e07415136beecd82c878fa8df717b2ebd746e9b332d3e39dd369c2679bf090",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2024",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2024': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (2 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 5 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2024,
+    "retrieved": "2026-12-14",
+    "sha256": "9ab06a9b703c1062653f89f3a215447a6086c21bb3e2880eb41028c889f7e0e2",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2025",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2025': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (2 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 5 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-14",
+    "sha256": "e875fc0882496be9da3a01c6677e18bc24b1a3d2b4275efe5a6d10e9ef3028b8",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  },
+  {
+    "id": "lasvegas-open-checkbook-fy2026",
+    "name": "City of Las Vegas, Open Checkbook",
+    "dataset": "City of Las Vegas open data, \"Open Checkbook\" (ArcGIS item 6740ebe7690d410294468aca67ee1b57, https://opendata.lasvegasnevada.gov/datasets/6740ebe7690d410294468aca67ee1b57; table \"Soc_Processed_Checkbook\", https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json), the newest copy of the checkbook in the table (OBJECTID 205901954 to 206286648), rows with FISCAL_YEAR='2026': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (1 page) and by VENDOR (2 pages), from the table's statistics queries; sha256 is of the sorted \"<sha256>  <path>\" lines of its 5 cached files (data/raw-manifests/)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2026'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-14",
+    "sha256": "8ee30f595a8e228e9507ec98a67eb7599760140ee883ff216f383340ec8155e1",
+    "terms": "No license stated: the ArcGIS item's license and access fields are empty (checked December 14, 2026). Public record of the City of Las Vegas, Nevada."
+  }
+]

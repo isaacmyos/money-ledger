@@ -1,0 +1,573 @@
+{
+  "worker": "checkbooks-lasvegas",
+  "entries": [
+    {
+      "url": "https://files.lasvegasnevada.gov/finance/2025%20Fiscal%20Year/CLV_Annual_Comprehensive_Financial_Report-2025-final-March-5-2026.pdf",
+      "label": "Las Vegas FY2025 ACFR",
+      "path": "data/raw/checkbooks/3240000/acfr/clv-fy2025-acfr.pdf",
+      "retrieved": "2026-12-14",
+      "sha256": "4d93a3eb8319d6d29737d8beb4554700a8f8e69d5ce9df9ff0aab939781926b8",
+      "bytes": 17664629
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0?f=json",
+      "label": "Las Vegas checkbook table description",
+      "path": "data/raw/checkbooks/3240000/layer-info.json",
+      "retrieved": "2026-12-14",
+      "sha256": "117fbce1e3887d36500187f80550f4c0d1c958204abacbb06fbd7014c670ddad",
+      "bytes": 7804
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook table rows and OBJECTIDs",
+      "path": "data/raw/checkbooks/3240000/table-extent.json",
+      "retrieved": "2026-12-14",
+      "sha256": "386a33581addaac2da9c782cc4c6bb445f30142252a2d774435571cf4718c8a6",
+      "bytes": 574
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205132354%20AND%20OBJECTID%3C%3D205515627&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_YEAR&orderByFields=FISCAL_YEAR&f=json",
+      "label": "Las Vegas checkbook copy 205132354-205515627 by year",
+      "path": "data/raw/checkbooks/3240000/loads/205132354-205515627.json",
+      "retrieved": "2026-12-14",
+      "sha256": "105a6eab9f07d40bd6e92af3a55cf5084e249803df2508e136bc64cf971a593b",
+      "bytes": 1551
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205515628%20AND%20OBJECTID%3C%3D205901953&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_YEAR&orderByFields=FISCAL_YEAR&f=json",
+      "label": "Las Vegas checkbook copy 205515628-205901953 by year",
+      "path": "data/raw/checkbooks/3240000/loads/205515628-205901953.json",
+      "retrieved": "2026-12-14",
+      "sha256": "5ed8c2669e5d8b63b7c9fe0fe2ac9d846ccd6850b376aad7e00a6c789446aa6b",
+      "bytes": 1557
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205889954%20AND%20OBJECTID%3C%3D205913954%20AND%20TRANSACTION_DATE%20%3E%3D%20TIMESTAMP%20'2026-12-10%2000%3A00%3A00'&returnIdsOnly=true&f=json",
+      "label": "Las Vegas checkbook copy boundary",
+      "path": "data/raw/checkbooks/3240000/load-boundary.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f7b3e2b30205b8ec19784f0d9a2cf23c5a7d9d89e13dba04862a16bdb04473a7",
+      "bytes": 2808
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_YEAR&orderByFields=FISCAL_YEAR&f=json",
+      "label": "Las Vegas checkbook copy 205901954-206286648 by year",
+      "path": "data/raw/checkbooks/3240000/loads/205901954-206286648.json",
+      "retrieved": "2026-12-14",
+      "sha256": "fbade662f2e90d5775c2d23264a3b19fa7eab304e738cc9a3e7927817bca4e4f",
+      "bytes": 1557
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2015'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2015 total",
+      "path": "data/raw/checkbooks/3240000/fy2015/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b1ab2ab1834fe3b494d6ea78d344f31fc0a692dbe9800093e93f16c846f9e51f",
+      "bytes": 446
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2015'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2015 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2015/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6b687f2d29bb24c504836e2670cac8ee1dc71976026bade1f5e2c4bfebdf04e2",
+      "bytes": 221147
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2015'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2015 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2015/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "ad40de59bdc92896e8183c191ec88cc2fcb4e11dee77704e3e810ea9bae5d5ef",
+      "bytes": 1386
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2015'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2015 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2015/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "203281425e8b63f392f7f6eb4cdc2b6ced088c805bf2e585d82e708d74f4ea84",
+      "bytes": 148445
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2015'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2015 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2015/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "3ad79f76c130873833a279a0832c861b8dd952a57b79b7c0344ce54d0fb506ea",
+      "bytes": 118035
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2016'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2016 total",
+      "path": "data/raw/checkbooks/3240000/fy2016/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b8cd519c91eb26d4201f2225fb27501d6ac7347a5d6262ad028e455ea8aed6c3",
+      "bytes": 446
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2016'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2016 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2016/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "74f1e1372e81b88f1907bc7827a54a2da74b2283dde22b6bc7c2c717c30b974d",
+      "bytes": 222967
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2016'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2016 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2016/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8191a0c6e48edf4ad0a1ccd032bc06d94561f13e10452473edee5d94825ff458",
+      "bytes": 1401
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2016'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2016 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2016/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "4d7efd46da80f45ffe7a9bb1ddfbe6abb1ee55a8d3a96796cb0727dbc4dfaed2",
+      "bytes": 148711
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2016'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2016 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2016/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9a4a7da4e5c1214130c60f83acca561c9d34cc559e858f0fb5b3b62090600f3d",
+      "bytes": 107066
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2017'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2017 total",
+      "path": "data/raw/checkbooks/3240000/fy2017/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8f080772cb491bf17b9ed20e358f0c15df1944b90b294011620e68e97b4bc62b",
+      "bytes": 446
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2017'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2017 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2017/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c0953d55436b4825cb462657060ce87fb7813354f4733c45e9eb0199e7dfb1cf",
+      "bytes": 230735
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2017'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2017 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2017/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "92e80c7e0b40ef5a31ffae8abdc7476abb35b0cb5f9a0a366ed08f73ff3fa186",
+      "bytes": 1413
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2017'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2017 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2017/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "4af85906a8b4d1b4bd4b5277f252dfee719a2b0135af51fad872aa404a66b533",
+      "bytes": 153064
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2017'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2017 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2017/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "cd85844e794ee5ea6ef2e2a04d7b8a4cfe7038f90edc50b59279a6ac1cfe59c7",
+      "bytes": 151841
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2017'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2017 payees page 3",
+      "path": "data/raw/checkbooks/3240000/fy2017/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8890867e5c556b9b912297baa0f85a00179c097a67d99293768c51a43d93cd51",
+      "bytes": 86600
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2018'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2018 total",
+      "path": "data/raw/checkbooks/3240000/fy2018/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "429a7adf1aaa502f1ba1ffecbf31ca74ce4a7656c68379ad3cf979c21f70ba0a",
+      "bytes": 446
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2018'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2018 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2018/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e2ae262db2fbefd15aec07da223b9f0859c03d335db3281b70a09013c15b4b33",
+      "bytes": 230629
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2018'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2018 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2018/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c7681e99440c32f31b6c583033396f1270aa77d5f74251c0093a4817a9d1fb74",
+      "bytes": 1394
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2018'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2018 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2018/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c42a16f7d61ad690a694a40a00f1e50b4daa3be3cdf022b3755de735f6860ebd",
+      "bytes": 149352
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2018'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2018 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2018/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "25ac0604c6cdf63fb301e4147384c0d90956ad8312c9b90b77cd56ef4d1067be",
+      "bytes": 80683
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2019'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2019 total",
+      "path": "data/raw/checkbooks/3240000/fy2019/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9334433ae080b95ab4ceba6c6c1f4ac72cea014f5d31075ef143d0f60aea203d",
+      "bytes": 445
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2019'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2019 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2019/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9142b2f939c5123a3eaa12f69cbdbdb9b30a6a89dde8acce418f60e8ecf1a5fb",
+      "bytes": 219585
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2019'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2019 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2019/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c99770376dd65086943e23f2419eded07aa88f7e38e141e263ade01223293c84",
+      "bytes": 1408
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2019'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2019 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2019/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "d61056b8eaff7a0fb81169e9c8294f64166e47662308cb9642c5dfcadf632e80",
+      "bytes": 149401
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2019'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2019 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2019/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c62e653f5e085aef3f6b55198825414bbdb972c36295d516b5e1e98a103d5067",
+      "bytes": 74270
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2020'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2020 total",
+      "path": "data/raw/checkbooks/3240000/fy2020/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f95a14ad76bba4e02b97f57413a9cf8c350a36d4c1de024df0fb7d7e2bd259a6",
+      "bytes": 446
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2020'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2020 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2020/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b7c7d825163084f6225c906b92eeebc1845fc69241e3c24cda8689ff4acf53a7",
+      "bytes": 217005
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2020'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2020 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2020/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "5021a92079c4713af722b85959586f782cbdcf354561d65cf9fee949c125634e",
+      "bytes": 1401
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2020'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2020 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2020/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9eeda75380e49301ff84c1b63d2fe4d1ed474f6b72dbb6c1433e97a637f67d54",
+      "bytes": 151393
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2020'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2020 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2020/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "723cb20c924e81569a5a841039110ee9f387bb5d8524c6b3c66c1bb4951272dd",
+      "bytes": 149908
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2020'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2020 payees page 3",
+      "path": "data/raw/checkbooks/3240000/fy2020/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "4524b3b809f80fd0eea10519eca1874abfe9d8bfb124bc44e9c9824950250817",
+      "bytes": 150989
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2020'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2020 payees page 4",
+      "path": "data/raw/checkbooks/3240000/fy2020/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "cbad3c9b5896e4ab77849a5e59ac6008097e4fc29f6900606bace6f9867f1b2b",
+      "bytes": 79236
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2021'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2021 total",
+      "path": "data/raw/checkbooks/3240000/fy2021/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9f0ed8120802ffd47f9e1299c58be22f4207756de10f41972d4e1b5f261bf5b6",
+      "bytes": 445
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2021'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2021 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2021/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1c0f0c607d003584b96d767d33706376354753b12c86cc88f176e05d5ebbc844",
+      "bytes": 212190
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2021'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2021 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2021/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "86454587f4d1704f2c7979183c9fc21e90556e3f77dff20b90f19a2ead18fb85",
+      "bytes": 1415
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2021'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2021 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2021/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9301537819d9967aa775015d2ae10382868d60b6e15af713fe75fb02583c1d74",
+      "bytes": 151568
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2021'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2021 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2021/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "922973fdb318566ecc9bb6b89dc06ab9abf134bbeae4f4437aa2188ef5d0b08b",
+      "bytes": 35332
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2022'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2022 total",
+      "path": "data/raw/checkbooks/3240000/fy2022/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "da5c5ea14bba4ee4354abf66d74364c55ce7790b781b43943998a005eead7ec7",
+      "bytes": 446
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2022'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2022 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2022/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e5605bd594980718edbb38bc144b8d4bd89bde9a3a513a4e26b194787782aaa6",
+      "bytes": 217994
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2022'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2022 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2022/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9a795ba321d7b89a8e6105235cc88f911b92dca29e2a3e6fcbc8dfd4a0260f13",
+      "bytes": 1415
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2022'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2022 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2022/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "2744b5a46194dc222b576df758437bdf9d612329627c9d950bba371591b63d9e",
+      "bytes": 150132
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2022'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2022 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2022/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a45883d2bb273902d8f1c82883a6457696ab383575838a308a0919dc906cf244",
+      "bytes": 102901
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2023 total",
+      "path": "data/raw/checkbooks/3240000/fy2023/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "35a2a01d45a7351dc684789fcb16329bef379b0a537f1c577b91bacc031e905a",
+      "bytes": 446
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2023 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2023/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "450987dc413b59785be1d0649de705661fa9424b0573e5238087d54965525958",
+      "bytes": 227617
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2023 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2023/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1242ae97673b9ba5136ee20bda6d06220c867913724ffc83a9566f052f26b7b0",
+      "bytes": 1399
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2023 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2023/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "4f19aa0b6108c4c71da0fd67f7b2cda58d15c5e36c13e8b3af8084e9726f80b2",
+      "bytes": 151695
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2023 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2023/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c0609533620bccddc5b2d222fb8755a62eadbbddd5cfc6b83198d45167caa729",
+      "bytes": 93612
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2024 total",
+      "path": "data/raw/checkbooks/3240000/fy2024/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9cb7465211e9b6b02c8628dc3c0edd73561406dc1734dfe5de57c1fb96c525aa",
+      "bytes": 446
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2024 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2024/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "09f4af5c3e4f467268e5d35e4b339c7b98eea3406d2ffb03c468015fd9ccf37a",
+      "bytes": 236593
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2024 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2024/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "837e942f7e7cae5d8d2a34cd3ee3e4fdccf3434bf6a5507227b6077a8797e8f7",
+      "bytes": 1407
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2024 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2024/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c8ce041cc244ee64a57c831bdc653973ce2e3ba6fbde43b3fee33caa7dfe81c6",
+      "bytes": 151860
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2024 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2024/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "62229c4664fbc32a699382c744e72d59207ee73673bc138ad081ba1f51fabfc6",
+      "bytes": 93620
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2025 total",
+      "path": "data/raw/checkbooks/3240000/fy2025/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "5e9f5fb7361be43c612a61f4454cfcabaeee61a724c2146eefdee2e71be200a6",
+      "bytes": 446
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2025 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2025/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "09195f0c88198a38cea14d9297e0b3cda0eaa2e625798cd67f33a373704a0e2d",
+      "bytes": 239970
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2025 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2025/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6f6977dc1091b797ed11a309d7944e6194a55026d70106380f1b485f91401156",
+      "bytes": 1406
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2025 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2025/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e65c30dc1fe9aa0c40f67dc34110083685321ea3a10a1d78d9bc41b7e27ca774",
+      "bytes": 152293
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2025 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2025/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1e3af7c258d7ecf7baaeb9895e9f724081c41bec4c99be94e3aa9fef0fc252c9",
+      "bytes": 78787
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2026'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Las Vegas checkbook FY2026 total",
+      "path": "data/raw/checkbooks/3240000/fy2026/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9d23d51f693e15494a42a905bfcb9196686130b43f431e6d430219b3bc9fd2cc",
+      "bytes": 446
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2026'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&orderByFields=DEPARTMENT,EXPENDITURE_ACTIVITY_TYPE,FUND_TYPE&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2026 ledger page 1",
+      "path": "data/raw/checkbooks/3240000/fy2026/ledger-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e03e93f86812e56e0bb7b207371bfff7c9a5db0b6ccbccedf248d8216fcfb04a",
+      "bytes": 218560
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2026'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=FISCAL_MONTH&orderByFields=FISCAL_MONTH&f=json",
+      "label": "Las Vegas checkbook FY2026 by fiscal month",
+      "path": "data/raw/checkbooks/3240000/fy2026/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "11609931624f75626b74e6a37b18357c5af1d435567b17bbddcc65cfc83eb542",
+      "bytes": 1413
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2026'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2026 payees page 1",
+      "path": "data/raw/checkbooks/3240000/fy2026/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "346ca144a3e7e2e41b16ba9bd830c98b03a09216e2bc07e97b4f7095552b8060",
+      "bytes": 152699
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0/query?where=OBJECTID%3E%3D205901954%20AND%20OBJECTID%3C%3D206286648%20AND%20FISCAL_YEAR%3D'2026'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22TRANSACTION_AMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=VENDOR&orderByFields=VENDOR&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Las Vegas checkbook FY2026 payees page 2",
+      "path": "data/raw/checkbooks/3240000/fy2026/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "4d292e2d8a5821655fb63e039d7851adfe43bc793f4cb77ea134c0249f3b4881",
+      "bytes": 56022
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/6740ebe7690d410294468aca67ee1b57?f=json",
+      "label": "Las Vegas Open Checkbook item metadata",
+      "path": "data/raw/checkbooks/3240000/item-metadata.json",
+      "retrieved": "2026-12-14",
+      "sha256": "21750265a5d33334f1711e14c88248817eebc699303da5d8278831a226060188",
+      "bytes": 1813
+    }
+  ]
+}
