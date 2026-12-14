@@ -150,6 +150,18 @@
       "retrieved": "2026-12-12",
       "pages": null,
       "sourceId": "budgets-25-malegislature-193-h4040"
+    },
+    {
+      "id": "malegislature-193-h4040-text",
+      "title": "Massachusetts Legislature, Bill H.4040 (193th General Court), An Act making appropriations for the fiscal year 2024: the conference committee's bill as enacted by both branches (Chapter 28 of the Acts of 2023), bill text",
+      "publisher": "The 194th General Court of the Commonwealth of Massachusetts (malegislature.gov)",
+      "url": "https://malegislature.gov/Bills/193/H4040.pdf",
+      "format": "pdf",
+      "sha256": "575951bf17e51cb5626fff631781e3b73e412bae546a25652c05e835af0da658",
+      "bytes": 2912574,
+      "retrieved": "2026-12-14",
+      "pages": 398,
+      "sourceId": "budgets-25-malegislature-193-h4040-text"
     }
   ],
   "events": [
@@ -1987,6 +1999,40 @@
               "table": "CTHRU Budgets, Budget Actual With Other Spending Authorization (kv7m-35wn), fiscal year 2024, sum of all rows, rows whose fund is not the General Fund (0010)",
               "row": null,
               "column": "Original Enacted Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "section-1a-budgeted-funds",
+          "basis": "Budgeted revenue estimate (Section 1A of the General Appropriations Act as enacted by both branches), all budgeted funds: the consensus tax revenue estimate, less the statutory tax transfers made before the budget (the pension contribution, the sales tax dedicated to the MBTA and the MSBA, and others), plus the act's tax initiatives and non-tax revenue (federal reimbursements, departmental revenue and consolidated transfers). Printed in millions of dollars to one decimal.",
+          "value": {
+            "amount": 56551000000,
+            "receipt": {
+              "doc": "malegislature-193-h4040-text",
+              "page": 5,
+              "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+              "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+              "row": "Fiscal Year 2024 Grand Total",
+              "column": "All Budgeted Funds"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "section-1a-budgeted-funds",
+          "basis": "Budgeted revenue estimate (Section 1A of the General Appropriations Act as enacted by both branches), General Fund column: the same sources as the all-budgeted-funds column, for the General Fund only. Printed in millions of dollars to one decimal.",
+          "value": {
+            "amount": 52037800000,
+            "receipt": {
+              "doc": "malegislature-193-h4040-text",
+              "page": 5,
+              "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+              "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+              "row": "Fiscal Year 2024 Grand Total",
+              "column": "General Fund"
             }
           }
         }
@@ -6629,11 +6675,784 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-all-budgeted-funds-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "section-1a-budgeted-funds",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+          "total": {
+            "amount": 56551000000,
+            "receipt": {
+              "doc": "malegislature-193-h4040-text",
+              "page": 5,
+              "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+              "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+              "row": "Fiscal Year 2024 Grand Total",
+              "column": "All Budgeted Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "alcoholic-beverages",
+              "name": "Alcoholic Beverages",
+              "original": "Alcoholic Beverages",
+              "amount": 99600000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Alcoholic Beverages",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "banks",
+              "name": "Banks",
+              "original": "Banks",
+              "amount": 15600000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Banks",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "cigarettes",
+              "name": "Cigarettes",
+              "original": "Cigarettes",
+              "amount": 293700000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Cigarettes",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "corporations",
+              "name": "Corporations",
+              "original": "Corporations",
+              "amount": 4527600000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Corporations",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "deeds",
+              "name": "Deeds",
+              "original": "Deeds",
+              "amount": 452700000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Deeds",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "fair-share-income-surtax",
+              "name": "Fair Share Income Surtax",
+              "original": "Fair Share Income Surtax",
+              "amount": 1000000000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Fair Share Income Surtax",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "income",
+              "name": "Income",
+              "original": "Income",
+              "amount": 22637300000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Income",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "inheritance-and-estate",
+              "name": "Inheritance and Estate",
+              "original": "Inheritance and Estate",
+              "amount": 882700000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Inheritance and Estate",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 672400000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Insurance",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "marijuana-excise",
+              "name": "Marijuana Excise",
+              "original": "Marijuana Excise",
+              "amount": 167300000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Marijuana Excise",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "motor-fuel",
+              "name": "Motor Fuel",
+              "original": "Motor Fuel",
+              "amount": 718200000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Motor Fuel",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "room-occupancy",
+              "name": "Room Occupancy",
+              "original": "Room Occupancy",
+              "amount": 243600000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Room Occupancy",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-regular",
+              "name": "Sales - Regular",
+              "original": "Sales - Regular",
+              "amount": 6882100000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales - Regular",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-meals",
+              "name": "Sales - Meals",
+              "original": "Sales - Meals",
+              "amount": 1533500000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales - Meals",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-motor-vehicles",
+              "name": "Sales - Motor Vehicles",
+              "original": "Sales - Motor Vehicles",
+              "amount": 1264700000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales - Motor Vehicles",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 19300000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Miscellaneous",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "annual-contribution-to-the-state-pension-system",
+              "name": "Annual Contribution to the State Pension System",
+              "original": "Annual Contribution to the State Pension System",
+              "amount": -4104600000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Annual Contribution to the State Pension System",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-tax-transfer-to-the-mbta",
+              "name": "Sales Tax Transfer to the MBTA",
+              "original": "Sales Tax Transfer to the MBTA",
+              "amount": -1463500000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales Tax Transfer to the MBTA",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-tax-transfer-to-the-msba",
+              "name": "Sales Tax Transfer to the MSBA",
+              "original": "Sales Tax Transfer to the MSBA",
+              "amount": -1303500000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales Tax Transfer to the MSBA",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "ui-surcharge-to-the-workforce-training-trust-fund",
+              "name": "UI Surcharge to the Workforce Training Trust Fund",
+              "original": "UI Surcharge to the Workforce Training Trust Fund",
+              "amount": -27300000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "UI Surcharge to the Workforce Training Trust Fund",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "fair-share-surtax-to-the-education-and-transportation-fund",
+              "name": "Fair Share Surtax to the Education and Transportation Fund",
+              "original": "Fair Share Surtax to the Education and Transportation Fund",
+              "amount": -1000000000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Fair Share Surtax to the Education and Transportation Fund",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-stabilization-fund",
+              "name": "Excess Capital Gains to the Stabilization Fund",
+              "original": "Excess Capital Gains to the Stabilization Fund",
+              "amount": -525000000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Excess Capital Gains to the Stabilization Fund",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-state-retiree-benefits-trust-fund",
+              "name": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+              "original": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+              "amount": -29200000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-pension-liability-fund",
+              "name": "Excess Capital Gains to the Pension Liability Fund",
+              "original": "Excess Capital Gains to the Pension Liability Fund",
+              "amount": -29200000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Excess Capital Gains to the Pension Liability Fund",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "tax-related-settlements-and-judgments",
+              "name": "Tax-Related Settlements and Judgments",
+              "original": "Tax-Related Settlements & Judgments",
+              "amount": 50000000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Tax-Related Settlements & Judgments",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "tax-relief-initiatives",
+              "name": "Tax Relief Initiatives",
+              "original": "Tax Relief Initiatives",
+              "amount": -580000000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 5,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Tax Relief Initiatives",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "federal-reimbursements",
+              "name": "Federal Reimbursements",
+              "original": "Federal Reimbursements",
+              "amount": 13735300000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 5,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Federal Reimbursements",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "departmental-revenues",
+              "name": "Departmental Revenues",
+              "original": "Departmental Revenues",
+              "amount": 6127500000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 5,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Departmental Revenues",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "consolidated-transfers",
+              "name": "Consolidated Transfers",
+              "original": "Consolidated Transfers",
+              "amount": 4290000000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 5,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Consolidated Transfers",
+                "column": "All Budgeted Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "section-1a-budgeted-funds",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+          "total": {
+            "amount": 52037800000,
+            "receipt": {
+              "doc": "malegislature-193-h4040-text",
+              "page": 5,
+              "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+              "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+              "row": "Fiscal Year 2024 Grand Total",
+              "column": "General Fund"
+            }
+          },
+          "lines": [
+            {
+              "key": "alcoholic-beverages",
+              "name": "Alcoholic Beverages",
+              "original": "Alcoholic Beverages",
+              "amount": 99600000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Alcoholic Beverages",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "banks",
+              "name": "Banks",
+              "original": "Banks",
+              "amount": 15600000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Banks",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "cigarettes",
+              "name": "Cigarettes",
+              "original": "Cigarettes",
+              "amount": 293700000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Cigarettes",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "corporations",
+              "name": "Corporations",
+              "original": "Corporations",
+              "amount": 4527600000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Corporations",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "deeds",
+              "name": "Deeds",
+              "original": "Deeds",
+              "amount": 452700000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Deeds",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "fair-share-income-surtax",
+              "name": "Fair Share Income Surtax",
+              "original": "Fair Share Income Surtax",
+              "amount": 1000000000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Fair Share Income Surtax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "income",
+              "name": "Income",
+              "original": "Income",
+              "amount": 22637300000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Income",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "inheritance-and-estate",
+              "name": "Inheritance and Estate",
+              "original": "Inheritance and Estate",
+              "amount": 882700000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Inheritance and Estate",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 645100000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Insurance",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "room-occupancy",
+              "name": "Room Occupancy",
+              "original": "Room Occupancy",
+              "amount": 243600000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Room Occupancy",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "sales-regular",
+              "name": "Sales - Regular",
+              "original": "Sales - Regular",
+              "amount": 4544600000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Sales - Regular",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "sales-meals",
+              "name": "Sales - Meals",
+              "original": "Sales - Meals",
+              "amount": 1533500000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Sales - Meals",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 19300000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Miscellaneous",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "annual-contribution-to-the-state-pension-system",
+              "name": "Annual Contribution to the State Pension System",
+              "original": "Annual Contribution to the State Pension System",
+              "amount": -4104600000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Annual Contribution to the State Pension System",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "fair-share-surtax-to-the-education-and-transportation-fund",
+              "name": "Fair Share Surtax to the Education and Transportation Fund",
+              "original": "Fair Share Surtax to the Education and Transportation Fund",
+              "amount": -1000000000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Fair Share Surtax to the Education and Transportation Fund",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-stabilization-fund",
+              "name": "Excess Capital Gains to the Stabilization Fund",
+              "original": "Excess Capital Gains to the Stabilization Fund",
+              "amount": -525000000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Excess Capital Gains to the Stabilization Fund",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-state-retiree-benefits-trust-fund",
+              "name": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+              "original": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+              "amount": -29200000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-pension-liability-fund",
+              "name": "Excess Capital Gains to the Pension Liability Fund",
+              "original": "Excess Capital Gains to the Pension Liability Fund",
+              "amount": -29200000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Excess Capital Gains to the Pension Liability Fund",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "tax-related-settlements-and-judgments",
+              "name": "Tax-Related Settlements and Judgments",
+              "original": "Tax-Related Settlements & Judgments",
+              "amount": 50000000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 4,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Tax-Related Settlements & Judgments",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "tax-relief-initiatives",
+              "name": "Tax Relief Initiatives",
+              "original": "Tax Relief Initiatives",
+              "amount": -580000000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 5,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Tax Relief Initiatives",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "federal-reimbursements",
+              "name": "Federal Reimbursements",
+              "original": "Federal Reimbursements",
+              "amount": 13726700000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 5,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Federal Reimbursements",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "departmental-revenues",
+              "name": "Departmental Revenues",
+              "original": "Departmental Revenues",
+              "amount": 5166400000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 5,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Departmental Revenues",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "consolidated-transfers",
+              "name": "Consolidated Transfers",
+              "original": "Consolidated Transfers",
+              "amount": 2467100000,
+              "receipt": {
+                "doc": "malegislature-193-h4040-text",
+                "page": 5,
+                "pageLabel": "H.4040, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Consolidated Transfers",
+                "column": "General Fund"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "The General Appropriations Act for fiscal 2024, Chapter 28 of the Acts of 2023, as the enacted budget summary (budget.digital.mass.gov/summary/fy24) publishes it. Its \"Budget Summary\" tab prints the conference committee's bill at $56,256,461,589, the Governor's line-item vetoes and reductions at $275,922,379, the Legislature's veto overrides at $82,525,161, and the GAA, the figure recorded here, at $56,063,064,371. Supplemental budgets enacted later in the year are not included.",
-        "Two bases are recorded and never compared: the enacted budget summary's GAA column by state organization, and the Comptroller's \"Original Enacted Budget\" by department and fund (CTHRU), which does not count retained revenue authorizations as enacted budget. The CTHRU tables print no totals; each line is a grouped sum and each total an ungrouped sum over the same rows, computed by cthru.data.socrata.com, and each query's URL is the receipt."
+        "Two bases are recorded and never compared: the enacted budget summary's GAA column by state organization, and the Comptroller's \"Original Enacted Budget\" by department and fund (CTHRU), which does not count retained revenue authorizations as enacted budget. The CTHRU tables print no totals; each line is a grouped sum and each total an ungrouped sum over the same rows, computed by cthru.data.socrata.com, and each query's URL is the receipt.",
+        "Revenue is Section 1A of the conference committee's bill (H.4040), which both branches enacted as Chapter 28 of the Acts of 2023: the revenue by source and fund the act declares necessary and sufficient to support its appropriations, printed in millions of dollars. It is recorded as the budgeted revenue estimate; the Governor's vetoes reduce appropriations and are not applied to it."
       ]
     }
   ],
@@ -6744,6 +7563,26 @@
       "passed": true
     },
     {
+      "id": "sum-fy2024-adopted-revenue-all-budgeted-funds-by-source",
+      "description": "fy2024-adopted: the 29 lines of \"Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds\" add up to its stated total of 56,551,000,000 (within the book's rounding, 1,500,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-revenue-all-budgeted-funds-by-source",
+      "description": "fy2024-adopted: the total of \"Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-revenue-general-fund-by-source",
+      "description": "fy2024-adopted: the 23 lines of \"Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund\" add up to its stated total of 52,037,800,000 (within the book's rounding, 1,200,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-revenue-general-fund-by-source",
+      "description": "fy2024-adopted: the total of \"Budgeted revenue estimate (Section 1A of H.4040, Fiscal Year 2024 Revenue by Source and Budgeted Fund, in millions): General Fund\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2024-adopted-spending",
       "description": "fy2024-adopted: general fund spending is no more than all-funds spending",
       "passed": true
@@ -6751,6 +7590,11 @@
     {
       "id": "general-plus-other-fy2024-adopted-spending",
       "description": "fy2024-adopted: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-revenue",
+      "description": "fy2024-adopted: general fund revenue is no more than all-funds revenue",
       "passed": true
     },
     {
@@ -6771,6 +7615,11 @@
     {
       "id": "timeline-order",
       "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
       "passed": true
     }
   ],

@@ -150,6 +150,18 @@
       "retrieved": "2026-12-12",
       "pages": null,
       "sourceId": "budgets-25-malegislature-192-h4002"
+    },
+    {
+      "id": "malegislature-192-h4002-text",
+      "title": "Massachusetts Legislature, Bill H.4002 (192th General Court), An Act making appropriations for the fiscal year 2022: the conference committee's bill as enacted by both branches (Chapter 24 of the Acts of 2021), bill text",
+      "publisher": "The 194th General Court of the Commonwealth of Massachusetts (malegislature.gov)",
+      "url": "https://malegislature.gov/Bills/192/H4002.pdf",
+      "format": "pdf",
+      "sha256": "485e70ad3d805b4b1c71a5577c91652e9a1afd7d311e571a491463eae3fb5292",
+      "bytes": 2665381,
+      "retrieved": "2026-12-14",
+      "pages": 434,
+      "sourceId": "budgets-25-malegislature-192-h4002-text"
     }
   ],
   "events": [
@@ -1763,6 +1775,40 @@
               "table": "CTHRU Budgets, Budget Actual With Other Spending Authorization (kv7m-35wn), fiscal year 2022, sum of all rows, rows whose fund is not the General Fund (0010)",
               "row": null,
               "column": "Original Enacted Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "section-1a-budgeted-funds",
+          "basis": "Budgeted revenue estimate (Section 1A of the General Appropriations Act as enacted by both branches), all budgeted funds: the consensus tax revenue estimate, less the statutory tax transfers made before the budget (the pension contribution, the sales tax dedicated to the MBTA and the MSBA, and others), plus the act's tax initiatives and non-tax revenue (federal reimbursements, departmental revenue and consolidated transfers). Printed in millions of dollars to one decimal.",
+          "value": {
+            "amount": 50061800000,
+            "receipt": {
+              "doc": "malegislature-192-h4002-text",
+              "page": 6,
+              "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 6",
+              "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+              "row": "FY2022 Grand Total",
+              "column": "All Budgeted Funds"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "section-1a-budgeted-funds",
+          "basis": "Budgeted revenue estimate (Section 1A of the General Appropriations Act as enacted by both branches), General Fund column: the same sources as the all-budgeted-funds column, for the General Fund only. Printed in millions of dollars to one decimal.",
+          "value": {
+            "amount": 46409100000,
+            "receipt": {
+              "doc": "malegislature-192-h4002-text",
+              "page": 6,
+              "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 6",
+              "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+              "row": "FY2022 Grand Total",
+              "column": "General Fund"
             }
           }
         }
@@ -6167,11 +6213,840 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-all-budgeted-funds-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "section-1a-budgeted-funds",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+          "total": {
+            "amount": 50061800000,
+            "receipt": {
+              "doc": "malegislature-192-h4002-text",
+              "page": 6,
+              "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 6",
+              "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+              "row": "FY2022 Grand Total",
+              "column": "All Budgeted Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "alcoholic-beverages",
+              "name": "Alcoholic Beverages",
+              "original": "Alcoholic Beverages",
+              "amount": 94600000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Alcoholic Beverages",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "banks",
+              "name": "Banks",
+              "original": "Banks",
+              "amount": 36300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Banks",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "cigarettes",
+              "name": "Cigarettes",
+              "original": "Cigarettes",
+              "amount": 304800000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Cigarettes",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "corporations",
+              "name": "Corporations",
+              "original": "Corporations",
+              "amount": 3491800000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Corporations",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "deeds",
+              "name": "Deeds",
+              "original": "Deeds",
+              "amount": 334100000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Deeds",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "income",
+              "name": "Income",
+              "original": "Income",
+              "amount": 19895300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Income",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "inheritance-and-estate",
+              "name": "Inheritance and Estate",
+              "original": "Inheritance and Estate",
+              "amount": 704300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Inheritance and Estate",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 626600000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Insurance",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "marijuana-excise",
+              "name": "Marijuana Excise",
+              "original": "Marijuana Excise",
+              "amount": 124700000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Marijuana Excise",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "motor-fuel",
+              "name": "Motor Fuel",
+              "original": "Motor Fuel",
+              "amount": 792900000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Motor Fuel",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "room-occupancy",
+              "name": "Room Occupancy",
+              "original": "Room Occupancy",
+              "amount": 149700000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Room Occupancy",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-regular",
+              "name": "Sales - Regular",
+              "original": "Sales - Regular",
+              "amount": 5762100000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales - Regular",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-meals",
+              "name": "Sales - Meals",
+              "original": "Sales - Meals",
+              "amount": 1049300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales - Meals",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-motor-vehicles",
+              "name": "Sales - Motor Vehicles",
+              "original": "Sales - Motor Vehicles",
+              "amount": 962200000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales - Motor Vehicles",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 21400000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Miscellaneous",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "annual-contribution-to-the-state-pension-system",
+              "name": "Annual Contribution to the State Pension System",
+              "original": "Annual Contribution to the State Pension System",
+              "amount": -3415200000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Annual Contribution to the State Pension System",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-tax-transfer-to-the-mbta",
+              "name": "Sales Tax Transfer to the MBTA",
+              "original": "Sales Tax Transfer to the MBTA",
+              "amount": -1235900000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales Tax Transfer to the MBTA",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-tax-transfer-to-the-msba",
+              "name": "Sales Tax Transfer to the MSBA",
+              "original": "Sales Tax Transfer to the MSBA",
+              "amount": -1075900000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales Tax Transfer to the MSBA",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "ui-surcharge-to-the-workforce-training-trust-fund",
+              "name": "UI Surcharge to the Workforce Training Trust Fund",
+              "original": "UI Surcharge to the Workforce Training Trust Fund",
+              "amount": -24500000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "UI Surcharge to the Workforce Training Trust Fund",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-stabilization-fund",
+              "name": "Excess Capital Gains to the Stabilization Fund",
+              "original": "Excess Capital Gains to the Stabilization Fund",
+              "amount": -1137000000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Excess Capital Gains to the Stabilization Fund",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-state-retiree-benefits-trust-fund",
+              "name": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+              "original": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+              "amount": -63200000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-pension-liability-fund",
+              "name": "Excess Capital Gains to the Pension Liability Fund",
+              "original": "Excess Capital Gains to the Pension Liability Fund",
+              "amount": -63200000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Excess Capital Gains to the Pension Liability Fund",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "tax-related-settlements-and-judgments",
+              "name": "Tax-Related Settlements and Judgments",
+              "original": "Tax-Related Settlements & Judgments",
+              "amount": 50000000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Tax-Related Settlements & Judgments",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "charitable-deduction-delay",
+              "name": "Charitable Deduction Delay",
+              "original": "Charitable Deduction Delay",
+              "amount": 64000000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Charitable Deduction Delay",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "salt-pass-through-entity-excise",
+              "name": "SALT Pass-Through Entity Excise",
+              "original": "SALT Pass-Through Entity Excise",
+              "amount": 90000000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "SALT Pass-Through Entity Excise",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "life-sciences",
+              "name": "Life Sciences",
+              "original": "Life Sciences",
+              "amount": 5000000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Life Sciences",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "childcare-and-dependent-tax-credit",
+              "name": "Childcare and Dependent Tax Credit",
+              "original": "Childcare and Dependent Tax Credit",
+              "amount": -16300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Childcare and Dependent Tax Credit",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "mefa-college-savings-tax-deduction",
+              "name": "MEFA College Savings Tax Deduction",
+              "original": "MEFA College Savings Tax Deduction",
+              "amount": -2300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "MEFA College Savings Tax Deduction",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "federal-reimbursements",
+              "name": "Federal Reimbursements",
+              "original": "Federal Reimbursements",
+              "amount": 14027600000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Federal Reimbursements",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "departmental-revenues",
+              "name": "Departmental Revenues",
+              "original": "Departmental Revenues",
+              "amount": 5211800000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Departmental Revenues",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "consolidated-transfers",
+              "name": "Consolidated Transfers",
+              "original": "Consolidated Transfers",
+              "amount": 3296500000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Consolidated Transfers",
+                "column": "All Budgeted Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "section-1a-budgeted-funds",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+          "total": {
+            "amount": 46409100000,
+            "receipt": {
+              "doc": "malegislature-192-h4002-text",
+              "page": 6,
+              "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 6",
+              "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+              "row": "FY2022 Grand Total",
+              "column": "General Fund"
+            }
+          },
+          "lines": [
+            {
+              "key": "alcoholic-beverages",
+              "name": "Alcoholic Beverages",
+              "original": "Alcoholic Beverages",
+              "amount": 94600000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Alcoholic Beverages",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "banks",
+              "name": "Banks",
+              "original": "Banks",
+              "amount": 36300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Banks",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "cigarettes",
+              "name": "Cigarettes",
+              "original": "Cigarettes",
+              "amount": 304800000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Cigarettes",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "corporations",
+              "name": "Corporations",
+              "original": "Corporations",
+              "amount": 3491800000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Corporations",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "deeds",
+              "name": "Deeds",
+              "original": "Deeds",
+              "amount": 334100000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Deeds",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "income",
+              "name": "Income",
+              "original": "Income",
+              "amount": 19895300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Income",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "inheritance-and-estate",
+              "name": "Inheritance and Estate",
+              "original": "Inheritance and Estate",
+              "amount": 704300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Inheritance and Estate",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 602100000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Insurance",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "room-occupancy",
+              "name": "Room Occupancy",
+              "original": "Room Occupancy",
+              "amount": 149700000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 4,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Room Occupancy",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "sales-regular",
+              "name": "Sales - Regular",
+              "original": "Sales - Regular",
+              "amount": 3782500000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Sales - Regular",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "sales-meals",
+              "name": "Sales - Meals",
+              "original": "Sales - Meals",
+              "amount": 1049300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Sales - Meals",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 21400000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Miscellaneous",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "annual-contribution-to-the-state-pension-system",
+              "name": "Annual Contribution to the State Pension System",
+              "original": "Annual Contribution to the State Pension System",
+              "amount": -3415200000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Annual Contribution to the State Pension System",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-stabilization-fund",
+              "name": "Excess Capital Gains to the Stabilization Fund",
+              "original": "Excess Capital Gains to the Stabilization Fund",
+              "amount": -1137000000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Excess Capital Gains to the Stabilization Fund",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-state-retiree-benefits-trust-fund",
+              "name": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+              "original": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+              "amount": -63200000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Excess Capital Gains to the State Retiree Benefits Trust Fund",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "excess-capital-gains-to-the-pension-liability-fund",
+              "name": "Excess Capital Gains to the Pension Liability Fund",
+              "original": "Excess Capital Gains to the Pension Liability Fund",
+              "amount": -63200000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Excess Capital Gains to the Pension Liability Fund",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "tax-related-settlements-and-judgments",
+              "name": "Tax-Related Settlements and Judgments",
+              "original": "Tax-Related Settlements & Judgments",
+              "amount": 50000000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Tax-Related Settlements & Judgments",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "charitable-deduction-delay",
+              "name": "Charitable Deduction Delay",
+              "original": "Charitable Deduction Delay",
+              "amount": 64000000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Charitable Deduction Delay",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "salt-pass-through-entity-excise",
+              "name": "SALT Pass-Through Entity Excise",
+              "original": "SALT Pass-Through Entity Excise",
+              "amount": 90000000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "SALT Pass-Through Entity Excise",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "life-sciences",
+              "name": "Life Sciences",
+              "original": "Life Sciences",
+              "amount": 5000000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Life Sciences",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "childcare-and-dependent-tax-credit",
+              "name": "Childcare and Dependent Tax Credit",
+              "original": "Childcare and Dependent Tax Credit",
+              "amount": -16300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Childcare and Dependent Tax Credit",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "mefa-college-savings-tax-deduction",
+              "name": "MEFA College Savings Tax Deduction",
+              "original": "MEFA College Savings Tax Deduction",
+              "amount": -2300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "MEFA College Savings Tax Deduction",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "federal-reimbursements",
+              "name": "Federal Reimbursements",
+              "original": "Federal Reimbursements",
+              "amount": 14019600000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Federal Reimbursements",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "departmental-revenues",
+              "name": "Departmental Revenues",
+              "original": "Departmental Revenues",
+              "amount": 4455800000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Departmental Revenues",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "consolidated-transfers",
+              "name": "Consolidated Transfers",
+              "original": "Consolidated Transfers",
+              "amount": 1955300000,
+              "receipt": {
+                "doc": "malegislature-192-h4002-text",
+                "page": 5,
+                "pageLabel": "H.4002, Section 1A (millions of dollars), PDF page 5",
+                "table": "Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund",
+                "row": "Consolidated Transfers",
+                "column": "General Fund"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "The General Appropriations Act for fiscal 2022, Chapter 24 of the Acts of 2021, as the enacted budget summary (budget.digital.mass.gov/summary/fy22) publishes it. Its \"Budget Summary\" tab prints the conference committee's bill at $48,085,234,145, the Governor's line-item vetoes and reductions at $7,850,000, the Legislature's veto overrides at $7,850,000, and the GAA, the figure recorded here, at $48,085,234,145. Supplemental budgets enacted later in the year are not included.",
-        "Two bases are recorded and never compared: the enacted budget summary's GAA column by state organization, and the Comptroller's \"Original Enacted Budget\" by department and fund (CTHRU), which does not count retained revenue authorizations as enacted budget. The CTHRU tables print no totals; each line is a grouped sum and each total an ungrouped sum over the same rows, computed by cthru.data.socrata.com, and each query's URL is the receipt."
+        "Two bases are recorded and never compared: the enacted budget summary's GAA column by state organization, and the Comptroller's \"Original Enacted Budget\" by department and fund (CTHRU), which does not count retained revenue authorizations as enacted budget. The CTHRU tables print no totals; each line is a grouped sum and each total an ungrouped sum over the same rows, computed by cthru.data.socrata.com, and each query's URL is the receipt.",
+        "Revenue is Section 1A of the conference committee's bill (H.4002), which both branches enacted as Chapter 24 of the Acts of 2021: the revenue by source and fund the act declares necessary and sufficient to support its appropriations, printed in millions of dollars. It is recorded as the budgeted revenue estimate; the Governor's vetoes reduce appropriations and are not applied to it."
       ]
     }
   ],
@@ -6282,6 +7157,26 @@
       "passed": true
     },
     {
+      "id": "sum-fy2022-adopted-revenue-all-budgeted-funds-by-source",
+      "description": "fy2022-adopted: the 31 lines of \"Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds\" add up to its stated total of 50,061,800,000 (within the book's rounding, 1,600,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-revenue-all-budgeted-funds-by-source",
+      "description": "fy2022-adopted: the total of \"Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-revenue-general-fund-by-source",
+      "description": "fy2022-adopted: the 25 lines of \"Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund\" add up to its stated total of 46,409,100,000 (within the book's rounding, 1,300,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-revenue-general-fund-by-source",
+      "description": "fy2022-adopted: the total of \"Budgeted revenue estimate (Section 1A of H.4002, Fiscal Year 2022 Revenue by Source and Budgeted Fund, in millions): General Fund\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2022-adopted-spending",
       "description": "fy2022-adopted: general fund spending is no more than all-funds spending",
       "passed": true
@@ -6289,6 +7184,11 @@
     {
       "id": "general-plus-other-fy2022-adopted-spending",
       "description": "fy2022-adopted: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-adopted-revenue",
+      "description": "fy2022-adopted: general fund revenue is no more than all-funds revenue",
       "passed": true
     },
     {
@@ -6309,6 +7209,11 @@
     {
       "id": "timeline-order",
       "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
       "passed": true
     }
   ],

@@ -150,6 +150,18 @@
       "retrieved": "2026-12-12",
       "pages": null,
       "sourceId": "budgets-25-malegislature-191-h4000"
+    },
+    {
+      "id": "malegislature-191-h4000-text",
+      "title": "Massachusetts Legislature, Bill H.4000 (191th General Court), An Act making appropriations for the fiscal year 2020: the conference committee's bill as enacted by both branches (Chapter 41 of the Acts of 2019), bill text",
+      "publisher": "The 194th General Court of the Commonwealth of Massachusetts (malegislature.gov)",
+      "url": "https://malegislature.gov/Bills/191/H4000.pdf",
+      "format": "pdf",
+      "sha256": "def5654e04ff749f5904d50b01b057157f45f9b89cd4062a3b4ec317d150128f",
+      "bytes": 2305783,
+      "retrieved": "2026-12-14",
+      "pages": 336,
+      "sourceId": "budgets-25-malegislature-191-h4000-text"
     }
   ],
   "events": [
@@ -1903,6 +1915,23 @@
               "table": "CTHRU Budgets, Budget Actual With Other Spending Authorization (kv7m-35wn), fiscal year 2020, sum of all rows, rows whose fund is not the General Fund (0010)",
               "row": null,
               "column": "Original Enacted Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "section-1a-budgeted-funds",
+          "basis": "Budgeted revenue estimate (Section 1A of the General Appropriations Act as enacted by both branches), all budgeted funds: the consensus tax revenue estimate, less the statutory tax transfers made before the budget (the pension contribution, the sales tax dedicated to the MBTA and the MSBA, and others), plus the act's tax initiatives and non-tax revenue (federal reimbursements, departmental revenue and consolidated transfers). Printed in millions of dollars to one decimal.",
+          "value": {
+            "amount": 44339800000,
+            "receipt": {
+              "doc": "malegislature-191-h4000-text",
+              "page": 4,
+              "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+              "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+              "row": "FY2020 Grand Total",
+              "column": "All Budgeted Funds"
             }
           }
         }
@@ -6307,11 +6336,455 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-all-budgeted-funds-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "section-1a-budgeted-funds",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+          "total": {
+            "amount": 44339800000,
+            "receipt": {
+              "doc": "malegislature-191-h4000-text",
+              "page": 4,
+              "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+              "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+              "row": "FY2020 Grand Total",
+              "column": "All Budgeted Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "alcoholic-beverages",
+              "name": "Alcoholic Beverages",
+              "original": "Alcoholic Beverages",
+              "amount": 97400000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Alcoholic Beverages",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "cigarettes",
+              "name": "Cigarettes",
+              "original": "Cigarettes",
+              "amount": 506600000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Cigarettes",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "corporations",
+              "name": "Corporations",
+              "original": "Corporations",
+              "amount": 2451900000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Corporations",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "deeds",
+              "name": "Deeds",
+              "original": "Deeds",
+              "amount": 393800000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Deeds",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "estate-inheritance",
+              "name": "Estate Inheritance",
+              "original": "Estate Inheritance",
+              "amount": 432200000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Estate Inheritance",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "financial-institutions",
+              "name": "Financial Institutions",
+              "original": "Financial Institutions",
+              "amount": 300000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Financial Institutions",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "income",
+              "name": "Income",
+              "original": "Income",
+              "amount": 17299000000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Income",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 476900000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Insurance",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "motor-fuels",
+              "name": "Motor Fuels",
+              "original": "Motor Fuels",
+              "amount": 847700000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Motor Fuels",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "room-occupancy",
+              "name": "Room Occupancy",
+              "original": "Room Occupancy",
+              "amount": 191700000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Room Occupancy",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-regular",
+              "name": "Sales - Regular",
+              "original": "Sales - Regular",
+              "amount": 4945000000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales - Regular",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-meals",
+              "name": "Sales - Meals",
+              "original": "Sales - Meals",
+              "amount": 1281500000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales - Meals",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-motor-vehicles",
+              "name": "Sales - Motor Vehicles",
+              "original": "Sales - Motor Vehicles",
+              "amount": 928000000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales - Motor Vehicles",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 16000000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Miscellaneous",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "ui-surcharges",
+              "name": "UI Surcharges",
+              "original": "UI Surcharges",
+              "amount": 24500000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "UI Surcharges",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sba-transfer",
+              "name": "SBA Transfer",
+              "original": "SBA Transfer",
+              "amount": -939700000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "SBA Transfer",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "mbta-transfer",
+              "name": "MBTA Transfer",
+              "original": "MBTA Transfer",
+              "amount": -1099700000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "MBTA Transfer",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "pension-transfer",
+              "name": "Pension Transfer",
+              "original": "Pension Transfer",
+              "amount": -2841500000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Pension Transfer",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "workforce-training-fund-transfer",
+              "name": "Workforce Training Fund Transfer",
+              "original": "Workforce Training Fund Transfer",
+              "amount": -24500000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Workforce Training Fund Transfer",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "capital-gains-to-stabilization-fund",
+              "name": "Capital Gains to Stabilization Fund",
+              "original": "Capital Gains to Stabilization Fund",
+              "amount": -451500000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Capital Gains to Stabilization Fund",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "tax-settlements",
+              "name": "Tax Settlements",
+              "original": "Tax Settlements",
+              "amount": 100000000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Tax Settlements",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "marijuana-taxes",
+              "name": "Marijuana Taxes",
+              "original": "Marijuana Taxes",
+              "amount": 132500000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Marijuana Taxes",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "marijuana-tax-transfer",
+              "name": "Marijuana Tax Transfer",
+              "original": "Marijuana Tax Transfer",
+              "amount": -15600000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Marijuana Tax Transfer",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-tax-marketplace",
+              "name": "Sales Tax Marketplace",
+              "original": "Sales Tax Marketplace",
+              "amount": 41700000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales Tax Marketplace",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "sales-tax-marketplace-transfer",
+              "name": "Sales Tax Marketplace Transfer",
+              "original": "Sales Tax Marketplace Transfer",
+              "amount": -13300000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Sales Tax Marketplace Transfer",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "short-term-rentals",
+              "name": "Short Term Rentals",
+              "original": "Short Term Rentals",
+              "amount": 27500000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Short Term Rentals",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "life-sciences",
+              "name": "Life Sciences",
+              "original": "Life Sciences",
+              "amount": 5000000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Life Sciences",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "federal-reimbursements",
+              "name": "Federal Reimbursements",
+              "original": "Federal Reimbursements",
+              "amount": 11581200000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Federal Reimbursements",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "departmental-revenues",
+              "name": "Departmental Revenues",
+              "original": "Departmental Revenues",
+              "amount": 5252900000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Departmental Revenues",
+                "column": "All Budgeted Funds"
+              }
+            },
+            {
+              "key": "consolidated-transfers",
+              "name": "Consolidated Transfers",
+              "original": "Consolidated Transfers",
+              "amount": 2692300000,
+              "receipt": {
+                "doc": "malegislature-191-h4000-text",
+                "page": 4,
+                "pageLabel": "H.4000, Section 1A (millions of dollars), PDF page 4",
+                "table": "Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds",
+                "row": "Consolidated Transfers",
+                "column": "All Budgeted Funds"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "The General Appropriations Act for fiscal 2020, Chapter 41 of the Acts of 2019, as the enacted budget summary (budget.digital.mass.gov/summary/fy20) publishes it. Its \"Budget Summary\" tab prints the conference committee's bill at $43,589,937,705, the Governor's line-item vetoes and reductions at $0, the Legislature's veto overrides at $0, and the GAA, the figure recorded here, at $43,589,937,705. Supplemental budgets enacted later in the year are not included.",
-        "Two bases are recorded and never compared: the enacted budget summary's GAA column by state organization, and the Comptroller's \"Original Enacted Budget\" by department and fund (CTHRU), which does not count retained revenue authorizations as enacted budget. The CTHRU tables print no totals; each line is a grouped sum and each total an ungrouped sum over the same rows, computed by cthru.data.socrata.com, and each query's URL is the receipt."
+        "Two bases are recorded and never compared: the enacted budget summary's GAA column by state organization, and the Comptroller's \"Original Enacted Budget\" by department and fund (CTHRU), which does not count retained revenue authorizations as enacted budget. The CTHRU tables print no totals; each line is a grouped sum and each total an ungrouped sum over the same rows, computed by cthru.data.socrata.com, and each query's URL is the receipt.",
+        "Revenue is Section 1A of the conference committee's bill (H.4000), which both branches enacted as Chapter 41 of the Acts of 2019: the revenue by source and fund the act declares necessary and sufficient to support its appropriations, printed in millions of dollars. It is recorded as the budgeted revenue estimate; the Governor's vetoes reduce appropriations and are not applied to it.",
+        "General Fund revenue is not recorded: in Section 1A of the conference committee's bill (H.4000), which both branches enacted as Chapter 41 of the Acts of 2019, the General Fund column's printed subtotals do not add up (\"TOTAL NON-TAX REVENUE FOR BUDGET\" prints 17837.2; the 3 rows above it add up to 17838.2, and all 31 source rows so far to 41114.1)."
       ]
     }
   ],
@@ -6422,6 +6895,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2020-adopted-revenue-all-budgeted-funds-by-source",
+      "description": "fy2020-adopted: the 30 lines of \"Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds\" add up to its stated total of 44,339,800,000 (within the book's rounding, 1,550,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-adopted-revenue-all-budgeted-funds-by-source",
+      "description": "fy2020-adopted: the total of \"Budgeted revenue estimate (Section 1A of H.4000, Fiscal Year 2020 Revenue by Source and Budgeted Fund, in millions): All Budgeted Funds\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2020-adopted-spending",
       "description": "fy2020-adopted: general fund spending is no more than all-funds spending",
       "passed": true
@@ -6449,6 +6932,11 @@
     {
       "id": "timeline-order",
       "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
       "passed": true
     }
   ],

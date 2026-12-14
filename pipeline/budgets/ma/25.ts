@@ -7,7 +7,7 @@
 // vetoing or reducing items; the Legislature may override vetoes. Supplemental budgets enacted
 // later in the year amend the GAA and are not recorded here.
 //
-// Every figure is machine-readable; nothing is read from a PDF:
+// Every figure but the adopted revenue is machine-readable; only that is read from a PDF:
 // - Proposed: the Governor's budget recommendation site (budget.digital.mass.gov/govbudget/fyNN),
 //   read from its page data (./readers.ts): the Statewide Summary's "Budget Summary" tab (budgetary
 //   recommendation and total spending, including federal, trust and intragovernmental service
@@ -20,7 +20,10 @@
 //   Fund by department, and the General Fund and other funds totals. CTHRU records each account's
 //   GAA appropriation separately from supplemental budgets ("Supplemental Budget Appropriations",
 //   not read) and does not count retained revenue authorizations as enacted budget, so it is a
-//   second basis, never compared with the summary site's.
+//   second basis, never compared with the summary site's. Adopted revenue is Section 1A of the
+//   conference committee's bill as both branches enacted it (its PDF on malegislature.gov, read by
+//   ./section1a-bill.ts): the act's revenue by source and fund, all budgeted funds and the General
+//   Fund, in millions, recorded as the budgeted revenue estimate.
 // - Dates: the Massachusetts Legislature's bill pages (malegislature.gov): the Governor's bill (its
 //   referral to House Ways and Means, and the Ways and Means bill that reported it), the House bill
 //   as engrossed (House passage, Senate Ways and Means, Senate passage), and the conference bill
@@ -34,9 +37,11 @@
 // Not recorded, and why:
 // - Proposed General Fund spending: the recommendation prints spending by state organization and
 //   line item but no total by fund. Adopted General Fund spending comes from CTHRU.
-// - Adopted revenue: the enacted budget summary has no Section 1A page (budget.digital.mass.gov
-//   answers 403 for summary/fyNN/page-data/section-1a), and the GAA's revenue is the consensus
-//   estimate the Governor's Section 1A already records for the proposal.
+// - Adopted revenue from the enacted budget summary: it has no Section 1A page
+//   (budget.digital.mass.gov answers 403 for summary/fyNN/page-data/section-1a), so the enacted
+//   bill's own Section 1A is read instead. FY 2021's bill (H.5164) prints Section 1A's text without
+//   its table, so FY 2021 has no adopted revenue; FY 2020's General Fund column does not add up to
+//   its printed non-tax subtotal, so only its all-budgeted-funds column is recorded.
 // - Adopted positions: the GAA sets no FTE levels; the enacted summary has no employment tab.
 // - The proposed FTE cap is the measure "authorized_positions" (labeled "Authorized positions
 //   (cap)"): a ceiling the Governor proposes, not a count of FTE the state employs.
@@ -50,7 +55,7 @@ import type {
   BudgetTable,
   BudgetTotal,
 } from "../../../schema/budgets.ts";
-import { quotedEvent, totalOf, type TableMeta } from "../lib/build.ts";
+import { lineOf, quotedEvent, totalOf, type TableMeta } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import {
   BUDGET_SITE,
@@ -66,6 +71,7 @@ import {
   type CthruCite,
   type CthruQuery,
 } from "./readers.ts";
+import { columnProblems, rawPageText, readSection1A } from "./section1a-bill.ts";
 
 const ANF =
   "Massachusetts Executive Office for Administration and Finance (budget.digital.mass.gov)";
@@ -334,6 +340,7 @@ function cthruDocuments(fy: number): DocumentSpec[] {
 const billUrl = (court: number, bill: string) => `https://malegislature.gov/Bills/${court}/${bill}`;
 const billDocId = (court: number, bill: string) => `malegislature-${court}-${bill.toLowerCase()}`;
 const billLabel = (bill: string) => bill.replace(/^([HS])/, "$1.");
+const conferenceTextDoc = (y: Year) => `${billDocId(y.court, y.conferenceBill)}-text`;
 
 function billDocument(y: Year, bill: string, what: string): DocumentSpec {
   return {
@@ -386,6 +393,16 @@ function yearDocuments(y: Year): DocumentSpec[] {
     billDocument(y, y.governorBill, `the Governor's budget recommendation (${y.houseNo})`),
     billDocument(y, y.engrossedBill, "the House bill as engrossed"),
     billDocument(y, y.conferenceBill, "the conference committee's bill"),
+    {
+      id: conferenceTextDoc(y),
+      title: `Massachusetts Legislature, Bill ${billLabel(y.conferenceBill)} (${courtName(y.court)}), An Act making appropriations for the fiscal year ${fy}: the conference committee's bill as enacted by both branches (${y.chapter}), bill text`,
+      publisher: LEGISLATURE,
+      url: `${billUrl(y.court, y.conferenceBill)}.pdf`,
+      format: "pdf",
+      file: `${conferenceTextDoc(y)}.pdf`,
+      coversYear: fy,
+      terms: LEG_TERMS,
+    },
   ];
   if (y.sessionLaw) {
     const { year, chapter } = y.sessionLaw;
@@ -661,6 +678,7 @@ function adoptedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
     "gfTotal",
   );
   const other = cthruSum(ctx, cite("otherTotal"));
+  const revenue = enactedRevenue(ctx, y);
   const conference = summaryTotal(ctx, doc, "budgetSummary", "conference");
   const vetoes = summaryTotal(ctx, doc, "budgetSummary", "veto");
   const overrides = summaryTotal(ctx, doc, "budgetSummary", "override");
@@ -683,13 +701,128 @@ function adoptedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
         basis: cthruBasis("other"),
         value: other,
       },
+      ...revenue.totals,
     ],
-    tables: [gaa.table, byDepartment, byFund, gfByDepartment],
+    tables: [gaa.table, byDepartment, byFund, gfByDepartment, ...revenue.tables],
     notes: [
       `The General Appropriations Act for fiscal ${fy}, ${y.chapter}, as the enacted budget summary (budget.digital.mass.gov/summary/fy${yy(fy)}) publishes it. Its "Budget Summary" tab prints the conference committee's bill at ${dollars(conference)}, the Governor's line-item vetoes and reductions at ${dollars(vetoes)}, the Legislature's veto overrides at ${dollars(overrides)}, and the GAA, the figure recorded here, at ${dollars(gaa.table.total.amount)}. Supplemental budgets enacted later in the year are not included.`,
       "Two bases are recorded and never compared: the enacted budget summary's GAA column by state organization, and the Comptroller's \"Original Enacted Budget\" by department and fund (CTHRU), which does not count retained revenue authorizations as enacted budget. The CTHRU tables print no totals; each line is a grouped sum and each total an ungrouped sum over the same rows, computed by cthru.data.socrata.com, and each query's URL is the receipt.",
+      ...revenue.notes,
     ],
   };
+}
+
+// ---- adopted revenue: Section 1A of the enacted bill ----
+
+const ENACTED_REVENUE_BASIS: Record<"all" | "general", string> = {
+  all: "Budgeted revenue estimate (Section 1A of the General Appropriations Act as enacted by both branches), all budgeted funds: the consensus tax revenue estimate, less the statutory tax transfers made before the budget (the pension contribution, the sales tax dedicated to the MBTA and the MSBA, and others), plus the act's tax initiatives and non-tax revenue (federal reimbursements, departmental revenue and consolidated transfers). Printed in millions of dollars to one decimal.",
+  general:
+    "Budgeted revenue estimate (Section 1A of the General Appropriations Act as enacted by both branches), General Fund column: the same sources as the all-budgeted-funds column, for the General Fund only. Printed in millions of dollars to one decimal.",
+};
+
+/** The PDF pages that may hold Section 1A: from the page that opens it, three pages on. */
+function section1aPages(ctx: PlaceContext, doc: string): number[] {
+  for (let page = 1; page <= 8; page += 1)
+    if (/SECTION 1A\./.test(ctx.pageText(doc, page))) return [page, page + 1, page + 2, page + 3];
+  throw new Error(`${doc}: no SECTION 1A in its first 8 pages`);
+}
+
+/**
+ * The enacted bill's Section 1A, all budgeted funds and General Fund columns, as budgeted revenue
+ * estimates. A column whose printed subtotals do not add up is left out with a note saying where;
+ * a bill that prints Section 1A's text without its table records no revenue and says so.
+ */
+function enactedRevenue(
+  ctx: PlaceContext,
+  y: Year,
+): { tables: BudgetTable[]; totals: BudgetTotal[]; notes: string[] } {
+  const fy = y.fiscalYear;
+  const doc = conferenceTextDoc(y);
+  const bill = billLabel(y.conferenceBill);
+  const path = ctx.doc(doc).absPath;
+  const pages = section1aPages(ctx, doc).map((page) => ({ page, text: rawPageText(path, page) }));
+  const source = `Section 1A of the conference committee's bill (${bill}), which both branches enacted as ${y.chapter}`;
+  if (!pages.some((p) => /^Alcoholic Beverages\b/m.test(p.text)))
+    return {
+      tables: [],
+      totals: [],
+      notes: [
+        `Revenue is not recorded: ${source}, prints the section's text (the revenue "set forth in this section, by source") but not its table, so the act's revenue by source is not printed in it.`,
+      ],
+    };
+  const s1a = readSection1A(pages);
+  if (!/^(Revenue )?Source All Budgeted Funds\*? General Fund\b/.test(s1a.header))
+    throw new Error(`${doc}: Section 1A's columns are "${s1a.header}"`);
+  const tables: BudgetTable[] = [];
+  const totals: BudgetTotal[] = [];
+  const notes: string[] = [
+    `Revenue is ${source}: the revenue by source and fund the act declares necessary and sufficient to support its appropriations, printed in millions of dollars. It is recorded as the budgeted revenue estimate; the Governor's vetoes reduce appropriations and are not applied to it.`,
+  ];
+  const columns = [
+    { scope: "all", index: 0, header: "All Budgeted Funds" },
+    { scope: "general", index: 1, header: "General Fund" },
+  ] as const;
+  for (const c of columns) {
+    const problems = columnProblems(s1a, c.index);
+    if (problems.length > 0) {
+      notes.push(
+        `${c.header} revenue is not recorded: in ${source}, the ${c.header} column's printed subtotals do not add up (${problems.join("; ")}).`,
+      );
+      continue;
+    }
+    const title = `Budgeted revenue estimate (Section 1A of ${bill}, Fiscal Year ${fy} Revenue by Source and Budgeted Fund, in millions): ${c.header}`;
+    const meta = (page: number): TableMeta => ({
+      id:
+        c.scope === "all"
+          ? "revenue-all-budgeted-funds-by-source"
+          : "revenue-general-fund-by-source",
+      measure: "revenue",
+      scope: c.scope === "all" ? "all_funds" : "general_fund",
+      dimension: "source",
+      basisKey: SECTION_1A,
+      precision: 100_000,
+      doc,
+      page,
+      pageLabel: `${bill}, Section 1A (millions of dollars), PDF page ${page}`,
+      title,
+      aliases: {},
+    });
+    const lines = s1a.rows.flatMap((r) => {
+      const amount = section1aDollars(r.figures[c.index] ?? 0);
+      return amount === 0 ? [] : [lineOf(meta(r.page), r.label, amount, c.header)];
+    });
+    const grand = s1a.grandTotal;
+    const m = meta(grand.page);
+    const table: BudgetTable = {
+      id: m.id,
+      measure: m.measure,
+      scope: m.scope,
+      dimension: m.dimension,
+      basisKey: m.basisKey,
+      precision: m.precision,
+      title,
+      total: {
+        amount: section1aDollars(grand.figures[c.index] as number),
+        receipt: {
+          doc,
+          page: grand.page,
+          pageLabel: m.pageLabel,
+          table: title,
+          row: grand.label,
+          column: c.header,
+        },
+      },
+      lines,
+    };
+    tables.push(table);
+    totals.push(totalOf(table, ENACTED_REVENUE_BASIS[c.scope]));
+  }
+  return { tables, totals, notes };
+}
+
+/** A Section 1A figure (millions, one decimal) as whole dollars. */
+function section1aDollars(millionsValue: number): number {
+  return Math.round(millionsValue * 10) * 100_000;
 }
 
 // ---- events ----
