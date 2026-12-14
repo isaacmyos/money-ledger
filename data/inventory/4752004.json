@@ -9,11 +9,13 @@
       "url": "https://data.nashville.gov (item 089bb596645b49dfa30a4c6fdd102b7d)",
       "format": "ArcGIS Hub dataset backed by a Feature Service (query API, CSV download); 2,000 records per query page",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "Payment_Date 2022-07-01 through 2025-12-31 (fiscal year starts July 1)",
       "update_frequency": "item modified in 2026 (recent); latest payment date seen 2025-12-31, so there may be a lag",
       "notes": "Metro Vendor Payments, 1,307,617 rows. Service: https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Vendor_Payments_view/FeatureServer/0 (table name Metro_Vendor_Payments_tbl). Fields: Operating_Unit, Supplier_Number, Invoice_Number, Distribution_Amount, Invoice_Date, Payment_Date, Payment_Number, Check_Amount, Department_Name, Department_Number. There is a supplier NUMBER but no payee name or object category in this table, so payee names would need a supplier lookup that was not found. Also Metro Credit Card Transactions (item 9f7075df431e4a8eb5218b43aee40f18).",
-      "ids": ["089bb596645b49dfa30a4c6fdd102b7d", "9f7075df431e4a8eb5218b43aee40f18"]
+      "ids": ["089bb596645b49dfa30a4c6fdd102b7d", "9f7075df431e4a8eb5218b43aee40f18"],
+      "blocked": true,
+      "blockedReason": "Metro Vendor Payments carry supplier numbers only, no payee names (withheld by Metro on purpose); a checkbook needs payees, and we file no records requests (checked 2026-12-14)."
     },
     "budget_enacted": {
       "exists": "yes",
