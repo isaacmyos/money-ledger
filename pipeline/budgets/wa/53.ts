@@ -48,13 +48,18 @@
 //   accounts as a table by fund, are not recorded.
 //   The Legislature's LEAP summaries on fiscal.wa.gov (Statewide Summary, Agency Detail, 3-Way
 //   Comparison) print "Funds Subject to Outlook" and "Total Budgeted" for the biennium only.
-// - Revenue and positions: the operating act appropriates; it does not adopt revenue or print FTEs.
-//   The four-year balance sheets (the Legislature's outlook prepared for the conference budget, the
-//   Office of Financial Management's balance sheets, the Economic and Revenue Forecast Council's
-//   budget outlooks) print revenue by fiscal year only for the near general fund as a whole, and
-//   ofm.wa.gov and erfc.wa.gov answer HTTP 403 to the workspace, so the Governor's own budget
-//   documents (highlights, recommendation summaries, balance sheets) cannot be downloaded with a
-//   receipt.
+// - Positions: the operating act does not print FTEs.
+// - Proposed revenue: the Governor's balance sheets are on ofm.wa.gov, which answers HTTP 403 to the
+//   workspace (as erfc.wa.gov does), so the Governor's own budget documents (highlights,
+//   recommendation summaries, balance sheets) cannot be downloaded with a receipt.
+//
+// Adopted revenue: the operating act appropriates and adopts no revenue, so the revenue the enacted
+// budget is built on is read from the Legislature's four-year outlook of the conference budget
+// ("Funds Subject to Outlook", fiscal.wa.gov), by ./outlook.ts: its "Forecasted Revenues" block
+// ("Current Revenues" in 2017 and 2019), the Economic and Revenue Forecast Council's official
+// forecast for the near general fund by fiscal year. It is recorded as "Budgeted revenue estimate
+// (...)" under the lead's revenue ruling (docs/budgets-requests.md); the outlook's edition (the
+// conference budget the Legislature passed) gives the stage through the aliases in ./aliases.ts.
 // - The date each Governor released the proposal (December, on ofm.wa.gov and governor.wa.gov, both
 //   HTTP 403); the proposal's events start with its prefiling.
 // - The 2027-29 biennium: on 2026-12-12 OFM's 2027-29 budget page (read in a browser) listed only
@@ -62,15 +67,18 @@
 import { execFileSync } from "node:child_process";
 import type {
   BudgetBienniumSnapshot,
+  BudgetCite,
   BudgetEvent,
   BudgetLine,
   BudgetSnapshot,
   BudgetTable,
+  BudgetTotal,
   BudgetValue,
 } from "../../../schema/budgets.ts";
 import { quotedEvent } from "../lib/build.ts";
 import { nameKey, tidyName } from "../lib/normalize.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
+import { millions, readOutlookRevenue } from "./outlook.ts";
 import {
   blockMismatches,
   countGeneralFundStateLines,
@@ -124,7 +132,24 @@ interface Biennium {
   hearing: Quote & { committee: string };
   passed: { date: string; quotes: [string, string] };
   approved: Quote;
+  /** The Legislature's four-year outlook of the conference budget the Legislature passed. */
+  outlook: DocumentSpec;
   notes: string[];
+}
+
+const FISCAL = "https://fiscal.wa.gov/statebudgets";
+
+function outlookDoc(path: string, file: string, coversYear: number, title: string): DocumentSpec {
+  return {
+    id: `leg-budget-outlook-${coversYear - 1}-${String(coversYear + 1).slice(2)}`,
+    title,
+    publisher: "Washington State Legislature, fiscal committee staff (fiscal.wa.gov)",
+    url: `${FISCAL}/${path}`,
+    format: "pdf",
+    file,
+    coversYear,
+    terms: TERMS,
+  };
 }
 
 function billPdf(
@@ -252,6 +277,12 @@ const BIENNIUMS: Biennium[] = [
       quotes: ["Passed by the Senate April 27, 2025", "Passed by the House April 27, 2025"],
     },
     approved: { date: "2025-05-20", quote: "Approved May 20, 2025" },
+    outlook: outlookDoc(
+      "2025proposals/Documents/co/soConfProposalOutlook.pdf",
+      "budget-outlook-conference-2025.pdf",
+      2026,
+      "2025-27 Omnibus Operating Budget, Conference Proposal (H-2387): Funds Subject to Outlook (the Legislature's four-year outlook of the conference budget for ESSB 5167)",
+    ),
     notes: [
       "The 2026 supplemental operating budget (ESSB 5998, 2026 session) amended these appropriations; supplemental budgets amend the adopted budget and are not recorded here.",
       "The Governor's bill was prefiled in January 2025 by request of the Office of Financial Management under the outgoing Governor, Jay Inslee; the enacted act was approved by Governor Bob Ferguson (session law cover).",
@@ -298,6 +329,12 @@ const BIENNIUMS: Biennium[] = [
       quotes: ["Passed by the Senate April 23, 2023", "Passed by the House April 23, 2023"],
     },
     approved: { date: "2023-05-16", quote: "Approved May 16, 2023" },
+    outlook: outlookDoc(
+      "2023proposals/Documents/co/cohBudgetOutlookConferenceProposal.pdf",
+      "budget-outlook-conference-2023.pdf",
+      2024,
+      "2023-25 Omnibus Operating Budget, Conference Proposal H-2006: Funds Subject to Outlook (the Legislature's four-year outlook of the conference budget for ESSB 5187)",
+    ),
     notes: [
       "The 2024 supplemental operating budget (ESSB 5950) and the 2025 supplemental appropriations in ESSB 5167 amended these appropriations; supplemental budgets amend the adopted budget and are not recorded here.",
     ],
@@ -345,6 +382,12 @@ const BIENNIUMS: Biennium[] = [
       quotes: ["Passed by the Senate April 25, 2021", "Passed by the House April 25, 2021"],
     },
     approved: { date: "2021-05-18", quote: "Approved May 18, 2021" },
+    outlook: outlookDoc(
+      "2021proposals/Documents/hcoBudgetOutlookH-1633.pdf",
+      "budget-outlook-conference-2021.pdf",
+      2022,
+      "2021-23 Omnibus Operating Budget, Conference Proposal (H-1633): Funds Subject to Outlook (the Legislature's four-year outlook of the conference budget for ESSB 5092)",
+    ),
     notes: [
       "The 2022 supplemental operating budget (ESSB 5693) and the 2023 supplemental appropriations in ESSB 5187 amended these appropriations; supplemental budgets amend the adopted budget and are not recorded here.",
     ],
@@ -399,6 +442,12 @@ const BIENNIUMS: Biennium[] = [
       quotes: ["Passed by the House April 28, 2019", "Passed by the Senate April 28, 2019"],
     },
     approved: { date: "2019-05-21", quote: "Approved May 21, 2019" },
+    outlook: outlookDoc(
+      "2019proposals/Documents/soOutlook_0427.pdf",
+      "budget-outlook-conference-2019.pdf",
+      2020,
+      "2019-21 Omnibus Operating Budget, Proposed Final Budget: Funds Subject to Outlook (the Legislature's four-year outlook of the final budget for ESHB 1109)",
+    ),
     notes: [
       "The 2020 supplemental operating budget (ESSB 6168) and the 2021 supplemental appropriations in ESSB 5092 amended these appropriations; supplemental budgets amend the adopted budget and are not recorded here.",
     ],
@@ -451,6 +500,12 @@ const BIENNIUMS: Biennium[] = [
       quotes: ["Passed by the Senate June 30, 2017", "Passed by the House June 30, 2017"],
     },
     approved: { date: "2017-06-30", quote: "Approved June 30, 2017" },
+    outlook: outlookDoc(
+      "2017proposals/Documents/hoOutlook_0630.pdf",
+      "budget-outlook-conference-2017.pdf",
+      2018,
+      "Outlook: June 30th Proposed Compromise, Near GF-S and Opportunity Pathways Account (the Legislature's four-year outlook of the compromise budget for SSB 5883)",
+    ),
     notes: [
       "The Governor's bill (HB 1067, with its Senate companion SB 5048) was not the bill enacted: the Legislature passed the operating budget as SSB 5883 in its third special session, on the last day of the 2015-17 biennium.",
       "The 2018 supplemental operating budget (ESSB 6032) and the 2019 supplemental appropriations in ESHB 1109 amended these appropriations; supplemental budgets amend the adopted budget and are not recorded here.",
@@ -665,6 +720,22 @@ function snapshot(ctx: PlaceContext, b: Biennium, stage: Stage, fy: number): Bud
     notes.push(
       `The bill's own arithmetic: in ${ed.mismatches.map((m) => `Sec. ${m.section}`).join(", ")} the printed account lines do not add to the printed TOTAL APPROPRIATION (a typographical error in the bill). The General Fund—State lines recorded here are printed figures and are not affected.`,
     );
+  const totals: BudgetTotal[] = [
+    {
+      measure: "spending",
+      scope: "general_fund",
+      basisKey: BASIS_KEY,
+      basis: basis(fy),
+      value: total,
+    },
+  ];
+  const tables = [table];
+  if (stage === "adopted") {
+    const revenue = adoptedRevenue(ctx, b, fy);
+    totals.push(revenue.total);
+    tables.push(revenue.table);
+    notes.push(revenue.note);
+  }
   return {
     id: `fy${fy}-${stage}`,
     fiscalYear: fy,
@@ -672,17 +743,80 @@ function snapshot(ctx: PlaceContext, b: Biennium, stage: Stage, fy: number): Bud
     stageLabel: ed.stageLabel,
     role: "biennium_year",
     columnLabel: column,
-    totals: [
-      {
-        measure: "spending",
-        scope: "general_fund",
-        basisKey: BASIS_KEY,
-        basis: basis(fy),
-        value: total,
-      },
-    ],
-    tables: [table],
+    totals,
+    tables,
     notes,
+  };
+}
+
+// ---- adopted revenue: the Legislature's outlook of the conference budget ----
+
+const REVENUE_BASIS_KEY = "ngf-o-revenue-forecast";
+
+const REVENUE_BASIS =
+  "Budgeted revenue estimate: the Economic and Revenue Forecast Council's official revenue forecast for the funds subject to the four-year balanced budget outlook (the near general fund: the General Fund—State and the other accounts the outlook covers, such as the Education Legacy Trust and Opportunity Pathways accounts) for the fiscal year, as the Legislature's outlook of the budget it passed prints it, in millions. The near general fund is wider than the General Fund—State appropriations recorded as this snapshot's general fund spending. The revenue legislation, budget-driven revenue and transfers the outlook adds below the forecast are not included. An estimate, not actual collections.";
+
+function adoptedRevenue(
+  ctx: PlaceContext,
+  b: Biennium,
+  fy: number,
+): { table: BudgetTable; total: BudgetTotal; note: string } {
+  const doc = b.outlook.id;
+  const read = readOutlookRevenue(ctx.pageText(doc, 1));
+  const header = `FY ${fy}`;
+  const col = read.columns.indexOf(header);
+  if (col < 0 || read.columns.lastIndexOf(header) !== col)
+    throw new Error(`${doc}: no single column "${header}" (${read.columns.join("; ")})`);
+  const forecast = read.rows[0];
+  if (!forecast || !/^(Mar|March|June) 20\d\d Revenue Forecast( \(NGF-O\))?$/.test(forecast.label))
+    throw new Error(
+      `${doc}: the block's first row "${forecast?.label}" is not the revenue forecast`,
+    );
+  const title = `Budgeted revenue estimate (Funds Subject to Outlook: ${read.total.label})`;
+  const column = `${read.title}: ${header}`;
+  const cite = (row: string): BudgetCite => ({
+    doc,
+    page: 1,
+    pageLabel: "page 1",
+    table: title,
+    row,
+    column,
+  });
+  const lines: BudgetLine[] = read.rows.flatMap((r) => {
+    const amount = millions(r.figures[col] as string);
+    return amount === 0
+      ? []
+      : [
+          {
+            key: nameKey(tidyName(r.label)),
+            name: tidyName(r.label),
+            original: r.label,
+            amount,
+            receipt: cite(r.label),
+          },
+        ];
+  });
+  const table: BudgetTable = {
+    id: "near-general-fund-revenue-forecast",
+    measure: "revenue",
+    scope: "general_fund",
+    dimension: "source",
+    basisKey: REVENUE_BASIS_KEY,
+    precision: 1_000_000,
+    title,
+    total: { amount: millions(read.total.figures[col] as string), receipt: cite(read.total.label) },
+    lines,
+  };
+  return {
+    table,
+    total: {
+      measure: "revenue",
+      scope: "general_fund",
+      basisKey: REVENUE_BASIS_KEY,
+      basis: REVENUE_BASIS,
+      value: table.total,
+    },
+    note: `Revenue is the budgeted revenue estimate from the Legislature's outlook of the budget it passed (${read.title}): the ${forecast.label}, the official forecast the enacted budget was built on, for the near general fund. The Governor's vetoes do not change it; the revenue legislation and transfers the outlook adds below it are not included. It is a plan, not what was collected.`,
   };
 }
 
@@ -985,7 +1119,7 @@ export const WASHINGTON: PlaceBudgetSpec = {
   placeId: "53",
   placeName: "Washington",
   fiscalYearStartMonth: 7,
-  documents: BIENNIUMS.flatMap((b) => [b.proposed.doc, b.adopted.doc, b.hearingReport]),
+  documents: BIENNIUMS.flatMap((b) => [b.proposed.doc, b.adopted.doc, b.hearingReport, b.outlook]),
   cycles: (ctx) => BIENNIUMS.map((b) => cycle(ctx, b)),
   census: {
     comparisons: [],

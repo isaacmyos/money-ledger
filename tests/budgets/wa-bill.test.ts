@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import { programName, sectionName } from "../../pipeline/budgets/wa/53.ts";
+import { millions, readOutlookRevenue } from "../../pipeline/budgets/wa/outlook.ts";
 import {
   blockMismatches,
   countGeneralFundStateLines,
@@ -202,5 +203,66 @@ describe("Washington stage alias", () => {
       "General Fund—State Appropriation (FY 2026)",
     ])
       expect(aliasStage(column)).toBeNull();
+  });
+});
+
+// The Legislature's four-year outlook of the conference budget (pipeline/budgets/wa/outlook.ts),
+// and the aliases that read its fiscal-year columns as the adopted budget's revenue estimate.
+const OUTLOOK = [
+  "                                           2019-21 Omnibus Operating Budget",
+  "                                                     Proposed Final Budget",
+  "                                                     Funds Subject to Outlook",
+  "                                                             (Dollars in Millions)",
+  "                                          FY 2018 FY 2019 2017-19 FY 2020 FY 2021 2019-21 FY 2022 FY 2023 2021-23",
+  "Beginning Balance                            1,149   2,111  1,149    1,862   1,183  1,862     446      19     446",
+  "Current Revenues                           22,143   23,964      46,106     24,715    25,840   50,555   27,003   28,218   55,221",
+  " March 2019 Revenue Forecast               22,143   23,964      46,106     24,715    25,840   50,555   26,730   27,629   54,358",
+  " Addtl Revenue Based on 4.5% Growth             0        0           0          0         0        0      273      589      863",
+  " Rate Assumption",
+  "Other Resource Changes                       -198     -542        -740        -44       136       92      188      148      336",
+  " GF-S Transfer to BSA (1%)                   -216     -223        -440       -243      -255     -497     -263     -273     -536",
+].join("\n");
+
+describe("Washington budget outlook", () => {
+  it("reads the revenue block's total and rows, a wrapped label joined", () => {
+    const r = readOutlookRevenue(OUTLOOK);
+    expect(r.title).toBe(
+      "2019-21 Omnibus Operating Budget, Proposed Final Budget, Funds Subject to Outlook",
+    );
+    expect(r.columns[3]).toBe("FY 2020");
+    expect(r.total.label).toBe("Current Revenues");
+    expect(r.rows.map((x) => x.label)).toEqual([
+      "March 2019 Revenue Forecast",
+      "Addtl Revenue Based on 4.5% Growth Rate Assumption",
+    ]);
+    expect(millions(r.rows[0]?.figures[3] as string)).toBe(24_715_000_000);
+  });
+
+  it("refuses a block row with too few figures", () => {
+    expect(() => readOutlookRevenue(OUTLOOK.replace("   25,840   50,555   26,730", ""))).toThrow(
+      /is not a row of the block/,
+    );
+  });
+
+  it("reads the outlook of the passed conference budget as adopted, by its edition", () => {
+    for (const edition of [
+      "2025-27 Omnibus Operating Budget, Conference Proposal (H-2387), Funds Subject to Outlook",
+      "2023-25 Omnibus Operating Budget, Conference Proposal H-2006, Funds Subject to Outlook",
+      "2019-21 Omnibus Operating Budget, Proposed Final Budget, Funds Subject to Outlook",
+      "OUTLOOK: June 30th Proposed Compromise, Near GF-S & Opportunity Pathways Account",
+    ])
+      expect(aliasStage(`${edition}: FY 2026`)).toBe("adopted");
+    // A chamber's own budget, a biennium column and a bare forecast stay refused.
+    expect(
+      aliasStage(
+        "2025-27 Omnibus Operating Budget, ESSB 5167 as Passed Senate, Funds Subject to Outlook: FY 2026",
+      ),
+    ).toBeNull();
+    expect(
+      aliasStage(
+        "2025-27 Omnibus Operating Budget, Conference Proposal (H-2387), Funds Subject to Outlook: 2025-27",
+      ),
+    ).toBeNull();
+    expect(aliasStage("Mar 2025 Revenue Forecast (NGF-O): FY 2026")).toBeNull();
   });
 });

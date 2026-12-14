@@ -42,6 +42,18 @@
       "retrieved": "2026-12-12",
       "pages": 9,
       "sourceId": "budgets-53-wa-sbr-5187-2023"
+    },
+    {
+      "id": "leg-budget-outlook-2023-25",
+      "title": "2023-25 Omnibus Operating Budget, Conference Proposal H-2006: Funds Subject to Outlook (the Legislature's four-year outlook of the conference budget for ESSB 5187)",
+      "publisher": "Washington State Legislature, fiscal committee staff (fiscal.wa.gov)",
+      "url": "https://fiscal.wa.gov/statebudgets/2023proposals/Documents/co/cohBudgetOutlookConferenceProposal.pdf",
+      "format": "pdf",
+      "sha256": "ae8c69c00017942617679e7ad171d7d547b15401217698d624cfeb80ab074822",
+      "bytes": 250130,
+      "retrieved": "2026-12-14",
+      "pages": 1,
+      "sourceId": "budgets-53-leg-budget-outlook-2023-25"
     }
   ],
   "events": [
@@ -10561,6 +10573,23 @@
               }
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ngf-o-revenue-forecast",
+          "basis": "Budgeted revenue estimate: the Economic and Revenue Forecast Council's official revenue forecast for the funds subject to the four-year balanced budget outlook (the near general fund: the General Fund—State and the other accounts the outlook covers, such as the Education Legacy Trust and Opportunity Pathways accounts) for the fiscal year, as the Legislature's outlook of the budget it passed prints it, in millions. The near general fund is wider than the General Fund—State appropriations recorded as this snapshot's general fund spending. The revenue legislation, budget-driven revenue and transfers the outlook adds below the forecast are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 32250000000,
+            "receipt": {
+              "doc": "leg-budget-outlook-2023-25",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)",
+              "row": "Forecasted Revenues",
+              "column": "2023-25 Omnibus Operating Budget, Conference Proposal H-2006, Funds Subject to Outlook: FY 2024"
+            }
+          }
         }
       ],
       "tables": [
@@ -14198,11 +14227,48 @@
               }
             }
           ]
+        },
+        {
+          "id": "near-general-fund-revenue-forecast",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ngf-o-revenue-forecast",
+          "precision": 1000000,
+          "title": "Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)",
+          "total": {
+            "amount": 32250000000,
+            "receipt": {
+              "doc": "leg-budget-outlook-2023-25",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)",
+              "row": "Forecasted Revenues",
+              "column": "2023-25 Omnibus Operating Budget, Conference Proposal H-2006, Funds Subject to Outlook: FY 2024"
+            }
+          },
+          "lines": [
+            {
+              "key": "march-2023-revenue-forecast-ngf-o",
+              "name": "March 2023 Revenue Forecast (NGF-O)",
+              "original": "March 2023 Revenue Forecast (NGF-O)",
+              "amount": 32250000000,
+              "receipt": {
+                "doc": "leg-budget-outlook-2023-25",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)",
+                "row": "March 2023 Revenue Forecast (NGF-O)",
+                "column": "2023-25 Omnibus Operating Budget, Conference Proposal H-2006, Funds Subject to Outlook: FY 2024"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "Washington appropriates only the General Fund—State by fiscal year; every other account is appropriated for the two-year biennium, so this fiscal year has no all-funds figure. Each line is one appropriation section of the bill (an agency, or one of its programs).",
-        "Left out because the Governor vetoed the whole section: Sec. 743 (Office of Financial Management—Office Space Use Reductions, ($3,019,000))."
+        "Left out because the Governor vetoed the whole section: Sec. 743 (Office of Financial Management—Office Space Use Reductions, ($3,019,000)).",
+        "Revenue is the budgeted revenue estimate from the Legislature's outlook of the budget it passed (2023-25 Omnibus Operating Budget, Conference Proposal H-2006, Funds Subject to Outlook): the March 2023 Revenue Forecast (NGF-O), the official forecast the enacted budget was built on, for the near general fund. The Governor's vetoes do not change it; the revenue legislation and transfers the outlook adds below it are not included. It is a plan, not what was collected."
       ]
     },
     {
@@ -15504,6 +15570,23 @@
                   }
                 ]
               }
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ngf-o-revenue-forecast",
+          "basis": "Budgeted revenue estimate: the Economic and Revenue Forecast Council's official revenue forecast for the funds subject to the four-year balanced budget outlook (the near general fund: the General Fund—State and the other accounts the outlook covers, such as the Education Legacy Trust and Opportunity Pathways accounts) for the fiscal year, as the Legislature's outlook of the budget it passed prints it, in millions. The near general fund is wider than the General Fund—State appropriations recorded as this snapshot's general fund spending. The revenue legislation, budget-driven revenue and transfers the outlook adds below the forecast are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 33452000000,
+            "receipt": {
+              "doc": "leg-budget-outlook-2023-25",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)",
+              "row": "Forecasted Revenues",
+              "column": "2023-25 Omnibus Operating Budget, Conference Proposal H-2006, Funds Subject to Outlook: FY 2025"
             }
           }
         }
@@ -19033,11 +19116,48 @@
               }
             }
           ]
+        },
+        {
+          "id": "near-general-fund-revenue-forecast",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ngf-o-revenue-forecast",
+          "precision": 1000000,
+          "title": "Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)",
+          "total": {
+            "amount": 33452000000,
+            "receipt": {
+              "doc": "leg-budget-outlook-2023-25",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)",
+              "row": "Forecasted Revenues",
+              "column": "2023-25 Omnibus Operating Budget, Conference Proposal H-2006, Funds Subject to Outlook: FY 2025"
+            }
+          },
+          "lines": [
+            {
+              "key": "march-2023-revenue-forecast-ngf-o",
+              "name": "March 2023 Revenue Forecast (NGF-O)",
+              "original": "March 2023 Revenue Forecast (NGF-O)",
+              "amount": 33452000000,
+              "receipt": {
+                "doc": "leg-budget-outlook-2023-25",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)",
+                "row": "March 2023 Revenue Forecast (NGF-O)",
+                "column": "2023-25 Omnibus Operating Budget, Conference Proposal H-2006, Funds Subject to Outlook: FY 2025"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "Washington appropriates only the General Fund—State by fiscal year; every other account is appropriated for the two-year biennium, so this fiscal year has no all-funds figure. Each line is one appropriation section of the bill (an agency, or one of its programs).",
-        "Left out because the Governor vetoed the whole section: Sec. 743 (Office of Financial Management—Office Space Use Reductions, ($2,035,000))."
+        "Left out because the Governor vetoed the whole section: Sec. 743 (Office of Financial Management—Office Space Use Reductions, ($2,035,000)).",
+        "Revenue is the budgeted revenue estimate from the Legislature's outlook of the budget it passed (2023-25 Omnibus Operating Budget, Conference Proposal H-2006, Funds Subject to Outlook): the March 2023 Revenue Forecast (NGF-O), the official forecast the enacted budget was built on, for the near general fund. The Governor's vetoes do not change it; the revenue legislation and transfers the outlook adds below it are not included. It is a plan, not what was collected."
       ]
     }
   ],
@@ -25042,6 +25162,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2024-adopted-near-general-fund-revenue-forecast",
+      "description": "fy2024-adopted: the 1 lines of \"Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)\" add up to its stated total of 32,250,000,000 (within the book's rounding, 1,000,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-near-general-fund-revenue-forecast",
+      "description": "fy2024-adopted: the total of \"Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "stage-fy2024-adopted",
       "description": "fy2024-adopted: every figure comes from a column or book labeled adopted",
       "passed": true
@@ -25059,6 +25189,16 @@
     {
       "id": "total-fy2025-adopted-general-fund-state-by-section",
       "description": "fy2025-adopted: the total of \"ESSB 5187, Chapter 475, Laws of 2023: General Fund—State appropriations for fiscal year 2025, by appropriation section\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-near-general-fund-revenue-forecast",
+      "description": "fy2025-adopted: the 1 lines of \"Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)\" add up to its stated total of 33,452,000,000 (within the book's rounding, 1,000,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-near-general-fund-revenue-forecast",
+      "description": "fy2025-adopted: the total of \"Budgeted revenue estimate (Funds Subject to Outlook: Forecasted Revenues)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {

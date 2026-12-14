@@ -42,6 +42,18 @@
       "retrieved": "2026-12-12",
       "pages": 2,
       "sourceId": "budgets-53-wa-hba-1109-2019"
+    },
+    {
+      "id": "leg-budget-outlook-2019-21",
+      "title": "2019-21 Omnibus Operating Budget, Proposed Final Budget: Funds Subject to Outlook (the Legislature's four-year outlook of the final budget for ESHB 1109)",
+      "publisher": "Washington State Legislature, fiscal committee staff (fiscal.wa.gov)",
+      "url": "https://fiscal.wa.gov/statebudgets/2019proposals/Documents/soOutlook_0427.pdf",
+      "format": "pdf",
+      "sha256": "cf2792baf405c42929131ae66fb0645b68b8631588bc38c7a7737bdde3723991",
+      "bytes": 492110,
+      "retrieved": "2026-12-14",
+      "pages": 2,
+      "sourceId": "budgets-53-leg-budget-outlook-2019-21"
     }
   ],
   "events": [
@@ -9789,6 +9801,23 @@
               }
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ngf-o-revenue-forecast",
+          "basis": "Budgeted revenue estimate: the Economic and Revenue Forecast Council's official revenue forecast for the funds subject to the four-year balanced budget outlook (the near general fund: the General Fund—State and the other accounts the outlook covers, such as the Education Legacy Trust and Opportunity Pathways accounts) for the fiscal year, as the Legislature's outlook of the budget it passed prints it, in millions. The near general fund is wider than the General Fund—State appropriations recorded as this snapshot's general fund spending. The revenue legislation, budget-driven revenue and transfers the outlook adds below the forecast are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 24715000000,
+            "receipt": {
+              "doc": "leg-budget-outlook-2019-21",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)",
+              "row": "Current Revenues",
+              "column": "2019-21 Omnibus Operating Budget, Proposed Final Budget, Funds Subject to Outlook: FY 2020"
+            }
+          }
         }
       ],
       "tables": [
@@ -13030,11 +13059,48 @@
               }
             }
           ]
+        },
+        {
+          "id": "near-general-fund-revenue-forecast",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ngf-o-revenue-forecast",
+          "precision": 1000000,
+          "title": "Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)",
+          "total": {
+            "amount": 24715000000,
+            "receipt": {
+              "doc": "leg-budget-outlook-2019-21",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)",
+              "row": "Current Revenues",
+              "column": "2019-21 Omnibus Operating Budget, Proposed Final Budget, Funds Subject to Outlook: FY 2020"
+            }
+          },
+          "lines": [
+            {
+              "key": "march-2019-revenue-forecast",
+              "name": "March 2019 Revenue Forecast",
+              "original": "March 2019 Revenue Forecast",
+              "amount": 24715000000,
+              "receipt": {
+                "doc": "leg-budget-outlook-2019-21",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)",
+                "row": "March 2019 Revenue Forecast",
+                "column": "2019-21 Omnibus Operating Budget, Proposed Final Budget, Funds Subject to Outlook: FY 2020"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "Washington appropriates only the General Fund—State by fiscal year; every other account is appropriated for the two-year biennium, so this fiscal year has no all-funds figure. Each line is one appropriation section of the bill (an agency, or one of its programs).",
-        "Left out because the Governor vetoed the whole section: Sec. 723 (Office of Financial Management—Agency Efficiencies, ($11,164,000))."
+        "Left out because the Governor vetoed the whole section: Sec. 723 (Office of Financial Management—Agency Efficiencies, ($11,164,000)).",
+        "Revenue is the budgeted revenue estimate from the Legislature's outlook of the budget it passed (2019-21 Omnibus Operating Budget, Proposed Final Budget, Funds Subject to Outlook): the March 2019 Revenue Forecast, the official forecast the enacted budget was built on, for the near general fund. The Governor's vetoes do not change it; the revenue legislation and transfers the outlook adds below it are not included. It is a plan, not what was collected."
       ]
     },
     {
@@ -14200,6 +14266,23 @@
                   }
                 ]
               }
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ngf-o-revenue-forecast",
+          "basis": "Budgeted revenue estimate: the Economic and Revenue Forecast Council's official revenue forecast for the funds subject to the four-year balanced budget outlook (the near general fund: the General Fund—State and the other accounts the outlook covers, such as the Education Legacy Trust and Opportunity Pathways accounts) for the fiscal year, as the Legislature's outlook of the budget it passed prints it, in millions. The near general fund is wider than the General Fund—State appropriations recorded as this snapshot's general fund spending. The revenue legislation, budget-driven revenue and transfers the outlook adds below the forecast are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 25840000000,
+            "receipt": {
+              "doc": "leg-budget-outlook-2019-21",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)",
+              "row": "Current Revenues",
+              "column": "2019-21 Omnibus Operating Budget, Proposed Final Budget, Funds Subject to Outlook: FY 2021"
             }
           }
         }
@@ -17355,11 +17438,48 @@
               }
             }
           ]
+        },
+        {
+          "id": "near-general-fund-revenue-forecast",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ngf-o-revenue-forecast",
+          "precision": 1000000,
+          "title": "Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)",
+          "total": {
+            "amount": 25840000000,
+            "receipt": {
+              "doc": "leg-budget-outlook-2019-21",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)",
+              "row": "Current Revenues",
+              "column": "2019-21 Omnibus Operating Budget, Proposed Final Budget, Funds Subject to Outlook: FY 2021"
+            }
+          },
+          "lines": [
+            {
+              "key": "march-2019-revenue-forecast",
+              "name": "March 2019 Revenue Forecast",
+              "original": "March 2019 Revenue Forecast",
+              "amount": 25840000000,
+              "receipt": {
+                "doc": "leg-budget-outlook-2019-21",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)",
+                "row": "March 2019 Revenue Forecast",
+                "column": "2019-21 Omnibus Operating Budget, Proposed Final Budget, Funds Subject to Outlook: FY 2021"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "Washington appropriates only the General Fund—State by fiscal year; every other account is appropriated for the two-year biennium, so this fiscal year has no all-funds figure. Each line is one appropriation section of the bill (an agency, or one of its programs).",
-        "Left out because the Governor vetoed the whole section: Sec. 723 (Office of Financial Management—Agency Efficiencies, ($11,164,000))."
+        "Left out because the Governor vetoed the whole section: Sec. 723 (Office of Financial Management—Agency Efficiencies, ($11,164,000)).",
+        "Revenue is the budgeted revenue estimate from the Legislature's outlook of the budget it passed (2019-21 Omnibus Operating Budget, Proposed Final Budget, Funds Subject to Outlook): the March 2019 Revenue Forecast, the official forecast the enacted budget was built on, for the near general fund. The Governor's vetoes do not change it; the revenue legislation and transfers the outlook adds below it are not included. It is a plan, not what was collected."
       ]
     }
   ],
@@ -22771,6 +22891,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2020-adopted-near-general-fund-revenue-forecast",
+      "description": "fy2020-adopted: the 1 lines of \"Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)\" add up to its stated total of 24,715,000,000 (within the book's rounding, 1,000,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-adopted-near-general-fund-revenue-forecast",
+      "description": "fy2020-adopted: the total of \"Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "stage-fy2020-adopted",
       "description": "fy2020-adopted: every figure comes from a column or book labeled adopted",
       "passed": true
@@ -22788,6 +22918,16 @@
     {
       "id": "total-fy2021-adopted-general-fund-state-by-section",
       "description": "fy2021-adopted: the total of \"ESHB 1109, Chapter 415, Laws of 2019: General Fund—State appropriations for fiscal year 2021, by appropriation section\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-near-general-fund-revenue-forecast",
+      "description": "fy2021-adopted: the 1 lines of \"Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)\" add up to its stated total of 25,840,000,000 (within the book's rounding, 1,000,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-near-general-fund-revenue-forecast",
+      "description": "fy2021-adopted: the total of \"Budgeted revenue estimate (Funds Subject to Outlook: Current Revenues)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
