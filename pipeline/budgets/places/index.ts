@@ -93,6 +93,7 @@ import { OKLAHOMA_CITY } from "../okc/4055000.ts";
 import { TUCSON } from "../tucson/0477000.ts";
 import { MESA } from "../mesa/0446000.ts";
 import { SIOUX_FALLS } from "../siouxfalls/4659020.ts";
+import { FARGO } from "../fargo/3825700.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -187,4 +188,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   TUCSON,
   MESA,
   SIOUX_FALLS,
+  FARGO,
 ];

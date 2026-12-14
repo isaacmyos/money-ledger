@@ -1,0 +1,1155 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3825700",
+  "placeName": "Fargo",
+  "cycle": "fy2022",
+  "cycleLabel": "Fiscal year 2022 (calendar year 2022)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2022-approved",
+      "title": "City of Fargo, North Dakota, 2022 Approved Budget",
+      "publisher": "City of Fargo, North Dakota (Finance Department)",
+      "url": "https://download.fargond.gov/0/2022_approved_budget.pdf",
+      "format": "pdf",
+      "sha256": "cabe673add2348967987335c7ea3c3a6535d38d7cf41cd99faa09907376c1b9a",
+      "bytes": 13066626,
+      "retrieved": "2026-12-14",
+      "pages": 187,
+      "sourceId": "budgets-3825700-fy2022-approved"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2022-adopted",
+      "fiscalYear": 2022,
+      "stage": "adopted",
+      "stageLabel": "2022 Approved Budget (Board of City Commissioners)",
+      "role": "budget_year",
+      "columnLabel": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "all-budgeted-funds",
+          "basis": "Total Financial Uses of all budgeted funds (Summary of All Budgeted Funds, Consolidated Totals): the General Fund, Special Revenue, Debt Service, Water Utility, Non Major Utilities (wastewater, storm sewer, solid waste, street lighting, forestry, vector control, Southeast Cass, FARGODOME and others) and Pension Trust funds, including transfers out to other funds (counted again where the receiving fund spends them) and debt service; capital project funds are not budgeted under NDCC 40-40",
+          "value": {
+            "amount": 351420180,
+            "receipt": {
+              "doc": "fy2022-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Summary of All Budgeted Funds: Financial Uses",
+              "row": "Total Financial Uses",
+              "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund Total Financial Uses, including transfers out to other funds (Summary of All Budgeted Funds)",
+          "value": {
+            "amount": 104520893,
+            "receipt": {
+              "doc": "fy2022-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Summary of All Budgeted Funds: Financial Uses",
+              "row": "Total Financial Uses",
+              "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "all-budgeted-funds",
+          "basis": "Total Revenues & Transfers In of all budgeted funds (Summary of All Budgeted Funds, Consolidated Totals), including transfers in and pension contributions",
+          "value": {
+            "amount": 305844987,
+            "receipt": {
+              "doc": "fy2022-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+              "row": "Total Revenues & Transfers In",
+              "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund Total Revenues & Transfers In, including transfers in",
+          "value": {
+            "amount": 104520893,
+            "receipt": {
+              "doc": "fy2022-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+              "row": "Total Revenues & Transfers In",
+              "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-function",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "all-budgeted-funds",
+          "precision": 1,
+          "title": "Summary of All Budgeted Funds: Financial Uses",
+          "total": {
+            "amount": 351420180,
+            "receipt": {
+              "doc": "fy2022-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Summary of All Budgeted Funds: Financial Uses",
+              "row": "Total Financial Uses",
+              "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 23406853,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "General Government",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 44443377,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Safety",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 14067837,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Works",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-health-and-welfare",
+              "name": "Public Health and Welfare",
+              "original": "Public Health & Welfare",
+              "amount": 13013300,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Health & Welfare",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "recreation-and-culture",
+              "name": "Recreation and Culture",
+              "original": "Recreation & Culture",
+              "amount": 14822412,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Recreation & Culture",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "urban-development",
+              "name": "Urban Development",
+              "original": "Urban Development",
+              "amount": 2790164,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Urban Development",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-transportation",
+              "name": "Public Transportation",
+              "original": "Public Transportation",
+              "amount": 11241739,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Transportation",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 497500,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Economic Development",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "general-support",
+              "name": "General Support",
+              "original": "General Support",
+              "amount": 1297509,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "General Support",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "unallocated",
+              "name": "Unallocated",
+              "original": "Unallocated",
+              "amount": 1997445,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Unallocated",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-utilities",
+              "name": "Public Utilities",
+              "original": "Public Utilities",
+              "amount": 37320612,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Utilities",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital Outlay",
+              "original": "Capital Outlay",
+              "amount": 14308410,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Capital Outlay",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "debt-service-normal-redemption",
+              "name": "Debt Service Normal Redemption",
+              "original": "Debt Service Normal Redemption",
+              "amount": 34842414,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Debt Service Normal Redemption",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "debt-service-early-redemption",
+              "name": "Debt Service Early Redemption",
+              "original": "Debt Service Early Redemption",
+              "amount": 48695000,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Debt Service Early Redemption",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "debt-service-interest-and-fees",
+              "name": "Debt Service ‐ Interest and Fees",
+              "original": "Debt Service ‐ Interest & Fees",
+              "amount": 30038529,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Debt Service ‐ Interest & Fees",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "plan-administration",
+              "name": "Plan Administration",
+              "original": "Plan Administration",
+              "amount": 617500,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Plan Administration",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "plan-benefits",
+              "name": "Plan Benefits",
+              "original": "Plan Benefits",
+              "amount": 8141000,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Plan Benefits",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "transfers-out",
+              "name": "Transfers Out",
+              "original": "Transfers Out",
+              "amount": 49878579,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Transfers Out",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "all-budgeted-funds",
+          "precision": 1,
+          "title": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+          "total": {
+            "amount": 351420180,
+            "receipt": {
+              "doc": "fy2022-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+              "row": "Total Financial Uses",
+              "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 104520893,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "special-revenue",
+              "name": "Special Revenue",
+              "original": "Special Revenue",
+              "amount": 26108214,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Special Revenue"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 118119077,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Debt Service"
+              }
+            },
+            {
+              "key": "water-utility",
+              "name": "Water Utility",
+              "original": "Water Utility",
+              "amount": 27015094,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Water Utility"
+              }
+            },
+            {
+              "key": "non-major-utilities",
+              "name": "Non Major Utilities",
+              "original": "Non Major Utilities",
+              "amount": 66898402,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Non Major Utilities"
+              }
+            },
+            {
+              "key": "pension-funds",
+              "name": "Pension Funds",
+              "original": "Pension Funds",
+              "amount": 8758500,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Pension Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-function",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Summary of All Budgeted Funds: Financial Uses",
+          "total": {
+            "amount": 104520893,
+            "receipt": {
+              "doc": "fy2022-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Summary of All Budgeted Funds: Financial Uses",
+              "row": "Total Financial Uses",
+              "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 21406853,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "General Government",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 44116130,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Safety",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 13310587,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Works",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "public-health-and-welfare",
+              "name": "Public Health and Welfare",
+              "original": "Public Health & Welfare",
+              "amount": 13013300,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Health & Welfare",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "recreation-and-culture",
+              "name": "Recreation and Culture",
+              "original": "Recreation & Culture",
+              "amount": 5080825,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Recreation & Culture",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 497500,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Economic Development",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "general-support",
+              "name": "General Support",
+              "original": "General Support",
+              "amount": 1297509,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "General Support",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "unallocated",
+              "name": "Unallocated",
+              "original": "Unallocated",
+              "amount": 1997445,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Unallocated",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital Outlay",
+              "original": "Capital Outlay",
+              "amount": 349210,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Capital Outlay",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "transfers-out",
+              "name": "Transfers Out",
+              "original": "Transfers Out",
+              "amount": 3451534,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Transfers Out",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-all-funds-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "all-budgeted-funds",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+          "total": {
+            "amount": 305844987,
+            "receipt": {
+              "doc": "fy2022-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+              "row": "Total Revenues & Transfers In",
+              "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 34264600,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Property Taxes",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "sales-taxes",
+              "name": "Sales Taxes",
+              "original": "Sales Taxes",
+              "amount": 13198500,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Sales Taxes",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "other-taxes",
+              "name": "Other Taxes",
+              "original": "Other Taxes",
+              "amount": 1881984,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Other Taxes",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "special-assessments",
+              "name": "Special Assessments",
+              "original": "Special Assessments",
+              "amount": 45811600,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Special Assessments",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 5304800,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Franchise Fees",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 6044400,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Licenses & Permits",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "federal-intergovernmental",
+              "name": "Federal Intergovernmental",
+              "original": "Federal Intergovernmental",
+              "amount": 22433151,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Federal Intergovernmental",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "state-local-intergovernmental",
+              "name": "State/Local Intergovernmental",
+              "original": "State/Local Intergovernmental",
+              "amount": 20061144,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "State/Local Intergovernmental",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 22838732,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Charges for Services",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Fines & Forfeits",
+              "amount": 2528020,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Fines & Forfeits",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "investment-income",
+              "name": "Investment Income",
+              "original": "Investment Income",
+              "amount": 16684216,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Investment Income",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 6006270,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Miscellaneous",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 32473230,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Transfers In",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-utility-revenue",
+              "name": "Public Utility Revenue",
+              "original": "Public Utility Revenue",
+              "amount": 68083400,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Public Utility Revenue",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "utility-byproduct-sales",
+              "name": "Utility Byproduct Sales",
+              "original": "Utility Byproduct Sales",
+              "amount": 1918940,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Utility Byproduct Sales",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "pension-contributions",
+              "name": "Pension Contributions",
+              "original": "Pension Contributions",
+              "amount": 6312000,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Pension Contributions",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+          "total": {
+            "amount": 104520893,
+            "receipt": {
+              "doc": "fy2022-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+              "row": "Total Revenues & Transfers In",
+              "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 32249600,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Property Taxes",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 5304800,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Franchise Fees",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 6044400,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Licenses & Permits",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "federal-intergovernmental",
+              "name": "Federal Intergovernmental",
+              "original": "Federal Intergovernmental",
+              "amount": 2473317,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Federal Intergovernmental",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "state-local-intergovernmental",
+              "name": "State/Local Intergovernmental",
+              "original": "State/Local Intergovernmental",
+              "amount": 18915012,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "State/Local Intergovernmental",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 13087847,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Charges for Services",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Fines & Forfeits",
+              "amount": 2378500,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Fines & Forfeits",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "investment-income",
+              "name": "Investment Income",
+              "original": "Investment Income",
+              "amount": 2660000,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Investment Income",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 4130560,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Miscellaneous",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 17276857,
+              "receipt": {
+                "doc": "fy2022-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Transfers In",
+                "column": "2022 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The stage comes from the edition: the book's cover and table of contents say \"2022 Approved Budget\". The Summary of All Budgeted Funds heads its columns with fund names, so each figure's column is recorded as \"2022 Approved Budget, Summary of All Budgeted Funds: <column>\".",
+        "The book's General Fund Revenue Analysis, Expenditure Analysis and departmental pages head the budget year \"2022 Proposed Budget\", although the book is the approved budget; a column naming the other stage is not used, so this year has the Summary of All Budgeted Funds only. The Mayor's message in the book also still reads as the proposal (\"being presented for your review and consideration\").",
+        "The book is confirmed to be the adopted budget: its General Fund totals ($104,520,893 of revenues and transfers in, and of financial uses) equal the Original Budget in the 2022 ACFR's General Fund budget-and-actual statement (total revenues, transfers in and sale of capital assets; total expenditures and transfers out), which the place file requires.",
+        "The General Fund's Unallocated line is negative (budgeted savings), as printed.",
+        "Positions are not recorded: the book prints only the personnel requests added for the year, not a count of positions."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2022-adopted-spending-all-funds-by-function",
+      "description": "fy2022-adopted: the 18 lines of \"Summary of All Budgeted Funds: Financial Uses\" add up to its stated total of 351,420,180 (within the book's rounding, 9.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-spending-all-funds-by-function",
+      "description": "fy2022-adopted: the total of \"Summary of All Budgeted Funds: Financial Uses\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-spending-all-funds-by-fund",
+      "description": "fy2022-adopted: the 6 lines of \"Summary of All Budgeted Funds: Total Financial Uses by fund group\" add up to its stated total of 351,420,180 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-spending-all-funds-by-fund",
+      "description": "fy2022-adopted: the total of \"Summary of All Budgeted Funds: Total Financial Uses by fund group\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-spending-general-fund-by-function",
+      "description": "fy2022-adopted: the 10 lines of \"Summary of All Budgeted Funds: Financial Uses\" add up to its stated total of 104,520,893 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-spending-general-fund-by-function",
+      "description": "fy2022-adopted: the total of \"Summary of All Budgeted Funds: Financial Uses\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-revenue-all-funds-by-source",
+      "description": "fy2022-adopted: the 16 lines of \"Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)\" add up to its stated total of 305,844,987 (within the book's rounding, 8.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-revenue-all-funds-by-source",
+      "description": "fy2022-adopted: the total of \"Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-revenue-general-fund-by-source",
+      "description": "fy2022-adopted: the 10 lines of \"Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)\" add up to its stated total of 104,520,893 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-revenue-general-fund-by-source",
+      "description": "fy2022-adopted: the total of \"Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-adopted-spending",
+      "description": "fy2022-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-adopted-revenue",
+      "description": "fy2022-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2022-adopted",
+      "description": "fy2022-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2022-adopted",
+      "description": "fy2022-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "54913a5cd909fbde429cb8fe5012c3c9bd15d1489494d0d38196be3cd378d14a"
+    }
+  ],
+  "notes": [
+    "The cycle's dates are not recorded: the book's budget development chart shows the steps by month only (preliminary budget filed with the Commission, Commission adoption of the preliminary budget, notice of hearings, public hearings, approval of the final budget by October 7).",
+    "The Mayor's preliminary budget for 2022 is not posted on fargond.gov, so the cycle has the approved budget only."
+  ]
+}

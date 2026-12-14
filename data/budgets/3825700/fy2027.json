@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3825700",
+  "placeName": "Fargo",
+  "cycle": "fy2027",
+  "cycleLabel": "Fiscal year 2027 (calendar year 2027)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2027-preliminary-binder",
+      "title": "City of Fargo 2027 Budget Workshop Binder: the Budget Team's Preliminary 2027 Budget (Finance Office, July 15, 2026)",
+      "publisher": "City of Fargo, North Dakota (Finance Department)",
+      "url": "https://download.fargond.gov/0/2027_budget_workshop_-_binder_for_website.pdf",
+      "format": "pdf",
+      "sha256": "90cbadc78bc133bb5a0171e7db3687a1b0b3dc219af521b46be30244a048eb0b",
+      "bytes": 94750018,
+      "retrieved": "2026-12-14",
+      "pages": 407,
+      "sourceId": "budgets-3825700-fy2027-preliminary-binder"
+    },
+    {
+      "id": "city-budget-page",
+      "title": "City Budget (City of Fargo Finance Department web page, 2027 Budget)",
+      "publisher": "City of Fargo, North Dakota (Finance Department)",
+      "url": "https://fargond.gov/city-government/departments/finance/city-budget",
+      "format": "html",
+      "sha256": "7b637854bce491b102980ef25e3cb5a470174a5525f0a7bc0fa462a21e23eaf3",
+      "bytes": 25392,
+      "retrieved": "2026-12-14",
+      "pages": null,
+      "sourceId": "budgets-3825700-city-budget-page"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2026-07-15",
+      "label": "Budget Team sends the preliminary 2027 budget (workshop binder) to the City Commission",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2027-preliminary-binder",
+        "page": 1,
+        "pageLabel": "printed page 1 (cover memo)",
+        "table": "Cover memo",
+        "row": null,
+        "column": null,
+        "quote": "RE: City of Fargo Preliminary 2027 Budget DATE: July 15, 2026"
+      }
+    },
+    {
+      "kind": "hearing",
+      "date": "2026-09-14",
+      "label": "Public hearing on the 2027 budget (Board of City Commissioners)",
+      "status": "held",
+      "receipt": {
+        "doc": "city-budget-page",
+        "page": null,
+        "pageLabel": "City Budget web page",
+        "table": "City Budget web page",
+        "row": null,
+        "column": null,
+        "quote": "A 2027 Budget public hearing was held on September 14, 2026 during the Board of City Commission meeting."
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2026-09-28",
+      "label": "City Commission approves the 2027 budget",
+      "status": "held",
+      "receipt": {
+        "doc": "city-budget-page",
+        "page": null,
+        "pageLabel": "City Budget web page",
+        "table": "City Budget web page",
+        "row": null,
+        "column": null,
+        "quote": "the 2027 General Fund budget that was approved during the September 28, 2026 Board of City Commission meeting"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Preliminary 2027 Budget (the Budget Team's proposal, July 2026 Budget Workshop)",
+      "role": "budget_year",
+      "columnLabel": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "preliminary-general-fund",
+          "basis": "General Fund expense, personnel and operating (including transfers for debt service and other), as the preliminary budget's expense table totals it; the table then adds $1,686,072 to fund balance ('Incremental GF Incr - 25% to Fund Bal'), which is not spending",
+          "value": {
+            "amount": 145592041,
+            "receipt": {
+              "doc": "fy2027-preliminary-binder",
+              "page": 10,
+              "pageLabel": "printed page 10",
+              "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+              "row": "Total (printed without a label)",
+              "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "preliminary-general-fund",
+          "basis": "General Fund revenue by source, including transfers in",
+          "value": {
+            "amount": 147431498,
+            "receipt": {
+              "doc": "fy2027-preliminary-binder",
+              "page": 10,
+              "pageLabel": "printed page 10",
+              "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+              "row": "TOTALS",
+              "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "preliminary-general-fund",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+          "total": {
+            "amount": 147431498,
+            "receipt": {
+              "doc": "fy2027-preliminary-binder",
+              "page": 10,
+              "pageLabel": "printed page 10",
+              "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+              "row": "TOTALS",
+              "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-tax",
+              "name": "Property Tax",
+              "original": "Property Tax",
+              "amount": 48357505,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+                "row": "Property Tax",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 12472924,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+                "row": "Franchise Fees",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 5951000,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+                "row": "Licenses & Permits",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 2530309,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+                "row": "Federal Grants",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "state-share-revenues",
+              "name": "State Share Revenues",
+              "original": "State Share Revenues",
+              "amount": 22808582,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+                "row": "State Share Revenues",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "local-grant-revenues",
+              "name": "Local Grant Revenues",
+              "original": "Local Grant Reveneus",
+              "amount": 1960221,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+                "row": "Local Grant Reveneus",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 17625918,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+                "row": "Charges for Services",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 9690697,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+                "row": "Miscellaneous",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "transfers-in-psst",
+              "name": "Transfers In - PSST",
+              "original": "Transfers In - PSST",
+              "amount": 6168838,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+                "row": "Transfers In - PSST",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "transfers-in-all-other",
+              "name": "Transfers In - All Other",
+              "original": "Tranfers In - All Other",
+              "amount": 19865504,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)",
+                "row": "Tranfers In - All Other",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-object",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "preliminary-general-fund",
+          "precision": 1,
+          "title": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+          "total": {
+            "amount": 145592041,
+            "receipt": {
+              "doc": "fy2027-preliminary-binder",
+              "page": 10,
+              "pageLabel": "printed page 10",
+              "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+              "row": "Total (printed without a label)",
+              "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "salaries",
+              "name": "Salaries",
+              "original": "Salary - 3% COLA #",
+              "amount": 79256959,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+                "row": "Salary - 3% COLA #",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "benefits",
+              "name": "Benefits",
+              "original": "Benefits - Health at 10% increase ^",
+              "amount": 28850508,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+                "row": "Benefits - Health at 10% increase ^",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "other-services",
+              "name": "Other Services",
+              "original": "Other Services",
+              "amount": 10578272,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+                "row": "Other Services",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "energy",
+              "name": "Energy",
+              "original": "Energy",
+              "amount": 2322018,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+                "row": "Energy",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "repairs-and-maintenance",
+              "name": "Repairs and Maintenance",
+              "original": "Repairs & Maintenance",
+              "amount": 6481073,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+                "row": "Repairs & Maintenance",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "supplies",
+              "name": "Supplies",
+              "original": "Supplies",
+              "amount": 4733498,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+                "row": "Supplies",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "travel-education",
+              "name": "Travel/Education",
+              "original": "Travel/Education",
+              "amount": 894433,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+                "row": "Travel/Education",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "professional-admin",
+              "name": "Professional/Admin",
+              "original": "Professional/Admin",
+              "amount": 1740809,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+                "row": "Professional/Admin",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "other-miscellaneous",
+              "name": "Other/Miscellaneous",
+              "original": "Other/Miscellaneous",
+              "amount": 864132,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+                "row": "Other/Miscellaneous",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            },
+            {
+              "key": "transfer-debt-service-and-other",
+              "name": "Transfer Debt Service and Other",
+              "original": "Transfer Debt Service & Other",
+              "amount": 9870339,
+              "receipt": {
+                "doc": "fy2027-preliminary-binder",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense",
+                "row": "Transfer Debt Service & Other",
+                "column": "Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 2027"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The stage comes from the edition: the binder's cover memo of July 15, 2026 (\"RE: City of Fargo Preliminary 2027 Budget\") presents \"the preliminary 2027 budget as proposed by the Budget team\", and the table is headed \"Preliminary City of Fargo General Fund 101\". Its column is headed \"2027\", which names no stage.",
+        "General Fund only: the binder prints no all-funds table as text (its other summary pages are images).",
+        "The expense table's subtotals (Personnel Expense, Operating Expense) are left out of the lines, and its Capital Expense line prints dashes; its total row has no label.",
+        "After the workshop the Budget Team made \"a few minor changes\"; the Commission approved the amended preliminary budget on August 3, 2026. That reconciliation is a scanned memo (budget_page_-_final_prelim_approved_information_and_cover_memo.pdf) and is not read."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2027-proposed-revenue-general-fund-by-source",
+      "description": "fy2027-proposed: the 10 lines of \"Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)\" add up to its stated total of 147,431,498 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-revenue-general-fund-by-source",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Revenue)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-spending-general-fund-by-object",
+      "description": "fy2027-proposed: the 10 lines of \"Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense\" add up to its stated total of 145,592,041 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-spending-general-fund-by-object",
+      "description": "fy2027-proposed: the total of \"Preliminary City of Fargo General Fund 101 (updated 7-14-2026): 101 Expense\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "f2395b56ffba42fa24a54d2090826549de9c976b192daf7684c3c165dac68b36"
+    }
+  ],
+  "notes": [
+    "The approved 2027 budget is not recorded. Its book (\"FY27 Final Budget Book\", city-fargo-nd-budget-book.cleargov.com/21342) is a ClearGov web book whose tables the browser computes from POST queries to ClearGov's API; no GET document, spreadsheet or PDF holds them, and the Commission's September 28, 2026 agenda packet is scanned. The Mayor's message in that book gives the approved General Fund only rounded (\"$148.3 million\").",
+    "The binder's cover memo says the Commission would be asked to approve a preliminary budget on August 3, 2026; that step is not an event kind and is not recorded."
+  ]
+}

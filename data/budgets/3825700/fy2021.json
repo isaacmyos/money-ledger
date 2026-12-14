@@ -1,0 +1,1582 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3825700",
+  "placeName": "Fargo",
+  "cycle": "fy2021",
+  "cycleLabel": "Fiscal year 2021 (calendar year 2021)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2021-approved",
+      "title": "City of Fargo, North Dakota, 2021 Approved Budget",
+      "publisher": "City of Fargo, North Dakota (Finance Department)",
+      "url": "https://download.fargond.gov/0/2021_mayors_approved_budget_electronic_version.pdf",
+      "format": "pdf",
+      "sha256": "ec0bd904ef5c8da1d771313d01c1692d8225040acb58ec5fc57ac92a793d5581",
+      "bytes": 4028707,
+      "retrieved": "2026-12-14",
+      "pages": 195,
+      "sourceId": "budgets-3825700-fy2021-approved"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2021-adopted",
+      "fiscalYear": 2021,
+      "stage": "adopted",
+      "stageLabel": "2021 Approved Budget (Board of City Commissioners)",
+      "role": "budget_year",
+      "columnLabel": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "all-budgeted-funds",
+          "basis": "Total Financial Uses of all budgeted funds (Summary of All Budgeted Funds, Consolidated Totals): the General Fund, Special Revenue, Debt Service, Water Utility, Non Major Utilities (wastewater, storm sewer, solid waste, street lighting, forestry, vector control, Southeast Cass, FARGODOME and others) and Pension Trust funds, including transfers out to other funds (counted again where the receiving fund spends them) and debt service; capital project funds are not budgeted under NDCC 40-40",
+          "value": {
+            "amount": 307869625,
+            "receipt": {
+              "doc": "fy2021-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Summary of All Budgeted Funds: Financial Uses",
+              "row": "Total Financial Uses",
+              "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund Total Financial Uses, including transfers out to other funds (Summary of All Budgeted Funds)",
+          "value": {
+            "amount": 97441000,
+            "receipt": {
+              "doc": "fy2021-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Summary of All Budgeted Funds: Financial Uses",
+              "row": "Total Financial Uses",
+              "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "all-budgeted-funds",
+          "basis": "Total Revenues & Transfers In of all budgeted funds (Summary of All Budgeted Funds, Consolidated Totals), including transfers in and pension contributions",
+          "value": {
+            "amount": 301757755,
+            "receipt": {
+              "doc": "fy2021-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+              "row": "Total Revenues & Transfers In",
+              "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund Total Revenues & Transfers In, including transfers in",
+          "value": {
+            "amount": 96540000,
+            "receipt": {
+              "doc": "fy2021-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+              "row": "Total Revenues & Transfers In",
+              "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-function",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "all-budgeted-funds",
+          "precision": 1,
+          "title": "Summary of All Budgeted Funds: Financial Uses",
+          "total": {
+            "amount": 307869625,
+            "receipt": {
+              "doc": "fy2021-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Summary of All Budgeted Funds: Financial Uses",
+              "row": "Total Financial Uses",
+              "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 20697225,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "General Government",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 43155011,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Safety",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 13342755,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Works",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-health-and-welfare",
+              "name": "Public Health and Welfare",
+              "original": "Public Health & Welfare",
+              "amount": 12590593,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Health & Welfare",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "recreation-and-culture",
+              "name": "Recreation and Culture",
+              "original": "Recreation & Culture",
+              "amount": 13780333,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Recreation & Culture",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "urban-development",
+              "name": "Urban Development",
+              "original": "Urban Development",
+              "amount": 1299909,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Urban Development",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-transportation",
+              "name": "Public Transportation",
+              "original": "Public Transportation",
+              "amount": 18606474,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Transportation",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "general-support",
+              "name": "General Support",
+              "original": "General Support",
+              "amount": 1213009,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "General Support",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "unallocated",
+              "name": "Unallocated",
+              "original": "Unallocated",
+              "amount": -1653490,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Unallocated",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-utilities",
+              "name": "Public Utilities",
+              "original": "Public Utilities",
+              "amount": 34585802,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Utilities",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital Outlay",
+              "original": "Capital Outlay",
+              "amount": 18800415,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Capital Outlay",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "debt-service-normal-redemption",
+              "name": "Debt Service Normal Redemption",
+              "original": "Debt Service Normal Redemption",
+              "amount": 35671876,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Debt Service Normal Redemption",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "debt-service-early-redemption",
+              "name": "Debt Service Early Redemption",
+              "original": "Debt Service Early Redemption",
+              "amount": 20125000,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Debt Service Early Redemption",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "debt-service-interest-and-fees",
+              "name": "Debt Service ‐ Interest and Fees",
+              "original": "Debt Service ‐ Interest & Fees",
+              "amount": 25950461,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Debt Service ‐ Interest & Fees",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "plan-administration",
+              "name": "Plan Administration",
+              "original": "Plan Administration",
+              "amount": 528000,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Plan Administration",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "plan-benefits",
+              "name": "Plan Benefits",
+              "original": "Plan Benefits",
+              "amount": 7896000,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Plan Benefits",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "transfers-out",
+              "name": "Transfers Out",
+              "original": "Transfers Out",
+              "amount": 41280252,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Transfers Out",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "all-budgeted-funds",
+          "precision": 1,
+          "title": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+          "total": {
+            "amount": 307869625,
+            "receipt": {
+              "doc": "fy2021-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+              "row": "Total Financial Uses",
+              "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 97441000,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 85478225,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Debt Service"
+              }
+            },
+            {
+              "key": "special-revenue",
+              "name": "Special Revenue",
+              "original": "Special Revenue",
+              "amount": 7251036,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Special Revenue"
+              }
+            },
+            {
+              "key": "water-utility",
+              "name": "Water Utility",
+              "original": "Water Utility",
+              "amount": 26377505,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Water Utility"
+              }
+            },
+            {
+              "key": "non-major-utilities",
+              "name": "Non Major Utilities",
+              "original": "Non Major Utilities",
+              "amount": 82897859,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Non Major Utilities"
+              }
+            },
+            {
+              "key": "pension-funds",
+              "name": "Pension Funds",
+              "original": "Pension Funds",
+              "amount": 8424000,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Total Financial Uses by fund group",
+                "row": "Total Financial Uses",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Pension Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-function",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Summary of All Budgeted Funds: Financial Uses",
+          "total": {
+            "amount": 97441000,
+            "receipt": {
+              "doc": "fy2021-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Summary of All Budgeted Funds: Financial Uses",
+              "row": "Total Financial Uses",
+              "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 20697225,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "General Government",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 42955011,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Safety",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 12963251,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Works",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "public-health-and-welfare",
+              "name": "Public Health and Welfare",
+              "original": "Public Health & Welfare",
+              "amount": 12565910,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Public Health & Welfare",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "recreation-and-culture",
+              "name": "Recreation and Culture",
+              "original": "Recreation & Culture",
+              "amount": 4913917,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Recreation & Culture",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "general-support",
+              "name": "General Support",
+              "original": "General Support",
+              "amount": 1213009,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "General Support",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "unallocated",
+              "name": "Unallocated",
+              "original": "Unallocated",
+              "amount": -1653490,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Unallocated",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital Outlay",
+              "original": "Capital Outlay",
+              "amount": 346090,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Capital Outlay",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "transfers-out",
+              "name": "Transfers Out",
+              "original": "Transfers Out",
+              "amount": 3440077,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Summary of All Budgeted Funds: Financial Uses",
+                "row": "Transfers Out",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-all-funds-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "all-budgeted-funds",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+          "total": {
+            "amount": 301757755,
+            "receipt": {
+              "doc": "fy2021-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+              "row": "Total Revenues & Transfers In",
+              "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 34950550,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Property Taxes",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "sales-taxes",
+              "name": "Sales Taxes",
+              "original": "Sales Taxes",
+              "amount": 12570000,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Sales Taxes",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "other-taxes",
+              "name": "Other Taxes",
+              "original": "Other Taxes",
+              "amount": 1265400,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Other Taxes",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "special-assessments",
+              "name": "Special Assessments",
+              "original": "Special Assessments",
+              "amount": 39236100,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Special Assessments",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 5326200,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Franchise Fees",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 5724400,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Licenses & Permits",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "federal-intergovernmental",
+              "name": "Federal Intergovernmental",
+              "original": "Federal Intergovernmental",
+              "amount": 25827277,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Federal Intergovernmental",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "state-local-intergovernmental",
+              "name": "State/Local Intergovernmental",
+              "original": "State/Local Intergovernmental",
+              "amount": 18154036,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "State/Local Intergovernmental",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 31550958,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Charges for Services",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Fines & Forfeits",
+              "amount": 2427500,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Fines & Forfeits",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "investment-income",
+              "name": "Investment Income",
+              "original": "Investment Income",
+              "amount": 15196826,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Investment Income",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 5657321,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Miscellaneous",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 27279979,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Transfers In",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "public-utility-revenue",
+              "name": "Public Utility Revenue",
+              "original": "Public Utility Revenue",
+              "amount": 67319500,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Public Utility Revenue",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "utility-byproduct-sales",
+              "name": "Utility Byproduct Sales",
+              "original": "Utility Byproduct Sales",
+              "amount": 1597000,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Utility Byproduct Sales",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            },
+            {
+              "key": "pension-contributions",
+              "name": "Pension Contributions",
+              "original": "Pension Contributions",
+              "amount": 7674708,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Pension Contributions",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: Consolidated Totals"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+          "total": {
+            "amount": 96540000,
+            "receipt": {
+              "doc": "fy2021-approved",
+              "page": 13,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+              "row": "Total Revenues & Transfers In",
+              "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 30665000,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Property Taxes",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 5326200,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Franchise Fees",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 5724400,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Licenses & Permits",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "federal-intergovernmental",
+              "name": "Federal Intergovernmental",
+              "original": "Federal Intergovernmental",
+              "amount": 1666500,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Federal Intergovernmental",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "state-local-intergovernmental",
+              "name": "State/Local Intergovernmental",
+              "original": "State/Local Intergovernmental",
+              "amount": 16798037,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "State/Local Intergovernmental",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 15574112,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Charges for Services",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Fines & Forfeits",
+              "amount": 2267500,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Fines & Forfeits",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "investment-income",
+              "name": "Investment Income",
+              "original": "Investment Income",
+              "amount": 3279200,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Investment Income",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 3929650,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Miscellaneous",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 11309401,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 13,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)",
+                "row": "Transfers In",
+                "column": "2021 Approved Budget, Summary of All Budgeted Funds: General Fund"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-object",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "General Fund Expenditures by Object",
+          "total": {
+            "amount": 97441000,
+            "receipt": {
+              "doc": "fy2021-approved",
+              "page": 33,
+              "pageLabel": "printed page 29",
+              "table": "General Fund Expenditures by Object",
+              "row": "Totals",
+              "column": "2021 Approved Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "salaries",
+              "name": "Salaries",
+              "original": "Salaries",
+              "amount": 55744532,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Salaries",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "benefits",
+              "name": "Benefits",
+              "original": "Benefits",
+              "amount": 19386701,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Benefits",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "other-services",
+              "name": "Other Services",
+              "original": "Other Services",
+              "amount": 7283866,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Other Services",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital Outlay",
+              "original": "Capital Outlay",
+              "amount": 346090,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Capital Outlay",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "transfer-for-debt-service",
+              "name": "Transfer For Debt Service",
+              "original": "Transfer For Debt Service",
+              "amount": 3363532,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Transfer For Debt Service",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "other-transfers",
+              "name": "Other Transfers",
+              "original": "Other Transfers",
+              "amount": 76545,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Other Transfers",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "energy",
+              "name": "Energy",
+              "original": "Energy",
+              "amount": 1852567,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Energy",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "repairs-and-maintenance",
+              "name": "Repairs and Maintenance",
+              "original": "Repairs and Maintenance",
+              "amount": 3174391,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Repairs and Maintenance",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "general-supplies",
+              "name": "General Supplies",
+              "original": "General Supplies",
+              "amount": 2624008,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "General Supplies",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "rentals",
+              "name": "Rentals",
+              "original": "Rentals",
+              "amount": 1434281,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Rentals",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "major-supplies",
+              "name": "Major Supplies",
+              "original": "Major Supplies",
+              "amount": 731676,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Major Supplies",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 557755,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Miscellaneous",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "travel-and-education",
+              "name": "Travel and Education",
+              "original": "Travel & Education",
+              "amount": 663219,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Travel & Education",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 570699,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Insurance",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "communications",
+              "name": "Communications",
+              "original": "Communications",
+              "amount": 413348,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Communications",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "advertising-and-printing",
+              "name": "Advertising and Printing",
+              "original": "Advertising and Printing",
+              "amount": 217790,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Advertising and Printing",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "unallocated",
+              "name": "Unallocated",
+              "original": "Unallocated",
+              "amount": -1000000,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 33,
+                "pageLabel": "printed page 29",
+                "table": "General Fund Expenditures by Object",
+                "row": "Unallocated",
+                "column": "2021 Approved Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source-analysis",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+          "total": {
+            "amount": 96540000,
+            "receipt": {
+              "doc": "fy2021-approved",
+              "page": 30,
+              "pageLabel": "printed page 26",
+              "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+              "row": "Totals",
+              "column": "2021 Approved Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 30665000,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 30,
+                "pageLabel": "printed page 26",
+                "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+                "row": "Property Taxes",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 5326200,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 30,
+                "pageLabel": "printed page 26",
+                "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+                "row": "Franchise Fees",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 5724400,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 30,
+                "pageLabel": "printed page 26",
+                "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+                "row": "Licenses & Permits",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 1666500,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 30,
+                "pageLabel": "printed page 26",
+                "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+                "row": "Federal Grants",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "state-share-revenues",
+              "name": "State Share Revenues",
+              "original": "State Share Revenues",
+              "amount": 15284761,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 30,
+                "pageLabel": "printed page 26",
+                "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+                "row": "State Share Revenues",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "local-grant-revenues",
+              "name": "Local Grant Revenues",
+              "original": "Local Grant Revenues",
+              "amount": 1513276,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 30,
+                "pageLabel": "printed page 26",
+                "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+                "row": "Local Grant Revenues",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 15574112,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 30,
+                "pageLabel": "printed page 26",
+                "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+                "row": "Charges for Services",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "fines",
+              "name": "Fines",
+              "original": "Fines",
+              "amount": 2267500,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 30,
+                "pageLabel": "printed page 26",
+                "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+                "row": "Fines",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 3279200,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 30,
+                "pageLabel": "printed page 26",
+                "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+                "row": "Interest",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 3929650,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 30,
+                "pageLabel": "printed page 26",
+                "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+                "row": "Miscellaneous",
+                "column": "2021 Approved Budget"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 11309401,
+              "receipt": {
+                "doc": "fy2021-approved",
+                "page": 30,
+                "pageLabel": "printed page 26",
+                "table": "Budgeted revenue estimate (General Fund Revenue Analysis by Source)",
+                "row": "Transfers In",
+                "column": "2021 Approved Budget"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The stage comes from the edition: the book's cover and table of contents say \"2021 Approved Budget\". The Summary of All Budgeted Funds heads its columns with fund names, so each figure's column is recorded as \"2021 Approved Budget, Summary of All Budgeted Funds: <column>\".",
+        "The book's General Fund totals equal the \"2021 Approved Budget\" column of the 2022 Approved Budget, which the place file requires.",
+        "The General Fund's Unallocated line is negative (budgeted savings), as printed.",
+        "Positions are not recorded: the book prints only the personnel requests added for the year, not a count of positions."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2021-adopted-spending-all-funds-by-function",
+      "description": "fy2021-adopted: the 17 lines of \"Summary of All Budgeted Funds: Financial Uses\" add up to its stated total of 307,869,625 (within the book's rounding, 9)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-spending-all-funds-by-function",
+      "description": "fy2021-adopted: the total of \"Summary of All Budgeted Funds: Financial Uses\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-spending-all-funds-by-fund",
+      "description": "fy2021-adopted: the 6 lines of \"Summary of All Budgeted Funds: Total Financial Uses by fund group\" add up to its stated total of 307,869,625 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-spending-all-funds-by-fund",
+      "description": "fy2021-adopted: the total of \"Summary of All Budgeted Funds: Total Financial Uses by fund group\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-spending-general-fund-by-function",
+      "description": "fy2021-adopted: the 9 lines of \"Summary of All Budgeted Funds: Financial Uses\" add up to its stated total of 97,441,000 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-spending-general-fund-by-function",
+      "description": "fy2021-adopted: the total of \"Summary of All Budgeted Funds: Financial Uses\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-revenue-all-funds-by-source",
+      "description": "fy2021-adopted: the 16 lines of \"Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)\" add up to its stated total of 301,757,755 (within the book's rounding, 8.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-revenue-all-funds-by-source",
+      "description": "fy2021-adopted: the total of \"Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-revenue-general-fund-by-source",
+      "description": "fy2021-adopted: the 10 lines of \"Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)\" add up to its stated total of 96,540,000 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-revenue-general-fund-by-source",
+      "description": "fy2021-adopted: the total of \"Budgeted revenue estimate (Summary of All Budgeted Funds: Revenues & Transfers In)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-spending-general-fund-by-object",
+      "description": "fy2021-adopted: the 17 lines of \"General Fund Expenditures by Object\" add up to its stated total of 97,441,000 (within the book's rounding, 9)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-spending-general-fund-by-object",
+      "description": "fy2021-adopted: the total of \"General Fund Expenditures by Object\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-revenue-general-fund-by-source-analysis",
+      "description": "fy2021-adopted: the 11 lines of \"Budgeted revenue estimate (General Fund Revenue Analysis by Source)\" add up to its stated total of 96,540,000 (within the book's rounding, 6)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-revenue-general-fund-by-source-analysis",
+      "description": "fy2021-adopted: the total of \"Budgeted revenue estimate (General Fund Revenue Analysis by Source)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-adopted-spending",
+      "description": "fy2021-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-adopted-revenue",
+      "description": "fy2021-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2021-adopted",
+      "description": "fy2021-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2021-adopted",
+      "description": "fy2021-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "b8ceb2d1f911def13faa5eef010d23110143d79734ba22ae039f39ae6ec806c9"
+    }
+  ],
+  "notes": [
+    "The cycle's dates are not recorded: the book's budget development chart shows the steps by month only (preliminary budget filed with the Commission, Commission adoption of the preliminary budget, notice of hearings, public hearings, approval of the final budget by October 7).",
+    "The Mayor's preliminary budget for 2021 is not posted on fargond.gov, so the cycle has the approved budget only."
+  ]
+}
