@@ -47,7 +47,7 @@ export const LOU = {
   /** Seconds between requests to the Hub (its robots.txt Crawl-delay). */
   hubCrawlDelaySeconds: 60,
   terms:
-    "Open Data Commons Public Domain Dedication and License (PDDL) 1.0: Louisville Metro's open data portal says its open datasets are published under the PDDL, with no copyright or attribution requirements (portal page 'Terms Of Use and License', ArcGIS item d71a5507a1d04a679c7c49861d52a9eb, read 2026-12-14); the dataset items link to that page as their license",
+    "Open Data Commons Public Domain Dedication and License (PDDL) 1.0: Louisville Metro's open data portal says its open datasets are published under the PDDL, with no copyright or attribution requirements (portal page 'Terms Of Use and License', ArcGIS item d71a5507a1d04a679c7c49861d52a9eb, read December 14, 2026); the dataset items link to that page as their license",
 } as const;
 
 /** The table layouts: FY2015-FY2017 from the City's former financial system, FY2018 onward. */
