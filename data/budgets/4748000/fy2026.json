@@ -1,0 +1,2521 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4748000",
+  "placeName": "Memphis",
+  "cycle": "fy2026",
+  "cycleLabel": "FY 2025-26 (July 1, 2025 to June 30, 2026)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2027-adopted",
+      "title": "City of Memphis, Tennessee, FY27 Adopted Budget Book (Fiscal Year 2026-27)",
+      "publisher": "City of Memphis, Tennessee (Division of Finance, Budget Office)",
+      "url": "https://memphistn.gov/wp-content/uploads/2026/12/FY27-Adopted-Budget-Book_PDF_12.9.2026-1.pdf",
+      "format": "pdf",
+      "sha256": "2728838d73e1f2f2a76d21c989f36b101d8f8fca27212fc18e90c3af16d04195",
+      "bytes": 76031287,
+      "retrieved": "2026-12-14",
+      "pages": 720,
+      "sourceId": "budgets-4748000-fy2027-adopted"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2026-adopted",
+      "fiscalYear": 2026,
+      "stage": "adopted",
+      "stageLabel": "Adopted budget as restated in the FY27 Adopted Budget Book (\"FY 2026 Adopted\" column)",
+      "role": "prior_year_restated",
+      "columnLabel": "FY 2026 Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "memphis-all-funds",
+          "basis": "All appropriated funds in the operating budget (General Fund, special revenue, debt service, enterprise, internal service and fiduciary funds), as the book's Budget Summary All Funds totals them: transfers between funds, internal service funds (fleet, health insurance) and the trust funds' benefit payments are counted in each fund that budgets them, and amounts budgeted as contributed to fund balance are included. The Capital Improvement Program's appropriations are outside it.",
+          "value": {
+            "amount": 1743297481,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 114,
+              "pageLabel": "printed page 114",
+              "table": "Budget Summary All Funds: Expenditures by Fund",
+              "row": "Total Expenditures",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "memphis-general-fund",
+          "basis": "General Fund expenditures, including its transfers out to other funds and the expense recovery (a negative line) the book nets against them.",
+          "value": {
+            "amount": 883134861,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 124,
+              "pageLabel": "printed page 124",
+              "table": "General Fund Summary: Expenditures by Function",
+              "row": "Total Expenditures",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "memphis-all-funds-revenue",
+          "basis": "Budgeted revenue estimate of all appropriated funds in the operating budget, as the book's Budget Summary All Funds totals it: transfers in from other funds, internal service charges, employee and employer contributions to the trust funds and budgeted bond proceeds are included; use of fund balance is not.",
+          "value": {
+            "amount": 1693926091,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 112,
+              "pageLabel": "printed page 112",
+              "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+              "row": "Total Revenues",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "memphis-general-fund-revenue",
+          "basis": "Budgeted revenue estimate of the General Fund, including transfers in from other funds (in-lieu-of-tax payments from MLGW and the Sewer fund among them).",
+          "value": {
+            "amount": 887797396,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 122,
+              "pageLabel": "printed page 122",
+              "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+              "row": "Total Revenues",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "memphis-complement",
+          "basis": "Authorized complement (budgeted positions, a count of positions, not FTE hours) of every fund that has staff, as the Authorized Complement Summary lists it: the General Fund by division and the other funds by fund.",
+          "value": {
+            "amount": 8064,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 105,
+              "pageLabel": "printed page 105",
+              "table": "Authorized Complement Summary",
+              "row": "All Funds Total",
+              "column": "FY26 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "memphis-complement-general-fund",
+          "basis": "Authorized complement of the General Fund, by division.",
+          "value": {
+            "amount": 6850,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 105,
+              "pageLabel": "printed page 105",
+              "table": "Authorized Complement Summary: General Fund",
+              "row": "General Fund Total",
+              "column": "FY26 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "memphis-all-funds",
+          "precision": 1,
+          "title": "Budget Summary All Funds: Expenditures by Fund",
+          "total": {
+            "amount": 1743297481,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 114,
+              "pageLabel": "printed page 114",
+              "table": "Budget Summary All Funds: Expenditures by Fund",
+              "row": "Total Expenditures",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 883134861,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 113,
+                "pageLabel": "printed page 113",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "General Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "state-street-aid-fund",
+              "name": "State Street Aid Fund",
+              "original": "State Street Aid Fund",
+              "amount": 22350000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 113,
+                "pageLabel": "printed page 113",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "State Street Aid Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "solid-waste-management-fund",
+              "name": "Solid Waste Management Fund",
+              "original": "Solid Waste Management Fund",
+              "amount": 104915610,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 113,
+                "pageLabel": "printed page 113",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Solid Waste Management Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "hotel-motel-occupancy-tax-fund",
+              "name": "Hotel/Motel Occupancy Tax Fund",
+              "original": "Hotel/Motel Occupancy Tax Fund",
+              "amount": 17373560,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 113,
+                "pageLabel": "printed page 113",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Hotel/Motel Occupancy Tax Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "new-memphis-arena-special-revenue-fund",
+              "name": "New Memphis Arena Special Revenue Fund",
+              "original": "New Memphis Arena Special Revenue Fund",
+              "amount": 4475000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 113,
+                "pageLabel": "printed page 113",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "New Memphis Arena Special Revenue Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "2019-sales-tax-referendum",
+              "name": "2019 Sales Tax Referendum",
+              "original": "2019 Sales Tax Referendum",
+              "amount": 93730446,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 113,
+                "pageLabel": "printed page 113",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "2019 Sales Tax Referendum",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "pre-k-fund",
+              "name": "Pre-K Fund",
+              "original": "Pre-K Fund",
+              "amount": 7000000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Pre-K Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "affordable-housing-fund",
+              "name": "Affordable Housing Fund",
+              "original": "Affordable Housing Fund",
+              "amount": 2650000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Affordable Housing Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "hub-community-impact-fund",
+              "name": "HUB Community Impact Fund",
+              "original": "HUB Community Impact Fund",
+              "amount": 650000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "HUB Community Impact Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "transit-and-mobility-fund",
+              "name": "Transit and Mobility Fund",
+              "original": "Transit and Mobility Fund",
+              "amount": 4250000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Transit and Mobility Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "debt-service-fund",
+              "name": "Debt Service Fund",
+              "original": "Debt Service Fund",
+              "amount": 199853279,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Debt Service Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "sewer-treatment-and-collection-operating-fund",
+              "name": "Sewer Treatment and Collection - Operating Fund",
+              "original": "Sewer Treatment & Collection - Operating Fund",
+              "amount": 172380224,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Sewer Treatment & Collection - Operating Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "metro-alarm-fund",
+              "name": "Metro Alarm Fund",
+              "original": "Metro Alarm Fund",
+              "amount": 2070896,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Metro Alarm Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "health-insurance-fund",
+              "name": "Health Insurance Fund",
+              "original": "Health Insurance Fund",
+              "amount": 107723175,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Health Insurance Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "storm-water-fund",
+              "name": "Storm Water Fund",
+              "original": "Storm Water Fund",
+              "amount": 35706382,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Storm Water Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "unemployment-compensation-fund",
+              "name": "Unemployment Compensation Fund",
+              "original": "Unemployment Compensation Fund",
+              "amount": 200000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Unemployment Compensation Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fleet-management-fund",
+              "name": "Fleet Management Fund",
+              "original": "Fleet Management Fund",
+              "amount": 38006227,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Fleet Management Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "library-retirement-system-fund",
+              "name": "Library Retirement System Fund",
+              "original": "Library Retirement System Fund",
+              "amount": 4326586,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Library Retirement System Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "other-post-employment-benefit-trust-fund",
+              "name": "Other Post Employment Benefit Trust Fund",
+              "original": "Other Post Employment Benefit Trust Fund",
+              "amount": 32368719,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Other Post Employment Benefit Trust Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "drug-enforcement-fund",
+              "name": "Drug Enforcement Fund",
+              "original": "Drug Enforcement Fund",
+              "amount": 3248700,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Drug Enforcement Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fire-ems",
+              "name": "Fire EMS",
+              "original": "Fire EMS",
+              "amount": 6883816,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 114,
+                "pageLabel": "printed page 114",
+                "table": "Budget Summary All Funds: Expenditures by Fund",
+                "row": "Fire EMS",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-division",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "memphis-all-funds",
+          "precision": 1,
+          "title": "Budget Summary All Funds: Expenditures by Function",
+          "total": {
+            "amount": 1743297481,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 116,
+              "pageLabel": "printed page 116",
+              "table": "Budget Summary All Funds: Expenditures by Function",
+              "row": "Total Expenditures",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "retirement-investors",
+              "name": "Retirement Investors",
+              "original": "Retirement Investors",
+              "amount": 199403790,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Retirement Investors",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "unemployment-compensation",
+              "name": "Unemployment Compensation",
+              "original": "Unemployment Compensation",
+              "amount": 200000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Unemployment Compensation",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 24287295,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Executive",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "finance-and-administration",
+              "name": "Finance and Administration",
+              "original": "Finance & Administration",
+              "amount": 16125955,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Finance & Administration",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fire-services",
+              "name": "Fire Services",
+              "original": "Fire Services",
+              "amount": 246654620,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Fire Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "police-services",
+              "name": "Police Services",
+              "original": "Police Services",
+              "amount": 308319778,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Police Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "memphis-parks",
+              "name": "Memphis Parks",
+              "original": "Memphis Parks",
+              "amount": 51602943,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Memphis Parks",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "solid-waste",
+              "name": "Solid Waste",
+              "original": "Solid Waste",
+              "amount": 104915610,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Solid Waste",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 203001191,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Public Works",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 150075457,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Human Resources",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 66042489,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "General Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "housing-and-community-development",
+              "name": "Housing and Community Development",
+              "original": "Housing & Community Development",
+              "amount": 6293120,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 115,
+                "pageLabel": "printed page 115",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Housing & Community Development",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "grants-and-subsidies",
+              "name": "Grants and Subsidies",
+              "original": "Grants & Subsidies",
+              "amount": 64653371,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 116,
+                "pageLabel": "printed page 116",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Grants & Subsidies",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 33707346,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 116,
+                "pageLabel": "printed page 116",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "City Attorney",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "city-engineer",
+              "name": "City Engineer",
+              "original": "City Engineer",
+              "amount": 15323532,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 116,
+                "pageLabel": "printed page 116",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "City Engineer",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 27627786,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 116,
+                "pageLabel": "printed page 116",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Information Technology",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "libraries",
+              "name": "Libraries",
+              "original": "Libraries",
+              "amount": 26144616,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 116,
+                "pageLabel": "printed page 116",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Libraries",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "legislative-council",
+              "name": "Legislative Council",
+              "original": "Legislative Council",
+              "amount": 3620382,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 116,
+                "pageLabel": "printed page 116",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Legislative Council",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "judicial-city-courts",
+              "name": "Judicial City Courts",
+              "original": "Judicial City Courts",
+              "amount": 966641,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 116,
+                "pageLabel": "printed page 116",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Judicial City Courts",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "court-clerk",
+              "name": "Court Clerk",
+              "original": "Court Clerk",
+              "amount": 8002930,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 116,
+                "pageLabel": "printed page 116",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Court Clerk",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "unallocated",
+              "name": "Unallocated",
+              "original": "Unallocated",
+              "amount": 170366300,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 116,
+                "pageLabel": "printed page 116",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Unallocated",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "community-enhancement",
+              "name": "Community Enhancement",
+              "original": "Community Enhancement",
+              "amount": 15962329,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 116,
+                "pageLabel": "printed page 116",
+                "table": "Budget Summary All Funds: Expenditures by Function",
+                "row": "Community Enhancement",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-division",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "memphis-general-fund",
+          "precision": 1,
+          "title": "General Fund Summary: Expenditures by Function",
+          "total": {
+            "amount": 883134861,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 124,
+              "pageLabel": "printed page 124",
+              "table": "General Fund Summary: Expenditures by Function",
+              "row": "Total Expenditures",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 24287295,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Executive",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "finance-and-administration",
+              "name": "Finance and Administration",
+              "original": "Finance & Administration",
+              "amount": 16125955,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Finance & Administration",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fire-services",
+              "name": "Fire Services",
+              "original": "Fire Services",
+              "amount": 239770804,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Fire Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "police-services",
+              "name": "Police Services",
+              "original": "Police Services",
+              "amount": 305071078,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Police Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "memphis-parks",
+              "name": "Memphis Parks",
+              "original": "Memphis Parks",
+              "amount": 51602943,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Memphis Parks",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 13999043,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Public Works",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 10043563,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Human Resources",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 28036262,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "General Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "housing-and-community-development",
+              "name": "Housing and Community Development",
+              "original": "Housing & Community Development",
+              "amount": 6293120,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Housing & Community Development",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "grants-and-subsidies",
+              "name": "Grants and Subsidies",
+              "original": "Grants & Subsidies",
+              "amount": 62153371,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Grants & Subsidies",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 31636450,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "City Attorney",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "city-engineer",
+              "name": "City Engineer",
+              "original": "City Engineer",
+              "amount": 11790295,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "City Engineer",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 27627786,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Information Technology",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "libraries",
+              "name": "Libraries",
+              "original": "Libraries",
+              "amount": 26144616,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Libraries",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "legislative-council",
+              "name": "Legislative Council",
+              "original": "Legislative Council",
+              "amount": 3620382,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Legislative Council",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "judicial-city-courts",
+              "name": "Judicial City Courts",
+              "original": "Judicial City Courts",
+              "amount": 966641,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 123,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Judicial City Courts",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "court-clerk",
+              "name": "Court Clerk",
+              "original": "Court Clerk",
+              "amount": 8002930,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 124,
+                "pageLabel": "printed page 124",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Court Clerk",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "community-enhancement",
+              "name": "Community Enhancement",
+              "original": "Community Enhancement",
+              "amount": 15962329,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 124,
+                "pageLabel": "printed page 124",
+                "table": "General Fund Summary: Expenditures by Function",
+                "row": "Community Enhancement",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "memphis-all-funds-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+          "total": {
+            "amount": 1693926091,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 112,
+              "pageLabel": "printed page 112",
+              "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+              "row": "Total Revenues",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 141178615,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Transfers In",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "local-taxes",
+              "name": "Local Taxes",
+              "original": "Local Taxes",
+              "amount": 809650246,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Local Taxes",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "state-taxes",
+              "name": "State Taxes",
+              "original": "State Taxes",
+              "amount": 120675000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "State Taxes",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 29831000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Licenses and Permits",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 15761468,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Fines and Forfeitures",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 395289941,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Charges for Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "use-of-money-and-property",
+              "name": "Use of Money and Property",
+              "original": "Use of Money and Property",
+              "amount": 24668000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Use of Money and Property",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 15363987,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Federal Grants",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental Revenues",
+              "original": "Intergovernmental Revenues",
+              "amount": 6158005,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Intergovernmental Revenues",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "gain-loss-on-investments",
+              "name": "Gain (Loss) on Investments",
+              "original": "Gain (Loss) on Investments",
+              "amount": 1093724,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Gain (Loss) on Investments",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "other-revenues",
+              "name": "Other Revenues",
+              "original": "Other Revenues",
+              "amount": 112958158,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Other Revenues",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "employer-contributions",
+              "name": "Employer Contributions",
+              "original": "Employer Contributions",
+              "amount": 716310,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Employer Contributions",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "dividend-and-interest-on-investment",
+              "name": "Dividend and Interest on Investment",
+              "original": "Dividend and Interest on Investment",
+              "amount": 1332867,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Dividend and Interest on Investment",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "employee-contributions",
+              "name": "Employee Contributions",
+              "original": "Employee Contributions",
+              "amount": 19160190,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Employee Contributions",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "gain-loss-on-sale-of-assets",
+              "name": "Gain (Loss) on Sale of Assets",
+              "original": "Gain (Loss) on Sale of Assets",
+              "amount": 88580,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 111,
+                "pageLabel": "printed page 111",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)",
+                "row": "Gain (Loss) on Sale of Assets",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-fund",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "memphis-all-funds-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+          "total": {
+            "amount": 1693926091,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 110,
+              "pageLabel": "printed page 110",
+              "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+              "row": "Total Revenues",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 887797396,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 109,
+                "pageLabel": "printed page 109",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "General Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "park-special-service-fund",
+              "name": "Park Special Service Fund",
+              "original": "Park Special Service Fund",
+              "amount": 160000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 109,
+                "pageLabel": "printed page 109",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Park Special Service Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "state-street-aid-fund",
+              "name": "State Street Aid Fund",
+              "original": "State Street Aid Fund",
+              "amount": 22350000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 109,
+                "pageLabel": "printed page 109",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "State Street Aid Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "solid-waste-management-fund",
+              "name": "Solid Waste Management Fund",
+              "original": "Solid Waste Management Fund",
+              "amount": 104591653,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 109,
+                "pageLabel": "printed page 109",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Solid Waste Management Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "hotel-motel-occupancy-tax-fund",
+              "name": "Hotel/Motel Occupancy Tax Fund",
+              "original": "Hotel/Motel Occupancy Tax Fund",
+              "amount": 14590000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 109,
+                "pageLabel": "printed page 109",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Hotel/Motel Occupancy Tax Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "new-memphis-arena-special-revenue-fund",
+              "name": "New Memphis Arena Special Revenue Fund",
+              "original": "New Memphis Arena Special Revenue Fund",
+              "amount": 4475000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "New Memphis Arena Special Revenue Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "2019-sales-tax-referendum",
+              "name": "2019 Sales Tax Referendum",
+              "original": "2019 Sales Tax Referendum",
+              "amount": 75000000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "2019 Sales Tax Referendum",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "pre-k-fund",
+              "name": "Pre-K Fund",
+              "original": "Pre-K Fund",
+              "amount": 7000000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Pre-K Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "affordable-housing-fund",
+              "name": "Affordable Housing Fund",
+              "original": "Affordable Housing Fund",
+              "amount": 2650000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Affordable Housing Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "hub-community-impact-fund",
+              "name": "HUB Community Impact Fund",
+              "original": "HUB Community Impact Fund",
+              "amount": 650000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "HUB Community Impact Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "transit-and-mobility-fund",
+              "name": "Transit and Mobility Fund",
+              "original": "Transit and Mobility Fund",
+              "amount": 4250000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Transit and Mobility Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "debt-service-fund",
+              "name": "Debt Service Fund",
+              "original": "Debt Service Fund",
+              "amount": 179384340,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Debt Service Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "sewer-treatment-and-collection-operating-fund",
+              "name": "Sewer Treatment and Collection - Operating Fund",
+              "original": "Sewer Treatment & Collection - Operating Fund",
+              "amount": 163526767,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Sewer Treatment & Collection - Operating Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "metro-alarm-fund",
+              "name": "Metro Alarm Fund",
+              "original": "Metro Alarm Fund",
+              "amount": 2050000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Metro Alarm Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "health-insurance-fund",
+              "name": "Health Insurance Fund",
+              "original": "Health Insurance Fund",
+              "amount": 102597000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Health Insurance Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "storm-water-fund",
+              "name": "Storm Water Fund",
+              "original": "Storm Water Fund",
+              "amount": 37135000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Storm Water Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "unemployment-compensation-fund",
+              "name": "Unemployment Compensation Fund",
+              "original": "Unemployment Compensation Fund",
+              "amount": 643120,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Unemployment Compensation Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fleet-management-fund",
+              "name": "Fleet Management Fund",
+              "original": "Fleet Management Fund",
+              "amount": 37291463,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Fleet Management Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "library-retirement-system-fund",
+              "name": "Library Retirement System Fund",
+              "original": "Library Retirement System Fund",
+              "amount": 2965551,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Library Retirement System Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "other-post-employment-benefit-trust-fund",
+              "name": "Other Post Employment Benefit Trust Fund",
+              "original": "Other Post Employment Benefit Trust Fund",
+              "amount": 35504000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Other Post Employment Benefit Trust Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "drug-enforcement-fund",
+              "name": "Drug Enforcement Fund",
+              "original": "Drug Enforcement Fund",
+              "amount": 2892700,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Drug Enforcement Fund",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fire-ems",
+              "name": "Fire EMS",
+              "original": "Fire EMS",
+              "amount": 6422100,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 110,
+                "pageLabel": "printed page 110",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)",
+                "row": "Fire EMS",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "memphis-general-fund-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+          "total": {
+            "amount": 887797396,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 122,
+              "pageLabel": "printed page 122",
+              "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+              "row": "Total Revenues",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 107318000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 121,
+                "pageLabel": "printed page 121",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+                "row": "Transfers In",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "local-taxes",
+              "name": "Local Taxes",
+              "original": "Local Taxes",
+              "amount": 574288407,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 121,
+                "pageLabel": "printed page 121",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+                "row": "Local Taxes",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "state-taxes",
+              "name": "State Taxes",
+              "original": "State Taxes",
+              "amount": 80325000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 121,
+                "pageLabel": "printed page 121",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+                "row": "State Taxes",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 27791000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 121,
+                "pageLabel": "printed page 121",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+                "row": "Licenses and Permits",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 11506999,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 121,
+                "pageLabel": "printed page 121",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+                "row": "Fines and Forfeitures",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 55002911,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 122,
+                "pageLabel": "printed page 122",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+                "row": "Charges for Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "use-of-money-and-property",
+              "name": "Use of Money and Property",
+              "original": "Use of Money and Property",
+              "amount": 15555000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 122,
+                "pageLabel": "printed page 122",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+                "row": "Use of Money and Property",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 7428000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 122,
+                "pageLabel": "printed page 122",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+                "row": "Federal Grants",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental Revenues",
+              "original": "Intergovernmental Revenues",
+              "amount": 6158005,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 122,
+                "pageLabel": "printed page 122",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+                "row": "Intergovernmental Revenues",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "other-revenues",
+              "name": "Other Revenues",
+              "original": "Other Revenues",
+              "amount": 2424074,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 122,
+                "pageLabel": "printed page 122",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenues by Source)",
+                "row": "Other Revenues",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-all-funds",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "memphis-complement",
+          "precision": 0.01,
+          "title": "Authorized Complement Summary",
+          "total": {
+            "amount": 8064,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 105,
+              "pageLabel": "printed page 105",
+              "table": "Authorized Complement Summary",
+              "row": "All Funds Total",
+              "column": "FY26 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 59,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "City Attorney",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 31,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "City Council",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "city-court-clerk",
+              "name": "City Court Clerk",
+              "original": "City Court Clerk",
+              "amount": 58,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "City Court Clerk",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "city-court-judges",
+              "name": "City Court Judges",
+              "original": "City Court Judges",
+              "amount": 5,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "City Court Judges",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "city-engineering",
+              "name": "City Engineering",
+              "original": "City Engineering",
+              "amount": 132,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "City Engineering",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "community-enhancement",
+              "name": "Community Enhancement",
+              "original": "Community Enhancement",
+              "amount": 185,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Community Enhancement",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 141,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Executive",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 115,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Finance",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "fire-services",
+              "name": "Fire Services",
+              "original": "Fire Services",
+              "amount": 1860,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Fire Services",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 302,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "General Services",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "housing-and-community-dev",
+              "name": "Housing and Community Dev.",
+              "original": "Housing and Community Dev.",
+              "amount": 70,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Housing and Community Dev.",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 48,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Human Resources",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 76,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Information Technology",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "libraries",
+              "name": "Libraries",
+              "original": "Libraries",
+              "amount": 285,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Libraries",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-neighborhoods",
+              "name": "Parks and Neighborhoods",
+              "original": "Parks and Neighborhoods",
+              "amount": 271,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Parks and Neighborhoods",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "police-services",
+              "name": "Police Services",
+              "original": "Police Services",
+              "amount": 3098,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Police Services",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 114,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Public Works",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "metro-alarm-fund",
+              "name": "Metro Alarm Fund",
+              "original": "Metro Alarm Fund",
+              "amount": 6,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Metro Alarm Fund",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "solid-waste-fund",
+              "name": "Solid Waste Fund",
+              "original": "Solid Waste Fund",
+              "amount": 628,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Solid Waste Fund",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "sewer-fund",
+              "name": "Sewer Fund",
+              "original": "Sewer Fund",
+              "amount": 367,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Sewer Fund",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "storm-water-fund",
+              "name": "Storm Water Fund",
+              "original": "Storm Water Fund",
+              "amount": 198,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Storm Water Fund",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "opeb-fund",
+              "name": "OPEB Fund",
+              "original": "OPEB Fund",
+              "amount": 4,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "OPEB Fund",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "healthcare-fund",
+              "name": "Healthcare Fund",
+              "original": "Healthcare Fund",
+              "amount": 11,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary",
+                "row": "Healthcare Fund",
+                "column": "FY26 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-general-fund",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "memphis-complement-general-fund",
+          "precision": 0.01,
+          "title": "Authorized Complement Summary: General Fund",
+          "total": {
+            "amount": 6850,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 105,
+              "pageLabel": "printed page 105",
+              "table": "Authorized Complement Summary: General Fund",
+              "row": "General Fund Total",
+              "column": "FY26 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 59,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "City Attorney",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 31,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "City Council",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "city-court-clerk",
+              "name": "City Court Clerk",
+              "original": "City Court Clerk",
+              "amount": 58,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "City Court Clerk",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "city-court-judges",
+              "name": "City Court Judges",
+              "original": "City Court Judges",
+              "amount": 5,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "City Court Judges",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "city-engineering",
+              "name": "City Engineering",
+              "original": "City Engineering",
+              "amount": 132,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "City Engineering",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "community-enhancement",
+              "name": "Community Enhancement",
+              "original": "Community Enhancement",
+              "amount": 185,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "Community Enhancement",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Executive",
+              "amount": 141,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "Executive",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 115,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "Finance",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "fire-services",
+              "name": "Fire Services",
+              "original": "Fire Services",
+              "amount": 1860,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "Fire Services",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 302,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "General Services",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "housing-and-community-dev",
+              "name": "Housing and Community Dev.",
+              "original": "Housing and Community Dev.",
+              "amount": 70,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "Housing and Community Dev.",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 48,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "Human Resources",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 76,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "Information Technology",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "libraries",
+              "name": "Libraries",
+              "original": "Libraries",
+              "amount": 285,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "Libraries",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-neighborhoods",
+              "name": "Parks and Neighborhoods",
+              "original": "Parks and Neighborhoods",
+              "amount": 271,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "Parks and Neighborhoods",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "police-services",
+              "name": "Police Services",
+              "original": "Police Services",
+              "amount": 3098,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "Police Services",
+                "column": "FY26 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 114,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 105,
+                "pageLabel": "printed page 105",
+                "table": "Authorized Complement Summary: General Fund",
+                "row": "Public Works",
+                "column": "FY26 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Adopted figures as restated in the FY27 Adopted Budget Book (City of Memphis, Tennessee, FY27 Adopted Budget Book (Fiscal Year 2026-27)), column \"FY 2026 Adopted\".",
+        "Positions are the Authorized Complement Summary's budgeted positions (a count, not FTE); its all-funds table lists the General Fund by division and the other funds by fund.",
+        "FY 2026's own adopted budget book is not posted on memphistn.gov; these figures are the \"FY 2026 Adopted\" column of the FY27 Adopted Budget Book (and the \"FY26 Adopted\" column of its Authorized Complement Summary), as that book restates them. Books restate prior years, so they can differ from the FY 2026 book as adopted: the FY2027 Mayor's Proposed Operating Budget's \"FY26 Adopted Budget\" column, for example, prints General Fund expenditures of $887,797,397, which includes $4,662,536 of contribution to fund balance (\"Unallocated\") that this restatement does not."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2026-adopted-spending-by-fund",
+      "description": "fy2026-adopted: the 21 lines of \"Budget Summary All Funds: Expenditures by Fund\" add up to its stated total of 1,743,297,481 (within the book's rounding, 11)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-spending-by-fund",
+      "description": "fy2026-adopted: the total of \"Budget Summary All Funds: Expenditures by Fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-spending-by-division",
+      "description": "fy2026-adopted: the 22 lines of \"Budget Summary All Funds: Expenditures by Function\" add up to its stated total of 1,743,297,481 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-spending-by-division",
+      "description": "fy2026-adopted: the total of \"Budget Summary All Funds: Expenditures by Function\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-general-fund-by-division",
+      "description": "fy2026-adopted: the 18 lines of \"General Fund Summary: Expenditures by Function\" add up to its stated total of 883,134,861 (within the book's rounding, 9.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-general-fund-by-division",
+      "description": "fy2026-adopted: the total of \"General Fund Summary: Expenditures by Function\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-revenue-by-source",
+      "description": "fy2026-adopted: the 15 lines of \"Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)\" add up to its stated total of 1,693,926,091 (within the book's rounding, 8)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-revenue-by-source",
+      "description": "fy2026-adopted: the total of \"Budgeted revenue estimate (Budget Summary All Funds: Revenues by Source)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-revenue-by-fund",
+      "description": "fy2026-adopted: the 22 lines of \"Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)\" add up to its stated total of 1,693,926,091 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-revenue-by-fund",
+      "description": "fy2026-adopted: the total of \"Budgeted revenue estimate (Budget Summary All Funds: Revenues by Fund)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-general-fund-revenue-by-source",
+      "description": "fy2026-adopted: the 10 lines of \"Budgeted revenue estimate (General Fund Summary: Revenues by Source)\" add up to its stated total of 887,797,396 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-general-fund-revenue-by-source",
+      "description": "fy2026-adopted: the total of \"Budgeted revenue estimate (General Fund Summary: Revenues by Source)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-positions-all-funds",
+      "description": "fy2026-adopted: the 23 lines of \"Authorized Complement Summary\" add up to its stated total of 8,064 (within the book's rounding, 0.12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-positions-all-funds",
+      "description": "fy2026-adopted: the total of \"Authorized Complement Summary\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-positions-general-fund",
+      "description": "fy2026-adopted: the 17 lines of \"Authorized Complement Summary: General Fund\" add up to its stated total of 6,850 (within the book's rounding, 0.09)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-positions-general-fund",
+      "description": "fy2026-adopted: the total of \"Authorized Complement Summary: General Fund\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-adopted-spending",
+      "description": "fy2026-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-adopted-revenue",
+      "description": "fy2026-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-adopted-positions",
+      "description": "fy2026-adopted: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2026-adopted",
+      "description": "fy2026-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2026-adopted",
+      "description": "fy2026-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "3cc7664e1fc1f9e49b8c150a3c1888044cbd55ec7134b06bb3abf67604a1ed59"
+    }
+  ],
+  "notes": [
+    "Memphis's operating budget is adopted by the City Council in one ordinance for every appropriated fund; the Capital Improvement Program is appropriated separately and is not included.",
+    "Revenue tables are the books' budgeted revenue estimates, recorded under the lead's ruling and labeled \"Budgeted revenue estimate (...)\"; they are not collections.",
+    "No FY 2026 operating budget book is posted: the site's \"FY26 Proposed Operating Budget\" entry links the FY26 proposed CIP book, and no FY26 adopted book is listed. The adopted snapshot is the FY 2027 Adopted Budget Book's restatement; there is no proposed snapshot."
+  ]
+}

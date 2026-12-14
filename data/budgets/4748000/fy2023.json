@@ -1,0 +1,969 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4748000",
+  "placeName": "Memphis",
+  "cycle": "fy2023",
+  "cycleLabel": "FY 2022-23 (July 1, 2022 to June 30, 2023)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2023-adopted",
+      "title": "City of Memphis, Tennessee, FY23 Adopted Budget Book (Fiscal Year 2022-23)",
+      "publisher": "City of Memphis, Tennessee (Division of Finance, Budget Office)",
+      "url": "https://memphistn.gov/wp-content/uploads/2025/01/FY23-Adopted-Budget-Book-FINAL-1.pdf",
+      "format": "pdf",
+      "sha256": "fdb337786de1a63d4bc16b7e9d38806e6b2df6b5620d8c05f2e37d6de5b843e5",
+      "bytes": 12898537,
+      "retrieved": "2026-12-14",
+      "pages": 416,
+      "sourceId": "budgets-4748000-fy2023-adopted"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2023-adopted",
+      "fiscalYear": 2023,
+      "stage": "adopted",
+      "stageLabel": "FY23 Adopted Budget Book",
+      "role": "budget_year",
+      "columnLabel": "FY23 Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "memphis-all-funds",
+          "basis": "All appropriated funds in the operating budget (General Fund, special revenue, debt service, enterprise, internal service and fiduciary funds), as the book's Budget Summary All Funds totals them: transfers between funds, internal service funds (fleet, health insurance) and the trust funds' benefit payments are counted in each fund that budgets them, and amounts budgeted as contributed to fund balance are included. The Capital Improvement Program's appropriations are outside it.",
+          "value": {
+            "amount": 1617331779,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 62,
+              "pageLabel": "printed page 62",
+              "table": "Budget Summary All Funds: Expenditures",
+              "row": "Total expenditures",
+              "column": "FY23 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "memphis-general-fund",
+          "basis": "General Fund expenditures, including its transfers out to other funds and the expense recovery (a negative line) the book nets against them.",
+          "value": {
+            "amount": 750104720,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 64,
+              "pageLabel": "printed page 64",
+              "table": "General Fund Summary: Expenditures",
+              "row": "Total expenditures**",
+              "column": "FY23 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "memphis-all-funds-revenue",
+          "basis": "Budgeted revenue estimate of all appropriated funds in the operating budget, as the book's Budget Summary All Funds totals it: transfers in from other funds, internal service charges, employee and employer contributions to the trust funds and budgeted bond proceeds are included; use of fund balance is not.",
+          "value": {
+            "amount": 1611716639,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 62,
+              "pageLabel": "printed page 62",
+              "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+              "row": "Total revenues",
+              "column": "FY23 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "memphis-general-fund-revenue",
+          "basis": "Budgeted revenue estimate of the General Fund, including transfers in from other funds (in-lieu-of-tax payments from MLGW and the Sewer fund among them).",
+          "value": {
+            "amount": 750183580,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 64,
+              "pageLabel": "printed page 64",
+              "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+              "row": "Total revenues*",
+              "column": "FY23 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-category",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "memphis-all-funds",
+          "precision": 1,
+          "title": "Budget Summary All Funds: Expenditures",
+          "total": {
+            "amount": 1617331779,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 62,
+              "pageLabel": "printed page 62",
+              "table": "Budget Summary All Funds: Expenditures",
+              "row": "Total expenditures",
+              "column": "FY23 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "personnel-services",
+              "name": "Personnel services",
+              "original": "Personnel services",
+              "amount": 635405405,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Personnel services",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "materials-and-supplies",
+              "name": "Materials and supplies",
+              "original": "Materials and supplies",
+              "amount": 302220957,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Materials and supplies",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital outlay",
+              "original": "Capital outlay",
+              "amount": 25317555,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Capital outlay",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "grants-and-subsidies",
+              "name": "Grants and subsidies",
+              "original": "Grants and subsidies",
+              "amount": 82953520,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Grants and subsidies",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "inventory",
+              "name": "Inventory",
+              "original": "Inventory",
+              "amount": 15855803,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Inventory",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "claims-incurred",
+              "name": "Claims incurred",
+              "original": "Claims incurred",
+              "amount": 98646000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Claims incurred",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "expense-recovery",
+              "name": "Expense recovery",
+              "original": "Expense recovery",
+              "amount": -21035300,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Expense recovery",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "investment-fees",
+              "name": "Investment fees",
+              "original": "Investment fees",
+              "amount": 153652,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Investment fees",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "pension-benefits",
+              "name": "Pension benefits",
+              "original": "Pension benefits",
+              "amount": 4000000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Pension benefits",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "federal-tax",
+              "name": "Federal tax",
+              "original": "Federal tax",
+              "amount": 44000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Federal tax",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "bond-issue-costs",
+              "name": "Bond issue costs",
+              "original": "Bond issue costs",
+              "amount": 780000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Bond issue costs",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "redemption-of-serial-bonds-and-notes",
+              "name": "Redemption of serial bonds and notes",
+              "original": "Redemption of serial bonds and notes",
+              "amount": 106868775,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Redemption of serial bonds and notes",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 83951142,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Interest",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "service-charges",
+              "name": "Service charges",
+              "original": "Service charges",
+              "amount": 26065872,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Service charges",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "transfers-out",
+              "name": "Transfers out",
+              "original": "Transfers out",
+              "amount": 88341158,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Transfers out",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "retirement-of-refunded-debt",
+              "name": "Retirement of refunded debt",
+              "original": "Retirement of refunded debt",
+              "amount": 150000000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Retirement of refunded debt",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "depreciation-on-own-funds",
+              "name": "Depreciation on own funds",
+              "original": "Depreciation on own funds",
+              "amount": 17763240,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budget Summary All Funds: Expenditures",
+                "row": "Depreciation on own funds",
+                "column": "FY23 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-category",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "memphis-general-fund",
+          "precision": 1,
+          "title": "General Fund Summary: Expenditures",
+          "total": {
+            "amount": 750104720,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 64,
+              "pageLabel": "printed page 64",
+              "table": "General Fund Summary: Expenditures",
+              "row": "Total expenditures**",
+              "column": "FY23 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "personnel-services",
+              "name": "Personnel services",
+              "original": "Personnel services",
+              "amount": 551289803,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "General Fund Summary: Expenditures",
+                "row": "Personnel services",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "materials-and-supplies",
+              "name": "Materials and supplies",
+              "original": "Materials and supplies",
+              "amount": 152849112,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "General Fund Summary: Expenditures",
+                "row": "Materials and supplies",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital outlay",
+              "original": "Capital outlay",
+              "amount": 1050414,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "General Fund Summary: Expenditures",
+                "row": "Capital outlay",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "grants-and-subsidies",
+              "name": "Grants and subsidies",
+              "original": "Grants and subsidies",
+              "amount": 63797555,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "General Fund Summary: Expenditures",
+                "row": "Grants and subsidies",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "inventory",
+              "name": "Inventory",
+              "original": "Inventory",
+              "amount": 313867,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "General Fund Summary: Expenditures",
+                "row": "Inventory",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "expense-recovery",
+              "name": "Expense recovery",
+              "original": "Expense recovery",
+              "amount": -21035300,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "General Fund Summary: Expenditures",
+                "row": "Expense recovery",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "investment-fees",
+              "name": "Investment fees",
+              "original": "Investment fees",
+              "amount": 149652,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "General Fund Summary: Expenditures",
+                "row": "Investment fees",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "service-charges",
+              "name": "Service charges",
+              "original": "Service charges",
+              "amount": 200600,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "General Fund Summary: Expenditures",
+                "row": "Service charges",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "transfers-out",
+              "name": "Transfers out",
+              "original": "Transfers out",
+              "amount": 1489017,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "General Fund Summary: Expenditures",
+                "row": "Transfers out",
+                "column": "FY23 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "memphis-all-funds-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+          "total": {
+            "amount": 1611716639,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 62,
+              "pageLabel": "printed page 62",
+              "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+              "row": "Total revenues",
+              "column": "FY23 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "local-taxes",
+              "name": "Local taxes",
+              "original": "Local taxes",
+              "amount": 718216839,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Local taxes",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "state-taxes",
+              "name": "State taxes",
+              "original": "State taxes",
+              "amount": 101795000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "State taxes",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and permits",
+              "original": "Licenses and permits",
+              "amount": 15900999,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Licenses and permits",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and forfeitures",
+              "original": "Fines and forfeitures",
+              "amount": 14710300,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Fines and forfeitures",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for services",
+              "original": "Charges for services",
+              "amount": 337932133,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Charges for services",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "use-of-money-and-property",
+              "name": "Use of money and property",
+              "original": "Use of money and property",
+              "amount": 1592600,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Use of money and property",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal grants",
+              "original": "Federal grants",
+              "amount": 14988196,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Federal grants",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental revenues",
+              "original": "Intergovernmental revenues",
+              "amount": 4296980,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Intergovernmental revenues",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "other-revenues",
+              "name": "Other revenues",
+              "original": "Other revenues",
+              "amount": 103161615,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Other revenues",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers in",
+              "original": "Transfers in",
+              "amount": 125319937,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Transfers in",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "employee-contributions",
+              "name": "Employee contributions",
+              "original": "Employee contributions",
+              "amount": 22509000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Employee contributions",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "employer-contributions",
+              "name": "Employer contributions",
+              "original": "Employer contributions",
+              "amount": 513040,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Employer contributions",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "gain-loss-on-investments",
+              "name": "Gain (loss) on investments",
+              "original": "Gain (loss) on investments",
+              "amount": 150780000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "Budgeted revenue estimate (Budget Summary All Funds: Revenue)",
+                "row": "Gain (loss) on investments",
+                "column": "FY23 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "memphis-general-fund-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+          "total": {
+            "amount": 750183580,
+            "receipt": {
+              "doc": "fy2023-adopted",
+              "page": 64,
+              "pageLabel": "printed page 64",
+              "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+              "row": "Total revenues*",
+              "column": "FY23 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "local-taxes",
+              "name": "Local taxes",
+              "original": "Local taxes",
+              "amount": 489645000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+                "row": "Local taxes",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "state-taxes",
+              "name": "State taxes",
+              "original": "State taxes",
+              "amount": 71685000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+                "row": "State taxes",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and permits",
+              "original": "Licenses and permits",
+              "amount": 14006000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+                "row": "Licenses and permits",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and forfeitures",
+              "original": "Fines and forfeitures",
+              "amount": 11588900,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+                "row": "Fines and forfeitures",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for services",
+              "original": "Charges for services",
+              "amount": 39145000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+                "row": "Charges for services",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "use-of-money-and-property",
+              "name": "Use of money and property",
+              "original": "Use of money and property",
+              "amount": 325000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+                "row": "Use of money and property",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal grants",
+              "original": "Federal grants",
+              "amount": 9500000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+                "row": "Federal grants",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental revenues",
+              "original": "Intergovernmental revenues",
+              "amount": 4296980,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+                "row": "Intergovernmental revenues",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "other-revenues",
+              "name": "Other revenues",
+              "original": "Other revenues",
+              "amount": 9398700,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+                "row": "Other revenues",
+                "column": "FY23 Adopted"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers in",
+              "original": "Transfers in",
+              "amount": 100593000,
+              "receipt": {
+                "doc": "fy2023-adopted",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "Budgeted revenue estimate (General Fund Summary: Revenue)",
+                "row": "Transfers in",
+                "column": "FY23 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from the FY23 Adopted Budget Book (City of Memphis, Tennessee, FY23 Adopted Budget Book (Fiscal Year 2022-23)); the stage is the book's edition.",
+        "Positions are left out of the FY 2023 adopted snapshot: on the Authorized Complement Summary (printed page 103) pdfplumber's second reading does not confirm several of the FY23 Adopted figures (City Council 28, Housing and Community Development 63, Information Technology 80, Healthcare Fund 11), so the table cannot be confirmed by both readings.",
+        "The FY23 Adopted Budget Book's summaries are by category, not by division. Its All Funds expenditures list \"Pension Expense\" with figures for FY21 to the FY22 forecast and a blank FY23 Adopted cell; the row is read as no FY 2023 amount (the column adds up to the printed total without it).",
+        "The FY23 book's General Fund totals leave out contributions to and from fund balance (its footnotes: \"Total revenues do not include contribution from fund balance\", \"Total expenditures do not include contribution to fund balance\")."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-adopted-spending-by-category",
+      "description": "fy2023-adopted: the 17 lines of \"Budget Summary All Funds: Expenditures\" add up to its stated total of 1,617,331,779 (within the book's rounding, 9)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-by-category",
+      "description": "fy2023-adopted: the total of \"Budget Summary All Funds: Expenditures\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-fund-by-category",
+      "description": "fy2023-adopted: the 9 lines of \"General Fund Summary: Expenditures\" add up to its stated total of 750,104,720 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-fund-by-category",
+      "description": "fy2023-adopted: the total of \"General Fund Summary: Expenditures\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-revenue-by-source",
+      "description": "fy2023-adopted: the 13 lines of \"Budgeted revenue estimate (Budget Summary All Funds: Revenue)\" add up to its stated total of 1,611,716,639 (within the book's rounding, 7)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-revenue-by-source",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (Budget Summary All Funds: Revenue)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-fund-revenue-by-source",
+      "description": "fy2023-adopted: the 10 lines of \"Budgeted revenue estimate (General Fund Summary: Revenue)\" add up to its stated total of 750,183,580 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-fund-revenue-by-source",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (General Fund Summary: Revenue)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-spending",
+      "description": "fy2023-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-revenue",
+      "description": "fy2023-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-adopted",
+      "description": "fy2023-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-adopted",
+      "description": "fy2023-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "72861a8c8f408a41bbabb1bf76cc8f1d162cc243b08c553e4b5f3e6f341cf092"
+    }
+  ],
+  "notes": [
+    "Memphis's operating budget is adopted by the City Council in one ordinance for every appropriated fund; the Capital Improvement Program is appropriated separately and is not included.",
+    "Revenue tables are the books' budgeted revenue estimates, recorded under the lead's ruling and labeled \"Budgeted revenue estimate (...)\"; they are not collections.",
+    "The FY 2023 proposed book is not posted (the site's \"FY21 Proposed Operating Budget\" entry links a file named FY2019, and none is listed for FY23); dates are not printed in the FY23 book's summaries."
+  ]
+}

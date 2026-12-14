@@ -1,0 +1,736 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4748000",
+  "placeName": "Memphis",
+  "cycle": "fy2022",
+  "cycleLabel": "FY 2021-22 (July 1, 2021 to June 30, 2022)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2022-proposed",
+      "title": "City of Memphis, Tennessee, FY2022 Proposed Operating Budget (Fiscal Year 2021-22)",
+      "publisher": "City of Memphis, Tennessee (Division of Finance, Budget Office)",
+      "url": "https://memphistn.gov/wp-content/uploads/2025/09/FY2022-Operating-Proposed-Budget-04212021-Final.pdf",
+      "format": "pdf",
+      "sha256": "01e9ff5fc3a2e59d9ab07025ce24f6408cb751fd7ab7ad2c1c9958e4c4c5cc94",
+      "bytes": 7899924,
+      "retrieved": "2026-12-14",
+      "pages": 206,
+      "sourceId": "budgets-4748000-fy2022-proposed"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2022-proposed",
+      "fiscalYear": 2022,
+      "stage": "proposed",
+      "stageLabel": "Mayor's FY2022 Proposed Operating Budget",
+      "role": "budget_year",
+      "columnLabel": "FY22 Proposed Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "memphis-general-fund-proposed",
+          "basis": "General Fund expenditures in the Mayor's proposed operating budget, including transfers out and net of expense recovery.",
+          "value": {
+            "amount": 715526709,
+            "receipt": {
+              "doc": "fy2022-proposed",
+              "page": 18,
+              "pageLabel": "PDF page 18",
+              "table": "Exhibit D, Expenditure By Division (General Fund)",
+              "row": "Total Expenditures",
+              "column": "FY22 Proposed Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "memphis-general-fund-revenue-proposed",
+          "basis": "Budgeted revenue estimate of the General Fund in the Mayor's proposed operating budget, including transfers in and any contribution from fund balance the exhibit lists.",
+          "value": {
+            "amount": 715878330,
+            "receipt": {
+              "doc": "fy2022-proposed",
+              "page": 7,
+              "pageLabel": "PDF page 7",
+              "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+              "row": "Total Revenues",
+              "column": "FY22 Proposed"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "general-fund-by-division",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "memphis-general-fund-proposed",
+          "precision": 1,
+          "title": "Exhibit D, Expenditure By Division (General Fund)",
+          "total": {
+            "amount": 715526709,
+            "receipt": {
+              "doc": "fy2022-proposed",
+              "page": 18,
+              "pageLabel": "PDF page 18",
+              "table": "Exhibit D, Expenditure By Division (General Fund)",
+              "row": "Total Expenditures",
+              "column": "FY22 Proposed Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "Division - City Attorney",
+              "amount": 14505331,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - City Attorney",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "legislative-council",
+              "name": "Legislative Council",
+              "original": "Division - Legislative Council",
+              "amount": 2682286,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Legislative Council",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "court-clerk",
+              "name": "Court Clerk",
+              "original": "Division - Court Clerk",
+              "amount": 7249725,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Court Clerk",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "judicial-city-courts",
+              "name": "Judicial City Courts",
+              "original": "Division - Judicial City Courts",
+              "amount": 809764,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Judicial City Courts",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-engineer",
+              "name": "City Engineer",
+              "original": "Division - City Engineer",
+              "amount": 9901092,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - City Engineer",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "executive",
+              "name": "Executive",
+              "original": "Division - Executive",
+              "amount": 21899914,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Executive",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "finance-and-administration",
+              "name": "Finance and Administration",
+              "original": "Division - Finance & Administration",
+              "amount": 13799732,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Finance & Administration",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "fire-services",
+              "name": "Fire Services",
+              "original": "Division - Fire Services",
+              "amount": 189191758,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Fire Services",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "Division - General Services",
+              "amount": 23833070,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - General Services",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "grants-and-subsidies",
+              "name": "Grants and Subsidies",
+              "original": "Division - Grants & Subsidies",
+              "amount": 38224404,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Grants & Subsidies",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "housing-and-community-development",
+              "name": "Housing and Community Development",
+              "original": "Division - Housing & Community Development",
+              "amount": 4832737,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Housing & Community Development",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Division - Human Resources",
+              "amount": 8530924,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Human Resources",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Division - Information Technology",
+              "amount": 23827760,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Information Technology",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "library-services",
+              "name": "Library Services",
+              "original": "Division - Library Services",
+              "amount": 22919401,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Library Services",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "parks-s150000",
+              "name": "Parks_S150000",
+              "original": "Division - Parks_S150000",
+              "amount": 38949776,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Parks_S150000",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "police-services",
+              "name": "Police Services",
+              "original": "Division - Police Services",
+              "amount": 275888266,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Police Services",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Division - Public Works",
+              "amount": 18331119,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Division - Public Works",
+                "column": "FY22 Proposed Budget"
+              }
+            },
+            {
+              "key": "unallocated",
+              "name": "Unallocated",
+              "original": "Unallocated",
+              "amount": 149652,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 18,
+                "pageLabel": "PDF page 18",
+                "table": "Exhibit D, Expenditure By Division (General Fund)",
+                "row": "Unallocated",
+                "column": "FY22 Proposed Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-category",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "memphis-general-fund-proposed",
+          "precision": 1,
+          "title": "Exhibit C, General Fund Expenditures by category",
+          "total": {
+            "amount": 715526709,
+            "receipt": {
+              "doc": "fy2022-proposed",
+              "page": 12,
+              "pageLabel": "PDF page 12",
+              "table": "Exhibit C, General Fund Expenditures by category",
+              "row": "Total expenditures",
+              "column": "FY22 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "personnel-services",
+              "name": "Personnel Services",
+              "original": "500 Personnel Services",
+              "amount": 529942872,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Exhibit C, General Fund Expenditures by category",
+                "row": "500 Personnel Services",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "materials-and-supplies",
+              "name": "Materials and Supplies",
+              "original": "505 Materials and Supplies",
+              "amount": 145426065,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Exhibit C, General Fund Expenditures by category",
+                "row": "505 Materials and Supplies",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital Outlay",
+              "original": "510 Capital Outlay",
+              "amount": 1050414,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Exhibit C, General Fund Expenditures by category",
+                "row": "510 Capital Outlay",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "grants-and-subsidies",
+              "name": "Grants and Subsidies",
+              "original": "515 Grants and Subsidies",
+              "amount": 52392055,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Exhibit C, General Fund Expenditures by category",
+                "row": "515 Grants and Subsidies",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "inventory",
+              "name": "Inventory",
+              "original": "520 Inventory",
+              "amount": 313867,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Exhibit C, General Fund Expenditures by category",
+                "row": "520 Inventory",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "expense-recovery",
+              "name": "Expense Recovery",
+              "original": "525 Expense Recovery",
+              "amount": -16035300,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Exhibit C, General Fund Expenditures by category",
+                "row": "525 Expense Recovery",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "investment-fees",
+              "name": "Investment Fees",
+              "original": "526 Investment Fees",
+              "amount": 149652,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Exhibit C, General Fund Expenditures by category",
+                "row": "526 Investment Fees",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "service-charges",
+              "name": "Service Charges",
+              "original": "550 Service Charges",
+              "amount": 200600,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Exhibit C, General Fund Expenditures by category",
+                "row": "550 Service Charges",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "transfers-out",
+              "name": "Transfers Out",
+              "original": "555 Transfers Out",
+              "amount": 2086484,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Exhibit C, General Fund Expenditures by category",
+                "row": "555 Transfers Out",
+                "column": "FY22 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "memphis-general-fund-revenue-proposed",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+          "total": {
+            "amount": 715878330,
+            "receipt": {
+              "doc": "fy2022-proposed",
+              "page": 7,
+              "pageLabel": "PDF page 7",
+              "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+              "row": "Total Revenues",
+              "column": "FY22 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "local-taxes",
+              "name": "Local Taxes",
+              "original": "430 Local Taxes",
+              "amount": 464995000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+                "row": "430 Local Taxes",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "state-taxes",
+              "name": "State Taxes",
+              "original": "435 State Taxes",
+              "amount": 67135000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+                "row": "435 State Taxes",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "440 Licenses and Permits",
+              "amount": 12952750,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+                "row": "440 Licenses and Permits",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "445 Fines and Forfeitures",
+              "amount": 11427200,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+                "row": "445 Fines and Forfeitures",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "450 Charges for Services",
+              "amount": 31451901,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+                "row": "450 Charges for Services",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "use-of-money-and-property",
+              "name": "Use of Money and Property",
+              "original": "455 Use of Money and Property",
+              "amount": 510000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+                "row": "455 Use of Money and Property",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "460 Federal Grants",
+              "amount": 23254623,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+                "row": "460 Federal Grants",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "state-grants",
+              "name": "State Grants",
+              "original": "465 State Grants",
+              "amount": 10000000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+                "row": "465 State Grants",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental Revenues",
+              "original": "470 Intergovernmental Revenues",
+              "amount": 4119982,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+                "row": "470 Intergovernmental Revenues",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "other-revenues",
+              "name": "Other Revenues",
+              "original": "475 Other Revenues",
+              "amount": 7127875,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+                "row": "475 Other Revenues",
+                "column": "FY22 Proposed"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "480 Transfers In",
+              "amount": 82904000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)",
+                "row": "480 Transfers In",
+                "column": "FY22 Proposed"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from the FY2022 Proposed Operating Budget (City of Memphis, Tennessee, FY2022 Proposed Operating Budget (Fiscal Year 2021-22)); the stage is the book's edition. The proposed book prints the General Fund (and four other funds' summaries), not all funds, so this snapshot has General Fund figures only."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2022-proposed-general-fund-by-division",
+      "description": "fy2022-proposed: the 18 lines of \"Exhibit D, Expenditure By Division (General Fund)\" add up to its stated total of 715,526,709 (within the book's rounding, 9.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-general-fund-by-division",
+      "description": "fy2022-proposed: the total of \"Exhibit D, Expenditure By Division (General Fund)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-general-fund-by-category",
+      "description": "fy2022-proposed: the 9 lines of \"Exhibit C, General Fund Expenditures by category\" add up to its stated total of 715,526,709 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-general-fund-by-category",
+      "description": "fy2022-proposed: the total of \"Exhibit C, General Fund Expenditures by category\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-general-fund-revenue-by-source",
+      "description": "fy2022-proposed: the 11 lines of \"Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)\" add up to its stated total of 715,878,330 (within the book's rounding, 6)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-general-fund-revenue-by-source",
+      "description": "fy2022-proposed: the total of \"Budgeted revenue estimate (Exhibit A, General Fund Revenue Summary)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2022-proposed",
+      "description": "fy2022-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2022-proposed",
+      "description": "fy2022-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "c07f377fe2c35d8bf9e4d6793204e96b740e05a2978ea12849f19759ea38cb4b"
+    }
+  ],
+  "notes": [
+    "Memphis's operating budget is adopted by the City Council in one ordinance for every appropriated fund; the Capital Improvement Program is appropriated separately and is not included.",
+    "Revenue tables are the books' budgeted revenue estimates, recorded under the lead's ruling and labeled \"Budgeted revenue estimate (...)\"; they are not collections.",
+    "Only the Mayor's proposal is posted for FY 2022: the site's \"FY22 Adopted Budget Book\" entry (FY2022-Adopted-Operating-Budget-Book.pdf) is byte for byte the FY2022 Operating Proposed Budget, whose title page and exhibits say Proposed. No adopted snapshot is recorded."
+  ]
+}
