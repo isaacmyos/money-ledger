@@ -24,7 +24,9 @@
       "years": "unknown",
       "update_frequency": "annual",
       "notes": "city.milwaukee.gov and milwaukee.gov return 403 to the workspace, so the Budget Office pages could not be read. The open data portal only has Budget Office Visualizations (2014-2018 budget and personnel trends; dataset budget-office-visualizations) and ACFRs. Builders should use a browser for the Budget and Management Division pages.",
-      "dataset_ids": ["budget-office-visualizations"]
+      "dataset_ids": ["budget-office-visualizations"],
+      "blocked": true,
+      "blockedReason": "city.milwaukee.gov answers robots.txt with a Cloudflare challenge 403; data.milwaukee.gov pages answer a Cloudflare Turnstile 403 (checked 2026-12-14)."
     },
     "budget_proposed": {
       "exists": "unknown",
@@ -35,7 +37,9 @@
       "years": "",
       "update_frequency": "annual",
       "notes": "Blocked (403). Milwaukee's usual cycle is a mayoral proposal in late September, Common Council Finance and Personnel Committee hearings, and adoption in November, but this was not confirmed for the 2027 budget.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "city.milwaukee.gov answers robots.txt with a Cloudflare challenge 403; data.milwaukee.gov pages answer a Cloudflare Turnstile 403 (checked 2026-12-14)."
     },
     "payroll": {
       "exists": "yes",
