@@ -9,11 +9,13 @@
       "url": "https://stories.opengov.com/westvirginia/a3f1a82b-80a0-4ecf-8962-5bc43a9f7d6e/published/AiYMFCo5g",
       "format": "OpenGov Stories dashboard (State Auditor's WV Checkbook); 'Export Current View' download",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2014-15 through FY2026-27 (44.1 million rows)",
       "update_frequency": "daily to monthly (shows 'Updated On 11 Dec, 2026')",
       "notes": "Fields: fiscal year, vendor, department, posting amount, object, sub-object, fund. Some agencies keep books outside the state system. The OpenGov page returns the app shell (200), but the data loads through JS, so use a browser. The old wvcheckbook.gov and transparency.wv.gov hosts did not resolve from the workspace.",
-      "ids": []
+      "ids": [],
+      "blocked": true,
+      "blockedReason": "No file or documented API, only a browser-driven export (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

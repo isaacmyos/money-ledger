@@ -9,10 +9,12 @@
       "url": "https://www.admin.sc.gov/transparency/insidesc-data-dashboards/finance/sc-vendor-payments",
       "format": "embedded interactive dashboard",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2025-FY2027 (through Oct 2026)",
       "update_frequency": "monthly, on the 15th",
-      "notes": "Vendor amounts by agency and month, not individual transactions; no download or API."
+      "notes": "Vendor amounts by agency and month, not individual transactions; no download or API.",
+      "blocked": true,
+      "blockedReason": "Aggregated dashboard only; no file or API (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

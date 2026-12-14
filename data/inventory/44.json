@@ -9,10 +9,12 @@
       "url": "https://www.ri.gov/opengovernment/browse",
       "format": "web search with per-view CSV link",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2022-FY2025 (latest payments June 2025)",
       "update_frequency": "annual lag (about 530 days behind)",
-      "notes": "Covers only listed agencies (19 for FY2025); no bulk file or API."
+      "notes": "Covers only listed agencies (19 for FY2025); no bulk file or API.",
+      "blocked": true,
+      "blockedReason": "The source path is disallowed (it also covers only some agencies, through June 2025) (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

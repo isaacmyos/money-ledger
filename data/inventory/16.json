@@ -9,10 +9,12 @@
       "url": "https://idaho.opengov.com/transparency-reporting/idaho/2b17eed6-3282-4416-ab38-656795512745/9711ec09-4057-47c6-8ebc-1f27ee4261d3?savedViewId=79113c65-e697-4dd8-a78a-9e92aca0d6d8",
       "format": "OpenGov transparency report (JS app) with filtered CSV export",
       "machine_readable": null,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "July 2019 to present (FY2020-FY2027 to date)",
       "update_frequency": "regular (data updated 2026-12-10, latest transactions 2026-11-26)",
-      "notes": "Transparent Idaho (State Controller, https://transparent.idaho.gov/state) vendor payments and transactions; no bulk file or documented API found; OpenGov front-end may expose an internal JSON API that a browser session can discover."
+      "notes": "Transparent Idaho (State Controller, https://transparent.idaho.gov/state) vendor payments and transactions; no bulk file or documented API found; OpenGov front-end may expose an internal JSON API that a browser session can discover.",
+      "blocked": true,
+      "blockedReason": "No file or documented API, only a browser-driven export (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

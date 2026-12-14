@@ -9,10 +9,12 @@
       "url": "https://illinoiscomptroller.gov/financial-reports-data/find-a-report/payments",
       "format": "HTML search (Comptroller Vendor Payments)",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "last 3 fiscal years (FY2025-FY2027)",
       "update_frequency": "regular",
-      "notes": "Comptroller's payments search by payee; bulk or API not found (data.illinois.gov catalog search for vendor/salary returned no matching dataset). Related: Accounts Payable Statement and Warrant Inquiry; OpenBook searches contracts."
+      "notes": "Comptroller's payments search by payee; bulk or API not found (data.illinois.gov catalog search for vendor/salary returned no matching dataset). Related: Accounts Payable Statement and Warrant Inquiry; OpenBook searches contracts.",
+      "blocked": true,
+      "blockedReason": "The only route is a one-search-at-a-time lookup (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

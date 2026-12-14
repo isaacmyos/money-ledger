@@ -9,11 +9,13 @@
       "url": "https://transparency.arkansas.gov/expenditures.php",
       "format": "CSV or Excel download of full fiscal-year expenditures (button) plus HTML tabs by agency, classification, function, vendor",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2018-FY2027 in picker (homepage says history begins FY2016)",
       "update_frequency": "daily (agency details page stamped 12/11/2026)",
       "notes": "Page loads from workspace but download endpoint sits behind a bot check that blocked scripted download earlier, so the file was not opened; a browser is likely needed. Tabs: byagency, byagencydetails, byclassification, byfunction, byvendor, othertransactions.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "The export answered HTTP 202 with `x-amzn-waf-action: challenge` (an AWS WAF bot challenge through CloudFront) (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "partial",

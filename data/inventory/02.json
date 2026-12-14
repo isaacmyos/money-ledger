@@ -9,12 +9,14 @@
       "url": "https://checkbook.alaska.gov/#!/view-data",
       "format": "CSV download and Socrata API",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "Current fiscal year only (FY2027, Jul 2026 on; ~105,641 rows, latest transaction 2026-11-25)",
       "update_frequency": "monthly (dataset updated 2026-12-01)",
       "notes": "Fields: fy, period, transaction_date, dept, department_name, division, division_name, expense_category, expense_type, description, fund, fund_name, vendor_name, alias_dba, state, issue_date, check_number, payment_method, payment_status, transaction, invoice_number, invoice_date, amount, expense, expense_name, expense_description. Prior years are not in the dataset (only current FY); builders must snapshot each month. Vendor dataset 46bc-ekd3.",
       "dataset_ids": ["qdjq-crxc", "46bc-ekd3"],
-      "api": "https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json"
+      "api": "https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json",
+      "blocked": true,
+      "blockedReason": "The data host disallows every path for all agents (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

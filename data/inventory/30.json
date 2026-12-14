@@ -9,11 +9,13 @@
       "url": "https://tableau-ext.mt.gov/t/DOA/views/SABHRSCheckbookAccountsPayable/AccountsPayableDashboard",
       "format": "Tableau dashboard (embed) with CSV export of the filtered view; separate credit card checkbook https://tableau-ext.mt.gov/t/DOA/views/SABHRSCheckbookCreditCardPayments/CreditCardPaymentDashboard",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2013 onward (15 years per prior check)",
       "update_frequency": "unknown",
       "notes": "Searchable by fiscal year, agency, keyword and category. No bulk file or API; the Tableau host answers 200 (a JavaScript shell). Builders would script the Tableau export per agency and year in a browser.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "Tableau dashboard only; no file or documented API (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "partial",

@@ -9,11 +9,13 @@
       "url": "https://boe.magic.ms.gov/Transparency/AVXFJs06_thHjAH84iLYV7g",
       "format": "SAP BusinessObjects reports with export; legacy whole-year XLSX for FY2009-2014",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2009-FY2027; refreshed 2026-12-11",
       "update_frequency": "daily",
       "notes": "Statewide expenditures by agency, function, expense item and vendor. The front site www.transparency.ms.gov returns 403 (Cloudflare) from the workspace, so the download page https://www.transparency.ms.gov/expenditures/statewideExpendituresDownload.aspx was not read this pass; the boe.magic.ms.gov report host returned 200 (a redirecting viewer needing a browser).",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "Cloudflare bot block (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "partial",

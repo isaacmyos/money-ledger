@@ -9,11 +9,13 @@
       "url": "https://www.tn.gov/transparenttn/finances/checkbook.html",
       "format": "Embedded Tableau dashboard (no CSV, bulk file or API offered)",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2012-FY2027 (payments since Aug 2011); latest month seen Oct 2026",
       "update_frequency": "monthly",
       "notes": "Payments by fiscal year, month, agency, branch, expense type, vendor. Legally protected payments summarized by program. The wrapper page loads, but the data lives in the Tableau view, so a builder needs a browser to get at it.",
-      "ids": []
+      "ids": [],
+      "blocked": true,
+      "blockedReason": "Bot block on the first request; stopped there (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

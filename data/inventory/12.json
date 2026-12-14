@@ -9,10 +9,12 @@
       "url": "https://transparencyflorida.gov/Searches/SearchVendors.aspx?FY=27",
       "format": "HTML (ASP.NET) with per-search Excel export",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2008-09 to FY2026-27 (19 years)",
       "update_frequency": "nightly",
-      "notes": "Vendor to agency to line item to warrant drill-down; no bulk file or API found. Scraping needs ASP.NET viewstate posts; Download to Excel exports each search. Reports directory (/Reports/) returned 403 to the workspace."
+      "notes": "Vendor to agency to line item to warrant drill-down; no bulk file or API found. Scraping needs ASP.NET viewstate posts; Download to Excel exports each search. Reports directory (/Reports/) returned 403 to the workspace.",
+      "blocked": true,
+      "blockedReason": "The server refuses the workspace on every path, and there is no bulk route anyway (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

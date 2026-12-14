@@ -9,10 +9,12 @@
       "url": "https://transparency.ky.gov/search/Pages/spendingsearch.aspx#/spending",
       "format": "Angular search app on SharePoint; Export Records capped at 10,000 rows per search",
       "machine_readable": "partial",
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2019-FY2027",
       "update_frequency": "Daily (latest payment dates 12/09/2026)",
-      "notes": "Line-item payments by vendor, date, cabinet, department, amount; executive and judicial branches including universities. No bulk file or documented API. The page loads, but the data comes from a SharePoint-hosted backend (SearchCenterProxy at secure.kentucky.gov); a builder would have to slice by day/agency under the 10k cap or inspect network calls in a browser."
+      "notes": "Line-item payments by vendor, date, cabinet, department, amount; executive and judicial branches including universities. No bulk file or documented API. The page loads, but the data comes from a SharePoint-hosted backend (SearchCenterProxy at secure.kentucky.gov); a builder would have to slice by day/agency under the 10k cap or inspect network calls in a browser.",
+      "blocked": true,
+      "blockedReason": "No file or documented API; the capped per-search export is the only route (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

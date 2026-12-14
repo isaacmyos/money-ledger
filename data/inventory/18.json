@@ -9,7 +9,7 @@
       "url": "https://www.in.gov/itp/vendors",
       "format": "Interactive dashboard (PeopleSoft Financials); no bulk file",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2022-FY2027 YTD on dashboard (FAQ says back to 2011 on the Management Performance Hub, but no vendor file found there)",
       "update_frequency": "Monthly (dashboard stamp 12/8/2026)",
       "notes": "Aggregated vendor totals by agency and fiscal year; excludes distributions and grants to other governments. The data hub (CKAN) has NO vendor-payment or total-expenditure file, only revenue, assets, p-card/t-card, COVID spending, cash balances and local distributions. Builders likely need a browser to drive the dashboard.",
@@ -17,7 +17,9 @@
         "https://www.in.gov/itp/data-dictionary (field dictionary, also downloadable as spreadsheet)",
         "hub.mph.in.gov/dataset/purchase-and-travel-card-data (CSV pcard_and_tcard.csv)",
         "hub.mph.in.gov/dataset/covid-19-funds-expenditures (CSV itp_covid_expenditures.csv)"
-      ]
+      ],
+      "blocked": true,
+      "blockedReason": "No payment-level file exists; the dashboard is aggregated (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

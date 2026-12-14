@@ -9,11 +9,13 @@
       "url": "https://www.wyopen.gov/search",
       "format": "WyOpen web search (State Auditor); Download Results exports the current search as CSV",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "about five years rolling: 2021-12-13 to 2026-12-07",
       "update_frequency": "frequent (latest transaction 2026-12-07)",
       "notes": "Searchable by date, agency, category, vendor, location. Confidential payments excluded. The search page loads (200); the export works from the results page, but /search/results returned 404 for a bare request, so it needs a search first. No bulk file or API found.",
-      "ids": []
+      "ids": [],
+      "blocked": true,
+      "blockedReason": "The only route is a form post, one search at a time (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

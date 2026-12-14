@@ -9,11 +9,13 @@
       "url": "https://sigmai.michigan.gov/EI360TransparencyApp/jsp/searchPayments",
       "format": "SAP BusinessObjects reports (web viewer) with Bulk Download of Checkbook Information report; XLSX for FY2011-2017",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2011-FY2027; data through 2026-11-30",
       "update_frequency": "monthly",
       "notes": "Check-level rows (date, vendor, amount, department, category); payroll, pension, public assistance and protected payments excluded. Bulk page: https://sigmai.michigan.gov/EI360TransparencyApp/jsp/bulkCheckbookDownload embeds a BO OpenDocument report in an iframe that needs a browser session, so bulk files were not fetched from the workspace (page itself returns 200). Prior-year XLSX on State Payments page.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "The bulk report is an interactive BusinessObjects session, not a file or API (prior-year XLSX for FY2011 to FY2017 was not located on these pages) (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

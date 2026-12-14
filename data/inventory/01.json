@@ -9,11 +9,13 @@
       "url": "https://open.alabama.gov/spending_checkbook.aspx",
       "format": "HTML search with report/Excel export of each search result; no bulk file or API seen",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2017-FY2027 (11 years)",
       "update_frequency": "nightly Tue-Sat",
       "notes": "Searchable by category, payee and agency with drill-down. Builders would need to script the ASP.NET form or export per agency/year. Agency drill-down at https://open.alabama.gov/Checkbook/Agency.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "The only route is a form post, one search at a time (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

@@ -9,10 +9,12 @@
       "url": "https://checkbook.la.gov/vendorPayments.cfm",
       "format": "ColdFusion search pages (vendor search, drill to transactions); no export seen",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2016-FY2027 in progress",
       "update_frequency": "Roughly daily (last updated December 8, 2026)",
-      "notes": "Vendor search requires 3+ characters or an A-Z letter. Linked Data Analytics dashboard (expendituredashboard.doa.la.gov) returns 502 and openspend.la.gov (Fiscal & Staffing Dashboard) did not resolve from the workspace, so bulk access is unconfirmed. Scraping the alphabet index is possible but slow."
+      "notes": "Vendor search requires 3+ characters or an A-Z letter. Linked Data Analytics dashboard (expendituredashboard.doa.la.gov) returns 502 and openspend.la.gov (Fiscal & Staffing Dashboard) did not resolve from the workspace, so bulk access is unconfirmed. Scraping the alphabet index is possible but slow.",
+      "blocked": true,
+      "blockedReason": "The download is a form post (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",

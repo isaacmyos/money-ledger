@@ -9,10 +9,12 @@
       "url": "https://pennwatch.pa.gov/Spending/Payments",
       "format": "web search; PDF download of results only",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2013-14 to FY2026-27",
       "update_frequency": "monthly (through Nov 2026)",
-      "notes": "Individual payments searchable by payee, agency, amount; no CSV or API. Treasury OpenBookPA also on-screen only. Scraping would require a browser-driven approach."
+      "notes": "Individual payments searchable by payee, agency, amount; no CSV or API. Treasury OpenBookPA also on-screen only. Scraping would require a browser-driven approach.",
+      "blocked": true,
+      "blockedReason": "No file or API; one search at a time (triage, December 14, 2026; docs/agents/checkbook-triage-states.md)"
     },
     "budget_enacted": {
       "exists": "yes",
