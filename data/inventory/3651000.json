@@ -13,7 +13,9 @@
       "years": "not verified (site returned 403)",
       "update_frequency": "unknown",
       "notes": "checkbooknyc.com returns 403 to the workspace, so fields and the export or API options are unverified. Builders should check it in a browser. Spending by agency, payee, expense category and contract is expected. Meanwhile the budget, payroll and contract datasets on the Socrata portal are fully reachable.",
-      "dataset_ids": ["mxwn-eh3b"]
+      "dataset_ids": ["mxwn-eh3b"],
+      "blocked": true,
+      "blockedReason": "www.checkbooknyc.com answers even robots.txt with an Imperva/Incapsula 403; NYC Open Data has no citywide payments-with-payees dataset (checked 2026-12-14)."
     },
     "budget_enacted": {
       "exists": "yes",
