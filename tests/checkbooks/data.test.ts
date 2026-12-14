@@ -49,15 +49,29 @@ function testFileFor(f: CheckbookFile): string {
   throw new Error(`No checkbooks-<code> sources file holds ${id} (place ${f.placeId})`);
 }
 
+type PlaceRecords = {
+  records: { scope: string; fiscalYear: number; spending: { total: { kind: string } } }[];
+};
+const readPlace = (f: CheckbookFile) =>
+  JSON.parse(
+    readFileSync(join(ROOT, "data", "places", `${f.placeId}.json`), "utf8"),
+  ) as PlaceRecords;
+
+// The Census government a checkbook is compared with: its city's or its state's, or state and
+// local combined where Census records no state government at all (the District of Columbia).
+function censusScope(f: CheckbookFile): string {
+  if (isCity(f)) return "city_government";
+  const state = readPlace(f).records.filter((r) => r.scope === "state_government");
+  return state.length > 0 && state.every((r) => r.spending.total.kind === "not_applicable")
+    ? "state_and_local"
+    : "state_government";
+}
+
 // Every complete year of the file that Census covers (data/places/<id>.json) is compared, and at
 // least one is required. Census city data ends earlier than states', and a source may start late.
 function censusYears(f: CheckbookFile): Set<number> {
-  const place = JSON.parse(
-    readFileSync(join(ROOT, "data", "places", `${f.placeId}.json`), "utf8"),
-  ) as {
-    records: { scope: string; fiscalYear: number; spending: { total: { kind: string } } }[];
-  };
-  const scope = isCity(f) ? "city_government" : "state_government";
+  const place = readPlace(f);
+  const scope = censusScope(f);
   return new Set(
     place.records
       .filter((r) => r.scope === scope && r.spending.total.kind === "value")
@@ -170,6 +184,13 @@ describe("checkbook files", () => {
           return;
         }
         expect(census.map((c) => c.fiscalYear).sort()).toEqual(overlap.sort());
+        if (censusScope(file) === "state_and_local") {
+          // Not the state government figure the other states compare with: every check and the
+          // band's justification must say what it is compared with.
+          const label = /state and local government/i;
+          for (const c of census) expect(c.note, `FY${c.fiscalYear} note`).toMatch(label);
+          expect(file.coverage.censusRatioBand.justification).toMatch(label);
+        }
         for (const c of census) {
           expect(c.status).toBe("explained");
           expect(c.ratio, `FY${c.fiscalYear} ratio`).not.toBeNull();

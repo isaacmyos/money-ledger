@@ -28,7 +28,7 @@
     "censusRatioBand": {
       "min": 0.45,
       "max": 0.85,
-      "justification": "Census publishes the District's finances only as state and local government combined (data/places/11.json has no state government record), so the shared Census check finds no year to compare and this file records no census_ratio checks. Against Census state-and-local general expenditure the checkbook's ratios are FY2017 0.59, FY2018 0.62, FY2019 0.61, FY2020 0.63, FY2021 0.63, FY2022 0.62, inside this band: the table holds what District agencies paid to vendors and other payees through the District's financial system: Medicaid, per-pupil payments to public charter schools, the WMATA subsidy, pension contributions, construction and contracts. It leaves out District payroll, debt service on the District's bonds (no debt service agency appears in the table) and the spending of independent bodies with their own books (the University of the District of Columbia, DC Water, the Housing Authority), so it sits well below both comparators. ACFR ratios: FY2017 0.60, FY2018 0.63, FY2019 0.62, FY2020 0.63, FY2021 0.64, FY2022 0.61. This is the band set in pipeline/checkbooks/dc/run.ts."
+      "justification": "Against Census state and local government general expenditure, not state government: Census publishes the District's finances only as state and local government combined (data/places/11.json has no state government record), so the census_ratio checks compare with that record and their notes say so. The checkbook's ratios are FY2017 0.59, FY2018 0.62, FY2019 0.61, FY2020 0.63, FY2021 0.63, FY2022 0.62, inside this band: the table holds what District agencies paid to vendors and other payees through the District's financial system: Medicaid, per-pupil payments to public charter schools, the WMATA subsidy, pension contributions, construction and contracts. It leaves out District payroll, debt service on the District's bonds (no debt service agency appears in the table) and the spending of independent bodies with their own books (the University of the District of Columbia, DC Water, the Housing Authority), so it sits well below both comparators. ACFR ratios: FY2017 0.60, FY2018 0.63, FY2019 0.62, FY2020 0.63, FY2021 0.64, FY2022 0.61. This is the band set in pipeline/checkbooks/dc/run.ts."
     }
   },
   "years": [
@@ -2871,11 +2871,11 @@
         ],
         "individuals": {
           "label": "Payments to individuals (names not shown)",
-          "amount": 294307281,
-          "payees": 7871
+          "amount": 139300455,
+          "payees": 7838
         },
         "notItemized": { "amount": 0, "labels": [] },
-        "other": 3169999700,
+        "other": 3325006526,
         "total": 7974407057
       },
       "monthly": {
@@ -5747,11 +5747,11 @@
         ],
         "individuals": {
           "label": "Payments to individuals (names not shown)",
-          "amount": 346825768,
-          "payees": 7330
+          "amount": 154724834,
+          "payees": 7302
         },
         "notItemized": { "amount": 0, "labels": [] },
-        "other": 3497276423,
+        "other": 3689377357,
         "total": 8899914383
       },
       "monthly": {
@@ -8651,11 +8651,11 @@
         ],
         "individuals": {
           "label": "Payments to individuals (names not shown)",
-          "amount": 353612027,
-          "payees": 7820
+          "amount": 157651978,
+          "payees": 7789
         },
         "notItemized": { "amount": 0, "labels": [] },
-        "other": 3492137238,
+        "other": 3688097287,
         "total": 8993963329
       },
       "monthly": {
@@ -11565,11 +11565,11 @@
         ],
         "individuals": {
           "label": "Payments to individuals (names not shown)",
-          "amount": 394772725,
-          "payees": 5909
+          "amount": 181794754,
+          "payees": 5878
         },
         "notItemized": { "amount": 0, "labels": [] },
-        "other": 3918391583,
+        "other": 4131369554,
         "total": 10105535821
       },
       "monthly": {
@@ -14452,11 +14452,11 @@
         ],
         "individuals": {
           "label": "Payments to individuals (names not shown)",
-          "amount": 406658655,
-          "payees": 12749
+          "amount": 179578195,
+          "payees": 12717
         },
         "notItemized": { "amount": 0, "labels": [] },
-        "other": 4166747508,
+        "other": 4393827968,
         "total": 11009417985
       },
       "monthly": {
@@ -17005,7 +17005,7 @@
               "WHITMAN-WALKER CLINIC INC."
             ],
             "kind": "organization",
-            "amount": 39276352
+            "amount": 39276351
           },
           {
             "rank": 39,
@@ -17444,11 +17444,11 @@
         ],
         "individuals": {
           "label": "Payments to individuals (names not shown)",
-          "amount": 595345529,
-          "payees": 14093
+          "amount": 309814200,
+          "payees": 14060
         },
         "notItemized": { "amount": 0, "labels": [] },
-        "other": 4548949729,
+        "other": 4834481059,
         "total": 11978760422
       },
       "monthly": {
@@ -17515,135 +17515,165 @@
         "byReason": [
           {
             "reason": "person_like_name",
-            "payees": 7871,
-            "amount": 294307281,
+            "payees": 7838,
+            "amount": 139300455,
             "rules": {
               "comma_joined_name": 1,
-              "credential_or_suffix": 230,
+              "credential_or_suffix": 193,
               "dba_person": 24,
               "estate_of_person": 2,
               "given_name": 7316,
               "honorific": 24,
               "initial": 231,
-              "practice_of_person": 43
+              "practice_of_person": 47
             }
+          },
+          {
+            "reason": "unverified_name_held",
+            "payees": 3,
+            "amount": 129798656,
+            "rules": { "place_abbreviation": 3 }
           }
         ],
-        "namesDigest": "695848e8f64f83c2a834dbe20d13668762eccda0d8055566f98a8e2b8f543830"
+        "namesDigest": "d5a92bd0008526f0e00516faa52a9a31362643a28a18c5d75abacb77c57311a6"
       },
       {
         "fiscalYear": 2018,
         "byReason": [
           {
             "reason": "person_like_name",
-            "payees": 7330,
-            "amount": 346825768,
+            "payees": 7302,
+            "amount": 154724834,
             "rules": {
               "comma_joined_name": 1,
-              "credential_or_suffix": 290,
+              "credential_or_suffix": 258,
               "dba_person": 18,
               "estate_of_person": 1,
               "given_name": 6721,
               "honorific": 21,
               "initial": 231,
-              "practice_of_person": 47
+              "practice_of_person": 51
             }
+          },
+          {
+            "reason": "unverified_name_held",
+            "payees": 2,
+            "amount": 150566423,
+            "rules": { "place_abbreviation": 2 }
           }
         ],
-        "namesDigest": "3da7fa8523c855ef9f1aeccb9aebb11b2e278d19afbfb5f028b509ea06fc94a2"
+        "namesDigest": "4b94b530171d1becb09fab43a7edc07a56e200215d99e4464fe892dfaaf57549"
       },
       {
         "fiscalYear": 2019,
         "byReason": [
           {
             "reason": "person_like_name",
-            "payees": 7820,
-            "amount": 353612027,
+            "payees": 7789,
+            "amount": 157651978,
             "rules": {
-              "credential_or_suffix": 333,
+              "credential_or_suffix": 299,
               "dba_person": 21,
               "estate_of_person": 1,
               "given_name": 7120,
               "honorific": 23,
               "initial": 265,
-              "practice_of_person": 57
+              "practice_of_person": 60
             }
+          },
+          {
+            "reason": "unverified_name_held",
+            "payees": 2,
+            "amount": 168015382,
+            "rules": { "place_abbreviation": 2 }
           }
         ],
-        "namesDigest": "efb20a69f0e1c5092afdcc62359a9b2cff675c1c3445e01569056d6d3b9aae77"
+        "namesDigest": "865890c14dd1e01ca1210b4db0c8afe9a794a09376d23cc74f0518709da3b59c"
       },
       {
         "fiscalYear": 2020,
         "byReason": [
           {
             "reason": "person_like_name",
-            "payees": 5909,
-            "amount": 394772725,
+            "payees": 5878,
+            "amount": 181794754,
             "rules": {
               "comma_joined_name": 1,
-              "credential_or_suffix": 221,
+              "credential_or_suffix": 188,
               "dba_person": 15,
               "estate_of_person": 1,
               "given_name": 5379,
               "honorific": 21,
               "initial": 216,
-              "practice_of_person": 55
+              "practice_of_person": 57
             }
+          },
+          {
+            "reason": "unverified_name_held",
+            "payees": 2,
+            "amount": 188320937,
+            "rules": { "place_abbreviation": 2 }
           }
         ],
-        "namesDigest": "0a3d170b66c8af129634d8357497da5be862f5d16249c312da10a57789cb7405"
+        "namesDigest": "e2754f5c4cc39ca639430830234f8988ba88637cbb84dfebb8883b2c95610cac"
       },
       {
         "fiscalYear": 2021,
         "byReason": [
           {
             "reason": "person_like_name",
-            "payees": 12748,
-            "amount": 406654013,
+            "payees": 12716,
+            "amount": 179573552,
             "rules": {
               "comma_joined_name": 7,
-              "credential_or_suffix": 256,
+              "credential_or_suffix": 220,
               "dba_person": 18,
               "estate_of_person": 1,
               "given_name": 12150,
               "honorific": 17,
               "initial": 252,
               "personal_trust": 3,
-              "practice_of_person": 43,
+              "practice_of_person": 47,
               "trustee_of_person": 1
             }
           },
-          { "reason": "state_redacted", "payees": 1, "amount": 4642 }
+          { "reason": "state_redacted", "payees": 1, "amount": 4642 },
+          {
+            "reason": "unverified_name_held",
+            "payees": 2,
+            "amount": 202643947,
+            "rules": { "place_abbreviation": 2 }
+          }
         ],
-        "namesDigest": "ccb117e3669ad5847f96869e9d44145441349c40f055dd031ea43fbd8564a362"
+        "namesDigest": "d914f9657d8d9869efea9e2253a8f3754e5f88e6f18cd23c5ec026720cd633ee"
       },
       {
         "fiscalYear": 2022,
         "byReason": [
           {
             "reason": "person_like_name",
-            "payees": 14093,
-            "amount": 595345530,
+            "payees": 14060,
+            "amount": 309814200,
             "rules": {
               "comma_joined_name": 1,
-              "credential_or_suffix": 234,
+              "credential_or_suffix": 196,
               "dba_person": 20,
               "estate_of_person": 2,
               "given_name": 13553,
               "honorific": 12,
               "initial": 228,
               "personal_trust": 3,
-              "practice_of_person": 40
+              "practice_of_person": 45
             }
           },
           {
             "reason": "unverified_name_held",
-            "payees": 1,
-            "amount": 21740143,
-            "rules": { "no_signal": 1 }
+            "payees": 3,
+            "amount": 285365300,
+            "rules": { "no_signal": 1, "place_abbreviation": 2 }
           }
         ],
-        "namesDigest": "1ddfa8e33bd30fd66a3023a62183d71cb970c9d20dc1cd384119cdf30e23ae37"
+        "namesDigest": "805573f2564048a217e010981ecd0f9cd0ca2140f049577685a422027b0454ef"
       }
     ]
   },
@@ -18007,6 +18037,66 @@
       "status": "explained",
       "note": "Ratio 0.61, within the expected range 0.45–0.85. Expected gap: the ACFR's governmental funds expenditures (modified accrual basis) count payroll, debt service and capital outlay paid from bond proceeds, while the table holds what District agencies paid to vendors and other payees through the District's financial system: Medicaid, per-pupil payments to public charter schools, the WMATA subsidy, pension contributions, construction and contracts. It leaves out District payroll, debt service on the District's bonds (no debt service agency appears in the table) and the spending of independent bodies with their own books (the University of the District of Columbia, DC Water, the Housing Authority), so it sits well below both comparators. The table, in turn, holds payments from enterprise and other funds that are not governmental funds.",
       "sourceId": "dc-ocfo-acfr-fy2025"
+    },
+    {
+      "check": "census_ratio",
+      "fiscalYear": 2017,
+      "ours": 7974407057,
+      "theirs": 13531971000,
+      "ratio": 0.5893,
+      "status": "explained",
+      "note": "Ratio 0.59, within the expected range 0.45–0.85. Compared with Census state and local government general expenditure, not state government: Census publishes the District's finances only as state and local government combined (it has no state government record for the District). Expected gap: the table holds what District agencies paid to vendors and other payees through the District's financial system: Medicaid, per-pupil payments to public charter schools, the WMATA subsidy, pension contributions, construction and contracts. It leaves out District payroll, debt service on the District's bonds (no debt service agency appears in the table) and the spending of independent bodies with their own books (the University of the District of Columbia, DC Water, the Housing Authority), so it sits well below both comparators.",
+      "sourceId": "census-aslgf-table1-2017"
+    },
+    {
+      "check": "census_ratio",
+      "fiscalYear": 2018,
+      "ours": 8899914383,
+      "theirs": 14324343000,
+      "ratio": 0.6213,
+      "status": "explained",
+      "note": "Ratio 0.62, within the expected range 0.45–0.85. Compared with Census state and local government general expenditure, not state government: Census publishes the District's finances only as state and local government combined (it has no state government record for the District). Expected gap: the table holds what District agencies paid to vendors and other payees through the District's financial system: Medicaid, per-pupil payments to public charter schools, the WMATA subsidy, pension contributions, construction and contracts. It leaves out District payroll, debt service on the District's bonds (no debt service agency appears in the table) and the spending of independent bodies with their own books (the University of the District of Columbia, DC Water, the Housing Authority), so it sits well below both comparators.",
+      "sourceId": "census-aslgf-table1-2018"
+    },
+    {
+      "check": "census_ratio",
+      "fiscalYear": 2019,
+      "ours": 8993963329,
+      "theirs": 14732503000,
+      "ratio": 0.6105,
+      "status": "explained",
+      "note": "Ratio 0.61, within the expected range 0.45–0.85. Compared with Census state and local government general expenditure, not state government: Census publishes the District's finances only as state and local government combined (it has no state government record for the District). Expected gap: the table holds what District agencies paid to vendors and other payees through the District's financial system: Medicaid, per-pupil payments to public charter schools, the WMATA subsidy, pension contributions, construction and contracts. It leaves out District payroll, debt service on the District's bonds (no debt service agency appears in the table) and the spending of independent bodies with their own books (the University of the District of Columbia, DC Water, the Housing Authority), so it sits well below both comparators.",
+      "sourceId": "census-aslgf-table1-2019"
+    },
+    {
+      "check": "census_ratio",
+      "fiscalYear": 2020,
+      "ours": 10105535821,
+      "theirs": 15941437000,
+      "ratio": 0.6339,
+      "status": "explained",
+      "note": "Ratio 0.63, within the expected range 0.45–0.85. Compared with Census state and local government general expenditure, not state government: Census publishes the District's finances only as state and local government combined (it has no state government record for the District). Expected gap: the table holds what District agencies paid to vendors and other payees through the District's financial system: Medicaid, per-pupil payments to public charter schools, the WMATA subsidy, pension contributions, construction and contracts. It leaves out District payroll, debt service on the District's bonds (no debt service agency appears in the table) and the spending of independent bodies with their own books (the University of the District of Columbia, DC Water, the Housing Authority), so it sits well below both comparators.",
+      "sourceId": "census-aslgf-table1-2020"
+    },
+    {
+      "check": "census_ratio",
+      "fiscalYear": 2021,
+      "ours": 11009417985,
+      "theirs": 17397994000,
+      "ratio": 0.6328,
+      "status": "explained",
+      "note": "Ratio 0.63, within the expected range 0.45–0.85. Compared with Census state and local government general expenditure, not state government: Census publishes the District's finances only as state and local government combined (it has no state government record for the District). Expected gap: the table holds what District agencies paid to vendors and other payees through the District's financial system: Medicaid, per-pupil payments to public charter schools, the WMATA subsidy, pension contributions, construction and contracts. It leaves out District payroll, debt service on the District's bonds (no debt service agency appears in the table) and the spending of independent bodies with their own books (the University of the District of Columbia, DC Water, the Housing Authority), so it sits well below both comparators.",
+      "sourceId": "census-aslgf-table1-2021"
+    },
+    {
+      "check": "census_ratio",
+      "fiscalYear": 2022,
+      "ours": 11978760422,
+      "theirs": 19296931000,
+      "ratio": 0.6208,
+      "status": "explained",
+      "note": "Ratio 0.62, within the expected range 0.45–0.85. Compared with Census state and local government general expenditure, not state government: Census publishes the District's finances only as state and local government combined (it has no state government record for the District). Expected gap: the table holds what District agencies paid to vendors and other payees through the District's financial system: Medicaid, per-pupil payments to public charter schools, the WMATA subsidy, pension contributions, construction and contracts. It leaves out District payroll, debt service on the District's bonds (no debt service agency appears in the table) and the spending of independent bodies with their own books (the University of the District of Columbia, DC Water, the Housing Authority), so it sits well below both comparators.",
+      "sourceId": "census-aslgf-gs00localfin-2022"
     }
   ],
   "notes": [
@@ -18015,8 +18105,8 @@
     "The table has no object or account code, so categories are mapped by the paying agency, the transaction code and the payee (pipeline/checkbooks/dc/categories.ts). Payments against purchase orders by the Department of General Services and the District Department of Transportation are counted as construction (most are building, school and road construction), and other agencies' purchase-order payments as contracts, since the table cannot tell supplies from services.",
     "Agency names are the publisher's, added from each line's budget code; the item's description says agencies sharing a budget code were left blank. Codes with no name in any line are shown as 'Budget code <code>'.",
     "Transfers between District accounts here are payments to District instrumentalities that spend the money again (the Not-for-Profit Hospital Corporation, Events DC, the DC Health Benefit Exchange Authority, the DC Green Bank).",
-    "The table records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals. Among them are poll workers paid by the Board of Elections, people paid settlements, and candidates' committees named for the candidate; the detector errs toward privacy, so some organizations are counted among individuals too. The largest share are names holding 'DC', which the detector reads as a chiropractor's credential: 'KIPP DC' (a public charter school network, $935.7 million over FY2017-FY2022) and about 100 other payees with DC in their names, $1.3 billion in all. Charter schools written with 'PCS' are read with the abbreviation written out ('PUBLIC CHARTER SCHOOL'), so they are named.",
-    "Census publishes the District's finances only as state and local government combined, so no census_ratio check is recorded (the shared check compares state government figures); the ratios to Census state-and-local general expenditure are in the coverage band's justification. The ACFR check compares each year with governmental funds expenditures in the FY2025 ACFR.",
+    "The table records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals. Among them are poll workers paid by the Board of Elections, people paid settlements, and candidates' committees named for the candidate; the detector errs toward privacy, so some organizations are counted among individuals too. 'DC' in a name is read as the District, not a chiropractor's credential, unless the name also holds a given name ('ROBERT FOR DC' stays among individuals): 'KIPP DC' (a public charter school network, $935.7 million over FY2017-FY2022), 'ROCKETSHIP ED DC PUB CHARTER' and other payees named for the District are not counted as individuals, but their names carry no legal form or institution word, so the largest are held back unnamed until reviewed. Charter schools written with 'PCS' are read with the abbreviation written out ('PUBLIC CHARTER SCHOOL'), so they are named.",
+    "Census publishes the District's finances only as state and local government combined, so the Census checks (census_ratio) compare each year with Census state and local government general expenditure, not state government spending as for the states; each check's note says so. The ACFR check compares each year with governmental funds expenditures in the FY2025 ACFR.",
     "Amounts are dollars and cents, summed exactly: every year's lines and dollars equal the table's own count and sum."
   ]
 }

@@ -341,3 +341,42 @@ describe("a comma in a LAST,FIRST name is not a legal form's comma", () => {
     expect(classifyName(name).kind, name).toBe("organization"),
   );
 });
+
+describe("DC is the District of Columbia, not a credential, unless a given name is present (District of Columbia)", () => {
+  it.each([
+    "KIPP DC",
+    "DC WATER",
+    "FRIENDSHIP PUBLIC CHARTER SCHOOL DC",
+    "ROCKETSHIP ED DC PUB CHARTER",
+    "WASHINGTON DC ECONOMIC PARTNER",
+    "METHODIST HOME OF DC",
+    "BRINTON WOODS OF WASHINGTON DC",
+    "EDUCARE DC",
+    "METHODIST HOME OF WASHINGTON D.C.",
+  ])("%s is not read as a person", (name) => {
+    expect(classifyName(name).kind, name).not.toBe("person");
+    expect(isPersonLike(name), name).toBe(false);
+  });
+  it("names the District by its abbreviation alone only as unknown, never as an organization", () => {
+    expect(classifyName("KIPP DC")).toEqual({ kind: "unknown", rule: "place_abbreviation" });
+    expect(classifyName("METHODIST HOME OF WASHINGTON D.C.").rule).toBe("place_abbreviation");
+    expect(classifyName("DC WATER").kind).toBe("organization");
+    expect(classifyName("FRIENDSHIP PUBLIC CHARTER SCHOOL DC").kind).toBe("organization");
+  });
+  it.each([
+    "JOHN SMITH DC", // a chiropractor
+    "SMITH JOHN DC",
+    "SMITH JOHN D.C.",
+    "SMITH, JOHN D.C.",
+    "ROBERT FOR DC", // a committee named for a candidate
+    "WILL MERRIFIELD FOR DC",
+    "SMITH D.C.", // a surname and two initials
+    "D.C. SMITH",
+  ])("%s stays withheld as a possible person", (name) =>
+    expect(isPersonLike(name), name).toBe(true),
+  );
+  it("still reads other credentials after a name with no given name", () => {
+    expect(isPersonLike("SMITH MD")).toBe(true);
+    expect(isPersonLike("KIPP DO")).toBe(true);
+  });
+});

@@ -22,12 +22,11 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { validatePlaceFile } from "../../../schema/validate.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
+import { censusScopeFor, censusStateSpending } from "../lib/census.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
@@ -233,21 +232,6 @@ function buildYear(y: YearFiles, codeNames: ReadonlyMap<string, string>): Built 
   };
 }
 
-/** Census state-and-local general expenditure for the District (data/places/11.json). */
-export function censusStateAndLocal(): Map<number, { amount: number; sourceId: string }> {
-  const path = join(REPO_ROOT, "data", "places", `${DC.placeId}.json`);
-  const file = validatePlaceFile(JSON.parse(readFileSync(path, "utf8")), path);
-  const out = new Map<number, { amount: number; sourceId: string }>();
-  for (const r of file.records) {
-    if (r.scope !== "state_and_local" || r.spending.total.kind !== "value") continue;
-    out.set(r.fiscalYear, {
-      amount: r.spending.total.amount,
-      sourceId: r.receipts["spending.total"]?.sourceId ?? "",
-    });
-  }
-  return out;
-}
-
 const GAP =
   "the table holds what District agencies paid to vendors and other payees through the District's financial system: Medicaid, per-pupil payments to public charter schools, the WMATA subsidy, pension contributions, construction and contracts. It leaves out District payroll, debt service on the District's bonds (no debt service agency appears in the table) and the spending of independent bodies with their own books (the University of the District of Columbia, DC Water, the Housing Authority), so it sits well below both comparators.";
 
@@ -260,19 +244,16 @@ export const DC_ACFR_BAND: RatioBand = {
 
 const CENSUS_BAND = { min: 0.45, max: 0.85 } as const;
 
-/** Ratios to Census state-and-local general expenditure, for the notes and the band. */
-export function censusRatios(
-  years: readonly CheckbookYear[],
-): { fiscalYear: number; ratio: number }[] {
-  const census = censusStateAndLocal();
-  return years
-    .filter((y) => census.has(y.fiscalYear))
-    .map((y) => ({
-      fiscalYear: y.fiscalYear,
-      ratio: Math.round((y.total / census.get(y.fiscalYear)!.amount) * 10_000) / 10_000,
-    }));
-}
+/** Census reports the District only as state and local government combined, so its census_ratio
+ *  checks compare with that record (`censusScopeFor`), and their notes say so. */
+export const DC_CENSUS_BAND: RatioBand = {
+  low: CENSUS_BAND.min,
+  high: CENSUS_BAND.max,
+  maxDrift: 0.1,
+  explanation: `Compared with Census state and local government general expenditure, not state government: Census publishes the District's finances only as state and local government combined (it has no state government record for the District). Expected gap: ${GAP}`,
+};
 
+/** Ratios to Census state-and-local general expenditure, for the notes and the band. */
 function laterYearsNote(files: DcFiles): string {
   const rows = files.byYearAndCode.filter((r) => r.fiscalYear >= DC_LATER_YEARS.firstYear);
   const byYear = new Map<number, { all: number; po: number }>();
@@ -366,10 +347,21 @@ async function main(): Promise<void> {
     DC_ACFR_BAND,
   );
   reconciliation.push(...acfr);
-  const census = censusRatios(years);
+  const censusScope = censusScopeFor(REPO_ROOT, DC.placeId);
+  if (censusScope !== "state_and_local")
+    throw new Error(
+      `data/places/${DC.placeId}.json: expected only a state-and-local Census record`,
+    );
+  const census = ratioChecks(
+    "census_ratio",
+    years,
+    censusStateSpending(REPO_ROOT, DC.placeId, censusScope),
+    DC_CENSUS_BAND,
+  );
   for (const c of census)
-    if (c.ratio < CENSUS_BAND.min || c.ratio > CENSUS_BAND.max)
+    if (c.status !== "explained")
       throw new Error(`FY${c.fiscalYear}: Census ratio ${c.ratio} outside the band`);
+  reconciliation.push(...census);
   const ratioText = (rs: { fiscalYear: number; ratio: number | null }[]) =>
     rs.map((r) => `FY${r.fiscalYear} ${r.ratio!.toFixed(2)}`).join(", ");
   const counts = years.map((y) => y.byAgency.length);
@@ -409,7 +401,7 @@ async function main(): Promise<void> {
       censusRatioBand: {
         min: CENSUS_BAND.min,
         max: CENSUS_BAND.max,
-        justification: `Census publishes the District's finances only as state and local government combined (data/places/11.json has no state government record), so the shared Census check finds no year to compare and this file records no census_ratio checks. Against Census state-and-local general expenditure the checkbook's ratios are ${ratioText(census)}, inside this band: ${GAP} ACFR ratios: ${ratioText(acfr)}. This is the band set in pipeline/checkbooks/dc/run.ts.`,
+        justification: `Against Census state and local government general expenditure, not state government: Census publishes the District's finances only as state and local government combined (data/places/11.json has no state government record), so the census_ratio checks compare with that record and their notes say so. The checkbook's ratios are ${ratioText(census)}, inside this band: ${GAP} ACFR ratios: ${ratioText(acfr)}. This is the band set in pipeline/checkbooks/dc/run.ts.`,
       },
     },
     years,
@@ -421,8 +413,8 @@ async function main(): Promise<void> {
       "The table has no object or account code, so categories are mapped by the paying agency, the transaction code and the payee (pipeline/checkbooks/dc/categories.ts). Payments against purchase orders by the Department of General Services and the District Department of Transportation are counted as construction (most are building, school and road construction), and other agencies' purchase-order payments as contracts, since the table cannot tell supplies from services.",
       "Agency names are the publisher's, added from each line's budget code; the item's description says agencies sharing a budget code were left blank. Codes with no name in any line are shown as 'Budget code <code>'.",
       "Transfers between District accounts here are payments to District instrumentalities that spend the money again (the Not-for-Profit Hospital Corporation, Events DC, the DC Health Benefit Exchange Authority, the DC Green Bank).",
-      "The table records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals. Among them are poll workers paid by the Board of Elections, people paid settlements, and candidates' committees named for the candidate; the detector errs toward privacy, so some organizations are counted among individuals too. The largest share are names holding 'DC', which the detector reads as a chiropractor's credential: 'KIPP DC' (a public charter school network, $935.7 million over FY2017-FY2022) and about 100 other payees with DC in their names, $1.3 billion in all. Charter schools written with 'PCS' are read with the abbreviation written out ('PUBLIC CHARTER SCHOOL'), so they are named.",
-      "Census publishes the District's finances only as state and local government combined, so no census_ratio check is recorded (the shared check compares state government figures); the ratios to Census state-and-local general expenditure are in the coverage band's justification. The ACFR check compares each year with governmental funds expenditures in the FY2025 ACFR.",
+      "The table records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals. Among them are poll workers paid by the Board of Elections, people paid settlements, and candidates' committees named for the candidate; the detector errs toward privacy, so some organizations are counted among individuals too. 'DC' in a name is read as the District, not a chiropractor's credential, unless the name also holds a given name ('ROBERT FOR DC' stays among individuals): 'KIPP DC' (a public charter school network, $935.7 million over FY2017-FY2022), 'ROCKETSHIP ED DC PUB CHARTER' and other payees named for the District are not counted as individuals, but their names carry no legal form or institution word, so the largest are held back unnamed until reviewed. Charter schools written with 'PCS' are read with the abbreviation written out ('PUBLIC CHARTER SCHOOL'), so they are named.",
+      "Census publishes the District's finances only as state and local government combined, so the Census checks (census_ratio) compare each year with Census state and local government general expenditure, not state government spending as for the states; each check's note says so. The ACFR check compares each year with governmental funds expenditures in the FY2025 ACFR.",
       "Amounts are dollars and cents, summed exactly: every year's lines and dollars equal the table's own count and sum.",
     ],
   };

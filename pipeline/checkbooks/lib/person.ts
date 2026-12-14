@@ -137,11 +137,42 @@ const LEGAL_FORMS = new Set(
 /** Professional-practice forms: a practice named after its practitioner is treated as a person. */
 const PRACTICE_FORMS = new Set(["PC", "PA", "PLLC", "PSC", "SC", "PS"]);
 
-/** Credentials written after a person's name. */
+/**
+ * Credentials written after a person's name. "DC" (Doctor of Chiropractic) is also the District of
+ * Columbia: see `isCredential`.
+ */
 const CREDENTIALS = new Set(
   `MD DDS DMD DO DC OD DPM ESQ PHD PSYD EDD LCSW LICSW LMFT LPC LPCC LADC RN LPN NP CNP APRN CPA JD
   MSW DVM PT OT SLP CCC RPH PHARMD LMHC`.split(/\s+/),
 );
+
+/**
+ * Is this word, after the first, a credential? "DC" is one only beside a given name ("JOHN SMITH
+ * DC", "SMITH JOHN D.C.": a chiropractor, or someone with those initials, stays withheld); in a name
+ * with no given name it is the District of Columbia ("KIPP DC", "WASHINGTON DC ECONOMIC PARTNER",
+ * "ROCKETSHIP ED DC PUB CHARTER"), as MN and CT are places. A name with an organization word or a
+ * legal form never reaches the credential rule.
+ */
+function isCredential(w: string, hasGiven: boolean): boolean {
+  return CREDENTIALS.has(w) && (w !== "DC" || hasGiven);
+}
+
+/**
+ * "SMITH JOHN D.C.", "METHODIST HOME OF WASHINGTON D.C.": "D.C." written with dots at the end of a
+ * name of two words or more before it is read as one word, DC, and so as the credential or the
+ * District (`isCredential`). Elsewhere its letters stay initials: "SMITH D.C." (a surname and two
+ * initials) and "D.C. SMITH" are still read as a person's name.
+ */
+function joinDottedDC(name: string, ws: string[]): string[] {
+  if (
+    ws.length >= 4 &&
+    ws.at(-2) === "D" &&
+    ws.at(-1) === "C" &&
+    /D\.\s*C\.?\s*$/i.test(name.trim())
+  )
+    return [...ws.slice(0, -2), "DC"];
+  return ws;
+}
 
 const GENERATION = new Set(["JR", "SR", "II", "III", "IV"]);
 const HONORIFICS = new Set(["MR", "MRS", "MS", "MISS", "DR", "REV", "HON"]);
@@ -367,7 +398,7 @@ function embedsPersonName(ws: string[]): boolean {
 /** Classify one payee name. */
 export function classifyName(name: string): NameVerdict {
   name = joinSpelledLegalForm(name);
-  const ws = words(name);
+  const ws = joinDottedDC(name, words(name));
   if (ws.length === 0) return { kind: "unknown", rule: "empty" };
   const text = ` ${ws.join(" ")} `;
 
@@ -408,11 +439,12 @@ export function classifyName(name: string): NameVerdict {
     return { kind: "person", rule: "comma_joined_name" };
   // A credential or generation suffix follows a person's name ("MARTIN MARK L DO", "SMITH JOHN JR").
   const hasOrgWord = ws.some((w) => ORG_WORDS.has(w));
+  const hasGiven = ws.some((w) => GIVEN.has(w));
   if (
     !hasLegalForm &&
     !hasOrgWord &&
     ws.length >= 2 &&
-    ws.slice(1).some((w) => CREDENTIALS.has(w) || GENERATION.has(w))
+    ws.slice(1).some((w) => isCredential(w, hasGiven) || GENERATION.has(w))
   )
     return { kind: "person", rule: "credential_or_suffix" };
   const stripped = ws.filter((w) => !PRACTICE_FORMS.has(w));
@@ -442,7 +474,7 @@ export function classifyName(name: string): NameVerdict {
   // "TRUST" is an organization word only when nothing in the name reads as a person ("JOHN SMITH
   // TRUST" stays withheld, above); a trust with no person signal is a fund or an institution.
   if (ws.includes("TRUST") && ws.length >= 2) return { kind: "organization", rule: "trust_word" };
-  if (ws.some((w) => PLACE_ABBREVIATIONS.has(w)) && ws.length >= 2)
+  if (ws.some((w) => PLACE_ABBREVIATIONS.has(w) || (w === "DC" && !hasGiven)) && ws.length >= 2)
     return { kind: "unknown", rule: "place_abbreviation" };
   return {
     kind: "unknown",

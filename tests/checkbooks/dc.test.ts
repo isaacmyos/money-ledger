@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { checkRules } from "../../pipeline/checkbooks/lib/category-map.ts";
+import { censusScopeFor, censusStateSpending } from "../../pipeline/checkbooks/lib/census.ts";
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
 import { DC_CATEGORY_RULES } from "../../pipeline/checkbooks/dc/categories.ts";
@@ -91,7 +92,7 @@ describe("District of Columbia", () => {
     }
   });
 
-  it("sits in its ACFR band every year, and in its Census band against state-and-local spending", () => {
+  it("sits in its ACFR band every year, and in its Census band against state-and-local spending, labeled so", () => {
     const acfr = dc.reconciliation.filter((r) => r.check === "state_ledger_ratio");
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS);
     for (const r of acfr) {
@@ -100,9 +101,8 @@ describe("District of Columbia", () => {
       expect(r.ratio!).toBeGreaterThan(0.55);
       expect(r.ratio!).toBeLessThan(0.7);
     }
-    // Census publishes the District only as state and local combined: no census_ratio checks,
-    // and the band's justification gives the ratios, recomputed here from the place file.
-    expect(dc.reconciliation.some((r) => r.check === "census_ratio")).toBe(false);
+    // Census publishes the District only as state and local combined: the shared check compares
+    // with that record (census.ts), and every check's note says so; recomputed from the place file.
     const place = read(join(ROOT, "data", "places", "11.json")) as {
       records: {
         scope: string;
@@ -115,17 +115,32 @@ describe("District of Columbia", () => {
         (r) => r.scope === "state_government" && r.spending.total.kind === "value",
       ),
     ).toBe(false);
+    expect(censusScopeFor(ROOT, "11")).toBe("state_and_local");
+    expect(censusStateSpending(ROOT, "11", "state_government").size).toBe(0);
+    const shared = censusStateSpending(ROOT, "11", "state_and_local");
+    const checks = dc.reconciliation.filter((r) => r.check === "census_ratio");
+    expect(checks.map((r) => r.fiscalYear)).toEqual(YEARS);
     const band = dc.coverage.censusRatioBand;
     for (const y of dc.years) {
       const census = place.records.find(
         (r) => r.scope === "state_and_local" && r.fiscalYear === y.fiscalYear,
       )!.spending.total.amount!;
+      expect(shared.get(y.fiscalYear)!.amount).toBe(census);
       const ratio = y.total / census;
       expect(ratio).toBeGreaterThanOrEqual(band.min);
       expect(ratio).toBeLessThanOrEqual(band.max);
       expect(band.justification).toContain(`FY${y.fiscalYear} ${ratio.toFixed(2)}`);
+      const check = checks.find((r) => r.fiscalYear === y.fiscalYear)!;
+      expect(check.status).toBe("explained");
+      expect(check.theirs).toBe(census);
+      expect(check.sourceId).toBe(shared.get(y.fiscalYear)!.sourceId);
+      expect(check.note).toContain("Census state and local government general expenditure");
     }
-    expect(band.justification).toContain("Census");
+    expect(band.justification).toContain("state and local government");
+    // Every other state's place file still compares with its state government.
+    for (const fips of ["09", "24", "27", "51"])
+      expect(censusScopeFor(ROOT, fips)).toBe("state_government");
+    expect(censusScopeFor(ROOT, "2404000")).toBe("city_government");
   });
 
   it("names agencies from their budget codes, and fixes the table's lost apostrophes", () => {
@@ -160,6 +175,17 @@ describe("District of Columbia", () => {
       bucket: "individual",
       reason: "person_like_name",
     });
+    // "DC" is the District, not a chiropractor's credential, unless a given name is present.
+    for (const name of ["KIPP DC", "ROCKETSHIP ED DC PUB CHARTER", "METHODIST HOME OF DC"])
+      expect(classifyPayee(name, [], DC_PRIVACY), name).toMatchObject({
+        bucket: "candidate",
+        verified: false,
+      });
+    for (const name of ["ROBERT FOR DC", "JOHN SMITH DC", "SMITH JOHN D.C."])
+      expect(classifyPayee(name, [], DC_PRIVACY), name).toMatchObject({
+        bucket: "individual",
+        reason: "person_like_name",
+      });
     expect(classifyPayee("REIMBURSEMENT PAYEE", [], DC_PRIVACY)).toMatchObject({
       bucket: "individual",
       reason: "state_redacted",

@@ -73,7 +73,7 @@ export const RECONCILIATION_CHECKS = [
   "payee_sum", // payee rows plus individuals, not itemized and other add up to the total
   "monthly_sum", // months add up to the total
   "source_total", // our total equals the source's own total for the year (independent query)
-  "census_ratio", // checkbook total against Census state-government general expenditure
+  "census_ratio", // checkbook total against Census general expenditure: state (or city) government; state and local for DC
   "state_ledger_ratio", // checkbook total against the state's own expense ledger or ACFR
   "published_crosscheck", // our figure against a published figure for the same year (e.g. the MN site)
 ] as const;
