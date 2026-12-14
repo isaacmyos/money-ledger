@@ -1,0 +1,557 @@
+{
+  "worker": "checkbooks-sacramento",
+  "entries": [
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=%28EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306%29+AND+Check_Amount+%3D+0&returnGeometry=false&returnCountOnly=true&f=json",
+      "label": "Checks Issued FY2023 zero checks",
+      "path": "data/raw/checkbooks/0664000/fy2023/zero.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1060b048f0b058e1c3f853f65adce11fa6eec4b434fd30a6f3f57e80c8ea92e5",
+      "bytes": 15
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=%28EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406%29+AND+Check_Amount+%3D+0&returnGeometry=false&returnCountOnly=true&f=json",
+      "label": "Checks Issued FY2024 zero checks",
+      "path": "data/raw/checkbooks/0664000/fy2024/zero.json",
+      "retrieved": "2026-12-14",
+      "sha256": "cc2f4b82a0228f0a89159c3d96d55e89a7f8ce3f29b20c76ba49ae396cb3b9b3",
+      "bytes": 14
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=%28EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506%29+AND+Check_Amount+%3D+0&returnGeometry=false&returnCountOnly=true&f=json",
+      "label": "Checks Issued FY2025 zero checks",
+      "path": "data/raw/checkbooks/0664000/fy2025/zero.json",
+      "retrieved": "2026-12-14",
+      "sha256": "56a880683831c643b36df514c3c0c403508899bc4e04fb0cd6662f3d53165685",
+      "bytes": 15
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=%28EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606%29+AND+Check_Amount+%3D+0&returnGeometry=false&returnCountOnly=true&f=json",
+      "label": "Checks Issued FY2026 zero checks",
+      "path": "data/raw/checkbooks/0664000/fy2026/zero.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e7f401ae9def5049b0936a768b21c0cf01f2094f52390e2cafb5490a3cb725e5",
+      "bytes": 15
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+      "label": "Checks Issued FY2023 total",
+      "path": "data/raw/checkbooks/0664000/fy2023/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c44ed2b3bc1aebdc285486394f625422935135c9ff6ad7f35949cfbdce413599",
+      "bytes": 748
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&orderByFields=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&f=json",
+      "label": "Checks Issued FY2023 by month",
+      "path": "data/raw/checkbooks/0664000/fy2023/monthly.json",
+      "retrieved": "2026-12-14",
+      "sha256": "4c4ac651274e9128f98b23df25f6056a4491130e82659fca60e7a10fa5b72882",
+      "bytes": 1630
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=0&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 1",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-000.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9e9a28c82144a0a1bdac0b6323dcaa2a893a062aac0dac841a0ad9a5cadde6a3",
+      "bytes": 82376
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=1000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 2",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "eb3e52725af5c80efaebdc2b761dea13e97ec8011ace5333269f4dc3f2be3d66",
+      "bytes": 83510
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=10000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 11",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-010.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c3bc4461fde5329f989bdee3194547c80402c6155a73b93f2c62facce90c6ae6",
+      "bytes": 83464
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=11000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 12",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-011.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a7c44d9dc2e0678226affb4e8bef09f72f286aa014e969e8eda5d62c91128411",
+      "bytes": 24208
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=2000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 3",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9d727ed057afd900eb232aeecb356ad94fc6ff8f4e286cd19fb3173ea8e58584",
+      "bytes": 82483
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=3000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 4",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c91677f8a4516972d4ab09e821fd72d065750713f580ceb049c8eec717d10d7f",
+      "bytes": 82876
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=4000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 5",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "47ace7e579caa54196745e9efcb0b324228554d6b59a651c177cec9501c4575c",
+      "bytes": 81505
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=5000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 6",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "d01a10bc418bc463e796d32070ddcf936f1da7eeb91c5ddd52841e00a9c316d0",
+      "bytes": 80205
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=6000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 7",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-006.json",
+      "retrieved": "2026-12-14",
+      "sha256": "56b2548807626f03d1d452134eabe57c0fb88aefc239bf29a6e6ecc6e16b935f",
+      "bytes": 81096
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=7000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 8",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-007.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b4f7aa4624dcbed1522e803e015787e0f938b1c5d96e27d73eb732bdcadc97ee",
+      "bytes": 82849
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=8000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 9",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-008.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e0d63eab651f4a45a173b2cdf1b721dbdfe1b4c7ffc85340c5ae5f9d56e49d46",
+      "bytes": 82988
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=9000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2023 by payee, page 10",
+      "path": "data/raw/checkbooks/0664000/fy2023/payees-009.json",
+      "retrieved": "2026-12-14",
+      "sha256": "630059f50dc944869bfefa157905345d111e75e9b38845f80c6c2c0865c15fe2",
+      "bytes": 84202
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28HOUR+FROM+Check_Date%29%2CEXTRACT%28MINUTE+FROM+Check_Date%29&orderByFields=EXTRACT%28HOUR+FROM+Check_Date%29%2CEXTRACT%28MINUTE+FROM+Check_Date%29&f=json",
+      "label": "Checks Issued FY2023 by time",
+      "path": "data/raw/checkbooks/0664000/fy2023/times.json",
+      "retrieved": "2026-12-14",
+      "sha256": "dd9031d43ea6b923cc2c6ea1e854790942bd66907c85a50413718eac73586419",
+      "bytes": 625
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&returnDistinctValues=true&outFields=Payee_Name&returnGeometry=false&returnCountOnly=true&f=json",
+      "label": "Checks Issued FY2023 distinct payees",
+      "path": "data/raw/checkbooks/0664000/fy2023/payee-count.json",
+      "retrieved": "2026-12-14",
+      "sha256": "13cda3d75ce9536b3c65303c3f17d5c5f0edac66f84eb191413bd9a98302687a",
+      "bytes": 17
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+      "label": "Checks Issued FY2024 total",
+      "path": "data/raw/checkbooks/0664000/fy2024/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8e108cb4c67fe0cedff95e3f130a0c4a3e00cd8cdbb3ff96b2c588d5dca151a9",
+      "bytes": 748
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&orderByFields=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&f=json",
+      "label": "Checks Issued FY2024 by month",
+      "path": "data/raw/checkbooks/0664000/fy2024/monthly.json",
+      "retrieved": "2026-12-14",
+      "sha256": "39718e509a966962b8f0ba05c2f21fbc01a7ea31cda66aa3bfc0f68c26c69d97",
+      "bytes": 1628
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=0&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2024 by payee, page 1",
+      "path": "data/raw/checkbooks/0664000/fy2024/payees-000.json",
+      "retrieved": "2026-12-14",
+      "sha256": "20f596c696c612303a5f21fefe03e049781afa3971fa02820511203aad19c57e",
+      "bytes": 82118
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=1000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2024 by payee, page 2",
+      "path": "data/raw/checkbooks/0664000/fy2024/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c85643ba9e1747058dc407120f0b1ead14ca962b319ea245189faf6fa8841c4c",
+      "bytes": 83050
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=10000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2024 by payee, page 11",
+      "path": "data/raw/checkbooks/0664000/fy2024/payees-010.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f052a203806acc91bc4527b324d868aa760d3dfc0b92cb4050afe9ec1513993d",
+      "bytes": 76875
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=2000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2024 by payee, page 3",
+      "path": "data/raw/checkbooks/0664000/fy2024/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "664b19eb3ff5c27adb971a1bfd461b6931e1e5c868f7452c06e9c5c0407ad552",
+      "bytes": 82215
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=3000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2024 by payee, page 4",
+      "path": "data/raw/checkbooks/0664000/fy2024/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b39746655f64ee62e749203303571c5e19a39a51ed33c324a701530f57987e12",
+      "bytes": 83695
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=4000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2024 by payee, page 5",
+      "path": "data/raw/checkbooks/0664000/fy2024/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "5f85dd33ee1e0e6aa45ac098085a7de32472e6bbfdd04ed4c7e9ffa858a49d5a",
+      "bytes": 81122
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=5000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2024 by payee, page 6",
+      "path": "data/raw/checkbooks/0664000/fy2024/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9d53bf9afbcf6b766bdcc5be9606232ebc1e5fded0ae332ced4e844f150aa865",
+      "bytes": 80273
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=6000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2024 by payee, page 7",
+      "path": "data/raw/checkbooks/0664000/fy2024/payees-006.json",
+      "retrieved": "2026-12-14",
+      "sha256": "5c1e4abf49ced95170b24f0693ce8310ee6fbecc03468b20399b05a1c2d7b068",
+      "bytes": 80429
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=7000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2024 by payee, page 8",
+      "path": "data/raw/checkbooks/0664000/fy2024/payees-007.json",
+      "retrieved": "2026-12-14",
+      "sha256": "285249d51877d9cd65c653c369e4e2e381b726fa9940bd6d36d0a82717966897",
+      "bytes": 84052
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=8000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2024 by payee, page 9",
+      "path": "data/raw/checkbooks/0664000/fy2024/payees-008.json",
+      "retrieved": "2026-12-14",
+      "sha256": "29fe0fb1520d1b5db1dfd3087d3f32409b9bc4e62d65cf82ee6114d52ac63e4d",
+      "bytes": 84393
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=9000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2024 by payee, page 10",
+      "path": "data/raw/checkbooks/0664000/fy2024/payees-009.json",
+      "retrieved": "2026-12-14",
+      "sha256": "3b3a4da6594ebe7716522b68833466a64175dc5cf81190ca66eede261e643f5b",
+      "bytes": 83062
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28HOUR+FROM+Check_Date%29%2CEXTRACT%28MINUTE+FROM+Check_Date%29&orderByFields=EXTRACT%28HOUR+FROM+Check_Date%29%2CEXTRACT%28MINUTE+FROM+Check_Date%29&f=json",
+      "label": "Checks Issued FY2024 by time",
+      "path": "data/raw/checkbooks/0664000/fy2024/times.json",
+      "retrieved": "2026-12-14",
+      "sha256": "281e77d0c5a95ed963ad5061295ef8e5e2e66ffa62fdb84fd8a90a39b615769a",
+      "bytes": 625
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&returnDistinctValues=true&outFields=Payee_Name&returnGeometry=false&returnCountOnly=true&f=json",
+      "label": "Checks Issued FY2024 distinct payees",
+      "path": "data/raw/checkbooks/0664000/fy2024/payee-count.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9fa174beaa40f0aac4433066531679a6d99b8980212495b7fa692c5392b31404",
+      "bytes": 17
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+      "label": "Checks Issued FY2025 total",
+      "path": "data/raw/checkbooks/0664000/fy2025/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "294f269fc6114cf381cf72549791c04f9ce2f434a1a90028af82485cbe6d3469",
+      "bytes": 748
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&orderByFields=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&f=json",
+      "label": "Checks Issued FY2025 by month",
+      "path": "data/raw/checkbooks/0664000/fy2025/monthly.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6ef6ff5fb50e63283b82cc6809932250fb85f4c2fba020167b9070b6afb422bc",
+      "bytes": 1628
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=0&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 1",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-000.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1a5dda4fe02c8688cbd70cd5031813dadae0175af4358c8c354c3ec712a7a7ae",
+      "bytes": 81777
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=1000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 2",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "735af6d87cb6f5be0202b920f6482147afcc0761e691c2768c4d38e01c0ec377",
+      "bytes": 82778
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=10000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 11",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-010.json",
+      "retrieved": "2026-12-14",
+      "sha256": "68c0ff483c87e534c6c97536179ca35b1485f8ebab245dbeea12cd4071b37be1",
+      "bytes": 83566
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=11000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 12",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-011.json",
+      "retrieved": "2026-12-14",
+      "sha256": "59a76933d3d5245712680ff442c4628c35cac5b1577576941d2b23a0cdd2c220",
+      "bytes": 35711
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=2000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 3",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "813d287038960c2a02888a6a58317e9a147a630e7428c3e4f2d5013ef31cd9a6",
+      "bytes": 82384
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=3000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 4",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "230cc0a2553432a79f5076df1443a45d4742358de08b2e6c046bb468569e40bb",
+      "bytes": 83357
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=4000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 5",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "50aee2ebabf5be3c5d9652bd869fc9bdc75b0891ae622e2b476594c4452d1819",
+      "bytes": 81611
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=5000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 6",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e39592a0957570acffa390a0f0db431f487675991e7a8d3ffa540735eaea9aba",
+      "bytes": 79641
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=6000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 7",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-006.json",
+      "retrieved": "2026-12-14",
+      "sha256": "45d0eaea7aaba0a9c7a93e2db0a340d1d5c1c122db7fe31e6d4f6be78e7e2586",
+      "bytes": 80860
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=7000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 8",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-007.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f4506ffd0e13772bf65e6eb1bdda45d73361c4e91d7306185b7834b00101cd80",
+      "bytes": 83351
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=8000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 9",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-008.json",
+      "retrieved": "2026-12-14",
+      "sha256": "ee8fddad81c6b092f16072aed4df7e0fc2ea7e911aa01553c2a08f85d144bf05",
+      "bytes": 82528
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=9000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2025 by payee, page 10",
+      "path": "data/raw/checkbooks/0664000/fy2025/payees-009.json",
+      "retrieved": "2026-12-14",
+      "sha256": "ac0ae7f18165adae8e8e67c0a5580fe85b3eec22dc1661a7a318376febdb80af",
+      "bytes": 83810
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28HOUR+FROM+Check_Date%29%2CEXTRACT%28MINUTE+FROM+Check_Date%29&orderByFields=EXTRACT%28HOUR+FROM+Check_Date%29%2CEXTRACT%28MINUTE+FROM+Check_Date%29&f=json",
+      "label": "Checks Issued FY2025 by time",
+      "path": "data/raw/checkbooks/0664000/fy2025/times.json",
+      "retrieved": "2026-12-14",
+      "sha256": "83b4368deb16fe64f7f2cd0a1638776ca3f176051556eafc55c3ec8b6e5c7114",
+      "bytes": 625
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&returnDistinctValues=true&outFields=Payee_Name&returnGeometry=false&returnCountOnly=true&f=json",
+      "label": "Checks Issued FY2025 distinct payees",
+      "path": "data/raw/checkbooks/0664000/fy2025/payee-count.json",
+      "retrieved": "2026-12-14",
+      "sha256": "ebc556073f33cd849dbddfde59febd7ebae0fd9d92b1450d1e4cb21aaf58d0e6",
+      "bytes": 17
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+      "label": "Checks Issued FY2026 total",
+      "path": "data/raw/checkbooks/0664000/fy2026/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "436c1de803804de79e8c4b1fa59263bc2c731e10298e445dac2e6b43d63f2a1c",
+      "bytes": 748
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&orderByFields=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&f=json",
+      "label": "Checks Issued FY2026 by month",
+      "path": "data/raw/checkbooks/0664000/fy2026/monthly.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6e7fc07961510d949fb86204f26def8b03530b37b830dd7b0f90e1e7adbf7465",
+      "bytes": 1635
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=0&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 1",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-000.json",
+      "retrieved": "2026-12-14",
+      "sha256": "210c1898923016bc40fab6f197b11b9dc1ae1f7ff67881e24686f8de8fc4c3dc",
+      "bytes": 81675
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=1000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 2",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "40b60241b4425f217f041a61c0f77a31f990d1a2cb1392349d9720c702ecfde8",
+      "bytes": 83135
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=10000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 11",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-010.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1f52f26a4ddd89a6a561289e97e1bd381e7a6b2e1d470095efd9038993385177",
+      "bytes": 83279
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=11000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 12",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-011.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e233cb5fa5b96fe03d39a6cfc2a6ee0d62bb49d057ac923c5d63acdff600ad97",
+      "bytes": 77278
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=2000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 3",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "549ea00796f286e317ce522d411e783f3688280087994d14ec87c73db27d7604",
+      "bytes": 81761
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=3000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 4",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8ab3bf82a6fc76d0487d57940536a73f38d63a7445af90d1dde02438750367c0",
+      "bytes": 82713
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=4000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 5",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f5ba5aa8d88a2a2b91527fa29c8a426c654e86414a3ad0c1471c434cec48f1b2",
+      "bytes": 82486
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=5000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 6",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c69e2b274219309fb01c424d17b3febe32543467e8015f55e736a3222096d1f2",
+      "bytes": 79177
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=6000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 7",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-006.json",
+      "retrieved": "2026-12-14",
+      "sha256": "d66b708f6a0c08d75752c8c3326867c7361cc0c38dfe3053cfa0a5971d735379",
+      "bytes": 80416
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=7000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 8",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-007.json",
+      "retrieved": "2026-12-14",
+      "sha256": "053848e2203a00fd242a0178839f5d050ca9a8fa89435bf2cf500f91920e2d35",
+      "bytes": 81637
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=8000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 9",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-008.json",
+      "retrieved": "2026-12-14",
+      "sha256": "654106200997b101097c38e818dbcc8c61f71ce066cda4dd9bde5730ebec083d",
+      "bytes": 82926
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=9000&resultRecordCount=1000&f=json",
+      "label": "Checks Issued FY2026 by payee, page 10",
+      "path": "data/raw/checkbooks/0664000/fy2026/payees-009.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a28178f952c65680443ef1cafee16dc05391a8fb3a4f8d3b5de0f1a097edf471",
+      "bytes": 83491
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28HOUR+FROM+Check_Date%29%2CEXTRACT%28MINUTE+FROM+Check_Date%29&orderByFields=EXTRACT%28HOUR+FROM+Check_Date%29%2CEXTRACT%28MINUTE+FROM+Check_Date%29&f=json",
+      "label": "Checks Issued FY2026 by time",
+      "path": "data/raw/checkbooks/0664000/fy2026/times.json",
+      "retrieved": "2026-12-14",
+      "sha256": "038a225bb2e63406a0efb07efcecb8ffc663deb9edfd12c67bcc19af37017b5e",
+      "bytes": 625
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&returnDistinctValues=true&outFields=Payee_Name&returnGeometry=false&returnCountOnly=true&f=json",
+      "label": "Checks Issued FY2026 distinct payees",
+      "path": "data/raw/checkbooks/0664000/fy2026/payee-count.json",
+      "retrieved": "2026-12-14",
+      "sha256": "3d7ec9d35409ccb2bb76553f97d5aa80f471e75eddb9563f098d392c0dc60f4e",
+      "bytes": 17
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/d9db8b64ad22495dbc13cc18279fffad?f=json",
+      "label": "Checks Issued item metadata (ArcGIS Online)",
+      "path": "data/raw/checkbooks/0664000/item-metadata.json",
+      "retrieved": "2026-12-14",
+      "sha256": "690fb202b52f62161aa655aaf5be60d9b7235c924926ef8ea2bfcc6f0bf0f28d",
+      "bytes": 1866
+    },
+    {
+      "url": "https://www.cityofsacramento.gov/content/dam/portal/finance/Accounting/accounting-2025/City%20of%20Sacramento%202025%20ACFR.pdf",
+      "label": "City of Sacramento FY2025 ACFR",
+      "path": "data/raw/checkbooks/0664000/acfr/city-of-sacramento-2025-acfr.pdf",
+      "retrieved": "2026-12-14",
+      "sha256": "7551e90f36e856b84654ac48d28db5a92a490b8612edb09b6d951f20d5546ebf",
+      "bytes": 10672834
+    }
+  ]
+}

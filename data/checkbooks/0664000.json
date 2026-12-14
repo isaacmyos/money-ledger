@@ -1,0 +1,3528 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0664000",
+  "state": "CA",
+  "name": "Sacramento",
+  "fiscalYearStartMonth": 7,
+  "basis": "The City of Sacramento's Checks Issued table (ArcGIS item d9db8b64ad22495dbc13cc18279fffad), every check dated in fiscal years FY2023-FY2026, summed on the feature service.",
+  "coverage": {
+    "firstYear": 2023,
+    "lastYear": 2026,
+    "latestCompleteYear": 2026,
+    "missingYears": [
+      {
+        "fiscalYear": 2015,
+        "reason": "The Checks Issued table starts with checks dated December 9, 2021; no checks from fiscal year 2015 are published in it."
+      },
+      {
+        "fiscalYear": 2016,
+        "reason": "The Checks Issued table starts with checks dated December 9, 2021; no checks from fiscal year 2016 are published in it."
+      },
+      {
+        "fiscalYear": 2017,
+        "reason": "The Checks Issued table starts with checks dated December 9, 2021; no checks from fiscal year 2017 are published in it."
+      },
+      {
+        "fiscalYear": 2018,
+        "reason": "The Checks Issued table starts with checks dated December 9, 2021; no checks from fiscal year 2018 are published in it."
+      },
+      {
+        "fiscalYear": 2019,
+        "reason": "The Checks Issued table starts with checks dated December 9, 2021; no checks from fiscal year 2019 are published in it."
+      },
+      {
+        "fiscalYear": 2020,
+        "reason": "The Checks Issued table starts with checks dated December 9, 2021; no checks from fiscal year 2020 are published in it."
+      },
+      {
+        "fiscalYear": 2021,
+        "reason": "The Checks Issued table starts with checks dated December 9, 2021; no checks from fiscal year 2021 are published in it."
+      },
+      {
+        "fiscalYear": 2022,
+        "reason": "Only partly published: the Checks Issued table starts with checks dated December 9, 2021, so checks of July 1 to December 8, 2021 are not in it."
+      }
+    ],
+    "scope": {
+      "includes": [
+        "Accounts-payable checks issued by the City of Sacramento (the table's own description: 'Accounts Payable (Commercial) checks issued by the City of Sacramento'), by the City's fiscal year (July to June), from FY2023 (July 2022): check date, check number, payee and amount.",
+        "Payments to companies, nonprofits, other governments and people, including employee health plan premiums, insurance and claims administrators, contractors, refunds, reimbursements and settlements."
+      ],
+      "excludes": [
+        "Payroll: the table holds accounts-payable checks only.",
+        "Payments not issued as accounts-payable checks. Judging by the payees, these include the City's pension contributions (checks to CalPERS, its pension system, come to under $10,000 a year) and most debt service and utility bills.",
+        "Departments, funds, accounts and what was bought: the table has no such columns, so agencies are one row for the City and categories are not reported.",
+        "Fiscal years before FY2023: the table starts with checks dated December 9, 2021, so FY2022 is only partly in it. FY2027 is still in progress.",
+        "Names of people paid refunds, reimbursements, settlements and other payments: they are counted only as payments to individuals."
+      ]
+    },
+    "censusRatioBand": {
+      "min": 0.15,
+      "max": 0.45,
+      "justification": "Census city-government general expenditure counts City payroll and the payments the City makes other than by accounts-payable check (pension contributions, most debt service, utility bills), none of which are in the Checks Issued table; the checks hold mostly purchases, contracts, health plan premiums and refunds. So the checks come to about a third of Census spending or less. This is the band set in pipeline/checkbooks/sacramento/run.ts."
+    }
+  },
+  "years": [
+    {
+      "fiscalYear": 2023,
+      "label": "City fiscal year 2023 (July 2022 to June 2023)",
+      "complete": true,
+      "precision": 1,
+      "total": 525632247,
+      "paymentCount": 42359,
+      "byAgency": [
+        {
+          "id": "city-of-sacramento-department-not-published",
+          "name": "City of Sacramento (department not published)",
+          "originalNames": ["City of Sacramento (department not published)"],
+          "amount": 525632247,
+          "paymentCount": 42359
+        }
+      ],
+      "byCategory": {
+        "kind": "not_reported",
+        "note": "The Checks Issued table has no department, fund, account or purchase description: only the check date, number, payee and amount. What the money bought cannot be read from it."
+      },
+      "payees": {
+        "rows": [
+          {
+            "rank": 1,
+            "name": "KAISER FOUNDATION HEALTH PLAN",
+            "originalNames": ["KAISER FOUNDATION HEALTH PLAN"],
+            "kind": "organization",
+            "amount": 40083254
+          },
+          {
+            "rank": 2,
+            "name": "SUTTER HEALTH PLUS",
+            "originalNames": ["SUTTER HEALTH PLUS"],
+            "kind": "organization",
+            "amount": 17761673
+          },
+          {
+            "rank": 3,
+            "name": "COUNTY OF SACRAMENTO",
+            "originalNames": ["COUNTY OF SACRAMENTO"],
+            "kind": "government",
+            "amount": 11021967
+          },
+          {
+            "rank": 4,
+            "name": "PUBLIC RISK INNOVATION, SOLUTIONS, AND",
+            "originalNames": ["PUBLIC RISK INNOVATION, SOLUTIONS, AND"],
+            "kind": "government",
+            "amount": 10271754
+          },
+          {
+            "rank": 5,
+            "name": "SAC VAL DISPOSAL",
+            "originalNames": ["SAC VAL DISPOSAL"],
+            "kind": "organization",
+            "amount": 8474124
+          },
+          {
+            "rank": 6,
+            "name": "NAPA AUTO PARTS",
+            "originalNames": ["NAPA AUTO PARTS"],
+            "kind": "organization",
+            "amount": 7956417
+          },
+          {
+            "rank": 7,
+            "name": "HUNT & SONS INC",
+            "originalNames": ["HUNT & SONS INC"],
+            "kind": "organization",
+            "amount": 7477324
+          },
+          {
+            "rank": 8,
+            "name": "DELTA DENTAL PLAN OF CALIFORNIA",
+            "originalNames": ["DELTA DENTAL PLAN OF CALIFORNIA"],
+            "kind": "organization",
+            "amount": 7301503
+          },
+          {
+            "rank": 9,
+            "name": "Universal Protection Service, LP dba",
+            "originalNames": ["Universal Protection Service, LP dba"],
+            "kind": "organization",
+            "amount": 6339566
+          },
+          {
+            "rank": 10,
+            "name": "WESTERN HEALTH ADVANTAGE",
+            "originalNames": ["WESTERN HEALTH ADVANTAGE"],
+            "kind": "organization",
+            "amount": 6274333
+          },
+          {
+            "rank": 11,
+            "name": "DELL MARKETING LP., C/O DELL USA LP",
+            "originalNames": ["DELL MARKETING LP., C/O DELL USA LP"],
+            "kind": "organization",
+            "amount": 5935876
+          },
+          {
+            "rank": 12,
+            "name": "DOWNTOWN SACRAMENTO PARTNERSHIP",
+            "originalNames": ["DOWNTOWN SACRAMENTO PARTNERSHIP"],
+            "kind": "organization",
+            "amount": 5605957
+          },
+          {
+            "rank": 13,
+            "name": "DOWNTOWN RAILYARD VENTURE, LLC.",
+            "originalNames": ["DOWNTOWN RAILYARD VENTURE, LLC."],
+            "kind": "organization",
+            "amount": 5359029
+          },
+          {
+            "rank": 14,
+            "name": "KITCHELL / CEM, INC.",
+            "originalNames": ["KITCHELL / CEM, INC."],
+            "kind": "organization",
+            "amount": 5318505
+          },
+          {
+            "rank": 15,
+            "name": "WEST COAST ARBORISTS, INC.",
+            "originalNames": ["WEST COAST ARBORISTS, INC."],
+            "kind": "organization",
+            "amount": 5192287
+          },
+          {
+            "rank": 16,
+            "name": "California Wood Recycling, Inc dba",
+            "originalNames": ["California Wood Recycling, Inc dba"],
+            "kind": "organization",
+            "amount": 4998332
+          },
+          {
+            "rank": 17,
+            "name": "SACRAMENTO REG. FIRE/EMS COMM.CENTER",
+            "originalNames": ["SACRAMENTO REG. FIRE/EMS COMM.CENTER"],
+            "kind": "government",
+            "amount": 4891955
+          },
+          {
+            "rank": 18,
+            "name": "GOLDEN STATE FIRE APPARATUS",
+            "originalNames": ["GOLDEN STATE FIRE APPARATUS"],
+            "kind": "organization",
+            "amount": 4488870
+          },
+          {
+            "rank": 19,
+            "name": "HUNT CONSTRUCTION GROUP, INC",
+            "originalNames": ["HUNT CONSTRUCTION GROUP, INC"],
+            "kind": "organization",
+            "amount": 4327916
+          },
+          {
+            "rank": 20,
+            "name": "MARK THOMAS & COMPANY INC",
+            "originalNames": ["MARK THOMAS & COMPANY INC"],
+            "kind": "organization",
+            "amount": 4299721
+          },
+          {
+            "rank": 21,
+            "name": "ALLIANT INSURANCE SERVICES, INC.",
+            "originalNames": ["ALLIANT INSURANCE SERVICES, INC."],
+            "kind": "organization",
+            "amount": 4299014
+          },
+          {
+            "rank": 22,
+            "name": "SACRAMENTO AREA FLOOD CONTROL",
+            "originalNames": ["SACRAMENTO AREA FLOOD CONTROL"],
+            "kind": "government",
+            "amount": 4028942
+          },
+          {
+            "rank": 23,
+            "name": "SEDGWICK CLAIMS MANAGEMENT",
+            "originalNames": ["SEDGWICK CLAIMS MANAGEMENT"],
+            "kind": "organization",
+            "amount": 3755946
+          },
+          {
+            "rank": 24,
+            "name": "Forensiclean LLC",
+            "originalNames": ["Forensiclean LLC"],
+            "kind": "organization",
+            "amount": 3506574
+          },
+          {
+            "rank": 25,
+            "name": "TLCS, INC",
+            "originalNames": ["TLCS, INC"],
+            "kind": "organization",
+            "amount": 3495992
+          },
+          {
+            "rank": 26,
+            "name": "RAY GASKIN SERVICE",
+            "originalNames": ["RAY GASKIN SERVICE"],
+            "kind": "organization",
+            "amount": 3366756
+          },
+          {
+            "rank": 27,
+            "name": "STATE OF CALIFORNIA",
+            "originalNames": ["STATE OF CALIFORNIA"],
+            "kind": "government",
+            "amount": 3360815
+          },
+          {
+            "rank": 28,
+            "name": "STEVE P RADOS INC",
+            "originalNames": ["STEVE P RADOS INC"],
+            "kind": "organization",
+            "amount": 3267292
+          },
+          {
+            "rank": 29,
+            "name": "CLEAN ENERGY",
+            "originalNames": ["CLEAN ENERGY"],
+            "kind": "organization",
+            "amount": 3092476
+          },
+          {
+            "rank": 30,
+            "name": "SHELTER, INC.",
+            "originalNames": ["SHELTER, INC."],
+            "kind": "organization",
+            "amount": 2795604
+          },
+          {
+            "rank": 31,
+            "name": "SAN JUAN WATER DISTRICT",
+            "originalNames": ["SAN JUAN WATER DISTRICT"],
+            "kind": "government",
+            "amount": 2794912
+          },
+          {
+            "rank": 32,
+            "name": "WESTERN TRUCK PARTS AND EQPT",
+            "originalNames": ["WESTERN TRUCK PARTS AND EQPT"],
+            "kind": "organization",
+            "amount": 2731235
+          },
+          {
+            "rank": 33,
+            "name": "PARKER LANDSCAPE DEVELOPMENT, INC.",
+            "originalNames": ["PARKER LANDSCAPE DEVELOPMENT, INC."],
+            "kind": "organization",
+            "amount": 2667273
+          },
+          {
+            "rank": 34,
+            "name": "PG&E",
+            "originalNames": ["PG&E"],
+            "kind": "organization",
+            "amount": 2412302
+          },
+          {
+            "rank": 35,
+            "name": "SIERRA HEALTH AND LIFE INSURANCE CO. INC",
+            "originalNames": ["SIERRA HEALTH AND LIFE INSURANCE CO. INC"],
+            "kind": "organization",
+            "amount": 2300075
+          },
+          {
+            "rank": 36,
+            "name": "PRO Youth and Families, Inc.",
+            "originalNames": ["PRO Youth and Families, Inc."],
+            "kind": "organization",
+            "amount": 2287089
+          },
+          {
+            "rank": 37,
+            "name": "MIDTOWN ASSOCIATION",
+            "originalNames": ["MIDTOWN ASSOCIATION"],
+            "kind": "organization",
+            "amount": 2285187
+          },
+          {
+            "rank": 38,
+            "name": "SACRAMENTO TRANSPORTATION AUTHORITY",
+            "originalNames": ["SACRAMENTO TRANSPORTATION AUTHORITY"],
+            "kind": "government",
+            "amount": 2190287
+          },
+          {
+            "rank": 39,
+            "name": "DURAMAX HOLDINGS, LLC dba OTTO",
+            "originalNames": ["DURAMAX HOLDINGS, LLC dba OTTO"],
+            "kind": "organization",
+            "amount": 2183214
+          },
+          {
+            "rank": 40,
+            "name": "SHREE ENTERPRISES LLC dba THE GREENS",
+            "originalNames": ["SHREE ENTERPRISES LLC dba THE GREENS"],
+            "kind": "organization",
+            "amount": 2129705
+          },
+          {
+            "rank": 41,
+            "name": "STANDARD INSURANCE COMPANY",
+            "originalNames": ["STANDARD INSURANCE COMPANY"],
+            "kind": "organization",
+            "amount": 2121939
+          },
+          {
+            "rank": 42,
+            "name": "FIRST STEP HOUSING dba FIRST STEP",
+            "originalNames": ["FIRST STEP HOUSING dba FIRST STEP"],
+            "kind": "organization",
+            "amount": 1919947
+          },
+          {
+            "rank": 43,
+            "name": "Subterra Construction, Inc.",
+            "originalNames": ["Subterra Construction, Inc."],
+            "kind": "organization",
+            "amount": 1884960
+          },
+          {
+            "rank": 44,
+            "name": "SACRAMENTO SUBURBAN WATER DISTRICT",
+            "originalNames": ["SACRAMENTO SUBURBAN WATER DISTRICT"],
+            "kind": "government",
+            "amount": 1819663
+          },
+          {
+            "rank": 45,
+            "name": "Sacramento Housing & Redevelopment",
+            "originalNames": ["Sacramento Housing & Redevelopment"],
+            "kind": "government",
+            "amount": 1816608
+          },
+          {
+            "rank": 46,
+            "name": "AZEVEDO'S LANDSCAPE & MAINTENANCE, INC",
+            "originalNames": ["AZEVEDO'S LANDSCAPE & MAINTENANCE, INC"],
+            "kind": "organization",
+            "amount": 1813243
+          },
+          {
+            "rank": 47,
+            "name": "SACRAMENTO ASIAN PACIFIC CHAMBER",
+            "originalNames": ["SACRAMENTO ASIAN PACIFIC CHAMBER"],
+            "kind": "organization",
+            "amount": 1741126
+          },
+          {
+            "rank": 48,
+            "name": "Safe Choice Security Inc.",
+            "originalNames": ["Safe Choice Security Inc."],
+            "kind": "organization",
+            "amount": 1738487
+          },
+          {
+            "rank": 49,
+            "name": "MOTOROLA INC.",
+            "originalNames": ["MOTOROLA INC."],
+            "kind": "organization",
+            "amount": 1721584
+          },
+          {
+            "rank": 50,
+            "name": "DOWNTOWN FORD SALES, INC dba",
+            "originalNames": ["DOWNTOWN FORD SALES, INC dba"],
+            "kind": "organization",
+            "amount": 1714145
+          },
+          {
+            "rank": 51,
+            "name": "NORTH NATOMAS JIBE, WALK.BIKE.BUS.",
+            "originalNames": ["NORTH NATOMAS JIBE, WALK.BIKE.BUS."],
+            "kind": "organization",
+            "amount": 1698953
+          },
+          {
+            "rank": 52,
+            "name": "FRANKLIN T GASSAWAY & SONS INC",
+            "originalNames": ["FRANKLIN T GASSAWAY & SONS INC"],
+            "kind": "organization",
+            "amount": 1669880
+          },
+          {
+            "rank": 53,
+            "name": "SACRAMENTO POLICE OFFICERS ASSOCIATION",
+            "originalNames": ["SACRAMENTO POLICE OFFICERS ASSOCIATION"],
+            "kind": "organization",
+            "amount": 1648214
+          },
+          {
+            "rank": 54,
+            "name": "CELLCO PARTNERSHIP dba VERIZON WIRELESS",
+            "originalNames": ["CELLCO PARTNERSHIP dba VERIZON WIRELESS"],
+            "kind": "organization",
+            "amount": 1615725
+          },
+          {
+            "rank": 55,
+            "name": "CSG CONSULTANTS INC.",
+            "originalNames": ["CSG CONSULTANTS INC."],
+            "kind": "organization",
+            "amount": 1562473
+          },
+          {
+            "rank": 56,
+            "name": "MARTIN BROTHERS CONSTRUCTION",
+            "originalNames": ["MARTIN BROTHERS CONSTRUCTION"],
+            "kind": "organization",
+            "amount": 1556022
+          },
+          {
+            "rank": 57,
+            "name": "MOUNTAIN METHODS, INC",
+            "originalNames": ["MOUNTAIN METHODS, INC"],
+            "kind": "organization",
+            "amount": 1485526
+          },
+          {
+            "rank": 58,
+            "name": "BADGER METER INC",
+            "originalNames": ["BADGER METER INC"],
+            "kind": "organization",
+            "amount": 1479519
+          },
+          {
+            "rank": 59,
+            "name": "PAUL & SONS, INC",
+            "originalNames": ["PAUL & SONS, INC"],
+            "kind": "organization",
+            "amount": 1461235
+          },
+          {
+            "rank": 60,
+            "name": "IPS GROUP, INC",
+            "originalNames": ["IPS GROUP, INC"],
+            "kind": "organization",
+            "amount": 1434364
+          },
+          {
+            "rank": 61,
+            "name": "AMERICAN PAVEMENT SYSTEMS INC.",
+            "originalNames": ["AMERICAN PAVEMENT SYSTEMS INC."],
+            "kind": "organization",
+            "amount": 1426138
+          },
+          {
+            "rank": 62,
+            "name": "CDW GOVERNMENT",
+            "originalNames": ["CDW GOVERNMENT"],
+            "kind": "organization",
+            "amount": 1422850
+          },
+          {
+            "rank": 63,
+            "name": "BEAZER HOMES HOLDINGS, LLC",
+            "originalNames": ["BEAZER HOMES HOLDINGS, LLC", "BEAZER HOMES HOLDINGS LLC"],
+            "kind": "organization",
+            "amount": 1414902
+          },
+          {
+            "rank": 64,
+            "name": "CITY OF REFUGE SACRAMENTO",
+            "originalNames": ["CITY OF REFUGE SACRAMENTO"],
+            "kind": "organization",
+            "amount": 1413638
+          },
+          {
+            "rank": 65,
+            "name": "TJR RESOURCES INC",
+            "originalNames": ["TJR RESOURCES INC"],
+            "kind": "organization",
+            "amount": 1400226
+          },
+          {
+            "rank": 66,
+            "name": "PACE SUPPLY CORPORATION",
+            "originalNames": ["PACE SUPPLY CORPORATION"],
+            "kind": "organization",
+            "amount": 1356943
+          },
+          {
+            "rank": 67,
+            "name": "MORGAN TIRE OF SACRAMENTO INC",
+            "originalNames": ["MORGAN TIRE OF SACRAMENTO INC"],
+            "kind": "organization",
+            "amount": 1356839
+          },
+          {
+            "rank": 68,
+            "name": "NWN CORPORATION",
+            "originalNames": ["NWN CORPORATION"],
+            "kind": "organization",
+            "amount": 1351765
+          },
+          {
+            "rank": 69,
+            "name": "IMPACT FOUNDRY",
+            "originalNames": ["IMPACT FOUNDRY"],
+            "kind": "organization",
+            "amount": 1348150
+          },
+          {
+            "rank": 70,
+            "name": "SACRAMENTO AREA FIRE FIGHTERS LOCAL 522",
+            "originalNames": ["SACRAMENTO AREA FIRE FIGHTERS LOCAL 522"],
+            "kind": "organization",
+            "amount": 1344149
+          },
+          {
+            "rank": 71,
+            "name": "D.L. Falk Construction, Inc.",
+            "originalNames": ["D.L. Falk Construction, Inc."],
+            "kind": "organization",
+            "amount": 1336859
+          },
+          {
+            "rank": 72,
+            "name": "DOWNTOWN FORD SALES",
+            "originalNames": ["DOWNTOWN FORD SALES"],
+            "kind": "organization",
+            "amount": 1324886
+          },
+          {
+            "rank": 73,
+            "name": "AXON ENTERPRISES, INC",
+            "originalNames": ["AXON ENTERPRISES, INC"],
+            "kind": "organization",
+            "amount": 1315121
+          },
+          {
+            "rank": 74,
+            "name": "MYF INC. dba CSI ENGINEERING",
+            "originalNames": ["MYF INC. dba CSI ENGINEERING"],
+            "kind": "organization",
+            "amount": 1306502
+          },
+          {
+            "rank": 75,
+            "name": "SIERRA HEALTH FOUNDATION",
+            "originalNames": ["SIERRA HEALTH FOUNDATION"],
+            "kind": "organization",
+            "amount": 1305255
+          },
+          {
+            "rank": 76,
+            "name": "Universal Building Services & Supply Co.",
+            "originalNames": ["Universal Building Services & Supply Co."],
+            "kind": "organization",
+            "amount": 1266944
+          },
+          {
+            "rank": 77,
+            "name": "BRAUN NORTHWEST, INC",
+            "originalNames": ["BRAUN NORTHWEST, INC"],
+            "kind": "organization",
+            "amount": 1222644
+          },
+          {
+            "rank": 78,
+            "name": "Carmichael Water District",
+            "originalNames": ["Carmichael Water District"],
+            "kind": "government",
+            "amount": 1212246
+          },
+          {
+            "rank": 79,
+            "name": "4LEAF, INC.",
+            "originalNames": ["4LEAF, INC."],
+            "kind": "organization",
+            "amount": 1209376
+          },
+          {
+            "rank": 80,
+            "name": "GOLD COUNTRY CONCRETE, INC",
+            "originalNames": ["GOLD COUNTRY CONCRETE, INC"],
+            "kind": "organization",
+            "amount": 1194793
+          },
+          {
+            "rank": 81,
+            "name": "LIFE ASSIST, INC.",
+            "originalNames": ["LIFE ASSIST, INC."],
+            "kind": "organization",
+            "amount": 1193340
+          },
+          {
+            "rank": 82,
+            "name": "LARRY WALKER ASSOCIATES INC",
+            "originalNames": ["LARRY WALKER ASSOCIATES INC"],
+            "kind": "organization",
+            "amount": 1190456
+          },
+          {
+            "rank": 83,
+            "name": "WOOD RODGERS",
+            "originalNames": ["WOOD RODGERS"],
+            "kind": "organization",
+            "amount": 1182551
+          },
+          {
+            "rank": 84,
+            "name": "HOUSTON FREIGHTLINER INC",
+            "originalNames": ["HOUSTON FREIGHTLINER INC"],
+            "kind": "organization",
+            "amount": 1163189
+          },
+          {
+            "rank": 85,
+            "name": "US BANK NATIONAL ASSOCIATION",
+            "originalNames": ["US BANK NATIONAL ASSOCIATION"],
+            "kind": "organization",
+            "amount": 1161647
+          },
+          {
+            "rank": 86,
+            "name": "RANGER PIPELINES INCORPORATED",
+            "originalNames": ["RANGER PIPELINES INCORPORATED"],
+            "kind": "organization",
+            "amount": 1139471
+          },
+          {
+            "rank": 87,
+            "name": "SALABER ASSOCIATES, INC. (SAI)",
+            "originalNames": ["SALABER ASSOCIATES, INC. (SAI)"],
+            "kind": "organization",
+            "amount": 1137815
+          },
+          {
+            "rank": 88,
+            "name": "FIDELITY NATIONAL TITLE COMPANY",
+            "originalNames": ["FIDELITY NATIONAL TITLE COMPANY"],
+            "kind": "organization",
+            "amount": 1129614
+          },
+          {
+            "rank": 89,
+            "name": "ORACLE AMERICA INC",
+            "originalNames": ["ORACLE AMERICA INC"],
+            "kind": "organization",
+            "amount": 1114658
+          },
+          {
+            "rank": 90,
+            "name": "WITTMAN ENTERPRISES, LLC",
+            "originalNames": ["WITTMAN ENTERPRISES, LLC"],
+            "kind": "organization",
+            "amount": 1109601
+          },
+          {
+            "rank": 91,
+            "name": "DEPARTMENT OF PARKS & RECREATION",
+            "originalNames": ["DEPARTMENT OF PARKS & RECREATION"],
+            "kind": "government",
+            "amount": 1082775
+          },
+          {
+            "rank": 92,
+            "name": "GEORGE LITTLE INVESTMENTS, INC dba",
+            "originalNames": ["GEORGE LITTLE INVESTMENTS, INC dba"],
+            "kind": "organization",
+            "amount": 1077999
+          },
+          {
+            "rank": 93,
+            "name": "NEW IMAGE LANDSCAPE COMPANY",
+            "originalNames": ["NEW IMAGE LANDSCAPE COMPANY"],
+            "kind": "organization",
+            "amount": 1077168
+          },
+          {
+            "rank": 94,
+            "name": "OTTO CONSTRUCTION",
+            "originalNames": ["OTTO CONSTRUCTION"],
+            "kind": "organization",
+            "amount": 1073583
+          },
+          {
+            "rank": 95,
+            "name": "P&A Administrative Services, Inc",
+            "originalNames": ["P&A Administrative Services, Inc"],
+            "kind": "organization",
+            "amount": 1072797
+          },
+          {
+            "rank": 96,
+            "name": "TEICHERT AGGREGATES",
+            "originalNames": ["TEICHERT AGGREGATES"],
+            "kind": "organization",
+            "amount": 1047097
+          },
+          {
+            "rank": 97,
+            "name": "SACRAMENTO DOWNTOWN ARENA, LLC",
+            "originalNames": ["SACRAMENTO DOWNTOWN ARENA, LLC"],
+            "kind": "organization",
+            "amount": 1044186
+          },
+          {
+            "rank": 98,
+            "name": "G & G CONCRETE INC.",
+            "originalNames": ["G & G CONCRETE INC."],
+            "kind": "organization",
+            "amount": 1035113
+          },
+          {
+            "rank": 99,
+            "name": "AT&T",
+            "originalNames": ["AT&T"],
+            "kind": "organization",
+            "amount": 1030462
+          },
+          {
+            "rank": 100,
+            "name": "TNT INDUSTRIAL CONTRACTORS, INC",
+            "originalNames": ["TNT INDUSTRIAL CONTRACTORS, INC"],
+            "kind": "organization",
+            "amount": 1021951
+          }
+        ],
+        "individuals": {
+          "label": "Payments to individuals (names not shown)",
+          "amount": 30988131,
+          "payees": 6800
+        },
+        "notItemized": { "amount": 0, "labels": [] },
+        "other": 179793751,
+        "total": 525632247
+      },
+      "monthly": {
+        "kind": "value",
+        "months": [
+          { "month": "2022-07", "amount": 62503230 },
+          { "month": "2022-08", "amount": 48374658 },
+          { "month": "2022-09", "amount": 38665991 },
+          { "month": "2022-10", "amount": 37253533 },
+          { "month": "2022-11", "amount": 33961646 },
+          { "month": "2022-12", "amount": 40486065 },
+          { "month": "2023-01", "amount": 37732650 },
+          { "month": "2023-02", "amount": 42895858 },
+          { "month": "2023-03", "amount": 46168644 },
+          { "month": "2023-04", "amount": 46492158 },
+          { "month": "2023-05", "amount": 43264075 },
+          { "month": "2023-06", "amount": 47833739 }
+        ]
+      },
+      "receipts": {
+        "total": {
+          "sourceId": "sacramento-checks-issued-fy2023",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+          "note": "Every check whose date falls in the fiscal year's twelve months; count and sum of Check_Amount."
+        },
+        "byAgency": {
+          "sourceId": "sacramento-checks-issued-fy2023",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+          "note": "The table has no department column, so the whole year is one row for the City."
+        },
+        "payees": {
+          "sourceId": "sacramento-checks-issued-fy2023",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=0&resultRecordCount=1000&f=json",
+          "note": "Summed by Payee_Name, ordered by name, in pages of 1,000 groups (resultOffset 0, 1000, ...; 12 pages this year)."
+        },
+        "monthly": {
+          "sourceId": "sacramento-checks-issued-fy2023",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&orderByFields=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&f=json",
+          "note": "Summed by the year and month of Check_Date."
+        }
+      },
+      "notes": [
+        "Counts are checks: 42,359 this year, dated July 1, 2022 to June 30, 2023, to 11,296 payee names as written.",
+        "114 checks this year carry a zero amount and add nothing; they are counted as checks."
+      ]
+    },
+    {
+      "fiscalYear": 2024,
+      "label": "City fiscal year 2024 (July 2023 to June 2024)",
+      "complete": true,
+      "precision": 1,
+      "total": 595670637,
+      "paymentCount": 42701,
+      "byAgency": [
+        {
+          "id": "city-of-sacramento-department-not-published",
+          "name": "City of Sacramento (department not published)",
+          "originalNames": ["City of Sacramento (department not published)"],
+          "amount": 595670637,
+          "paymentCount": 42701
+        }
+      ],
+      "byCategory": {
+        "kind": "not_reported",
+        "note": "The Checks Issued table has no department, fund, account or purchase description: only the check date, number, payee and amount. What the money bought cannot be read from it."
+      },
+      "payees": {
+        "rows": [
+          {
+            "rank": 1,
+            "name": "KAISER FOUNDATION HEALTH PLAN. INC dba",
+            "originalNames": ["KAISER FOUNDATION HEALTH PLAN. INC dba"],
+            "kind": "organization",
+            "amount": 31435758
+          },
+          {
+            "rank": 2,
+            "name": "SUTTER HEALTH PLUS",
+            "originalNames": ["SUTTER HEALTH PLUS"],
+            "kind": "organization",
+            "amount": 20383440
+          },
+          {
+            "rank": 3,
+            "name": "PUBLIC RISK INNOVATION, SOLUTIONS, AND",
+            "originalNames": ["PUBLIC RISK INNOVATION, SOLUTIONS, AND"],
+            "kind": "government",
+            "amount": 12553650
+          },
+          {
+            "rank": 4,
+            "name": "COUNTY OF SACRAMENTO",
+            "originalNames": ["COUNTY OF SACRAMENTO"],
+            "kind": "government",
+            "amount": 10566137
+          },
+          {
+            "rank": 5,
+            "name": "KAISER FOUNDATION HEALTH PLAN",
+            "originalNames": ["KAISER FOUNDATION HEALTH PLAN"],
+            "kind": "organization",
+            "amount": 10246578
+          },
+          {
+            "rank": 6,
+            "name": "MOUNTAIN METHODS, INC",
+            "originalNames": ["MOUNTAIN METHODS, INC"],
+            "kind": "organization",
+            "amount": 9976374
+          },
+          {
+            "rank": 7,
+            "name": "SAC VAL DISPOSAL",
+            "originalNames": ["SAC VAL DISPOSAL"],
+            "kind": "organization",
+            "amount": 9211040
+          },
+          {
+            "rank": 8,
+            "name": "DOWNTOWN RAILYARD VENTURE, LLC.",
+            "originalNames": ["DOWNTOWN RAILYARD VENTURE, LLC.", "DOWNTOWN RAILYARD VENTURE LLC"],
+            "kind": "organization",
+            "amount": 8793391
+          },
+          {
+            "rank": 9,
+            "name": "NAPA AUTO PARTS",
+            "originalNames": ["NAPA AUTO PARTS"],
+            "kind": "organization",
+            "amount": 8651573
+          },
+          {
+            "rank": 10,
+            "name": "DOWNTOWN SACRAMENTO PARTNERSHIP",
+            "originalNames": ["DOWNTOWN SACRAMENTO PARTNERSHIP"],
+            "kind": "organization",
+            "amount": 7175071
+          },
+          {
+            "rank": 11,
+            "name": "WESTERN HEALTH ADVANTAGE",
+            "originalNames": ["WESTERN HEALTH ADVANTAGE"],
+            "kind": "organization",
+            "amount": 6710657
+          },
+          {
+            "rank": 12,
+            "name": "ALLIANT INSURANCE SERVICES, INC.",
+            "originalNames": ["ALLIANT INSURANCE SERVICES, INC."],
+            "kind": "organization",
+            "amount": 6689011
+          },
+          {
+            "rank": 13,
+            "name": "Universal Protection Service, LP dba",
+            "originalNames": ["Universal Protection Service, LP dba"],
+            "kind": "organization",
+            "amount": 6450642
+          },
+          {
+            "rank": 14,
+            "name": "DOWNTOWN FORD SALES, INC dba",
+            "originalNames": ["DOWNTOWN FORD SALES, INC dba"],
+            "kind": "organization",
+            "amount": 5826465
+          },
+          {
+            "rank": 15,
+            "name": "SACRAMENTO REG. FIRE/EMS COMM.CENTER",
+            "originalNames": ["SACRAMENTO REG. FIRE/EMS COMM.CENTER"],
+            "kind": "government",
+            "amount": 5436552
+          },
+          {
+            "rank": 16,
+            "name": "Forensiclean LLC",
+            "originalNames": ["Forensiclean LLC"],
+            "kind": "organization",
+            "amount": 5400842
+          },
+          {
+            "rank": 17,
+            "name": "DELTA DENTAL OF CALIFORNIA",
+            "originalNames": ["DELTA DENTAL OF CALIFORNIA"],
+            "kind": "organization",
+            "amount": 5243773
+          },
+          {
+            "rank": 18,
+            "name": "California Wood Recycling, Inc dba",
+            "originalNames": ["California Wood Recycling, Inc dba"],
+            "kind": "organization",
+            "amount": 5224105
+          },
+          {
+            "rank": 19,
+            "name": "AXON ENTERPRISES, INC",
+            "originalNames": ["AXON ENTERPRISES, INC"],
+            "kind": "organization",
+            "amount": 5194923
+          },
+          {
+            "rank": 20,
+            "name": "HUNT & SONS INC",
+            "originalNames": ["HUNT & SONS INC"],
+            "kind": "organization",
+            "amount": 5133238
+          },
+          {
+            "rank": 21,
+            "name": "SACRAMENTO HOUSING & REDEVELOPMENT",
+            "originalNames": [
+              "SACRAMENTO HOUSING & REDEVELOPMENT",
+              "Sacramento Housing and Redevelopment"
+            ],
+            "kind": "government",
+            "amount": 4731461
+          },
+          {
+            "rank": 22,
+            "name": "TLCS, INC",
+            "originalNames": ["TLCS, INC", "TLCS INC"],
+            "kind": "organization",
+            "amount": 4726062
+          },
+          {
+            "rank": 23,
+            "name": "GOLDEN STATE FIRE APPARATUS",
+            "originalNames": ["GOLDEN STATE FIRE APPARATUS"],
+            "kind": "organization",
+            "amount": 4578650
+          },
+          {
+            "rank": 24,
+            "name": "DELL MARKETING LP., C/O DELL USA LP",
+            "originalNames": ["DELL MARKETING LP., C/O DELL USA LP"],
+            "kind": "organization",
+            "amount": 4309997
+          },
+          {
+            "rank": 25,
+            "name": "George Reed, Inc",
+            "originalNames": ["George Reed, Inc"],
+            "kind": "organization",
+            "amount": 4294014
+          },
+          {
+            "rank": 26,
+            "name": "MARTIN GENERAL ENGINEERING INC",
+            "originalNames": ["MARTIN GENERAL ENGINEERING INC"],
+            "kind": "organization",
+            "amount": 3929664
+          },
+          {
+            "rank": 27,
+            "name": "WEST COAST ARBORISTS, INC.",
+            "originalNames": ["WEST COAST ARBORISTS, INC."],
+            "kind": "organization",
+            "amount": 3826490
+          },
+          {
+            "rank": 28,
+            "name": "SEDGWICK CLAIMS MANAGEMENT",
+            "originalNames": ["SEDGWICK CLAIMS MANAGEMENT"],
+            "kind": "organization",
+            "amount": 3657054
+          },
+          {
+            "rank": 29,
+            "name": "BLOOM FIRM'S CLIENT TRUST ACCOUNT",
+            "originalNames": ["BLOOM FIRM'S CLIENT TRUST ACCOUNT"],
+            "kind": "organization",
+            "amount": 3500000
+          },
+          {
+            "rank": 30,
+            "name": "FORD CONSTRUCTION COMPANY, INC.",
+            "originalNames": ["FORD CONSTRUCTION COMPANY, INC."],
+            "kind": "organization",
+            "amount": 3498402
+          },
+          {
+            "rank": 31,
+            "name": "TJR RESOURCES INC",
+            "originalNames": ["TJR RESOURCES INC"],
+            "kind": "organization",
+            "amount": 3392165
+          },
+          {
+            "rank": 32,
+            "name": "SACRAMENTO AREA FLOOD CONTROL",
+            "originalNames": ["SACRAMENTO AREA FLOOD CONTROL"],
+            "kind": "government",
+            "amount": 3003434
+          },
+          {
+            "rank": 33,
+            "name": "MESA ENERGY SYSTEMS, INC dba EMCOR",
+            "originalNames": ["MESA ENERGY SYSTEMS, INC dba EMCOR"],
+            "kind": "organization",
+            "amount": 2960289
+          },
+          {
+            "rank": 34,
+            "name": "MIDTOWN ASSOCIATION",
+            "originalNames": ["MIDTOWN ASSOCIATION"],
+            "kind": "organization",
+            "amount": 2917379
+          },
+          {
+            "rank": 35,
+            "name": "ALLEGHANY PROPERTIES LLC",
+            "originalNames": ["ALLEGHANY PROPERTIES LLC"],
+            "kind": "organization",
+            "amount": 2805279
+          },
+          {
+            "rank": 36,
+            "name": "NORTH NATOMAS JIBE, WALK.BIKE.BUS.",
+            "originalNames": ["NORTH NATOMAS JIBE, WALK.BIKE.BUS."],
+            "kind": "organization",
+            "amount": 2703832
+          },
+          {
+            "rank": 37,
+            "name": "MARK THOMAS & COMPANY INC",
+            "originalNames": ["MARK THOMAS & COMPANY INC"],
+            "kind": "organization",
+            "amount": 2691761
+          },
+          {
+            "rank": 38,
+            "name": "PG&E",
+            "originalNames": ["PG&E"],
+            "kind": "organization",
+            "amount": 2533950
+          },
+          {
+            "rank": 39,
+            "name": "SIERRA HEALTH AND LIFE INSURANCE CO. INC",
+            "originalNames": ["SIERRA HEALTH AND LIFE INSURANCE CO. INC"],
+            "kind": "organization",
+            "amount": 2461735
+          },
+          {
+            "rank": 40,
+            "name": "THE SEVEY LAW FIRM",
+            "originalNames": ["THE SEVEY LAW FIRM"],
+            "kind": "organization",
+            "amount": 2410384
+          },
+          {
+            "rank": 41,
+            "name": "DPR CONSTRUCTION, A GENERAL PARTNERSHIP",
+            "originalNames": ["DPR CONSTRUCTION, A GENERAL PARTNERSHIP"],
+            "kind": "organization",
+            "amount": 2385376
+          },
+          {
+            "rank": 42,
+            "name": "PARKER LANDSCAPE DEVELOPMENT, INC.",
+            "originalNames": ["PARKER LANDSCAPE DEVELOPMENT, INC."],
+            "kind": "organization",
+            "amount": 2325075
+          },
+          {
+            "rank": 43,
+            "name": "SHELTER, INC.",
+            "originalNames": ["SHELTER, INC."],
+            "kind": "organization",
+            "amount": 2312429
+          },
+          {
+            "rank": 44,
+            "name": "FIRST STEP HOUSING dba FIRST STEP",
+            "originalNames": ["FIRST STEP HOUSING dba FIRST STEP"],
+            "kind": "organization",
+            "amount": 2278550
+          },
+          {
+            "rank": 45,
+            "name": "FRANKLIN T GASSAWAY & SONS INC",
+            "originalNames": ["FRANKLIN T GASSAWAY & SONS INC"],
+            "kind": "organization",
+            "amount": 2220568
+          },
+          {
+            "rank": 46,
+            "name": "STANDARD INSURANCE COMPANY",
+            "originalNames": ["STANDARD INSURANCE COMPANY"],
+            "kind": "organization",
+            "amount": 2166822
+          },
+          {
+            "rank": 47,
+            "name": "Lund Construction Co.",
+            "originalNames": ["Lund Construction Co."],
+            "kind": "organization",
+            "amount": 2089601
+          },
+          {
+            "rank": 48,
+            "name": "Safe Choice Security Inc.",
+            "originalNames": ["Safe Choice Security Inc."],
+            "kind": "organization",
+            "amount": 2076248
+          },
+          {
+            "rank": 49,
+            "name": "SHREE ENTERPRISES LLC dba THE GREENS",
+            "originalNames": ["SHREE ENTERPRISES LLC dba THE GREENS"],
+            "kind": "organization",
+            "amount": 2065980
+          },
+          {
+            "rank": 50,
+            "name": "ELK GROVE-F, INC dba ELK GROVE FORD",
+            "originalNames": ["ELK GROVE-F, INC dba ELK GROVE FORD"],
+            "kind": "organization",
+            "amount": 2046146
+          },
+          {
+            "rank": 51,
+            "name": "SALABER ASSOCIATES, INC. (SAI)",
+            "originalNames": ["SALABER ASSOCIATES, INC. (SAI)"],
+            "kind": "organization",
+            "amount": 2013017
+          },
+          {
+            "rank": 52,
+            "name": "PANISH SHEA BOYLE & RAVIPUDI LLP",
+            "originalNames": ["PANISH SHEA BOYLE & RAVIPUDI LLP"],
+            "kind": "organization",
+            "amount": 2000000
+          },
+          {
+            "rank": 53,
+            "name": "SACRAMENTO TRANSPORTATION AUTHORITY",
+            "originalNames": ["SACRAMENTO TRANSPORTATION AUTHORITY"],
+            "kind": "government",
+            "amount": 1993365
+          },
+          {
+            "rank": 54,
+            "name": "NAVAJO PIPELINES INC",
+            "originalNames": ["NAVAJO PIPELINES INC"],
+            "kind": "organization",
+            "amount": 1900834
+          },
+          {
+            "rank": 55,
+            "name": "AZEVEDO'S LANDSCAPE & MAINTENANCE, INC",
+            "originalNames": ["AZEVEDO'S LANDSCAPE & MAINTENANCE, INC"],
+            "kind": "organization",
+            "amount": 1881476
+          },
+          {
+            "rank": 56,
+            "name": "DELTA DENTAL PLAN OF CALIFORNIA",
+            "originalNames": ["DELTA DENTAL PLAN OF CALIFORNIA"],
+            "kind": "organization",
+            "amount": 1845906
+          },
+          {
+            "rank": 57,
+            "name": "BADGER METER INC",
+            "originalNames": ["BADGER METER INC"],
+            "kind": "organization",
+            "amount": 1761356
+          },
+          {
+            "rank": 58,
+            "name": "4LEAF, INC.",
+            "originalNames": ["4LEAF, INC."],
+            "kind": "organization",
+            "amount": 1750134
+          },
+          {
+            "rank": 59,
+            "name": "CDW GOVERNMENT",
+            "originalNames": ["CDW GOVERNMENT"],
+            "kind": "organization",
+            "amount": 1739548
+          },
+          {
+            "rank": 60,
+            "name": "SACRAMENTO POLICE OFFICERS ASSOCIATION",
+            "originalNames": ["SACRAMENTO POLICE OFFICERS ASSOCIATION"],
+            "kind": "organization",
+            "amount": 1701924
+          },
+          {
+            "rank": 61,
+            "name": "MYF INC. dba CSI ENGINEERING",
+            "originalNames": ["MYF INC. dba CSI ENGINEERING"],
+            "kind": "organization",
+            "amount": 1679304
+          },
+          {
+            "rank": 62,
+            "name": "MURPHY AUSTIN ADAMS SCHOENFELD LLP",
+            "originalNames": ["MURPHY AUSTIN ADAMS SCHOENFELD LLP"],
+            "kind": "organization",
+            "amount": 1663208
+          },
+          {
+            "rank": 63,
+            "name": "IPS GROUP, INC",
+            "originalNames": ["IPS GROUP, INC"],
+            "kind": "organization",
+            "amount": 1661798
+          },
+          {
+            "rank": 64,
+            "name": "BENNETT ENGINEERING SERVICES",
+            "originalNames": ["BENNETT ENGINEERING SERVICES"],
+            "kind": "organization",
+            "amount": 1654469
+          },
+          {
+            "rank": 65,
+            "name": "GOLD COUNTRY CONCRETE, INC",
+            "originalNames": ["GOLD COUNTRY CONCRETE, INC"],
+            "kind": "organization",
+            "amount": 1644047
+          },
+          {
+            "rank": 66,
+            "name": "CELLCO PARTNERSHIP dba VERIZON WIRELESS",
+            "originalNames": ["CELLCO PARTNERSHIP dba VERIZON WIRELESS"],
+            "kind": "organization",
+            "amount": 1612116
+          },
+          {
+            "rank": 67,
+            "name": "29SC T9 Phase A Property Owner LLC",
+            "originalNames": ["29SC T9 Phase A Property Owner LLC"],
+            "kind": "organization",
+            "amount": 1604943
+          },
+          {
+            "rank": 68,
+            "name": "PHOONG LAW CORPORATION",
+            "originalNames": ["PHOONG LAW CORPORATION"],
+            "kind": "organization",
+            "amount": 1584468
+          },
+          {
+            "rank": 69,
+            "name": "ST JOHN'S PROGRAM FOR REAL CHANGE",
+            "originalNames": ["ST JOHN'S PROGRAM FOR REAL CHANGE"],
+            "kind": "organization",
+            "amount": 1534055
+          },
+          {
+            "rank": 70,
+            "name": "MARTIN BROTHERS CONSTRUCTION",
+            "originalNames": ["MARTIN BROTHERS CONSTRUCTION"],
+            "kind": "organization",
+            "amount": 1513036
+          },
+          {
+            "rank": 71,
+            "name": "SACRAMENTO AREA FIRE FIGHTERS LOCAL 522",
+            "originalNames": ["SACRAMENTO AREA FIRE FIGHTERS LOCAL 522"],
+            "kind": "organization",
+            "amount": 1496003
+          },
+          {
+            "rank": 72,
+            "name": "WITTMAN ENTERPRISES, LLC",
+            "originalNames": ["WITTMAN ENTERPRISES, LLC"],
+            "kind": "organization",
+            "amount": 1461918
+          },
+          {
+            "rank": 73,
+            "name": "STEP UP ON SECOND STREET INC",
+            "originalNames": ["STEP UP ON SECOND STREET INC"],
+            "kind": "organization",
+            "amount": 1455648
+          },
+          {
+            "rank": 74,
+            "name": "NFB ENGINEERING, INC",
+            "originalNames": ["NFB ENGINEERING, INC"],
+            "kind": "organization",
+            "amount": 1432663
+          },
+          {
+            "rank": 75,
+            "name": "STATE OF CALIFORNIA",
+            "originalNames": ["STATE OF CALIFORNIA"],
+            "kind": "government",
+            "amount": 1429924
+          },
+          {
+            "rank": 76,
+            "name": "RANGER PIPELINES INCORPORATED",
+            "originalNames": ["RANGER PIPELINES INCORPORATED"],
+            "kind": "organization",
+            "amount": 1429605
+          },
+          {
+            "rank": 77,
+            "name": "PACE SUPPLY CORPORATION",
+            "originalNames": ["PACE SUPPLY CORPORATION"],
+            "kind": "organization",
+            "amount": 1410176
+          },
+          {
+            "rank": 78,
+            "name": "PAPE MACHINERY, INC",
+            "originalNames": ["PAPE MACHINERY, INC"],
+            "kind": "organization",
+            "amount": 1389980
+          },
+          {
+            "rank": 79,
+            "name": "STATE WATER RESOURCES CONTROL BOARD",
+            "originalNames": ["STATE WATER RESOURCES CONTROL BOARD"],
+            "kind": "government",
+            "amount": 1388603
+          },
+          {
+            "rank": 80,
+            "name": "ePLUS TECHNOLOGY INC",
+            "originalNames": ["ePLUS TECHNOLOGY INC"],
+            "kind": "organization",
+            "amount": 1382486
+          },
+          {
+            "rank": 81,
+            "name": "DN Tanks, Inc.",
+            "originalNames": ["DN Tanks, Inc."],
+            "kind": "organization",
+            "amount": 1373606
+          },
+          {
+            "rank": 82,
+            "name": "DURAMAX HOLDINGS, LLC dba OTTO",
+            "originalNames": ["DURAMAX HOLDINGS, LLC dba OTTO"],
+            "kind": "organization",
+            "amount": 1366031
+          },
+          {
+            "rank": 83,
+            "name": "NWN CORPORATION",
+            "originalNames": ["NWN CORPORATION"],
+            "kind": "organization",
+            "amount": 1355333
+          },
+          {
+            "rank": 84,
+            "name": "TEICHERT AGGREGATES",
+            "originalNames": ["TEICHERT AGGREGATES"],
+            "kind": "organization",
+            "amount": 1312708
+          },
+          {
+            "rank": 85,
+            "name": "Universal Building Services & Supply Co.",
+            "originalNames": ["Universal Building Services & Supply Co."],
+            "kind": "organization",
+            "amount": 1309640
+          },
+          {
+            "rank": 86,
+            "name": "SACRAMENTO STEPS FORWARD",
+            "originalNames": ["SACRAMENTO STEPS FORWARD"],
+            "kind": "organization",
+            "amount": 1299881
+          },
+          {
+            "rank": 87,
+            "name": "MORGAN TIRE OF SACRAMENTO INC",
+            "originalNames": ["MORGAN TIRE OF SACRAMENTO INC"],
+            "kind": "organization",
+            "amount": 1290866
+          },
+          {
+            "rank": 88,
+            "name": "NATOMAS CREEK, LLC",
+            "originalNames": ["NATOMAS CREEK, LLC"],
+            "kind": "organization",
+            "amount": 1284513
+          },
+          {
+            "rank": 89,
+            "name": "O.C. JONES & SONS, INC.",
+            "originalNames": ["O.C. JONES & SONS, INC.", "O.C. JONES & SONS INC"],
+            "kind": "organization",
+            "amount": 1281395
+          },
+          {
+            "rank": 90,
+            "name": "KONE INC",
+            "originalNames": ["KONE INC"],
+            "kind": "organization",
+            "amount": 1253939
+          },
+          {
+            "rank": 91,
+            "name": "SACRAMENTO DOWNTOWN ARENA, LLC",
+            "originalNames": ["SACRAMENTO DOWNTOWN ARENA, LLC"],
+            "kind": "organization",
+            "amount": 1225507
+          },
+          {
+            "rank": 92,
+            "name": "WABO LANDSCAPE & CONSTRUCTION, INC.",
+            "originalNames": ["WABO LANDSCAPE & CONSTRUCTION, INC."],
+            "kind": "organization",
+            "amount": 1206799
+          },
+          {
+            "rank": 93,
+            "name": "DEPARTMENT OF PARKS & RECREATION",
+            "originalNames": ["DEPARTMENT OF PARKS & RECREATION"],
+            "kind": "government",
+            "amount": 1182235
+          },
+          {
+            "rank": 94,
+            "name": "PDC CONSTRUCTION COMPANY, INC.,",
+            "originalNames": ["PDC CONSTRUCTION COMPANY, INC.,", "PDC Construction Company Inc"],
+            "kind": "organization",
+            "amount": 1159192
+          },
+          {
+            "rank": 95,
+            "name": "LIFE ASSIST, INC.",
+            "originalNames": ["LIFE ASSIST, INC."],
+            "kind": "organization",
+            "amount": 1157981
+          },
+          {
+            "rank": 96,
+            "name": "CSG CONSULTANTS INC.",
+            "originalNames": ["CSG CONSULTANTS INC."],
+            "kind": "organization",
+            "amount": 1155083
+          },
+          {
+            "rank": 97,
+            "name": "US BANK NATIONAL ASSOCIATION",
+            "originalNames": ["US BANK NATIONAL ASSOCIATION"],
+            "kind": "organization",
+            "amount": 1149331
+          },
+          {
+            "rank": 98,
+            "name": "LARRY WALKER ASSOCIATES INC",
+            "originalNames": ["LARRY WALKER ASSOCIATES INC"],
+            "kind": "organization",
+            "amount": 1149251
+          },
+          {
+            "rank": 99,
+            "name": "SACRAMENTO REGIONAL TRANSIT DISTRICT dba",
+            "originalNames": ["SACRAMENTO REGIONAL TRANSIT DISTRICT dba"],
+            "kind": "government",
+            "amount": 1149000
+          },
+          {
+            "rank": 100,
+            "name": "TNT INDUSTRIAL CONTRACTORS, INC",
+            "originalNames": ["TNT INDUSTRIAL CONTRACTORS, INC"],
+            "kind": "organization",
+            "amount": 1131183
+          }
+        ],
+        "individuals": {
+          "label": "Payments to individuals (names not shown)",
+          "amount": 36600216,
+          "payees": 6287
+        },
+        "notItemized": { "amount": 0, "labels": [] },
+        "other": 208058920,
+        "total": 595670637
+      },
+      "monthly": {
+        "kind": "value",
+        "months": [
+          { "month": "2023-07", "amount": 70017680 },
+          { "month": "2023-08", "amount": 55716627 },
+          { "month": "2023-09", "amount": 36044063 },
+          { "month": "2023-10", "amount": 58012815 },
+          { "month": "2023-11", "amount": 43169267 },
+          { "month": "2023-12", "amount": 43090676 },
+          { "month": "2024-01", "amount": 48288948 },
+          { "month": "2024-02", "amount": 48764658 },
+          { "month": "2024-03", "amount": 47524113 },
+          { "month": "2024-04", "amount": 49381368 },
+          { "month": "2024-05", "amount": 46089631 },
+          { "month": "2024-06", "amount": 49570791 }
+        ]
+      },
+      "receipts": {
+        "total": {
+          "sourceId": "sacramento-checks-issued-fy2024",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+          "note": "Every check whose date falls in the fiscal year's twelve months; count and sum of Check_Amount."
+        },
+        "byAgency": {
+          "sourceId": "sacramento-checks-issued-fy2024",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+          "note": "The table has no department column, so the whole year is one row for the City."
+        },
+        "payees": {
+          "sourceId": "sacramento-checks-issued-fy2024",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=0&resultRecordCount=1000&f=json",
+          "note": "Summed by Payee_Name, ordered by name, in pages of 1,000 groups (resultOffset 0, 1000, ...; 11 pages this year)."
+        },
+        "monthly": {
+          "sourceId": "sacramento-checks-issued-fy2024",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&orderByFields=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&f=json",
+          "note": "Summed by the year and month of Check_Date."
+        }
+      },
+      "notes": [
+        "Counts are checks: 42,701 this year, dated July 3, 2023 to June 28, 2024, to 10,931 payee names as written.",
+        "90 checks this year carry a zero amount and add nothing; they are counted as checks."
+      ]
+    },
+    {
+      "fiscalYear": 2025,
+      "label": "City fiscal year 2025 (July 2024 to June 2025)",
+      "complete": true,
+      "precision": 1,
+      "total": 633435938,
+      "paymentCount": 42797,
+      "byAgency": [
+        {
+          "id": "city-of-sacramento-department-not-published",
+          "name": "City of Sacramento (department not published)",
+          "originalNames": ["City of Sacramento (department not published)"],
+          "amount": 633435938,
+          "paymentCount": 42797
+        }
+      ],
+      "byCategory": {
+        "kind": "not_reported",
+        "note": "The Checks Issued table has no department, fund, account or purchase description: only the check date, number, payee and amount. What the money bought cannot be read from it."
+      },
+      "payees": {
+        "rows": [
+          {
+            "rank": 1,
+            "name": "KAISER FOUNDATION HEALTH PLAN. INC dba",
+            "originalNames": ["KAISER FOUNDATION HEALTH PLAN. INC dba"],
+            "kind": "organization",
+            "amount": 44950317
+          },
+          {
+            "rank": 2,
+            "name": "SUTTER HEALTH PLUS",
+            "originalNames": ["SUTTER HEALTH PLUS"],
+            "kind": "organization",
+            "amount": 23949928
+          },
+          {
+            "rank": 3,
+            "name": "COUNTY OF SACRAMENTO",
+            "originalNames": ["COUNTY OF SACRAMENTO"],
+            "kind": "government",
+            "amount": 14391986
+          },
+          {
+            "rank": 4,
+            "name": "DOWNTOWN RAILYARD VENTURE, LLC.",
+            "originalNames": [
+              "DOWNTOWN RAILYARD VENTURE, LLC.",
+              "DOWNTOWN RAILYARD VENTURE LLC",
+              "DOWNTOWN RAILYARD VENTURE, LLC"
+            ],
+            "kind": "organization",
+            "amount": 13050125
+          },
+          {
+            "rank": 5,
+            "name": "PUBLIC RISK INNOVATION, SOLUTIONS, AND",
+            "originalNames": ["PUBLIC RISK INNOVATION, SOLUTIONS, AND"],
+            "kind": "government",
+            "amount": 12873449
+          },
+          {
+            "rank": 6,
+            "name": "NAPA AUTO PARTS",
+            "originalNames": ["NAPA AUTO PARTS"],
+            "kind": "organization",
+            "amount": 10567868
+          },
+          {
+            "rank": 7,
+            "name": "LW Gateway LLC",
+            "originalNames": ["LW Gateway LLC"],
+            "kind": "organization",
+            "amount": 10000000
+          },
+          {
+            "rank": 8,
+            "name": "SAC VAL DISPOSAL",
+            "originalNames": ["SAC VAL DISPOSAL"],
+            "kind": "organization",
+            "amount": 9658948
+          },
+          {
+            "rank": 9,
+            "name": "ASHTON & PRICE, LLP",
+            "originalNames": ["ASHTON & PRICE, LLP"],
+            "kind": "organization",
+            "amount": 8490375
+          },
+          {
+            "rank": 10,
+            "name": "WESTERN HEALTH ADVANTAGE",
+            "originalNames": ["WESTERN HEALTH ADVANTAGE"],
+            "kind": "organization",
+            "amount": 7158470
+          },
+          {
+            "rank": 11,
+            "name": "ALLIANT INSURANCE SERVICES, INC.",
+            "originalNames": ["ALLIANT INSURANCE SERVICES, INC."],
+            "kind": "organization",
+            "amount": 7102068
+          },
+          {
+            "rank": 12,
+            "name": "DELTA DENTAL OF CALIFORNIA",
+            "originalNames": ["DELTA DENTAL OF CALIFORNIA"],
+            "kind": "organization",
+            "amount": 7053063
+          },
+          {
+            "rank": 13,
+            "name": "T & S CONSTRUCTION CO INC",
+            "originalNames": ["T & S CONSTRUCTION CO INC", "T&S CONSTRUCTION CO INC"],
+            "kind": "organization",
+            "amount": 6973122
+          },
+          {
+            "rank": 14,
+            "name": "DOWNTOWN FORD SALES, INC dba",
+            "originalNames": ["DOWNTOWN FORD SALES, INC dba"],
+            "kind": "organization",
+            "amount": 6637323
+          },
+          {
+            "rank": 15,
+            "name": "Universal Protection Service, LP dba",
+            "originalNames": ["Universal Protection Service, LP dba"],
+            "kind": "organization",
+            "amount": 6581940
+          },
+          {
+            "rank": 16,
+            "name": "George Reed, Inc",
+            "originalNames": ["George Reed, Inc", "GEORGE REED INC"],
+            "kind": "organization",
+            "amount": 6422613
+          },
+          {
+            "rank": 17,
+            "name": "HUNT & SONS, LLC",
+            "originalNames": ["HUNT & SONS, LLC"],
+            "kind": "organization",
+            "amount": 6269245
+          },
+          {
+            "rank": 18,
+            "name": "SACRAMENTO REG. FIRE/EMS COMM.CENTER",
+            "originalNames": ["SACRAMENTO REG. FIRE/EMS COMM.CENTER"],
+            "kind": "government",
+            "amount": 5736106
+          },
+          {
+            "rank": 19,
+            "name": "MARK THOMAS & COMPANY INC",
+            "originalNames": ["MARK THOMAS & COMPANY INC"],
+            "kind": "organization",
+            "amount": 5635705
+          },
+          {
+            "rank": 20,
+            "name": "Forensiclean LLC",
+            "originalNames": ["Forensiclean LLC"],
+            "kind": "organization",
+            "amount": 5436265
+          },
+          {
+            "rank": 21,
+            "name": "TLCS, INC",
+            "originalNames": ["TLCS, INC"],
+            "kind": "organization",
+            "amount": 5346411
+          },
+          {
+            "rank": 22,
+            "name": "California Wood Recycling, Inc dba",
+            "originalNames": ["California Wood Recycling, Inc dba"],
+            "kind": "organization",
+            "amount": 4955589
+          },
+          {
+            "rank": 23,
+            "name": "DOWNTOWN SACRAMENTO PARTNERSHIP",
+            "originalNames": ["DOWNTOWN SACRAMENTO PARTNERSHIP"],
+            "kind": "organization",
+            "amount": 4902473
+          },
+          {
+            "rank": 24,
+            "name": "LAW OFFICES OF MINER & KELLY",
+            "originalNames": ["LAW OFFICES OF MINER & KELLY"],
+            "kind": "organization",
+            "amount": 4750000
+          },
+          {
+            "rank": 25,
+            "name": "SEDGWICK CLAIMS MANAGEMENT",
+            "originalNames": ["SEDGWICK CLAIMS MANAGEMENT"],
+            "kind": "organization",
+            "amount": 4331479
+          },
+          {
+            "rank": 26,
+            "name": "DELL MARKETING LP., C/O DELL USA LP",
+            "originalNames": ["DELL MARKETING LP., C/O DELL USA LP"],
+            "kind": "organization",
+            "amount": 4321138
+          },
+          {
+            "rank": 27,
+            "name": "Sacramento Housing & Redevelopment",
+            "originalNames": ["Sacramento Housing & Redevelopment"],
+            "kind": "government",
+            "amount": 4250796
+          },
+          {
+            "rank": 28,
+            "name": "WEST COAST ARBORISTS, INC.",
+            "originalNames": ["WEST COAST ARBORISTS, INC."],
+            "kind": "organization",
+            "amount": 3762517
+          },
+          {
+            "rank": 29,
+            "name": "SCRANTON MANUFACTURING CO., INC.",
+            "originalNames": ["SCRANTON MANUFACTURING CO., INC."],
+            "kind": "organization",
+            "amount": 3699353
+          },
+          {
+            "rank": 30,
+            "name": "MARTIN BROTHERS CONSTRUCTION",
+            "originalNames": ["MARTIN BROTHERS CONSTRUCTION"],
+            "kind": "organization",
+            "amount": 3566914
+          },
+          {
+            "rank": 31,
+            "name": "SACRAMENTO AREA FLOOD CONTROL",
+            "originalNames": ["SACRAMENTO AREA FLOOD CONTROL"],
+            "kind": "government",
+            "amount": 3563230
+          },
+          {
+            "rank": 32,
+            "name": "SIERRA HEALTH AND LIFE INSURANCE CO. INC",
+            "originalNames": ["SIERRA HEALTH AND LIFE INSURANCE CO. INC"],
+            "kind": "organization",
+            "amount": 3238112
+          },
+          {
+            "rank": 33,
+            "name": "TJR RESOURCES INC",
+            "originalNames": ["TJR RESOURCES INC"],
+            "kind": "organization",
+            "amount": 3134851
+          },
+          {
+            "rank": 34,
+            "name": "GOLDEN STATE FIRE APPARATUS",
+            "originalNames": ["GOLDEN STATE FIRE APPARATUS"],
+            "kind": "organization",
+            "amount": 3122876
+          },
+          {
+            "rank": 35,
+            "name": "FIRST STEP HOUSING dba FIRST STEP",
+            "originalNames": ["FIRST STEP HOUSING dba FIRST STEP"],
+            "kind": "organization",
+            "amount": 3073906
+          },
+          {
+            "rank": 36,
+            "name": "STEP UP ON SECOND STREET INC",
+            "originalNames": ["STEP UP ON SECOND STREET INC"],
+            "kind": "organization",
+            "amount": 3047058
+          },
+          {
+            "rank": 37,
+            "name": "PARKER LANDSCAPE DEVELOPMENT, INC.",
+            "originalNames": ["PARKER LANDSCAPE DEVELOPMENT, INC."],
+            "kind": "organization",
+            "amount": 2986710
+          },
+          {
+            "rank": 38,
+            "name": "OLYMPIC LAND-CONSTRUCTION, INC.",
+            "originalNames": [
+              "OLYMPIC LAND-CONSTRUCTION, INC.",
+              "Olympic Land - Construction Inc."
+            ],
+            "kind": "organization",
+            "amount": 2958766
+          },
+          {
+            "rank": 39,
+            "name": "O.C. JONES & SONS, INC.",
+            "originalNames": ["O.C. JONES & SONS, INC."],
+            "kind": "organization",
+            "amount": 2828321
+          },
+          {
+            "rank": 40,
+            "name": "BADGER METER INC",
+            "originalNames": ["BADGER METER INC"],
+            "kind": "organization",
+            "amount": 2819929
+          },
+          {
+            "rank": 41,
+            "name": "CALIFORNIA FRUIT BUILDING, LLC",
+            "originalNames": ["CALIFORNIA FRUIT BUILDING, LLC"],
+            "kind": "organization",
+            "amount": 2800000
+          },
+          {
+            "rank": 42,
+            "name": "PG&E",
+            "originalNames": ["PG&E"],
+            "kind": "organization",
+            "amount": 2743594
+          },
+          {
+            "rank": 43,
+            "name": "TNT INDUSTRIAL CONTRACTORS, INC",
+            "originalNames": ["TNT INDUSTRIAL CONTRACTORS, INC"],
+            "kind": "organization",
+            "amount": 2676502
+          },
+          {
+            "rank": 44,
+            "name": "MEDIC AMBULANCE SERVICE, INC.",
+            "originalNames": ["MEDIC AMBULANCE SERVICE, INC."],
+            "kind": "organization",
+            "amount": 2658823
+          },
+          {
+            "rank": 45,
+            "name": "MOTOROLA INC.",
+            "originalNames": ["MOTOROLA INC."],
+            "kind": "organization",
+            "amount": 2621272
+          },
+          {
+            "rank": 46,
+            "name": "AXON ENTERPRISES, INC",
+            "originalNames": ["AXON ENTERPRISES, INC"],
+            "kind": "organization",
+            "amount": 2554253
+          },
+          {
+            "rank": 47,
+            "name": "PB LOADER CORPORATION",
+            "originalNames": ["PB LOADER CORPORATION"],
+            "kind": "organization",
+            "amount": 2417168
+          },
+          {
+            "rank": 48,
+            "name": "FARR CONSTRUCTION CORPORATION dba",
+            "originalNames": ["FARR CONSTRUCTION CORPORATION dba"],
+            "kind": "organization",
+            "amount": 2256128
+          },
+          {
+            "rank": 49,
+            "name": "STANDARD INSURANCE COMPANY",
+            "originalNames": ["STANDARD INSURANCE COMPANY"],
+            "kind": "organization",
+            "amount": 2219952
+          },
+          {
+            "rank": 50,
+            "name": "BRAUN NORTHWEST, INC",
+            "originalNames": ["BRAUN NORTHWEST, INC"],
+            "kind": "organization",
+            "amount": 2176058
+          },
+          {
+            "rank": 51,
+            "name": "SALABER ASSOCIATES, INC. (SAI)",
+            "originalNames": ["SALABER ASSOCIATES, INC. (SAI)"],
+            "kind": "organization",
+            "amount": 2025005
+          },
+          {
+            "rank": 52,
+            "name": "SWINERTON BUILDERS",
+            "originalNames": ["SWINERTON BUILDERS"],
+            "kind": "organization",
+            "amount": 1992956
+          },
+          {
+            "rank": 53,
+            "name": "AZEVEDO'S LANDSCAPE & MAINTENANCE, INC",
+            "originalNames": ["AZEVEDO'S LANDSCAPE & MAINTENANCE, INC"],
+            "kind": "organization",
+            "amount": 1930655
+          },
+          {
+            "rank": 54,
+            "name": "FRANKLIN T GASSAWAY & SONS INC",
+            "originalNames": ["FRANKLIN T GASSAWAY & SONS INC"],
+            "kind": "organization",
+            "amount": 1913620
+          },
+          {
+            "rank": 55,
+            "name": "WOOD RODGERS",
+            "originalNames": ["WOOD RODGERS"],
+            "kind": "organization",
+            "amount": 1909332
+          },
+          {
+            "rank": 56,
+            "name": "IPS GROUP, INC",
+            "originalNames": ["IPS GROUP, INC"],
+            "kind": "organization",
+            "amount": 1906620
+          },
+          {
+            "rank": 57,
+            "name": "PAUL & SONS, INC",
+            "originalNames": ["PAUL & SONS, INC"],
+            "kind": "organization",
+            "amount": 1869466
+          },
+          {
+            "rank": 58,
+            "name": "NWN CORPORATION",
+            "originalNames": ["NWN CORPORATION"],
+            "kind": "organization",
+            "amount": 1867696
+          },
+          {
+            "rank": 59,
+            "name": "CDW GOVERNMENT",
+            "originalNames": ["CDW GOVERNMENT"],
+            "kind": "organization",
+            "amount": 1812479
+          },
+          {
+            "rank": 60,
+            "name": "WITTMAN ENTERPRISES, LLC",
+            "originalNames": ["WITTMAN ENTERPRISES, LLC"],
+            "kind": "organization",
+            "amount": 1799369
+          },
+          {
+            "rank": 61,
+            "name": "WSP USA INC.",
+            "originalNames": ["WSP USA INC."],
+            "kind": "organization",
+            "amount": 1796825
+          },
+          {
+            "rank": 62,
+            "name": "SHELTER, INC.",
+            "originalNames": ["SHELTER, INC."],
+            "kind": "organization",
+            "amount": 1782445
+          },
+          {
+            "rank": 63,
+            "name": "29SC T9 Phase A Property Owner LLC",
+            "originalNames": ["29SC T9 Phase A Property Owner LLC"],
+            "kind": "organization",
+            "amount": 1758363
+          },
+          {
+            "rank": 64,
+            "name": "MIDTOWN SACRAMENTO PBID CORP dba",
+            "originalNames": ["MIDTOWN SACRAMENTO PBID CORP dba"],
+            "kind": "organization",
+            "amount": 1722041
+          },
+          {
+            "rank": 65,
+            "name": "SACRAMENTO AREA FIRE FIGHTERS LOCAL 522",
+            "originalNames": ["SACRAMENTO AREA FIRE FIGHTERS LOCAL 522"],
+            "kind": "organization",
+            "amount": 1704147
+          },
+          {
+            "rank": 66,
+            "name": "SACRAMENTO POLICE OFFICERS ASSOCIATION",
+            "originalNames": ["SACRAMENTO POLICE OFFICERS ASSOCIATION"],
+            "kind": "organization",
+            "amount": 1693267
+          },
+          {
+            "rank": 67,
+            "name": "STATE OF CALIFORNIA",
+            "originalNames": ["STATE OF CALIFORNIA"],
+            "kind": "government",
+            "amount": 1692641
+          },
+          {
+            "rank": 68,
+            "name": "DIXON MARINE SERVICES INC",
+            "originalNames": ["DIXON MARINE SERVICES INC"],
+            "kind": "organization",
+            "amount": 1691585
+          },
+          {
+            "rank": 69,
+            "name": "GOLD COUNTRY CONCRETE, INC",
+            "originalNames": ["GOLD COUNTRY CONCRETE, INC"],
+            "kind": "organization",
+            "amount": 1689255
+          },
+          {
+            "rank": 70,
+            "name": "NFB ENGINEERING, INC",
+            "originalNames": ["NFB ENGINEERING, INC"],
+            "kind": "organization",
+            "amount": 1668200
+          },
+          {
+            "rank": 71,
+            "name": "4LEAF, INC.",
+            "originalNames": ["4LEAF, INC."],
+            "kind": "organization",
+            "amount": 1656845
+          },
+          {
+            "rank": 72,
+            "name": "CELLCO PARTNERSHIP dba VERIZON WIRELESS",
+            "originalNames": ["CELLCO PARTNERSHIP dba VERIZON WIRELESS"],
+            "kind": "organization",
+            "amount": 1656763
+          },
+          {
+            "rank": 73,
+            "name": "RANGER PIPELINES INCORPORATED",
+            "originalNames": ["RANGER PIPELINES INCORPORATED"],
+            "kind": "organization",
+            "amount": 1655034
+          },
+          {
+            "rank": 74,
+            "name": "STRYKER SALES CORP dba STRYKER MEDICAL",
+            "originalNames": ["STRYKER SALES CORP dba STRYKER MEDICAL"],
+            "kind": "organization",
+            "amount": 1591152
+          },
+          {
+            "rank": 75,
+            "name": "SACRAMENTO TRANSPORTATION AUTHORITY",
+            "originalNames": ["SACRAMENTO TRANSPORTATION AUTHORITY"],
+            "kind": "government",
+            "amount": 1590827
+          },
+          {
+            "rank": 76,
+            "name": "Boyer Ford Trucks, Inc",
+            "originalNames": ["Boyer Ford Trucks, Inc"],
+            "kind": "organization",
+            "amount": 1565070
+          },
+          {
+            "rank": 77,
+            "name": "College Hotels Inc dba Motel 6",
+            "originalNames": ["College Hotels Inc dba Motel 6"],
+            "kind": "organization",
+            "amount": 1546267
+          },
+          {
+            "rank": 78,
+            "name": "ELK GROVE-F, INC dba ELK GROVE FORD",
+            "originalNames": ["ELK GROVE-F, INC dba ELK GROVE FORD"],
+            "kind": "organization",
+            "amount": 1517367
+          },
+          {
+            "rank": 79,
+            "name": "MARTIN GENERAL ENGINEERING INC",
+            "originalNames": ["MARTIN GENERAL ENGINEERING INC"],
+            "kind": "organization",
+            "amount": 1473242
+          },
+          {
+            "rank": 80,
+            "name": "Lund Construction Co.",
+            "originalNames": ["Lund Construction Co.", "LUND CONSTRUCTION CO"],
+            "kind": "organization",
+            "amount": 1469849
+          },
+          {
+            "rank": 81,
+            "name": "CAROLLO ENGINEERS INC",
+            "originalNames": ["CAROLLO ENGINEERS INC"],
+            "kind": "organization",
+            "amount": 1457933
+          },
+          {
+            "rank": 82,
+            "name": "PSOMAS",
+            "originalNames": ["PSOMAS"],
+            "kind": "organization",
+            "amount": 1439996
+          },
+          {
+            "rank": 83,
+            "name": "PRIDE INDUSTRIES ONE, INC. dba PRIDE",
+            "originalNames": ["PRIDE INDUSTRIES ONE, INC. dba PRIDE"],
+            "kind": "organization",
+            "amount": 1419832
+          },
+          {
+            "rank": 84,
+            "name": "MORGAN TIRE OF SACRAMENTO INC",
+            "originalNames": ["MORGAN TIRE OF SACRAMENTO INC", "MORGAN TIRE OF SACRAMENTO, INC"],
+            "kind": "organization",
+            "amount": 1373076
+          },
+          {
+            "rank": 85,
+            "name": "Universal Building Services & Supply Co.",
+            "originalNames": ["Universal Building Services & Supply Co."],
+            "kind": "organization",
+            "amount": 1361058
+          },
+          {
+            "rank": 86,
+            "name": "ePLUS TECHNOLOGY INC",
+            "originalNames": ["ePLUS TECHNOLOGY INC"],
+            "kind": "organization",
+            "amount": 1339804
+          },
+          {
+            "rank": 87,
+            "name": "P&A Administrative Services, Inc",
+            "originalNames": ["P&A Administrative Services, Inc"],
+            "kind": "organization",
+            "amount": 1332176
+          },
+          {
+            "rank": 88,
+            "name": "STATE WATER RESOURCES CONTROL BOARD",
+            "originalNames": ["STATE WATER RESOURCES CONTROL BOARD"],
+            "kind": "government",
+            "amount": 1311930
+          },
+          {
+            "rank": 89,
+            "name": "RIVERVIEW INTERNATIONAL TRUCKS LLC",
+            "originalNames": ["RIVERVIEW INTERNATIONAL TRUCKS LLC"],
+            "kind": "organization",
+            "amount": 1308812
+          },
+          {
+            "rank": 90,
+            "name": "PLACER COUNTY WATER AGENCY",
+            "originalNames": ["PLACER COUNTY WATER AGENCY"],
+            "kind": "government",
+            "amount": 1300000
+          },
+          {
+            "rank": 91,
+            "name": "ARB, INC.",
+            "originalNames": ["ARB, INC.", "ARB, INC", "ARB INC"],
+            "kind": "organization",
+            "amount": 1299794
+          },
+          {
+            "rank": 92,
+            "name": "COLLEGE OAK ROAD SOLUTIONS, LLC dba",
+            "originalNames": ["COLLEGE OAK ROAD SOLUTIONS, LLC dba"],
+            "kind": "organization",
+            "amount": 1290552
+          },
+          {
+            "rank": 93,
+            "name": "B&M BUILDERS, INC.",
+            "originalNames": ["B&M BUILDERS, INC.", "B & M BUILDERS INC"],
+            "kind": "organization",
+            "amount": 1283069
+          },
+          {
+            "rank": 94,
+            "name": "Costco Wholesale Corporation",
+            "originalNames": ["Costco Wholesale Corporation"],
+            "kind": "organization",
+            "amount": 1279363
+          },
+          {
+            "rank": 95,
+            "name": "G & G CONCRETE INC.",
+            "originalNames": ["G & G CONCRETE INC."],
+            "kind": "organization",
+            "amount": 1269526
+          },
+          {
+            "rank": 96,
+            "name": "LARRY WALKER ASSOCIATES INC",
+            "originalNames": ["LARRY WALKER ASSOCIATES INC"],
+            "kind": "organization",
+            "amount": 1260827
+          },
+          {
+            "rank": 97,
+            "name": "ATLANTIC SPECIALTY INSURANCE COMPANY",
+            "originalNames": ["ATLANTIC SPECIALTY INSURANCE COMPANY"],
+            "kind": "organization",
+            "amount": 1250000
+          },
+          {
+            "rank": 98,
+            "name": "BROWN AND CALDWELL",
+            "originalNames": ["BROWN AND CALDWELL"],
+            "kind": "organization",
+            "amount": 1246431
+          },
+          {
+            "rank": 99,
+            "name": "LIFE ASSIST, INC.",
+            "originalNames": ["LIFE ASSIST, INC."],
+            "kind": "organization",
+            "amount": 1240362
+          },
+          {
+            "rank": 100,
+            "name": "CCCS, INC. dba CORPORATE CONSTRUCTION",
+            "originalNames": ["CCCS, INC. dba CORPORATE CONSTRUCTION"],
+            "kind": "organization",
+            "amount": 1237473
+          }
+        ],
+        "individuals": {
+          "label": "Payments to individuals (names not shown)",
+          "amount": 23671625,
+          "payees": 6709
+        },
+        "notItemized": { "amount": 0, "labels": [] },
+        "other": 212790821,
+        "total": 633435938
+      },
+      "monthly": {
+        "kind": "value",
+        "months": [
+          { "month": "2024-07", "amount": 75177398 },
+          { "month": "2024-08", "amount": 56501706 },
+          { "month": "2024-09", "amount": 50461156 },
+          { "month": "2024-10", "amount": 49671411 },
+          { "month": "2024-11", "amount": 51345484 },
+          { "month": "2024-12", "amount": 50815558 },
+          { "month": "2025-01", "amount": 56668587 },
+          { "month": "2025-02", "amount": 39623754 },
+          { "month": "2025-03", "amount": 49424757 },
+          { "month": "2025-04", "amount": 46129975 },
+          { "month": "2025-05", "amount": 50311578 },
+          { "month": "2025-06", "amount": 57304574 }
+        ]
+      },
+      "receipts": {
+        "total": {
+          "sourceId": "sacramento-checks-issued-fy2025",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+          "note": "Every check whose date falls in the fiscal year's twelve months; count and sum of Check_Amount."
+        },
+        "byAgency": {
+          "sourceId": "sacramento-checks-issued-fy2025",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+          "note": "The table has no department column, so the whole year is one row for the City."
+        },
+        "payees": {
+          "sourceId": "sacramento-checks-issued-fy2025",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=0&resultRecordCount=1000&f=json",
+          "note": "Summed by Payee_Name, ordered by name, in pages of 1,000 groups (resultOffset 0, 1000, ...; 12 pages this year)."
+        },
+        "monthly": {
+          "sourceId": "sacramento-checks-issued-fy2025",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&orderByFields=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&f=json",
+          "note": "Summed by the year and month of Check_Date."
+        }
+      },
+      "notes": [
+        "Counts are checks: 42,797 this year, dated July 1, 2024 to June 30, 2025, to 11,434 payee names as written.",
+        "121 checks this year carry a zero amount and add nothing; they are counted as checks."
+      ]
+    },
+    {
+      "fiscalYear": 2026,
+      "label": "City fiscal year 2026 (July 2025 to June 2026)",
+      "complete": true,
+      "precision": 1,
+      "total": 692838442,
+      "paymentCount": 43894,
+      "byAgency": [
+        {
+          "id": "city-of-sacramento-department-not-published",
+          "name": "City of Sacramento (department not published)",
+          "originalNames": ["City of Sacramento (department not published)"],
+          "amount": 692838442,
+          "paymentCount": 43894
+        }
+      ],
+      "byCategory": {
+        "kind": "not_reported",
+        "note": "The Checks Issued table has no department, fund, account or purchase description: only the check date, number, payee and amount. What the money bought cannot be read from it."
+      },
+      "payees": {
+        "rows": [
+          {
+            "rank": 1,
+            "name": "KAISER FOUNDATION HEALTH PLAN. INC dba",
+            "originalNames": ["KAISER FOUNDATION HEALTH PLAN. INC dba"],
+            "kind": "organization",
+            "amount": 43191849
+          },
+          {
+            "rank": 2,
+            "name": "SUTTER HEALTH PLUS",
+            "originalNames": ["SUTTER HEALTH PLUS"],
+            "kind": "organization",
+            "amount": 26758294
+          },
+          {
+            "rank": 3,
+            "name": "PUBLIC RISK INNOVATION, SOLUTIONS, AND",
+            "originalNames": ["PUBLIC RISK INNOVATION, SOLUTIONS, AND"],
+            "kind": "government",
+            "amount": 16519565
+          },
+          {
+            "rank": 4,
+            "name": "DOWNTOWN RAILYARD VENTURE, LLC.",
+            "originalNames": [
+              "DOWNTOWN RAILYARD VENTURE, LLC.",
+              "Downtown Railyard Venture, LLC",
+              "Downtown Railyard Venture LLC"
+            ],
+            "kind": "organization",
+            "amount": 15684416
+          },
+          {
+            "rank": 5,
+            "name": "George Reed, Inc",
+            "originalNames": ["George Reed, Inc"],
+            "kind": "organization",
+            "amount": 15109219
+          },
+          {
+            "rank": 6,
+            "name": "DOBBS HEAVY DUTY HOLDINGS, LLC dba",
+            "originalNames": ["DOBBS HEAVY DUTY HOLDINGS, LLC dba"],
+            "kind": "organization",
+            "amount": 11573203
+          },
+          {
+            "rank": 7,
+            "name": "COUNTY OF SACRAMENTO",
+            "originalNames": ["COUNTY OF SACRAMENTO"],
+            "kind": "government",
+            "amount": 11270639
+          },
+          {
+            "rank": 8,
+            "name": "NAPA AUTO PARTS",
+            "originalNames": ["NAPA AUTO PARTS"],
+            "kind": "organization",
+            "amount": 10198765
+          },
+          {
+            "rank": 9,
+            "name": "SAC VAL DISPOSAL",
+            "originalNames": ["SAC VAL DISPOSAL"],
+            "kind": "organization",
+            "amount": 10057672
+          },
+          {
+            "rank": 10,
+            "name": "GHILOTTI CONSTRUCTION COMPANY, INC",
+            "originalNames": ["GHILOTTI CONSTRUCTION COMPANY, INC"],
+            "kind": "organization",
+            "amount": 9860075
+          },
+          {
+            "rank": 11,
+            "name": "Sacramento Housing & Redevelopment",
+            "originalNames": ["Sacramento Housing & Redevelopment"],
+            "kind": "government",
+            "amount": 9048298
+          },
+          {
+            "rank": 12,
+            "name": "SWINERTON BUILDERS",
+            "originalNames": ["SWINERTON BUILDERS"],
+            "kind": "organization",
+            "amount": 8179224
+          },
+          {
+            "rank": 13,
+            "name": "WESTERN HEALTH ADVANTAGE",
+            "originalNames": ["WESTERN HEALTH ADVANTAGE"],
+            "kind": "organization",
+            "amount": 7547827
+          },
+          {
+            "rank": 14,
+            "name": "DELTA DENTAL OF CALIFORNIA",
+            "originalNames": ["DELTA DENTAL OF CALIFORNIA"],
+            "kind": "organization",
+            "amount": 6995578
+          },
+          {
+            "rank": 15,
+            "name": "ALLIANT INSURANCE SERVICES, INC.",
+            "originalNames": ["ALLIANT INSURANCE SERVICES, INC."],
+            "kind": "organization",
+            "amount": 6939223
+          },
+          {
+            "rank": 16,
+            "name": "SACRAMENTO CONVENTION & VISITORS BUREAU",
+            "originalNames": ["SACRAMENTO CONVENTION & VISITORS BUREAU"],
+            "kind": "organization",
+            "amount": 6562922
+          },
+          {
+            "rank": 17,
+            "name": "DOWNTOWN SACRAMENTO PARTNERSHIP",
+            "originalNames": ["DOWNTOWN SACRAMENTO PARTNERSHIP"],
+            "kind": "organization",
+            "amount": 6433896
+          },
+          {
+            "rank": 18,
+            "name": "HUNT & SONS, LLC",
+            "originalNames": ["HUNT & SONS, LLC"],
+            "kind": "organization",
+            "amount": 6367284
+          },
+          {
+            "rank": 19,
+            "name": "SACRAMENTO REG. FIRE/EMS COMM.CENTER",
+            "originalNames": ["SACRAMENTO REG. FIRE/EMS COMM.CENTER"],
+            "kind": "government",
+            "amount": 6330556
+          },
+          {
+            "rank": 20,
+            "name": "OTTO CONSTRUCTION",
+            "originalNames": ["OTTO CONSTRUCTION"],
+            "kind": "organization",
+            "amount": 6305185
+          },
+          {
+            "rank": 21,
+            "name": "Universal Protection Service, LP dba",
+            "originalNames": ["Universal Protection Service, LP dba"],
+            "kind": "organization",
+            "amount": 6205953
+          },
+          {
+            "rank": 22,
+            "name": "MEDIC AMBULANCE SERVICE, INC.",
+            "originalNames": ["MEDIC AMBULANCE SERVICE, INC."],
+            "kind": "organization",
+            "amount": 5665692
+          },
+          {
+            "rank": 23,
+            "name": "California Wood Recycling, Inc dba",
+            "originalNames": ["California Wood Recycling, Inc dba"],
+            "kind": "organization",
+            "amount": 5595648
+          },
+          {
+            "rank": 24,
+            "name": "MARK THOMAS & COMPANY INC",
+            "originalNames": ["MARK THOMAS & COMPANY INC"],
+            "kind": "organization",
+            "amount": 5397388
+          },
+          {
+            "rank": 25,
+            "name": "VOLUNTEERS OF AMERICA - N CA & N NV",
+            "originalNames": ["VOLUNTEERS OF AMERICA - N CA & N NV"],
+            "kind": "organization",
+            "amount": 5184523
+          },
+          {
+            "rank": 26,
+            "name": "CAROLLO ENGINEERS INC",
+            "originalNames": ["CAROLLO ENGINEERS INC"],
+            "kind": "organization",
+            "amount": 5177262
+          },
+          {
+            "rank": 27,
+            "name": "RAY GASKIN SERVICE",
+            "originalNames": ["RAY GASKIN SERVICE"],
+            "kind": "organization",
+            "amount": 4913811
+          },
+          {
+            "rank": 28,
+            "name": "Foege Schumann Global Disaster Solutions",
+            "originalNames": ["Foege Schumann Global Disaster Solutions"],
+            "kind": "organization",
+            "amount": 4769432
+          },
+          {
+            "rank": 29,
+            "name": "SEDGWICK CLAIMS MANAGEMENT",
+            "originalNames": ["SEDGWICK CLAIMS MANAGEMENT"],
+            "kind": "organization",
+            "amount": 4613136
+          },
+          {
+            "rank": 30,
+            "name": "SACRAMENTO TRANSPORTATION AUTHORITY",
+            "originalNames": ["SACRAMENTO TRANSPORTATION AUTHORITY"],
+            "kind": "government",
+            "amount": 4428488
+          },
+          {
+            "rank": 31,
+            "name": "SACRAMENTO AREA FLOOD CONTROL",
+            "originalNames": ["SACRAMENTO AREA FLOOD CONTROL"],
+            "kind": "government",
+            "amount": 4427694
+          },
+          {
+            "rank": 32,
+            "name": "DOWNTOWN FORD SALES, INC dba",
+            "originalNames": ["DOWNTOWN FORD SALES, INC dba"],
+            "kind": "organization",
+            "amount": 4416321
+          },
+          {
+            "rank": 33,
+            "name": "BOSS Homes",
+            "originalNames": ["BOSS Homes"],
+            "kind": "organization",
+            "amount": 4381580
+          },
+          {
+            "rank": 34,
+            "name": "Department of Cannabis Control",
+            "originalNames": ["Department of Cannabis Control"],
+            "kind": "government",
+            "amount": 4318570
+          },
+          {
+            "rank": 35,
+            "name": "PARKER LANDSCAPE DEVELOPMENT, INC.",
+            "originalNames": ["PARKER LANDSCAPE DEVELOPMENT, INC."],
+            "kind": "organization",
+            "amount": 4233105
+          },
+          {
+            "rank": 36,
+            "name": "KAISER FOUNDATION HEALTH PLAN. INC",
+            "originalNames": ["KAISER FOUNDATION HEALTH PLAN. INC"],
+            "kind": "organization",
+            "amount": 4050053
+          },
+          {
+            "rank": 37,
+            "name": "SIERRA HEALTH AND LIFE INSURANCE CO. INC",
+            "originalNames": ["SIERRA HEALTH AND LIFE INSURANCE CO. INC"],
+            "kind": "organization",
+            "amount": 3984342
+          },
+          {
+            "rank": 38,
+            "name": "SORACCO, INC.",
+            "originalNames": ["SORACCO, INC."],
+            "kind": "organization",
+            "amount": 3970350
+          },
+          {
+            "rank": 39,
+            "name": "FIRST STEP HOUSING dba FIRST STEP",
+            "originalNames": ["FIRST STEP HOUSING dba FIRST STEP"],
+            "kind": "organization",
+            "amount": 3952028
+          },
+          {
+            "rank": 40,
+            "name": "AXON ENTERPRISE, INC",
+            "originalNames": ["AXON ENTERPRISE, INC"],
+            "kind": "organization",
+            "amount": 3598431
+          },
+          {
+            "rank": 41,
+            "name": "UNITED ASSIGNMENTS SCC",
+            "originalNames": ["UNITED ASSIGNMENTS SCC"],
+            "kind": "organization",
+            "amount": 3400000
+          },
+          {
+            "rank": 42,
+            "name": "NAVAJO PIPELINES INC",
+            "originalNames": ["NAVAJO PIPELINES INC"],
+            "kind": "organization",
+            "amount": 3317758
+          },
+          {
+            "rank": 43,
+            "name": "WEST COAST ARBORISTS, INC.",
+            "originalNames": ["WEST COAST ARBORISTS, INC."],
+            "kind": "organization",
+            "amount": 3210472
+          },
+          {
+            "rank": 44,
+            "name": "Carone and Company Inc",
+            "originalNames": ["Carone and Company Inc"],
+            "kind": "organization",
+            "amount": 3152829
+          },
+          {
+            "rank": 45,
+            "name": "TLCS, INC",
+            "originalNames": ["TLCS, INC"],
+            "kind": "organization",
+            "amount": 3147372
+          },
+          {
+            "rank": 46,
+            "name": "G&G Builders, Inc",
+            "originalNames": ["G&G Builders, Inc"],
+            "kind": "organization",
+            "amount": 3122021
+          },
+          {
+            "rank": 47,
+            "name": "O.C. JONES & SONS, INC.",
+            "originalNames": ["O.C. JONES & SONS, INC.", "O.C. JONES & SONS INC"],
+            "kind": "organization",
+            "amount": 3097391
+          },
+          {
+            "rank": 48,
+            "name": "NORTH NATOMAS JIBE, WALK.BIKE.BUS.",
+            "originalNames": ["NORTH NATOMAS JIBE, WALK.BIKE.BUS."],
+            "kind": "organization",
+            "amount": 3042320
+          },
+          {
+            "rank": 49,
+            "name": "GOLDEN STATE FIRE APPARATUS",
+            "originalNames": ["GOLDEN STATE FIRE APPARATUS"],
+            "kind": "organization",
+            "amount": 2964604
+          },
+          {
+            "rank": 50,
+            "name": "ELK GROVE-F, INC dba ELK GROVE FORD",
+            "originalNames": ["ELK GROVE-F, INC dba ELK GROVE FORD"],
+            "kind": "organization",
+            "amount": 2889162
+          },
+          {
+            "rank": 51,
+            "name": "The Gathering Inn",
+            "originalNames": ["The Gathering Inn"],
+            "kind": "organization",
+            "amount": 2798251
+          },
+          {
+            "rank": 52,
+            "name": "TRIAMID CONSTRUCTION OF CENTRAL",
+            "originalNames": ["TRIAMID CONSTRUCTION OF CENTRAL"],
+            "kind": "organization",
+            "amount": 2797205
+          },
+          {
+            "rank": 53,
+            "name": "UNIVERSITY ENTERPRISES, INC.",
+            "originalNames": ["UNIVERSITY ENTERPRISES, INC."],
+            "kind": "organization",
+            "amount": 2727124
+          },
+          {
+            "rank": 54,
+            "name": "BADGER METER INC",
+            "originalNames": ["BADGER METER INC"],
+            "kind": "organization",
+            "amount": 2685407
+          },
+          {
+            "rank": 55,
+            "name": "IPS GROUP, INC",
+            "originalNames": ["IPS GROUP, INC"],
+            "kind": "organization",
+            "amount": 2654793
+          },
+          {
+            "rank": 56,
+            "name": "STEP UP ON SECOND STREET INC",
+            "originalNames": ["STEP UP ON SECOND STREET INC"],
+            "kind": "organization",
+            "amount": 2634460
+          },
+          {
+            "rank": 57,
+            "name": "DUNCAN SOLUTIONS, INC dba PROFESSIONAL",
+            "originalNames": ["DUNCAN SOLUTIONS, INC dba PROFESSIONAL"],
+            "kind": "organization",
+            "amount": 2609409
+          },
+          {
+            "rank": 58,
+            "name": "DELL MARKETING LP., C/O DELL USA LP",
+            "originalNames": ["DELL MARKETING LP., C/O DELL USA LP"],
+            "kind": "organization",
+            "amount": 2572808
+          },
+          {
+            "rank": 59,
+            "name": "MIDTOWN SACRAMENTO PBID CORP dba",
+            "originalNames": ["MIDTOWN SACRAMENTO PBID CORP dba"],
+            "kind": "organization",
+            "amount": 2569276
+          },
+          {
+            "rank": 60,
+            "name": "MOTOROLA INC.",
+            "originalNames": ["MOTOROLA INC."],
+            "kind": "organization",
+            "amount": 2542660
+          },
+          {
+            "rank": 61,
+            "name": "PG&E",
+            "originalNames": ["PG&E"],
+            "kind": "organization",
+            "amount": 2538590
+          },
+          {
+            "rank": 62,
+            "name": "Housing Connector",
+            "originalNames": ["Housing Connector"],
+            "kind": "organization",
+            "amount": 2459147
+          },
+          {
+            "rank": 63,
+            "name": "TNT INDUSTRIAL CONTRACTORS, INC",
+            "originalNames": ["TNT INDUSTRIAL CONTRACTORS, INC"],
+            "kind": "organization",
+            "amount": 2317940
+          },
+          {
+            "rank": 64,
+            "name": "FARR CONSTRUCTION CORPORATION dba",
+            "originalNames": ["FARR CONSTRUCTION CORPORATION dba"],
+            "kind": "organization",
+            "amount": 2300051
+          },
+          {
+            "rank": 65,
+            "name": "STATE OF CALIFORNIA",
+            "originalNames": ["STATE OF CALIFORNIA"],
+            "kind": "government",
+            "amount": 2282459
+          },
+          {
+            "rank": 66,
+            "name": "STANDARD INSURANCE COMPANY",
+            "originalNames": ["STANDARD INSURANCE COMPANY"],
+            "kind": "organization",
+            "amount": 2235662
+          },
+          {
+            "rank": 67,
+            "name": "PB LOADER CORPORATION",
+            "originalNames": ["PB LOADER CORPORATION"],
+            "kind": "organization",
+            "amount": 2050220
+          },
+          {
+            "rank": 68,
+            "name": "SALABER ASSOCIATES, INC. (SAI)",
+            "originalNames": ["SALABER ASSOCIATES, INC. (SAI)"],
+            "kind": "organization",
+            "amount": 2010292
+          },
+          {
+            "rank": 69,
+            "name": "METLIFE TOWER RESOURCES GROUP, INC",
+            "originalNames": ["METLIFE TOWER RESOURCES GROUP, INC"],
+            "kind": "organization",
+            "amount": 2000000
+          },
+          {
+            "rank": 70,
+            "name": "Universal Building Services & Supply Co.",
+            "originalNames": ["Universal Building Services & Supply Co."],
+            "kind": "organization",
+            "amount": 1950975
+          },
+          {
+            "rank": 71,
+            "name": "WITTMAN ENTERPRISES, LLC",
+            "originalNames": ["WITTMAN ENTERPRISES, LLC"],
+            "kind": "organization",
+            "amount": 1913860
+          },
+          {
+            "rank": 72,
+            "name": "SACRAMENTO AREA FIRE FIGHTERS LOCAL 522",
+            "originalNames": ["SACRAMENTO AREA FIRE FIGHTERS LOCAL 522"],
+            "kind": "organization",
+            "amount": 1899301
+          },
+          {
+            "rank": 73,
+            "name": "NFB ENGINEERING, INC",
+            "originalNames": ["NFB ENGINEERING, INC"],
+            "kind": "organization",
+            "amount": 1842570
+          },
+          {
+            "rank": 74,
+            "name": "KIMLEY-HORN & ASSOCIATES INC",
+            "originalNames": ["KIMLEY-HORN & ASSOCIATES INC"],
+            "kind": "organization",
+            "amount": 1748873
+          },
+          {
+            "rank": 75,
+            "name": "AZEVEDO'S LANDSCAPE & MAINTENANCE, INC",
+            "originalNames": ["AZEVEDO'S LANDSCAPE & MAINTENANCE, INC"],
+            "kind": "organization",
+            "amount": 1741041
+          },
+          {
+            "rank": 76,
+            "name": "72 HR LLC dba NATIONAL AUTO FLEET GROUP",
+            "originalNames": ["72 HR LLC dba NATIONAL AUTO FLEET GROUP"],
+            "kind": "organization",
+            "amount": 1729605
+          },
+          {
+            "rank": 77,
+            "name": "CRAYON SOFTWARE EXPERTS LLC",
+            "originalNames": ["CRAYON SOFTWARE EXPERTS LLC"],
+            "kind": "organization",
+            "amount": 1706360
+          },
+          {
+            "rank": 78,
+            "name": "SACRAMENTO POLICE OFFICERS ASSOCIATION",
+            "originalNames": ["SACRAMENTO POLICE OFFICERS ASSOCIATION"],
+            "kind": "organization",
+            "amount": 1653725
+          },
+          {
+            "rank": 79,
+            "name": "COLLINS ELECTRICAL COMPANY, INC",
+            "originalNames": ["COLLINS ELECTRICAL COMPANY, INC"],
+            "kind": "organization",
+            "amount": 1650528
+          },
+          {
+            "rank": 80,
+            "name": "Aidkit, Inc.",
+            "originalNames": ["Aidkit, Inc."],
+            "kind": "organization",
+            "amount": 1635000
+          },
+          {
+            "rank": 81,
+            "name": "FRANKLIN T GASSAWAY & SONS INC",
+            "originalNames": ["FRANKLIN T GASSAWAY & SONS INC"],
+            "kind": "organization",
+            "amount": 1626099
+          },
+          {
+            "rank": 82,
+            "name": "College Hotels Inc dba Motel 6",
+            "originalNames": ["College Hotels Inc dba Motel 6"],
+            "kind": "organization",
+            "amount": 1605967
+          },
+          {
+            "rank": 83,
+            "name": "BRAUN NORTHWEST, INC",
+            "originalNames": ["BRAUN NORTHWEST, INC"],
+            "kind": "organization",
+            "amount": 1505168
+          },
+          {
+            "rank": 84,
+            "name": "WOOD RODGERS, INC.",
+            "originalNames": ["WOOD RODGERS, INC."],
+            "kind": "organization",
+            "amount": 1492278
+          },
+          {
+            "rank": 85,
+            "name": "P&A Administrative Services, Inc",
+            "originalNames": ["P&A Administrative Services, Inc"],
+            "kind": "organization",
+            "amount": 1481578
+          },
+          {
+            "rank": 86,
+            "name": "AT&T",
+            "originalNames": ["AT&T"],
+            "kind": "organization",
+            "amount": 1472030
+          },
+          {
+            "rank": 87,
+            "name": "LIFE ASSIST, INC.",
+            "originalNames": ["LIFE ASSIST, INC."],
+            "kind": "organization",
+            "amount": 1456782
+          },
+          {
+            "rank": 88,
+            "name": "HDR CONSTRUCTION CONTROL CORPORATION",
+            "originalNames": ["HDR CONSTRUCTION CONTROL CORPORATION"],
+            "kind": "organization",
+            "amount": 1452284
+          },
+          {
+            "rank": 89,
+            "name": "PACE SUPPLY CORPORATION",
+            "originalNames": ["PACE SUPPLY CORPORATION"],
+            "kind": "organization",
+            "amount": 1437047
+          },
+          {
+            "rank": 90,
+            "name": "MUTUAL of OMAHA STRUCTURED SETTLEMENT CO",
+            "originalNames": ["MUTUAL of OMAHA STRUCTURED SETTLEMENT CO"],
+            "kind": "organization",
+            "amount": 1424494
+          },
+          {
+            "rank": 91,
+            "name": "CELLCO PARTNERSHIP dba VERIZON WIRELESS",
+            "originalNames": ["CELLCO PARTNERSHIP dba VERIZON WIRELESS"],
+            "kind": "organization",
+            "amount": 1418243
+          },
+          {
+            "rank": 92,
+            "name": "Bartley Pump PM, LLC dba PumpMan Norcal",
+            "originalNames": ["Bartley Pump PM, LLC dba PumpMan Norcal"],
+            "kind": "organization",
+            "amount": 1408982
+          },
+          {
+            "rank": 93,
+            "name": "Jibboom Hotels Inc dba Motel 6",
+            "originalNames": ["Jibboom Hotels Inc dba Motel 6"],
+            "kind": "organization",
+            "amount": 1407205
+          },
+          {
+            "rank": 94,
+            "name": "UNICO ENGINEERING INC",
+            "originalNames": ["UNICO ENGINEERING INC"],
+            "kind": "organization",
+            "amount": 1385508
+          },
+          {
+            "rank": 95,
+            "name": "MARTIN BROTHERS CONSTRUCTION",
+            "originalNames": ["MARTIN BROTHERS CONSTRUCTION"],
+            "kind": "organization",
+            "amount": 1382922
+          },
+          {
+            "rank": 96,
+            "name": "SCRANTON MANUFACTURING CO., INC.",
+            "originalNames": ["SCRANTON MANUFACTURING CO., INC."],
+            "kind": "organization",
+            "amount": 1361671
+          },
+          {
+            "rank": 97,
+            "name": "CDW GOVERNMENT",
+            "originalNames": ["CDW GOVERNMENT"],
+            "kind": "organization",
+            "amount": 1360397
+          },
+          {
+            "rank": 98,
+            "name": "KONE INC",
+            "originalNames": ["KONE INC"],
+            "kind": "organization",
+            "amount": 1348465
+          },
+          {
+            "rank": 99,
+            "name": "4LEAF, INC.",
+            "originalNames": ["4LEAF, INC."],
+            "kind": "organization",
+            "amount": 1313585
+          },
+          {
+            "rank": 100,
+            "name": "PAUL & SONS, INC",
+            "originalNames": ["PAUL & SONS, INC"],
+            "kind": "organization",
+            "amount": 1297385
+          }
+        ],
+        "individuals": {
+          "label": "Payments to individuals (names not shown)",
+          "amount": 21700021,
+          "payees": 7191
+        },
+        "notItemized": { "amount": 0, "labels": [] },
+        "other": 210681313,
+        "total": 692838442
+      },
+      "monthly": {
+        "kind": "value",
+        "months": [
+          { "month": "2025-07", "amount": 87732577 },
+          { "month": "2025-08", "amount": 65558729 },
+          { "month": "2025-09", "amount": 48986742 },
+          { "month": "2025-10", "amount": 55374291 },
+          { "month": "2025-11", "amount": 42974273 },
+          { "month": "2025-12", "amount": 59873466 },
+          { "month": "2026-01", "amount": 43316633 },
+          { "month": "2026-02", "amount": 53712090 },
+          { "month": "2026-03", "amount": 63112240 },
+          { "month": "2026-04", "amount": 63244085 },
+          { "month": "2026-05", "amount": 55342668 },
+          { "month": "2026-06", "amount": 53610648 }
+        ]
+      },
+      "receipts": {
+        "total": {
+          "sourceId": "sacramento-checks-issued-fy2026",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+          "note": "Every check whose date falls in the fiscal year's twelve months; count and sum of Check_Amount."
+        },
+        "byAgency": {
+          "sourceId": "sacramento-checks-issued-fy2026",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+          "note": "The table has no department column, so the whole year is one row for the City."
+        },
+        "payees": {
+          "sourceId": "sacramento-checks-issued-fy2026",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Payee_Name&orderByFields=Payee_Name&resultOffset=0&resultRecordCount=1000&f=json",
+          "note": "Summed by Payee_Name, ordered by name, in pages of 1,000 groups (resultOffset 0, 1000, ...; 12 pages this year)."
+        },
+        "monthly": {
+          "sourceId": "sacramento-checks-issued-fy2026",
+          "query": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&orderByFields=EXTRACT%28YEAR+FROM+Check_Date%29%2CEXTRACT%28MONTH+FROM+Check_Date%29&f=json",
+          "note": "Summed by the year and month of Check_Date."
+        }
+      },
+      "notes": [
+        "Counts are checks: 43,894 this year, dated July 1, 2025 to June 30, 2026, to 11,934 payee names as written.",
+        "164 checks this year carry a zero amount and add nothing; they are counted as checks."
+      ]
+    }
+  ],
+  "redactionLog": {
+    "rules": [
+      "Individuals are never named. A payee is counted under 'Payments to individuals (names not shown)' when the state marks it as a person (an entity type such as 'Individual - Sole Proprietor'), when the state withheld the name ('Undisclosed', 'Masked to protect Not Public Data'), or when the name reads as a person's (pipeline/checkbooks/lib/person.ts).",
+      "Organizations are named only as recorded payees, and only on positive evidence that they are organizations: a legal form or an institutional word in the name, the state's own entity type, or a reviewed list kept per state.",
+      "A top payee without that evidence is held back, counted with all other payees, and logged here as 'unverified_name_held'.",
+      "No salaries of individuals: payroll is not part of a checkbook, and any payment to a person, in any category, is only counted in the individuals total.",
+      "Bulk lines the state records without a payee are shown as not itemized, under the state's own label.",
+      "namesDigest is the sha256 of the withheld names (normalized, sorted, one per line), so an auditor holding the raw files can confirm the set without the names being published."
+    ],
+    "years": [
+      {
+        "fiscalYear": 2023,
+        "byReason": [
+          {
+            "reason": "person_like_name",
+            "payees": 6799,
+            "amount": 25793040,
+            "rules": {
+              "comma_joined_name": 1986,
+              "credential_or_suffix": 85,
+              "dba_person": 193,
+              "estate_of_person": 13,
+              "given_name": 4097,
+              "honorific": 2,
+              "initial": 62,
+              "personal_trust": 343,
+              "practice_of_person": 5,
+              "trustee_of_person": 13
+            }
+          },
+          { "reason": "state_flag_individual", "payees": 1, "amount": 5195091 },
+          {
+            "reason": "unverified_name_held",
+            "payees": 1,
+            "amount": 1700000,
+            "rules": { "embedded_person_name": 1 }
+          }
+        ],
+        "namesDigest": "61a729d2a35825698aef3904e4befee4b453ff7244afd6237873878ac1725f45"
+      },
+      {
+        "fiscalYear": 2024,
+        "byReason": [
+          {
+            "reason": "person_like_name",
+            "payees": 6286,
+            "amount": 29202199,
+            "rules": {
+              "comma_joined_name": 1356,
+              "credential_or_suffix": 78,
+              "dba_person": 185,
+              "estate_of_person": 13,
+              "given_name": 4279,
+              "honorific": 1,
+              "initial": 71,
+              "personal_trust": 283,
+              "practice_of_person": 2,
+              "trustee_of_person": 18
+            }
+          },
+          { "reason": "state_flag_individual", "payees": 1, "amount": 7398017 }
+        ],
+        "namesDigest": "42dfa8886be99d86431660cc31983ecacbdd405e8cdfc230e56d91cf4fd6e3ff"
+      },
+      {
+        "fiscalYear": 2025,
+        "byReason": [
+          {
+            "reason": "person_like_name",
+            "payees": 6708,
+            "amount": 22749592,
+            "rules": {
+              "comma_joined_name": 1792,
+              "credential_or_suffix": 89,
+              "dba_person": 169,
+              "estate_of_person": 20,
+              "given_name": 4186,
+              "honorific": 3,
+              "initial": 39,
+              "personal_trust": 378,
+              "practice_of_person": 4,
+              "trustee_of_person": 28
+            }
+          },
+          { "reason": "state_flag_individual", "payees": 1, "amount": 922034 },
+          {
+            "reason": "unverified_name_held",
+            "payees": 1,
+            "amount": 1250000,
+            "rules": { "embedded_person_name": 1 }
+          }
+        ],
+        "namesDigest": "f947c07fef017d1c84f20e39026b0616cd9fa07192817969a27688ed4b45351f"
+      },
+      {
+        "fiscalYear": 2026,
+        "byReason": [
+          {
+            "reason": "person_like_name",
+            "payees": 7189,
+            "amount": 21367978,
+            "rules": {
+              "comma_joined_name": 1766,
+              "credential_or_suffix": 89,
+              "dba_person": 158,
+              "estate_of_person": 23,
+              "given_name": 4629,
+              "honorific": 2,
+              "initial": 60,
+              "personal_trust": 444,
+              "practice_of_person": 3,
+              "trustee_of_person": 15
+            }
+          },
+          { "reason": "state_flag_individual", "payees": 1, "amount": 331977 },
+          { "reason": "state_redacted", "payees": 1, "amount": 65 }
+        ],
+        "namesDigest": "2e48494d26c84c95b08c5286ab9fca8d79dd4a66caabab51502aa3db48ffc03b"
+      }
+    ]
+  },
+  "reconciliation": [
+    {
+      "check": "agency_sum",
+      "fiscalYear": 2023,
+      "ours": 525632247,
+      "theirs": 525632247,
+      "ratio": null,
+      "status": "pass",
+      "note": "Agencies equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2023"
+    },
+    {
+      "check": "payee_sum",
+      "fiscalYear": 2023,
+      "ours": 525632247,
+      "theirs": 525632247,
+      "ratio": null,
+      "status": "pass",
+      "note": "Listed payees, payments to individuals, unitemized payments and all other payees equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2023"
+    },
+    {
+      "check": "monthly_sum",
+      "fiscalYear": 2023,
+      "ours": 525632247,
+      "theirs": 525632247,
+      "ratio": null,
+      "status": "pass",
+      "note": "Months equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2023"
+    },
+    {
+      "check": "source_total",
+      "fiscalYear": 2023,
+      "ours": 525632247,
+      "theirs": 525632247,
+      "ratio": null,
+      "status": "pass",
+      "note": "The total equals the source's own total for the year, queried separately. The service's own count and sum for the year (42,359 checks, the same count as the payee and month queries), from its statistics query: https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202207+AND+202306&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+      "sourceId": "sacramento-checks-issued-fy2023"
+    },
+    {
+      "check": "agency_sum",
+      "fiscalYear": 2024,
+      "ours": 595670637,
+      "theirs": 595670637,
+      "ratio": null,
+      "status": "pass",
+      "note": "Agencies equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2024"
+    },
+    {
+      "check": "payee_sum",
+      "fiscalYear": 2024,
+      "ours": 595670637,
+      "theirs": 595670637,
+      "ratio": null,
+      "status": "pass",
+      "note": "Listed payees, payments to individuals, unitemized payments and all other payees equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2024"
+    },
+    {
+      "check": "monthly_sum",
+      "fiscalYear": 2024,
+      "ours": 595670637,
+      "theirs": 595670637,
+      "ratio": null,
+      "status": "pass",
+      "note": "Months equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2024"
+    },
+    {
+      "check": "source_total",
+      "fiscalYear": 2024,
+      "ours": 595670637,
+      "theirs": 595670637,
+      "ratio": null,
+      "status": "pass",
+      "note": "The total equals the source's own total for the year, queried separately. The service's own count and sum for the year (42,701 checks, the same count as the payee and month queries), from its statistics query: https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202307+AND+202406&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+      "sourceId": "sacramento-checks-issued-fy2024"
+    },
+    {
+      "check": "agency_sum",
+      "fiscalYear": 2025,
+      "ours": 633435938,
+      "theirs": 633435938,
+      "ratio": null,
+      "status": "pass",
+      "note": "Agencies equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2025"
+    },
+    {
+      "check": "payee_sum",
+      "fiscalYear": 2025,
+      "ours": 633435938,
+      "theirs": 633435938,
+      "ratio": null,
+      "status": "pass",
+      "note": "Listed payees, payments to individuals, unitemized payments and all other payees equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2025"
+    },
+    {
+      "check": "monthly_sum",
+      "fiscalYear": 2025,
+      "ours": 633435938,
+      "theirs": 633435938,
+      "ratio": null,
+      "status": "pass",
+      "note": "Months equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2025"
+    },
+    {
+      "check": "source_total",
+      "fiscalYear": 2025,
+      "ours": 633435938,
+      "theirs": 633435938,
+      "ratio": null,
+      "status": "pass",
+      "note": "The total equals the source's own total for the year, queried separately. The service's own count and sum for the year (42,797 checks, the same count as the payee and month queries), from its statistics query: https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202407+AND+202506&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+      "sourceId": "sacramento-checks-issued-fy2025"
+    },
+    {
+      "check": "agency_sum",
+      "fiscalYear": 2026,
+      "ours": 692838442,
+      "theirs": 692838442,
+      "ratio": null,
+      "status": "pass",
+      "note": "Agencies equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2026"
+    },
+    {
+      "check": "payee_sum",
+      "fiscalYear": 2026,
+      "ours": 692838442,
+      "theirs": 692838442,
+      "ratio": null,
+      "status": "pass",
+      "note": "Listed payees, payments to individuals, unitemized payments and all other payees equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2026"
+    },
+    {
+      "check": "monthly_sum",
+      "fiscalYear": 2026,
+      "ours": 692838442,
+      "theirs": 692838442,
+      "ratio": null,
+      "status": "pass",
+      "note": "Months equal the year's total.",
+      "sourceId": "sacramento-checks-issued-fy2026"
+    },
+    {
+      "check": "source_total",
+      "fiscalYear": 2026,
+      "ours": 692838442,
+      "theirs": 692838442,
+      "ratio": null,
+      "status": "pass",
+      "note": "The total equals the source's own total for the year, queried separately. The service's own count and sum for the year (43,894 checks, the same count as the payee and month queries), from its statistics query: https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0/query?where=EXTRACT%28YEAR+FROM+Check_Date%29+*+100+%2B+EXTRACT%28MONTH+FROM+Check_Date%29+BETWEEN+202507+AND+202606&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22checks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Check_Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22first%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Check_Date%22%2C%22outStatisticFieldName%22%3A%22last%22%7D%5D&f=json",
+      "sourceId": "sacramento-checks-issued-fy2026"
+    },
+    {
+      "check": "census_ratio",
+      "fiscalYear": 2023,
+      "ours": 525632247,
+      "theirs": 1911765000,
+      "ratio": 0.2749,
+      "status": "explained",
+      "note": "Ratio 0.27, within the expected range 0.15–0.45. Census city-government general expenditure counts City payroll and the payments the City makes other than by accounts-payable check (pension contributions, most debt service, utility bills), none of which are in the Checks Issued table; the checks hold mostly purchases, contracts, health plan premiums and refunds. So the checks come to about a third of Census spending or less.",
+      "sourceId": "cities-census-aslgf-units-2023"
+    },
+    {
+      "check": "census_ratio",
+      "fiscalYear": 2024,
+      "ours": 595670637,
+      "theirs": 2081579000,
+      "ratio": 0.2862,
+      "status": "explained",
+      "note": "Ratio 0.29, within the expected range 0.15–0.45. Census city-government general expenditure counts City payroll and the payments the City makes other than by accounts-payable check (pension contributions, most debt service, utility bills), none of which are in the Checks Issued table; the checks hold mostly purchases, contracts, health plan premiums and refunds. So the checks come to about a third of Census spending or less.",
+      "sourceId": "cities-census-aslgf-units-2024"
+    },
+    {
+      "check": "state_ledger_ratio",
+      "fiscalYear": 2023,
+      "ours": 525632247,
+      "theirs": 1046039000,
+      "ratio": 0.5025,
+      "status": "explained",
+      "note": "Ratio 0.50, within the expected range 0.3–0.75. Expected gap: the governmental funds' expenditures hold City payroll and the payments made other than by accounts-payable check (pension contributions, most debt service), which are not in the Checks Issued table; the checks also hold the enterprise funds' purchases (water, wastewater, solid waste, parking), which are outside the governmental funds.",
+      "sourceId": "sacramento-acfr-fy2025"
+    },
+    {
+      "check": "state_ledger_ratio",
+      "fiscalYear": 2024,
+      "ours": 595670637,
+      "theirs": 1146826000,
+      "ratio": 0.5194,
+      "status": "explained",
+      "note": "Ratio 0.52, within the expected range 0.3–0.75. Expected gap: the governmental funds' expenditures hold City payroll and the payments made other than by accounts-payable check (pension contributions, most debt service), which are not in the Checks Issued table; the checks also hold the enterprise funds' purchases (water, wastewater, solid waste, parking), which are outside the governmental funds.",
+      "sourceId": "sacramento-acfr-fy2025"
+    },
+    {
+      "check": "state_ledger_ratio",
+      "fiscalYear": 2025,
+      "ours": 633435938,
+      "theirs": 1199569000,
+      "ratio": 0.5281,
+      "status": "explained",
+      "note": "Ratio 0.53, within the expected range 0.3–0.75. Expected gap: the governmental funds' expenditures hold City payroll and the payments made other than by accounts-payable check (pension contributions, most debt service), which are not in the Checks Issued table; the checks also hold the enterprise funds' purchases (water, wastewater, solid waste, parking), which are outside the governmental funds.",
+      "sourceId": "sacramento-acfr-fy2025"
+    }
+  ],
+  "notes": [
+    "The City's fiscal year runs July to June and is named for the year it ends: FY2025 is July 2024 to June 2025. Each year is every check dated in its twelve months.",
+    "The Checks Issued table lists accounts-payable checks: date, check number, payee and amount, one row per check. It has no department, fund or account, so agencies are shown as one row for the City and categories are not reported.",
+    "Payroll is not in the table, and neither, judging by the payees, are most payments the City makes other than by check: checks to CalPERS, the City's pension system, come to under $10,000 a year, a small part of the City's pension contributions.",
+    "Amounts are dollars and cents, summed exactly on the feature service. No amount is negative; checks with a zero amount (some numbered with a 'Z' prefix) add nothing and are counted as checks.",
+    "Names are shown as the City's system writes them, cut at 50 characters; the double quotes its export puts around names with a comma are taken off.",
+    "People are listed by name in the City's data (refunds, reimbursements, settlements). The City marks no payee as a person, so people are found by the name detector and counted only in payments to individuals; some businesses named for a person are counted there too.",
+    "The name detector reads some organizations as people, so they are counted with payments to individuals: McGuire and Hester, a construction contractor ($0.4-10.0 million a year), and law firms named for their partners. One FY2026 check of $65 has no readable payee name and is counted there too.",
+    "Settlements paid to a law firm are listed under the firm's name, as the check is written."
+  ]
+}
