@@ -1,0 +1,752 @@
+{
+  "schemaVersion": 1,
+  "placeId": "02",
+  "placeName": "Alaska",
+  "cycle": "fy2019",
+  "cycleLabel": "Fiscal year 2019 (July 1, 2018 to June 30, 2019)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fiscal-summary-fy2019-governor",
+      "title": "Fiscal Summary, FY2019: Governor's Request (State of Alaska Detailed Fiscal Summary, FY18 and FY19)",
+      "publisher": "Alaska State Legislature, Legislative Finance Division",
+      "url": "https://www.legfin.akleg.gov/FisSum/FY19-GovReq.pdf",
+      "format": "pdf",
+      "sha256": "01a10612435138714d3b427170aeca7981d203fc2872d5f9d6725b41c57300c7",
+      "bytes": 65676,
+      "retrieved": "2026-12-14",
+      "pages": 3,
+      "sourceId": "budgets-02-fiscal-summary-fy2019-governor"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2019-proposed",
+      "fiscalYear": 2019,
+      "stage": "proposed",
+      "stageLabel": "Governor's request (LFD Fiscal Summary)",
+      "role": "budget_year",
+      "columnLabel": "LFD Fiscal Summary, Governor's Request: FY19 Governor",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "basis": "Every appropriation for the fiscal year, all fund groups (unrestricted general, designated general, other state funds and federal receipts), as the Governor requested them: LFD's \"FISCAL YEAR SUMMARY\", the unduplicated authorization after transfers: agency operations, statewide items (debt service, fund capitalizations, State payments to the retirement systems and other items), Permanent Fund appropriations (the dividend), the capital budget and fund transfers (deposits to reserves and other funds count; withdrawals print as negative figures). Duplicated authorization (one agency paying another, money passing through holding accounts, spending of bond proceeds) is not included, nor are supplemental appropriations made later for the year.",
+          "value": {
+            "amount": 10624600000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2019-governor",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "53 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "basis": "Unrestricted general funds (UGF) only, as the Governor requested them: the part of LFD's \"FISCAL YEAR SUMMARY\" paid from the State's unrestricted general revenue (oil and other unrestricted revenue and the Permanent Fund draw), in the same categories. Designated general funds (general funds restricted to a purpose by statute or program), other state funds and federal receipts are not included.",
+          "value": {
+            "amount": 5378400000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2019-governor",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "53 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "basis": "Budgeted revenue estimate (State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE): all fund groups, as LFD sets it against the Governor's request: the Department of Revenue's forecast of unrestricted general fund revenue (the forecast named in the row), the Permanent Fund's percent-of-market-value draw, adjustments (carryforward, repeals and reappropriations) and restricted revenue, which LFD counts as equal to the spending from designated general, other state and federal funds. An estimate, not actual collections.",
+          "value": {
+            "amount": 10061600000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2019-governor",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "basis": "Budgeted revenue estimate (State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE): unrestricted general funds only, as LFD sets it against the Governor's request: the Department of Revenue's forecast of unrestricted general fund revenue (the forecast named in the row), the Permanent Fund's percent-of-market-value draw, adjustments (carryforward, repeals and reappropriations) and restricted revenue, which LFD counts as equal to the spending from designated general, other state and federal funds. An estimate, not actual collections.",
+          "value": {
+            "amount": 4815400000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2019-governor",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-category",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "precision": 100000,
+          "title": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+          "total": {
+            "amount": 10624600000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2019-governor",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "53 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "agency-operations",
+              "name": "Agency Operations",
+              "original": "Agency Operations",
+              "amount": 7910200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "54 Agency Operations",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+              }
+            },
+            {
+              "key": "statewide-items",
+              "name": "Statewide Items",
+              "original": "Statewide Items",
+              "amount": 618100000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "55 Statewide Items",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+              }
+            },
+            {
+              "key": "permanent-fund-earnings-reserve",
+              "name": "Permanent Fund Earnings Reserve",
+              "original": "Permanent Fund Earnings Reserve",
+              "amount": 818900000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "56 Permanent Fund Earnings Reserve",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+              }
+            },
+            {
+              "key": "capital",
+              "name": "Capital",
+              "original": "Capital",
+              "amount": 1285200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "58 Capital",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": -7800000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "59 Transfers",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-category-ugf",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "precision": 100000,
+          "title": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+          "total": {
+            "amount": 5378400000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2019-governor",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "53 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "agency-operations",
+              "name": "Agency Operations",
+              "original": "Agency Operations",
+              "amount": 3916400000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "54 Agency Operations",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "statewide-items",
+              "name": "Statewide Items",
+              "original": "Statewide Items",
+              "amount": 514300000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "55 Statewide Items",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "permanent-fund-earnings-reserve",
+              "name": "Permanent Fund Earnings Reserve",
+              "original": "Permanent Fund Earnings Reserve",
+              "amount": 818900000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "56 Permanent Fund Earnings Reserve",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "capital",
+              "name": "Capital",
+              "original": "Capital",
+              "amount": 150100000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "58 Capital",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": -21200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "59 Transfers",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund-group",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "precision": 100000,
+          "title": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+          "total": {
+            "amount": 10624600000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2019-governor",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "53 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-funds",
+              "name": "Unrestricted General Funds",
+              "original": "Unrestricted General Funds",
+              "amount": 5378400000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "53 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "designated-general-funds",
+              "name": "Designated General Funds",
+              "original": "Designated General Funds",
+              "amount": 834700000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "53 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Designated General Funds"
+              }
+            },
+            {
+              "key": "other-state-funds",
+              "name": "Other State Funds",
+              "original": "Other State Funds",
+              "amount": 741000000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "53 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Other State Funds"
+              }
+            },
+            {
+              "key": "federal-receipts",
+              "name": "Federal Receipts",
+              "original": "Federal Receipts",
+              "amount": 3670500000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "53 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Federal Receipts"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "precision": 100000,
+          "title": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+          "total": {
+            "amount": 10061600000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2019-governor",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-fund-revenue-department-of-revenue-forecast",
+              "name": "Unrestricted General Fund Revenue (Department of Revenue forecast)",
+              "original": "Unrestricted General Fund Revenue (Dec 17 Forecast) (1)",
+              "amount": 2047100000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "2 Unrestricted General Fund Revenue (Dec 17 Forecast) (1)",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+              }
+            },
+            {
+              "key": "revenue-adjustments",
+              "name": "Revenue Adjustments",
+              "original": "Revenue Adjustments (2)",
+              "amount": -17800000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "3 Revenue Adjustments (2)",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+              }
+            },
+            {
+              "key": "royalties-beyond-25-constitutional-dedication",
+              "name": "Royalties Beyond 25% Constitutional Dedication",
+              "original": "Royalties Beyond 25% Constitutional Dedication (3)",
+              "amount": 56500000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "4 Royalties Beyond 25% Constitutional Dedication (3)",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+              }
+            },
+            {
+              "key": "percent-of-market-value-payout-from-era-for-government",
+              "name": "Percent of Market Value Payout from ERA for Government",
+              "original": "Percent of Market Value Payout from ERA for Government",
+              "amount": 1910700000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "5 Percent of Market Value Payout from ERA for Government",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+              }
+            },
+            {
+              "key": "percent-of-market-value-payout-from-era-for-dividends",
+              "name": "Percent of Market Value Payout from ERA for Dividends",
+              "original": "Percent of Market Value Payout from ERA for Dividends",
+              "amount": 818900000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "6 Percent of Market Value Payout from ERA for Dividends",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+              }
+            },
+            {
+              "key": "restricted-revenue",
+              "name": "Restricted Revenue",
+              "original": "Restricted Revenue (5)",
+              "amount": 5246200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "9 Restricted Revenue (5)",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source-ugf",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "precision": 100000,
+          "title": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+          "total": {
+            "amount": 4815400000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2019-governor",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-fund-revenue-department-of-revenue-forecast",
+              "name": "Unrestricted General Fund Revenue (Department of Revenue forecast)",
+              "original": "Unrestricted General Fund Revenue (Dec 17 Forecast) (1)",
+              "amount": 2047100000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "2 Unrestricted General Fund Revenue (Dec 17 Forecast) (1)",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "revenue-adjustments",
+              "name": "Revenue Adjustments",
+              "original": "Revenue Adjustments (2)",
+              "amount": -17800000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "3 Revenue Adjustments (2)",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "royalties-beyond-25-constitutional-dedication",
+              "name": "Royalties Beyond 25% Constitutional Dedication",
+              "original": "Royalties Beyond 25% Constitutional Dedication (3)",
+              "amount": 56500000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "4 Royalties Beyond 25% Constitutional Dedication (3)",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "percent-of-market-value-payout-from-era-for-government",
+              "name": "Percent of Market Value Payout from ERA for Government",
+              "original": "Percent of Market Value Payout from ERA for Government",
+              "amount": 1910700000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "5 Percent of Market Value Payout from ERA for Government",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "percent-of-market-value-payout-from-era-for-dividends",
+              "name": "Percent of Market Value Payout from ERA for Dividends",
+              "original": "Percent of Market Value Payout from ERA for Dividends",
+              "amount": 818900000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "6 Percent of Market Value Payout from ERA for Dividends",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-fund-group",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "precision": 100000,
+          "title": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+          "total": {
+            "amount": 10061600000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2019-governor",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-funds",
+              "name": "Unrestricted General Funds",
+              "original": "Unrestricted General Funds",
+              "amount": 4815400000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "designated-general-funds",
+              "name": "Designated General Funds",
+              "original": "Designated General Funds",
+              "amount": 834700000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Designated General Funds"
+              }
+            },
+            {
+              "key": "other-state-funds",
+              "name": "Other State Funds",
+              "original": "Other State Funds",
+              "amount": 741000000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Other State Funds"
+              }
+            },
+            {
+              "key": "federal-receipts",
+              "name": "Federal Receipts",
+              "original": "Federal Receipts",
+              "amount": 3670500000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2019-governor",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Governor's Request: FY19 Governor, Federal Receipts"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Governor's request as LFD's Fiscal Summary prints it (the \"FY19 Governor\" column of LFD's \"Governor's Request\" edition), dated January 6, 2018.",
+        "General fund means unrestricted general funds (UGF) here, the measure LFD's summaries lead with. Designated general funds are general funds too, but restricted to a purpose; they are in the all-funds figures and the fund-group table, not in the general-fund figure."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2019-proposed-spending-by-category",
+      "description": "fy2019-proposed: the 5 lines of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY\" add up to its stated total of 10,624,600,000 (within the book's rounding, 300,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2019-proposed-spending-by-category",
+      "description": "fy2019-proposed: the total of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2019-proposed-spending-by-category-ugf",
+      "description": "fy2019-proposed: the 5 lines of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY\" add up to its stated total of 5,378,400,000 (within the book's rounding, 300,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2019-proposed-spending-by-category-ugf",
+      "description": "fy2019-proposed: the total of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2019-proposed-spending-by-fund-group",
+      "description": "fy2019-proposed: the 4 lines of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY\" add up to its stated total of 10,624,600,000 (within the book's rounding, 250,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2019-proposed-spending-by-fund-group",
+      "description": "fy2019-proposed: the total of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): FISCAL YEAR SUMMARY\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2019-proposed-revenue-by-source",
+      "description": "fy2019-proposed: the 6 lines of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE\" add up to its stated total of 10,061,600,000 (within the book's rounding, 350,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2019-proposed-revenue-by-source",
+      "description": "fy2019-proposed: the total of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2019-proposed-revenue-by-source-ugf",
+      "description": "fy2019-proposed: the 5 lines of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE\" add up to its stated total of 4,815,400,000 (within the book's rounding, 300,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2019-proposed-revenue-by-source-ugf",
+      "description": "fy2019-proposed: the total of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2019-proposed-revenue-by-fund-group",
+      "description": "fy2019-proposed: the 4 lines of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE\" add up to its stated total of 10,061,600,000 (within the book's rounding, 250,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2019-proposed-revenue-by-fund-group",
+      "description": "fy2019-proposed: the total of \"State of Alaska Fiscal Summary--FY18 and FY19 (Part 1): REVENUE\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2019-proposed-spending",
+      "description": "fy2019-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2019-proposed-revenue",
+      "description": "fy2019-proposed: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2019-proposed",
+      "description": "fy2019-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2019-proposed",
+      "description": "fy2019-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Alaska budgets one year at a time. Both stages are read from the Legislative Finance Division's Fiscal Summary, which sets the operating budget, the capital budget, Permanent Fund dividends and fund transfers side by side for the whole State: the Governor's request (proposed) and the budget the Legislature enacted, after the Governor's vetoes (adopted).",
+    "The figures are in millions as LFD prints them (one decimal), recorded in dollars.",
+    "Supplemental appropriations made later for this fiscal year amend the budget and are not in these figures; LFD's summary for the next year prints the year's final budget with them, which is not used here.",
+    "Agencies are not recorded: the Fiscal Summary groups the budget by category and fund group. Dates of the budget's steps are not recorded: the summaries print none.",
+    "Not recorded: the enacted budget. LFD's Fiscal Summary of the budget the Legislature passed for fiscal 2019 (FisSum/FY19-Budget.pdf) heads its column \"FY19 Budget\", which names no stage; an alias for it has been asked for (docs/budgets-requests.md, Alaska). Until then only the Governor's request is recorded for fiscal 2019."
+  ]
+}

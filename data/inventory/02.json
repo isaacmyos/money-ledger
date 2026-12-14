@@ -20,13 +20,13 @@
     },
     "budget_enacted": {
       "exists": "yes",
-      "url": "https://omb.alaska.gov/fiscal-year-2027-enacted/",
-      "format": "text-based PDF reports (bills, veto summaries, statewide and department summaries, department detail)",
+      "url": "https://www.legfin.akleg.gov/FisSum/DisplayReports.php",
+      "format": "text-based PDF Fiscal Summaries from the Legislature's Legislative Finance Division (FisSum/FY27-Budget.pdf enacted, FisSum/FY27-GovReq.pdf Governor's request), $ millions by category and fund group with revenue; also the Summary of Appropriations (Summary/FY2027SummaryOfAppropriations.pdf, agency detail)",
       "machine_readable": false,
-      "reachable_from_workspace": false,
-      "years": "FY2027 (dated 2026-06-24); earlier years on same site",
+      "reachable_from_workspace": true,
+      "years": "Fiscal Summaries FY2001-FY2027 in both editions; FY2015-FY2017 PDFs have no text layer (fonts without a character map), FY2018 on read as text. Built: FY2018-FY2027 (pipeline/budgets/ak/02.ts)",
       "update_frequency": "annual",
-      "notes": "omb.alaska.gov failed to connect from the workspace (connection failure, not a 403). Verified earlier by browser. Socrata also holds GF Expenditures by State Agency (xj6w-3hww, ujp8-nm2e 10y) and GF Expenditures by Function (dkwf-wbeu, fajb-jfzw), which are machine-readable actuals.",
+      "notes": "Route: www.legfin.akleg.gov with curl and plain GETs (robots.txt: User-agent * Allow /, no Claude-named group; checked 2026-12-14). The host resets some connections; retry. omb.alaska.gov (OMB's enacted budget pages) does not complete a TLS handshake from the workspace, and www.akleg.gov's robots.txt disallows every path for ClaudeBot, so neither is used. LFD's interactive budget reports (/BudgetReports/, /DynamicReports/) are not used. Socrata also holds GF Expenditures by State Agency (xj6w-3hww, ujp8-nm2e 10y) and GF Expenditures by Function (dkwf-wbeu, fajb-jfzw), which are machine-readable actuals.",
       "dataset_ids": ["dkwf-wbeu", "fajb-jfzw", "ujp8-nm2e", "xj6w-3hww", "rv8r-2ub7"]
     },
     "budget_proposed": {

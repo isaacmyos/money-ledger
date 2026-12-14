@@ -100,6 +100,7 @@ import { JACKSON_MS } from "../jacksonms/2836000.ts";
 import { CHEYENNE } from "../cheyenne/5613900.ts";
 import { ARKANSAS } from "../ar/05.ts";
 import { CHARLESTON_WV } from "../charlestonwv/5414600.ts";
+import { ALASKA } from "../ak/02.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -201,4 +202,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   CHARLESTON_WV,
   CHEYENNE,
   ARKANSAS,
+  ALASKA,
 ];

@@ -1,0 +1,1297 @@
+{
+  "schemaVersion": 1,
+  "placeId": "02",
+  "placeName": "Alaska",
+  "cycle": "fy2025",
+  "cycleLabel": "Fiscal year 2025 (July 1, 2024 to June 30, 2025)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fiscal-summary-fy2025-governor",
+      "title": "Fiscal Summary, FY2025: Governor's Request (State of Alaska Detailed Fiscal Summary, FY24 and FY25)",
+      "publisher": "Alaska State Legislature, Legislative Finance Division",
+      "url": "https://www.legfin.akleg.gov/FisSum/FY25-GovReq.pdf",
+      "format": "pdf",
+      "sha256": "6a9d978b4d1a8858ece33bb27a515243b73edcb6b4a9a8efa74857c7af4f9474",
+      "bytes": 78045,
+      "retrieved": "2026-12-14",
+      "pages": 4,
+      "sourceId": "budgets-02-fiscal-summary-fy2025-governor"
+    },
+    {
+      "id": "fiscal-summary-fy2025-enacted",
+      "title": "Fiscal Summary, FY2025: Legislature Budget (State of Alaska Detailed Fiscal Summary, FY24 and FY25)",
+      "publisher": "Alaska State Legislature, Legislative Finance Division",
+      "url": "https://www.legfin.akleg.gov/FisSum/FY25-Budget.pdf",
+      "format": "pdf",
+      "sha256": "8801963ac55a644e9b110970e0e0897babb267b1713184c0e4f32b6cc7e73ce0",
+      "bytes": 87156,
+      "retrieved": "2026-12-14",
+      "pages": 4,
+      "sourceId": "budgets-02-fiscal-summary-fy2025-enacted"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2025-proposed",
+      "fiscalYear": 2025,
+      "stage": "proposed",
+      "stageLabel": "Governor's request (LFD Fiscal Summary)",
+      "role": "budget_year",
+      "columnLabel": "LFD Fiscal Summary, Governor's Request: FY25 Governor",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "basis": "Every appropriation for the fiscal year, all fund groups (unrestricted general, designated general, other state funds and federal receipts), as the Governor requested them: LFD's \"FISCAL YEAR SUMMARY\", the unduplicated authorization after transfers: agency operations, statewide items (debt service, fund capitalizations, State payments to the retirement systems and other items), Permanent Fund appropriations (the dividend), the capital budget and fund transfers (deposits to reserves and other funds count; withdrawals print as negative figures). Duplicated authorization (one agency paying another, money passing through holding accounts, spending of bond proceeds) is not included, nor are supplemental appropriations made later for the year.",
+          "value": {
+            "amount": 15774800000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-governor",
+              "page": 3,
+              "pageLabel": "page 3",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "58 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "basis": "Unrestricted general funds (UGF) only, as the Governor requested them: the part of LFD's \"FISCAL YEAR SUMMARY\" paid from the State's unrestricted general revenue (oil and other unrestricted revenue and the Permanent Fund draw), in the same categories. Designated general funds (general funds restricted to a purpose by statute or program), other state funds and federal receipts are not included.",
+          "value": {
+            "amount": 7290700000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-governor",
+              "page": 3,
+              "pageLabel": "page 3",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "58 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "basis": "Budgeted revenue estimate (State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE): all fund groups, as LFD sets it against the Governor's request: the Department of Revenue's forecast of unrestricted general fund revenue (the forecast named in the row), the Permanent Fund's percent-of-market-value draw, adjustments (carryforward, repeals and reappropriations) and restricted revenue, which LFD counts as equal to the spending from designated general, other state and federal funds. An estimate, not actual collections.",
+          "value": {
+            "amount": 14792500000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-governor",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "basis": "Budgeted revenue estimate (State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE): unrestricted general funds only, as LFD sets it against the Governor's request: the Department of Revenue's forecast of unrestricted general fund revenue (the forecast named in the row), the Permanent Fund's percent-of-market-value draw, adjustments (carryforward, repeals and reappropriations) and restricted revenue, which LFD counts as equal to the spending from designated general, other state and federal funds. An estimate, not actual collections.",
+          "value": {
+            "amount": 6308400000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-governor",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-category",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+          "total": {
+            "amount": 15774800000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-governor",
+              "page": 3,
+              "pageLabel": "page 3",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "58 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "agency-operations",
+              "name": "Agency Operations",
+              "original": "Agency Operations",
+              "amount": 9286600000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "59 Agency Operations",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+              }
+            },
+            {
+              "key": "statewide-items",
+              "name": "Statewide Items",
+              "original": "Statewide Items",
+              "amount": 612900000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "60 Statewide Items",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+              }
+            },
+            {
+              "key": "permanent-fund-appropriations",
+              "name": "Permanent Fund Appropriations",
+              "original": "Permanent Fund Appropriations",
+              "amount": 2385700000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "61 Permanent Fund Appropriations",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+              }
+            },
+            {
+              "key": "capital",
+              "name": "Capital",
+              "original": "Capital",
+              "amount": 3454600000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "63 Capital",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": 35000000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "64 Transfers",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-category-ugf",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+          "total": {
+            "amount": 7290700000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-governor",
+              "page": 3,
+              "pageLabel": "page 3",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "58 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "agency-operations",
+              "name": "Agency Operations",
+              "original": "Agency Operations",
+              "amount": 4311600000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "59 Agency Operations",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "statewide-items",
+              "name": "Statewide Items",
+              "original": "Statewide Items",
+              "amount": 365000000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "60 Statewide Items",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "permanent-fund-appropriations",
+              "name": "Permanent Fund Appropriations",
+              "original": "Permanent Fund Appropriations",
+              "amount": 2303700000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "61 Permanent Fund Appropriations",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "capital",
+              "name": "Capital",
+              "original": "Capital",
+              "amount": 305200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "63 Capital",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": 5300000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "64 Transfers",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund-group",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+          "total": {
+            "amount": 15774800000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-governor",
+              "page": 3,
+              "pageLabel": "page 3",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "58 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-funds",
+              "name": "Unrestricted General Funds",
+              "original": "Unrestricted General Funds",
+              "amount": 7290700000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "58 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "designated-general-funds",
+              "name": "Designated General Funds",
+              "original": "Designated General Funds",
+              "amount": 1074700000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "58 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Designated General Funds"
+              }
+            },
+            {
+              "key": "other-state-funds",
+              "name": "Other State Funds",
+              "original": "Other State Funds",
+              "amount": 887100000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "58 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Other State Funds"
+              }
+            },
+            {
+              "key": "federal-receipts",
+              "name": "Federal Receipts",
+              "original": "Federal Receipts",
+              "amount": 6522300000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "58 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Federal Receipts"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+          "total": {
+            "amount": 14792500000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-governor",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-fund-revenue-department-of-revenue-forecast",
+              "name": "Unrestricted General Fund Revenue (Department of Revenue forecast)",
+              "original": "Unrestricted General Fund Revenue (Fall 2023 Forecast) (1)",
+              "amount": 2651200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "2 Unrestricted General Fund Revenue (Fall 2023 Forecast) (1)",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+              }
+            },
+            {
+              "key": "pomv-payout-from-era",
+              "name": "POMV Payout from ERA",
+              "original": "POMV Payout from ERA",
+              "amount": 3657200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "3 POMV Payout from ERA",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+              }
+            },
+            {
+              "key": "restricted-revenue",
+              "name": "Restricted Revenue",
+              "original": "Restricted Revenue (3)",
+              "amount": 8484100000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "5 Restricted Revenue (3)",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source-ugf",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+          "total": {
+            "amount": 6308400000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-governor",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-fund-revenue-department-of-revenue-forecast",
+              "name": "Unrestricted General Fund Revenue (Department of Revenue forecast)",
+              "original": "Unrestricted General Fund Revenue (Fall 2023 Forecast) (1)",
+              "amount": 2651200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "2 Unrestricted General Fund Revenue (Fall 2023 Forecast) (1)",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "pomv-payout-from-era",
+              "name": "POMV Payout from ERA",
+              "original": "POMV Payout from ERA",
+              "amount": 3657200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "3 POMV Payout from ERA",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-fund-group",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+          "total": {
+            "amount": 14792500000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-governor",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-funds",
+              "name": "Unrestricted General Funds",
+              "original": "Unrestricted General Funds",
+              "amount": 6308400000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "designated-general-funds",
+              "name": "Designated General Funds",
+              "original": "Designated General Funds",
+              "amount": 1074700000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Designated General Funds"
+              }
+            },
+            {
+              "key": "other-state-funds",
+              "name": "Other State Funds",
+              "original": "Other State Funds",
+              "amount": 887100000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Other State Funds"
+              }
+            },
+            {
+              "key": "federal-receipts",
+              "name": "Federal Receipts",
+              "original": "Federal Receipts",
+              "amount": 6522300000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-governor",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Governor's Request: FY25 Governor, Federal Receipts"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Governor's request as LFD's Fiscal Summary prints it (the \"FY25 Governor\" column of LFD's \"Governor's Request\" edition), dated January 9, 2024.",
+        "General fund means unrestricted general funds (UGF) here, the measure LFD's summaries lead with. Designated general funds are general funds too, but restricted to a purpose; they are in the all-funds figures and the fund-group table, not in the general-fund figure."
+      ]
+    },
+    {
+      "id": "fy2025-adopted",
+      "fiscalYear": 2025,
+      "stage": "adopted",
+      "stageLabel": "Enacted budget, after the Governor's vetoes (LFD Fiscal Summary)",
+      "role": "budget_year",
+      "columnLabel": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "basis": "Every appropriation for the fiscal year, all fund groups (unrestricted general, designated general, other state funds and federal receipts), as enacted, after the Governor's vetoes: LFD's \"FISCAL YEAR SUMMARY\", the unduplicated authorization after transfers: agency operations, statewide items (debt service, fund capitalizations, State payments to the retirement systems and other items), Permanent Fund appropriations (the dividend), the capital budget and fund transfers (deposits to reserves and other funds count; withdrawals print as negative figures). Duplicated authorization (one agency paying another, money passing through holding accounts, spending of bond proceeds) is not included, nor are supplemental appropriations made later for the year.",
+          "value": {
+            "amount": 14833100000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-enacted",
+              "page": 3,
+              "pageLabel": "page 3",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "72 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "basis": "Unrestricted general funds (UGF) only, as enacted, after the Governor's vetoes: the part of LFD's \"FISCAL YEAR SUMMARY\" paid from the State's unrestricted general revenue (oil and other unrestricted revenue and the Permanent Fund draw), in the same categories. Designated general funds (general funds restricted to a purpose by statute or program), other state funds and federal receipts are not included.",
+          "value": {
+            "amount": 6301600000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-enacted",
+              "page": 3,
+              "pageLabel": "page 3",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "72 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "basis": "Budgeted revenue estimate (State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE): all fund groups, as LFD sets it against the enacted budget: the Department of Revenue's forecast of unrestricted general fund revenue (the forecast named in the row), the Permanent Fund's percent-of-market-value draw, adjustments (carryforward, repeals and reappropriations) and restricted revenue, which LFD counts as equal to the spending from designated general, other state and federal funds. An estimate, not actual collections.",
+          "value": {
+            "amount": 14980100000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-enacted",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "basis": "Budgeted revenue estimate (State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE): unrestricted general funds only, as LFD sets it against the enacted budget: the Department of Revenue's forecast of unrestricted general fund revenue (the forecast named in the row), the Permanent Fund's percent-of-market-value draw, adjustments (carryforward, repeals and reappropriations) and restricted revenue, which LFD counts as equal to the spending from designated general, other state and federal funds. An estimate, not actual collections.",
+          "value": {
+            "amount": 6448500000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-enacted",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-category",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+          "total": {
+            "amount": 14833100000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-enacted",
+              "page": 3,
+              "pageLabel": "page 3",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "72 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "agency-operations",
+              "name": "Agency Operations",
+              "original": "Agency Operations",
+              "amount": 9711700000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "73 Agency Operations",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+              }
+            },
+            {
+              "key": "statewide-items",
+              "name": "Statewide Items",
+              "original": "Statewide Items",
+              "amount": 672100000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "74 Statewide Items",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+              }
+            },
+            {
+              "key": "permanent-fund-appropriations",
+              "name": "Permanent Fund Appropriations",
+              "original": "Permanent Fund Appropriations",
+              "amount": 996300000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "75 Permanent Fund Appropriations",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+              }
+            },
+            {
+              "key": "capital",
+              "name": "Capital",
+              "original": "Capital",
+              "amount": 3419100000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "77 Capital",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": 33900000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "78 Transfers",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-category-ugf",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+          "total": {
+            "amount": 6301600000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-enacted",
+              "page": 3,
+              "pageLabel": "page 3",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "72 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "agency-operations",
+              "name": "Agency Operations",
+              "original": "Agency Operations",
+              "amount": 4652200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "73 Agency Operations",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "statewide-items",
+              "name": "Statewide Items",
+              "original": "Statewide Items",
+              "amount": 400100000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "74 Statewide Items",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "permanent-fund-appropriations",
+              "name": "Permanent Fund Appropriations",
+              "original": "Permanent Fund Appropriations",
+              "amount": 914300000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "75 Permanent Fund Appropriations",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "capital",
+              "name": "Capital",
+              "original": "Capital",
+              "amount": 330700000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "77 Capital",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": 4300000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "78 Transfers",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund-group",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "ak-lfd-fiscal-year-summary",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+          "total": {
+            "amount": 14833100000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-enacted",
+              "page": 3,
+              "pageLabel": "page 3",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+              "row": "72 FISCAL YEAR SUMMARY",
+              "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-funds",
+              "name": "Unrestricted General Funds",
+              "original": "Unrestricted General Funds",
+              "amount": 6301600000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "72 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "designated-general-funds",
+              "name": "Designated General Funds",
+              "original": "Designated General Funds",
+              "amount": 1106900000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "72 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Designated General Funds"
+              }
+            },
+            {
+              "key": "other-state-funds",
+              "name": "Other State Funds",
+              "original": "Other State Funds",
+              "amount": 916500000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "72 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Other State Funds"
+              }
+            },
+            {
+              "key": "federal-receipts",
+              "name": "Federal Receipts",
+              "original": "Federal Receipts",
+              "amount": 6508200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY",
+                "row": "72 FISCAL YEAR SUMMARY",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Federal Receipts"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+          "total": {
+            "amount": 14980100000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-enacted",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-fund-revenue-department-of-revenue-forecast",
+              "name": "Unrestricted General Fund Revenue (Department of Revenue forecast)",
+              "original": "Unrestricted General Fund Revenue (Spring 2024 Forecast) (1)",
+              "amount": 2791300000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "2 Unrestricted General Fund Revenue (Spring 2024 Forecast) (1)",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+              }
+            },
+            {
+              "key": "pomv-payout-from-era",
+              "name": "POMV Payout from ERA",
+              "original": "POMV Payout from ERA",
+              "amount": 3657200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "3 POMV Payout from ERA",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+              }
+            },
+            {
+              "key": "restricted-revenue",
+              "name": "Restricted Revenue",
+              "original": "Restricted Revenue (3)",
+              "amount": 8531600000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "5 Restricted Revenue (3)",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source-ugf",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+          "total": {
+            "amount": 6448500000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-enacted",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-fund-revenue-department-of-revenue-forecast",
+              "name": "Unrestricted General Fund Revenue (Department of Revenue forecast)",
+              "original": "Unrestricted General Fund Revenue (Spring 2024 Forecast) (1)",
+              "amount": 2791300000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "2 Unrestricted General Fund Revenue (Spring 2024 Forecast) (1)",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "pomv-payout-from-era",
+              "name": "POMV Payout from ERA",
+              "original": "POMV Payout from ERA",
+              "amount": 3657200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "3 POMV Payout from ERA",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-fund-group",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "ak-lfd-fiscal-summary-revenue",
+          "precision": 100000,
+          "title": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+          "total": {
+            "amount": 14980100000,
+            "receipt": {
+              "doc": "fiscal-summary-fy2025-enacted",
+              "page": 2,
+              "pageLabel": "page 2",
+              "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+              "row": "1 REVENUE",
+              "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, All Funds"
+            }
+          },
+          "lines": [
+            {
+              "key": "unrestricted-general-funds",
+              "name": "Unrestricted General Funds",
+              "original": "Unrestricted General Funds",
+              "amount": 6448500000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Unrestricted General Funds"
+              }
+            },
+            {
+              "key": "designated-general-funds",
+              "name": "Designated General Funds",
+              "original": "Designated General Funds",
+              "amount": 1106900000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Designated General Funds"
+              }
+            },
+            {
+              "key": "other-state-funds",
+              "name": "Other State Funds",
+              "original": "Other State Funds",
+              "amount": 916500000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Other State Funds"
+              }
+            },
+            {
+              "key": "federal-receipts",
+              "name": "Federal Receipts",
+              "original": "Federal Receipts",
+              "amount": 6508200000,
+              "receipt": {
+                "doc": "fiscal-summary-fy2025-enacted",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE",
+                "row": "1 REVENUE",
+                "column": "LFD Fiscal Summary, Legislature Budget: FY25 Enacted, Federal Receipts"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Enacted, after the Governor's line-item vetoes: LFD's summary of the budget the Legislature passed prints the vetoes on lines marked \"Vetoes (non-additive)\", which no total counts, so the \"FY25 Enacted\" figures are already net of them and nothing is subtracted. LFD dated the summary September 24, 2024.",
+        "General fund means unrestricted general funds (UGF) here, the measure LFD's summaries lead with. Designated general funds are general funds too, but restricted to a purpose; they are in the all-funds figures and the fund-group table, not in the general-fund figure."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2025-proposed-spending-by-category",
+      "description": "fy2025-proposed: the 5 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" add up to its stated total of 15,774,800,000 (within the book's rounding, 300,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-spending-by-category",
+      "description": "fy2025-proposed: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-spending-by-category-ugf",
+      "description": "fy2025-proposed: the 5 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" add up to its stated total of 7,290,700,000 (within the book's rounding, 300,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-spending-by-category-ugf",
+      "description": "fy2025-proposed: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-spending-by-fund-group",
+      "description": "fy2025-proposed: the 4 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" add up to its stated total of 15,774,800,000 (within the book's rounding, 250,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-spending-by-fund-group",
+      "description": "fy2025-proposed: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-revenue-by-source",
+      "description": "fy2025-proposed: the 3 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" add up to its stated total of 14,792,500,000 (within the book's rounding, 200,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-revenue-by-source",
+      "description": "fy2025-proposed: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-revenue-by-source-ugf",
+      "description": "fy2025-proposed: the 2 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" add up to its stated total of 6,308,400,000 (within the book's rounding, 150,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-revenue-by-source-ugf",
+      "description": "fy2025-proposed: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-revenue-by-fund-group",
+      "description": "fy2025-proposed: the 4 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" add up to its stated total of 14,792,500,000 (within the book's rounding, 250,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-revenue-by-fund-group",
+      "description": "fy2025-proposed: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-proposed-spending",
+      "description": "fy2025-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-proposed-revenue",
+      "description": "fy2025-proposed: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-proposed",
+      "description": "fy2025-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-proposed",
+      "description": "fy2025-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-spending-by-category",
+      "description": "fy2025-adopted: the 5 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" add up to its stated total of 14,833,100,000 (within the book's rounding, 300,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-by-category",
+      "description": "fy2025-adopted: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-spending-by-category-ugf",
+      "description": "fy2025-adopted: the 5 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" add up to its stated total of 6,301,600,000 (within the book's rounding, 300,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-by-category-ugf",
+      "description": "fy2025-adopted: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-spending-by-fund-group",
+      "description": "fy2025-adopted: the 4 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" add up to its stated total of 14,833,100,000 (within the book's rounding, 250,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-by-fund-group",
+      "description": "fy2025-adopted: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): FISCAL YEAR SUMMARY\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-revenue-by-source",
+      "description": "fy2025-adopted: the 3 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" add up to its stated total of 14,980,100,000 (within the book's rounding, 200,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-revenue-by-source",
+      "description": "fy2025-adopted: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-revenue-by-source-ugf",
+      "description": "fy2025-adopted: the 2 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" add up to its stated total of 6,448,500,000 (within the book's rounding, 150,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-revenue-by-source-ugf",
+      "description": "fy2025-adopted: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-revenue-by-fund-group",
+      "description": "fy2025-adopted: the 4 lines of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" add up to its stated total of 14,980,100,000 (within the book's rounding, 250,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-revenue-by-fund-group",
+      "description": "fy2025-adopted: the total of \"State of Alaska Detailed Fiscal Summary - FY24 and FY25 (Part 1): REVENUE\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-adopted-spending",
+      "description": "fy2025-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-adopted-revenue",
+      "description": "fy2025-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-adopted",
+      "description": "fy2025-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-adopted",
+      "description": "fy2025-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Alaska budgets one year at a time. Both stages are read from the Legislative Finance Division's Fiscal Summary, which sets the operating budget, the capital budget, Permanent Fund dividends and fund transfers side by side for the whole State: the Governor's request (proposed) and the budget the Legislature enacted, after the Governor's vetoes (adopted).",
+    "The figures are in millions as LFD prints them (one decimal), recorded in dollars.",
+    "Supplemental appropriations made later for this fiscal year amend the budget and are not in these figures; LFD's summary for the next year prints the year's final budget with them, which is not used here.",
+    "Agencies are not recorded: the Fiscal Summary groups the budget by category and fund group. Dates of the budget's steps are not recorded: the summaries print none."
+  ]
+}
