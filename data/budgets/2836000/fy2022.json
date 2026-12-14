@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2836000",
+  "placeName": "Jackson",
+  "cycle": "fy2022",
+  "cycleLabel": "FY 2021-22 (October 1, 2021 to September 30, 2022)",
+  "fiscalYearStartMonth": 10,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2022-adopted",
+      "title": "City of Jackson, Mississippi, Adopted Budget (FY 2021-22)",
+      "publisher": "City of Jackson, Mississippi (Department of Finance and Administration, Budget Division)",
+      "url": "https://jacksonms.gov/wp-content/uploads/2026/12/City-of-Jackson-FY2021-22-Adopted-Budget.pdf",
+      "format": "pdf",
+      "sha256": "94d204753241d3384dc5395858b3dd6f2595b1eaaea2f6eb5b5a4ccf6202ac17",
+      "bytes": 3285884,
+      "retrieved": "2026-12-14",
+      "pages": 288,
+      "sourceId": "budgets-2836000-fy2022-adopted"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2022-adopted",
+      "fiscalYear": 2022,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget (City Council)",
+      "role": "budget_year",
+      "columnLabel": "Adopted Budget 2021-22",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "jackson-overview-total-financial-budget",
+          "basis": "The Budget Overview's TOTAL FINANCIAL BUDGET: the operating budget of the General Fund (with the G/F - State Tort Fund), the special revenue funds (parks, zoo, federal and state grants, improvement, disability and relief, library), the debt service fund, the enterprise funds (water/sewer, sewage disposal, sanitation, transportation), the employee benefit internal service fund and (where listed) the unemployment trust fund, plus the capital budget (capital project funds and water/sewage disposal capital). Each fund's budget is counted where it is appropriated, so transfers between funds and the employee benefit fund's charges appear in more than one fund.",
+          "value": {
+            "amount": 401648838,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 7,
+              "pageLabel": "printed page 4",
+              "table": "Budget Overview",
+              "row": "TOTAL FINANCIAL BUDGET",
+              "column": "Adopted Budget 2021-22"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "jackson-overview-total-general-fund",
+          "basis": "The Budget Overview's Total General Fund: the General Fund operating budget plus the G/F - State Tort Fund.",
+          "value": {
+            "amount": 128806233,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 7,
+              "pageLabel": "printed page 4",
+              "table": "Budget Overview",
+              "row": "Total General Fund",
+              "column": "Adopted Budget 2021-22"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "jackson-expenditure-report-grand-total",
+          "basis": "Every department of the expenditure report (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS) in the book's expenditure section, its GRAND TOTAL: all funds the report budgets, including grant, bond and trust funds, the Non-City, Debt Service and Employee Benefits sections and transfers out to other funds. It is a wider total than the Budget Overview's TOTAL FINANCIAL BUDGET, and the book does not reconcile the two.",
+          "value": {
+            "amount": 517527661,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 274,
+              "pageLabel": "printed page 271 (report page 205)",
+              "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+              "row": "GRAND TOTAL",
+              "column": "2022 ADOPTED"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "jackson-revenue-report-general-fund",
+          "basis": "Budgeted revenue estimate of the General Fund (fund 0001) in the revenue report, by revenue category (to TOTAL GENERAL FUND), including applied fund balance and operating transfers in. It does not include the G/F - State Tort Fund, which the Budget Overview adds to the General Fund.",
+          "value": {
+            "amount": 116282002,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 14,
+              "pageLabel": "printed page 11 (report page 5)",
+              "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+              "row": "TOTAL GENERAL FUND",
+              "column": "2022 ADOPTED"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "jackson-revenue-report-grand-total",
+          "basis": "Budgeted revenue estimate of every fund in the book's revenue report, its GRAND TOTAL: taxes, fees, intergovernmental revenue, interest, transfers in from other funds, applied fund balance and debt proceeds. The report counts more funds than the Budget Overview.",
+          "value": {
+            "amount": 517527661,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 68,
+              "pageLabel": "printed page 65 (report page 59)",
+              "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): GRAND TOTAL)",
+              "row": "GRAND TOTAL",
+              "column": "2022 ADOPTED"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "jackson-overview-total-financial-budget",
+          "precision": 1,
+          "title": "Budget Overview",
+          "total": {
+            "amount": 401648838,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 7,
+              "pageLabel": "printed page 4",
+              "table": "Budget Overview",
+              "row": "TOTAL FINANCIAL BUDGET",
+              "column": "Adopted Budget 2021-22"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 123017538,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "General Fund",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "g-f-state-tort-fund",
+              "name": "G/F - State Tort Fund",
+              "original": "G/F - State Tort Fund",
+              "amount": 5788695,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "G/F - State Tort Fund",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "parks",
+              "name": "Parks",
+              "original": "Parks",
+              "amount": 7069504,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Parks",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "zoo",
+              "name": "Zoo",
+              "original": "Zoo",
+              "amount": 1509099,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Zoo",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 53951129,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Federal Grants",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "state-grants",
+              "name": "State Grants",
+              "original": "State Grants",
+              "amount": 1256740,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "State Grants",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "improvement",
+              "name": "Improvement",
+              "original": "Improvement",
+              "amount": 13046139,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Improvement",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "disability-and-relief",
+              "name": "Disability and Relief",
+              "original": "Disability & Relief",
+              "amount": 4582364,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Disability & Relief",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 2050118,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Library",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "debt-service-fund",
+              "name": "Debt Service Fund",
+              "original": "Debt Service Fund",
+              "amount": 16319776,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Debt Service Fund",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "water-sewer",
+              "name": "Water/Sewer",
+              "original": "Water/Sewer",
+              "amount": 55944951,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Water/Sewer",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "madison-sewage-disposal",
+              "name": "Madison Sewage Disposal",
+              "original": "Madison Sewage Disposal",
+              "amount": 125023,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Madison Sewage Disposal",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "ridgeland-west-sewage-disposal",
+              "name": "Ridgeland West Sewage Disposal",
+              "original": "Ridgeland West Sewage Disposal",
+              "amount": 30000,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Ridgeland West Sewage Disposal",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "sanitation-fund",
+              "name": "Sanitation Fund",
+              "original": "Sanitation Fund",
+              "amount": 10358264,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Sanitation Fund",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "transportation-fund",
+              "name": "Transportation Fund",
+              "original": "Transportation Fund",
+              "amount": 14787714,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Transportation Fund",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "employee-benefit-fund",
+              "name": "Employee Benefit Fund",
+              "original": "Employee Benefit Fund",
+              "amount": 16946573,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Employee Benefit Fund",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "unemployment-fund",
+              "name": "Unemployment Fund",
+              "original": "Unemployment Fund",
+              "amount": 148653,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Unemployment Fund",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "capital-project-funds",
+              "name": "Capital Project Funds",
+              "original": "Capital Project Funds",
+              "amount": 58374234,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Capital Project Funds",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "water-sewage-disposal",
+              "name": "Water/Sewage Disposal",
+              "original": "Water/Sewage Disposal",
+              "amount": 16342324,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "Water/Sewage Disposal",
+                "column": "Adopted Budget 2021-22"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-fund",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "fund",
+          "basisKey": "jackson-overview-total-general-fund",
+          "precision": 1,
+          "title": "Budget Overview",
+          "total": {
+            "amount": 128806233,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 7,
+              "pageLabel": "printed page 4",
+              "table": "Budget Overview",
+              "row": "Total General Fund",
+              "column": "Adopted Budget 2021-22"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 123017538,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "General Fund",
+                "column": "Adopted Budget 2021-22"
+              }
+            },
+            {
+              "key": "g-f-state-tort-fund",
+              "name": "G/F - State Tort Fund",
+              "original": "G/F - State Tort Fund",
+              "amount": 5788695,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 7,
+                "pageLabel": "printed page 4",
+                "table": "Budget Overview",
+                "row": "G/F - State Tort Fund",
+                "column": "Adopted Budget 2021-22"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "jackson-expenditure-report-grand-total",
+          "precision": 1,
+          "title": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+          "total": {
+            "amount": 517527661,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 274,
+              "pageLabel": "printed page 271 (report page 205)",
+              "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+              "row": "GRAND TOTAL",
+              "column": "2022 ADOPTED"
+            }
+          },
+          "lines": [
+            {
+              "key": "administration",
+              "name": "Administration",
+              "original": "TOTAL ADMINISTRATION",
+              "amount": 13987749,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 80,
+                "pageLabel": "printed page 77 (report page 11)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL ADMINISTRATION",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "human-and-cultural-services",
+              "name": "Human and Cultural Services",
+              "original": "TOTAL HUMAN AND CULTURAL SVC",
+              "amount": 7185307,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 99,
+                "pageLabel": "printed page 96 (report page 29)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL HUMAN AND CULTURAL SVC",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "fire-department",
+              "name": "Fire Department",
+              "original": "TOTAL FIRE DEPARTMENT",
+              "amount": 27005244,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 110,
+                "pageLabel": "printed page 107 (report page 39)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL FIRE DEPARTMENT",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "police-department",
+              "name": "Police Department",
+              "original": "TOTAL POLICE DEPARTMENT",
+              "amount": 36746853,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 130,
+                "pageLabel": "printed page 127 (report page 58)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL POLICE DEPARTMENT",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "TOTAL PUBLIC WORKS",
+              "amount": 280630173,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 192,
+                "pageLabel": "printed page 189 (report page 119)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL PUBLIC WORKS",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "TOTAL GENERAL GOVT",
+              "amount": 46627534,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 214,
+                "pageLabel": "printed page 211 (report page 140)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL GENERAL GOVT",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "municipal-clerk",
+              "name": "Municipal Clerk",
+              "original": "TOTAL MUNICIPAL CLERK",
+              "amount": 749862,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 218,
+                "pageLabel": "printed page 215 (report page 143)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL MUNICIPAL CLERK",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "planning-and-development",
+              "name": "Planning and Development",
+              "original": "TOTAL PLANNING AND DEVELOPME",
+              "amount": 45874511,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 254,
+                "pageLabel": "printed page 251 (report page 178)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL PLANNING AND DEVELOPME",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "human-resources-personnel",
+              "name": "Human Resources (Personnel)",
+              "original": "TOTAL PERSONNEL",
+              "amount": 1628424,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 259,
+                "pageLabel": "printed page 256 (report page 181)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL PERSONNEL",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "TOTAL PARKS AND REC",
+              "amount": 8581977,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 274,
+                "pageLabel": "printed page 271 (report page 205)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL PARKS AND REC",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "non-city-departments",
+              "name": "Non-City Departments",
+              "original": "TOTAL NON-CITY DEPARTMENT",
+              "amount": 2812494,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 277,
+                "pageLabel": "printed page 274 (report page 182)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL NON-CITY DEPARTMENT",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "TOTAL DEBT SERVICE",
+              "amount": 24019943,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 285,
+                "pageLabel": "printed page 282 (report page 189)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL DEBT SERVICE",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "TOTAL EMPLOYEE BENEFITS",
+              "amount": 21677590,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 288,
+                "pageLabel": "printed page 285 (report page 191)",
+                "table": "NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)",
+                "row": "TOTAL EMPLOYEE BENEFITS",
+                "column": "2022 ADOPTED"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-category",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "jackson-revenue-report-general-fund",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+          "total": {
+            "amount": 116282002,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 14,
+              "pageLabel": "printed page 11 (report page 5)",
+              "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+              "row": "TOTAL GENERAL FUND",
+              "column": "2022 ADOPTED"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-property-tax",
+              "name": "General Property Tax",
+              "original": "TOTAL GENERAL PROPERTY TAX",
+              "amount": 62933804,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 10,
+                "pageLabel": "printed page 7 (report page 1)",
+                "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+                "row": "TOTAL GENERAL PROPERTY TAX",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "TOTAL LICENSES AND PERMITS",
+              "amount": 1464559,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 11,
+                "pageLabel": "printed page 8 (report page 2)",
+                "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+                "row": "TOTAL LICENSES AND PERMITS",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "TOTAL FINES AND FORFEITURE",
+              "amount": 1677366,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 11,
+                "pageLabel": "printed page 8 (report page 2)",
+                "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+                "row": "TOTAL FINES AND FORFEITURE",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "intergovernmental-federal",
+              "name": "Intergovernmental: Federal",
+              "original": "TOTAL INTERGOVERNMENTAL-FE",
+              "amount": 59325,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 11,
+                "pageLabel": "printed page 8 (report page 2)",
+                "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+                "row": "TOTAL INTERGOVERNMENTAL-FE",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "intergovernmental-state",
+              "name": "Intergovernmental: State",
+              "original": "TOTAL INTERGOVERNMENTAL-ST",
+              "amount": 33608371,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 12,
+                "pageLabel": "printed page 9 (report page 3)",
+                "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+                "row": "TOTAL INTERGOVERNMENTAL-ST",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "intergovernmental-local",
+              "name": "Intergovernmental: Local",
+              "original": "TOTAL INTERGOVERNMENTAL-LO",
+              "amount": 597657,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 12,
+                "pageLabel": "printed page 9 (report page 3)",
+                "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+                "row": "TOTAL INTERGOVERNMENTAL-LO",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "admissions-and-fees",
+              "name": "Admissions and Fees",
+              "original": "TOTAL ADMISSIONS, FEES, RE",
+              "amount": 572261,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 13,
+                "pageLabel": "printed page 10 (report page 4)",
+                "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+                "row": "TOTAL ADMISSIONS, FEES, RE",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "interest-earned",
+              "name": "Interest Earned",
+              "original": "TOTAL INTEREST EARNED ON I",
+              "amount": 379953,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 13,
+                "pageLabel": "printed page 10 (report page 4)",
+                "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+                "row": "TOTAL INTEREST EARNED ON I",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "other-revenues",
+              "name": "Other Revenues",
+              "original": "TOTAL OTHER REVENUES(5400-",
+              "amount": 12288054,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 14,
+                "pageLabel": "printed page 11 (report page 5)",
+                "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+                "row": "TOTAL OTHER REVENUES(5400-",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "applied-fund-balance",
+              "name": "Applied Fund Balance",
+              "original": "TOTAL APPLIED FUND BALANCE",
+              "amount": 903332,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 14,
+                "pageLabel": "printed page 11 (report page 5)",
+                "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+                "row": "TOTAL APPLIED FUND BALANCE",
+                "column": "2022 ADOPTED"
+              }
+            },
+            {
+              "key": "operating-transfers",
+              "name": "Operating Transfers",
+              "original": "TOTAL OPERATING TRANSFERS",
+              "amount": 1797320,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 14,
+                "pageLabel": "printed page 11 (report page 5)",
+                "table": "Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)",
+                "row": "TOTAL OPERATING TRANSFERS",
+                "column": "2022 ADOPTED"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Budget Overview's total ($401,648,838) and the expenditure report's GRAND TOTAL ($517,527,661) are two different totals of the same adopted budget; the book does not reconcile them, so they are recorded on separate bases and never compared. The revenue report's GRAND TOTAL is also $517,527,661.",
+        "The revenue report's General Fund ($116,282,002) is the FY 2022-23 book's \"2022 ORIG BUD\" figure, so this book holds the adopted figures.",
+        "The revenue report prints revenue as negative numbers (credits); they are recorded with the sign reversed, as revenue."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2022-adopted-spending-by-fund",
+      "description": "fy2022-adopted: the 19 lines of \"Budget Overview\" add up to its stated total of 401,648,838 (within the book's rounding, 10)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-spending-by-fund",
+      "description": "fy2022-adopted: the total of \"Budget Overview\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-general-fund-by-fund",
+      "description": "fy2022-adopted: the 2 lines of \"Budget Overview\" add up to its stated total of 128,806,233 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-general-fund-by-fund",
+      "description": "fy2022-adopted: the total of \"Budget Overview\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-spending-by-department",
+      "description": "fy2022-adopted: the 13 lines of \"NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)\" add up to its stated total of 517,527,661 (within the book's rounding, 7)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-spending-by-department",
+      "description": "fy2022-adopted: the total of \"NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (expenditures by department)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-general-fund-revenue-by-category",
+      "description": "fy2022-adopted: the 11 lines of \"Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)\" add up to its stated total of 116,282,002 (within the book's rounding, 6)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-general-fund-revenue-by-category",
+      "description": "fy2022-adopted: the total of \"Budgeted revenue estimate (NEXT YEAR / CURRENT YEAR BUDGET ANALYSIS (revenues): General Fund)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-adopted-spending",
+      "description": "fy2022-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-adopted-revenue",
+      "description": "fy2022-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2022-adopted",
+      "description": "fy2022-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2022-adopted",
+      "description": "fy2022-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "4609662e1e45f3c599290624581323e06a675efe0c5a95475edafa75323109b0"
+    }
+  ],
+  "notes": [
+    "Jackson's budget books print no hearing, vote or adoption dates, and the City Council's posted agendas and minutes start in September 2025, after these budgets were adopted, so no dates are recorded. The Mayor presents the budget in the summer and the City Council adopts it by September; the fiscal year starts October 1.",
+    "Revenue figures are the books' budgeted revenue estimates, recorded under the lead's ruling and labeled \"Budgeted revenue estimate (...)\"; they are not collections. The General Fund revenue report counts the General Fund alone, while the Budget Overview's Total General Fund adds the G/F - State Tort Fund, so the two General Fund figures are on different bases.",
+    "The books print no position counts (FTE), so positions are not recorded."
+  ]
+}

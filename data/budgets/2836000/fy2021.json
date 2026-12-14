@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2836000",
+  "placeName": "Jackson",
+  "cycle": "fy2021",
+  "cycleLabel": "FY 2020-21 (October 1, 2020 to September 30, 2021)",
+  "fiscalYearStartMonth": 10,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2021-adopted",
+      "title": "City of Jackson, Mississippi, Adopted Budget (FY 2020-21)",
+      "publisher": "City of Jackson, Mississippi (Department of Finance and Administration, Budget Division)",
+      "url": "https://jacksonms.gov/wp-content/uploads/2026/12/City-of-Jackson-FY2020-21-Adopted-Budget.pdf",
+      "format": "pdf",
+      "sha256": "d8f8ac7c037b918ddf7ffa57676325277791e9ea9a8b591d17b2d8752cb9109f",
+      "bytes": 5228946,
+      "retrieved": "2026-12-14",
+      "pages": 505,
+      "sourceId": "budgets-2836000-fy2021-adopted"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2021-adopted",
+      "fiscalYear": 2021,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget (City Council)",
+      "role": "budget_year",
+      "columnLabel": "Adopted Budget 2020-21",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "jackson-overview-total-financial-budget",
+          "basis": "The Budget Overview's TOTAL FINANCIAL BUDGET: the operating budget of the General Fund (with the G/F - State Tort Fund), the special revenue funds (parks, zoo, federal and state grants, improvement, disability and relief, library), the debt service fund, the enterprise funds (water/sewer, sewage disposal, sanitation, transportation), the employee benefit internal service fund and (where listed) the unemployment trust fund, plus the capital budget (capital project funds and water/sewage disposal capital). Each fund's budget is counted where it is appropriated, so transfers between funds and the employee benefit fund's charges appear in more than one fund.",
+          "value": {
+            "amount": 423847140,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 3,
+              "pageLabel": "printed page 3",
+              "table": "Budget Overview",
+              "row": "TOTAL FINANCIAL BUDGET",
+              "column": "Adopted Budget 2020-21"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "jackson-overview-total-general-fund",
+          "basis": "The Budget Overview's Total General Fund: the General Fund operating budget plus the G/F - State Tort Fund.",
+          "value": {
+            "amount": 132795744,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 3,
+              "pageLabel": "printed page 3",
+              "table": "Budget Overview",
+              "row": "Total General Fund",
+              "column": "Adopted Budget 2020-21"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "jackson-revenue-report-general-fund",
+          "basis": "Budgeted revenue estimate of the General Fund (fund 0001) in the revenue report, by revenue category (to TOTAL GENERAL FUND), including applied fund balance and operating transfers in. It does not include the G/F - State Tort Fund, which the Budget Overview adds to the General Fund.",
+          "value": {
+            "amount": 114977553,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 11,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+              "row": "TOTAL GENERAL FUND",
+              "column": "FY'2 Adopted Bgt"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "jackson-revenue-report-grand-total",
+          "basis": "Budgeted revenue estimate of every fund in the book's revenue report, its GRAND TOTAL: taxes, fees, intergovernmental revenue, interest, transfers in from other funds, applied fund balance and debt proceeds. The report counts more funds than the Budget Overview.",
+          "value": {
+            "amount": 533914828,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 152,
+              "pageLabel": "printed page 152",
+              "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: GRAND TOTAL)",
+              "row": "GRAND TOTAL",
+              "column": "FY'2 Adopted Bgt"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "jackson-overview-total-financial-budget",
+          "precision": 1,
+          "title": "Budget Overview",
+          "total": {
+            "amount": 423847140,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 3,
+              "pageLabel": "printed page 3",
+              "table": "Budget Overview",
+              "row": "TOTAL FINANCIAL BUDGET",
+              "column": "Adopted Budget 2020-21"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 127725384,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "General Fund",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "g-f-state-tort-fund",
+              "name": "G/F - State Tort Fund",
+              "original": "G/F - State Tort Fund",
+              "amount": 5070360,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "G/F - State Tort Fund",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "parks",
+              "name": "Parks",
+              "original": "Parks",
+              "amount": 6711554,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Parks",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "federal-grants",
+              "name": "Federal Grants",
+              "original": "Federal Grants",
+              "amount": 19641387,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Federal Grants",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "state-grants",
+              "name": "State Grants",
+              "original": "State Grants",
+              "amount": 1454393,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "State Grants",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "improvement",
+              "name": "Improvement",
+              "original": "Improvement",
+              "amount": 14390561,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Improvement",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "disability-and-relief",
+              "name": "Disability and Relief",
+              "original": "Disability & Relief",
+              "amount": 4637715,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Disability & Relief",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 2041027,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Library",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "debt-service-fund",
+              "name": "Debt Service Fund",
+              "original": "Debt Service Fund",
+              "amount": 19038685,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Debt Service Fund",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "water-sewer",
+              "name": "Water/Sewer",
+              "original": "Water/Sewer",
+              "amount": 58864113,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Water/Sewer",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "madison-sewage-disposal",
+              "name": "Madison Sewage Disposal",
+              "original": "Madison Sewage Disposal",
+              "amount": 174735,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Madison Sewage Disposal",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "ridgeland-west-sewage-disposal",
+              "name": "Ridgeland West Sewage Disposal",
+              "original": "Ridgeland West Sewage Disposal",
+              "amount": 37000,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Ridgeland West Sewage Disposal",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "sanitation-fund",
+              "name": "Sanitation Fund",
+              "original": "Sanitation Fund",
+              "amount": 10359629,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Sanitation Fund",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "transportation-fund",
+              "name": "Transportation Fund",
+              "original": "Transportation Fund",
+              "amount": 17781912,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Transportation Fund",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "employee-benefit-fund",
+              "name": "Employee Benefit Fund",
+              "original": "Employee Benefit Fund",
+              "amount": 16621573,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Employee Benefit Fund",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "unemployment-fund",
+              "name": "Unemployment Fund",
+              "original": "Unemployment Fund",
+              "amount": 148653,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Unemployment Fund",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "capital-project-funds",
+              "name": "Capital Project Funds",
+              "original": "Capital Project Funds",
+              "amount": 81841069,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Capital Project Funds",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "water-sewage-disposal",
+              "name": "Water/Sewage Disposal",
+              "original": "Water/Sewage Disposal",
+              "amount": 37307390,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "Water/Sewage Disposal",
+                "column": "Adopted Budget 2020-21"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-fund",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "fund",
+          "basisKey": "jackson-overview-total-general-fund",
+          "precision": 1,
+          "title": "Budget Overview",
+          "total": {
+            "amount": 132795744,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 3,
+              "pageLabel": "printed page 3",
+              "table": "Budget Overview",
+              "row": "Total General Fund",
+              "column": "Adopted Budget 2020-21"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 127725384,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "General Fund",
+                "column": "Adopted Budget 2020-21"
+              }
+            },
+            {
+              "key": "g-f-state-tort-fund",
+              "name": "G/F - State Tort Fund",
+              "original": "G/F - State Tort Fund",
+              "amount": 5070360,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Budget Overview",
+                "row": "G/F - State Tort Fund",
+                "column": "Adopted Budget 2020-21"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-category",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "jackson-revenue-report-general-fund",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+          "total": {
+            "amount": 114977553,
+            "receipt": {
+              "doc": "fy2021-adopted",
+              "page": 11,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+              "row": "TOTAL GENERAL FUND",
+              "column": "FY'2 Adopted Bgt"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-property-tax",
+              "name": "General Property Tax",
+              "original": "TOTAL GENERAL PROPERTY TAX",
+              "amount": 58358142,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+                "row": "TOTAL GENERAL PROPERTY TAX",
+                "column": "FY'2 Adopted Bgt"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "TOTAL LICENSES AND PERMITS",
+              "amount": 1452559,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+                "row": "TOTAL LICENSES AND PERMITS",
+                "column": "FY'2 Adopted Bgt"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "TOTAL FINES AND FORFEITURE",
+              "amount": 1667184,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+                "row": "TOTAL FINES AND FORFEITURE",
+                "column": "FY'2 Adopted Bgt"
+              }
+            },
+            {
+              "key": "intergovernmental-federal",
+              "name": "Intergovernmental: Federal",
+              "original": "TOTAL INTERGOVERNMENTAL-FE",
+              "amount": 59325,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+                "row": "TOTAL INTERGOVERNMENTAL-FE",
+                "column": "FY'2 Adopted Bgt"
+              }
+            },
+            {
+              "key": "intergovernmental-state",
+              "name": "Intergovernmental: State",
+              "original": "TOTAL INTERGOVERNMENTAL-ST",
+              "amount": 29307299,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+                "row": "TOTAL INTERGOVERNMENTAL-ST",
+                "column": "FY'2 Adopted Bgt"
+              }
+            },
+            {
+              "key": "intergovernmental-local",
+              "name": "Intergovernmental: Local",
+              "original": "TOTAL INTERGOVERNMENTAL-LO",
+              "amount": 597657,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+                "row": "TOTAL INTERGOVERNMENTAL-LO",
+                "column": "FY'2 Adopted Bgt"
+              }
+            },
+            {
+              "key": "admissions-and-fees",
+              "name": "Admissions and Fees",
+              "original": "TOTAL ADMISSIONS, FEES, RE",
+              "amount": 492763,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+                "row": "TOTAL ADMISSIONS, FEES, RE",
+                "column": "FY'2 Adopted Bgt"
+              }
+            },
+            {
+              "key": "interest-earned",
+              "name": "Interest Earned",
+              "original": "TOTAL INTEREST EARNED ON I",
+              "amount": 279953,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+                "row": "TOTAL INTEREST EARNED ON I",
+                "column": "FY'2 Adopted Bgt"
+              }
+            },
+            {
+              "key": "other-revenues",
+              "name": "Other Revenues",
+              "original": "TOTAL OTHER REVENUES(5400-",
+              "amount": 12386133,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 11,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+                "row": "TOTAL OTHER REVENUES(5400-",
+                "column": "FY'2 Adopted Bgt"
+              }
+            },
+            {
+              "key": "applied-fund-balance",
+              "name": "Applied Fund Balance",
+              "original": "TOTAL APPLIED FUND BALANCE",
+              "amount": 8716708,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 11,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+                "row": "TOTAL APPLIED FUND BALANCE",
+                "column": "FY'2 Adopted Bgt"
+              }
+            },
+            {
+              "key": "operating-transfers",
+              "name": "Operating Transfers",
+              "original": "TOTAL OPERATING TRANSFERS",
+              "amount": 1659830,
+              "receipt": {
+                "doc": "fy2021-adopted",
+                "page": 11,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)",
+                "row": "TOTAL OPERATING TRANSFERS",
+                "column": "FY'2 Adopted Bgt"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The FY 2020-21 book prints its revenue report in the \"BUDGET BOOK\" template, whole dollars with each label on its own line; its budget-year column is headed \"FY'2\" over \"Adopted Bgt\" (the year is cut short in the printed header). Its General Fund ($114,977,553) is the FY 2021-22 book's \"2021 ORIG BUD\" figure, and its Budget Overview total ($423,847,140) is that book's \"Adopted Budget 2020-21\" column."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2021-adopted-spending-by-fund",
+      "description": "fy2021-adopted: the 18 lines of \"Budget Overview\" add up to its stated total of 423,847,140 (within the book's rounding, 9.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-spending-by-fund",
+      "description": "fy2021-adopted: the total of \"Budget Overview\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-general-fund-by-fund",
+      "description": "fy2021-adopted: the 2 lines of \"Budget Overview\" add up to its stated total of 132,795,744 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-general-fund-by-fund",
+      "description": "fy2021-adopted: the total of \"Budget Overview\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-general-fund-revenue-by-category",
+      "description": "fy2021-adopted: the 11 lines of \"Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)\" add up to its stated total of 114,977,553 (within the book's rounding, 6)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-general-fund-revenue-by-category",
+      "description": "fy2021-adopted: the total of \"Budgeted revenue estimate (BUDGET BOOK REVENUES FY'21: General Fund)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-adopted-spending",
+      "description": "fy2021-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-adopted-revenue",
+      "description": "fy2021-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2021-adopted",
+      "description": "fy2021-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2021-adopted",
+      "description": "fy2021-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "9f9a21e00ddd25106fc482348989fc5ab23a94837aa67deaca4f9ff56f602bc0"
+    }
+  ],
+  "notes": [
+    "Jackson's budget books print no hearing, vote or adoption dates, and the City Council's posted agendas and minutes start in September 2025, after these budgets were adopted, so no dates are recorded. The Mayor presents the budget in the summer and the City Council adopts it by September; the fiscal year starts October 1.",
+    "Revenue figures are the books' budgeted revenue estimates, recorded under the lead's ruling and labeled \"Budgeted revenue estimate (...)\"; they are not collections. The General Fund revenue report counts the General Fund alone, while the Budget Overview's Total General Fund adds the G/F - State Tort Fund, so the two General Fund figures are on different bases.",
+    "The books print no position counts (FTE), so positions are not recorded.",
+    "The FY 2020-21 expenditure report prints no grand total, so spending by department is not recorded."
+  ]
+}
