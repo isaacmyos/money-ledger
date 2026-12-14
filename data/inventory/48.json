@@ -9,7 +9,7 @@
       "url": "https://comptroller.texas.gov/transparency/revenue/",
       "format": "Qlik dashboard (Payments to Payee view); per-search Excel export from the tool",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2018-FY2027 (about ten years); last data load 2026-12-10",
       "update_frequency": "daily to weekly loads",
       "notes": "Dashboard URL https://bivisual.cpa.texas.gov/CPA/opendocnotoolbar.htm?document=documents%5CTR_Master_UI.qvw returns 200, but data comes through the Qlik session, so a browser is needed. Fields: payee, agency, expenditure category, fund, comptroller object, payment month and date. The Comptroller's CPA Databases page also lists a login-only 'Search State Payments Issued' app (eSystems registration needed, so skip it). No bulk file or API found, and the open data portal has expenditure-by-county datasets rather than payee-level payments.",
@@ -18,7 +18,9 @@
         "data.texas.gov vuni-wtvk (appropriation numbers and titles)",
         "data.texas.gov gern-2bvs (comptroller object codes)",
         "data.texas.gov d57d-zxw6 (expenditure category codes)"
-      ]
+      ],
+      "blocked": true,
+      "blockedReason": "Payee-level payments exist only in the Comptroller's interactive Qlik dashboard (one selection at a time) or behind an eSystems login; data.texas.gov has no payee dataset (checked 2026-12-14)."
     },
     "budget_enacted": {
       "exists": "yes",
