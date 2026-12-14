@@ -194,9 +194,7 @@ const emptySums = (): DetYearSums => ({
 });
 
 /** Sum every built year in one pass; years outside the build only get line counts and totals. */
-export async function sumFile(
-  path: string,
-): Promise<{
+export async function sumFile(path: string): Promise<{
   years: Map<number, DetYearSums>;
   others: Map<number, { lines: number; cents: number }>;
 }> {
