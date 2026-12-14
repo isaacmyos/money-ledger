@@ -24,7 +24,9 @@
       "years": "",
       "update_frequency": "annual (fiscal year starts October 1)",
       "notes": "sanantonio.gov returns 403 for every path tried (/Budget, /finance, /Budget/Proposed, /Finance/Reports). Not on the open data portal. Builders need a browser.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "sanantonio.gov robots.txt disallows / for every agent but one named crawler; data.sanantonio.gov answers with a Cloudflare Turnstile 403 (checked 2026-12-14)."
     },
     "budget_proposed": {
       "exists": "unknown",
@@ -35,7 +37,9 @@
       "years": "",
       "update_frequency": "annual",
       "notes": "Blocked (403). Not confirmed: the FY2027 proposed budget timeline (City Manager proposal typically in August, adoption in September).",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "sanantonio.gov robots.txt disallows / for every agent but one named crawler; data.sanantonio.gov answers with a Cloudflare Turnstile 403 (checked 2026-12-14)."
     },
     "payroll": {
       "exists": "unknown",
