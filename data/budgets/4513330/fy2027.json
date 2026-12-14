@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4513330",
+  "placeName": "Charleston",
+  "cycle": "fy2027",
+  "cycleLabel": "Fiscal year 2027 (January 1 to December 31, 2027)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2027-operating-proposed",
+      "title": "City of Charleston 2027 Draft Budget",
+      "publisher": "City of Charleston, South Carolina (Budget, Finance & Revenue Collections)",
+      "url": "https://www.charleston-sc.gov/DocumentCenter/View/42195",
+      "format": "pdf",
+      "sha256": "46a645823fbd0684c9bc88acbe2bb8075d6ea08dcf8c90db387646db72a4944c",
+      "bytes": 6991573,
+      "retrieved": "2026-12-14",
+      "pages": 377,
+      "sourceId": "budgets-4513330-fy2027-operating-proposed"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2026-11-17",
+      "label": "The Mayor's draft budget for the General Fund and Enterprise Funds (cover date)",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2027-operating-proposed",
+        "page": 1,
+        "pageLabel": "PDF page 1",
+        "table": "Cover",
+        "row": null,
+        "column": null,
+        "quote": "november 17, 2026"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Draft Budget (presented to City Council before the first reading)",
+      "role": "budget_year",
+      "columnLabel": "FY 2027 Proposed",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund expenditures and financial uses, including transfers out to other funds and debt service",
+          "value": {
+            "amount": 346174528,
+            "receipt": {
+              "doc": "fy2027-operating-proposed",
+              "page": 10,
+              "pageLabel": "PDF page 10",
+              "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+              "row": "Total Expenditure & Financial Sources",
+              "column": "FY 2027 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "enterprise-funds",
+          "basis": "The six Enterprise Funds the General Fund and Enterprise Funds budget ordinance appropriates (Angel Oak, City Market, Joseph P. Riley, Jr. Ballpark, Municipal Golf Course, Old Slave Mart Museum, Parking Facilities), as the summary page totals them",
+          "value": {
+            "amount": 52453011,
+            "receipt": {
+              "doc": "fy2027-operating-proposed",
+              "page": 10,
+              "pageLabel": "PDF page 10",
+              "table": "Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Expenditure",
+              "row": "Total Expenditure",
+              "column": "FY 2027 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund revenues and financial sources, including transfers in from other funds (among them the Enterprise Funds' surplus) and budgeted use of fund balance (reserves)",
+          "value": {
+            "amount": 346174528,
+            "receipt": {
+              "doc": "fy2027-operating-proposed",
+              "page": 10,
+              "pageLabel": "PDF page 10",
+              "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+              "row": "Total Revenue & Financial Sources",
+              "column": "FY 2027 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "basisKey": "enterprise-funds",
+          "basis": "Revenue of the six Enterprise Funds, as the summary page totals it, including transfers in",
+          "value": {
+            "amount": 52453011,
+            "receipt": {
+              "doc": "fy2027-operating-proposed",
+              "page": 10,
+              "pageLabel": "PDF page 10",
+              "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Revenue)",
+              "row": "Total Revenue",
+              "column": "FY 2027 Proposed"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "general-fund-spending-by-function",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+          "total": {
+            "amount": 346174528,
+            "receipt": {
+              "doc": "fy2027-operating-proposed",
+              "page": 10,
+              "pageLabel": "PDF page 10",
+              "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+              "row": "Total Expenditure & Financial Sources",
+              "column": "FY 2027 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 63360934,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+                "row": "General Government",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 179139560,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+                "row": "Public Safety",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "public-service",
+              "name": "Public Service",
+              "original": "Public Service",
+              "amount": 23364281,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+                "row": "Public Service",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "urban-and-community-development",
+              "name": "Urban and Community Development",
+              "original": "Urban & Community Development",
+              "amount": 6688389,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+                "row": "Urban & Community Development",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture & Recreation",
+              "amount": 38950017,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+                "row": "Culture & Recreation",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "community-promotions",
+              "name": "Community Promotions",
+              "original": "Community Promotions",
+              "amount": 2257899,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+                "row": "Community Promotions",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "health-and-welfare",
+              "name": "Health and Welfare",
+              "original": "Health & Welfare",
+              "amount": 2373651,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+                "row": "Health & Welfare",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "business-development-and-assistance",
+              "name": "Business Development and Assistance",
+              "original": "Business Development & Assistance",
+              "amount": 1174685,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+                "row": "Business Development & Assistance",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "other-financing-sources-uses",
+              "name": "Other Financing Sources (Uses)",
+              "original": "Other Financing Sources (Uses)",
+              "amount": 1917147,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+                "row": "Other Financing Sources (Uses)",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 26947965,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure",
+                "row": "Debt Service",
+                "column": "FY 2027 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "enterprise-funds-spending",
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "dimension": "fund",
+          "basisKey": "enterprise-funds",
+          "precision": 1,
+          "title": "Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Expenditure",
+          "total": {
+            "amount": 52453011,
+            "receipt": {
+              "doc": "fy2027-operating-proposed",
+              "page": 10,
+              "pageLabel": "PDF page 10",
+              "table": "Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Expenditure",
+              "row": "Total Expenditure",
+              "column": "FY 2027 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "angel-oak-fund",
+              "name": "Angel Oak Fund",
+              "original": "Angel Oak Fund",
+              "amount": 701263,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Expenditure",
+                "row": "Angel Oak Fund",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "city-market-fund",
+              "name": "City Market Fund",
+              "original": "City Market Fund",
+              "amount": 2935682,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Expenditure",
+                "row": "City Market Fund",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "jpr-jr-ballpark-fund",
+              "name": "JPR, Jr. Ballpark Fund",
+              "original": "JPR, Jr. Ballpark Fund",
+              "amount": 1101741,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Expenditure",
+                "row": "JPR, Jr. Ballpark Fund",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "municipal-golf-course-fund",
+              "name": "Municipal Golf Course Fund",
+              "original": "Municipal Golf Course Fund",
+              "amount": 4660480,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Expenditure",
+                "row": "Municipal Golf Course Fund",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "old-slave-mart-museum-fund",
+              "name": "Old Slave Mart Museum Fund",
+              "original": "Old Slave Mart Museum Fund",
+              "amount": 405000,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Expenditure",
+                "row": "Old Slave Mart Museum Fund",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "parking-facilities-fund",
+              "name": "Parking Facilities Fund",
+              "original": "Parking Facilities Fund",
+              "amount": 42648845,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Expenditure",
+                "row": "Parking Facilities Fund",
+                "column": "FY 2027 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+          "total": {
+            "amount": 346174528,
+            "receipt": {
+              "doc": "fy2027-operating-proposed",
+              "page": 10,
+              "pageLabel": "PDF page 10",
+              "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+              "row": "Total Revenue & Financial Sources",
+              "column": "FY 2027 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 137705000,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Property Taxes",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "licenses",
+              "name": "Licenses",
+              "original": "Licenses",
+              "amount": 66110850,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Licenses",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "local-option-sales-tax",
+              "name": "Local Option Sales Tax",
+              "original": "Local Option Sales Tax",
+              "amount": 39200000,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Local Option Sales Tax",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 16677000,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Franchise Fees",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "permits-and-fees",
+              "name": "Permits and Fees",
+              "original": "Permits & Fees",
+              "amount": 10698757,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Permits & Fees",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "intergovernmental-state-and-local",
+              "name": "Intergovernmental-State and Local",
+              "original": "Intergovernmental-State & Local",
+              "amount": 5425810,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Intergovernmental-State & Local",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "rents",
+              "name": "Rents",
+              "original": "Rents",
+              "amount": 2251751,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Rents",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "sales-and-user-charges",
+              "name": "Sales and User Charges",
+              "original": "Sales & User Charges",
+              "amount": 3419074,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Sales & User Charges",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "penalties",
+              "name": "Penalties",
+              "original": "Penalties",
+              "amount": 937500,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Penalties",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines & Forfeitures",
+              "amount": 696800,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Fines & Forfeitures",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "contributions-and-donations",
+              "name": "Contributions and Donations",
+              "original": "Contributions & Donations",
+              "amount": 3374000,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Contributions & Donations",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "miscellaneous-revenue",
+              "name": "Miscellaneous Revenue",
+              "original": "Miscellaneous Revenue",
+              "amount": 1265906,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Miscellaneous Revenue",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "interest-and-other-earnings",
+              "name": "Interest and Other Earnings",
+              "original": "Interest & Other Earnings",
+              "amount": 2000000,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Interest & Other Earnings",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 49728272,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Transfers In",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "reserves",
+              "name": "Reserves",
+              "original": "Reserves",
+              "amount": 6683808,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)",
+                "row": "Reserves",
+                "column": "FY 2027 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "enterprise-funds-revenue",
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "dimension": "fund",
+          "basisKey": "enterprise-funds",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Revenue)",
+          "total": {
+            "amount": 52453011,
+            "receipt": {
+              "doc": "fy2027-operating-proposed",
+              "page": 10,
+              "pageLabel": "PDF page 10",
+              "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Revenue)",
+              "row": "Total Revenue",
+              "column": "FY 2027 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "angel-oak-fund",
+              "name": "Angel Oak Fund",
+              "original": "Angel Oak Fund",
+              "amount": 701263,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Revenue)",
+                "row": "Angel Oak Fund",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "city-market-fund",
+              "name": "City Market Fund",
+              "original": "City Market Fund",
+              "amount": 2935682,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Revenue)",
+                "row": "City Market Fund",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "jpr-jr-ballpark-fund",
+              "name": "JPR, Jr. Ballpark Fund",
+              "original": "JPR, Jr. Ballpark Fund",
+              "amount": 1101741,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Revenue)",
+                "row": "JPR, Jr. Ballpark Fund",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "municipal-golf-course-fund",
+              "name": "Municipal Golf Course Fund",
+              "original": "Municipal Golf Course Fund",
+              "amount": 4660480,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Revenue)",
+                "row": "Municipal Golf Course Fund",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "old-slave-mart-museum-fund",
+              "name": "Old Slave Mart Museum Fund",
+              "original": "Old Slave Mart Museum Fund",
+              "amount": 405000,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Revenue)",
+                "row": "Old Slave Mart Museum Fund",
+                "column": "FY 2027 Proposed"
+              }
+            },
+            {
+              "key": "parking-facilities-fund",
+              "name": "Parking Facilities Fund",
+              "original": "Parking Facilities Fund",
+              "amount": 42648845,
+              "receipt": {
+                "doc": "fy2027-operating-proposed",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Revenue)",
+                "row": "Parking Facilities Fund",
+                "column": "FY 2027 Proposed"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The draft covers the General Fund and the six Enterprise Funds, which the City's budget ordinance appropriates; it prints no all-funds total, and the special revenue funds are budgeted outside it.",
+        "General Fund revenue includes transfers in and budgeted reserves; where it is less than General Fund expenditure, the Enterprise Funds' surplus covers the difference (the summary prints the General Fund's deficit and the Enterprise Funds' equal surplus)."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2027-proposed-general-fund-spending-by-function",
+      "description": "fy2027-proposed: the 10 lines of \"Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure\" add up to its stated total of 346,174,528 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-general-fund-spending-by-function",
+      "description": "fy2027-proposed: the total of \"Annual General Fund and Enterprise Fund Budgets: General Fund Expenditure\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-enterprise-funds-spending",
+      "description": "fy2027-proposed: the 6 lines of \"Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Expenditure\" add up to its stated total of 52,453,011 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-enterprise-funds-spending",
+      "description": "fy2027-proposed: the total of \"Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Expenditure\" equals the snapshot's spending non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-general-fund-revenue",
+      "description": "fy2027-proposed: the 15 lines of \"Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)\" add up to its stated total of 346,174,528 (within the book's rounding, 8)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-general-fund-revenue",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: General Fund Revenue)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-enterprise-funds-revenue",
+      "description": "fy2027-proposed: the 6 lines of \"Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Revenue)\" add up to its stated total of 52,453,011 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-enterprise-funds-revenue",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (Annual General Fund and Enterprise Fund Budgets: Enterprise Funds Revenue)\" equals the snapshot's revenue non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "City Council had not adopted the 2027 budget when this was read (2026-12-14): the General Operating Budget Documents page posts only the draft."
+  ]
+}
