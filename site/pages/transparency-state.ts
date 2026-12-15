@@ -13,7 +13,7 @@ import type { PlaceFile } from "../../schema/types.ts";
 import { page } from "../ui/components/frame.ts";
 import { goDeeper } from "../ui/components/go-deeper.ts";
 import { deepLinkFor } from "./deep-links.ts";
-import { linkList, pageIntro, section } from "../ui/components/layout.ts";
+import { linkList, pageIntro } from "../ui/components/layout.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
 import { date } from "../ui/format.ts";
 import { cx, esc } from "../ui/html.ts";
@@ -52,7 +52,7 @@ function lede(
   const answered = `${answeredWords(evidence)} Each answer links to its source.`;
   if (p.score === null) return `We couldn't confirm any criterion for ${who} yet.`;
   if (!t.publishScores)
-    return `What ${possessive(who)} government publishes about its money: every criterion, with what we found, a note, a link to the page that shows it and the date we checked. ${answered}`;
+    return `What ${possessive(who)} government publishes about its money. ${answeredWords(evidence)}`;
   const ranked = t.scores.rankedCount;
   const all = t.scores.places;
   if (p.rank === null)
@@ -60,26 +60,44 @@ function lede(
   return `${capital(who)} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${rankWords(p.rank, all)} of ${ranked}. ${answered}`;
 }
 
+/** The categories as one row of chips, each a jump link to its group: name and how much we checked. */
 function summary(p: PlaceScore, publish: boolean): string {
-  const rows = CATEGORIES.map((c) => {
+  const chips = CATEGORIES.map((c) => {
     const cat = p.categories.find((x) => x.id === c.id);
-    const known = `<span class="tr-cat-known">${ofWords(cat?.known ?? 0, c.criteria.length)} checked</span>`;
+    const known = `<span class="tr-cat-known">${ofWords(cat?.known ?? 0, c.criteria.length)}<span class="sr"> checked</span></span>`;
     const bar = publish
       ? miniBar(cat?.score ?? null, c.name, { known: cat?.known ?? 0, total: c.criteria.length })
-      : "";
-    return `<li class="${cx("tr-cat", !publish && "tr-cat--plain")}"><a class="tr-cat-name" href="#${esc(c.id)}">${esc(c.name)}</a>${bar}${known}</li>`;
+      : known;
+    return `<li><a class="tr-cat" href="#${esc(c.id)}"><span class="tr-cat-name">${esc(c.name)}</span>${bar}</a></li>`;
   }).join("");
-  const sub = publish
-    ? "Share of points earned in each group, out of 100, and how many of its criteria we could check."
-    : "How many of each group's criteria we could check.";
-  return `<section class="block" aria-labelledby="tr-summary-title"><header class="block-head"><h2 class="block-title" id="tr-summary-title">By category</h2><p class="block-sub">${sub}</p></header><ul class="tr-cats">${rows}</ul></section>`;
+  return `<nav class="tr-cats-nav" aria-labelledby="tr-summary-title"><h2 class="sr" id="tr-summary-title">By category${publish ? "" : ", with how many of each group's criteria we could check"}</h2><ul class="tr-cats">${chips}</ul></nav>`;
 }
+
+/** The check date most rows share, said once in the page head; a row on another day says its own. */
+function commonCheck(evidence: readonly Evidence[]): string | null {
+  const counts = new Map<string, number>();
+  for (const e of evidence)
+    if (!isVolcker(e) && !(e.value === "unknown" && e.url === ""))
+      counts.set(e.checked, (counts.get(e.checked) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1))[0]?.[0] ?? null;
+}
+
+/** The answer's tone, for its badge: the words always say it too. */
+function tone(e: Evidence): string {
+  if (e.value === "unknown") return "none";
+  if (typeof e.value === "number") return "figure";
+  return e.value === "yes" ? "yes" : e.value === "partial" ? "partly" : "no";
+}
+
+/** Notes longer than this fold to two lines on screen, with "Show the full note". */
+const LONG_NOTE = 170;
 
 function item(
   e: Evidence,
   points: number | null,
   data: TransparencyData,
   fips: string,
+  common: string | null,
   auditNote?: string,
 ): string {
   const c = criterion(e.criterion);
@@ -115,6 +133,8 @@ function item(
     e.url === ""
       ? ""
       : `<a href="${esc(e.url)}">${esc(receiptWords(e))}${icon("external", "icon")}</a><span aria-hidden="true"> · </span>`;
+  // The page head says the date most rows share; a row says it only when it differs.
+  const dated = !volcker && !(unknown && e.url === "");
   const pointsHtml = data.publishScores
     ? `<span class="tr-item-points">${esc(pointsWords(points))}</span>`
     : "";
@@ -123,16 +143,29 @@ function item(
   // An unanswered criterion with nothing to link was not checked, so it carries no check date.
   const when = volcker
     ? "<span>From the Volcker Alliance's 2021 report (fiscal 2019)</span>"
-    : unknown && e.url === ""
+    : !dated || e.checked === common
       ? ""
       : `<span>Checked <time datetime="${esc(e.checked)}">${esc(date(e.checked))}</time></span>`;
+  // A long note shows two lines until the reader asks for the rest: a checkbox, so no script.
+  // Its label leads the row's source line.
+  const id = `tr-note-${e.criterion}`;
+  const long = e.note.length > LONG_NOTE;
+  const more = long ? `<input class="tr-more" type="checkbox" id="${id}">` : "";
+  const moreLabel = long
+    ? `<label class="tr-more-label" for="${id}">Show the full note</label>`
+    : "";
+  const meta = [
+    moreLabel,
+    receipt.replace(/<span aria-hidden="true"> · <\/span>$/, ""),
+    when,
+  ].filter((x) => x !== "");
   const foot =
-    receipt === "" && when === ""
+    meta.length === 0
       ? ""
-      : `<p class="tr-item-receipt">${when === "" ? receipt.replace(/<span aria-hidden="true"> · <\/span>$/, "") : `${receipt}${when}`}</p>`;
-  return `<li class="${cx("tr-item", unknown && "tr-item--unknown")}">
-<div class="tr-item-head"><h3 class="tr-item-title">${esc(c.name)}</h3><p class="tr-item-value"><strong>${esc(valueWords(e, audit))}</strong>${pointsHtml}</p></div>
-<p class="tr-item-note">${noteHtml(e.note)}</p>${own}${stale}${partial}${stamp}
+      : `<p class="tr-item-receipt">${meta.join('<span aria-hidden="true">·</span>')}</p>`;
+  return `<li class="${cx("tr-item", unknown && "tr-item--unknown")}"${dated ? ` data-checked="${esc(e.checked)}"` : ""}>
+<div class="tr-item-head"><h3 class="tr-item-title">${esc(c.name)}</h3><p class="tr-item-value"><strong class="tr-badge tr-badge--${tone(e)}">${esc(valueWords(e, audit))}</strong>${pointsHtml}</p></div>
+${more}<p class="${cx("tr-item-note", long && "tr-item-note--long")}">${noteHtml(e.note)}</p>${own}${stale}${partial}${stamp}
 ${foot}
 </li>`;
 }
@@ -151,25 +184,21 @@ export function renderTransparencyState(
 ): string {
   const name = file.place.name;
   const points = new Map(p.criteria.map((c) => [c.criterion, c.points]));
+  const common = commonCheck(evidence);
   const groups = CATEGORIES.map((c) => {
     const cat = p.categories.find((x) => x.id === c.id);
     const items = c.criteria
       .map((n) => evidence[n - 1])
       .filter((e): e is Evidence => e !== undefined)
-      .map((e) => item(e, points.get(e.criterion) ?? null, t, file.place.id, auditNote))
+      .map((e) => item(e, points.get(e.criterion) ?? null, t, file.place.id, common, auditNote))
       .join("\n");
     const intro =
       cat === undefined || cat.known === 0
         ? `${NOT_CHECKED} any of these yet.`
         : !t.publishScores || cat.score === null
-          ? `${ofWords(cat.known, c.criteria.length)} checked.`
+          ? `${ofWords(cat.known, c.criteria.length)} checked`
           : `${Math.round(cat.score)} of 100 points in this group, from ${ofWords(cat.known, c.criteria.length)} checked.`;
-    return section({
-      id: c.id,
-      title: c.name,
-      intro,
-      body: `<ol class="tr-items">${items}</ol>`,
-    });
+    return `<section class="tr-group" id="${esc(c.id)}" aria-labelledby="${esc(c.id)}-title"><header class="tr-group-head"><h2 class="tr-group-title" id="${esc(c.id)}-title">${esc(c.name)}</h2><p class="tr-group-sub">${esc(intro)}</p></header><ol class="tr-items">${items}</ol></section>`;
   }).join("\n");
   const links = linkList({
     items: [
@@ -201,8 +230,9 @@ export function renderTransparencyState(
       : goDeeper({ name: deep.name, href: deep.href, line: deep.transparency, level: 2 });
   const body = `${pageIntro({ context: "Transparency", title: name, lede: lede(name, p, t, evidence) })}
 ${t.publishScores ? "" : evidenceFirst()}
+${common === null ? "" : `<p class="tr-checked">Every answer checked <time datetime="${esc(common)}">${esc(date(common))}</time>, unless its row says otherwise.</p>`}
 ${summary(p, t.publishScores)}
-${groups}
+<div class="tr-groups">${groups}</div>
 ${deeper}
 <section class="section" aria-label="More">${links}</section>
 ${correctionsNote()}`;

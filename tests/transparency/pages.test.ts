@@ -151,9 +151,11 @@ describe("with scores unpublished (review B1)", () => {
       // The index explains how points will work once scores are published; that isn't a score.
       // Checkers' notes are evidence in their own words ("the portal points to it"), so they are
       // held only to the narrower rule: no score out of 100.
-      const notes = [...html.matchAll(/<p class="tr-item-note">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+      const notes = [...html.matchAll(/<p class="tr-item-note[^"]*">([\s\S]*?)<\/p>/g)].map(
+        (m) => m[1],
+      );
       for (const note of notes) expect(text(note ?? ""), path).not.toMatch(/\bof 100\b/);
-      html = html.replace(/<p class="tr-item-note">[\s\S]*?<\/p>/g, "");
+      html = html.replace(/<p class="tr-item-note[^"]*">[\s\S]*?<\/p>/g, "");
       const shown =
         path === "transparency"
           ? html.replace(/<section[^>]*id="how"[\s\S]*?<\/section>/, "")
@@ -227,14 +229,22 @@ describe("state evidence pages", () => {
       for (const [path, html] of pages) {
         if (path === "transparency") continue;
         expect(html.match(/<li class="tr-item/g), path).toHaveLength(16);
-        const dated = (html.match(/Checked <time/g) ?? []).length;
+        // Each dated row carries its check date; the page head says the date most share, and a
+        // row prints its own only when it differs.
+        const dated = (
+          html.match(/<li class="tr-item[^"]*" data-checked="\d{4}-\d{2}-\d{2}"/g) ?? []
+        ).length;
+        expect(html, path).toMatch(/Every answer checked <time datetime="\d{4}-\d{2}-\d{2}">/);
         const volcker = (html.match(/From the Volcker Alliance's 2021 report/g) ?? []).length;
         // A criterion we haven't checked, with nothing to link, carries no check date (QA states-a).
         const unchecked = html
           .split('<li class="tr-item')
           .slice(1)
           .filter(
-            (item) => item.includes("tr-item--unknown") && !item.includes("tr-item-receipt"),
+            (item) =>
+              item.includes("tr-item--unknown") &&
+              !item.includes("data-checked") &&
+              !item.includes("From the Volcker Alliance's 2021 report"),
           ).length;
         expect(dated + volcker + unchecked, path).toBe(16);
       }

@@ -146,80 +146,128 @@
 }
 
 .tr-draft {
-  margin-bottom: var(--space-24);
+  margin-bottom: var(--space-8);
   color: var(--ink-2);
-  font-size: var(--text-14);
-  line-height: var(--leading-14);
+  font-size: var(--text-13);
+  line-height: 1.45;
 }
 
-/* State page: category summary. */
+/* State page: the categories as one row of jump chips. */
 
 .tr-cats {
-  display: grid;
-  gap: var(--space-12);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 var(--space-16);
   padding: 0;
   list-style: none;
 }
 
 .tr-cat {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  column-gap: var(--space-16);
-  row-gap: var(--space-4);
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--text-14);
+  text-decoration: none;
+}
+
+.tr-cat::before {
+  content: "";
+  position: absolute;
+  inset: -4px -1px;
+}
+
+.tr-cat:hover {
+  background: var(--chip);
+}
+
+.tr-cat-name {
+  font-weight: var(--weight-medium);
 }
 
 .tr-cat-known {
-  grid-column: 1 / -1;
   color: var(--ink-2);
-  font-size: var(--text-12);
-  line-height: var(--leading-12);
+  font-size: var(--text-13);
+  font-variant-numeric: tabular-nums;
 }
 
-@media (min-width: 640px) {
-  .tr-cat {
-    grid-template-columns: minmax(12rem, 16rem) auto minmax(0, 1fr);
-  }
+.tr-checked {
+  margin-bottom: var(--space-12);
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
 
-  .tr-cat-known {
-    grid-column: auto;
+/* State page: the groups, two columns on wide screens, each a list of compact rows. */
+
+/* Columns, not a grid: groups of different lengths pack without holes, read down each column. */
+@media (min-width: 1024px) {
+  .tr-groups {
+    columns: 2;
+    column-gap: var(--gap-grid);
   }
 }
 
-/* State page: one entry per criterion. */
+.tr-group {
+  break-inside: avoid;
+  margin-bottom: var(--gap-grid);
+  padding: 16px 20px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-tile);
+  background: var(--surface);
+}
+
+.tr-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-bottom: 8px;
+}
+
+.tr-group-title {
+  font-size: var(--text-17);
+  letter-spacing: var(--tracking-h3);
+}
+
+.tr-group-sub {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
 
 .tr-items {
-  display: grid;
-  gap: var(--space-16);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .tr-item {
   display: grid;
-  gap: var(--space-8);
-  padding: var(--space-16) var(--space-24);
-  border-radius: var(--radius-12);
-  background: var(--surface);
+  gap: 4px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
 }
 
 .tr-item-head {
   display: grid;
-  gap: var(--space-4);
-}
-
-@media (min-width: 768px) {
-  .tr-item-head {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--space-24);
-    align-items: baseline;
-  }
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-12);
+  align-items: start;
 }
 
 .tr-item-title {
-  font-size: var(--text-16);
-  line-height: var(--leading-16);
+  font-family: var(--font-sans);
+  font-size: var(--text-15);
+  line-height: 1.4;
   font-weight: var(--weight-semibold);
+  letter-spacing: 0;
 }
 
 .tr-item-num {
@@ -230,25 +278,107 @@
 .tr-item-value {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-8);
-  align-items: baseline;
+  justify-content: flex-end;
+  gap: 4px 8px;
+  align-items: center;
+}
+
+/* The answer as a badge: green for yes, the attention color for no (filled) and partly
+   (outlined), plain for a figure. The words always say it, never the color alone. */
+.tr-badge {
+  display: inline-block;
+  max-width: 13rem;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--chip);
+  color: var(--ink);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  text-align: right;
+}
+
+.tr-badge--yes {
+  background: var(--accent-wash);
+  color: var(--accent-text);
+}
+
+.tr-badge--no {
+  background: var(--attention-wash);
+  color: var(--attention);
+}
+
+.tr-badge--partly {
+  border-color: var(--attention);
+  background: var(--bg);
+  color: var(--attention);
+}
+
+.tr-badge--none {
+  background: none;
+  color: var(--ink-2);
+  font-weight: var(--weight-regular);
 }
 
 .tr-item-points,
 .tr-item-receipt,
 .tr-flag {
   color: var(--ink-2);
-  font-size: var(--text-14);
-  line-height: var(--leading-14);
+  font-size: var(--text-13);
+  line-height: 1.45;
 }
 
 .tr-item-note {
-  max-width: var(--measure);
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  line-height: 1.5;
 }
 
-.tr-item--unknown .tr-item-value strong {
-  font-weight: var(--weight-regular);
-  color: var(--ink-2);
+/* A long note shows two lines until "Show the full note" (a checkbox; no script). */
+.tr-item-note--long {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.tr-more {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tr-more:checked ~ .tr-item-note--long {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+.tr-more-label {
+  position: relative;
+  color: var(--accent-text);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.tr-more-label::before {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
+}
+
+.tr-more:checked ~ .tr-item-receipt .tr-more-label,
+.tr-more:checked ~ .tr-item-receipt .tr-more-label + span {
+  display: none;
+}
+
+.tr-more:focus-visible ~ .tr-item-receipt .tr-more-label {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-4);
 }
 
 .tr-flag {
@@ -260,8 +390,15 @@
 .tr-flag .icon,
 .tr-item-receipt .icon {
   flex: none;
-  width: 1rem;
-  height: 1rem;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.tr-item-receipt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
 }
 
 .tr-item-receipt a {
@@ -325,11 +462,4 @@
 
 .tr-criteria {
   padding-left: 1.75rem;
-}
-
-/* Without scores, a category row is its name and how much we checked. */
-@media (min-width: 640px) {
-  .tr-cat--plain {
-    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
-  }
 }
