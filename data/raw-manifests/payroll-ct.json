@@ -1,0 +1,189 @@
+{
+  "worker": "payroll-ct",
+  "entries": [
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20min%28emplid_empl_rcd%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%29%20AS%20person%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202015%20GROUP%20BY%20emplid_empl_rcd%2C%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%20ORDER%20BY%20rec%2C%20person%2C%20gross_pay%2C%20checks%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2015: pay by employment record with a person key, no names (SoQL)",
+      "path": "data/raw/payroll/ct/pay-2015.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "27e6c107fe35247f93ed45f0a921f8070cc0d0f487ca14d591dc0442817f920d",
+      "bytes": 10793014
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20min%28emplid_empl_rcd%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%29%20AS%20person%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202016%20GROUP%20BY%20emplid_empl_rcd%2C%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%20ORDER%20BY%20rec%2C%20person%2C%20gross_pay%2C%20checks%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2016: pay by employment record with a person key, no names (SoQL)",
+      "path": "data/raw/payroll/ct/pay-2016.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "a355386f6b59fe979549e5287f77cb6395c9c5ae729f000ded225da358402b62",
+      "bytes": 10920455
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20min%28emplid_empl_rcd%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%29%20AS%20person%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202017%20GROUP%20BY%20emplid_empl_rcd%2C%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%20ORDER%20BY%20rec%2C%20person%2C%20gross_pay%2C%20checks%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2017: pay by employment record with a person key, no names (SoQL)",
+      "path": "data/raw/payroll/ct/pay-2017.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "1dca1cc2d59e2db069f844f8e2a2c6e491c6fb4e08a1d052d1f0c7f65b53531a",
+      "bytes": 11216361
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20min%28emplid_empl_rcd%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%29%20AS%20person%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202018%20GROUP%20BY%20emplid_empl_rcd%2C%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%20ORDER%20BY%20rec%2C%20person%2C%20gross_pay%2C%20checks%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2018: pay by employment record with a person key, no names (SoQL)",
+      "path": "data/raw/payroll/ct/pay-2018.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "2f9b3d4070cd3ad43b07fda072f1c3922bb8102bcbb0f12d85fee05c370efcf6",
+      "bytes": 11182512
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20min%28emplid_empl_rcd%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%29%20AS%20person%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202019%20GROUP%20BY%20emplid_empl_rcd%2C%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%20ORDER%20BY%20rec%2C%20person%2C%20gross_pay%2C%20checks%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2019: pay by employment record with a person key, no names (SoQL)",
+      "path": "data/raw/payroll/ct/pay-2019.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "a52f28a7b1824b8d59acd8890f52c973fac14aff0d231adfc5d532a16e0adf37",
+      "bytes": 11316195
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20min%28emplid_empl_rcd%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%29%20AS%20person%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202020%20GROUP%20BY%20emplid_empl_rcd%2C%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%20ORDER%20BY%20rec%2C%20person%2C%20gross_pay%2C%20checks%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2020: pay by employment record with a person key, no names (SoQL)",
+      "path": "data/raw/payroll/ct/pay-2020.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "7e4817bebd357f7d6454d8e1ed955d156a747f9a12c9afff539da7e0667fbbc2",
+      "bytes": 10540133
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20min%28emplid_empl_rcd%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%29%20AS%20person%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202021%20GROUP%20BY%20emplid_empl_rcd%2C%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%20ORDER%20BY%20rec%2C%20person%2C%20gross_pay%2C%20checks%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2021: pay by employment record with a person key, no names (SoQL)",
+      "path": "data/raw/payroll/ct/pay-2021.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "46cb3013e93cdf422fc71821763f6a50c45d2611926b022931ca58b94adce4f4",
+      "bytes": 10300627
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20min%28emplid_empl_rcd%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%29%20AS%20person%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202022%20GROUP%20BY%20emplid_empl_rcd%2C%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%20ORDER%20BY%20rec%2C%20person%2C%20gross_pay%2C%20checks%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2022: pay by employment record with a person key, no names (SoQL)",
+      "path": "data/raw/payroll/ct/pay-2022.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "73ac77ba42176aac71e9f5274d7c34d674f256e59b0231a831c6e15d2577d7d2",
+      "bytes": 11599517
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20min%28emplid_empl_rcd%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%29%20AS%20person%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202023%20GROUP%20BY%20emplid_empl_rcd%2C%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%20ORDER%20BY%20rec%2C%20person%2C%20gross_pay%2C%20checks%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2023: pay by employment record with a person key, no names (SoQL)",
+      "path": "data/raw/payroll/ct/pay-2023.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "45d98d0f166345d714ba862678238d43fc316e38b7d7a33e23515760c293ae5a",
+      "bytes": 11451711
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20min%28emplid_empl_rcd%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%29%20AS%20person%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202024%20GROUP%20BY%20emplid_empl_rcd%2C%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%20ORDER%20BY%20rec%2C%20person%2C%20gross_pay%2C%20checks%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2024: pay by employment record with a person key, no names (SoQL)",
+      "path": "data/raw/payroll/ct/pay-2024.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "538c0950d125d82823ff4f6cd67c105756eb6e62a9b21b365627795252ffeed4",
+      "bytes": 11062555
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20min%28emplid_empl_rcd%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%29%20AS%20person%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202025%20GROUP%20BY%20emplid_empl_rcd%2C%20last_name%2C%20first_name%2C%20middle_initial%2C%20name_suffix%2C%20orig_hire%20ORDER%20BY%20rec%2C%20person%2C%20gross_pay%2C%20checks%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2025: pay by employment record with a person key, no names (SoQL)",
+      "path": "data/raw/payroll/ct/pay-2025.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "0458e9a03800664a68cf21311f647b5d3283bc9bf972ae4cf454b37acc1e43eb",
+      "bytes": 11047577
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20substring%28deptid%2C%201%2C%203%29%20AS%20agency_code%2C%20agency%20AS%20agency_name%2C%20department%20AS%20department_name%2C%20job_cd_descr%20AS%20job%2C%20ee_class_descr%20AS%20employee_class%2C%20full_part%20AS%20schedule%2C%20job_indicator%20AS%20job_kind%2C%20annual_rate%20AS%20rate%2C%20orig_hire%20AS%20hired%2C%20term_date%20AS%20terminated%2C%20max%28check_dt%29%20AS%20last_check%2C%20sum%28salaries_wages%29%20AS%20december_regular%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202015%20AND%20check_dt%20%3E%3D%20%272015-12-01T00%3A00%3A00%27%20AND%20check_dt%20%3C%20%272016-01-01T00%3A00%3A00%27%20GROUP%20BY%20emplid_empl_rcd%2C%20agency_code%2C%20agency%2C%20department%2C%20job_cd_descr%2C%20ee_class_descr%2C%20full_part%2C%20job_indicator%2C%20annual_rate%2C%20orig_hire%2C%20term_date%20ORDER%20BY%20rec%2C%20last_check%2C%20december_regular%2C%20agency_code%2C%20job%2C%20rate%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2015: each employment record's December checks, no names (SoQL)",
+      "path": "data/raw/payroll/ct/december-2015.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "b2713b690795ef242eff4dfee7e53409749253fdecd5fccf7b56ec5c2756a3de",
+      "bytes": 14578723
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20substring%28deptid%2C%201%2C%203%29%20AS%20agency_code%2C%20agency%20AS%20agency_name%2C%20department%20AS%20department_name%2C%20job_cd_descr%20AS%20job%2C%20ee_class_descr%20AS%20employee_class%2C%20full_part%20AS%20schedule%2C%20job_indicator%20AS%20job_kind%2C%20annual_rate%20AS%20rate%2C%20orig_hire%20AS%20hired%2C%20term_date%20AS%20terminated%2C%20max%28check_dt%29%20AS%20last_check%2C%20sum%28salaries_wages%29%20AS%20december_regular%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202016%20AND%20check_dt%20%3E%3D%20%272016-12-01T00%3A00%3A00%27%20AND%20check_dt%20%3C%20%272017-01-01T00%3A00%3A00%27%20GROUP%20BY%20emplid_empl_rcd%2C%20agency_code%2C%20agency%2C%20department%2C%20job_cd_descr%2C%20ee_class_descr%2C%20full_part%2C%20job_indicator%2C%20annual_rate%2C%20orig_hire%2C%20term_date%20ORDER%20BY%20rec%2C%20last_check%2C%20december_regular%2C%20agency_code%2C%20job%2C%20rate%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2016: each employment record's December checks, no names (SoQL)",
+      "path": "data/raw/payroll/ct/december-2016.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "13c7f197e5bcedff267e168cc23c9b85a3880c5b959683257e3f0341cf7bc8e5",
+      "bytes": 14461941
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20substring%28deptid%2C%201%2C%203%29%20AS%20agency_code%2C%20agency%20AS%20agency_name%2C%20department%20AS%20department_name%2C%20job_cd_descr%20AS%20job%2C%20ee_class_descr%20AS%20employee_class%2C%20full_part%20AS%20schedule%2C%20job_indicator%20AS%20job_kind%2C%20annual_rate%20AS%20rate%2C%20orig_hire%20AS%20hired%2C%20term_date%20AS%20terminated%2C%20max%28check_dt%29%20AS%20last_check%2C%20sum%28salaries_wages%29%20AS%20december_regular%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202017%20AND%20check_dt%20%3E%3D%20%272017-12-01T00%3A00%3A00%27%20AND%20check_dt%20%3C%20%272018-01-01T00%3A00%3A00%27%20GROUP%20BY%20emplid_empl_rcd%2C%20agency_code%2C%20agency%2C%20department%2C%20job_cd_descr%2C%20ee_class_descr%2C%20full_part%2C%20job_indicator%2C%20annual_rate%2C%20orig_hire%2C%20term_date%20ORDER%20BY%20rec%2C%20last_check%2C%20december_regular%2C%20agency_code%2C%20job%2C%20rate%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2017: each employment record's December checks, no names (SoQL)",
+      "path": "data/raw/payroll/ct/december-2017.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "42ba53c3d8eb7d7017128f3c955ac087577c77524d10e766fe99a85c9aa49e32",
+      "bytes": 14156427
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20substring%28deptid%2C%201%2C%203%29%20AS%20agency_code%2C%20agency%20AS%20agency_name%2C%20department%20AS%20department_name%2C%20job_cd_descr%20AS%20job%2C%20ee_class_descr%20AS%20employee_class%2C%20full_part%20AS%20schedule%2C%20job_indicator%20AS%20job_kind%2C%20annual_rate%20AS%20rate%2C%20orig_hire%20AS%20hired%2C%20term_date%20AS%20terminated%2C%20max%28check_dt%29%20AS%20last_check%2C%20sum%28salaries_wages%29%20AS%20december_regular%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202018%20AND%20check_dt%20%3E%3D%20%272018-12-01T00%3A00%3A00%27%20AND%20check_dt%20%3C%20%272019-01-01T00%3A00%3A00%27%20GROUP%20BY%20emplid_empl_rcd%2C%20agency_code%2C%20agency%2C%20department%2C%20job_cd_descr%2C%20ee_class_descr%2C%20full_part%2C%20job_indicator%2C%20annual_rate%2C%20orig_hire%2C%20term_date%20ORDER%20BY%20rec%2C%20last_check%2C%20december_regular%2C%20agency_code%2C%20job%2C%20rate%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2018: each employment record's December checks, no names (SoQL)",
+      "path": "data/raw/payroll/ct/december-2018.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "e4ab55ca54dc08f6b041b0ce063570ef6f6355935895abcb710c2ff3e84521c6",
+      "bytes": 14211333
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20substring%28deptid%2C%201%2C%203%29%20AS%20agency_code%2C%20agency%20AS%20agency_name%2C%20department%20AS%20department_name%2C%20job_cd_descr%20AS%20job%2C%20ee_class_descr%20AS%20employee_class%2C%20full_part%20AS%20schedule%2C%20job_indicator%20AS%20job_kind%2C%20annual_rate%20AS%20rate%2C%20orig_hire%20AS%20hired%2C%20term_date%20AS%20terminated%2C%20max%28check_dt%29%20AS%20last_check%2C%20sum%28salaries_wages%29%20AS%20december_regular%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202019%20AND%20check_dt%20%3E%3D%20%272019-12-01T00%3A00%3A00%27%20AND%20check_dt%20%3C%20%272020-01-01T00%3A00%3A00%27%20GROUP%20BY%20emplid_empl_rcd%2C%20agency_code%2C%20agency%2C%20department%2C%20job_cd_descr%2C%20ee_class_descr%2C%20full_part%2C%20job_indicator%2C%20annual_rate%2C%20orig_hire%2C%20term_date%20ORDER%20BY%20rec%2C%20last_check%2C%20december_regular%2C%20agency_code%2C%20job%2C%20rate%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2019: each employment record's December checks, no names (SoQL)",
+      "path": "data/raw/payroll/ct/december-2019.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "b2114b85c8b26652cf0b337458d9741b3f8d0afc4fba75ad69bbebb35fcf60bb",
+      "bytes": 14380627
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20substring%28deptid%2C%201%2C%203%29%20AS%20agency_code%2C%20agency%20AS%20agency_name%2C%20department%20AS%20department_name%2C%20job_cd_descr%20AS%20job%2C%20ee_class_descr%20AS%20employee_class%2C%20full_part%20AS%20schedule%2C%20job_indicator%20AS%20job_kind%2C%20annual_rate%20AS%20rate%2C%20orig_hire%20AS%20hired%2C%20term_date%20AS%20terminated%2C%20max%28check_dt%29%20AS%20last_check%2C%20sum%28salaries_wages%29%20AS%20december_regular%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202020%20AND%20check_dt%20%3E%3D%20%272020-12-01T00%3A00%3A00%27%20AND%20check_dt%20%3C%20%272021-01-01T00%3A00%3A00%27%20GROUP%20BY%20emplid_empl_rcd%2C%20agency_code%2C%20agency%2C%20department%2C%20job_cd_descr%2C%20ee_class_descr%2C%20full_part%2C%20job_indicator%2C%20annual_rate%2C%20orig_hire%2C%20term_date%20ORDER%20BY%20rec%2C%20last_check%2C%20december_regular%2C%20agency_code%2C%20job%2C%20rate%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2020: each employment record's December checks, no names (SoQL)",
+      "path": "data/raw/payroll/ct/december-2020.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "fad68b376ce669ffd55586a2803a0461da10f1fc0796250a601e6e51b912a2ac",
+      "bytes": 13387620
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20substring%28deptid%2C%201%2C%203%29%20AS%20agency_code%2C%20agency%20AS%20agency_name%2C%20department%20AS%20department_name%2C%20job_cd_descr%20AS%20job%2C%20ee_class_descr%20AS%20employee_class%2C%20full_part%20AS%20schedule%2C%20job_indicator%20AS%20job_kind%2C%20annual_rate%20AS%20rate%2C%20orig_hire%20AS%20hired%2C%20term_date%20AS%20terminated%2C%20max%28check_dt%29%20AS%20last_check%2C%20sum%28salaries_wages%29%20AS%20december_regular%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202021%20AND%20check_dt%20%3E%3D%20%272021-12-01T00%3A00%3A00%27%20AND%20check_dt%20%3C%20%272022-01-01T00%3A00%3A00%27%20GROUP%20BY%20emplid_empl_rcd%2C%20agency_code%2C%20agency%2C%20department%2C%20job_cd_descr%2C%20ee_class_descr%2C%20full_part%2C%20job_indicator%2C%20annual_rate%2C%20orig_hire%2C%20term_date%20ORDER%20BY%20rec%2C%20last_check%2C%20december_regular%2C%20agency_code%2C%20job%2C%20rate%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2021: each employment record's December checks, no names (SoQL)",
+      "path": "data/raw/payroll/ct/december-2021.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "4d7c3c7b6445898be6d37150c3a128cd1d4f9179541f0dba8b5b09479c2f538a",
+      "bytes": 13931330
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20substring%28deptid%2C%201%2C%203%29%20AS%20agency_code%2C%20agency%20AS%20agency_name%2C%20department%20AS%20department_name%2C%20job_cd_descr%20AS%20job%2C%20ee_class_descr%20AS%20employee_class%2C%20full_part%20AS%20schedule%2C%20job_indicator%20AS%20job_kind%2C%20annual_rate%20AS%20rate%2C%20orig_hire%20AS%20hired%2C%20term_date%20AS%20terminated%2C%20max%28check_dt%29%20AS%20last_check%2C%20sum%28salaries_wages%29%20AS%20december_regular%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202022%20AND%20check_dt%20%3E%3D%20%272022-12-01T00%3A00%3A00%27%20AND%20check_dt%20%3C%20%272023-01-01T00%3A00%3A00%27%20GROUP%20BY%20emplid_empl_rcd%2C%20agency_code%2C%20agency%2C%20department%2C%20job_cd_descr%2C%20ee_class_descr%2C%20full_part%2C%20job_indicator%2C%20annual_rate%2C%20orig_hire%2C%20term_date%20ORDER%20BY%20rec%2C%20last_check%2C%20december_regular%2C%20agency_code%2C%20job%2C%20rate%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2022: each employment record's December checks, no names (SoQL)",
+      "path": "data/raw/payroll/ct/december-2022.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "9c4c5bf456612e407ec022b3acbe08959fe5631266719182f8b5495c08a801d3",
+      "bytes": 14314551
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20substring%28deptid%2C%201%2C%203%29%20AS%20agency_code%2C%20agency%20AS%20agency_name%2C%20department%20AS%20department_name%2C%20job_cd_descr%20AS%20job%2C%20ee_class_descr%20AS%20employee_class%2C%20full_part%20AS%20schedule%2C%20job_indicator%20AS%20job_kind%2C%20annual_rate%20AS%20rate%2C%20orig_hire%20AS%20hired%2C%20term_date%20AS%20terminated%2C%20max%28check_dt%29%20AS%20last_check%2C%20sum%28salaries_wages%29%20AS%20december_regular%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202023%20AND%20check_dt%20%3E%3D%20%272023-12-01T00%3A00%3A00%27%20AND%20check_dt%20%3C%20%272024-01-01T00%3A00%3A00%27%20GROUP%20BY%20emplid_empl_rcd%2C%20agency_code%2C%20agency%2C%20department%2C%20job_cd_descr%2C%20ee_class_descr%2C%20full_part%2C%20job_indicator%2C%20annual_rate%2C%20orig_hire%2C%20term_date%20ORDER%20BY%20rec%2C%20last_check%2C%20december_regular%2C%20agency_code%2C%20job%2C%20rate%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2023: each employment record's December checks, no names (SoQL)",
+      "path": "data/raw/payroll/ct/december-2023.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "5f2e4bbc82a420bbc0ca6a28adb02e378d015257f0f0bcc6f99528aa432c5fd4",
+      "bytes": 14768467
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20substring%28deptid%2C%201%2C%203%29%20AS%20agency_code%2C%20agency%20AS%20agency_name%2C%20department%20AS%20department_name%2C%20job_cd_descr%20AS%20job%2C%20ee_class_descr%20AS%20employee_class%2C%20full_part%20AS%20schedule%2C%20job_indicator%20AS%20job_kind%2C%20annual_rate%20AS%20rate%2C%20orig_hire%20AS%20hired%2C%20term_date%20AS%20terminated%2C%20max%28check_dt%29%20AS%20last_check%2C%20sum%28salaries_wages%29%20AS%20december_regular%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202024%20AND%20check_dt%20%3E%3D%20%272024-12-01T00%3A00%3A00%27%20AND%20check_dt%20%3C%20%272025-01-01T00%3A00%3A00%27%20GROUP%20BY%20emplid_empl_rcd%2C%20agency_code%2C%20agency%2C%20department%2C%20job_cd_descr%2C%20ee_class_descr%2C%20full_part%2C%20job_indicator%2C%20annual_rate%2C%20orig_hire%2C%20term_date%20ORDER%20BY%20rec%2C%20last_check%2C%20december_regular%2C%20agency_code%2C%20job%2C%20rate%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2024: each employment record's December checks, no names (SoQL)",
+      "path": "data/raw/payroll/ct/december-2024.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "e8ce95d22d0345f429b0816640b501e9f03c616e3ca00c28050aa3e87e56ddea",
+      "bytes": 16405120
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.csv?%24query=SELECT%20emplid_empl_rcd%20AS%20rec%2C%20substring%28deptid%2C%201%2C%203%29%20AS%20agency_code%2C%20agency%20AS%20agency_name%2C%20department%20AS%20department_name%2C%20job_cd_descr%20AS%20job%2C%20ee_class_descr%20AS%20employee_class%2C%20full_part%20AS%20schedule%2C%20job_indicator%20AS%20job_kind%2C%20annual_rate%20AS%20rate%2C%20orig_hire%20AS%20hired%2C%20term_date%20AS%20terminated%2C%20max%28check_dt%29%20AS%20last_check%2C%20sum%28salaries_wages%29%20AS%20december_regular%2C%20count%28*%29%20AS%20checks%20WHERE%20calendar_year%20%3D%202025%20AND%20check_dt%20%3E%3D%20%272025-12-01T00%3A00%3A00%27%20AND%20check_dt%20%3C%20%272026-01-01T00%3A00%3A00%27%20GROUP%20BY%20emplid_empl_rcd%2C%20agency_code%2C%20agency%2C%20department%2C%20job_cd_descr%2C%20ee_class_descr%2C%20full_part%2C%20job_indicator%2C%20annual_rate%2C%20orig_hire%2C%20term_date%20ORDER%20BY%20rec%2C%20last_check%2C%20december_regular%2C%20agency_code%2C%20job%2C%20rate%20LIMIT%201000000",
+      "label": "State Employee Payroll Data, calendar 2025: each employment record's December checks, no names (SoQL)",
+      "path": "data/raw/payroll/ct/december-2025.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "062e10a87477f66a1430d95713b18f7ebfe311edda52f75f064bbd66299c801d",
+      "bytes": 16366966
+    },
+    {
+      "url": "https://data.ct.gov/resource/9m78-yc88.json?%24query=SELECT%20calendar_year%2C%20count%28*%29%20AS%20row_count%2C%20sum%28salaries_wages%29%20AS%20regular_pay%2C%20sum%28overtime%29%20AS%20overtime_pay%2C%20sum%28other%29%20AS%20other_pay%2C%20sum%28tot_gross%29%20AS%20gross_pay%20GROUP%20BY%20calendar_year%20ORDER%20BY%20calendar_year%20LIMIT%20100",
+      "label": "State Employee Payroll Data: rows and pay columns summed by calendar year (SoQL)",
+      "path": "data/raw/payroll/ct/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fdd418463c33d22afbd5897dc0aecdd958721b587293d54dcc2f220d9d8db8f2",
+      "bytes": 2772
+    }
+  ]
+}
