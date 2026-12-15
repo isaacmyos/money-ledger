@@ -103,6 +103,7 @@ import {
   pensionsSection,
   workforceTab,
 } from "./extra-tabs.ts";
+import { payrollPages } from "./payroll.ts";
 import { agenciesGapTab, budgetGapTab, gapFor, gapSentence } from "./gap-tabs.ts";
 
 // ---------- Frame ----------
@@ -1059,6 +1060,25 @@ function coverageOf(c: Context): GapItem[] {
             title: "Public employees (Census ASPEP)",
             body: "<p>Census has no employment figures for this government.</p>",
           },
+    // The government's own payroll file, in the scope it describes (pages/payroll.ts).
+    ...(c.scope === "state_and_local"
+      ? []
+      : [
+          x.payrollFor(c.scope) !== null
+            ? ({
+                status: "included",
+                title: "Payroll (the government's own files)",
+                body: `<p><a href="${tabHref(c, "workforce")}">Workforce</a>: employees, salaries and overtime by agency and job title. People are never named.</p>`,
+              } as const)
+            : ({
+                status: "not_available",
+                title: "Payroll (the government's own files)",
+                body:
+                  gapFor(c, "payroll") === undefined
+                    ? "<p>Not added yet.</p>"
+                    : `<p>${esc(gapFor(c, "payroll")?.text ?? "")}</p>`,
+              } as const),
+        ]),
     x.pensionsFor(c.scope) !== null
       ? {
           status: "included",
@@ -1254,6 +1274,11 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
                               )
                             : "";
       if (html !== "") pages.push({ path: tab.path, html });
+      // The payroll layer's own pages under the Workforce tab: agencies, divisions, job titles.
+      const payroll = tab.key === "workforce" ? extras(data, file).payrollFor(scope) : null;
+      if (payroll !== null && html !== "")
+        for (const p of payrollPages(c, payroll))
+          pages.push({ path: p.path, html: frame(c, "workforce", p.title, p.description, p.body) });
     }
   });
   return pages;

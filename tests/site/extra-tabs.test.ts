@@ -134,7 +134,13 @@ describe("Workforce", () => {
       if (r === undefined || r.totals.totalMarchPayroll.kind !== "value") continue;
       const html = pages.get(`${f.place.slug}/workforce`) ?? "";
       expect(html, f.place.slug).toContain("March payroll, a one-month figure");
-      expect(html, f.place.slug).toContain(`Pay period ${r.payPeriod}`);
+      // With the place's own payroll file on top, Census's survey is the comparison section.
+      if (extras(data, f).payrollFor(placeScopes(f)[0] ?? "city_government") === null)
+        expect(html, f.place.slug).toContain(`Pay period ${r.payPeriod}`);
+      else {
+        expect(html, f.place.slug).toContain(`How ${f.place.name} compares with other`);
+        expect(html, f.place.slug).toContain(`Notes on ${r.payPeriod}`);
+      }
       expect(html, f.place.slug).not.toContain(money(r.totals.totalMarchPayroll.amount * 12));
       expect(text(html), f.place.slug).not.toMatch(/annual (pay|payroll|salary)/i);
     }

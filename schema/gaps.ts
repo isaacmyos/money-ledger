@@ -7,7 +7,7 @@
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
 
-export const GAP_DATASETS = ["checkbook", "budget"] as const;
+export const GAP_DATASETS = ["checkbook", "budget", "payroll"] as const;
 export type GapDataset = (typeof GAP_DATASETS)[number];
 
 /** Why the data isn't here, in a few categories a reader can understand. */

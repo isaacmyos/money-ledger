@@ -60,6 +60,7 @@ import { MONTHS } from "../ui/format.ts";
 import { noteHtml } from "../ui/words.ts";
 import type { SiteData } from "./data.ts";
 import { extras, type PensionFile } from "./extras-data.ts";
+import { payrollGapNote, payrollTab } from "./payroll.ts";
 import { deflator } from "./inflation.ts";
 import { spendingLabel } from "./labels.ts";
 import type { Context } from "./place.ts";
@@ -1072,9 +1073,14 @@ function workforceRows(
 }
 
 export function workforceTab(c: Context): string {
-  const records = extras(c.data, c.file).workforceFor(c.scope);
+  const x = extras(c.data, c.file);
+  const payroll = x.payrollFor(c.scope);
+  const records = x.workforceFor(c.scope);
   const r = records?.at(-1);
-  if (records === null || r === undefined) return "";
+  if (records === null || r === undefined)
+    return payroll === null ? "" : payrollTab(c, payroll, "");
+  // Under the payroll layer, Census's survey is a section of the page: its cards step down a level.
+  const level = payroll === null ? 2 : 3;
   const data = c.data;
   const t = r.totals;
   const rec = workforceRows(data, r.receipts.totals);
@@ -1161,6 +1167,7 @@ export function workforceTab(c: Context): string {
     const spendingHref = `/${scopeBase(c.file, c.scope)}/spending/`;
     byFunction = card({
       id: "by-function",
+      level,
       title: "By function",
       cap: `Employees in ${esc(r.payPeriod)}, grouped under the categories of <a href="${esc(spendingHref)}">Where it goes</a>. A different measure and year from the spending figures, so the two are never divided.`,
       body: barRows(
@@ -1184,6 +1191,7 @@ export function workforceTab(c: Context): string {
   } else {
     byFunction = card({
       id: "by-function",
+      level,
       title: "By function",
       body: `<p class="cap">${r.byFunction.kind === "not_applicable" ? "Census lists no functions for this government." : "Census didn't report this government's employees by function for this year."}</p>`,
     });
@@ -1200,6 +1208,7 @@ export function workforceTab(c: Context): string {
       ? ""
       : card({
           id: "workforce-trend",
+          level,
           title: "How it has changed",
           cap: "Employees per 1,000 residents each March, with each year's own population.",
           body: trendChart({
@@ -1208,6 +1217,7 @@ export function workforceTab(c: Context): string {
             points: trendPts,
             valueLabel: "Employees per 1,000 residents",
             format: "number",
+            level: level === 2 ? 3 : 4,
           }),
         });
   const notes =
@@ -1216,9 +1226,11 @@ export function workforceTab(c: Context): string {
       : note(
           `<ul>${r.notes.map((n) => `<li>${noteHtml(n)}</li>`).join("")}</ul>`,
           `Notes on ${r.payPeriod}`,
+          level === 2 ? 3 : 4,
         );
   const totals = card({
     id: "workforce-totals",
+    level,
     title: r.payPeriod,
     body: `${stats}${schedule}`,
     foot: chips(
@@ -1232,17 +1244,18 @@ export function workforceTab(c: Context): string {
       ),
     ),
   });
+  // The month's totals beside how they have changed, as the other tabs pair a figure with its
+  // trend; the full breakdown follows.
+  const census = [trend === "" ? totals : grid(2, totals, trend), byFunction, notes];
+  if (payroll !== null) return payrollTab(c, payroll, stack(...census));
+  // The payroll layer's place on a tab without one: why, or that it hasn't been added yet. Only
+  // in the scope a payroll file would describe (a state's or city's own government).
+  const own = c.scope === (c.file.place.kind === "city" ? "city_government" : "state_government");
   return `${pageHead({
     above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>Pay period ${esc(r.payPeriod)}</span></p>`,
     title: "Workforce",
     sub: `Employees of ${esc(c.who)} and their pay for one month, ${esc(r.payPeriod)}, from Census's Annual Survey of Public Employment and Payroll. Payroll is March's, not a year's, and isn't multiplied out.`,
-  })}${stack(
-    // The month's totals beside how they have changed, as the other tabs pair a figure with
-    // its trend; the full breakdown follows.
-    trend === "" ? totals : grid(2, totals, trend),
-    byFunction,
-    notes,
-  )}`;
+  })}${stack(...census, own ? payrollGapNote(c) : "")}`;
 }
 
 // ---------- Pensions (the Debt tab's other half) ----------

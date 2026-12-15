@@ -38,6 +38,8 @@ export const PART_SHEETS = [
     ],
   },
   { href: "/compare.css", part: "compare", markers: ['class="picker"', 'class="cmp"'] },
+  // The Workforce tab's payroll layer and its agency, division and job pages (pages/payroll.ts).
+  { href: "/payroll.css", part: "payroll", markers: ['class="pr"'] },
 ] as const;
 
 const MARKERS = new RegExp(

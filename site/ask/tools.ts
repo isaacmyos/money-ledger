@@ -537,6 +537,215 @@ export function getCheckbook(facts: Facts, input: Record<string, unknown>): Tool
   };
 }
 
+// ---------- workforce (payroll files, and Census's count) ----------
+
+const STOP = new Set(["the", "of", "and", "a", "an", "in", "for", "state", "dept", "department"]);
+const tokens = (s: string): string[] =>
+  norm(s)
+    .split(" ")
+    .filter((t) => t !== "" && !STOP.has(t));
+/**
+ * How well a name matches a query: publishers abbreviate titles ("Corr Officer 2", "Transp
+ * Generalist"), so a word matches when either is a prefix of the other (3 letters or more).
+ */
+function matchScore(name: string, query: string): number {
+  const q = tokens(query);
+  if (q.length === 0) return 0;
+  const n = tokens(name);
+  let hit = 0;
+  for (const w of q)
+    if (
+      n.some(
+        (x) => x === w || (x.length >= 3 && w.length >= 3 && (x.startsWith(w) || w.startsWith(x))),
+      )
+    )
+      hit++;
+  return hit === q.length ? hit + (norm(name) === norm(query) ? 10 : 0) : 0;
+}
+
+function best<T extends { name: string; employees: number }>(rows: readonly T[], q: string): T[] {
+  return rows
+    .map((r) => ({ r, s: matchScore(r.name, q) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s || b.r.employees - a.r.employees)
+    .slice(0, 5)
+    .map((x) => x.r);
+}
+
+const salaryText = (n: number | null): string =>
+  n === null ? "not reported" : plain(money(n, { style: "exact" }));
+const countText = (n: number): string => n.toLocaleString("en-US");
+const pctChange = (a: number, b: number): number | null =>
+  b > 0 ? round1(((a - b) / b) * 100) : null;
+
+const WORKFORCE_LISTS = [
+  "agencies_by_employees",
+  "agencies_by_overtime",
+  "agencies_by_salary",
+  "jobs_by_employees",
+  "jobs_by_overtime",
+  "jobs_by_salary",
+] as const;
+
+export function getWorkforce(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const place = load(facts, input["place"]);
+  if ("error" in place) return place;
+  if (place.kind === "federal")
+    return { error: "The site has no federal workforce figures; ask about a state or city." };
+  const wfPage = place.scopes[0]?.pages["workforce"] ?? place.sourcesPage;
+  const census = place.censusWorkforce ?? null;
+  const censusLine =
+    census === null
+      ? null
+      : `Census's survey counted ${countText(census.employees)} employees of ${place.name}'s own government in ${census.payPeriod}${census.perThousand === null ? "" : ` (${census.perThousand} per 1,000 residents)`}.`;
+  const p = place.payroll ?? null;
+  if (p === null) {
+    const gap = place.gaps.find((g) => g.dataset === "payroll");
+    return {
+      place: place.name,
+      payroll_file: false,
+      reason: gap?.text ?? "The place's own payroll file hasn't been added to this site yet.",
+      official_pages: gap?.links ?? [],
+      census,
+      summary: [
+        gap === undefined
+          ? `The site doesn't have ${place.name}'s own payroll file yet, so it has no figures by agency, job title or salary.`
+          : `The site has no payroll file for ${place.name}: ${gap.text} Checked ${gap.checked}.`,
+        ...(censusLine === null ? [] : [censusLine]),
+      ],
+      sources: [{ label: `${place.name}: workforce`, href: wfPage }],
+    };
+  }
+  const want = clampInt(input["fiscal_year"], 1900, 2100, 0);
+  const y = p.years.find((x) => x.year === want) ?? p.years.at(-1)!;
+  const prev = p.years.find((x) => x.year === y.year - 1);
+  const latest = p.years.at(-1)!;
+  const limit = clampInt(input["limit"], 1, 25, 10);
+  const summary = [
+    `${place.name}'s payroll, ${y.label}: ${countText(y.headcount)} employees on ${y.headcountDate}; ${dollars(y.wages)} in wages paid during the year, ${dollars(y.overtime)} of it overtime (${pctText((y.overtime / y.wages) * 100)}).`,
+  ];
+  if (y.medianSalary !== null)
+    summary.push(`The median full-time salary was ${salaryText(y.medianSalary)} a year.`);
+  if (prev !== undefined)
+    summary.push(
+      `Compared with fiscal ${prev.year}: employees ${pctChange(y.headcount, prev.headcount)}%, wages ${pctChange(y.wages, prev.wages)}%${y.medianSalary !== null && prev.medianSalary !== null ? `, median full-time salary ${pctChange(y.medianSalary, prev.medianSalary)}%` : ""}.`,
+    );
+  const sources: AskLink[] = [{ label: `${place.name}: workforce`, href: p.href }];
+  const out: ToolResult = {
+    place: place.name,
+    payroll_file: true,
+    publisher: p.publisher,
+    year: y.year,
+    year_label: y.label,
+    headcount_date: y.headcountDate,
+    employees: y.headcount,
+    full_time_equivalent: y.fte,
+    people_paid_during_year: y.peoplePaid,
+    wages: { total: y.wages, regular: y.regular, overtime: y.overtime, other: y.other },
+    overtime_share_percent: round1((y.overtime / y.wages) * 100),
+    median_full_time_salary: y.medianSalary,
+    average_full_time_salary: y.averageSalary,
+    people_paid_100k_or_more: y.paid100k,
+    people_paid_150k_or_more: y.paid150k,
+    change_from_previous_year_percent:
+      prev === undefined
+        ? null
+        : {
+            from_year: prev.year,
+            employees: pctChange(y.headcount, prev.headcount),
+            wages: pctChange(y.wages, prev.wages),
+            overtime: pctChange(y.overtime, prev.overtime),
+            median_full_time_salary:
+              y.medianSalary === null || prev.medianSalary === null
+                ? null
+                : pctChange(y.medianSalary, prev.medianSalary),
+          },
+    years_available: p.years.map((x) => ({
+      year: x.year,
+      employees: x.headcount,
+      wages: x.wages,
+      overtime: x.overtime,
+      median_full_time_salary: x.medianSalary,
+    })),
+    detail_year: latest.year,
+    summary,
+    sources,
+  };
+  // Agencies and job titles are for the latest year only.
+  const agencyQ = str(input["agency"]);
+  const jobQ = str(input["job_title"]);
+  if (agencyQ !== "") {
+    const found = best(p.agencies, agencyQ);
+    out["agency_matches"] = found;
+    if (found.length === 0)
+      summary.push(
+        `No agency on the payroll matches "${agencyQ}"; agency names are the state's own, often abbreviated ("Dept").`,
+      );
+    for (const a of found.slice(0, 2)) {
+      summary.push(
+        `${a.name}, fiscal ${latest.year}: ${countText(a.employees)} employees, ${dollars(a.wages)} in wages, ${dollars(a.overtime)} in overtime; median full-time salary ${salaryText(a.medianSalary)}.`,
+      );
+      sources.push({ label: a.name, href: a.href });
+    }
+  }
+  if (jobQ !== "") {
+    const found = best(p.jobs, jobQ);
+    out["job_title_matches"] = found;
+    if (found.length === 0)
+      summary.push(
+        `No job title with 3 or more people matches "${jobQ}". Titles are the state's own and often shortened ("Corr Officer 2"); try one word.`,
+      );
+    for (const j of found.slice(0, 3)) {
+      summary.push(
+        `${j.name}, fiscal ${latest.year}: ${countText(j.employees)} employees; median full-time salary ${salaryText(j.medianSalary)}; ${dollars(j.overtime)} in overtime, about ${salaryText(Math.round(j.overtime / j.employees))} for each person.`,
+      );
+      sources.push({ label: j.name, href: j.href });
+    }
+    sources.push({ label: `${place.name}: every job title`, href: p.jobsHref });
+  }
+  const list = str(input["list"]);
+  if ((WORKFORCE_LISTS as readonly string[]).includes(list)) {
+    const rows = (list.startsWith("agencies") ? p.agencies : p.jobs) as readonly {
+      name: string;
+      href: string;
+      employees: number;
+      overtime: number;
+      medianSalary: number | null;
+    }[];
+    const key = list.endsWith("overtime")
+      ? (r: (typeof rows)[number]) => r.overtime
+      : list.endsWith("salary")
+        ? (r: (typeof rows)[number]) => (r.employees >= 5 ? (r.medianSalary ?? 0) : 0)
+        : (r: (typeof rows)[number]) => r.employees;
+    const ranked = [...rows].sort((a, b) => key(b) - key(a)).slice(0, limit);
+    out["list"] = { kind: list, year: latest.year, rows: ranked };
+    const first = ranked[0];
+    if (first !== undefined)
+      summary.push(
+        `${list.startsWith("agencies") ? "Agency" : "Job title"} with the most ${list.endsWith("overtime") ? "overtime" : list.endsWith("salary") ? "pay (median full-time salary, 5 or more people)" : "employees"} in fiscal ${latest.year}: ${first.name} (${list.endsWith("overtime") ? dollars(first.overtime) : list.endsWith("salary") ? salaryText(first.medianSalary) : `${countText(first.employees)} employees`}).`,
+      );
+  }
+  out["census_comparison"] =
+    p.census === null
+      ? null
+      : {
+          ...p.census,
+          note: `The payroll file held ${pctText(p.census.ratio * 100)} of Census's count for ${p.census.year}: they count different things.`,
+        };
+  if (p.census !== null)
+    summary.push(
+      `In ${p.census.year} the payroll file counted ${countText(p.census.payroll)} people against Census's ${countText(p.census.census)} for the state government (${pctText(p.census.ratio * 100)}): ${p.excludes[0] ?? ""}`,
+    );
+  out["covers"] = p.includes;
+  out["leaves_out"] = p.excludes;
+  out["cannot_show"] = p.gaps;
+  out["definitions"] = p.definitions;
+  out["privacy"] = p.privacy;
+  out["measure_note"] =
+    "Payroll figures are the place's own records for a fiscal year; Census's workforce survey counts one March. They are different measures: never add or divide them.";
+  return out;
+}
+
 // ---------- federal money ----------
 
 export function getFederalMoney(facts: Facts, input: Record<string, unknown>): ToolOutput {
@@ -924,6 +1133,26 @@ export const TOOL_DEFS: readonly ToolDef[] = [
     },
   },
   {
+    name: "get_workforce",
+    description:
+      "Who works for a state or city and what they're paid, from its own payroll file where the site has one: employees, wages (regular, overtime, other), median full-time salary and changes by year; one agency or job title by name (titles are the publisher's own, often abbreviated); or a ranked list of agencies or job titles by employees, overtime or salary. No person is ever named. Without a payroll file it says why and gives Census's count.",
+    input_schema: {
+      type: "object",
+      properties: {
+        place,
+        fiscal_year: { type: "integer" },
+        agency: { type: "string", description: 'Agency name or words from it: "corrections".' },
+        job_title: {
+          type: "string",
+          description: 'Job title words: "corrections officer", "nurse".',
+        },
+        list: { type: "string", enum: [...WORKFORCE_LISTS] },
+        limit: { type: "integer" },
+      },
+      required: ["place"],
+    },
+  },
+  {
     name: "get_federal_money",
     description:
       "Federal awards (grants, contracts, loans) obligated for work in a state or city, with per-resident figures, the largest grant programs and agencies, and for a city how much went to the city government itself.",
@@ -988,6 +1217,7 @@ const RUN: Record<string, (facts: Facts, input: Record<string, unknown>) => Tool
   get_finances: getFinances,
   get_budget: getBudget,
   get_checkbook: getCheckbook,
+  get_workforce: getWorkforce,
   get_federal_money: getFederalMoney,
   compare_places: comparePlaces,
   rank_places: rankPlaces,
@@ -1005,6 +1235,8 @@ export function stepLabel(name: string, input: Record<string, unknown>): string 
       return `Read ${p}'s budget`;
     case "get_checkbook":
       return `Read ${p}'s payments`;
+    case "get_workforce":
+      return `Looked up ${p}'s workforce`;
     case "get_federal_money":
       return `Looked up federal money for ${p}`;
     case "compare_places":

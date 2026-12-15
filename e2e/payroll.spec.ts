@@ -1,0 +1,89 @@
+// The payroll layer of the Workforce tab and its pages, at phone and desktop widths: they load
+// under the production Content-Security-Policy without errors, pass axe (WCAG 2.2 AA), fit the
+// screen, and the job-title list filters as the reader types (and from ?q=).
+import { readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import type { PayrollFile } from "../schema/payroll.ts";
+
+const file = JSON.parse(readFileSync("data/payroll/27.json", "utf8")) as PayrollFile;
+const agency = file.latest.agencies.find((a) => (a.divisions ?? []).some((d) => d.n >= 25))!;
+const division = (agency.divisions ?? []).find((d) => d.n >= 25)!;
+const job = file.latest.jobs[0]!;
+
+const PAGES = {
+  "workforce tab": "/mn/workforce/",
+  agency: `/mn/workforce/agency/${agency.id}/`,
+  division: `/mn/workforce/agency/${agency.id}/${division.id}/`,
+  "job title": `/mn/workforce/job/${job.id}/`,
+  "every job title": "/mn/workforce/jobs/",
+  "a state without a payroll file": "/tx/workforce/",
+} as const;
+
+const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+function watchErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
+  return errors;
+}
+
+for (const width of [390, 1280]) {
+  test.describe(`payroll at ${width}px`, () => {
+    test.use({ viewport: { width, height: 900 } });
+    for (const [name, path] of Object.entries(PAGES)) {
+      test(`${name} loads cleanly and passes axe`, async ({ page }) => {
+        const errors = watchErrors(page);
+        const response = await page.goto(path);
+        expect(response?.status()).toBe(200);
+        await expect(page.locator("h1")).toHaveCount(1);
+        await page.waitForLoadState("networkidle");
+        expect(errors).toEqual([]);
+        const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+        expect(violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`)).toEqual([]);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow).toBeLessThanOrEqual(0);
+      });
+    }
+  });
+}
+
+test.describe("the payroll layer", () => {
+  test("shows the key figures above the fold on a desktop", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/mn/workforce/");
+    const kpis = page.locator(".kpis").first();
+    await expect(kpis).toContainText("Median full-time salary");
+    const box = await kpis.boundingBox();
+    expect(box).not.toBeNull();
+    expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThan(900);
+  });
+
+  test("filters every job title as the reader types, and from ?q=", async ({ page }) => {
+    await page.goto("/mn/workforce/jobs/");
+    const rows = page.locator("#pr-all-jobs li");
+    const all = await rows.count();
+    expect(all).toBe(file.latest.jobs.length);
+    await page.locator("#pr-find").fill("trooper");
+    const shown = page.locator("#pr-all-jobs li:not([hidden])");
+    await expect(shown.first()).toContainText(/trooper/i);
+    expect(await shown.count()).toBeLessThan(10);
+    await page.locator("#pr-find").fill("zzzz no such title");
+    await expect(page.locator("#pr-all-jobs-empty")).toBeVisible();
+    await page.goto("/mn/workforce/jobs/?q=nurse");
+    await expect(page.locator("#pr-all-jobs li:not([hidden])").first()).toContainText(/nurse/i);
+  });
+
+  test("drills down from the tab to an agency and to a job title", async ({ page }) => {
+    await page.goto("/mn/workforce/");
+    await page.locator("#pr-agencies a.row-link").first().click();
+    await expect(page.locator("h1")).toHaveText(file.latest.agencies[0]!.name);
+    await page.locator("#pr-agency-jobs a.row-link").first().click();
+    await expect(page.locator(".pr-crumbs")).toContainText("Job titles");
+  });
+});

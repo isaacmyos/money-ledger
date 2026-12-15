@@ -30,6 +30,7 @@ import { validateCheckbookFile, type CheckbookFile } from "../schema/checkbook.t
 import { validateGapsFile, type Gap } from "../schema/gaps.ts";
 import { validateCityPensionFile, validateStatePensionFile } from "../schema/pensions.ts";
 import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.ts";
+import { validatePayrollFile, type PayrollFile } from "../schema/payroll.ts";
 import type { ExtraData, PensionFile, PlaceBudgets } from "./pages/extras-data.ts";
 import type { PlaceFile, Source } from "../schema/types.ts";
 import type { SiteData } from "./pages/data.ts";
@@ -287,9 +288,10 @@ async function loadExtras(
           ] as const,
       ),
     );
-  const [checkbooks, workforce, pensions, budgetDirs, licenses] = await Promise.all([
+  const [checkbooks, workforce, payroll, pensions, budgetDirs, licenses] = await Promise.all([
     read<CheckbookFile>("checkbooks", validateCheckbookFile),
     read<WorkforceFile>("workforce", validateWorkforceFile),
+    read<PayrollFile>("payroll", validatePayrollFile),
     read<PensionFile>("pensions", (json, label) =>
       /\d{7}\.json$/.test(label)
         ? validateCityPensionFile(json, label)
@@ -323,6 +325,7 @@ async function loadExtras(
   return {
     checkbooks: new Map(checkbooks),
     workforce: new Map(workforce),
+    payroll: new Map(payroll),
     pensions: new Map(pensions),
     budgets: new Map(budgets.filter(([, b]) => b.cycles.length > 0)),
     transparency: new Set(),

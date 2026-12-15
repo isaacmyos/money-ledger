@@ -1,0 +1,171 @@
+/* The payroll layer of the Workforce tab and its pages (site/pages/payroll.ts): the org card's
+   three charts, breadcrumbs, the job-title list and the Census section's head. A part sheet
+   (PART_SHEETS in components/frame.ts), linked only on pages with class="pr". */
+
+/* ---------- The org card: hire years, salaries, schedule ---------- */
+
+.pr-org .nstats {
+  margin-bottom: var(--space-24);
+}
+
+.pr-charts {
+  display: grid;
+  gap: var(--space-24) var(--space-32);
+  align-items: start;
+}
+
+.pr-charts > * {
+  min-width: 0;
+}
+
+.pr-charts .hist .cap,
+.pr-mix .cap {
+  margin-top: var(--space-8);
+  font-size: var(--text-14);
+}
+
+.pr-mix .hist-title {
+  margin-bottom: var(--space-12);
+}
+
+@media (min-width: 761px) {
+  .pr-charts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+
+  .pr-mix {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) {
+  .pr-charts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.9fr);
+  }
+
+  .pr-mix {
+    grid-column: auto;
+  }
+}
+
+/* A half-width card keeps its stats two to a row and its charts one to a row. */
+.g2 .pr-charts {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.g2 .pr-mix {
+  grid-column: auto;
+}
+
+/* ---------- Breadcrumbs ---------- */
+
+.pr-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: var(--text-14);
+}
+
+.pr-crumbs li + li::before {
+  content: "/";
+  margin: 0 8px;
+  color: var(--ink-3);
+}
+
+.pr-crumbs a {
+  color: var(--ink-2);
+}
+
+.pr-crumbs a:hover {
+  color: var(--ink);
+}
+
+.pr-crumbs [aria-current] {
+  color: var(--ink);
+}
+
+/* ---------- Every job title: a list the find field filters ---------- */
+
+.pr .find {
+  margin-bottom: var(--space-16);
+}
+
+.pr-list,
+.pr-list-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem 8rem;
+  column-gap: var(--space-12);
+}
+
+.pr-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-14);
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-list li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.pr-list li[hidden] {
+  display: none;
+}
+
+.pr-list-head {
+  padding-bottom: 6px;
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+
+.pr-list-head span + span,
+.pr-n,
+.pr-sal {
+  text-align: right;
+}
+
+.pr-job {
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .pr-list,
+  .pr-list-head {
+    grid-template-columns: minmax(0, 1fr) 4.5rem 6.5rem;
+    column-gap: var(--space-8);
+  }
+}
+
+/* ---------- Census, further down the tab ---------- */
+
+.pr-census {
+  display: grid;
+  gap: var(--gap-grid);
+  margin-top: var(--space-32);
+}
+
+.pr-section-head {
+  display: grid;
+  gap: var(--space-8);
+  max-width: var(--measure);
+}
+
+.pr-section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-28);
+  line-height: var(--leading-28);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+}

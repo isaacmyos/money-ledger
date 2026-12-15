@@ -12,7 +12,7 @@ import type { SiteData } from "../pages/data.ts";
 import { extras } from "../pages/extras-data.ts";
 import { deflator } from "../pages/inflation.ts";
 import { FEDERAL_FUNCTION_LABELS, revenueLabel, spendingLabel } from "../pages/labels.ts";
-import { placeScopes, tabsFor } from "../pages/tabs.ts";
+import { placeScopes, scopeBase, tabsFor } from "../pages/tabs.ts";
 import { date } from "../ui/format.ts";
 
 /** Where the build writes Ask AI's files, under dist/. */
@@ -131,6 +131,65 @@ export interface AskGap {
   checked: string;
 }
 
+export interface AskCensusWorkforce {
+  payPeriod: string;
+  employees: number;
+  perThousand: number | null;
+}
+
+/** The place's own payroll file (schema/payroll.ts), in the figures Ask AI may quote. */
+export interface AskPayroll {
+  href: string;
+  jobsHref: string;
+  publisher: string;
+  years: {
+    year: number;
+    label: string;
+    headcountDate: string;
+    headcount: number;
+    fte: number | null;
+    peoplePaid: number;
+    wages: number;
+    regular: number;
+    overtime: number;
+    other: number;
+    medianSalary: number | null;
+    averageSalary: number | null;
+    paid100k: number;
+    paid150k: number;
+  }[];
+  agencies: {
+    name: string;
+    href: string;
+    employees: number;
+    wages: number;
+    overtime: number;
+    medianSalary: number | null;
+    averageSalary: number | null;
+    averageYearsSinceHire: number | null;
+    jobTitles: number;
+  }[];
+  jobs: {
+    name: string;
+    href: string;
+    employees: number;
+    wages: number;
+    overtime: number;
+    medianSalary: number | null;
+    averageSalary: number | null;
+    averageYearsSinceHire: number | null;
+    agencies: string[];
+  }[];
+  averageYearsSinceHire: number | null;
+  /** Census's count for the same government and year, when both have one. */
+  census: { year: number; payroll: number; census: number; ratio: number } | null;
+  includes: string[];
+  excludes: string[];
+  gaps: string[];
+  definitions: string[];
+  privacy: string;
+}
+
 export interface AskPlace extends AskIndexEntry {
   href: string;
   fiscalYearStart: number;
@@ -140,6 +199,10 @@ export interface AskPlace extends AskIndexEntry {
   budget: { href: string; cycles: AskBudgetCycle[] } | null;
   checkbook: { href: string; basis: string; years: AskCheckbookYear[] } | null;
   federalMoney: ({ href: string } & AskFederalMoney) | null;
+  /** The place's own payroll file, when the site has one (absent in older data). */
+  payroll?: AskPayroll | null;
+  /** Census's latest employee count for the place's own government (the Workforce tab). */
+  censusWorkforce?: AskCensusWorkforce | null;
   gaps: AskGap[];
   /** Tab addresses for the gaps: "/tx/agencies/" and "/tx/budget/". */
   gapPages: { checkbook: string; budget: string } | null;
@@ -397,6 +460,88 @@ function federalMoneyOf(data: SiteData, file: PlaceFile): AskFederalMoney | null
 
 const plain = (s: string): string => s.replace(/\u00a0/g, " ");
 
+function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
+  const x = extras(data, file);
+  const scope = file.place.kind === "city" ? "city_government" : "state_government";
+  const p = x.payrollFor(scope);
+  if (p === null) return null;
+  const base = `/${scopeBase(file, scope)}/workforce`;
+  const L = p.latest;
+  const census = p.reconciliation
+    .filter((r) => r.check === "aspep_headcount" && r.ratio !== null)
+    .at(-1);
+  return {
+    href: `${base}/`,
+    jobsHref: `${base}/jobs/`,
+    publisher: p.publisher,
+    years: p.years.map((y) => ({
+      year: y.year,
+      label: y.label,
+      headcountDate: plain(date(y.headcountDate)),
+      headcount: y.headcount,
+      fte: y.fte,
+      peoplePaid: y.peoplePaid,
+      wages: y.wages.total,
+      regular: y.wages.regular,
+      overtime: y.wages.overtime,
+      other: y.wages.other,
+      medianSalary: y.fullTimeSalary?.median ?? null,
+      averageSalary: y.fullTimeSalary?.average ?? null,
+      paid100k: y.paid100k,
+      paid150k: y.paid150k,
+    })),
+    agencies: L.agencies.map((a) => ({
+      name: a.name,
+      href: `${base}/agency/${a.id}/`,
+      employees: a.n,
+      wages: a.wages,
+      overtime: a.overtime,
+      medianSalary: a.salary?.median ?? null,
+      averageSalary: a.salary?.average ?? null,
+      averageYearsSinceHire: a.averageTenure,
+      jobTitles: a.jobs.length + (a.otherJobs?.groups ?? 0),
+    })),
+    jobs: L.jobs.map((j) => ({
+      name: j.name,
+      href: `${base}/job/${j.id}/`,
+      employees: j.n,
+      wages: j.wages,
+      overtime: j.overtime,
+      medianSalary: j.salary?.median ?? null,
+      averageSalary: j.salary?.average ?? null,
+      averageYearsSinceHire: j.averageTenure,
+      agencies: j.agencies.slice(0, 3).map((a) => a.name),
+    })),
+    averageYearsSinceHire: L.place.averageTenure,
+    census:
+      census === undefined
+        ? null
+        : {
+            year: census.year,
+            payroll: census.ours,
+            census: census.theirs,
+            ratio: census.ratio ?? 0,
+          },
+    includes: p.coverage.includes,
+    excludes: p.coverage.excludes,
+    gaps: p.gaps.map((g) => g.text),
+    definitions: Object.values(p.definitions),
+    privacy: p.suppression.note,
+  };
+}
+
+function censusWorkforceOf(data: SiteData, file: PlaceFile): AskCensusWorkforce | null {
+  const scope = file.place.kind === "city" ? "city_government" : "state_government";
+  const r = extras(data, file).workforceFor(scope)?.at(-1);
+  if (r === undefined || r.totals.totalEmployees.kind !== "value") return null;
+  const per = r.derived.employeesPer10kResidents;
+  return {
+    payPeriod: r.payPeriod,
+    employees: r.totals.totalEmployees.amount,
+    perThousand: per.kind === "value" ? Math.round(per.amount) / 10 : null,
+  };
+}
+
 function placeOf(data: SiteData, file: PlaceFile, entry: AskIndexEntry): AskPlace {
   const scopes = scopesOf(data, file);
   const main = scopes[0];
@@ -405,7 +550,7 @@ function placeOf(data: SiteData, file: PlaceFile, entry: AskIndexEntry): AskPlac
   const budgetCycles = x === null ? [] : budgetOf(x.budgets);
   const checkbook = file.place.kind === "federal" ? null : checkbookOf(data, file);
   const federalMoney = file.place.kind === "federal" ? null : federalMoneyOf(data, file);
-  const gaps: AskGap[] = (["checkbook", "budget"] as const).flatMap((dataset) => {
+  const gaps: AskGap[] = (["checkbook", "budget", "payroll"] as const).flatMap((dataset) => {
     const g = data.gaps?.get(`${file.place.id} ${dataset}`);
     return g === undefined
       ? []
@@ -440,6 +585,8 @@ function placeOf(data: SiteData, file: PlaceFile, entry: AskIndexEntry): AskPlac
             href: tabPage("federal-money") ?? `/${file.place.slug}/federal-money/`,
             ...federalMoney,
           },
+    payroll: file.place.kind === "federal" ? null : payrollOf(data, file),
+    censusWorkforce: file.place.kind === "federal" ? null : censusWorkforceOf(data, file),
     gaps,
     gapPages:
       file.place.kind === "federal"

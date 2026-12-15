@@ -1,0 +1,345 @@
+// Shape of the payroll files in data/payroll/: a place's own payroll records (one row per employee
+// position), summed into aggregates. Where a state or city publishes its payroll, this layer sits
+// on the Workforce tab above Census's survey (schema/workforce.ts), which stays as the comparable
+// layer across places. The pipeline (pipeline/payroll/) writes only data that validates here; see
+// docs/agents/payroll-place.md for how a place is added.
+//
+// Privacy: aggregates only. No employee name or ID is ever stored. Any job title, division or
+// agency with fewer than MIN_GROUP people is folded into an "Other" line (folded), never listed.
+import { z } from "zod";
+import { ValidationError } from "./validate.ts";
+
+export const PAYROLL_SCHEMA_VERSION = 1;
+
+/** Groups smaller than this are never listed by name; they are folded into "Other". */
+export const MIN_GROUP = 3;
+
+/**
+ * Divisions (departments, bureaus, cost centers) are listed from this size up. Smaller ones are
+ * folded too: a readability rule, not a privacy one, since some publishers' divisions are cost
+ * centers of a few people each.
+ */
+export const MIN_DIVISION = 10;
+
+/**
+ * Salary bins shared by every place, so histograms compare: lower edges in dollars of annual pay
+ * rate, $10,000 wide, the last open-ended ($250,000 or more).
+ */
+export const SALARY_BINS: readonly number[] = Object.freeze(
+  Array.from({ length: 26 }, (_, i) => i * 10_000),
+);
+/** Tenure bins shared by every place: lower edges in whole years since hire; the last is 30+. */
+export const TENURE_BINS: readonly number[] = Object.freeze([0, 1, 5, 10, 15, 20, 25, 30]);
+
+/** Reader labels for the bins. */
+export const SALARY_BIN_LABELS: readonly string[] = SALARY_BINS.map((lo, i) =>
+  i === SALARY_BINS.length - 1 ? "$250K+" : `$${lo / 1000}K`,
+);
+export const TENURE_BIN_LABELS: readonly string[] = [
+  "Under 1",
+  "1–4",
+  "5–9",
+  "10–14",
+  "15–19",
+  "20–24",
+  "25–29",
+  "30+",
+];
+
+/** The bin a value falls in (lower edges ascending; below the first counts in the first). */
+export function binIndex(edges: readonly number[], value: number): number {
+  let i = 0;
+  while (i + 1 < edges.length && value >= edges[i + 1]!) i++;
+  return i;
+}
+
+/** What a place's payroll file can't tell, for the gap notes. */
+export const PAYROLL_GAP_TOPICS = [
+  "age", // birth dates or ages
+  "benefits", // health insurance, pensions and other employer costs
+  "hours", // hours actually worked
+  "demographics", // sex, race or ethnicity
+  "contractors", // people paid through contracts, not payroll
+  "other",
+] as const;
+export type PayrollGapTopic = (typeof PAYROLL_GAP_TOPICS)[number];
+
+export const PAYROLL_CHECKS = [
+  "wage_split", // regular + overtime + other equal total wages
+  "source_total", // our total wages equal the sum of the file's own total-wages column
+  "tree_sum", // agencies (and Other) add up to the headcount and their wages
+  "aspep_headcount", // payroll headcount against Census ASPEP's employees for the same government
+  "aspep_payroll", // annual wages against Census ASPEP's one-month March payroll
+  "published_crosscheck", // a figure published elsewhere for the same year (e.g. the MN site)
+] as const;
+export type PayrollCheck = (typeof PAYROLL_CHECKS)[number];
+
+const whole = z.number().int().nonnegative().refine(Number.isSafeInteger, "out of range");
+const dollars = z.number().int().refine(Number.isSafeInteger, "out of range");
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+/** Reader text: dates in words, never ISO. */
+const words = z
+  .string()
+  .min(1)
+  .refine((s) => !/\d{4}-\d{2}-\d{2}/.test(s), { message: "write dates in words" });
+
+/** Full-time annual pay rates of a group's active full-time positions. */
+const salaryStats = z.strictObject({
+  /** Active full-time positions with a pay rate. */
+  count: whole,
+  average: whole,
+  median: whole,
+});
+export type SalaryStats = z.infer<typeof salaryStats>;
+
+/** People by their (primary) position's schedule on the headcount date. */
+const schedule = z.strictObject({
+  fullTime: whole,
+  partTime: whole,
+  /** Intermittent, seasonal or on-call: whatever the place calls the third kind. */
+  other: whole,
+});
+export type PayrollSchedule = z.infer<typeof schedule>;
+
+/** Groups folded together because each had fewer than `under` people. */
+const folded = z.strictObject({
+  /** How many groups were folded. */
+  groups: z.number().int().positive(),
+  n: whole,
+  wages: dollars,
+  /** The size below which a group is folded: MIN_GROUP, or MIN_DIVISION for divisions. */
+  under: z.number().int().min(MIN_GROUP),
+});
+export type PayrollFolded = z.infer<typeof folded>;
+
+/** One group of people: the place, an agency, a division or a job title. */
+const groupShape = {
+  /** Slug, unique among its siblings. */
+  id: slug,
+  /** The publisher's own name, as written. */
+  name: z.string().min(1),
+  /** People on the headcount date, each counted once (in their primary position's group). */
+  n: z.number().int().min(MIN_GROUP),
+  /** Wages paid in the year to these people, all positions: regular + overtime + other. */
+  wages: dollars,
+  overtime: dollars,
+  /** Full-time annual pay rates (null when the group has no full-time position with a rate). */
+  salary: salaryStats.nullable(),
+  /** Full-time positions per SALARY_BINS. */
+  salaryHist: z.array(whole).length(SALARY_BINS.length),
+  /** People per TENURE_BINS (years since hire on the headcount date). */
+  tenureHist: z.array(whole).length(TENURE_BINS.length),
+  /** Average years since hire, one decimal; null when no hire dates. */
+  averageTenure: z.number().nonnegative().nullable(),
+  schedule,
+  /** People in temporary, seasonal, limited or emergency appointments. */
+  temporary: whole,
+};
+const group = z.strictObject(groupShape);
+export type PayrollGroup = z.infer<typeof group>;
+
+/** A job title inside one agency or division: the figures without the histograms. */
+const { salaryHist: _s, tenureHist: _t, ...leafShape } = groupShape;
+const leaf = z.strictObject(leafShape);
+export type PayrollLeaf = z.infer<typeof leaf>;
+
+const division = z.strictObject({
+  ...groupShape,
+  n: z.number().int().min(MIN_DIVISION),
+  jobs: z.array(leaf),
+  otherJobs: folded.nullable(),
+});
+export type PayrollDivision = z.infer<typeof division>;
+
+const agency = z.strictObject({
+  ...groupShape,
+  /** The publisher's agency code, when it has one. */
+  code: z.string().min(1).nullable(),
+  /** The agency's divisions, or null when it has no level between agency and job. */
+  divisions: z.array(division).nullable(),
+  otherDivisions: folded.nullable(),
+  /** Job titles across the whole agency. */
+  jobs: z.array(leaf),
+  otherJobs: folded.nullable(),
+});
+export type PayrollAgency = z.infer<typeof agency>;
+
+/** A job title across the place, with the agencies that employ the most people in it. */
+const jobTitle = z.strictObject({
+  ...groupShape,
+  agencies: z.array(z.strictObject({ id: slug, name: z.string().min(1), n: whole })).max(8),
+  /** People in this title in agencies not listed above (each agency under MIN_GROUP or past 8). */
+  otherAgencies: whole,
+});
+export type PayrollJobTitle = z.infer<typeof jobTitle>;
+
+const receipt = z.strictObject({
+  sourceId: z.string().regex(/^[a-z0-9-]+$/),
+  /** The file and sheet or column read, precisely enough to reproduce the figure. */
+  query: z.string().min(1),
+});
+export type PayrollReceipt = z.infer<typeof receipt>;
+
+const yearAgency = z.strictObject({
+  id: slug,
+  name: z.string().min(1),
+  n: z.number().int().min(MIN_GROUP),
+  wages: dollars,
+  overtime: dollars,
+  medianSalary: whole.nullable(),
+});
+export type PayrollYearAgency = z.infer<typeof yearAgency>;
+
+const payrollYear = z.strictObject({
+  /** The year's number: the fiscal year it ends in, or the calendar year. */
+  year: z.number().int().min(1990).max(2100),
+  /** "fiscal 2026 (July 2025 to June 2026)" or "calendar 2025". */
+  label: words,
+  periodStart: isoDate,
+  periodEnd: isoDate,
+  /** The day the headcount is taken: who held a position then. */
+  headcountDate: isoDate,
+  headcount: whole,
+  /** Sum of the positions' budgeted full-time equivalents, one decimal; null when not published. */
+  fte: z.number().nonnegative().nullable(),
+  /** People paid anything during the year, including those who left. */
+  peoplePaid: whole,
+  wages: z.strictObject({ total: dollars, regular: dollars, overtime: dollars, other: dollars }),
+  fullTimeSalary: salaryStats.nullable(),
+  /** Median wages paid in the year, over everyone paid. */
+  medianWagesPaid: whole,
+  paid100k: whole,
+  paid150k: whole,
+  schedule,
+  temporary: whole,
+  agencies: z.array(yearAgency),
+  otherAgencies: folded.nullable(),
+  receipts: z.strictObject({ headcount: receipt, wages: receipt }),
+});
+export type PayrollYear = z.infer<typeof payrollYear>;
+
+const reconciliation = z.strictObject({
+  check: z.enum(PAYROLL_CHECKS),
+  year: z.number().int(),
+  ours: z.number(),
+  theirs: z.number(),
+  /** ours / theirs to 4 decimals for ratio checks; null for equality checks. */
+  ratio: z.number().nullable(),
+  status: z.enum(["pass", "explained", "fail"]),
+  note: words,
+  /** A source id, or the place's own payroll source for internal checks. */
+  sourceId: z.string().regex(/^[a-z0-9-]+$/),
+});
+export type PayrollReconciliation = z.infer<typeof reconciliation>;
+
+export const payrollFileSchema = z
+  .strictObject({
+    schemaVersion: z.literal(PAYROLL_SCHEMA_VERSION),
+    placeId: z.string().regex(/^(\d{2}|\d{7})$/),
+    name: z.string().min(1),
+    kind: z.enum(["state", "city"]),
+    /** Who publishes the payroll, as a reader would name them. */
+    publisher: z.string().min(1),
+    yearBasis: z.discriminatedUnion("kind", [
+      z.strictObject({ kind: z.literal("fiscal"), startMonth: z.number().int().min(1).max(12) }),
+      z.strictObject({ kind: z.literal("calendar") }),
+    ]),
+    /** The bins, copied so a reader of the file needn't read this schema; must equal the shared ones. */
+    bins: z.strictObject({ salary: z.array(whole), tenure: z.array(whole) }),
+    /** Plain definitions shown with the figures: headcount, salary, wages, tenure. */
+    definitions: z.strictObject({
+      headcount: words,
+      salary: words,
+      wages: words,
+      tenure: words,
+    }),
+    coverage: z.strictObject({
+      includes: z.array(words).min(1),
+      excludes: z.array(words).min(1),
+    }),
+    gaps: z.array(z.strictObject({ topic: z.enum(PAYROLL_GAP_TOPICS), text: words })).min(1),
+    suppression: z.strictObject({ minimum: z.literal(MIN_GROUP), note: words }),
+    /** The headcount / Census ratio this place expects, and why (as checkbooks' census band). */
+    aspepBand: z.strictObject({
+      min: z.number().positive(),
+      max: z.number().positive(),
+      justification: words,
+    }),
+    years: z.array(payrollYear).min(1),
+    /** The latest year's detail: the org tree and every job title. */
+    latest: z.strictObject({
+      year: z.number().int(),
+      place: group,
+      agencies: z.array(agency).min(1),
+      otherAgencies: folded.nullable(),
+      jobs: z.array(jobTitle).min(1),
+      otherJobs: folded.nullable(),
+    }),
+    reconciliation: z.array(reconciliation),
+    notes: z.array(words),
+  })
+  .superRefine((f, ctx) => {
+    const issue = (message: string) => ctx.addIssue({ code: "custom", message });
+    if (JSON.stringify(f.bins.salary) !== JSON.stringify(SALARY_BINS))
+      issue("bins.salary must equal SALARY_BINS");
+    if (JSON.stringify(f.bins.tenure) !== JSON.stringify(TENURE_BINS))
+      issue("bins.tenure must equal TENURE_BINS");
+    const ys = f.years.map((y) => y.year);
+    if (ys.some((y, i) => i > 0 && y <= ys[i - 1]!)) issue("years must be ascending and unique");
+    if (f.latest.year !== ys.at(-1)) issue("latest.year must be the last year");
+    if (f.aspepBand.min >= f.aspepBand.max) issue("aspepBand: min must be below max");
+    if (f.reconciliation.some((r) => r.status === "fail")) issue("a reconciliation check failed");
+    const last = f.years.at(-1)!;
+    const sumN = (gs: readonly { n: number }[], o: { n: number } | null) =>
+      gs.reduce((s, g) => s + g.n, 0) + (o?.n ?? 0);
+    if (f.latest.place.n !== last.headcount) issue("latest.place.n must equal the headcount");
+    if (sumN(f.latest.agencies, f.latest.otherAgencies) !== last.headcount)
+      issue("agencies and other agencies must add up to the headcount");
+    if (sumN(f.latest.jobs, f.latest.otherJobs) !== last.headcount)
+      issue("job titles and other titles must add up to the headcount");
+    for (const a of f.latest.agencies) {
+      if (sumN(a.jobs, a.otherJobs) !== a.n) issue(`${a.name}: its job titles must add up`);
+      if (a.divisions !== null && sumN(a.divisions, a.otherDivisions) !== a.n)
+        issue(`${a.name}: its divisions must add up`);
+      for (const d of a.divisions ?? [])
+        if (sumN(d.jobs, d.otherJobs) !== d.n) issue(`${a.name} / ${d.name}: jobs must add up`);
+    }
+    for (const y of f.years) {
+      const w = y.wages;
+      if (Math.abs(w.regular + w.overtime + w.other - w.total) > 3)
+        issue(`${y.year}: regular + overtime + other must equal total wages`);
+      if (sumN(y.agencies, y.otherAgencies) !== y.headcount)
+        issue(`${y.year}: agencies must add up to the headcount`);
+    }
+    // Sibling ids unique.
+    const unique = (ids: string[], where: string) => {
+      if (new Set(ids).size !== ids.length) issue(`${where}: ids must be unique`);
+    };
+    unique(
+      f.latest.agencies.map((a) => a.id),
+      "agencies",
+    );
+    unique(
+      f.latest.jobs.map((j) => j.id),
+      "jobs",
+    );
+    for (const a of f.latest.agencies) {
+      unique(
+        a.jobs.map((j) => j.id),
+        `${a.name} jobs`,
+      );
+      unique(
+        (a.divisions ?? []).map((d) => d.id),
+        `${a.name} divisions`,
+      );
+    }
+  });
+
+export type PayrollFile = z.infer<typeof payrollFileSchema>;
+
+export function validatePayrollFile(input: unknown, label = "payroll file"): PayrollFile {
+  const result = payrollFileSchema.safeParse(input);
+  if (!result.success) throw new ValidationError(label, result.error);
+  return result.data;
+}

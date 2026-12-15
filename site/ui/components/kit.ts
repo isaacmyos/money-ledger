@@ -409,6 +409,8 @@ export function histogram(
   title: string,
   bars: readonly HistBar[],
   under?: string,
+  /** The table's two column headings. */
+  columns: readonly [string, string] = ["Month", "Paid"],
 ): string {
   const max = Math.max(0, ...bars.map((b) => b.amount ?? 0));
   const H = 96;
@@ -435,7 +437,7 @@ export function histogram(
     { value: "table", label: "Table", pressed: false },
   ])}</figcaption>
 <div class="chart hist-plot"><svg width="100%" height="${H}" role="img" aria-label="${esc(title)}">${rects}</svg><p class="hist-axis" aria-hidden="true"><span>${esc(first)}</span><span>${esc(mid)}</span><span>${esc(last)}</span></p></div>
-<div class="chart-table"><table><caption class="sr">${esc(title)}</caption><thead><tr><th scope="col">Month</th><th scope="col">Paid</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="chart-table"><table><caption class="sr">${esc(title)}</caption><thead><tr><th scope="col">${esc(columns[0])}</th><th scope="col">${esc(columns[1])}</th></tr></thead><tbody>${rows}</tbody></table></div>
 ${under === undefined ? "" : `<p class="cap">${under}</p>`}
 </figure>`;
 }

@@ -4,6 +4,7 @@
 // build loaded, so a file that lands in data/ shows up with no code naming the place.
 import type { BudgetCensusCrosscheck, BudgetCycleFile } from "../../schema/budgets.ts";
 import type { CheckbookFile } from "../../schema/checkbook.ts";
+import type { PayrollFile } from "../../schema/payroll.ts";
 import type { CityPensionFile, StatePensionFile } from "../../schema/pensions.ts";
 import type { WorkforceFile, WorkforceRecord, WorkforceScope } from "../../schema/workforce.ts";
 import type { PlaceFile, Scope } from "../../schema/types.ts";
@@ -23,6 +24,8 @@ export interface ExtraData {
   workforce: ReadonlyMap<string, WorkforceFile>;
   pensions: ReadonlyMap<string, PensionFile>;
   budgets: ReadonlyMap<string, PlaceBudgets>;
+  /** The place's own payroll files (data/payroll/), where one is published and built. */
+  payroll?: ReadonlyMap<string, PayrollFile>;
   /** Place ids with a transparency evidence page in the place's tabs. */
   transparency: ReadonlySet<string>;
 }
@@ -32,6 +35,7 @@ export const NO_EXTRAS: ExtraData = {
   workforce: new Map(),
   pensions: new Map(),
   budgets: new Map(),
+  payroll: new Map(),
   transparency: new Set(),
 };
 
@@ -50,6 +54,11 @@ export interface PlaceExtras {
   workforceFor: (scope: Scope) => WorkforceRecord[] | null;
   /** The pensions file, when it covers the scope's level of government. */
   pensionsFor: (scope: Scope) => PensionFile | null;
+  /**
+   * The place's payroll file, for the scope it describes: a state's payroll is its state
+   * government's, a city's its city government's.
+   */
+  payrollFor: (scope: Scope) => PayrollFile | null;
 }
 
 const hasValue = (r: WorkforceRecord): boolean => r.totals.totalEmployees.kind === "value";
@@ -60,6 +69,7 @@ export function extras(data: SiteData, file: PlaceFile): PlaceExtras {
   const workforce = x.workforce.get(id) ?? null;
   const pensions = x.pensions.get(id) ?? null;
   const budgets = x.budgets.get(id);
+  const payroll = x.payroll?.get(id) ?? null;
   return {
     checkbook: x.checkbooks.get(id) ?? null,
     workforce,
@@ -83,6 +93,11 @@ export function extras(data: SiteData, file: PlaceFile): PlaceExtras {
       if (file.place.kind === "city") return scope === "city_government" ? pensions : null;
       return scope === "state_government" || scope === "state_and_local" ? pensions : null;
     },
+    payrollFor: (scope) =>
+      payroll !== null &&
+      scope === (file.place.kind === "city" ? "city_government" : "state_government")
+        ? payroll
+        : null,
   };
 }
 

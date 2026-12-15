@@ -119,7 +119,7 @@ function computeTabs(data: SiteData, file: PlaceFile, scope: Scope): Tab[] {
   // Always there: with the data, or saying why it isn't (gap-tabs.ts).
   add("budget", "Budget", true, `${slug}/budget`);
   add("agencies", "Payees", true, `${slug}/agencies`);
-  add("workforce", "Workforce", x.workforceFor(scope) !== null);
+  add("workforce", "Workforce", x.workforceFor(scope) !== null || x.payrollFor(scope) !== null);
   add(
     "debt",
     x.pensionsFor(scope) === null ? "Debt" : "Pensions & debt",

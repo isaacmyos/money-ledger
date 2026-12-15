@@ -1,0 +1,112 @@
+# Add one place's payroll to Every Tax Dollar
+
+You are a worker on "Every Tax Dollar" (repo /home/claude/money-ledger), a nonpartisan public-money site. Your job is to add ONE state's or city's payroll file (its own employee pay records) to the Workforce tab, using the shared framework. Minnesota is the worked example.
+
+The Workforce tab has two layers. Census's survey (ASPEP, `data/workforce/`, `schema/workforce.ts`) is on every state and city: one March pay period, counted the same way everywhere, so it is the layer places are compared on. A payroll file adds what only the government's own records have: employees by agency, division and job title, salaries, years of service, overtime, and a year-by-year series. When a place has one, its Workforce tab leads with it, gets a page per agency, large division and job title, and keeps Census below as "How <place> compares with other states". A place without one keeps the Census view and a line saying why (from `data/gaps.json`, dataset `payroll`) or that it hasn't been added yet.
+
+## Read first
+
+- `docs/agents/payroll-triage.md` (the place's row and the build order) and the `payroll` item of `data/inventory/<placeId>.json`: the source URLs, fields present, dataset IDs, license and any blocked reason found in triage.
+- `schema/payroll.ts`: the file you will write. Read every comment.
+- `pipeline/payroll/lib/` (shared; don't edit it, see Rules):
+  - `types.ts`: the row shapes your adapter produces (`PositionRow`, `EarningsRow`, `PayLine`).
+  - `aggregate.ts`: counting, salaries, tenure, suppression, deduplication, pay-type mapping (`earningsFromPayLines`) and year labels (`yearPeriod`).
+  - `reconcile.ts`, `assemble.ts` and `fetch.ts`.
+- `pipeline/payroll/mn/` (`config.ts`, `fetch.ts`, `read.ts`, `run.ts`) and `tests/payroll/mn.test.ts`.
+- `docs/agents/checkbook-place.md`: its fetch rules apply here word for word. They are repeated below.
+
+## Find the file
+
+Look for the place's own payroll or salary data: a state comptroller's or budget office's "state employee salaries" page, an open-data portal dataset, a city HR or finance "employee compensation" file. You need row-level records (one row per employee or per position, or per pay line) with at least an agency or department, a job title and pay. Better files also carry the employment schedule (full-time, part-time), a hire date, a pay rate and overtime split out.
+
+Not usable: a search box that returns one person at a time; a file behind a login, form or terms click-through; aggregates only (then there is nothing the Census layer doesn't already show). Record those as gaps (see "When it can't be built").
+
+Newspaper and watchdog salary databases are not sources: use the government's own file.
+
+## Fetch rules (as for checkbooks)
+
+- Fetch only from the workspace (curl, or Node via `pipeline/payroll/lib/fetch.ts`). Never use Chrome or the user's machine.
+- Always the honest User-Agent: "EveryTaxDollarBot/1.0 (+https://github.com/isaacmyos/money-ledger)" (`pipeline/lib/useragent.ts` sets it). Never spoof headers, never solve CAPTCHAs, never log in.
+- **robots.txt first.** Read every group that applies: `*`, EveryTaxDollarBot, and any group naming Claude's agents (ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai). A Disallow in any of them binds us. `cachePayrollFile` checks it on every download (`pipeline/lib/robots.ts`); read it yourself too, and honor non-standard lines a host adds (Minnesota's `Visit-time` window and `Request-rate` are passed as `visitHoursUtc` and `pauseMs`).
+- **No terms, no forms.** Never accept terms, a disclaimer, a license click-through or a cookie banner; never submit a form, even as a scripted POST. If the data is behind one, stop and report it. If a portal's terms say downloading means accepting obligations (indemnity, venue), stop and report: that is the owner's decision.
+- A bot block (a CloudFront, Akamai or Cloudflare 403, a challenge page) means blocked. Don't route around it.
+- Documented public APIs (Socrata `/resource/`, CKAN actions) follow the reviewed allowlist in `pipeline/lib/robots.ts`; don't add hosts to it.
+- Raw files are cached under `data/raw/payroll/<code>/` (gitignored), with url, sha256, size and retrieval date in `data/raw-manifests/payroll-<code>.json`. `cachePayrollFile` does both, streams to disk and reuses a verified cache, so `--offline` reruns touch no network and rewrite nothing.
+- Never weaken TLS verification. The one exception is a server that leaves out its intermediate certificate: see `docs/agents/checkbook-place.md`.
+
+## Build
+
+Write `pipeline/payroll/<code>/` (`<code>` is the state's postal code lowercased, or the city's slug):
+
+1. `config.ts`: URLs, years, the source ids, and in the publisher's own words what the file **includes** and **leaves out** (`coverage`), what it can't show (`gaps`: age, benefits, hours, demographics), plain `definitions` (headcount, salary, wages, tenure), and the Census band (`aspepBand`, below). Say where each statement comes from in a comment.
+2. `fetch.ts`: cache every year's file with `cachePayrollFile`.
+3. `read.ts`: one year's file to `PositionRow[]` and `EarningsRow[]` (or `PayLine[]` through `earningsFromPayLines` with the place's pay-type map). Find columns by header name and stop on a missing one. Stream large files (`pipeline/checkbooks/lib/xlsx.ts` `xlsxRows`, `csv-stream.ts`).
+4. `run.ts`: `aggregateYear` per year (`detail: true` for the latest only), the checks from `reconcile.ts`, then `assemblePayroll` and `writePayroll`. Copy Minnesota's shape.
+
+Decisions the adapter makes, and must say in `definitions` or `notes`:
+
+- **The person key.** Whatever ties a person's positions to their pay within a year: the file's own ID, an employee number, a row number when each row is one person. It stays in memory; the schema has no field for it. **Never read the name column**, not even as a key: if the only key is the name, hash it in memory (`createHash("sha256")`) and drop it.
+- **Active on the headcount date.** Use the file's own flag (MN: `ACTIVE_ON_JUNE_30_YYYY`). With none, use people with a position at the end of the period (no separation date before it) and say so. Calendar-year files use `{ kind: "calendar" }` and December 31.
+- **Schedule** to `full_time`, `part_time` or `other`; **temporary** from the appointment type (temporary, seasonal, limited-term, emergency; not academic terms).
+- **Annual rate.** Turn the pay rate into a yearly one with the publisher's own hours (MN: hourly × 2,088, biweekly × 26.1). No rate: `null`, not 0.
+- **Hire date** for tenure: the most recent hire into service if published, else the first.
+- **Pay types.** Regular (including paid leave and holidays), overtime (including call-back and overload), other (differentials, on-call, severance, payouts, awards). Reimbursements that aren't pay map to `null` and are left out. An unmapped type stops the run.
+- **Repeats.** `identical-repeats` when the file gives each person's yearly totals on one row (exact copies are dropped, differing rows added and counted); `sum` when rows are parts (pay periods, positions).
+- **Division.** The level between agency and job title, if the file has one. It is optional: an agency with a single division gets none. Divisions under 10 people are folded (`MIN_DIVISION`), so cost-center codes don't flood a page.
+- **Years.** Publish a year only if the file has the same scope all year (the checkbook "one scope per year" rule). Cover as many years as are published with the same columns (2015 on preferred).
+
+## Privacy (non-negotiable)
+
+- Aggregates only: counts, sums, medians, averages and histograms. No name, ID, or a row that is one person.
+- Any job title, division or agency with fewer than 3 people (`MIN_GROUP`) is folded into "Other" and never named; the schema refuses a listed group under that size, and the site says so (`suppression.note`).
+- Don't add a "top earners" list of people, or anything sorted by a person's pay.
+- Tests must show the output holds no name and no ID-length number (see `tests/payroll/mn.test.ts`, "holds no employee names or IDs").
+
+## Reconcile
+
+`run.ts` adds these checks; the file refuses to validate if any fails:
+
+- `wage_split`: regular + overtime + other equal the file's total wages (when it has a total).
+- `source_total`: our total wages equal the file's total-wages column summed as written.
+- `tree_sum`: agencies plus "Other" add up to the headcount.
+- `aspep_headcount` and `aspep_payroll`: against Census's survey for the same government (`data/workforce/<id>.json`; the state government for a state, the city government for a city), for each year both have. Payroll year Y is compared with Census's March of year Y. The ratio never equals 1: Census counts one March pay period, payroll files count the people on the payroll on one day, and files leave out branches Census counts (Minnesota: the University of Minnesota, which runs its own payroll, the Metropolitan Council, the Historical Society). Set `aspepBand` to the range the ratio keeps every year and write why in `justification`, from the publisher's own coverage notes. Minnesota's headcount ratio is 0.52 to 0.56 (band 0.50 to 0.62); annual wages are 6.95 to 7.86 times Census's one-month March payroll (band 6.5 to 8.5).
+- `published_crosscheck`: any other published figure for the same file and year (Minnesota: the Minnesota Money Ledger's counts, wages and overtime, fiscal 2020 to 2026, all equal).
+
+A ratio outside the band is a missing file, a doubled sheet or a scope change: find out which. Hold back a year whose totals jump for reasons the publisher doesn't explain.
+
+## Dates in words
+
+Every reader-facing string (coverage, gaps, definitions, notes, reconciliation notes, labels) writes dates in words ("June 30, 2026"). Data fields keep ISO dates. The schema refuses an ISO date in reader text.
+
+## Gaps
+
+If the payroll can't be built, add an entry to `data/gaps.json` with `dataset: "payroll"`, a reason from `GAP_REASONS` (`schema/gaps.ts`), one or two plain sentences for readers and the official page. The Workforce tab and the Sources tab show it, and Ask AI's `get_workforce` gives it.
+
+## Licenses
+
+Record the data's terms in each source's `terms` in `data/sources/payroll-<code>.json` (Minnesota: public data under the Minnesota Government Data Practices Act). If the publisher attaches a license, quote its attribution in the source's `terms` too.
+
+## Tests
+
+Add `tests/payroll/<code>.test.ts`, modeled on `tests/payroll/mn.test.ts`: the years, every check passing, the headline figures of the latest year summed by hand from the raw file (a test that reads raw files gets a 60-second timeout), the Census band, suppression, and no names or IDs. Then run:
+
+- `npx vitest run --pool=forks --maxWorkers=1 tests/payroll tests/site/payroll.test.ts`
+- `CI=true npm run -s check`
+- `npm run -s build`
+
+The site needs no code for a new place: `data/payroll/<id>.json` lights up the layer, its pages and Ask AI's `get_workforce` by existing.
+
+## Rules
+
+- Other workers commit in this repo at the same time. Touch only `pipeline/payroll/<code>/`, `data/payroll/<placeId>.json`, `data/raw/payroll/<code>/` (gitignored), `data/raw-manifests/payroll-<code>.json`, `data/sources/payroll-<code>.json`, `tests/payroll/<code>*` and, for a gap, your place's entry in `data/gaps.json`.
+- If the shared lib, the schema or the pages need a change, don't edit them: write the request to `docs/payroll-requests.md`.
+- Commit ONLY your files, by naming them: `git commit -m "..." -- <your paths>`. Never `git add -A`, `git commit -a` or a bare `git commit`. Messages end with:
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_018yzVKNgR46c9rLAaHVn5GN
+- Don't push.
+- Use the Write and Edit tools for files. Never use WebFetch or WebSearch.
+- Delete your scratch files when done; the disk is small.
+
+## Final message (under 100 words)
+
+Years covered, the source and route, headcount, median full-time salary and total wages for the latest year, the Census ratios against the band, the suppressed-group counts, and any problems or gaps recorded.
