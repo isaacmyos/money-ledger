@@ -207,6 +207,20 @@ async function main(): Promise<void> {
       coverage: CHI_COVERAGE,
       gaps: CHI_GAPS,
       aspepBand: CHI_ASPEP_BAND,
+      // No full- or part-time field (the City's current roster, by title, stands in) and no
+      // appointment type.
+      fields: {
+        schedule: {
+          kind: "proxy",
+          from: "the City's current roster, by job title: each title takes the schedule most of its people have today",
+          labels: {
+            fullTime: "In mostly full-time titles",
+            partTime: "In mostly part-time titles",
+            other: "Titles not in the roster",
+          },
+        },
+        temporary: false,
+      },
       notes,
     },
     years,

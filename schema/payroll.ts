@@ -221,6 +221,52 @@ const payrollYear = z.strictObject({
 });
 export type PayrollYear = z.infer<typeof payrollYear>;
 
+/** How a file gives the full-time / part-time split. */
+const scheduleField = z.discriminatedUnion("kind", [
+  /** A full- or part-time field (intermittent or seasonal as the third kind). */
+  z.strictObject({ kind: z.literal("published") }),
+  /**
+   * No such field: another one stands in (a pay basis, an employment type), and the pages label
+   * the three groups by the file's own terms. A null label is a group the stand-in never fills.
+   */
+  z.strictObject({
+    kind: z.literal("proxy"),
+    /** What stands in, in a phrase: "the pay basis (per annum, prorated, hourly or daily)". */
+    from: words,
+    labels: z.strictObject({
+      fullTime: z.string().min(1).nullable(),
+      partTime: z.string().min(1).nullable(),
+      other: z.string().min(1).nullable(),
+    }),
+  }),
+  /** Nothing to go on: the pages leave the schedule out. */
+  z.strictObject({ kind: z.literal("none") }),
+]);
+export type PayrollScheduleField = z.infer<typeof scheduleField>;
+
+/**
+ * Which fields the file publishes. A field it doesn't publish is never shown as a measured zero:
+ * the pages leave it out and say it isn't published.
+ */
+const fields = z.strictObject({
+  /** Pay rates (made yearly): full-time salaries and their histograms. */
+  payRates: z.boolean(),
+  /** Hire dates: years of service and their histograms. */
+  hireDates: z.boolean(),
+  schedule: scheduleField,
+  /** An appointment type that tells temporary, seasonal or limited-term appointments apart. */
+  temporary: z.boolean(),
+});
+export type PayrollFields = z.infer<typeof fields>;
+
+/** A level's name in words, singular and plural: "job title", "job titles". */
+const levelName = z.strictObject({ one: z.string().min(1), many: z.string().min(1) });
+export type PayrollLevelName = z.infer<typeof levelName>;
+export const DEFAULT_LABELS = {
+  job: { one: "job title", many: "job titles" },
+  division: { one: "division", many: "divisions" },
+} as const;
+
 const reconciliation = z.strictObject({
   check: z.enum(PAYROLL_CHECKS),
   year: z.number().int(),
@@ -262,6 +308,13 @@ export const payrollFileSchema = z
     }),
     gaps: z.array(z.strictObject({ topic: z.enum(PAYROLL_GAP_TOPICS), text: words })).min(1),
     suppression: z.strictObject({ minimum: z.literal(MIN_GROUP), note: words }),
+    fields,
+    /**
+     * What the job level and the division level are called, when they aren't job titles and
+     * divisions (Houston's job level is the federal EEO job category; San Francisco's division
+     * level is the City's job family).
+     */
+    labels: z.strictObject({ job: levelName, division: levelName }),
     /** The headcount / Census ratio this place expects, and why (as checkbooks' census band). */
     aspepBand: z.strictObject({
       min: z.number().positive(),
@@ -292,6 +345,21 @@ export const payrollFileSchema = z
     if (f.latest.year !== ys.at(-1)) issue("latest.year must be the last year");
     if (f.aspepBand.min >= f.aspepBand.max) issue("aspepBand: min must be below max");
     if (f.reconciliation.some((r) => r.status === "fail")) issue("a reconciliation check failed");
+    // A field the file doesn't publish holds no figure that could pass for a measured one.
+    const L = f.latest;
+    const groups = [L.place, ...L.agencies, ...L.jobs];
+    if (
+      !f.fields.payRates &&
+      (groups.some((g) => g.salary !== null) || f.years.some((y) => y.fullTimeSalary !== null))
+    )
+      issue("fields.payRates is false, but a salary is recorded");
+    if (!f.fields.hireDates && groups.some((g) => g.averageTenure !== null))
+      issue("fields.hireDates is false, but years since hire are recorded");
+    if (
+      !f.fields.temporary &&
+      (groups.some((g) => g.temporary !== 0) || f.years.some((y) => y.temporary !== 0))
+    )
+      issue("fields.temporary is false, but temporary appointments are counted");
     const last = f.years.at(-1)!;
     const sumN = (gs: readonly { n: number }[], o: { n: number } | null) =>
       gs.reduce((s, g) => s + g.n, 0) + (o?.n ?? 0);

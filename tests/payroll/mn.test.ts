@@ -26,6 +26,13 @@ describe("Minnesota payroll", () => {
     ]);
     expect(file.bins).toEqual({ salary: [...SALARY_BINS], tenure: [...TENURE_BINS] });
     expect(file.latest.year).toBe(2026);
+    // MMB's files publish everything the pages show.
+    expect(file.fields).toEqual({
+      payRates: true,
+      hireDates: true,
+      schedule: { kind: "published" },
+      temporary: true,
+    });
   });
 
   it("passes every check: wage split, the file's own totals, agencies add up", () => {

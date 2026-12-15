@@ -53,6 +53,24 @@
     "minimum": 3,
     "note": "Job titles, divisions and agencies with fewer than 3 people are never listed by name: they are counted together as \"Other\". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people."
   },
+  "fields": {
+    "payRates": true,
+    "hireDates": false,
+    "schedule": {
+      "kind": "proxy",
+      "from": "the salary type (and the crossing guards' titles), not a full- or part-time field",
+      "labels": {
+        "fullTime": "Salaried",
+        "partTime": "Salaried crossing guards",
+        "other": "Paid by the hour"
+      }
+    },
+    "temporary": false
+  },
+  "labels": {
+    "job": { "one": "job title", "many": "job titles" },
+    "division": { "one": "division", "many": "divisions" }
+  },
   "aspepBand": {
     "min": 0.9,
     "max": 1.05,
@@ -79,7 +97,7 @@
       "paid100k": 8785,
       "paid150k": 1222,
       "schedule": { "fullTime": 28281, "partTime": 738, "other": 808 },
-      "temporary": 87,
+      "temporary": 0,
       "agencies": [
         {
           "id": "ppd-police",
@@ -506,7 +524,7 @@
       "paid100k": 7091,
       "paid150k": 1098,
       "schedule": { "fullTime": 27482, "partTime": 678, "other": 926 },
-      "temporary": 136,
+      "temporary": 0,
       "agencies": [
         {
           "id": "ppd-police",
@@ -933,7 +951,7 @@
       "paid100k": 8734,
       "paid150k": 1826,
       "schedule": { "fullTime": 26950, "partTime": 662, "other": 915 },
-      "temporary": 119,
+      "temporary": 0,
       "agencies": [
         {
           "id": "ppd-police",
@@ -1360,7 +1378,7 @@
       "paid100k": 10731,
       "paid150k": 3023,
       "schedule": { "fullTime": 28484, "partTime": 687, "other": 1342 },
-      "temporary": 134,
+      "temporary": 0,
       "agencies": [
         {
           "id": "ppd-police",
@@ -1787,7 +1805,7 @@
       "paid100k": 11402,
       "paid150k": 3632,
       "schedule": { "fullTime": 29621, "partTime": 779, "other": 1316 },
-      "temporary": 155,
+      "temporary": 0,
       "agencies": [
         {
           "id": "ppd-police",
@@ -2235,7 +2253,7 @@
       "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
       "averageTenure": null,
       "schedule": { "fullTime": 29621, "partTime": 779, "other": 1316 },
-      "temporary": 155
+      "temporary": 0
     },
     "agencies": [
       {
@@ -5024,7 +5042,7 @@
         "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
         "averageTenure": null,
         "schedule": { "fullTime": 2213, "partTime": 0, "other": 29 },
-        "temporary": 14,
+        "temporary": 0,
         "code": "84",
         "divisions": null,
         "otherDivisions": null,
@@ -5500,7 +5518,7 @@
             "salary": { "count": 6, "average": 36400, "median": 31200 },
             "averageTenure": null,
             "schedule": { "fullTime": 6, "partTime": 0, "other": 8 },
-            "temporary": 14
+            "temporary": 0
           },
           {
             "id": "conference-officer-iii",
@@ -8022,7 +8040,7 @@
         "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
         "averageTenure": null,
         "schedule": { "fullTime": 799, "partTime": 0, "other": 551 },
-        "temporary": 141,
+        "temporary": 0,
         "code": "16",
         "divisions": null,
         "otherDivisions": null,
@@ -8047,7 +8065,7 @@
             "salary": null,
             "averageTenure": null,
             "schedule": { "fullTime": 0, "partTime": 0, "other": 141 },
-            "temporary": 141
+            "temporary": 0
           },
           {
             "id": "grounds-and-facilities-maintenance-worker-1",
@@ -17049,7 +17067,7 @@
         "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
         "averageTenure": null,
         "schedule": { "fullTime": 0, "partTime": 0, "other": 141 },
-        "temporary": 141,
+        "temporary": 0,
         "agencies": [
           { "id": "ppr-parks-and-recreation", "name": "PPR Parks and Recreation", "n": 141 }
         ],
@@ -23087,7 +23105,7 @@
         "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
         "averageTenure": null,
         "schedule": { "fullTime": 6, "partTime": 0, "other": 8 },
-        "temporary": 14,
+        "temporary": 0,
         "agencies": [
           { "id": "fjd-1st-judicial-district-pa", "name": "FJD 1st Judicial District PA", "n": 14 }
         ],

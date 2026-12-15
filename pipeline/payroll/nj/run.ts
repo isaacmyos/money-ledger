@@ -156,6 +156,19 @@ async function main(): Promise<void> {
       coverage: NJ_COVERAGE,
       gaps: NJ_GAPS,
       aspepBand: NJ_ASPEP_BAND,
+      // No full- or part-time field (the compensation method stands in) and no appointment type.
+      fields: {
+        schedule: {
+          kind: "proxy",
+          from: "the compensation method, not a full- or part-time field",
+          labels: {
+            fullTime: "Annual salary",
+            partTime: "Part time",
+            other: "Hourly, per diem or none listed",
+          },
+        },
+        temporary: false,
+      },
       notes,
     },
     years,

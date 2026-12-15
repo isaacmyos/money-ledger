@@ -53,6 +53,24 @@
     "minimum": 3,
     "note": "Job titles, divisions and agencies with fewer than 3 people are never listed by name: they are counted together as \"Other\". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people."
   },
+  "fields": {
+    "payRates": true,
+    "hireDates": true,
+    "schedule": {
+      "kind": "proxy",
+      "from": "the compensation method, not a full- or part-time field",
+      "labels": {
+        "fullTime": "Annual salary",
+        "partTime": "Part time",
+        "other": "Hourly, per diem or none listed"
+      }
+    },
+    "temporary": false
+  },
+  "labels": {
+    "job": { "one": "job title", "many": "job titles" },
+    "division": { "one": "division", "many": "divisions" }
+  },
   "aspepBand": {
     "min": 0.38,
     "max": 0.5,

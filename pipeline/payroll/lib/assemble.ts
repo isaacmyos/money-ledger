@@ -3,12 +3,15 @@
 // file validates, so a failed check never lands in data/.
 import { join } from "node:path";
 import {
+  DEFAULT_LABELS,
   MIN_GROUP,
   PAYROLL_SCHEMA_VERSION,
   SALARY_BINS,
   TENURE_BINS,
   validatePayrollFile,
+  type PayrollFields,
   type PayrollFile,
+  type PayrollScheduleField,
   type PayrollGapTopic,
   type PayrollReconciliation,
   type PayrollYear,
@@ -20,7 +23,12 @@ import { writeJsonIfChanged } from "../../lib/json.ts";
 import { uniqueIds, type YearResult } from "./aggregate.ts";
 import type { YearBasis } from "./types.ts";
 
-export const SUPPRESSION_NOTE = `Job titles, divisions and agencies with fewer than ${MIN_GROUP} people are never listed by name: they are counted together as "Other". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people.`;
+/** The suppression rule in words, naming the file's own levels ("Job categories, divisions..."). */
+export function suppressionNote(labels: PayrollFile["labels"] = DEFAULT_LABELS): string {
+  const jobs = labels.job.many.charAt(0).toUpperCase() + labels.job.many.slice(1);
+  return `${jobs}, ${labels.division.many} and agencies with fewer than ${MIN_GROUP} people are never listed by name: they are counted together as "Other". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people.`;
+}
+export const SUPPRESSION_NOTE = suppressionNote();
 
 export interface PlaceMeta {
   placeId: string;
@@ -33,6 +41,23 @@ export interface PlaceMeta {
   gaps: { topic: PayrollGapTopic; text: string }[];
   aspepBand: PayrollFile["aspepBand"];
   notes: string[];
+  /**
+   * What the file publishes, where it can't be read off the rows (docs/agents/payroll-place.md,
+   * "Fields and labels"). Pay rates and hire dates are worked out from the rows. Defaults: a
+   * full- or part-time field is published, and so is an appointment type.
+   */
+  fields?: { schedule?: PayrollScheduleField; temporary?: boolean };
+  /** The job and division levels' names, when they aren't job titles and divisions. */
+  labels?: Partial<PayrollFile["labels"]>;
+}
+
+/** Every `temporary` count in a year or tree set to 0: for a file with no appointment type. */
+function withoutTemporary<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(withoutTemporary) as T;
+  if (value === null || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([k, v]) => [k, k === "temporary" ? 0 : withoutTemporary(v)]),
+  ) as T;
 }
 
 /** A year's summary in the file's shape; agency ids follow the latest year's where codes match. */
@@ -91,7 +116,18 @@ export function assemblePayroll(
   if (last?.detail == null) throw new Error("The latest year must be built with detail");
   const d = last.detail;
   const idForKey = new Map(d.agencies.map((a) => [a.key, a.id]));
-  return {
+  const temporary = meta.fields?.temporary ?? true;
+  const labels = {
+    job: meta.labels?.job ?? DEFAULT_LABELS.job,
+    division: meta.labels?.division ?? DEFAULT_LABELS.division,
+  };
+  const fields: PayrollFields = {
+    payRates: d.place.salary !== null || years.some((y) => y.fullTimeSalary !== null),
+    hireDates: d.place.averageTenure !== null,
+    schedule: meta.fields?.schedule ?? { kind: "published" },
+    temporary,
+  };
+  const file: PayrollFile = {
     schemaVersion: PAYROLL_SCHEMA_VERSION,
     placeId: meta.placeId,
     name: meta.name,
@@ -102,7 +138,9 @@ export function assemblePayroll(
     definitions: meta.definitions,
     coverage: meta.coverage,
     gaps: meta.gaps,
-    suppression: { minimum: MIN_GROUP, note: SUPPRESSION_NOTE },
+    suppression: { minimum: MIN_GROUP, note: suppressionNote(labels) },
+    fields,
+    labels,
     aspepBand: meta.aspepBand,
     years: years.map((y) => yearRecord(y, idForKey, receipts(y))),
     latest: {
@@ -116,6 +154,8 @@ export function assemblePayroll(
     reconciliation,
     notes: meta.notes,
   };
+  if (temporary) return file;
+  return { ...file, years: withoutTemporary(file.years), latest: withoutTemporary(file.latest) };
 }
 
 export async function writePayroll(

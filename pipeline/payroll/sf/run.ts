@@ -181,6 +181,20 @@ async function main(): Promise<void> {
       coverage: SF_COVERAGE,
       gaps: SF_GAPS,
       aspepBand: SF_ASPEP_BAND,
+      // No full- or part-time field: the employment type stands in. The level below a department
+      // is the City's job family, not a unit of the department.
+      fields: {
+        schedule: {
+          kind: "proxy",
+          from: "the employment type (permanent, provisional or temporary), not a full- or part-time field",
+          labels: {
+            fullTime: "Permanent or provisional",
+            partTime: null,
+            other: "Temporary exempt",
+          },
+        },
+      },
+      labels: { division: { one: "job family", many: "job families" } },
       notes,
     },
     years,

@@ -242,6 +242,8 @@ async function main(): Promise<void> {
       coverage: HOU_COVERAGE,
       gaps: HOU_GAPS,
       aspepBand: HOU_ASPEP_BAND,
+      // The job level is the federal EEO-4 job category: the file has no job titles.
+      labels: { job: { one: "job category", many: "job categories" } },
       notes,
     },
     years,

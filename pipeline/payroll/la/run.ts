@@ -188,6 +188,8 @@ async function main(): Promise<void> {
       coverage: LA_COVERAGE,
       gaps: LA_GAPS,
       aspepBand: LA_ASPEP_BAND,
+      // No appointment type in the file (see the gaps).
+      fields: { temporary: false },
       notes,
     },
     years,

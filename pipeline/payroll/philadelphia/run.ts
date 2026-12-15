@@ -170,6 +170,20 @@ async function main(): Promise<void> {
       coverage: PHL_COVERAGE,
       gaps: PHL_GAPS,
       aspepBand: PHL_ASPEP_BAND,
+      // No full- or part-time field (the salary type stands in), and no appointment type: only
+      // titles that name a seasonal or temporary job would say so, too few to count as one.
+      fields: {
+        schedule: {
+          kind: "proxy",
+          from: "the salary type (and the crossing guards' titles), not a full- or part-time field",
+          labels: {
+            fullTime: "Salaried",
+            partTime: "Salaried crossing guards",
+            other: "Paid by the hour",
+          },
+        },
+        temporary: false,
+      },
       notes,
     },
     years,

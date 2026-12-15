@@ -135,6 +135,18 @@ async function main(): Promise<void> {
       coverage: NYC_COVERAGE,
       gaps: NYC_GAPS,
       aspepBand: NYC_ASPEP_BAND,
+      // No full- or part-time field: the pay basis stands in.
+      fields: {
+        schedule: {
+          kind: "proxy",
+          from: "the pay basis, not a full- or part-time field",
+          labels: {
+            fullTime: "Paid per annum",
+            partTime: "Prorated annual",
+            other: "Paid by the hour or day",
+          },
+        },
+      },
       notes,
     },
     years,

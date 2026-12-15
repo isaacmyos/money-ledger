@@ -50,6 +50,24 @@
     "minimum": 3,
     "note": "Job titles, divisions and agencies with fewer than 3 people are never listed by name: they are counted together as \"Other\". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people."
   },
+  "fields": {
+    "payRates": false,
+    "hireDates": false,
+    "schedule": {
+      "kind": "proxy",
+      "from": "the City's current roster, by job title: each title takes the schedule most of its people have today",
+      "labels": {
+        "fullTime": "In mostly full-time titles",
+        "partTime": "In mostly part-time titles",
+        "other": "Titles not in the roster"
+      }
+    },
+    "temporary": false
+  },
+  "labels": {
+    "job": { "one": "job title", "many": "job titles" },
+    "division": { "one": "division", "many": "divisions" }
+  },
   "aspepBand": {
     "min": 0.95,
     "max": 1.1,

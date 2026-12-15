@@ -158,6 +158,48 @@ describe("size budget", () => {
   });
 });
 
+describe("fields a file doesn't publish", () => {
+  it("are left out or said not to be published, never shown as zero, on every place's pages", () => {
+    const payroll = data.extras?.payroll ?? new Map();
+    const seen = new Set<string>();
+    for (const [id, p] of payroll) {
+      const f = data.places.find((x) => x.place.id === id)!;
+      const all =
+        id === "27" ? [...pages] : renderPlace(data, f).map((x) => [x.path, x.html] as const);
+      const own = all.filter(([path]) => path.startsWith(`${f.place.slug}/workforce`));
+      for (const [path, html] of own) {
+        const t = text(html.slice(html.indexOf("<main"), html.indexOf("</main>")));
+        // The payroll layer only: Census's section further down has its own words.
+        const cut = t.indexOf(`How ${p.name} compares with other`);
+        const pay = cut < 0 ? t : t.slice(0, cut);
+        const where = `${p.name} ${path}`;
+        if (!p.fields.temporary) expect(pay, where).not.toMatch(/are in temporary/);
+        if (!p.fields.payRates)
+          expect(pay, where).not.toMatch(/Full-time salary|No full-time positions|Highest-paid/);
+        if (!p.fields.hireDates) expect(pay, where).not.toMatch(/Years since hire/);
+        if (p.fields.schedule.kind === "none") expect(pay, where).not.toMatch(/Full-time \d/);
+        if (p.fields.schedule.kind === "proxy") {
+          expect(pay, where).not.toMatch(/Intermittent and other/);
+          if (p.fields.schedule.labels.partTime === null)
+            expect(pay, where).not.toMatch(/Part-time/);
+        }
+        if (p.labels.job.one !== "job title") expect(pay, where).not.toMatch(/job title/i);
+        if (p.labels.division.one !== "division") expect(pay, where).not.toMatch(/\bdivisions?\b/i);
+      }
+      const tab = text(own.find(([path]) => path === `${f.place.slug}/workforce`)![1]);
+      const missing = [
+        !p.fields.payRates,
+        !p.fields.hireDates,
+        p.fields.schedule.kind === "none",
+        !p.fields.temporary,
+      ].some(Boolean);
+      if (missing) expect(tab, p.name).toMatch(/payroll file publishes no /);
+      seen.add(p.name);
+    }
+    expect(seen.size).toBe(payroll.size);
+  });
+});
+
 describe("a Workforce tab without a payroll file", () => {
   it("keeps Census's view and says the state's payroll isn't here yet", () => {
     const t = text(tx.get("tx/workforce")!);

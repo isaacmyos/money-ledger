@@ -64,6 +64,17 @@ Every deploy stores a full copy of `dist/`, and the hosting plan caps total stor
 - **Keep pages light**: the agency, division and job pages use plain tables, not bar rows with a popover per figure. If a place's agencies or titles are so many that the budget fails, raise `MIN_DIVISION` in your adapter's thinking (fold more) or ask in `docs/payroll-requests.md` for a smaller plan; never raise the budget yourself.
 - **`data/payroll/<id>.json` is never copied into `dist/`.** Ask AI gets a compact summary (`site/ask/facts.ts`, `payrollOf`): every agency, the 150 largest titles plus the overtime and pay leaders. Minnesota's whole Ask file is 160 KB; the test holds it under 250 KB.
 
+## Fields and labels
+
+A field the file doesn't publish is never shown as a measured zero: the pages leave it out and say once, on the org card, that the file doesn't publish it (with a link to "How we count"). The file records what it publishes in `fields` and what its levels are called in `labels` (`schema/payroll.ts`); `assemblePayroll` writes both.
+
+- **Read off the rows, nothing to declare:** `payRates` (any `annualRate`) and `hireDates` (any `hired`). Without rates the pages show wages paid instead of salaries; without hire dates they leave years of service out.
+- **Declare in `run.ts`, in the meta you pass to `assemblePayroll`:**
+  - `fields.schedule`: `{ kind: "published" }` (the default) when the file has a full- or part-time field. `{ kind: "proxy", from, labels }` when another field stands in (a pay basis, a compensation method, an employment type): `from` says what, and `labels` names the three groups in the file's own terms, `null` for a group the stand-in never fills (it is left out, not shown as 0%). `{ kind: "none" }` when nothing does; the schedule is left out.
+  - `fields.temporary: false` when the file has no appointment type (temporary, seasonal, limited-term). The assembler then sets every temporary count to 0 and the pages leave the line out. A count from job titles alone ("Seasonal Aide") isn't an appointment type.
+  - `labels.job` when the job level isn't job titles (Houston: `{ one: "job category", many: "job categories" }`), and `labels.division` when the level between agency and job isn't a unit of the agency (San Francisco: `{ one: "job family", many: "job families" }`). The pages and the suppression note use them.
+- `tests/site/payroll.test.ts` ("fields a file doesn't publish") checks every place's pages against its `fields` and `labels`.
+
 ## Privacy (non-negotiable)
 
 - Aggregates only: counts, sums, medians, averages and histograms. No name, ID, or a row that is one person.

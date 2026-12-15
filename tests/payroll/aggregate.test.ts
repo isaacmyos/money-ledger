@@ -229,6 +229,69 @@ describe("privacy", () => {
     const valid = validatePayrollFile(file);
     expect(valid.latest.place.n).toBe(17);
     expect(valid.years[0]!.agencies[0]!.id).toBe(valid.latest.agencies[0]!.id);
+    // Rates and hire dates are read off the rows; schedule and appointment type default to published.
+    expect(valid.fields).toEqual({
+      payRates: true,
+      hireDates: true,
+      schedule: { kind: "published" },
+      temporary: true,
+    });
+    expect(valid.labels.job.many).toBe("job titles");
+    expect(valid.suppression.note).toMatch(/^Job titles, divisions and agencies/);
+  });
+
+  it("records what a file doesn't publish, and never keeps a count for it", () => {
+    const { positions, earnings } = sample();
+    const y = aggregateYear({
+      period,
+      headcountDate: period.periodEnd,
+      positions: positions.map((x) => ({ ...x, annualRate: null, hired: null, temporary: true })),
+      earnings,
+      dedupe: "identical-repeats",
+      detail: true,
+    });
+    const file = assemblePayroll(
+      {
+        placeId: "99",
+        name: "Testland",
+        kind: "city",
+        publisher: "Testland Controller",
+        yearBasis: { kind: "calendar" },
+        definitions: { headcount: "h", salary: "s", wages: "w", tenure: "t" },
+        coverage: { includes: ["Everyone"], excludes: ["Schools"] },
+        gaps: [{ topic: "other", text: "No rates." }],
+        aspepBand: { min: 0.4, max: 0.7, justification: "Different scopes." },
+        notes: [],
+        fields: {
+          schedule: {
+            kind: "proxy",
+            from: "the pay basis",
+            labels: { fullTime: "Salaried", partTime: null, other: "Hourly" },
+          },
+          temporary: false,
+        },
+        labels: { job: { one: "job category", many: "job categories" } },
+      },
+      [y],
+      () => ({
+        headcount: { sourceId: "payroll-tl", query: "hr" },
+        wages: { sourceId: "payroll-tl", query: "earnings" },
+      }),
+      [],
+    );
+    const valid = validatePayrollFile(file);
+    expect(valid.fields.payRates).toBe(false);
+    expect(valid.fields.hireDates).toBe(false);
+    expect(valid.fields.temporary).toBe(false);
+    expect(valid.fields.schedule.kind).toBe("proxy");
+    // Every adapter row said temporary; with no appointment type published, none is counted.
+    expect(JSON.stringify(valid)).not.toMatch(/"temporary":[1-9]/);
+    expect(valid.suppression.note).toMatch(/^Job categories, divisions and agencies/);
+    expect(() =>
+      validatePayrollFile({ ...valid, fields: { ...valid.fields, temporary: true } }),
+    ).not.toThrow();
+    const counted = { ...valid, years: valid.years.map((x) => ({ ...x, temporary: 1 })) };
+    expect(() => validatePayrollFile(counted)).toThrow(/temporary/);
   });
 });
 
