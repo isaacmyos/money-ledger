@@ -8,10 +8,11 @@
 //   this measure (who runs what), rather than showing one side as zero.
 // - Debt only when every place's debt is the same kind (debtKind).
 import { SPENDING_FUNCTIONS, type SpendingFunction } from "../../schema/types.ts";
-import { comparisonBar, type CompareRow } from "../ui/components/comparison-bar.ts";
 import { scopeSwitch } from "../ui/components/layout.ts";
 import { emptyState } from "../ui/components/notices.ts";
 import { receiptBody, receiptChip } from "../ui/components/receipt.ts";
+import { figure } from "../ui/figure.ts";
+import { show } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import {
@@ -128,7 +129,8 @@ export function renderComparison(
       href: links.scopeHref(s),
       current: s === pick.scope,
     })),
-    note: esc(SCOPE_NOTE[pick.scope]),
+    // What the scope means is said once, under the matrix's title.
+    note: "",
   });
   const shared = sharedYear(places, pick.scope);
   if (shared === null) {
@@ -143,39 +145,60 @@ export function renderComparison(
   const scopeWords = SCOPE_LABELS[pick.scope].short.toLowerCase();
   const context = `, per resident, ${label}, ${scopeWords}`;
 
-  const rowsFor = (
-    pickValue: (y: CompareYear) => Lite,
-    sourceOf: (y: CompareYear) => string | null,
-  ): CompareRow[] =>
-    places.map((p, i) => {
-      const y = records[i] as CompareYear;
-      const source = sourceOf(y);
-      const known = source === null ? undefined : data.sources[source];
-      return {
-        label: p.name,
-        href: `/${p.slug}/${pick.scope === "state_and_local" && p.scopes.state_government !== undefined ? "state-and-local/" : ""}`,
-        amount: amountOf(each(pickValue(y), y.population)),
-        receipt:
-          known === undefined
-            ? undefined
-            : receiptBody(known, {
-                sourceId: known.id,
-                items: [],
-                note: `Per resident: the amount divided by ${possessiveName(p.name)} population on July 1, ${y.year}${y.population === null ? "" : ` (${y.population.toLocaleString("en-US")})`}.`,
-              }),
-      };
-    });
-
-  const total = comparisonBar({
-    title: `Spending per resident, ${label}`,
-    description: `All Census general spending, ${scopeWords}.`,
-    rows: rowsFor(
-      (y) => y.total,
-      (y) => y.totalSource,
-    ),
-    context,
-    level: 2,
+  // Every state on the site that has this year, for the US median column.
+  const peers = data.places.flatMap((p) => {
+    const y = (p.scopes[pick.scope] ?? []).find((x) => x.year === shared.year);
+    return y === undefined ? [] : [y];
   });
+  const median = (pickValue: (y: CompareYear) => Lite): number | null => {
+    const nums = peers
+      .map((y) => each(pickValue(y), y.population))
+      .filter((v): v is number => typeof v === "number")
+      .sort((a, b) => a - b);
+    if (nums.length === 0) return null;
+    const mid = Math.floor(nums.length / 2);
+    return nums.length % 2 === 1
+      ? (nums[mid] as number)
+      : ((nums[mid - 1] as number) + (nums[mid] as number)) / 2;
+  };
+
+  const periods = new Set(records.map((y) => y.period));
+  const when =
+    periods.size === 1
+      ? `${capitalize(label)} is ${records[0]?.period ?? ""} for every state shown.`
+      : `${capitalize(label)} covers different months in each state: ${places
+          .map((p, i) => `${p.name}, ${records[i]?.period ?? ""}`)
+          .join("; ")}.`;
+
+  interface Row {
+    label: string;
+    pickValue: (y: CompareYear) => Lite;
+    sourceOf: (y: CompareYear) => string | null;
+    what: string;
+  }
+  const rows: Row[] = [];
+  const totals: Row[] = [
+    {
+      label: "Spending",
+      pickValue: (y) => y.total,
+      sourceOf: (y) => y.totalSource,
+      what: "spending",
+    },
+    {
+      label: "Revenue",
+      pickValue: (y) => y.revenue ?? "nr",
+      sourceOf: (y) => y.revenueSource ?? null,
+      what: "revenue",
+    },
+  ];
+  const kinds = new Set(records.map((y) => y.debtKind));
+  if (kinds.size === 1)
+    totals.push({
+      label: "Debt per resident",
+      pickValue: (y) => y.debt,
+      sourceOf: (y) => y.totalSource,
+      what: "debt",
+    });
 
   // Who runs what: leave a function out when any place's figure doesn't apply or isn't counted.
   const excluded: string[] = [];
@@ -194,38 +217,94 @@ export function renderComparison(
     included.push({ f, mean: f === "other" ? -1 : mean });
   }
   included.sort((a, b) => b.mean - a.mean);
-  const byFunction = included
-    .map(({ f }) =>
-      comparisonBar({
-        title: SPENDING_LABELS[f].list,
-        rows: rowsFor(
-          (y) => y.functions[f],
-          (y) => y.functionSource,
-        ),
-        context: `, ${lowerFirst(SPENDING_LABELS[f].list)}${context}`,
-        level: 3,
-      }),
-    )
-    .join("");
+  for (const { f } of included)
+    rows.push({
+      label: SPENDING_LABELS[f].list,
+      pickValue: (y) => y.functions[f],
+      sourceOf: (y) => y.functionSource,
+      what: lowerFirst(SPENDING_LABELS[f].list),
+    });
   const leftOut =
     excluded.length === 0
       ? ""
       : `<p class="block-note">${icon("outside", "icon")}<span>Not compared, because the figure doesn't apply or isn't counted in this measure for at least one place: ${esc(excluded.join(", "))}.</span></p>`;
 
-  const kinds = new Set(records.map((y) => y.debtKind));
-  const debt =
-    kinds.size === 1
-      ? comparisonBar({
-          title: "Debt per resident",
-          description: `Total debt outstanding at the end of ${label}, including debt of government-run utilities and transit, which Census doesn't split out.`,
-          rows: rowsFor(
-            (y) => y.debt,
-            (y) => y.totalSource,
-          ),
-          context: `, debt${context}`,
-          level: 2,
-        })
-      : "";
+  const money0 = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+  const SHAPES = ["●", "■", "▲", "◆"];
+  const tr = (r: Row): string => {
+    const values = places.map((p, i) => {
+      const y = records[i] as CompareYear;
+      return each(r.pickValue(y), y.population);
+    });
+    const nums = values.filter((v): v is number => typeof v === "number");
+    const usMedian = median(r.pickValue);
+    const max = Math.max(0, ...nums, usMedian ?? 0);
+    const least = Math.min(...nums);
+    const largest = Math.max(...nums);
+    const first = typeof values[0] === "number" ? values[0] : null;
+    const dots: string[] = [];
+    const cells = places
+      .map((p, i) => {
+        const y = records[i] as CompareYear;
+        const v = values[i] as Lite;
+        const amount = amountOf(v);
+        const source = r.sourceOf(y);
+        const known = source === null ? undefined : data.sources[source];
+        const fig = figure({
+          display: show(amount),
+          label: `${p.name}: ${r.what}${context}`,
+          size: "small",
+          receipt:
+            known === undefined
+              ? undefined
+              : receiptBody(known, {
+                  sourceId: known.id,
+                  items: [],
+                  note: `Per resident: the amount divided by ${possessiveName(p.name)} population on July 1, ${y.year}${y.population === null ? "" : ` (${y.population.toLocaleString("en-US")})`}.`,
+                }),
+        });
+        if (typeof v !== "number") return `<td class="cmp-cell">${fig}</td>`;
+        // Shade runs from the row's smallest state (1) to its largest (5).
+        const shade = largest > least ? 1 + Math.round((4 * (v - least)) / (largest - least)) : 3;
+        const top = nums.length > 1 && v === largest;
+        const diff =
+          i === 0 || first === null || first <= 0
+            ? `<span class="cmp-d muted">—</span>`
+            : `<span class="cmp-d">${esc(`${v >= first ? "+" : "−"}${Math.round((Math.abs(v - first) / first) * 100)}%`)}</span>`;
+        // In the dot plot each state is its own mark at its value, on the row's own scale.
+        dots.push(
+          `<svg x="${(max > 0 ? (100 * v) / max : 0).toFixed(2)}%" overflow="visible"><text class="cmp-mark s${i + 1}" y="14" text-anchor="middle">${SHAPES[i]}</text></svg>`,
+        );
+        return `<td class="cmp-cell h${shade}${top ? " cmp-top" : ""}"><span class="cmp-v">${fig}${top ? `<span class="sr"> (the largest of these)</span>` : ""}</span>${diff}</td>`;
+      })
+      .join("");
+    const medianTick =
+      usMedian === null || max <= 0
+        ? ""
+        : `<line class="cmp-med" x1="${((100 * usMedian) / max).toFixed(2)}%" x2="${((100 * usMedian) / max).toFixed(2)}%" y1="2" y2="16"/>`;
+    const plot = `<td class="cmp-plot" colspan="${places.length + 1}"><svg class="cmp-plot-svg" width="100%" height="18" aria-hidden="true" focusable="false"><line class="cmp-axis" x1="0" x2="100%" y1="9" y2="9"/>${medianTick}${dots.join("")}</svg></td>`;
+    return `<tr class="cmpx-row"><th scope="row">${esc(r.label)}</th>${cells}<td class="cmp-cell cmp-us">${usMedian === null ? `<span class="muted">—</span>` : esc(money0(usMedian))}</td>${plot}</tr>`;
+  };
+
+  const heads = places
+    .map(
+      (p, i) =>
+        `<th scope="col" class="cmp-state s${i + 1}"><span class="cmp-key" aria-hidden="true">${SHAPES[i]}</span><a href="/${p.slug}/${pick.scope === "state_and_local" && p.scopes.state_government !== undefined ? "state-and-local/" : ""}">${esc(p.name)}</a></th>`,
+    )
+    .join("");
+  const firstName = places[0]?.name ?? "";
+  const toggle = `<div class="toggle js-only" role="group" aria-label="Show"><button type="button" data-show="table" aria-pressed="true">Amounts</button><button type="button" data-show="diff" aria-pressed="false">vs ${esc(firstName)}<span class="sr">, the difference in percent</span></button><button type="button" data-show="dots" aria-pressed="false">Dot plot</button></div>`;
+  const matrix = `<section class="block cmpx" data-view="table" aria-labelledby="by-function-title">
+<header class="block-head cmpx-head"><div><h2 class="block-title" id="by-function-title">Per resident, ${esc(label)}, ${esc(scopeWords)}</h2></div><div class="cmpx-tools">${switcher}${toggle}</div></header>
+<div class="cmpx-wrap" tabindex="0" role="region" aria-labelledby="by-function-title"><table class="cmpx-table">
+<caption class="sr">Spending, revenue and debt per resident, ${esc(label)}, ${esc(scopeWords)}, for each state and the median of every state</caption>
+<thead><tr><td></td>${heads}<th scope="col" class="cmp-us">US median</th></tr></thead>
+<tbody class="cmpx-totals">${totals.map(tr).join("")}</tbody>
+<tbody><tr class="cmpx-sub"><th scope="rowgroup" colspan="${places.length + 2}">By function, largest first</th></tr>${rows.map(tr).join("")}</tbody>
+</table></div>
+<p class="cmpx-note">${esc(when.replace(/\u00a0/g, " "))} ${esc(SCOPE_NOTE[pick.scope])} Shading runs from each row's smallest to its largest, which is bold and underlined. In the dot plot each row runs from $0 to its largest value, and the upright line marks the US median.</p>
+${leftOut}
+</section>`;
 
   // Each chip names what it sources, so three "Census 2024" chips never sit side by side unlabeled.
   const chipFor = (id: string | null, field: string, what: string) => {
@@ -257,23 +336,8 @@ export function renderComparison(
     ...popIds.map((id) => chipFor(id, `Population, July 1, ${shared.year}`, "population")),
   ].join("");
 
-  const periods = new Set(records.map((y) => y.period));
-  const when =
-    periods.size === 1
-      ? `${capitalize(label)} is ${records[0]?.period ?? ""} for every state shown.`
-      : `${capitalize(label)} covers different months in each state: ${places
-          .map((p, i) => `${p.name}, ${records[i]?.period ?? ""}`)
-          .join("; ")}.`;
-
-  return `${switcher}
-<div class="compare-body">
-<p class="block-note">${icon("info", "icon")}<span>${esc(when.replace(/\u00a0/g, " "))}</span></p>
-${total}
-<section class="block" aria-labelledby="by-function-title"><header class="block-head"><h2 class="block-title" id="by-function-title">By function</h2><p class="block-sub">Largest first. Each function has its own scale, so compare the bars within a function, not across functions. Tap a number for its exact value and source.</p></header>
-<div class="grid-2">${byFunction}</div>
-${leftOut}
-</section>
-${debt}
+  return `<div class="compare-body">
+${matrix}
 <p class="block-note">${icon("info", "icon")}<span>${esc(NOTE[pick.scope])} We show the records side by side; we don't grade them.</span></p>
 ${places.some((p) => p.slug === "dc") ? `<p class="block-note">${icon("info", "icon")}<span>${esc(DC_NOTE)}</span></p>` : ""}
 <div class="row">${sourceChips}</div>

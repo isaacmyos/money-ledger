@@ -324,12 +324,14 @@ describe("compare", () => {
     period: "July 2023 to June 2024",
     population: 1000,
     total: 10_000_000,
+    revenue: 11_000_000,
     functions: Object.fromEntries(
       SPENDING_FUNCTIONS.map((f) => [f, 100_000]),
     ) as CompareYear["functions"],
     debt: 5_000_000,
     debtKind: "gross_outstanding",
     totalSource: null,
+    revenueSource: null,
     functionSource: null,
     populationSource: null,
     ...over,
@@ -464,8 +466,10 @@ describe("design review, December 2026", () => {
     expect(text(landing)).not.toContain("Alabama and Florida");
   });
 
-  it("says each function in a comparison has its own scale", () => {
-    expect(text(page("compare/mn-wi"))).toContain("Each function has its own scale");
+  it("says each row of a comparison is shaded on its own scale", () => {
+    expect(text(page("compare/mn-wi"))).toContain(
+      "Shading runs from each row's smallest to its largest",
+    );
   });
 
   it("uses one set of names for Treasury's functions on the federal page", async () => {

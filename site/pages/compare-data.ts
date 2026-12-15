@@ -26,11 +26,14 @@ export interface CompareYear {
   period: string;
   population: number | null;
   total: Lite;
+  /** General revenue, for the summary rows. */
+  revenue: Lite;
   functions: Record<SpendingFunction, Lite>;
   debt: Lite;
   debtKind: DebtKind;
   /** Sources for the spending total, the function lines and the population. */
   totalSource: string | null;
+  revenueSource: string | null;
   functionSource: string | null;
   populationSource: string | null;
 }
@@ -86,10 +89,12 @@ function year(
     period,
     population: people,
     total: lite(record.spending.total),
+    revenue: lite(record.revenue.total),
     functions,
     debt: lite(record.debtOutstanding),
     debtKind: record.debtKind ?? "gross_outstanding",
     totalSource: record.receipts["spending.total"]?.sourceId ?? null,
+    revenueSource: record.receipts["revenue.total"]?.sourceId ?? null,
     functionSource: record.receipts["spending.byFunction.k12_education"]?.sourceId ?? null,
     populationSource: record.receipts["population"]?.sourceId ?? null,
   };
@@ -116,7 +121,7 @@ export function compareData(data: SiteData): CompareData {
         );
       if (kept.length === 0) continue;
       for (const y of kept)
-        for (const id of [y.totalSource, y.functionSource, y.populationSource])
+        for (const id of [y.totalSource, y.revenueSource, y.functionSource, y.populationSource])
           if (id !== null) used.add(id);
       scopes[scope] = kept;
     }

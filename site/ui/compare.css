@@ -138,7 +138,7 @@
 
 .compare-body {
   display: grid;
-  gap: var(--space-48);
+  gap: var(--space-16);
 }
 
 /* The scope note and the "which months" note introduce the totals: keep them with it, so the
@@ -337,4 +337,281 @@
 
 .notice--error .notice-icon {
   color: var(--attention);
+}
+
+/* ---------- The comparison: one matrix, rows of categories, a column per state ---------- */
+
+/* One color and one mark per state, the same everywhere on the page: blue circle, vermilion
+   square, violet triangle, teal diamond. Each is 4.5:1 or more on the page in its theme. */
+.cmpx {
+  --s1: light-dark(#0b62c9, #60a5fa);
+  --s2: light-dark(#c2410c, #fb923c);
+  --s3: light-dark(#7c3aed, #a78bfa);
+  --s4: light-dark(#0f766e, #2dd4bf);
+}
+
+.cmpx-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.cmpx-head .block-sub,
+.cmpx-note {
+  max-width: 72ch;
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.cmpx,
+.cmpx-wrap,
+.compare-result > *,
+.compare-body > * {
+  min-width: 0;
+}
+
+.cmpx-tools .switch-note:empty {
+  display: none;
+}
+
+/* Positioned, so the hidden labels inside its cells are clipped with it on a phone. */
+.cmpx-wrap {
+  position: relative;
+  margin-top: var(--space-8);
+}
+
+/* A comparison on screen: the intro is its title alone, and the scope switch sits tight. */
+main:has(.cmpx) .intro-lede {
+  display: none;
+}
+
+main:has(.cmpx) .intro {
+  padding-block: 12px 8px;
+}
+
+main:has(.cmpx) .intro-title {
+  max-width: none;
+  font-size: var(--text-28);
+  line-height: var(--leading-28);
+}
+
+.cmpx-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.cmpx-tools .switch {
+  padding-bottom: 0;
+}
+
+.cmpx-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-14);
+  font-variant-numeric: tabular-nums;
+}
+
+.cmpx-table thead > tr > * {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-weight: var(--weight-semibold);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .cmpx-table thead > tr > * {
+    top: var(--head-h);
+  }
+}
+
+.cmp-key {
+  margin-right: 6px;
+}
+
+.cmpx .s1 {
+  color: var(--s1);
+}
+
+.cmpx .s2 {
+  color: var(--s2);
+}
+
+.cmpx .s3 {
+  color: var(--s3);
+}
+
+.cmpx .s4 {
+  color: var(--s4);
+}
+
+.cmp-state a {
+  color: var(--ink);
+}
+
+.cmpx-table tbody th {
+  padding: 0 12px 0 0;
+  font-weight: var(--weight-medium);
+  text-align: left;
+}
+
+.cmpx-table tbody tr > * {
+  height: 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cmpx-sub th {
+  padding-top: var(--space-16);
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+
+.cmpx-totals tr:last-child > * {
+  border-bottom-color: var(--line-strong);
+}
+
+.cmp-cell {
+  padding: 0 10px;
+  border-left: 2px solid var(--bg);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* A heat table: each cell's shade is its share of the row's largest value, in six steps. */
+.cmp-cell.h1 {
+  background: color-mix(in oklab, var(--accent) 8%, var(--bg));
+}
+
+.cmp-cell.h2 {
+  background: color-mix(in oklab, var(--accent) 14%, var(--bg));
+}
+
+.cmp-cell.h3 {
+  background: color-mix(in oklab, var(--accent) 20%, var(--bg));
+}
+
+.cmp-cell.h4 {
+  background: color-mix(in oklab, var(--accent) 27%, var(--bg));
+}
+
+.cmp-cell.h5 {
+  background: color-mix(in oklab, var(--accent) 34%, var(--bg));
+}
+
+/* Inter, which has the lighter weight, so the largest in a row stands out in semibold. */
+.cmpx .cmp-cell .fig.fig {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+}
+
+.cmpx .cmp-top .fig.fig {
+  font-weight: var(--weight-semibold);
+}
+
+.cmp-top {
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+.cmp-us {
+  color: var(--ink-2);
+}
+
+/* Views: amounts (default), differences from the first state, a dot plot. */
+.cmp-d,
+.cmp-plot,
+.cmpx[data-view="diff"] .cmp-v,
+.cmpx[data-view="dots"] .cmp-cell {
+  display: none;
+}
+
+.cmpx[data-view="diff"] .cmp-d {
+  display: inline;
+}
+
+.cmpx[data-view="dots"] .cmp-plot {
+  display: table-cell;
+}
+
+.cmp-plot {
+  padding: 0 12px;
+}
+
+.cmp-plot-svg {
+  display: block;
+  overflow: visible;
+}
+
+.cmp-axis {
+  stroke: var(--line);
+}
+
+.cmp-med {
+  stroke: var(--ink-2);
+  stroke-width: 2;
+}
+
+.cmp-mark {
+  fill: currentColor;
+  font-size: 14px;
+}
+
+/* Phones: the matrix scrolls sideways, the category names stay. */
+@media (max-width: 1023px) {
+  .cmpx-wrap {
+    overflow-x: auto;
+  }
+
+  .cmpx-table tbody th,
+  .cmpx-table thead td {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 9rem;
+    max-width: 11rem;
+    background: var(--bg);
+    white-space: normal;
+  }
+}
+
+/* With a comparison shown, the pickers sit in one row above it. */
+.pick.has-result {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: var(--space-16);
+}
+
+.pick.has-result .pick-title,
+.pick.has-result .picker-add {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .pick.has-result .picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-12);
+    max-width: none;
+  }
+
+  .pick.has-result .picker-states {
+    flex: 1 1 32rem;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .cmpx .toggle > button {
+    padding: 0 10px;
+    font-size: var(--text-13);
+  }
 }

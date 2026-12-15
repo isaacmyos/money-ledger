@@ -204,7 +204,7 @@ test.describe("interaction", () => {
   test("the compare picker renders any pick", async ({ page }) => {
     await page.goto("/compare/?s=ca&s=tx&s=ny&scope=state_government");
     await expect(page.locator("h1")).toHaveText("California, Texas and New York compared");
-    await expect(page.locator("#compare-result .cmp-row")).not.toHaveCount(0);
+    await expect(page.locator("#compare-result .cmpx-row")).not.toHaveCount(0);
     await expect(page.locator(".switch [aria-current=page]")).toHaveText("State government");
     // The map gives way to the result; the third picker shows its pick.
     await expect(page.locator("#pick-map")).toBeHidden();
@@ -276,6 +276,6 @@ test.describe("without JavaScript", () => {
     // The compare page's popular pairs are pre-rendered pages.
     await page.goto("/compare/");
     await page.getByRole("link", { name: "Minnesota and Wisconsin" }).click();
-    await expect(page.locator("#compare-result .cmp-row").first()).toBeVisible();
+    await expect(page.locator("#compare-result .cmpx-row").first()).toBeVisible();
   });
 });
