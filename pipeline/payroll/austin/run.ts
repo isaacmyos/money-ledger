@@ -87,7 +87,7 @@ async function main(): Promise<void> {
     const period = yearPeriod(BASIS, y);
     const res = aggregateYear({
       period,
-      // Taken as the fiscal year's last day: config.ts AUS_DATE_NOTE.
+      // The schema needs a day; the year's last stands in and is never shown (config.ts AUS_DATE_NOTE).
       headcountDate: period.periodEnd,
       positions: ausPositions(counts, y),
       earnings: [],
@@ -214,7 +214,12 @@ async function main(): Promise<void> {
       gaps: AUS_GAPS,
       aspepBand: AUS_ASPEP_BAND,
       // No full- or part-time field and no appointment type; the count is one day's roster.
-      fields: { schedule: { kind: "none" }, temporary: false, headcount: { kind: "date" } },
+      // One count a year, on a day the City doesn't publish.
+      fields: {
+        schedule: { kind: "none" },
+        temporary: false,
+        headcount: { kind: "date", stated: false },
+      },
       notes,
     },
     years,

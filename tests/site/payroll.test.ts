@@ -21,6 +21,8 @@ let data: SiteData;
 let pages: Map<string, string>;
 let tx: Map<string, string>;
 let facts: Facts;
+/** Each payroll place's Workforce pages, by place id: [path, html]. */
+const workforce = new Map<string, (readonly [string, string])[]>();
 const file = JSON.parse(
   readFileSync(join(ROOT, "data", "payroll", "27.json"), "utf8"),
 ) as PayrollFile;
@@ -44,7 +46,21 @@ beforeAll(async () => {
   const texas = data.places.find((f) => f.place.id === "48")!;
   tx = new Map(renderPlace(data, texas).map((p) => [p.path, p.html]));
   facts = memoryFacts(askData(data));
-}, 60_000);
+  // Every place with a payroll file, rendered once here for the tests that check them all (the
+  // size budget, the unpublished fields): each place's Workforce tab and its up to 200 pages.
+  // That is most of this file's work and grows with every place added, so it sits in this hook,
+  // with its long timeout, rather than in a test under vitest's 5-second default.
+  for (const id of data.extras?.payroll?.keys() ?? []) {
+    const f = data.places.find((x) => x.place.id === id)!;
+    const base = `${f.place.slug}/workforce`;
+    const all =
+      id === "27" ? [...pages] : renderPlace(data, f).map((x) => [x.path, x.html] as const);
+    workforce.set(
+      id,
+      all.filter(([path]) => path === base || path.startsWith(`${base}/`)),
+    );
+  }
+}, 120_000);
 
 describe("the Workforce tab with a payroll file", () => {
   it("leads with the payroll's key figures and keeps Census as the comparison", () => {
@@ -137,10 +153,7 @@ describe("size budget", () => {
     expect(payroll.size).toBeGreaterThan(0);
     for (const id of payroll.keys()) {
       const f = data.places.find((x) => x.place.id === id)!;
-      const all =
-        id === "27" ? [...pages] : renderPlace(data, f).map((p) => [p.path, p.html] as const);
-      const base = `${f.place.slug}/workforce`;
-      const own = all.filter(([path]) => path === base || path.startsWith(`${base}/`));
+      const own = workforce.get(id)!;
       const bytes = own.reduce((s, [, html]) => s + Buffer.byteLength(html) + 2048, 0);
       expect(own.length, f.place.name).toBeLessThanOrEqual(PAYROLL_BUDGET.files);
       expect(bytes, f.place.name).toBeLessThanOrEqual(PAYROLL_BUDGET.bytes);
@@ -164,9 +177,7 @@ describe("fields a file doesn't publish", () => {
     const seen = new Set<string>();
     for (const [id, p] of payroll) {
       const f = data.places.find((x) => x.place.id === id)!;
-      const all =
-        id === "27" ? [...pages] : renderPlace(data, f).map((x) => [x.path, x.html] as const);
-      const own = all.filter(([path]) => path.startsWith(`${f.place.slug}/workforce`));
+      const own = workforce.get(id)!;
       for (const [path, html] of own) {
         const t = text(html.slice(html.indexOf("<main"), html.indexOf("</main>")));
         // The payroll layer only: Census's section further down has its own words.
@@ -187,6 +198,27 @@ describe("fields a file doesn't publish", () => {
         // "$0" tick and the salary histogram's "$0K" bin are scales, not figures), and nothing
         // about wages or overtime where the file has none. A $0 for a field the file publishes
         // (a title with no overtime) is a measurement and stays.
+        expect(pay, where).not.toMatch(
+          /(?<![\d,.])1 (employees|people|agencies|job titles|positions)\b/,
+        );
+        // A file with no pay at all shows no pay figure, label or stand-in.
+        if (!p.fields.payRates && !p.fields.wages)
+          expect(pay, where).not.toMatch(
+            /Full-time positions|Salaries of \$150,000|Average full-time salary|No pay rate published|what they're paid|wages paid in the year/,
+          );
+        // A count whose day isn't published never prints one.
+        if (p.fields.headcount.kind === "date" && p.fields.headcount.stated === false) {
+          const [yy, mm, dd] = p.years.at(-1)!.headcountDate.split("-").map(Number);
+          const day = new Date(Date.UTC(yy!, mm! - 1, dd!)).toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            timeZone: "UTC",
+          });
+          expect(pay, where).not.toContain(day);
+          expect(pay, where).not.toMatch(/last day|Employees on |on the payroll on/);
+          const labels = [...html.matchAll(/class="pop-label">([^<]*)</g)].map((m) => m[1]);
+          expect(labels.join(" | "), `${where} popover labels`).not.toContain(day);
+        }
         if (!p.fields.wages) expect(pay, where).not.toMatch(/\$0(?![\dK.,])(?!\s+\$)/);
         if (!p.fields.wages)
           expect(pay, where).not.toMatch(
@@ -219,6 +251,12 @@ describe("fields a file doesn't publish", () => {
           const labels = [...html.matchAll(/class="pop-label">([^<]*)</g)].map((m) => m[1]);
           expect(labels.join(" | "), `${where} popover labels`).not.toMatch(day);
         }
+        // A card's caption offers bars to tap only when that card draws some.
+        for (const [, cardHtml] of html.matchAll(
+          /<section class="card[^"]*pr-org"([\s\S]*?)<\/section>/g,
+        ))
+          if (cardHtml!.includes("Hover or tap any bar"))
+            expect(cardHtml, where).toMatch(/class="(hist|mix)-bar"/);
         if (p.labels.job.one !== "job title") expect(pay, where).not.toMatch(/job title/i);
         if (p.labels.division.one !== "division") expect(pay, where).not.toMatch(/\bdivisions?\b/i);
       }
@@ -231,9 +269,28 @@ describe("fields a file doesn't publish", () => {
         p.fields.schedule.kind === "none",
         !p.fields.temporary,
       ].some(Boolean);
+      // The sentence names exactly the absent fields: a file with rates but no schedule
+      // (Louisville) is never said to publish no pay rates.
+      if (p.fields.ratesWithoutSchedule === true) {
+        expect(tab, p.name).toMatch(
+          /publishes pay rates but no (.*, )?(no )?full- or part-time field/,
+        );
+        expect(tab, p.name).not.toMatch(/no pay rates|No pay rate published/);
+      }
+      if (p.fields.payRates) expect(tab, p.name).not.toMatch(/no pay rates/);
+      if (p.fields.hireDates) expect(tab, p.name).not.toMatch(/no hire dates/);
+      if (p.fields.temporary) expect(tab, p.name).not.toMatch(/no appointment type/);
+      if (p.fields.wages) expect(tab, p.name).not.toMatch(/no wages paid/);
+      // (A stand-in schedule is said to stand in for a field the file doesn't have.)
+      if (p.fields.schedule.kind === "published")
+        expect(tab, p.name).not.toMatch(/no full- or part-time field/);
+      if (p.fields.headcount.kind === "date" && p.fields.headcount.stated === false)
+        expect(tab, p.name).toMatch(
+          /counted once a year; the (City|State) doesn't publish the date/,
+        );
       if (missing)
         expect(tab, p.name).toMatch(
-          /payroll file publishes (no |salaries but no |gross pay only, with no )/,
+          /payroll file publishes (no |salaries but no |pay rates but no |gross pay only, with no )/,
         );
       seen.add(p.name);
     }

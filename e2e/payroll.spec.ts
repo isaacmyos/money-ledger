@@ -33,6 +33,11 @@ const PAGES = {
   // Whole-year headcounts with wages paid.
   "boston, whole-year headcount": "/ma/boston/workforce/",
   "nashville, whole-year headcount": "/tn/nashville/workforce/",
+  "phoenix, gross pay only": "/az/phoenix/workforce/",
+  "las vegas": "/nv/las-vegas/workforce/",
+  "louisville, rates without a schedule": "/ky/louisville/workforce/",
+  "missouri, gross pay only": "/mo/workforce/",
+  "austin, no pay and no count date": "/tx/austin/workforce/",
 } as const;
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

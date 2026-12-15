@@ -24,9 +24,13 @@ import { uniqueIds, type YearResult } from "./aggregate.ts";
 import type { YearBasis } from "./types.ts";
 
 /** The suppression rule in words, naming the file's own levels ("Job categories, divisions..."). */
-export function suppressionNote(labels: PayrollFile["labels"] = DEFAULT_LABELS): string {
+export function suppressionNote(
+  labels: PayrollFile["labels"] = DEFAULT_LABELS,
+  /** Whether the file has a division level at all; the note names only levels it has. */
+  divisions = true,
+): string {
   const jobs = labels.job.many.charAt(0).toUpperCase() + labels.job.many.slice(1);
-  return `${jobs}, ${labels.division.many} and agencies with fewer than ${MIN_GROUP} people are never listed by name: they are counted together as "Other". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people.`;
+  return `${divisions ? `${jobs}, ${labels.division.many} and` : `${jobs} and`} agencies with fewer than ${MIN_GROUP} people are never listed by name: they are counted together as "Other". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people.`;
 }
 export const SUPPRESSION_NOTE = suppressionNote();
 
@@ -51,6 +55,8 @@ export interface PlaceMeta {
     temporary?: boolean;
     /** Default "date": the people holding a position on the headcount date. */
     headcount?: PayrollFields["headcount"];
+    /** The file publishes pay rates, but no full- or part-time field to read salaries by. */
+    ratesWithoutSchedule?: true;
   };
   /** The job and division levels' names, when they aren't job titles and divisions. */
   labels?: Partial<PayrollFile["labels"]>;
@@ -137,6 +143,7 @@ export function assemblePayroll(
     // alone puts everything in one kind.
     payTypes: years.some((y) => y.wages.overtime !== 0 || y.wages.other !== 0),
     headcount: meta.fields?.headcount ?? { kind: "date" },
+    ...(meta.fields?.ratesWithoutSchedule === true ? { ratesWithoutSchedule: true as const } : {}),
   };
   const file: PayrollFile = {
     schemaVersion: PAYROLL_SCHEMA_VERSION,
@@ -149,7 +156,13 @@ export function assemblePayroll(
     definitions: meta.definitions,
     coverage: meta.coverage,
     gaps: meta.gaps,
-    suppression: { minimum: MIN_GROUP, note: suppressionNote(labels) },
+    suppression: {
+      minimum: MIN_GROUP,
+      note: suppressionNote(
+        labels,
+        d.agencies.some((a) => a.divisions !== null),
+      ),
+    },
     fields,
     labels,
     aspepBand: meta.aspepBand,

@@ -27,7 +27,9 @@
 //   January 2015), and 10 every year since, through elections that replaced members; one Mayor and
 //   at most one City Manager, Police, Fire and EMS Chief a year, and none at all in a few years
 //   (City Manager fiscal 2017, Fire Chief fiscal 2018, EMS Chief fiscal 2021), as when a post is
-//   vacant on the day counted. We take it as the fiscal year's last day, September 30 (`AUS_DATE_NOTE`);
+//   vacant on the day counted. The day isn't published, so the file declares it unstated
+//   (`fields.headcount.stated: false`, `AUS_DATE_NOTE`); the year's last day is kept only as the
+//   schema's internal headcount date and is never shown;
 //   fiscal 2025's is June 14, 2025, as the description says, so fiscal 2025 is held back.
 //
 // robots.txt (data.austintexas.gov, December 15, 2026): one "*" group (Crawl-delay 1) disallowing
@@ -101,7 +103,7 @@ export const AUS_UTILITIES = {
 
 /** The day each year's count is taken as, and why, in words (run.ts notes and definitions). */
 export const AUS_DATE_NOTE =
-  "The City doesn't say on which day each fiscal year's count is taken. The counts behave like one day's roster late in the year rather than everyone employed during it: the file has exactly 6 Councilmembers in fiscal 2010 to 2014 and 10 from fiscal 2015 (the ten-district council took office in January 2015), 10 every year since through elections that replaced members, one Mayor a year, and in a few years no City Manager (fiscal 2017), Fire Chief (fiscal 2018) or EMS Chief (fiscal 2021) at all, as when a post is vacant on the day counted. The site takes each count as of the fiscal year's last day, September 30.";
+  "The City doesn't say on which day each fiscal year's count is taken. The counts behave like one day's roster late in the year rather than everyone employed during it: the file has exactly 6 Councilmembers in fiscal 2010 to 2014 and 10 from fiscal 2015 (the ten-district council took office in January 2015), 10 every year since through elections that replaced members, one Mayor a year, and in a few years no City Manager (fiscal 2017), Fire Chief (fiscal 2018) or EMS Chief (fiscal 2021) at all, as when a post is vacant on the day counted. The site says only that it is one count a year and doesn't give a day.";
 
 export const AUS_COVERAGE = {
   includes: [

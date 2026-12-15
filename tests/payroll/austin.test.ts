@@ -47,7 +47,7 @@ describe("Austin workforce file", () => {
   const raw = readFileSync(PATH, "utf8");
   const file: PayrollFile = validatePayrollFile(JSON.parse(raw), "data/payroll/4805000.json");
 
-  it("covers fiscal 2010 to 2024, October to September, counted on September 30", () => {
+  it("covers fiscal 2010 to 2024, October to September, its count day unstated", () => {
     expect(file.years.map((y) => y.year)).toEqual(YEARS);
     expect(file.yearBasis).toEqual({ kind: "fiscal", startMonth: 10 });
     expect(file.kind).toBe("city");
@@ -55,6 +55,8 @@ describe("Austin workforce file", () => {
     // The held-back year and the unknown counting day are said in reader text.
     expect(file.notes.join(" ")).toContain("Fiscal 2025 is held back");
     expect(file.definitions.headcount).toContain("doesn't say on which day");
+    // The year-end date is only where the count is filed: no reader text names it.
+    expect(JSON.stringify(file)).not.toMatch(/September 30|last day/);
   });
 
   it("declares every field the counts don't publish", () => {
@@ -65,7 +67,7 @@ describe("Austin workforce file", () => {
       temporary: false,
       wages: false,
       payTypes: false,
-      headcount: { kind: "date" },
+      headcount: { kind: "date", stated: false },
     });
     for (const y of file.years) {
       expect(y.wages).toEqual({ total: 0, regular: 0, overtime: 0, other: 0 });

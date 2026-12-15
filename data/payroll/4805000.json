@@ -14,7 +14,7 @@
     "tenure": [0, 1, 5, 10, 15, 20, 25, 30]
   },
   "definitions": {
-    "headcount": "Employees are the City's own count of its workforce for each fiscal year (October to September), summed from the file's employee counts by department and position title; each employee is counted once, in the department and title the City gives. The City doesn't say on which day each fiscal year's count is taken. The counts behave like one day's roster late in the year rather than everyone employed during it: the file has exactly 6 Councilmembers in fiscal 2010 to 2014 and 10 from fiscal 2015 (the ten-district council took office in January 2015), 10 every year since through elections that replaced members, one Mayor a year, and in a few years no City Manager (fiscal 2017), Fire Chief (fiscal 2018) or EMS Chief (fiscal 2021) at all, as when a post is vacant on the day counted. The site takes each count as of the fiscal year's last day, September 30.",
+    "headcount": "Employees are the City's own count of its workforce for each fiscal year (October to September), summed from the file's employee counts by department and position title; each employee is counted once, in the department and title the City gives. The City doesn't say on which day each fiscal year's count is taken. The counts behave like one day's roster late in the year rather than everyone employed during it: the file has exactly 6 Councilmembers in fiscal 2010 to 2014 and 10 from fiscal 2015 (the ten-district council took office in January 2015), 10 every year since through elections that replaced members, one Mayor a year, and in a few years no City Manager (fiscal 2017), Fire Chief (fiscal 2018) or EMS Chief (fiscal 2021) at all, as when a post is vacant on the day counted. The site says only that it is one count a year and doesn't give a day.",
     "salary": "The file gives no pay rate or salary, so salaries aren't shown. Census's survey, below, gives the City's March payroll.",
     "wages": "The file gives no wages: it counts employees only. Census's survey, below, gives the City's one-month March payroll.",
     "tenure": "The file gives no hire date, so years of service aren't shown."
@@ -46,7 +46,7 @@
   ],
   "suppression": {
     "minimum": 3,
-    "note": "Job titles, divisions and agencies with fewer than 3 people are never listed by name: they are counted together as \"Other\". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people."
+    "note": "Job titles and agencies with fewer than 3 people are never listed by name: they are counted together as \"Other\". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people."
   },
   "fields": {
     "payRates": false,
@@ -55,7 +55,7 @@
     "temporary": false,
     "wages": false,
     "payTypes": false,
-    "headcount": { "kind": "date" }
+    "headcount": { "kind": "date", "stated": false }
   },
   "labels": {
     "job": { "one": "job title", "many": "job titles" },
@@ -29518,7 +29518,7 @@
   ],
   "notes": [
     "The City's file is already a count: Austin Human Resources publishes the number of employees in each fiscal year, department and position title (split further by staffing level, employee class, ethnicity, gender and age group), with no names, pay, pay rates or hire dates. The site asks the City's portal for the counts summed by year, department, title, staffing level and employee class, and leaves ethnicity, gender and age on the portal. So this layer shows how many people the City employs, where and in what jobs; it can't show what they are paid. Census's survey below gives the City's March payroll.",
-    "The City doesn't say on which day each fiscal year's count is taken. The counts behave like one day's roster late in the year rather than everyone employed during it: the file has exactly 6 Councilmembers in fiscal 2010 to 2014 and 10 from fiscal 2015 (the ten-district council took office in January 2015), 10 every year since through elections that replaced members, one Mayor a year, and in a few years no City Manager (fiscal 2017), Fire Chief (fiscal 2018) or EMS Chief (fiscal 2021) at all, as when a post is vacant on the day counted. The site takes each count as of the fiscal year's last day, September 30.",
+    "The City doesn't say on which day each fiscal year's count is taken. The counts behave like one day's roster late in the year rather than everyone employed during it: the file has exactly 6 Councilmembers in fiscal 2010 to 2014 and 10 from fiscal 2015 (the ten-district council took office in January 2015), 10 every year since through elections that replaced members, one Mayor a year, and in a few years no City Manager (fiscal 2017), Fire Chief (fiscal 2018) or EMS Chief (fiscal 2021) at all, as when a post is vacant on the day counted. The site says only that it is one count a year and doesn't give a day.",
     "Fiscal 2025 is held back: the City's description says the data is current as of June 14, 2025, so its count (14,599 employees) is of a day three and a half months before the year's end, not comparable with the other years. The City lists the dataset as historical and not updated.",
     "Census files Austin Energy and Austin Water inside the City government, as the file does. In fiscal 2024 the file has 1,771 employees in Austin Energy against Census's 1,853 in electric power in March 2024 (0.90 to 0.97 times Census's count from 2012 to 2024), and 1,264 in Austin Water against Census's 1,809 in water supply and sewerage; the City's Watershed Protection department (399) may account for some of the rest. Fire (1,401 against Census's 1,415) and Police (2,047 against 2,224) are close too. The largest gap is parks and recreation: Census counts 1,531 full-time and 543 part-time employees in March 2024, against 740 in the Parks and Recreation Department in the file.",
     "Against Census's city government count (17,239 in March 2024), the file's count is 0.80 to 0.91 times as many in 2012 to 2024, and 0.87 to 0.97 times Census's full-time employees alone. Census counts everyone on the City's payroll for one March pay period, part-time and temporary workers included; the file's employee classes (18 of them, such as Standard/Non-Exempt, Police/Non-Exempt, Fire Kelly, EMS42/Non-Exempt, Police Cadet and City Councilmembers) include no temporary class. Fiscal 2010 and 2011 come before Census's figures in this site, so they have no Census comparison.",

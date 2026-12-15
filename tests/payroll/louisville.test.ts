@@ -49,6 +49,8 @@ describe("Louisville payroll", () => {
       wages: true,
       payTypes: true,
       headcount: { kind: "year" },
+      // Every row has a rate, but no full- or part-time field to read salaries by (request 24).
+      ratesWithoutSchedule: true,
     });
     expect(file.notes.join(" ")).toContain("Calendar 2026 isn't shown: the year isn't over.");
   });

@@ -251,6 +251,12 @@ export type PayrollScheduleField = z.infer<typeof scheduleField>;
 const fields = z.strictObject({
   /** Pay rates (made yearly): full-time salaries and their histograms. */
   payRates: z.boolean(),
+  /**
+   * Set when the file does publish pay rates but nothing tells full-time positions apart (no
+   * full- or part-time field: Louisville's), so `payRates` is false yet the pages mustn't say the
+   * file has no rates.
+   */
+  ratesWithoutSchedule: z.literal(true).optional(),
   /** Hire dates: years of service and their histograms. */
   hireDates: z.boolean(),
   schedule: scheduleField,
@@ -271,7 +277,14 @@ const fields = z.strictObject({
    * held one at any time in the year (a file of every position filled during the year).
    */
   headcount: z.discriminatedUnion("kind", [
-    z.strictObject({ kind: z.literal("date") }),
+    z.strictObject({
+      kind: z.literal("date"),
+      /**
+       * false: one day's count, but the publisher doesn't say which day (Austin's yearly count).
+       * The pages then never print `headcountDate`, which the file still needs internally.
+       */
+      stated: z.literal(false).optional(),
+    }),
     z.strictObject({ kind: z.literal("year") }),
   ]),
 });
@@ -381,6 +394,8 @@ export const payrollFileSchema = z
       )
     )
       issue("fields.wages is false, but wages paid are recorded");
+    if (f.fields.ratesWithoutSchedule && (f.fields.payRates || f.fields.schedule.kind !== "none"))
+      issue("fields.ratesWithoutSchedule needs payRates false and no schedule");
     if (
       !f.fields.payTypes &&
       (f.years.some((y) => y.wages.overtime !== 0 || y.wages.other !== 0) ||

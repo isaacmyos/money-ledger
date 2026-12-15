@@ -157,11 +157,19 @@ export function trendPair(data: SiteData, p: TrendPairProps): string {
   // The full story of a month BLS never published lives in the prices receipt, once; under each
   // chart title it is one short clause, so a page of charts doesn't repeat a paragraph.
   const gap = d.gapShort(years);
+  // Years before the price series begins have a figure but no price index: the adjusted view
+  // starts at the first priced year and says so, rather than calling those figures unreported.
+  const priced = (year: number) => d.adjust({ kind: "value", amount: 1 }, year).kind === "value";
+  const firstPriced = p.points.find((pt) => priced(pt.year))?.year ?? last;
+  const shown = p.points.filter((pt) => pt.year >= firstPriced);
+  const before = p.points.some((pt) => pt.year < firstPriced && pt.amount.kind === "value")
+    ? ` Prices begin in ${fiscalYear(firstPriced, p.fy)}, so this view starts there; earlier years are in actual dollars.`
+    : "";
   const adjusted = trendChart({
     id: p.id,
     title: `${p.title}, after inflation`,
-    description: `${lead}Adjusted for inflation, in ${d.label}.${gap === null ? "" : ` ${gap}`}`,
-    points: p.points.map((pt) => ({
+    description: `${lead}Adjusted for inflation, in ${d.label}.${gap === null ? "" : ` ${gap}`}${before}`,
+    points: shown.map((pt) => ({
       year: pt.year,
       amount: rounded(d.adjust(pt.amount, pt.year)),
     })),

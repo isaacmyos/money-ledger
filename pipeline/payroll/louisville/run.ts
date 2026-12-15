@@ -306,7 +306,13 @@ async function main(): Promise<void> {
       // No full- or part-time field and no appointment type (titles such as "Zoo Crew
       // Leader-Seasonal" are titles, not an appointment type). No date anyone joined or left: the
       // headcount is everyone paid regular pay during the year.
-      fields: { schedule: { kind: "none" }, temporary: false, headcount: { kind: "year" } },
+      // Every row has an annual rate, but no full- or part-time field to read salaries by.
+      fields: {
+        schedule: { kind: "none" },
+        temporary: false,
+        headcount: { kind: "year" },
+        ratesWithoutSchedule: true,
+      },
       notes,
     },
     years,
