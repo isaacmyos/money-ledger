@@ -163,7 +163,7 @@ function item(
     meta.length === 0
       ? ""
       : `<p class="tr-item-receipt">${meta.join('<span aria-hidden="true">·</span>')}</p>`;
-  return `<li class="${cx("tr-item", unknown && "tr-item--unknown")}"${dated ? ` data-checked="${esc(e.checked)}"` : ""}>
+  return `<li class="${cx("tr-item", unknown && "tr-item--unknown")}" id="c${e.criterion}"${dated ? ` data-checked="${esc(e.checked)}"` : ""}>
 <div class="tr-item-head"><h3 class="tr-item-title">${esc(c.name)}</h3><p class="tr-item-value"><strong class="tr-badge tr-badge--${tone(e)}">${esc(valueWords(e, audit))}</strong>${pointsHtml}</p></div>
 ${more}<p class="${cx("tr-item-note", long && "tr-item-note--long")}">${noteHtml(e.note)}</p>${own}${stale}${partial}${stamp}
 ${foot}

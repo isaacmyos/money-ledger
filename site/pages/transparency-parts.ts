@@ -8,12 +8,13 @@ import { esc, num } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import { states, type SiteData } from "./data.ts";
 import { EVIDENCE_FIRST, ofWords } from "./transparency-words.ts";
+import { explorerCss } from "./transparency-explorer.ts";
 
 export const TRANSPARENCY_CSS_PATH = "/transparency.css";
 
 /** The pages' own rules, appended to the design system's stylesheet by the build. */
 export const transparencyStyles = (): string =>
-  readFileSync(new URL("./transparency.css", import.meta.url), "utf8");
+  `${readFileSync(new URL("./transparency.css", import.meta.url), "utf8")}\n${explorerCss()}`;
 
 const MINI_W = 56;
 const MINI_H = 6;

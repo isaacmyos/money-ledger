@@ -106,6 +106,20 @@ test.describe("transparency numbers equal the data files", () => {
     );
   });
 
+  test("the criterion picker recolors the map and names each state's answer", async ({ page }) => {
+    await page.goto("/transparency/");
+    await expect(page.locator(".trx-sum-2")).toBeVisible();
+    await page.locator("#trx-pick").selectOption("3");
+    await expect(page.locator(".trx-sum-3")).toBeVisible();
+    await expect(page.locator(".trx-sum-2")).toBeHidden();
+    const label = await page
+      .locator('#transparency-map a.map-state[href="/wa/transparency/"]')
+      .getAttribute("aria-label");
+    expect(label).toMatch(
+      /^WA, Washington: (Current to the day|\d+ days? behind|Couldn't confirm)$/,
+    );
+  });
+
   test("a state page links to its transparency page", async ({ page }) => {
     await page.goto("/wa/");
     await page.getByRole("link", { name: /What Washington publishes/ }).click();

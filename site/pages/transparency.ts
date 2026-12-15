@@ -33,8 +33,9 @@ import {
   statesByFips,
   TRANSPARENCY_CSS_PATH,
 } from "./transparency-parts.ts";
+import { explorer, matrix } from "./transparency-explorer.ts";
 import { renderTransparencyState } from "./transparency-state.ts";
-import { bandLabel, NOT_CHECKED, ofWords, ordinal, scoreText } from "./transparency-words.ts";
+import { bandLabel, NOT_CHECKED, ordinal, scoreText } from "./transparency-words.ts";
 
 /** Plain code-unit order, so the list never depends on the machine's locale. */
 const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -91,49 +92,6 @@ function scoreMap(data: SiteData, t: TransparencyData): string {
   });
 }
 
-/** Groups for the evidence map: how many of the 16 criteria we could check. */
-const COVERAGE_GROUPS = [
-  `Fewer than ${MIN_KNOWN} of 16`,
-  `${MIN_KNOWN} or ${MIN_KNOWN + 1} of 16`,
-  "All 16",
-];
-const coverageGroup = (known: number): number =>
-  known >= CRITERIA.length ? 2 : known >= MIN_KNOWN ? 1 : 0;
-
-/**
- * While scores aren't published, the map shows how far our checking has got, which is about our
- * work, not the state's. It says so, and its list sorts by "most checked", never "highest".
- */
-function coverageMap(data: SiteData, t: TransparencyData): string {
-  const byFips = statesByFips(data);
-  const values: Record<string, MapValue> = {};
-  for (const s of US_MAP_PLACES) {
-    const p = t.scores.places.find((x) => x.fips === s.fips);
-    const file = byFips.get(s.fips);
-    const href = file === undefined ? "/transparency/" : `/${statePath(file)}/`;
-    values[s.fips] =
-      p === undefined || p.known === 0
-        ? { bucket: null, label: NOT_CHECKED, href }
-        : {
-            bucket: coverageGroup(p.known),
-            label: `${ofWords(p.known, CRITERIA.length)} criteria checked`,
-            href,
-            sortValue: p.known,
-          };
-  }
-  return usMap({
-    id: "transparency-map",
-    title: "Criteria we could check, by state",
-    description:
-      "How many of the 16 criteria we could confirm from official pages so far. This shows how far our checking has got, not how much a state publishes. Tap a state for its evidence.",
-    values,
-    legend: { title: "Criteria we could check", buckets: COVERAGE_GROUPS, noData: NOT_CHECKED },
-    valueLabel: "Criteria checked",
-    sortLabel: "Most checked first",
-    level: 2,
-  });
-}
-
 /** Three lines on what is checked and how, beside the map rather than 8,000 px below (review I4). */
 function summary(t: TransparencyData): string {
   const lines = t.publishScores
@@ -184,38 +142,6 @@ function rankedList(data: SiteData, t: TransparencyData): string {
 <p class="tr-scroll-hint" aria-hidden="true">Scroll the table sideways for each category →</p><div class="tr-table-wrap" tabindex="0" role="region" aria-label="States ranked by transparency score"><table class="tr-table">
 <caption class="sr">States ranked by transparency score, with the share of points in each category</caption>
 <thead><tr><th scope="col">Rank</th><th scope="col">State</th><th scope="col">Score</th>${heads}<th scope="col">Evidence</th></tr></thead>
-<tbody>
-${rows}
-</tbody></table></div>`,
-  });
-}
-
-/** Every state by name with how much we could check in each group, until scores are published. */
-function evidenceList(data: SiteData, t: TransparencyData): string {
-  const byFips = statesByFips(data);
-  const rows = t.scores.places
-    .flatMap((p) => {
-      const file = byFips.get(p.fips);
-      return file === undefined ? [] : [{ p, file }];
-    })
-    .sort((a, b) => cmp(a.file.place.name, b.file.place.name))
-    .map(({ p, file }) => {
-      const groups = CATEGORIES.map((c) => {
-        const known = p.categories.find((x) => x.id === c.id)?.known ?? 0;
-        return `<td>${ofWords(known, c.criteria.length)}</td>`;
-      }).join("");
-      return `<tr><th scope="row"><a href="/${esc(statePath(file))}/">${esc(file.place.name)}</a></th><td class="tr-coverage">${ofWords(p.known, CRITERIA.length)}</td>${groups}</tr>`;
-    })
-    .join("\n");
-  const heads = CATEGORIES.map((c) => `<th scope="col">${esc(c.name)}</th>`).join("");
-  return section({
-    id: "evidence",
-    title: "Every state's evidence",
-    intro:
-      "In name order. Each state's page has every criterion with what we found, a note, a link to the official page and the date we checked. The columns count the criteria we could check.",
-    body: `<p class="tr-scroll-hint" aria-hidden="true">Scroll the table sideways for each group →</p><div class="tr-table-wrap" tabindex="0" role="region" aria-label="Criteria checked for each state"><table class="tr-table">
-<caption class="sr">Each state and DC in name order, with how many criteria we could check, overall and in each group</caption>
-<thead><tr><th scope="col">State</th><th scope="col">Checked</th>${heads}</tr></thead>
 <tbody>
 ${rows}
 </tbody></table></div>`,
@@ -359,19 +285,47 @@ ${last === "" ? "" : `<p>${last}</p>`}
   });
 }
 
+/**
+ * While scores aren't published, the page is the evidence: one sentence and the draft line, the
+ * criterion picker over the map, every answer in a matrix, the cities' audits, and the method
+ * and what we couldn't check folded into one place. How far our checking has got is a footnote.
+ */
+function evidenceIndex(data: SiteData, t: TransparencyData): string {
+  const known = t.scores.places.map((p) => p.known);
+  const average = known.reduce((a, b) => a + b, 0) / Math.max(1, known.length);
+  const avg = Number.isInteger(average) ? String(average) : average.toFixed(1);
+  return `${pageIntro({
+    context: "Transparency",
+    title: "What each state publishes about its money",
+    lede: "Sixteen things every state can publish about its spending, budgets, audits and debt, each linked to the page that shows it.",
+  })}
+${evidenceFirst()}
+${explorer(data, t)}
+${matrix(data, t)}
+<p class="trx-foot">On average we could check ${avg} of the 16 criteria per state. <a href="#gaps">What we couldn't check</a></p>
+${citiesTable(data, t)}
+<details class="trx-more" id="method"><summary>How we check, and what we couldn't</summary>
+<p>We record what each state publishes about its money, never how much it spends or whether its choices are good. Where we couldn't confirm a value from an official page, we say so rather than guess. Some values for criteria 13 to 16 come from the Volcker Alliance's assessment of fiscal 2019.</p>
+${howScoringWillWork()}
+${couldntCheck(data, t)}
+</details>
+${correctionsNote()}`;
+}
+
 function renderIndex(data: SiteData, t: TransparencyData): string {
   const lede = t.publishScores
     ? "We check 16 things every state government and DC can publish about its spending, budgets, audits and debt, and score what each publishes, never how much it spends."
     : "We check 16 things every state government and DC can publish about its spending, budgets, audits and debt, and link each to the official page that shows it.";
-  const body = `${pageIntro({ context: "Transparency", title: "What each state publishes about its money", lede })}
-${t.publishScores ? "" : evidenceFirst()}
+  const body = t.publishScores
+    ? `${pageIntro({ context: "Transparency", title: "What each state publishes about its money", lede })}
 ${summary(t)}
-${t.publishScores ? scoreMap(data, t) : coverageMap(data, t)}
-${t.publishScores ? rankedList(data, t) : evidenceList(data, t)}
+${scoreMap(data, t)}
+${rankedList(data, t)}
 ${citiesTable(data, t)}
-${t.publishScores ? howWeScore() : howScoringWillWork()}
+${howWeScore()}
 ${couldntCheck(data, t)}
-${correctionsNote()}`;
+${correctionsNote()}`
+    : evidenceIndex(data, t);
   return page({
     title: "Transparency",
     description: t.publishScores

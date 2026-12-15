@@ -410,7 +410,7 @@ function initFilter(input: HTMLInputElement): void {
     .filter((l): l is HTMLElement => l !== null);
   const list = lists[0];
   if (list === undefined) return;
-  const rows = lists.flatMap((l) => [...l.querySelectorAll<HTMLElement>("li")]);
+  const rows = lists.flatMap((l) => [...l.querySelectorAll<HTMLElement>("li, tr")]);
   const empty = document.getElementById(`${list.id}-empty`);
   const status = document.getElementById(`${list.id}-status`);
   const visible = () => rows.filter((row) => !row.hidden);
@@ -430,10 +430,8 @@ function initFilter(input: HTMLInputElement): void {
     const words = input.value.trim().toLowerCase();
     const exact = rows.find(
       (row) =>
-        row
-          .querySelector(".link-label, .kid-name, .rank-name")
-          ?.textContent?.trim()
-          .toLowerCase() === words,
+        row.querySelector(".link-label, .rank-name, th")?.textContent?.trim().toLowerCase() ===
+        words,
     );
     const row = exact ?? (rows.length === 1 ? rows[0] : undefined);
     return row?.querySelector("a") ?? null;
@@ -609,14 +607,41 @@ function oldAnchor(): void {
 // A link to a folded section (a Sources year, #fy2021) opens it.
 function openTarget(): void {
   const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
-  if (target instanceof HTMLDetailsElement && !target.open) {
-    target.open = true;
+  const fold = target?.closest("details");
+  if (target && fold && !fold.open) {
+    fold.open = true;
     target.scrollIntoView();
   }
 }
 
+// The transparency picker colors the map by stylesheet; here each state's name, read by the
+// tooltip and screen readers, takes its answer to the picked criterion from the matrix.
+function initPicker(select: HTMLSelectElement): void {
+  const states = [...document.querySelectorAll(".trx .map-state")];
+  const apply = () => {
+    const head = document.querySelector(`.trx-table th[data-c="${select.value}"]`);
+    const col = head === null ? -1 : [...(head.parentElement?.children ?? [])].indexOf(head);
+    const words = new Map<string, string>();
+    for (const row of document.querySelectorAll<HTMLTableRowElement>(".trx-table tbody tr")) {
+      const cell = row.cells[col];
+      words.set(
+        row.cells[0]?.textContent ?? "",
+        (cell?.querySelector(".sr") ?? cell)?.textContent ?? "",
+      );
+    }
+    for (const a of states) {
+      const who = (a.getAttribute("aria-label") ?? "").split(": ")[0] ?? "";
+      a.setAttribute("aria-label", `${who}: ${words.get(who.split(", ")[1] ?? "") ?? ""}`);
+    }
+  };
+  select.addEventListener("change", apply);
+  apply();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   oldAnchor();
+  const pick = document.getElementById("trx-pick");
+  if (pick instanceof HTMLSelectElement) initPicker(pick);
   openTarget();
   addEventListener("hashchange", openTarget);
   for (const form of document.querySelectorAll<HTMLFormElement>("form.calc")) initCalc(form);

@@ -463,3 +463,411 @@
 .tr-criteria {
   padding-left: 1.75rem;
 }
+
+/* ---------- The index: a criterion picker over the map, and the matrix of every answer ---------- */
+
+.trx {
+  --trx-yes: var(--accent);
+  --trx-yes-ink: var(--accent-ink);
+  --trx-no: color-mix(in oklab, var(--attention) 45%, var(--bg));
+  --trx-no-ink: var(--ink);
+  display: grid;
+  grid-template-areas: "pick" "map" "side";
+  gap: var(--space-16);
+  margin-bottom: var(--space-16);
+}
+
+/* Phones: the picker, then the map, then the count. Wide screens: the map beside them. */
+@media (min-width: 1024px) {
+  .trx {
+    grid-template-areas: "map pick" "map side";
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    gap: 12px var(--space-32);
+  }
+}
+
+.trx-main {
+  grid-area: map;
+}
+
+.trx-pickbox {
+  grid-area: pick;
+  display: grid;
+  gap: 6px;
+}
+
+.trx-side {
+  grid-area: side;
+}
+
+.trx-main,
+.trx-side {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.trx-pick-label {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+
+.trx-pick {
+  width: 100%;
+  max-width: 34rem;
+  height: var(--tap);
+  padding: 0 36px 0 var(--space-12);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-12);
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 55%,
+    calc(100% - 15px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-16);
+  font-weight: var(--weight-medium);
+}
+
+/* Every state takes its answer's fill from the rules generated per criterion; until then, and
+   for "couldn't confirm", the map's grey hatch. */
+.trx .map-shape,
+.trx .map-chip {
+  fill: var(--trx-fill, url(#transparency-map-nodata));
+}
+
+.trx .map-label {
+  fill: var(--trx-ink, var(--ink));
+}
+
+.trx-stripe-bg {
+  fill: var(--trx-no);
+}
+
+.trx-stripe {
+  fill: var(--accent);
+}
+
+.trx .map-svg {
+  max-height: max(16rem, calc(100vh - 17rem));
+}
+
+.trx-note {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.trx-sum {
+  display: none;
+}
+
+.trx-sum-name {
+  font-family: var(--font-display);
+  font-size: var(--text-20);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.25;
+}
+
+.trx-sum-line {
+  margin-top: 6px;
+  font-size: var(--text-16);
+}
+
+.trx-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.trx-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trx-sw {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+/* The key's swatches and the matrix's cells share the map's colors. */
+.trx-y {
+  --c: var(--accent);
+  --i: var(--accent-ink);
+}
+
+.trx-n {
+  --c: color-mix(in oklab, var(--attention) 45%, var(--bg));
+  --i: var(--ink);
+}
+
+.trx-p {
+  --c: repeating-linear-gradient(
+    45deg,
+    var(--accent) 0 3px,
+    color-mix(in oklab, var(--attention) 45%, var(--bg)) 3px 6px
+  );
+  --i: var(--ink);
+}
+
+.trx-u {
+  --c: repeating-linear-gradient(45deg, var(--chip) 0 3px, var(--line-strong) 3px 4px);
+  --i: var(--ink-2);
+}
+
+.trx-f1 {
+  --c: var(--map-2);
+  --i: var(--map-ink-2);
+}
+
+.trx-f2 {
+  --c: var(--map-3);
+  --i: var(--map-ink-3);
+}
+
+.trx-f3 {
+  --c: var(--map-4);
+  --i: var(--map-ink-4);
+}
+
+.trx-f4 {
+  --c: var(--map-5);
+  --i: var(--map-ink-5);
+}
+
+.trx-sw {
+  background: var(--c);
+}
+
+/* The matrix's cells are quiet tints with a mark; the map carries the strong colors. */
+.trx-table td.trx-y {
+  background: var(--accent-wash);
+  color: var(--accent-text);
+}
+
+.trx-table td.trx-n {
+  background: var(--attention-wash);
+  color: var(--attention);
+}
+
+.trx-table td.trx-p {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--accent-wash) 0 4px,
+    var(--attention-wash) 4px 8px
+  );
+  color: var(--ink);
+}
+
+.trx-table td.trx-u {
+  background: var(--chip);
+  color: var(--ink-2);
+}
+
+.trx-table td[class^="trx-f"] {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* The map's title is the picker's job here; it stays for screen readers. */
+.trx .map-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.trx-bar rect.trx-y {
+  fill: var(--accent);
+}
+
+.trx-bar rect.trx-n {
+  fill: color-mix(in oklab, var(--attention) 45%, var(--bg));
+}
+
+.trx-bar rect.trx-p {
+  fill: url(#trx-stripes);
+}
+
+.trx-bar rect.trx-u {
+  fill: var(--line-strong);
+}
+
+.trx-cats {
+  margin-top: var(--space-16);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--line);
+}
+
+.trx-side-title {
+  font-size: var(--text-15);
+  letter-spacing: 0;
+}
+
+.trx-side-sub {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.trx-cats ul {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trx-cats li {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 12px;
+  font-size: var(--text-13);
+}
+
+.trx-bar {
+  display: block;
+  border-radius: 4px;
+}
+
+.trx-cat-words {
+  grid-column: 2;
+  color: var(--ink-2);
+  font-size: var(--text-12);
+}
+
+/* The matrix: its own scroll box, with the states and the column heads kept in view. */
+.trx-matrix .trx-find {
+  max-width: 22rem;
+  margin: 0;
+}
+
+.trx-wrap {
+  max-height: 75vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+}
+
+.trx-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.trx-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-13);
+}
+
+.trx-table thead th,
+.trx-table thead td {
+  position: sticky;
+  z-index: 2;
+  background: var(--bg);
+}
+
+.trx-table thead tr:first-child > * {
+  top: 0;
+  height: 30px;
+  padding: 6px 8px 0;
+  color: var(--ink-2);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.trx-table thead tr:nth-child(2) > * {
+  top: 30px;
+  padding: 4px 4px 6px;
+  border-bottom: 1px solid var(--line-strong);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.trx-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 9rem;
+  padding: 0 10px;
+  background: var(--bg);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.trx-table thead tr:nth-child(2) > :first-child,
+.trx-table thead tr:first-child > :first-child {
+  left: 0;
+  z-index: 3;
+}
+
+.trx-table td {
+  min-width: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--bg);
+  text-align: center;
+}
+
+.trx-table td a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 4px;
+  color: inherit;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.trx-table td a:hover {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.trx-table tbody tr[hidden] {
+  display: none;
+}
+
+.trx-foot {
+  margin-top: var(--space-12);
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.trx-more {
+  margin-top: var(--space-32);
+  border-top: 1px solid var(--line);
+}
+
+.trx-more > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding-block: var(--space-12);
+  font-family: var(--font-display);
+  font-size: var(--text-20);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}

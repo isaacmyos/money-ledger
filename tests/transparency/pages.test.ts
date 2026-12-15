@@ -73,6 +73,17 @@ describe("/transparency/, either way", () => {
 
     it(`says how it works right under the intro, linking to the method and the gaps (publish: ${publish})`, () => {
       const html = render(publish).pages.get("transparency") ?? "";
+      if (!publish) {
+        // The evidence page leads with the picker and the map; the method and the gaps are one
+        // fold below, with the Volcker Alliance's year, and a footnote links to the gaps.
+        const fold = html.slice(html.indexOf('<details class="trx-more"'));
+        expect(html.indexOf('id="trx-pick"')).toBeGreaterThan(html.indexOf('class="intro-lede"'));
+        expect(fold).toContain('id="how"');
+        expect(fold).toContain('id="gaps"');
+        expect(text(fold)).toMatch(/fiscal 2019/);
+        expect(html).toMatch(/class="trx-foot">[^<]*<a href="#gaps">/);
+        return;
+      }
       const summary = html.indexOf('class="tr-summary"');
       expect(summary).toBeGreaterThan(html.indexOf('class="intro-lede"'));
       expect(summary).toBeLessThan(html.indexOf('id="transparency-map"'));
@@ -182,16 +193,21 @@ describe("with scores unpublished (review B1)", () => {
     expect(body.match(/<tr><th scope="row"><a href="\/[a-z]{2}\/transparency\/">/g)).toHaveLength(
       51,
     );
-    const names = [...body.matchAll(/\/">([^<]+)<\/a>/g)].map((m) => m[1] ?? "");
+    const names = [...body.matchAll(/<th scope="row"><a href="[^"]+">([^<]+)<\/a>/g)].map(
+      (m) => m[1] ?? "",
+    );
     expect(names).toEqual([...names].sort());
-    expect(text(body)).toMatch(/Washington 16 of 16/);
+    // Every state's 16 answers, each linked to its row on the state's page.
+    expect(body).toContain('href="/wa/transparency/#c16"');
+    expect(body.match(/<td class="trx-[a-z0-9]+"><a href=/g)).toHaveLength(51 * 16);
   });
 
-  it("colors the map by how much we checked, and says that isn't a grade", () => {
+  it("colors the map by each state's answer to one criterion, counting answers, never a state's total", () => {
     const html = pages().get("transparency") ?? "";
-    const map = html.slice(html.indexOf('id="transparency-map"'));
-    expect(text(map)).toMatch(/Criteria we could check/);
-    expect(text(map)).toMatch(/not how much a state publishes/);
+    // Every state carries its answer to every criterion as a class the stylesheet colors.
+    expect(html).toMatch(/class="map-state c1[ypnu] c2[ypnu] c3(f\d|u) /);
+    expect(text(html)).toMatch(/\d+ states yes, \d+ partly, \d+ no/);
+    expect(html.match(/<option value="\d+"/g)).toHaveLength(16);
   });
 
   it("keeps the criteria and the method", () => {
@@ -232,7 +248,7 @@ describe("state evidence pages", () => {
         // Each dated row carries its check date; the page head says the date most share, and a
         // row prints its own only when it differs.
         const dated = (
-          html.match(/<li class="tr-item[^"]*" data-checked="\d{4}-\d{2}-\d{2}"/g) ?? []
+          html.match(/<li class="tr-item[^"]*" id="c\d+" data-checked="\d{4}-\d{2}-\d{2}"/g) ?? []
         ).length;
         expect(html, path).toMatch(/Every answer checked <time datetime="\d{4}-\d{2}-\d{2}">/);
         const volcker = (html.match(/From the Volcker Alliance's 2021 report/g) ?? []).length;
