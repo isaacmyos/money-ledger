@@ -1,0 +1,61 @@
+{
+  "worker": "payroll-chicago",
+  "entries": [
+    {
+      "url": "https://data.cityofchicago.org/resource/dawh-m56b.csv?%24query=SELECT%20employee_dataset_id%2C%20department_code%2C%20title_code%2C%20pay_element%2C%20sum%28amount%29%20AS%20paid%2C%20sum%28case%28payroll_period%20%3D%2024%2C%20amount%2C%20true%2C%200%29%29%20AS%20paid_last_period%20WHERE%20payroll_year%20%3D%202023%20GROUP%20BY%20employee_dataset_id%2C%20department_code%2C%20title_code%2C%20pay_element%20ORDER%20BY%20employee_dataset_id%2C%20department_code%2C%20title_code%2C%20pay_element%20LIMIT%205000000",
+      "label": "Employee Payroll Data (FMPS Payroll Costing), payroll year 2023, pay by employee dataset ID, department, title and pay element, without names (SoQL)",
+      "path": "data/raw/payroll/chicago/py2023.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "3a517420f6bb028506719bb07b2bcea5f23659521678f08ced6c5d9596dfd993",
+      "bytes": 12641652
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/dawh-m56b.csv?%24query=SELECT%20employee_dataset_id%2C%20department_code%2C%20title_code%2C%20pay_element%2C%20sum%28amount%29%20AS%20paid%2C%20sum%28case%28payroll_period%20%3D%2024%2C%20amount%2C%20true%2C%200%29%29%20AS%20paid_last_period%20WHERE%20payroll_year%20%3D%202024%20GROUP%20BY%20employee_dataset_id%2C%20department_code%2C%20title_code%2C%20pay_element%20ORDER%20BY%20employee_dataset_id%2C%20department_code%2C%20title_code%2C%20pay_element%20LIMIT%205000000",
+      "label": "Employee Payroll Data (FMPS Payroll Costing), payroll year 2024, pay by employee dataset ID, department, title and pay element, without names (SoQL)",
+      "path": "data/raw/payroll/chicago/py2024.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "199f615a9f46337c16fd7d309caa84617cd0b0517753581c0ba64cd1886eb306",
+      "bytes": 14533503
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/dawh-m56b.csv?%24query=SELECT%20employee_dataset_id%2C%20department_code%2C%20title_code%2C%20pay_element%2C%20sum%28amount%29%20AS%20paid%2C%20sum%28case%28payroll_period%20%3D%2024%2C%20amount%2C%20true%2C%200%29%29%20AS%20paid_last_period%20WHERE%20payroll_year%20%3D%202025%20GROUP%20BY%20employee_dataset_id%2C%20department_code%2C%20title_code%2C%20pay_element%20ORDER%20BY%20employee_dataset_id%2C%20department_code%2C%20title_code%2C%20pay_element%20LIMIT%205000000",
+      "label": "Employee Payroll Data (FMPS Payroll Costing), payroll year 2025, pay by employee dataset ID, department, title and pay element, without names (SoQL)",
+      "path": "data/raw/payroll/chicago/py2025.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "3c98bb6a1a1243f9a79b5525e3c6ceb8e46aa505473df009a44f1995327737ed",
+      "bytes": 13823774
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/dawh-m56b.json?%24query=SELECT%20department_code%2C%20department%2C%20max%28payroll_year%29%20AS%20last_year%2C%20count%28*%29%20AS%20rows%20WHERE%20payroll_year%20BETWEEN%202023%20AND%202025%20GROUP%20BY%20department_code%2C%20department%20ORDER%20BY%20department_code%2C%20department%20LIMIT%205000",
+      "label": "Employee Payroll Data (FMPS Payroll Costing), department codes and names (SoQL)",
+      "path": "data/raw/payroll/chicago/departments.json",
+      "retrieved": "2026-12-15",
+      "sha256": "95299955d1ea30e6d00f9e66801f04a3c826f629d31fa01618470cd1a83bdd40",
+      "bytes": 4495
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/dawh-m56b.json?%24query=SELECT%20payroll_year%2C%20pay_element%2C%20count%28*%29%20AS%20rows%2C%20count%28distinct%20employee_dataset_id%29%20AS%20people%2C%20sum%28amount%29%20AS%20paid%2C%20max%28payroll_period%29%20AS%20last_period%20WHERE%20payroll_year%20BETWEEN%202023%20AND%202025%20GROUP%20BY%20payroll_year%2C%20pay_element%20ORDER%20BY%20payroll_year%2C%20pay_element%20LIMIT%205000",
+      "label": "Employee Payroll Data (FMPS Payroll Costing), rows, people and amount by payroll year and pay element (SoQL)",
+      "path": "data/raw/payroll/chicago/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "344dca278489d4e3c50a423a01693aab813a19ebe875be4d12e77c806c432e18",
+      "bytes": 42581
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/dawh-m56b.json?%24query=SELECT%20title_code%2C%20title%2C%20max%28payroll_year%29%20AS%20last_year%2C%20count%28*%29%20AS%20rows%20WHERE%20payroll_year%20BETWEEN%202023%20AND%202025%20GROUP%20BY%20title_code%2C%20title%20ORDER%20BY%20title_code%2C%20title%20LIMIT%2010000",
+      "label": "Employee Payroll Data (FMPS Payroll Costing), title codes and names (SoQL)",
+      "path": "data/raw/payroll/chicago/titles.json",
+      "retrieved": "2026-12-15",
+      "sha256": "615d02389df20761449d1a4b43e518a999fe843c1fa8c859966170da825a0e33",
+      "bytes": 140952
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/xzkq-xp2w.json?%24query=SELECT%20job_titles%2C%20full_or_part_time%2C%20count%28*%29%20AS%20people%20GROUP%20BY%20job_titles%2C%20full_or_part_time%20ORDER%20BY%20job_titles%2C%20full_or_part_time%20LIMIT%2010000",
+      "label": "Current Employee Names, Salaries, and Position Titles, people by job title and schedule (SoQL, counts only)",
+      "path": "data/raw/payroll/chicago/roster-schedules.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ef8a8ba68ef081649822a5567429a56adb0a8b31f6e81acb1e7bd8411ea6eac4",
+      "bytes": 97938
+    }
+  ]
+}
