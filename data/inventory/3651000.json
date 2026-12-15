@@ -49,14 +49,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://data.cityofnewyork.us/resource/k397-673e.json",
-      "format": "Socrata dataset (CSV/JSON/API)",
+      "url": "https://data.cityofnewyork.us/d/k397-673e",
+      "format": "Socrata dataset (SODA API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "FY2014-FY2026",
-      "update_frequency": "annual; last updated 2026-10-29; about 7.34 million rows",
-      "notes": "Fields include agency_name, title_description, base_salary, pay_basis, regular_gross_paid, ot_hours, total_ot_paid, total_other_pay. Rows carry names, so builders must aggregate by agency and title only. Headcount: 84ax-hg3y, 2t2c-qih9, dcjb-es8v. Civil List ye3c-m4ga.",
-      "dataset_ids": ["k397-673e", "84ax-hg3y", "2t2c-qih9", "dcjb-es8v", "ye3c-m4ga"]
+      "years": "FY2014-FY2026 (about 7.3 million rows)",
+      "update_frequency": "annual (updated October 29, 2026)",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": true,
+        "hire_date": true,
+        "full_part_time": true,
+        "names_present": true
+      },
+      "dataset_ids": ["k397-673e"],
+      "notes": "Citywide Payroll Data (Fiscal Year): agency_name, title_description, base_salary, pay_basis (per annum, per hour, per day), regular_hours, regular_gross_paid, ot_hours, total_ot_paid, total_other_pay, agency_start_date, leave_status_as_of_june_30, work_location_borough. Pay basis stands in for full or part time. Includes the Department of Education.",
+      "license": "No license on the dataset; NYC Open Data Terms of Use apply (not read in this pass; read them before building)",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "yes",

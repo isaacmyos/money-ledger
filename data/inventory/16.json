@@ -39,12 +39,30 @@
     "payroll": {
       "exists": "yes",
       "url": "https://transparent.idaho.gov/state",
-      "format": "OpenGov report (JS)",
-      "machine_readable": null,
+      "format": "OpenGov JavaScript report (Employee Pay Rates)",
+      "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Employee Pay Rates report covers over 35,000 state employees; field detail and export not confirmed."
+      "years": "current",
+      "update_frequency": "unknown",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "Transparent Idaho's Employee Pay Rates report (over 35,000 state employees) is an OpenGov JavaScript app; no file link or documented API was found, as for Idaho's checkbook.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Idaho's pay rates are only in an OpenGov browser app with no file or documented API (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

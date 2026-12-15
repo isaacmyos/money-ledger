@@ -40,15 +40,30 @@
       ]
     },
     "payroll": {
-      "exists": "partial",
-      "url": "https://ssp.nm.gov/employees",
-      "format": "Portal listing of positions, classifications and salaries from SHARE with drill-down to individual employees; CSV availability not confirmed",
-      "machine_readable": "unknown",
+      "exists": "yes",
+      "url": "https://ssp.nm.gov/data-download",
+      "format": "CSV export per fiscal year (GET /api/export/employees?year=<yyyy>)",
+      "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "FY2027 (current)",
+      "years": "FY2011-FY2027",
       "update_frequency": "monthly",
-      "notes": "Employee-level; aggregate by agency/classification only. Check the data-download page in a browser for an employees export.",
-      "ids": []
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": true,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "Sunshine Portal export columns: Name, Position, Organization, Position Hire Date, Status (Filled or Vacant), Mid Point Salary, Annual Salary. Classified staff appear as 'Classified Employee'; others are named. FY2026 is 3.2 MB. Vacant positions are listed, so filled and vacant counts by agency and title come straight out. A branch summary export (/api/export/employees-branches) gives 30,540 positions, 24,679 filled, for FY2027. No overtime or earnings split. ssp.nm.gov allows all agents.",
+      "license": "Public record of the State of New Mexico, published on the Sunshine Portal under the Sunshine Portal Transparency Act",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

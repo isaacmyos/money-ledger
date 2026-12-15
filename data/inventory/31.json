@@ -40,15 +40,32 @@
       "dataset_ids": []
     },
     "payroll": {
-      "exists": "partial",
+      "exists": "no",
       "url": "https://das.nebraska.gov/personnel/classcomp/payplan.html",
-      "format": "HTML pay plan (classification pay ranges)",
+      "format": "pay plan HTML",
       "machine_readable": false,
       "reachable_from_workspace": true,
       "years": "current",
-      "update_frequency": "unknown",
-      "notes": "Pay ranges by classification are public; no employee payroll or headcount table found on statespending.nebraska.gov (its menu has no payroll page). University of Nebraska spending page exists at https://statespending.nebraska.gov/UniversityOfNebraskaSpending.aspx.",
-      "dataset_ids": []
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "Pay ranges by classification only; statespending.nebraska.gov has no payroll page.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Nebraska publishes no payroll or salary data, only pay ranges (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

@@ -38,14 +38,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://www.oregon.gov/transparency/Pages/state-salaries.aspx",
-      "format": "Socrata",
+      "url": "https://data.oregon.gov/d/4cmg-5yp4",
+      "format": "Socrata dataset (SODA API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "multi-year",
-      "update_frequency": "annual (updated 2026-09-22)",
-      "notes": "Verified columns: fiscal_year, agency_title, classification, annual_salary, full_part_time, service_type. Already aggregate by classification and agency (no names).",
-      "dataset_ids": ["4cmg-5yp4", "a4i6-ntr6 (Lottery)"]
+      "years": "FY2015-FY2026 (about 37,000 to 49,000 rows a year)",
+      "update_frequency": "annual (updated September 22, 2026)",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": true,
+        "names_present": false
+      },
+      "dataset_ids": ["4cmg-5yp4", "a4i6-ntr6"],
+      "notes": "Salaries of State Agencies: fiscal_year, agency, agency_title, classification, annual_salary, full_part_time, service_type. One row per position with no names. Annual salary rate only (no earnings or overtime). Lottery employees are in a4i6-ntr6.",
+      "license": "Public Domain (as marked on data.oregon.gov)",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

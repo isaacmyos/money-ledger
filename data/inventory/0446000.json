@@ -39,13 +39,28 @@
     "payroll": {
       "exists": "partial",
       "url": "https://data.mesaaz.gov/d/vdg8-dx96",
-      "format": "Socrata",
+      "format": "Socrata datasets",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "FY15-16 to FY26-27",
-      "update_frequency": "Updated 2026-11-16",
-      "notes": "No employee salary roster found. City Expenditures (vdg8-dx96) includes payroll transactions by department/expense category. Headcount-type datasets: Employee Turnover 6b4j-9t77, Total Employees and Businesses xt2b-s4bi, Police Staffing bdtv-tbrq.",
-      "dataset_ids": ["vdg8-dx96", "6b4j-9t77", "bdtv-tbrq"]
+      "years": "FY2015-16 to FY2026-27",
+      "update_frequency": "monthly",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["vdg8-dx96", "6b4j-9t77", "bdtv-tbrq"],
+      "notes": "No employee salary roster (catalog searched for payroll, salary, salaries, compensation, earnings). City Expenditures (vdg8-dx96) includes payroll postings by department and expense category, so personnel cost by department works; Employee Turnover and Police Staffing give some headcount context.",
+      "license": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (City of Mesa web content, per the checkbook build)",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

@@ -37,14 +37,32 @@
       "notes": "City Manager's proposal, Council hearings and adoption timeline not readable from the workspace. The Council agenda system portlandme.iqm2.com answers but its pages are error shells. Unverified general pattern: spring proposal and June adoption."
     },
     "payroll": {
-      "exists": "unknown",
-      "url": null,
-      "format": null,
+      "exists": "no",
+      "url": "https://www.portlandmaine.gov/",
+      "format": "none found",
       "machine_readable": false,
-      "reachable_from_workspace": false,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Not found."
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "No pay data found on the site.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: no employee payroll or salary data was found on the city's sites or open data portal (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

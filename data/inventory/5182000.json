@@ -41,15 +41,31 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://data.virginiabeach.gov",
-      "format": "ArcGIS Feature Service",
+      "url": "https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Employee_Salaries/FeatureServer/0",
+      "format": "ArcGIS feature service table",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "current snapshot, 7,713 rows (updated 2026-08-17)",
+      "years": "one snapshot (7,709 rows; item modified August 17, 2026)",
       "update_frequency": "periodic",
-      "notes": "Employee_Salaries fields: Department, Supervisory_Organization, Position_ID, Position_Title, FLSA_Exempt, Initial_Hire_Date, Date_in_Title, Base_Pay. No names, but position-level records; aggregate to department and title. Base pay only, no overtime.",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": true,
+        "full_part_time": false,
+        "names_present": false
+      },
       "dataset_ids": ["33c808ff26ed445c88de2b3f1fc4929e"],
-      "service_url": "https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Employee_Salaries/FeatureServer/0"
+      "notes": "Employee_Salaries: Department, Supervisory_Organization, Position_ID, Position_Title, FLSA_Exempt, Initial_Hire_Date, Date_in_Title, Base_Pay (no names). The item's use constraints say that by using the data the user agrees to its conditions and to the site's Terms of Use, uses it at the user's own risk, and must show the City's disclaimer on any site using it. That is terms binding by use, so it waits for the owner (Sacramento ruling); nothing was accepted.",
+      "license": "City of Virginia Beach use constraints (bind by use; owner decision pending)",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "The data's terms say that using it means agreeing to them, with a required disclaimer and use at your own risk, which only the owner can accept (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

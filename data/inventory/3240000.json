@@ -40,13 +40,28 @@
     "payroll": {
       "exists": "yes",
       "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0",
-      "format": "ArcGIS feature service",
+      "format": "ArcGIS feature service table (paged query API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "year-ending 2016-2025 (year-end stamps in the data)",
-      "update_frequency": "annual; item updated 2026-04-20; 41,491 rows",
-      "notes": "Fields include Person_Name, Organization, Job, Work_Group, Gross_Wages, Base_Salary, Longevity_Pay, Overtime, Other, PERS_Contributions, Year_Ending. Names are present, so aggregate by job and organization only.",
-      "dataset_ids": ["b70f465f81df4bda96ecefbd600215b4"]
+      "years": "year-ending 2016-2025 (41,491 rows)",
+      "update_frequency": "annual (item modified October 26, 2026)",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["b70f465f81df4bda96ecefbd600215b4"],
+      "notes": "Employee Compensation: Person_Name, Organization, Job, Work_Group, Gross_Wages, Base_Salary, Longevity_Pay, Overtime, Other, Seperation_Pay, Annual_Buybacks, PERS_Contributions, ER_Paid, Year_Ending.",
+      "license": "No license; the item carries the City's disclaimer of warranty and liability (no terms bind the user)",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

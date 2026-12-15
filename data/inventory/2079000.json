@@ -42,14 +42,32 @@
       "blockedReason": "www.wichita.gov answers robots.txt with a Cloudflare 403 (checked 2026-12-14)."
     },
     "payroll": {
-      "exists": "unknown",
-      "url": null,
-      "format": null,
+      "exists": "no",
+      "url": "https://www.wichita.gov/",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": false,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Not found on Hub; main site blocked."
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "www.wichita.gov answers robots.txt with a Cloudflare 403; the Hub has GIS layers only and ArcGIS Online found no city payroll.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "The City's website answers the workspace with a Cloudflare bot block, and no payroll data was found elsewhere (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

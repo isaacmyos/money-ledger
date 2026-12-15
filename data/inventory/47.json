@@ -45,13 +45,30 @@
     "payroll": {
       "exists": "yes",
       "url": "https://salary.app.tn.gov/salary/",
-      "format": "Web search form (name, job title, agency); no download seen",
+      "format": "search form (name, title, agency)",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "current salaries",
-      "update_frequency": "unknown",
-      "notes": "Search page loads, but results come from a form, so aggregating by job title or agency needs scripted form submissions or a browser. Authorized position counts are on the Interactive Budget Authorized Positions dashboard (https://www.tn.gov/transparenttn/finances/interactive-budget0/authorized-positions.html).",
-      "ids": []
+      "years": "current",
+      "update_frequency": "",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "Results come only from submitting the search form; www.tn.gov answered robots.txt with HTTP 403 in the checkbook triage.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Tennessee's salaries are only a search form with no file (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

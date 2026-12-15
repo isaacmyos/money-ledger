@@ -44,12 +44,30 @@
     "payroll": {
       "exists": "no",
       "url": "https://data.sandiego.gov/datasets/",
-      "format": "n/a",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "n/a",
-      "update_frequency": "n/a",
-      "notes": "No employee pay dataset in the portal's dataset list. Operating budget/actuals have salary accounts by department (account 500011 'Salaried Wages'), which gives aggregate payroll but no titles. Measure L elected-official salary PDFs exist on /finance."
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "The portal's dataset list has no employee pay dataset; budget actuals carry salary accounts by department only.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: no employee payroll or salary data was found on the city's sites or open data portal (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

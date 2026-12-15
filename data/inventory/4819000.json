@@ -40,21 +40,28 @@
     "payroll": {
       "exists": "partial",
       "url": "https://www.dallasopendata.com/d/qrgv-mijx",
-      "format": "Socrata dataset",
+      "format": "Socrata dataset (citywide totals per pay period)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "134 pay periods, last data upload 2019 (stale)",
+      "years": "134 pay periods, last loaded October 25, 2019",
       "update_frequency": "stale",
-      "notes": "City of Dallas Payroll Registry has periodid, biweekly, payrolltype, period dates, employeecount, grosspayroll, taxes, insurance, health, retirement, total: citywide totals per pay period, not by department or job title. Per-year Payroll Registry FY2010-2016 filtered views exist (59bm-iv9d, vd4s-kg88, mwju-uckt, 8mwc-drrj, 7qym-fjj4, dwqa-wei7). No current employee salary by title dataset found.",
-      "ids": [
-        "qrgv-mijx",
-        "59bm-iv9d",
-        "vd4s-kg88",
-        "mwju-uckt",
-        "8mwc-drrj",
-        "7qym-fjj4",
-        "dwqa-wei7"
-      ]
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["qrgv-mijx"],
+      "notes": "City of Dallas Payroll Registry: per pay period, employee count, gross payroll, taxes, insurance, health and retirement for the whole City. No department or title, and nothing after 2019.",
+      "license": "No license on this dataset (Dallas OpenData datasets are often ODC-By)",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

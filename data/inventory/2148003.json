@@ -40,13 +40,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://data.louisvilleky.gov",
-      "format": "ArcGIS Feature Service",
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0",
+      "format": "ArcGIS feature service table (paged query API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "CalYear 2021 through 2026 (41,884 rows)",
-      "update_frequency": "Hub item modified 2026 (frequent)",
-      "notes": "Employee Salary Data: https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer (Hub item 8bd82421c9b94c37925fb37edaa1c5e8). Fields: CalYear, Employee_Name, Department, jobTitle, Annual_Rate, Regular_Rate, Overtime_Rate, Incentive_Allowance, Other, YTD_Total. Contains names; aggregate by department and job title only. Also Turnover and Absenteeism historical datasets."
+      "years": "calendar 2021-2026 (41,887 rows)",
+      "update_frequency": "periodic (item modified July 23, 2026)",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["8bd82421c9b94c37925fb37edaa1c5e8"],
+      "notes": "Louisville Metro Employee Salary Data: CalYear, Employee_Name, Department, jobTitle, Annual_Rate, Regular_Rate, Overtime_Rate, Incentive_Allowance, Other, YTD_Total. The '_Rate' columns are year-to-date amounts by pay type.",
+      "license": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0 (portal Terms of Use and License, as for the Louisville checkbook)",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "yes",

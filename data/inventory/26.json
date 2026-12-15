@@ -40,15 +40,32 @@
       "dataset_ids": []
     },
     "payroll": {
-      "exists": "partial",
+      "exists": "no",
       "url": "https://mcsc.state.mi.us/MCSCJobSpecifications/JobSpecMain.aspx",
-      "format": "HTML job specification and pay schedule lookups",
+      "format": "pay schedules by classification",
       "machine_readable": false,
       "reachable_from_workspace": true,
       "years": "current",
-      "update_frequency": "unknown",
-      "notes": "No employee-level or job-title payroll dataset found on the Open Michigan transparency site or the ArcGIS Hub portal. Civil Service Commission job specs carry pay ranges by classification; headcount by agency not found. Needs a browser check of the Civil Service workforce reports.",
-      "dataset_ids": []
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "No employee or job-title payroll on Open Michigan or data.michigan.gov; Civil Service job specifications carry pay ranges only.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Michigan publishes no payroll or salary data, only pay ranges by classification (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

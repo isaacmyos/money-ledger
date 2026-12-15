@@ -42,13 +42,28 @@
     "payroll": {
       "exists": "yes",
       "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1",
-      "format": "ArcGIS map service layer",
+      "format": "ArcGIS map service table (query API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "multiple years and quarters (Year, Quarter fields)",
-      "update_frequency": "item modified Nov 2026; 222,950 rows",
-      "notes": "Fields: Name, Unit, Dept, Job_Title, Annual_Rt, Full_or_Part_Time, Year, Quarter, Regular_or_Temp. Names present, so aggregate by Dept and Job_Title. Quarterly snapshots also give headcount.",
-      "dataset_ids": ["2eaeb9bbc40c4bc6816170ba08e71021"]
+      "years": "quarterly snapshots over several years (222,950 rows)",
+      "update_frequency": "quarterly (item modified November 18, 2026)",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": true,
+        "names_present": true
+      },
+      "dataset_ids": ["2eaeb9bbc40c4bc6816170ba08e71021"],
+      "notes": "City of Charlotte Salary Data: Name, Unit, Dept, Job_Title, Annual_Rt, Full_or_Part_Time, Regular_or_Temp, Year, Quarter. Annual rate only (no earnings or overtime).",
+      "license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (item license); the owner should confirm the non-commercial terms fit",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

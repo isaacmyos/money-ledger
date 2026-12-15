@@ -37,14 +37,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://opendata.dc.gov/datasets/c9a03cab565b44849bcfc57e63fd3591/about",
-      "format": "ArcGIS REST/Hub",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/35",
+      "format": "ArcGIS map service table (query API); Open Data DC item",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "current snapshot",
-      "update_frequency": "periodic (DCHR quarterly)",
-      "notes": "DC Public Employee Salary: 62,201 records; fields JOBTITLE, DESCRSHORT (agency), GRADE, COMPRATE, HIREDATE_STRING, GVT_TYPE_OF_APPT; includes names (we would aggregate by title and agency only). REST: .../Government_Operations/MapServer/35. DCHR also posts quarterly lists at https://dchr.dc.gov/publicbodyinfo.",
-      "dataset_ids": ["c9a03cab565b44849bcfc57e63fd3591"]
+      "years": "one snapshot (62,201 rows; item last modified September 26, 2024)",
+      "update_frequency": "irregular",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": true,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["c9a03cab565b44849bcfc57e63fd3591"],
+      "notes": "DC Public Employee Salary: FIRST_NAME, LAST_NAME, JOBTITLE, DESCRSHORT (agency), GRADE, COMPRATE, HIREDATE_STRING, GVT_TYPE_OF_APPT (appointment type). A single snapshot with no earnings or overtime, and it looks stale (2024). DCHR also posts quarterly lists at dchr.dc.gov (not checked). maps2.dcgis.dc.gov has no robots.txt; opendata.dc.gov crawl-delay 60.",
+      "license": "Creative Commons Attribution 4.0 International (item license); credit: DC Department of Human Resources",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

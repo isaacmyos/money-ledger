@@ -43,14 +43,32 @@
       "notes": "Governor submits to the Legislature in December before the January session (per the posting pattern); Legislature adopts by about May and the Governor signs by July (general practice, not verified here)."
     },
     "payroll": {
-      "exists": "partial",
+      "exists": "no",
       "url": "https://dhrd.hawaii.gov/state-hr-professionals/class-and-comp/salary-schedules/",
-      "format": "PDF",
+      "format": "PDF salary schedules",
       "machine_readable": false,
-      "reachable_from_workspace": null,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Salary schedules by bargaining unit and grade (PDF); dhrd.hawaii.gov returned 429 (rate limited) in this pass. No employee pay dataset. CKAN budget table J1 (salary and FTE by program) is 2020 vintage."
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "Only salary schedules by bargaining unit (PDF). No employee pay dataset on opendata.hawaii.gov; the CKAN budget table J1 (salary and FTE by program) is 2020 vintage. dhrd.hawaii.gov answered 429 in the inventory pass.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Hawaii publishes no payroll or salary data, only PDF pay schedules (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

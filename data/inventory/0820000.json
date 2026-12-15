@@ -46,14 +46,32 @@
       "notes": "Mayor's proposed 2027 budget: September draft and October draft (v2) PDFs, mayor's budget letter dated 2026-09-10, council response letter dated 2026-11-06, press deck. Pattern at /files/assets/public/v/2/finance/documents/budget/2027/. Denver's adoption is normally by early November; adoption status of the 2027 budget not checked."
     },
     "payroll": {
-      "exists": "unknown",
+      "exists": "no",
       "url": "https://opendata-geospatialdenver.hub.arcgis.com/",
-      "format": "n/a",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "n/a",
-      "update_frequency": "n/a",
-      "notes": "Hub searches for employee, salary and payroll returned nothing relevant. Not found."
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "ArcGIS Online search of the City's organization found checkbook and procurement card layers but no payroll or salary data.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: no employee payroll or salary data was found on the city's sites or open data portal (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

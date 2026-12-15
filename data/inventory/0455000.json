@@ -38,13 +38,28 @@
     "payroll": {
       "exists": "yes",
       "url": "https://www.phoenixopendata.com/dataset/employee-compensation",
-      "format": "CSV (one file per calendar year)",
+      "format": "CSV per calendar year (CKAN download links, found through sitemap-0.xml)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "Calendar years 2016-2025",
-      "update_frequency": "Annual (snapshot as of Dec 31)",
-      "notes": "Columns: Name, Benefits Category, Department, Job Title, Compensation (regular, OT, shift, standby, incentive, leave payouts). Individual names present; aggregate only.",
-      "dataset_ids": ["employee-compensation"]
+      "years": "calendar 2016-2025",
+      "update_frequency": "annual (snapshot as of December 31)",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["employee-compensation"],
+      "notes": "Columns: Name, Benefits Category, Department, Job Title, Compensation (one total, which the dataset describes as including regular, overtime, shift, standby, incentive and leave payouts). The resource download link /dataset/employee-compensation/resource/<id>/download redirects to the file store and works; dataset pages answer with a Cloudflare Turnstile check, so the license can't be read (same as the Phoenix checkbook). Crawl-delay 10.",
+      "license": "Not readable: the portal's pages and Terms of Use answer with a browser check; public record of the City of Phoenix",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

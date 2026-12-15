@@ -44,14 +44,32 @@
       "blockedReason": "muni.org robots.txt disallows Claude's agents (ClaudeBot, anthropic-ai, Claude-Web) site-wide; honored since our fetches are Claude-driven (checked 2026-12-14)."
     },
     "payroll": {
-      "exists": "unknown",
-      "url": "https://www.muni.org/Departments/departments/human_resources/central_payroll.php",
-      "format": null,
+      "exists": "no",
+      "url": "https://data-muniofanchorage.opendata.arcgis.com",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": false,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Central Payroll page is HR-internal; no public pay data found."
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "ArcGIS Online search of the Municipality's organization found only the Open Checkbook and a project list. www.muni.org (including the Central Payroll page) disallows ClaudeBot, anthropic-ai and Claude-Web, so no muni.org page was read.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "No payroll data was found, and www.muni.org disallows Claude's agents in robots.txt, so the city's own pages can't be checked (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

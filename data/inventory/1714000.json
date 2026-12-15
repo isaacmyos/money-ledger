@@ -37,12 +37,28 @@
     "payroll": {
       "exists": "yes",
       "url": "https://data.cityofchicago.org/d/xzkq-xp2w",
-      "format": "Socrata dataset (CSV/JSON/API)",
+      "format": "Socrata datasets (SODA API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "Current snapshot of active employees (about 32,276 rows); costing data by payroll_year in dawh-m56b",
-      "update_frequency": "xzkq-xp2w updated 2026-12-12 (frequent); dawh-m56b updated 2026-10-23",
-      "notes": "xzkq-xp2w fields: name, job_titles, department, full_or_part_time, salary_or_hourly, typical_hours, annual_salary, hourly_rate. Contains individual names; aggregate by department and job title only, never show names. Budget headcount by position is in the Positions and Salaries datasets (2026 v2t2-vajc, 2027 proposed t952-rj49). dawh-m56b Employee Payroll Data (FMPS Payroll Costing): amount, fund, department, appropriation, title, pay_element, payroll_year, payroll_period."
+      "years": "current roster (updated December 14, 2026); payroll costing by payroll year in dawh-m56b; budget positions 2011-2026",
+      "update_frequency": "roster frequent; costing periodic (updated October 23, 2026)",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": true,
+        "names_present": true
+      },
+      "dataset_ids": ["xzkq-xp2w", "dawh-m56b", "v2t2-vajc"],
+      "notes": "Current Employee Names, Salaries, and Position Titles: department, job_titles, full_or_part_time, salary_or_hourly, typical_hours, annual_salary, hourly_rate. Employee Payroll Data (FMPS Payroll Costing): department, title, pay_element, amount, fund, appropriation, payroll_year, payroll_period, employee id, which gives regular, overtime and other pay by year. Budget Ordinance Positions and Salaries give budgeted headcount by title.",
+      "license": "City of Chicago Data Portal Terms of Use (https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html), as used for the Chicago checkbook",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "yes",

@@ -46,13 +46,28 @@
     "payroll": {
       "exists": "yes",
       "url": "https://data.seattle.gov/d/2khk-5ukd",
-      "format": "Socrata dataset",
+      "format": "Socrata dataset (SODA API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "current snapshot (updated 2026-11-23); 14,534 rows",
-      "update_frequency": "periodic snapshot",
-      "notes": "Columns: department, last_name, first_name, job_title, hourly_rate. It names individuals, so builders must aggregate to department and job title only. Hourly rate only, no gross pay or overtime. A companion dataset 5avq-r9hj, City of Seattle Staff Demographics, can supply headcount context. Operating budget dataset 8u2j-imqx may carry positions or salary expense types by program.",
-      "dataset_ids": ["2khk-5ukd", "5avq-r9hj"]
+      "years": "one snapshot (14,534 rows; updated November 23, 2026)",
+      "update_frequency": "periodic",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["2khk-5ukd", "5avq-r9hj"],
+      "notes": "City of Seattle Wage Data: department, last_name, first_name, job_title, hourly_rate. Headcount by department and title with pay rates; no earnings, overtime or history. Staff demographics in 5avq-r9hj.",
+      "license": "Public Domain (dataset license); attribution: Seattle Department of Human Resources",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "yes",

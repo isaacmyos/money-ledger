@@ -42,14 +42,32 @@
       "blockedReason": "huntsvilleal.gov robots.txt disallows *.pdf$ for all agents, and every budget book is a PDF there (checked 2026-12-12)."
     },
     "payroll": {
-      "exists": "unknown",
-      "url": null,
-      "format": null,
+      "exists": "no",
+      "url": "https://www.huntsvilleal.gov/",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Not found in this pass."
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "Huntsville's site, its ArcGIS Hub (which does not exist) and an ArcGIS Online search for salary, payroll, compensation, earnings and employee titles found nothing.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: no employee payroll or salary data was found on the city's sites or open data portal (checked December 15, 2026)."
     },
     "grants": {
       "exists": "partial",

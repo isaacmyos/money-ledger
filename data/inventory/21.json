@@ -39,12 +39,30 @@
     "payroll": {
       "exists": "yes",
       "url": "https://transparency.ky.gov/search/Pages/SalarySearch.aspx#/salary",
-      "format": "Search app with advanced filters (title, branch, salary range); export not verified",
-      "machine_readable": "unknown",
+      "format": "Angular search app",
+      "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "Current",
-      "update_frequency": "Unknown",
-      "notes": "Executive, judicial and legislative branch agencies and public universities. Aggregation by title would require scraping or export in slices."
+      "years": "current",
+      "update_frequency": "unknown",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "Search with filters, export capped per search; data comes from secure.kentucky.gov, whose robots.txt could not be read in the checkbook triage. No bulk file.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Kentucky's salaries are only in a search app with capped per-search exports and no bulk file (checked December 15, 2026)."
     },
     "grants": {
       "exists": "partial",

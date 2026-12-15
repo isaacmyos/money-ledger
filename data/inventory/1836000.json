@@ -37,14 +37,32 @@
       "notes": "Mayor traditionally presents the proposed budget to the City-County Council in August with adoption in October (not verified from the workspace for 2027). Controller budget pages on indy.gov are not readable without a browser. Hub item 'City of Indianapolis Budget and Spending Information' links to indy.gov/agency/office-of-finance-and-management-controllers-office."
     },
     "payroll": {
-      "exists": "unknown",
-      "url": null,
-      "format": null,
+      "exists": "yes",
+      "url": "https://gateway.ifionline.org/report_builder/Default3a.aspx?rptType=employComp&rpt=EmployComp&rptName=Employee%20Compensation",
+      "format": "Indiana Gateway report builder (ASP.NET form)",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": null,
-      "notes": "No employee salary dataset found on the Hub. State-level Indiana Transparency Portal (in.gov) and Indiana Gateway may carry local salary schedules; not confirmed."
+      "years": "",
+      "update_frequency": "annual",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "The City has no payroll dataset on data.indy.gov. The State's Indiana Gateway (DLGF) publishes local employee compensation, but only through ASP.NET form posts; its bulk download page does not include compensation.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Indianapolis has no payroll dataset, and Indiana Gateway's local employee compensation report works only through form posts (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

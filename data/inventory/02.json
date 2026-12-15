@@ -43,13 +43,30 @@
     "payroll": {
       "exists": "partial",
       "url": "https://stateofalaska.data.socrata.com/",
-      "format": "Socrata datasets (aggregate)",
+      "format": "Socrata datasets (aggregates by department)",
       "machine_readable": true,
-      "reachable_from_workspace": true,
-      "years": "Employees by department 10y (kfq4-5csq, updated 2026-11-30); GF payroll by agency FY2016-2024 (5b2m-fqcd, last updated 2024-08)",
+      "reachable_from_workspace": false,
+      "years": "Employees by department, ten years; General Fund payroll by agency FY2016-FY2024",
       "update_frequency": "annual",
-      "notes": "Aggregates by department only (full_time, part_time, temporary headcount; payroll dollars by agency), not by job title. Division of Personnel workforce profile and Compensation and Travel Report linked from https://doa.alaska.gov/dof/reports/transparency.html (403 from workspace).",
-      "dataset_ids": ["kfq4-5csq", "eqcq-fsvi", "9ct5-ewwn", "5b2m-fqcd"]
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": true,
+        "names_present": false
+      },
+      "dataset_ids": ["kfq4-5csq", "5b2m-fqcd", "eqcq-fsvi", "9ct5-ewwn"],
+      "notes": "Aggregates only (full-time, part-time and temporary headcount by department; payroll dollars by agency), no job titles. The host's robots.txt has User-agent: * with Disallow: /, so the Socrata API and exports can't be used. doa.alaska.gov transparency pages answered 403 in the earlier inventory.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "stateofalaska.data.socrata.com disallows every path for all agents in robots.txt (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

@@ -44,15 +44,32 @@
       "blockedReason": "sanantonio.gov robots.txt disallows / for every agent but one named crawler; data.sanantonio.gov answers with a Cloudflare Turnstile 403 (checked 2026-12-14)."
     },
     "payroll": {
-      "exists": "unknown",
+      "exists": "no",
       "url": "https://data.sanantonio.gov",
-      "format": "unknown",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": false,
       "years": "",
       "update_frequency": "",
-      "notes": "The portal's payroll and salary searches only returned economic data (employment-data, a regional jobs dataset), not city employee pay.",
-      "dataset_ids": []
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "www.sanantonio.gov's robots.txt disallows all agents; data.sanantonio.gov's pages answer with a Cloudflare Turnstile check; catalog and ArcGIS Online searches found no city payroll.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Both City hosts refuse the workspace (a robots.txt Disallow and a Cloudflare check), and no payroll data was found elsewhere (checked December 15, 2026)."
     },
     "grants": {
       "exists": "partial",

@@ -39,14 +39,31 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://gcc.sco.ca.gov/",
-      "format": "searchable and downloadable pay data by job title (State Controller 'Government Compensation in California')",
+      "url": "https://publicpay.ca.gov/",
+      "format": "State Controller's Government Compensation in California (search and downloads)",
       "machine_readable": true,
       "reachable_from_workspace": false,
-      "years": "multiple years (not enumerated)",
+      "years": "many calendar years",
       "update_frequency": "annual",
-      "notes": "gcc.sco.ca.gov returned 403 to the workspace; confirm in a browser. State Controller also has https://bythenumbers.sco.ca.gov/ (reachable). Individual names are present in source; we must aggregate by job title.",
-      "dataset_ids": []
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "Both publicpay.ca.gov and gcc.sco.ca.gov have robots.txt groups for ClaudeBot, anthropic-ai and Claude-Web with Disallow: /, which bind us. The data would be strong (state, county and city pay by position with regular, overtime and other pay) and also covers the four California cities, but it is off limits.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "The State Controller's pay site disallows Claude's agents (ClaudeBot, anthropic-ai, Claude-Web) in robots.txt (checked December 15, 2026)."
     },
     "grants": {
       "exists": "yes",

@@ -37,14 +37,30 @@
       "notes": "Governor's proposal is delivered in the February budget address; GOMB posts proposed operating and capital books and data files; General Assembly passes by May 31 (typical, not verified for FY2028)."
     },
     "payroll": {
-      "exists": "partial",
-      "url": "https://illinoiscomptroller.gov/financial-reports-data/data-sets-portals/salary-database",
-      "format": "HTML database",
-      "machine_readable": null,
+      "exists": "yes",
+      "url": "https://data.illinois.gov/d/iu6r-a89d",
+      "format": "Socrata datasets (SODA API)",
+      "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Comptroller's Salary Database lists state employee counts and total pay by agency; job-title detail not verified. Position Classification and Payroll Code Books also published."
+      "years": "current year (105,390 rows); hires since 2011 by year 2011-2026 in 2ke2-x724",
+      "update_frequency": "daily (updated December 13 and 14, 2026)",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": true,
+        "names_present": true
+      },
+      "dataset_ids": ["iu6r-a89d", "2ke2-x724"],
+      "notes": "State Employee Pay (DoIT): agency, agency_division, employee_name, position_title, period_pay_rate, ytd_gross. The second set (employees hired after January 1, 2011) adds year, employment_status, work_county, merit and Rutan status. No overtime split and no history for the full workforce. The Comptroller's Salary Database (illinoiscomptroller.gov, robots allows it) lists the same by agency and year as HTML pages and could check totals.",
+      "license": "No license stated on the datasets; public record of the State of Illinois",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

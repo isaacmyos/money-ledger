@@ -40,15 +40,32 @@
       "dataset_ids": []
     },
     "payroll": {
-      "exists": "partial",
-      "url": "https://open.alabama.gov/payrolltransactions.aspx",
-      "format": "HTML report (payroll transactions); open.alabama.gov/payroll.aspx redirects",
+      "exists": "no",
+      "url": "https://open.alabama.gov/",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "unknown",
-      "update_frequency": "unknown",
-      "notes": "Per prior verification, no pay search by job title was found; payroll transactions report is searchable by category, payee and agency only. Headcount not found. Needs browser check for export options.",
-      "dataset_ids": []
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "The old payroll transactions page (payrolltransactions.aspx) now redirects to an error page, and the Open Alabama home page links only spending, contracts, meetings and properties. No salary file, dataset or job-title report was found.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Open Alabama no longer has a payroll page (the old one returns an error) and links no salary data (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

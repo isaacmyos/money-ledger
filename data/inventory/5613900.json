@@ -40,15 +40,32 @@
       "dataset_ids": []
     },
     "payroll": {
-      "exists": "unknown",
+      "exists": "no",
       "url": "https://www.cheyennecity.org",
-      "format": "unknown",
+      "format": "none found",
       "machine_readable": false,
-      "reachable_from_workspace": false,
+      "reachable_from_workspace": true,
       "years": "",
       "update_frequency": "",
-      "notes": "Blocked.",
-      "dataset_ids": []
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "No pay data on the site or in ArcGIS Online.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: no employee payroll or salary data was found on the city's sites or open data portal (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

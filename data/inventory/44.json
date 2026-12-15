@@ -39,12 +39,30 @@
     "payroll": {
       "exists": "yes",
       "url": "https://transparency.ri.gov/payroll/",
-      "format": "web search with Export to Excel",
+      "format": "search with Excel export",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "by fiscal year",
-      "update_frequency": "quarterly; page says last updated October 9, 2025",
-      "notes": "Earnings by job title and department. Individual-level, aggregate only."
+      "update_frequency": "quarterly",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "transparency.ri.gov's robots.txt has User-agent: * with Disallow: /.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "transparency.ri.gov disallows every path for all agents in robots.txt (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

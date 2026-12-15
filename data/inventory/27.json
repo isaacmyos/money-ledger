@@ -40,13 +40,28 @@
     "payroll": {
       "exists": "yes",
       "url": "https://mn.gov/mmb/transparency-mn/payrolldata.jsp",
-      "format": "Downloadable payroll data from MMB transparency pages",
-      "machine_readable": false,
-      "reachable_from_workspace": false,
-      "years": "current",
-      "update_frequency": "unknown",
-      "notes": "Existing site cites 'State payroll data (MMB)' for its Workforce page. mn.gov blocked from the workspace so format and fields not re-read. Aggregate by job title only; the existing site does not show individuals.",
-      "dataset_ids": []
+      "format": "Excel 2010 workbook per fiscal year (two tables plus metadata, about 17 to 22 MB)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2011-FY2026",
+      "update_frequency": "annual",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": true,
+        "hire_date": true,
+        "full_part_time": true,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "Reachable from the workspace on this pass (the inventory had hit a captcha on mn.gov). Files at https://mn.gov/mmb-stat/transparency/employee-salary-data/fiscal-year-<yyyy>.xlsx (FY2024 is 17.2 MB). The page says 48 public data elements, two tables to join, and total pay as Regular plus Overtime plus Other, repeated on each position a person held. Covers executive and judicial branches, constitutional offices and Minnesota State; not the University of Minnesota or Metropolitan Council. The existing Minnesota site's Workforce section is built from these files; their headers were not re-read here.",
+      "license": "Public data under the Minnesota Government Data Practices Act; the page names no license (mn.gov's Terms of Use link is for social media)",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "yes",

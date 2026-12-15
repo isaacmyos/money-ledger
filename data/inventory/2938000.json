@@ -36,13 +36,29 @@
     },
     "payroll": {
       "exists": "partial",
-      "url": "https://data.kcmo.org/resource/sa4n-bttq",
-      "format": "Socrata (CSV/JSON)",
+      "url": "https://data.kcmo.org/d/sa4n-bttq",
+      "format": "Socrata datasets",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "Headcount snapshots 2021-06, 2021-10, 2022-03, 2022-06, 2024 autumn",
-      "update_frequency": "Irregular (updated 2026-03-27)",
-      "notes": "sa4n-bttq: KCMO Employee Count Over Time (filled positions by department, no seasonal). y5ky-3d6r: Employee Demographics by department (race, gender, age); haeg-zymj: employees by race and gender (late 2024). No salary or pay-by-job-title dataset found. btez-inz8 (Financial Trends Monitoring System) has some personnel trend series."
+      "years": "headcount snapshots June 2021 to autumn 2024",
+      "update_frequency": "irregular (updated March 27, 2026)",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["sa4n-bttq", "y5ky-3d6r", "haeg-zymj"],
+      "notes": "KCMO Employee Count Over Time: filled positions by department at five dates. Demographics by department in y5ky-3d6r. No pay or job titles.",
+      "license": "No license stated; public record of Kansas City, Missouri",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

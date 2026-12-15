@@ -37,14 +37,32 @@
       "notes": "Stated timeline: Dec-Feb early planning; Mar-May requests; May-June department presentations; draft budget released mid-June; council workshops; public hearings first half of July; Council adopts in August or September; property tax budget to Ada County early September; final book published before Oct 1. The FY2028 draft would appear around June 2027."
     },
     "payroll": {
-      "exists": "unknown",
+      "exists": "no",
       "url": "https://cityofboise.openbook.questica.com/",
-      "format": "Interactive web app",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": "Monthly",
-      "notes": "City says OpenBook lets residents monitor monthly revenues, spending and staffing (headcount). No employee pay dataset found. Transparent Idaho (transparent.idaho.gov) is the state's site and was not found to cover city employees."
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "Questica OpenBook has monthly staffing summaries only (browser app); the Hub has GIS layers only.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: no employee payroll or salary data was found on the city's sites or open data portal (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

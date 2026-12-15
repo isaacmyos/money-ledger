@@ -41,18 +41,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://data.nashville.gov (item e413edb1a0854c5ab58102b001249e24)",
-      "format": "ArcGIS Feature Service",
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0",
+      "format": "ArcGIS feature service table (paged query API, 2,000 rows a page)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "FY2015 through FY2025 (304,832 rows; about 24k to 32k per year)",
-      "update_frequency": "annual",
-      "notes": "Metro Government Employee Earnings fields: Employee_Name, Home_Business_Unit, Job_Class, Regular_Pay, Overtime_Pay, Supplemental_Pay, Longevity, Bonuses, Payouts, Other_Pay, Total_Pay, Fiscal_Year. It contains individual names, so builders must aggregate by Job_Class and business unit and discard names. Second set: General Government Employees Titles and Base Annual Salaries (item 8a9e12d4ab7045b8a6cc26c0f93e1c50, 11,622 rows, current snapshot, also has names) and Demographics (item 4fbf2e99c2444c9f9aa19be3af5c4f5f).",
-      "ids": [
-        "e413edb1a0854c5ab58102b001249e24",
-        "8a9e12d4ab7045b8a6cc26c0f93e1c50",
-        "4fbf2e99c2444c9f9aa19be3af5c4f5f"
-      ]
+      "years": "FY2015-FY2025 (304,832 rows)",
+      "update_frequency": "annual (item modified October 1, 2026)",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["e413edb1a0854c5ab58102b001249e24", "8a9e12d4ab7045b8a6cc26c0f93e1c50"],
+      "notes": "Metro Government Employee Earnings: Employee_Name, Home_Business_Unit, Job_Class, Regular_Pay, Overtime_Pay, Supplemental_Pay, Longevity, Bonuses, Payouts, Other_Pay, Total_Pay, Fiscal_Year. A current titles-and-base-salary snapshot is 8a9e12d4ab7045b8a6cc26c0f93e1c50.",
+      "license": "Metro Nashville Open Data Executive Order (item license field); no license terms bind the user",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "yes",

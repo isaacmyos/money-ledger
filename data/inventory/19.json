@@ -40,12 +40,30 @@
     "payroll": {
       "exists": "yes",
       "url": "https://data.iowa.gov/catalog/lookerartifact/27",
-      "format": "State of Iowa Salary Book Explorer (Looker dashboard on the Data Hub)",
-      "machine_readable": "unknown",
-      "reachable_from_workspace": true,
+      "format": "State of Iowa Salary Book (Looker dashboard on the Data Hub)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
       "years": "FY2007 onward",
-      "update_frequency": "Unknown",
-      "notes": "Filter by fiscal year, department, sub-organization and employee position title; covers state departments and Regents institutions. A downloadable dataset behind it was not located; may be a Looker explore only. FTE tracking also in LSA PDFs."
+      "update_frequency": "annual",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "data.iowa.gov's robots.txt has groups for ClaudeBot, anthropic-ai and Claude-Web with Disallow: /.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "data.iowa.gov disallows Claude's agents (ClaudeBot, anthropic-ai, Claude-Web) in robots.txt (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

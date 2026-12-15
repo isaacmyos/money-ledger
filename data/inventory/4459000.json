@@ -51,21 +51,32 @@
       "dataset_ids": []
     },
     "payroll": {
-      "exists": "no",
-      "url": "https://data.providenceri.gov/browse?q=salary",
-      "format": "Only the FY2013 to FY2015 City Employee Salary Schedules (Socrata) and a monthly pension payroll table",
+      "exists": "partial",
+      "url": "https://data.providenceri.gov/",
+      "format": "Socrata (old salary schedules and pension payroll)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "Salary schedules FY2013 to FY2015 only; pension payroll current to 2026-12",
-      "update_frequency": "pension payroll monthly (2nd of month)",
-      "notes": "No current employee payroll dataset found. Pension payroll by benefit type is aggregate and usable. Headcount (FTE) only for FY2011 to FY2015 and inside budget books.",
-      "dataset_ids": [
-        "rehs-z98t (Pension Payroll)",
-        "vu5b-74ea (FY2015 Salary Schedule)",
-        "i8k3-9bzq (FY2013)",
-        "vwzg-zhtp (FY2014)",
-        "7zmj-rgw2 (FTE)"
-      ]
+      "years": "salary schedules FY2013-FY2015",
+      "update_frequency": "",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["vu5b-74ea", "vwzg-zhtp", "i8k3-9bzq", "rehs-z98t"],
+      "notes": "No current employee payroll: only FY2013-FY2015 salary schedules (title, department, min and max) and a monthly pension payroll total.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: Providence has no current employee payroll, only pay ranges from 2013 to 2015 (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

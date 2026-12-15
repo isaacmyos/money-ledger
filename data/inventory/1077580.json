@@ -42,14 +42,32 @@
       "blockedReason": "www.wilmingtonde.gov answers even robots.txt with an Akamai 403; no open-data portal (checked 2026-12-14)."
     },
     "payroll": {
-      "exists": "unknown",
+      "exists": "no",
       "url": "https://www.wilmingtonde.gov/",
-      "format": "n/a",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": false,
-      "years": "n/a",
-      "update_frequency": "n/a",
-      "notes": "Blocked (403). Not searched on data.delaware.gov; city employees are not in the state payroll file."
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "www.wilmingtonde.gov answers robots.txt with an Akamai 403; data.delaware.gov has no city payroll.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "The City's website answers the workspace with an Akamai bot block, and no payroll data was found elsewhere (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

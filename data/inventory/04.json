@@ -43,10 +43,27 @@
       "format": "pay ranges and workforce reports (PDF/HTML)",
       "machine_readable": false,
       "reachable_from_workspace": false,
-      "years": "workforce reports latest found FY2022",
-      "update_frequency": "unknown",
-      "notes": "hr.az.gov returned 403 to the workspace. Job-title pay ranges and salary schedules exist but actual pay by job title not found. The transaction files may contain payroll-type payments; not verified.",
-      "dataset_ids": []
+      "years": "workforce reports to FY2022",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "hr.az.gov answers robots.txt with a Cloudflare 'Just a moment' challenge. The state CKAN catalog (azprod.ogopendata.com, API exempt) finds only the AFR package for 'payroll' and 'salary'. No actual pay by employee or job title was found.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Arizona publishes only pay ranges and workforce reports on hr.az.gov, which answers with a Cloudflare challenge, and its open data catalog has no payroll dataset (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

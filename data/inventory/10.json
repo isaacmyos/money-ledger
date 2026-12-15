@@ -38,14 +38,29 @@
     },
     "payroll": {
       "exists": "partial",
-      "url": "https://data.delaware.gov/Education/Educator-Average-Salary/rv4m-vy79",
-      "format": "Socrata",
+      "url": "https://data.delaware.gov/",
+      "format": "Socrata (budget positions; school staff salaries)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "school staff only",
+      "years": "budget years; school years",
       "update_frequency": "annual",
-      "notes": "No state-employee pay dataset found in the portal catalog (searches for salary, payroll, employee, positions). The budget dataset 2fby-ie7g includes position (POS) counts by agency and appropriation, usable for headcount. Educator Average Salary (rv4m-vy79) and Educator Salary Distribution (5tvj-rx46) cover school staff only.",
-      "dataset_ids": ["2fby-ie7g", "rv4m-vy79", "5tvj-rx46"]
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["2fby-ie7g", "rv4m-vy79", "5tvj-rx46"],
+      "notes": "No state-employee pay dataset (catalog searched for payroll, salary, salaries, compensation, earnings, employees). The budget dataset 2fby-ie7g carries budgeted position counts by agency, usable for headcount only. Educator Average Salary and Salary Distribution cover school districts, not the State.",
+      "license": "Public domain (as marked on data.delaware.gov)",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

@@ -39,14 +39,29 @@
     },
     "payroll": {
       "exists": "partial",
-      "url": "https://data.ny.gov/resource/t3vp-5tka",
-      "format": "Socrata: Title and Salary Listing t3vp-5tka (4,729 rows; title code, grade, negotiating unit, agency); Salary Information for State Authorities unag-2p27 (887,717 rows, includes base and actual salary and overtime, employee-level); MTA Employee Payroll kcjb-nf3e (from 2025)",
+      "url": "https://data.ny.gov/d/t3vp-5tka",
+      "format": "Socrata datasets",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "authorities: fiscal years; updated 2025-12-01 (unag-2p27)",
-      "update_frequency": "annual (authorities); monthly (MTA)",
-      "notes": "No official statewide agency employee payroll file; SeeThroughNY is run by a private think tank and is not official. Headcount: enacted appropriation datasets carry Estimated FTEs by agency and program. SUNY employee counts: r7v3-sp8n. Local authority salary sets: fx93-cifz, wryv-rizw, 9yx9-29p4.",
-      "ids": ["t3vp-5tka", "unag-2p27", "kcjb-nf3e", "r7v3-sp8n"]
+      "years": "Title and Salary Listing current (updated October 2, 2026); authorities by fiscal year; MTA from 2025",
+      "update_frequency": "annual; MTA monthly",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["t3vp-5tka", "unag-2p27", "kcjb-nf3e", "fx93-cifz"],
+      "notes": "No official statewide agency payroll file. Title and Salary Listing gives filled_positions by agency and title with grade and bargaining unit, so headcount by agency and title is possible (pay only as grade). State authorities (unag-2p27) and the MTA (kcjb-nf3e) publish row-level pay with base, overtime and other pay. SeeThroughNY has state payroll but is a private think tank's site, so it isn't used; Open Book New York (osc.ny.gov) showed no payroll download.",
+      "license": "No license stated; public information of New York State agencies",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

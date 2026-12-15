@@ -46,14 +46,32 @@
       "notes": "Timeline for 2027-2029: State Budget Committee agency hearings held Oct 29, Nov 9 and Nov 10, 2026 (agency presentations and 001A requests posted). Governor presents recommended budget in January 2027 (2025 cycle: 2025-01-16), General Assembly passes HB 1001 by end of April 2027 session."
     },
     "payroll": {
-      "exists": "partial",
+      "exists": "yes",
       "url": "https://www.in.gov/itp/state-employees/employee-salaries",
-      "format": "Web search by agency and name; no download seen",
+      "format": "search by agency and name",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "Current",
-      "update_frequency": "Unknown",
-      "notes": "Individual annualized salaries searchable by agency/name; no aggregate by job title and no bulk file found on the hub. Local/school salaries are in DLGF Gateway (gateway.ifionline.org, reachable)."
+      "years": "current",
+      "update_frequency": "unknown",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "Annualized salaries searchable one agency or name at a time; no download, and the Indiana Data Hub's transparency organization holds no salary dataset.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Indiana's salaries are only a one-search-at-a-time lookup with no file (checked December 15, 2026)."
     },
     "grants": {
       "exists": "partial",

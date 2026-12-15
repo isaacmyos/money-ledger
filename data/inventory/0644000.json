@@ -38,14 +38,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://data.lacity.org/d/g9h8-fvhu",
-      "format": "Socrata (CSV/JSON/API)",
+      "url": "https://controllerdata.lacity.org/d/g9h8-fvhu",
+      "format": "Socrata dataset (SODA API; data.lacity.org redirects to controllerdata.lacity.org)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "Pay years 2017-2026 (2013-2018 legacy: pazn-qyym)",
-      "update_frequency": "Updated 2026-11-25 (bi-weekly per description)",
-      "notes": "City Employee Payroll (Current): department, job title, employment type, regular/overtime/other/total pay, benefit pay, plus gender and ethnicity. Includes Water and Power, Airports, Harbor. Row-level with names, so aggregate by dept/job title only. Also lacity-2.payroll.socrata.com viewer.",
-      "dataset_ids": ["g9h8-fvhu", "pazn-qyym"]
+      "years": "pay years 2017-2026; 2013-2018 in pazn-qyym",
+      "update_frequency": "biweekly (updated November 25, 2026)",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": true,
+        "names_present": true
+      },
+      "dataset_ids": ["g9h8-fvhu", "pazn-qyym"],
+      "notes": "City Employee Payroll (Current): pay_year, fms_department_title, job_title, job_class_pgrade, employment_type, job_status, mou_title, regular_pay, overtime_pay, all_other_pay, total_pay, benefit_pay, gender, ethnicity. Includes Water and Power, Airports and Harbor, which the Workforce section may want to split out. No hire date or annual rate.",
+      "license": "Creative Commons Attribution 4.0 International (dataset license); attribution: Controller, City of Los Angeles",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

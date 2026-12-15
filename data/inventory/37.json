@@ -44,15 +44,32 @@
       ]
     },
     "payroll": {
-      "exists": "partial",
+      "exists": "no",
       "url": "https://oshr.nc.gov/state-employee-resources/classification-compensation/compensation",
-      "format": "OSHR pay plans, salary grade ranges and annual compensation report (PDF); OpenBudget has a state employees by department view at https://openbudget.nc.gov/working/state-employees-departments",
-      "machine_readable": "unknown",
+      "format": "pay plans and annual compensation report (PDF)",
+      "machine_readable": false,
       "reachable_from_workspace": true,
       "years": "",
       "update_frequency": "",
-      "notes": "Employee-level salaries are public record in NC but the official state employee pay database was not confirmed. The OpenBudget employees-by-department page is the best lead for headcount; check it in a browser.",
-      "ids": []
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "nc.gov's Open Budget section links only HR resource pages for state employees; no salary file or dataset was found.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "North Carolina publishes no payroll or salary data file, only pay plans and reports (checked December 15, 2026)."
     },
     "grants": {
       "exists": "yes",

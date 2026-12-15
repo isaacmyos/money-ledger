@@ -43,20 +43,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://data.vermont.gov/d/jgqy-2smf",
-      "format": "Socrata datasets (CSV/JSON via API)",
+      "url": "https://data.vermont.gov/d/g7qe-dtz3",
+      "format": "Socrata datasets (SODA API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "current base salaries (as of 2026-11-25); total compensation FY2009-FY2026",
-      "update_frequency": "base salaries refreshed about monthly; total compensation annual/periodic",
-      "notes": "jgqy-2smf fields: name, job_title, department, reg_temp, salary, salary_type, data_as_of. Total compensation has job_title, department, agency, pay, overtime, benefits and total_compensation. Files include names, so we must aggregate by title or department and never show individuals. Headcount = row count.",
-      "ids": [
-        "jgqy-2smf",
-        "g7qe-dtz3 (FY2025-2026)",
-        "2is8-zt8g (FY2020-2024)",
-        "69uf-6qeu (FY2015-2019)",
-        "dbyi-rak2 (FY2009-2014)"
-      ]
+      "years": "FY2009-FY2026 (four sets); base salaries current",
+      "update_frequency": "annual; base salaries monthly",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": true,
+        "names_present": true
+      },
+      "dataset_ids": ["g7qe-dtz3", "2is8-zt8g", "69uf-6qeu", "dbyi-rak2", "jgqy-2smf"],
+      "notes": "Total Compensation and Expenses: agency, department, job_title, job_type, pay, other_pay, overtime_units, overtime_pay, total_pay, total_benefits, total_compensation, fy. Employee Salaries (jgqy-2smf): department, job_title, reg_temp, salary, salary_type. No hire date.",
+      "license": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "yes",

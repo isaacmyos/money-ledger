@@ -44,15 +44,32 @@
       "blockedReason": "www.newarknj.gov answers robots.txt with a Cloudflare 403; DLGS's statewide user-friendly budget database is self-reported, has gaps, and Newark's lines don't balance, so it can't pass the checks (checked 2026-12-14)."
     },
     "payroll": {
-      "exists": "unknown",
-      "url": null,
-      "format": null,
+      "exists": "no",
+      "url": "https://data.newarknj.gov",
+      "format": "Tableau Server data hub",
       "machine_readable": false,
       "reachable_from_workspace": false,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Not found. The data.newarknj.gov site is a Tableau Server and its listing needs a login.",
-      "dataset_ids": []
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "The listing needs a login (REST API answered 401); www.newarknj.gov answers robots.txt with a Cloudflare 403.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Newark's data hub needs a login and the City's website answers with a Cloudflare bot block (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

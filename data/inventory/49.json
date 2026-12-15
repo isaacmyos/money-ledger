@@ -45,14 +45,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://old.transparent.utah.gov/job_title_search.php",
-      "format": "Web tools: Job Pay Search, Highest Paid Jobs, Most Common Jobs, Wage Trends, Compensation Downloader",
+      "url": "https://transparent.utah.gov/entities/compensation-downloader",
+      "format": "JSON per entity and fiscal year (Compensation Downloader)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "unknown",
-      "update_frequency": "unknown",
-      "notes": "Job-title aggregates exist without needing names. The Compensation Downloader is mentioned in the site menu; its output formats were not tested.",
-      "ids": []
+      "years": "fiscal years (FY2025 State of Utah file is 122 MB)",
+      "update_frequency": "annual",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": false,
+        "other_pay": true,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "Transparent Utah (State Auditor) pay lines with fund, org1-org4 (department to unit), cat1-cat3 (for example Employees Wages, Leave Paid, Employee Benefits; whether overtime has its own category was not confirmed), employee_name, title and net_amount. The State of Utah (entity 1) and other large entities are static files at storage.googleapis.com/tu-large-entity-data-response-bucket/entity_compensation/<id>/<year>.json; other entities come from the site's query service (GET ?function=getEntityCompensation). These are the app's own endpoints, not a documented API; no robots.txt on either host. Also covers Salt Lake City (entity 571).",
+      "license": "Creative Commons Attribution 4.0 (site footer); utah.gov Terms of Use not read",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

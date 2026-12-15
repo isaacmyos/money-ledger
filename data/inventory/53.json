@@ -44,15 +44,30 @@
       "ids": []
     },
     "payroll": {
-      "exists": "yes",
-      "url": "https://fiscal.wa.gov/Staffing/Salaries",
-      "format": "Web report; full download is sent by email request to leap@leg.wa.gov",
+      "exists": "partial",
+      "url": "https://data.wa.gov/d/y3ds-rkew",
+      "format": "Socrata (2010-2013 only); current file by email request",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "2021-2025",
+      "years": "2010-2013 on data.wa.gov; 2021-2025 by request",
       "update_frequency": "annual",
-      "notes": "Lists agency, position title and salary. The download link is a mailto, so the file is not directly fetchable. Documentation PDFs: /staffing/SalaryDataFAQ.pdf. Also a K-12 salaries page. Data.wa.gov has no statewide payroll dataset (only older 2010-2013 annual salary data).",
-      "ids": []
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["y3ds-rkew"],
+      "notes": "Annual Salary 2010 thru 2013: agency, agencytitle, jobtitle, employeename and salary per year. The current Fiscal Information file (agency, position title, salary) is sent only on request by email to LEAP (a mailto link), which is the owner's call. fiscal.wa.gov also has staffing by biennium.",
+      "license": "No license stated; public record of the State of Washington",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

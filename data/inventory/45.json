@@ -39,12 +39,30 @@
     "payroll": {
       "exists": "yes",
       "url": "https://www.admin.sc.gov/transparency/state-salaries",
-      "format": "web query by agency and job title",
+      "format": "Drupal search form (agency, job, name)",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "current (last updated October 31, 2026)",
+      "years": "current",
       "update_frequency": "monthly",
-      "notes": "Page returns 200; individual-level, no export found."
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "The page shows no rows until a search is run and has no export.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "South Carolina's salaries are only a one-search-at-a-time query with no file (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

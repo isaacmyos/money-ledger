@@ -45,10 +45,28 @@
       "url": "https://www.maine.gov/osc/administration/data-share",
       "format": "Excel, one file per calendar year",
       "machine_readable": true,
-      "reachable_from_workspace": true,
-      "years": "2006-2025 (2025 file is non-legislative employees)",
-      "update_frequency": "Annual",
-      "notes": "Verified https://www.maine.gov/osc/sites/maine.gov.osc/files/inline-files/2025EmployeeWageandBendata_NONLEG_bulkdownload.xlsx (1.9 MB, about 16,000 rows). Columns: Year, Company Number/Name (agency), name fields, Position Number, Job Title, Regular Wages, Stipend, Overtime, Dental, Health, Life, MainePERS, Paid FML. Names are present; aggregate by agency and job title, never show individuals. Open Checkbook also lists compensation by name."
+      "reachable_from_workspace": false,
+      "years": "2006-2025",
+      "update_frequency": "annual",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "The files (agency, position number, job title, regular wages, stipend, overtime, benefits) were read in the earlier inventory, but www.maine.gov now answers even robots.txt with a CloudFront 403 'Request blocked'.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "www.maine.gov answers the workspace with a CloudFront bot block (HTTP 403), even for robots.txt (checked December 15, 2026)."
     },
     "grants": {
       "exists": "partial",

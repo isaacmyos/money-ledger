@@ -40,15 +40,30 @@
       "dataset_ids": []
     },
     "payroll": {
-      "exists": "unknown",
-      "url": "https://opendata.utah.gov/salt-lake-city",
-      "format": "unknown",
-      "machine_readable": false,
-      "reachable_from_workspace": false,
-      "years": "",
-      "update_frequency": "",
-      "notes": "Utah's Transparent Utah site traditionally publishes employee pay for state and many local governments; SLC coverage not confirmed. The council-adopted staffing document PDF (on the budget page) gives positions by department.",
-      "dataset_ids": []
+      "exists": "yes",
+      "url": "https://transparent.utah.gov/entities/compensation-downloader",
+      "format": "JSON from Transparent Utah's query service (entity 571, Salt Lake City)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "fiscal years (FY2025 checked)",
+      "update_frequency": "annual",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": false,
+        "other_pay": true,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "Salt Lake City's pay lines on the State Auditor's Transparent Utah: org1 (department), fund, cat1-cat3 and description (pay type such as longevity pay or benefits), employee_name, title, net_amount. Fetched with GET ?function=getEntityCompensation from the site's query service (an app endpoint, not a documented API). www.slc.gov itself disallows Claude's agents, but this is the State's site.",
+      "license": "Creative Commons Attribution 4.0 (Transparent Utah footer)",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

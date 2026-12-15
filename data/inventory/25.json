@@ -53,20 +53,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://cthrupayroll.mass.gov/",
-      "format": "Socrata dataset with SODA API and CSV; CTHRU Payroll front end",
+      "url": "https://cthru.data.socrata.com/d/9ttk-7vz6",
+      "format": "Socrata dataset (SODA API); CTHRU Payroll front end",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "Calendar years 2009-2026 (2.7 million rows)",
-      "update_frequency": "weekly (updated 2026-12-08)",
-      "notes": "Columns include year, department/division, position title, position type, base, overtime, buyout and total pay, annual rate, bargaining group, department code. Rows carry employee names; we must aggregate by department and position title only. Quasi-government payroll also published (tc5d-8ckm, k5ub-he65, v6ig-nmbz). New Hires dataset pnz5-htzq.",
-      "dataset_ids": [
-        "9ttk-7vz6 (Commonwealth Payroll v4)",
-        "tc5d-8ckm",
-        "k5ub-he65",
-        "v6ig-nmbz",
-        "pnz5-htzq"
-      ]
+      "years": "calendar 2010-2026 (2009 partial; about 150,000 to 170,000 rows a year)",
+      "update_frequency": "weekly (updated December 8, 2026)",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": true,
+        "names_present": true
+      },
+      "dataset_ids": ["9ttk-7vz6", "tc5d-8ckm"],
+      "notes": "Commonwealth of Massachusetts Payroll v4: department_division, department_code, position_title, position_type, annual_rate, pay_base_actual, pay_overtime_actual, pay_buyout_actual, pay_other_actual, pay_total_actual, bargaining group, service_end_date. No hire date. Quasi-government payroll is tc5d-8ckm (annual rate and year-to-date pay by job).",
+      "license": "No license on the dataset; public record of the Commonwealth of Massachusetts",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

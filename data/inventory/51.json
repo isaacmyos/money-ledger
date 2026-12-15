@@ -38,15 +38,32 @@
       "ids": []
     },
     "payroll": {
-      "exists": "partial",
+      "exists": "yes",
       "url": "https://www.datapoint.apa.virginia.gov/salaries.php",
-      "format": "Web dashboard, per-employee",
+      "format": "AngularJS dashboard fed by POST queries (salaryConnection.php)",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "by fiscal year",
-      "update_frequency": "unknown",
-      "notes": "Employees listed by ID with agency, salary and bonuses; job titles not seen in entries checked. Agency-level totals and headcount should be derivable.",
-      "ids": []
+      "years": "FY2016-FY2025",
+      "update_frequency": "annual",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "The page POSTs a query to salaryConnection.php and then reads a generated JSON file; there is no export file. Entries carry an employee ID, agency, salary and bonuses but no job title.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Data Point's salaries load only through POST queries, with no file (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

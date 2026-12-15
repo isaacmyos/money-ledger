@@ -49,15 +49,32 @@
       ]
     },
     "payroll": {
-      "exists": "partial",
+      "exists": "no",
       "url": "https://hr.nv.gov/Sections/Compensation/Compensation_Schedules/",
-      "format": "PDF/Excel pay schedules by class; no official employee-level or aggregate payroll download found",
-      "machine_readable": "partial",
+      "format": "pay schedules (PDF/Excel)",
+      "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "current schedules",
-      "update_frequency": "unknown",
-      "notes": "Official source only has pay grade ranges and a workforce report. Employee-level pay is on transparentnevada.com (not a government site; unofficial, so do not rely on it without checking). Headcount could come from the OpenGov budget (positions/FTE) via ViewPPBBSummary.aep (position-based budget).",
-      "ids": ["https://openbudget.nv.gov/OpenGov/ViewPPBBSummary.aep"]
+      "years": "current",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "Official sources have pay grade schedules and a workforce report only. transparentnevada.com carries pay by employee but is a private site, not the State.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Nevada publishes no official payroll or salary data, only pay schedules; the salary site that exists is private (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

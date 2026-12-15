@@ -48,14 +48,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://www.opendataphilly.org/datasets/city-employee-earnings/",
-      "format": "Carto SQL / CSV (https://phl.carto.com/api/v2/sql?q=SELECT+*+FROM+employee_earnings&format=csv)",
+      "url": "https://phl.carto.com/api/v2/sql?q=SELECT%20*%20FROM%20employee_earnings",
+      "format": "Carto SQL API (CSV or JSON)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "calendar 2019 through 2026 Q3 (100,200 rows in 2026; 1,600 to 1,700 distinct titles per year)",
+      "years": "calendar 2019 to 2026 third quarter (about 100,000 to 130,000 rows a year, quarterly)",
       "update_frequency": "quarterly",
-      "notes": "Individual-level rows with title, job_code, department_name, base_salary, overtime and gross pay by quarter. We would aggregate by title and department only and drop names. Some quarterly gross pay values are negative adjustments.",
-      "dataset_ids": ["employee_earnings (Carto)", "employee_salaries_archive (explorer name)"]
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": true,
+        "names_present": true
+      },
+      "dataset_ids": ["employee_earnings"],
+      "notes": "Columns: calendar_year, quarter, last_name, first_name, title, job_code, department_name, department_number, base_salary, salary_type, base_gross_pay_qtd, overtime_gross_pay_qtd, longevity_gross_pay_qtd, post_separation_gross_pay_qtd, miscellaneous_gross_pay_qtd, employee_category, termination_month, termination_year. Some quarterly values are negative adjustments. phl.carto.com has no rule for us or for all agents.",
+      "license": "Not read in this pass (OpenDataPhilly dataset page); public record of the City of Philadelphia",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "yes",

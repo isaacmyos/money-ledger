@@ -44,15 +44,32 @@
       "dataset_ids": []
     },
     "payroll": {
-      "exists": "unknown",
-      "url": "",
-      "format": "",
+      "exists": "no",
+      "url": "https://data.raleighnc.gov",
+      "format": "none found",
       "machine_readable": false,
-      "reachable_from_workspace": false,
+      "reachable_from_workspace": true,
       "years": "",
       "update_frequency": "",
-      "notes": "No payroll dataset on the hub. North Carolina public employee salary data may be published on raleighnc.gov (blocked); not verified.",
-      "dataset_ids": []
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "The Hub and ArcGIS Online have only parks staffing layers; raleighnc.gov was blocked in the inventory pass.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: no employee payroll or salary data was found on the city's sites or open data portal (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

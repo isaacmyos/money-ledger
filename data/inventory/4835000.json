@@ -51,18 +51,31 @@
     "payroll": {
       "exists": "yes",
       "url": "https://data.houstontx.gov/dataset/payroll",
-      "format": "CSV on CKAN, one per year",
+      "format": "CSV per year (CKAN; Action API exempt)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "Payroll 2018 through 2026 (2026 file is small, year in progress)",
-      "update_frequency": "periodic (record modified 2026-10-20)",
-      "notes": "Row-per-employee-position with a hashed employee ID (no names). Fields: Hash1, Hash2, Birth Year, Gender, Race, Pay Grade, FLSA Status, EEOJ Code, Employment Type, Department ID/Name, Status, Year, Date Position Began/Ended, Annual Base Salary, Gross Pay, Base Pay, Overtime Pay, Other Pay. It has pay grade, not job title; aggregate by department and pay grade only (we never show individuals). Over 20,000 employees per description, so headcount is derivable.",
-      "ids": [
-        "package abd7e8ac-0f7a-4f98-ae3d-36954a641a87",
-        "8fd8aaa8-3ed4-4aef-b5b6-b4bc65e5c2ab (2026)",
-        "45ddcd98-a432-4583-99cb-5e018ed5367c (2025)",
-        "34b676df-4ff1-412a-b8d0-83eda0306388 (2024)"
-      ]
+      "years": "calendar 2018-2026 (2026 in progress)",
+      "update_frequency": "periodic (modified October 20, 2026)",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": false,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": true,
+        "hire_date": true,
+        "full_part_time": true,
+        "names_present": false
+      },
+      "dataset_ids": [
+        "abd7e8ac-0f7a-4f98-ae3d-36954a641a87",
+        "45ddcd98-a432-4583-99cb-5e018ed5367c"
+      ],
+      "notes": "Columns: Hash1, Hash2 (hashed IDs, no names), Birth Year, Gender, Race, Pay Grade, FLSA Status, EEOJ Code, Employment Type, Department ID, Department Name, Status, Year, Date Position Began, Date Position Ended, Annual Base Salary, Gross Pay, Base Pay, Overtime Pay, Other Pay. Pay grade and EEO job category instead of job title.",
+      "license": "Open Data Commons Attribution License (ODC-By) 1.0; attribution: City of Houston open data portal",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

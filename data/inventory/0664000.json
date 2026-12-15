@@ -42,14 +42,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer",
-      "format": "ArcGIS Feature Service",
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0",
+      "format": "ArcGIS feature service table (paged query API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "2021 to 2023 (Year field); appears stale after 2023",
-      "update_frequency": "unknown, not updated for 2024-2026",
-      "notes": "HR Payroll Dataset, 1.41M rows of earnings lines: Business_Title, Division_Name, Department_Name, Earning_Code, Description, Pay_End_Date, Year, Amount, KEY1. Has a KEY1 per-employee key, so aggregate by title or department only; never show individuals. Headcount derivable from distinct KEY1.",
-      "dataset_ids": ["1884a7c3c1df47839ff582a267a1fcee"]
+      "years": "2021-2023 only (1,409,348 earnings lines)",
+      "update_frequency": "not updated since 2023 (item modified November 25, 2026)",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["1884a7c3c1df47839ff582a267a1fcee"],
+      "notes": "HR Payroll Dataset: KEY1 (per-employee key, no names), Business_Title, Division_Name, Department_Name, Earning_Code, Description, Pay_End_Date, Year, Amount. Earning codes give regular, overtime and other splits; headcount from distinct KEY1. Only three years.",
+      "license": "City of Sacramento Open Data Terms of Use (machine use counts as acceptance, with an indemnity); the owner accepted these terms for the Sacramento checkbook on December 14, 2026 (docs/checkbooks-requests.md)",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

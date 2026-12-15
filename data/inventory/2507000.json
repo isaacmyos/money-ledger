@@ -37,12 +37,28 @@
     "payroll": {
       "exists": "yes",
       "url": "https://data.boston.gov/dataset/employee-earnings-report",
-      "format": "CKAN CSV (one per calendar year)",
+      "format": "CSV per calendar year (CKAN; Action API exempt)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "2011 to 2025 (annual; latest resource 29b3544f-752a-4cb1-a6af-a1de153d20a0 has 25,397 rows)",
-      "update_frequency": "Annual (dataset updated 2026-03-02)",
-      "notes": "Row per employee, with NAME (we must never display individuals; aggregate only), DEPARTMENT_NAME, TITLE, REGULAR, RETRO, OTHER, OVERTIME, INJURED, DETAIL, QUINN_EDUCATION, TOTAL GROSS, POSTAL. Aggregate by department or title for headcount and overtime. Headcount (FTEs) also in the budget book."
+      "years": "calendar 2011-2025",
+      "update_frequency": "annual (dataset modified March 2, 2026)",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["employee-earnings-report", "29b3544f-752a-4cb1-a6af-a1de153d20a0"],
+      "notes": "Employee Earnings Report: NAME, DEPARTMENT_NAME, TITLE, REGULAR, RETRO, OTHER, OVERTIME, INJURED, DETAIL, QUINN_EDUCATION, TOTAL GROSS, POSTAL. Includes Boston Public Schools. 2023 is XLSX and 2022 a sheet export; a payroll categories file explains the columns.",
+      "license": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0 (package license)",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

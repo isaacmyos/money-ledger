@@ -37,14 +37,32 @@
       "notes": "403 from workspace; City Manager recommended budget is typically released in spring with adoption in June (not verified)."
     },
     "payroll": {
-      "exists": "unknown",
-      "url": null,
-      "format": null,
+      "exists": "no",
+      "url": "https://gisdata.tucsonaz.gov",
+      "format": "none found",
       "machine_readable": false,
-      "reachable_from_workspace": false,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Not reachable."
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "Only a police sworn-staffing table (11 rows, 'Historical staffing') turned up in an ArcGIS Online search of the City's organization.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: no employee payroll or salary data was found on the city's sites or open data portal (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

@@ -37,14 +37,32 @@
       "notes": "Mayor submits proposed budget to Council in March; Council adopts by end of June (pattern from dataset dates: proposed Mar, adopted Jun). Next cycle FY2028 proposal expected March 2027. Process PDFs and bills are linked from https://www.honolulu.gov/bfs/executive-program-and-budget/ (docushare PDFs). Proposed IDs: FY26 7sq2-y9vx, FY25 mpdv-p8pt, FY24 ejp8-2fun, FY23 6s4t-8syz, FY22 hi8x-h7cf, FY21 cgu9-vsgm."
     },
     "payroll": {
-      "exists": "unknown",
-      "url": "http://www11.honolulu.gov/hrjobclass/index3.htm",
-      "format": "HTML (job class and pay schedules)",
+      "exists": "no",
+      "url": "https://data.honolulu.gov",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": null,
-      "notes": "No employee payroll dataset on the portal. Budget datasets carry object codes (salaries) by department and division, and the budget program book PDFs list authorized positions. Pay schedules via Dept of Human Resources site."
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "The Socrata catalog has no payroll or salary dataset (budget datasets carry salary object codes by department only).",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: no employee payroll or salary data was found on the city's sites or open data portal (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

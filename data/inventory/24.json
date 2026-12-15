@@ -38,13 +38,29 @@
     },
     "payroll": {
       "exists": "partial",
-      "url": "https://opendata.maryland.gov/resource/x8qy-486w.json",
-      "format": "Socrata (FTE counts by agency/unit/program)",
+      "url": "https://opendata.maryland.gov/d/x8qy-486w",
+      "format": "Socrata dataset (FTE counts)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "FY2017-FY2027 (about 80,500 to 91,000 FTEs statewide)",
-      "update_frequency": "Annual",
-      "notes": "Headcount by program is machine-readable. Actual pay is not published as data; DBM posts the State Salary Plan (salary ranges by class, https://dbm.maryland.gov/employees/Pages/SalaryInformation.aspx). Operating budget object codes carry salary spend by program."
+      "years": "FY2017-FY2027",
+      "update_frequency": "annual (updated August 10, 2026)",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["x8qy-486w"],
+      "notes": "State of Maryland Full Time Equivalents: agency, unit and program with an FTE count per fiscal year. Headcount only; no pay by employee or title (the catalog has no payroll or salary dataset). DBM's salary plan gives ranges only.",
+      "license": "Public Domain (as marked on opendata.maryland.gov)",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "yes",

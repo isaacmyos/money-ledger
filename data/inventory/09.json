@@ -40,15 +40,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://openpayroll.ct.gov/",
-      "format": "Socrata dataset (per-employee rows; aggregate by job_cd_descr/agency)",
+      "url": "https://data.ct.gov/d/9m78-yc88",
+      "format": "Socrata dataset, one row per paycheck (SODA API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "FY2010 to present (2010-2014 in ajs4-6pgz; 2015 on in 9m78-yc88, about 30.25M rows, latest check_dt 2026-12-15)",
-      "update_frequency": "each pay period",
-      "notes": "Fields include calendar_year, deptid, job_cd_descr, ee_class_descr, full_part, annual_rate, salaries_wages, overtime, fringe, tot_gross, agency, department, union_descr. Per-employee names present in source; aggregate only by job title or agency. Open Pension rmqj-976w also available.",
-      "dataset_ids": ["9m78-yc88", "ajs4-6pgz", "rmqj-976w"],
-      "api": "https://data.ct.gov/resource/9m78-yc88.json"
+      "years": "calendar 2015-2026 (about 1.7 to 1.9 million rows a year); FY2010-FY2014 in ajs4-6pgz with fewer fields",
+      "update_frequency": "each pay period (rows updated December 10, 2026)",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": true,
+        "hire_date": true,
+        "full_part_time": true,
+        "names_present": true
+      },
+      "dataset_ids": ["9m78-yc88", "ajs4-6pgz"],
+      "notes": "Open Payroll (Office of the State Comptroller). Columns include agency, department, deptid, job_cd_descr, ee_class_descr, full_part, annual_rate, salaries_wages, overtime, other, fringe, tot_gross, orig_hire, term_date, union_descr, check_dt. Aggregate with SoQL group by; names must never be shown. openpayroll.ct.gov allows all agents.",
+      "license": "Public Domain (as marked on data.ct.gov)",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

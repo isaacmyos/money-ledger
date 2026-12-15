@@ -40,15 +40,32 @@
       "dataset_ids": []
     },
     "payroll": {
-      "exists": "unknown",
-      "url": "",
-      "format": "",
+      "exists": "no",
+      "url": "https://www.columbusauditor.org",
+      "format": "City Auditor's Transparency Portal",
       "machine_readable": false,
       "reachable_from_workspace": false,
       "years": "",
       "update_frequency": "",
-      "notes": "Blocked; not verified.",
-      "dataset_ids": []
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "www.columbusauditor.org's robots.txt has User-agent: * with Disallow: /; the open data Hub is GIS only; Ohio Checkbook does not answer the workspace.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "The City Auditor's transparency site disallows every path for all agents, and no other payroll source was found (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

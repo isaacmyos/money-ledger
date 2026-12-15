@@ -43,13 +43,30 @@
     "payroll": {
       "exists": "partial",
       "url": "https://data.burlingtonvt.gov",
-      "format": "Hub page (City Workforce Demographics)",
+      "format": "Hub page (2023 workforce demographics)",
       "machine_readable": false,
       "reachable_from_workspace": true,
       "years": "2023",
-      "update_frequency": "irregular",
-      "notes": "Workforce demographics page only; no salary dataset found in the Hub search for payroll, salary, wages. Personnel costs are available as expense accounts in the General Fund budget service (b6b19291...) by department, but not by job title.",
-      "dataset_ids": ["276f8b76cba1408f85efa93cf488d5d7"]
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["276f8b76cba1408f85efa93cf488d5d7"],
+      "notes": "Only a 2023 workforce demographics page; no salary dataset on the Hub (payroll, salary, wages) or ArcGIS Online. Personnel cost by department is in the budget service.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: Burlington has no payroll or salary data, only a 2023 demographics page (checked December 15, 2026)."
     },
     "grants": {
       "exists": "yes",

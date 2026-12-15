@@ -44,15 +44,32 @@
       "ids": []
     },
     "payroll": {
-      "exists": "partial",
+      "exists": "yes",
       "url": "https://stories.opengov.com/westvirginia/a3f1a82b-80a0-4ecf-8962-5bc43a9f7d6e/published/AiYMFCo5g",
-      "format": "OpenGov Total Compensation report (2024, 62,587 rows, updated 2026-02-12)",
+      "format": "OpenGov Stories app (Total Compensation 2024)",
       "machine_readable": false,
       "reachable_from_workspace": true,
       "years": "2024",
       "update_frequency": "annual",
-      "notes": "Pay by employee name and department/agency with no job title column, so we can aggregate by agency only. Needs a browser.",
-      "ids": []
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "62,587 rows by employee and agency, no job title, only through the OpenGov browser app.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "West Virginia's compensation report is only in an OpenGov browser app with no file or documented API (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

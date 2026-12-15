@@ -37,14 +37,32 @@
       "notes": "Process (from the budget page and Council notes): resident budget survey and community meetings Sept 2026 (District A to E), Mayor's proposed budget presented about late Sept, Council committee hearings in Oct-Nov, Council adoption in December before the Jan 1 fiscal year. The Council's Budget/Audit/Board of Review Committee heard the CAO's October 2026 monthly budget report on Dec 8, 2026: year-to-date revenue about $649.3M versus a $595.1M forecast."
     },
     "payroll": {
-      "exists": "unknown",
-      "url": "https://data.nola.gov (dataset wx2k-rsac)",
-      "format": "Socrata",
-      "machine_readable": true,
+      "exists": "no",
+      "url": "https://data.nola.gov",
+      "format": "none found",
+      "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": "Updated 2025-12-05",
-      "notes": "Only 'City Jobs Hiring Data' (wx2k-rsac, hire actions from Civil Service). No salary or headcount-by-department dataset found. Positions (FTE) by department are in the adopted budget PDFs."
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "Only City Jobs Hiring Data (wx2k-rsac); no salary or headcount-by-department dataset.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: no employee payroll or salary data was found on the city's sites or open data portal (checked December 15, 2026)."
     },
     "grants": {
       "exists": "partial",

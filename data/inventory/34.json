@@ -45,14 +45,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://data.nj.gov/Governor-s-Transparency-Data/YourMoney-Agency-Payroll/iqwc-r2w7",
-      "format": "Socrata dataset (employee-level rows; aggregate by agency/title only)",
+      "url": "https://data.nj.gov/d/iqwc-r2w7",
+      "format": "Socrata dataset (SODA API), quarterly year-to-date snapshots",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "calendar years with quarterly snapshots (CALENDAR_YEAR, CALENDAR_QUARTER, AS_OF_DATE); updated 2026-11-05",
-      "update_frequency": "quarterly",
-      "notes": "2,847,245 rows. Fields include FULL_NAME (do not display), SALARY_HOURLY_RATE, MASTER_DEPARTMENT_AGENCY_DESC, MASTER_SECTION_DESC, MASTER_TITLE_DESC, EMPLOYEE_RELATIONS_GROUP. Use SoQL group by agency/title to aggregate and count headcount. Authority payroll is kiki-imre (293,674 rows, includes regular pay, overtime, YTD earnings). Pension members: 44xg-bswk, nma7-ti96.",
-      "ids": ["iqwc-r2w7", "kiki-imre", "44xg-bswk", "nma7-ti96"]
+      "years": "calendar 2010-2026 (about 160,000 to 185,000 rows a year)",
+      "update_frequency": "quarterly (updated November 5, 2026)",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": true,
+        "hire_date": true,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["iqwc-r2w7", "kiki-imre"],
+      "notes": "YourMoney Agency Payroll: master_department_agency_desc, master_section_desc, master_title_desc, salary_hourly_rate, compensation_method, original_employment_dte, master_ytd_regular_pay, master_ytd_overtime_payments, master_ytd_all_other_payments, master_ytd_earnings and the pay-type columns. Rows repeat each quarter (use the last as_of_date of a year). No full/part-time flag. Authority payroll is kiki-imre.",
+      "license": "No license stated on the dataset; reused as a public record of the State of New Jersey with attribution",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

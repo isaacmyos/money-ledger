@@ -40,15 +40,30 @@
       "ids": []
     },
     "payroll": {
-      "exists": "yes",
+      "exists": "partial",
       "url": "https://ai.wyo.gov/divisions/human-resources/consultative-services/compensation/pay-tables-salary-averages",
-      "format": "Web page with statewide average pay by position classification (2024-2026); pay tables",
+      "format": "pay tables and salary averages by classification (Google Drive files)",
       "machine_readable": false,
       "reachable_from_workspace": true,
       "years": "2024-2026",
       "update_frequency": "monthly",
-      "notes": "A&I Human Resources. The 500 KB page loads but no file links were found in static HTML, so a browser is needed. Individual pay on WyOpen is not needed.",
-      "ids": []
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "Statewide average pay by position classification, posted as linked Google Drive files (format not verified; drive.google.com robots allows /file). No agency breakdown and no file per employee; WyOpen's salary search is a POST form.",
+      "license": "Public record of the State of Wyoming",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

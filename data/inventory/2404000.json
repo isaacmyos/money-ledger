@@ -36,13 +36,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://data.baltimorecity.gov/datasets/0bceed42ed994e65bec410bdf9c383c8",
-      "format": "ArcGIS Feature Service",
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0",
+      "format": "ArcGIS feature service table (paged query API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "FY2011 to FY2025 (about 13,300 to 19,100 rows a year; 231,945 rows total)",
-      "update_frequency": "Annual (last edit Dec 2025)",
-      "notes": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0. Fields: ID, Name, JobTitle, AgencyID, AgencyName, HireDate, AnnualSalary, GrossPay, FiscalYear. Names are present, so aggregate by JobTitle or agency only. Headcount and positions by agency also appear in the Agency Detail volumes."
+      "years": "FY2011-FY2025 (231,945 rows)",
+      "update_frequency": "annual (item modified December 8, 2025)",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": true,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["0bceed42ed994e65bec410bdf9c383c8"],
+      "notes": "Baltimore City Employee Salaries: ID, Name, JobTitle, AgencyID, AgencyName, HireDate, AnnualSalary, GrossPay, FiscalYear. Gross pay but no overtime split. Many older copies of the same table exist on the organization; use this item. data.baltimorecity.gov crawl-delay 60.",
+      "license": "No license attached to the item; public record of the City of Baltimore",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

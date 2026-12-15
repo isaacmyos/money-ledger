@@ -39,12 +39,30 @@
     "payroll": {
       "exists": "yes",
       "url": "https://pennwatch.pa.gov/Employees/Salaries",
-      "format": "web search by agency, salary range, monthly as-of date from July 201x",
+      "format": "search pages; the all-employees table loads by POST from pennwatch.pa.gov/service/Employee/searchall",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": null,
+      "years": "monthly as-of dates",
       "update_frequency": "monthly",
-      "notes": "Individual-level web view; no bulk export found."
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "The All Employees view (/Employees/Salaries/AllEmpSalData) is an empty DataTables shell filled by POST requests to an internal service; the only other outputs are per-search PDFs. data.pa.gov has only a 2015 municipal compensation table.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "PennWATCH serves salaries only through form-style POST requests and per-search PDFs, with no file (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

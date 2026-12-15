@@ -46,14 +46,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://data.sfgov.org/d/88g8-5mnd",
-      "format": "Socrata dataset",
+      "url": "https://data.sf.gov/d/88g8-5mnd",
+      "format": "Socrata dataset (SODA API; data.sfgov.org redirects to data.sf.gov)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "2013 to 2026 (calendar and fiscal year)",
-      "update_frequency": "updated 2026-12-07",
-      "notes": "Employee Compensation: 1.18M rows by job family, job, department, organization group, salary, overtime, benefits. No names (job-level records), so safe to aggregate. Also Budget - FTE (4zfx-f2ts) for authorized headcount by job and department, FY budget years.",
-      "dataset_ids": ["88g8-5mnd", "4zfx-f2ts", "ixg8-tyau (Budget - Salaries)"]
+      "years": "calendar and fiscal years 2013-2026",
+      "update_frequency": "updated December 14, 2026",
+      "fields": {
+        "agency": true,
+        "division": true,
+        "job_title": true,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": true,
+        "names_present": false
+      },
+      "dataset_ids": ["88g8-5mnd", "4zfx-f2ts"],
+      "notes": "Employee Compensation: year_type, year, organization_group, department, union, job_family, job, employee_identifier (no names), salaries, overtime, other_salaries, total_salary, retirement, health_and_dental, other_benefits, total_compensation, hours, employment_type. Budget FTE by job and department is 4zfx-f2ts.",
+      "license": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0; attribution given by the publisher: SF Controller's Office",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

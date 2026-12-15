@@ -39,12 +39,30 @@
     "payroll": {
       "exists": "yes",
       "url": "https://open.ga.gov/openga/stHome/acceptDisclaimer",
-      "format": "HTML web app (search)",
-      "machine_readable": null,
+      "format": "Open Georgia salary and travel search",
+      "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Salaries & Travel Reimbursement for executive branch personnel by name and title or functional area; bulk download not confirmed."
+      "years": "fiscal years",
+      "update_frequency": "annual",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [],
+      "notes": "Open Georgia's salaries and travel reimbursements (state, school and some local data) sit behind an Accept Disclaimer step (the URL itself is acceptDisclaimer). Accepting it is the owner's decision; nothing was accepted.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Open Georgia requires accepting a disclaimer before the salary search, which only the owner can decide (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

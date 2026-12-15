@@ -44,13 +44,30 @@
     "payroll": {
       "exists": "partial",
       "url": "https://data.sanjoseca.gov/dataset/employee-compensation-plan",
-      "format": "CSV (CKAN)",
+      "format": "CSV (pay ranges by classification)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "unknown (modified 2026-03-18)",
-      "update_frequency": "unknown",
-      "notes": "Employee Compensation Plans: appears to be pay schedules/ranges by classification, not actual pay. Contents not downloaded.",
-      "dataset_ids": ["employee-compensation-plan"]
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["employee-compensation-plan"],
+      "notes": "The portal holds only the Employee Compensation Plan (pay ranges), not actual pay. www.sanjoseca.gov answers robots.txt with an Akamai 403, so the City's own pay pages can't be checked.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "San Jose's portal has only pay ranges, and the City's website answers the workspace with an Akamai bot block (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

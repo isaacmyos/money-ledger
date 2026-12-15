@@ -50,13 +50,30 @@
     "payroll": {
       "exists": "yes",
       "url": "https://www.omb.nd.gov/financial-transparency/dashboards/employee-compensation-dashboard",
-      "format": "Employee Compensation dashboard (monthly payroll by agency and position from PeopleSoft); no file download confirmed",
-      "machine_readable": "unknown",
+      "format": "IBM Cognos dashboard",
+      "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "",
+      "years": "current",
       "update_frequency": "monthly",
-      "notes": "Dashboard has a Position Description filter, so aggregates by position and agency are possible. Check in a browser whether a data export exists. Headcount may also come from budget detail.",
-      "ids": []
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "The Employee Compensation dashboard is an embedded Cognos Analytics view (cognospubrep.nd.gov); the Mass Download page has only checkbook spending files.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "North Dakota's employee pay is only in a Cognos dashboard with no file or documented API (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

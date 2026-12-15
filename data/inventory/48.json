@@ -47,13 +47,28 @@
     "payroll": {
       "exists": "partial",
       "url": "https://hr.sao.texas.gov/WorkforceAnalysis/",
-      "format": "HTML report pages and PDFs (State Auditor's Office): FTE employees by agency, turnover, compensation and classification, salary schedules at https://hr.sao.texas.gov/CompensationSystem/SalarySchedules/",
+      "format": "State Auditor's workforce reports (HTML and PDF); a few agency datasets on data.texas.gov",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "unknown; reports by fiscal year",
+      "years": "fiscal years",
       "update_frequency": "annual",
-      "notes": "Aggregate headcount (FTE) and salary schedules exist. No official per-employee or by-title pay file found. The Comptroller's Employee Information System was retired on May 31, 2025. Third-party salary sites exist but are not official.",
-      "ids": []
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["pedx-fc9i", "ybwi-b7kw", "7vfk-2m7n"],
+      "notes": "Aggregate FTE headcount, turnover and salary schedules by agency from the State Auditor. The Comptroller's employee information system was retired on May 31, 2025. data.texas.gov has DFPS staff and salary tables only. Salary databases run by news outlets are not official and aren't used.",
+      "license": "Public record of the State of Texas",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",

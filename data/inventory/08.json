@@ -41,14 +41,29 @@
     },
     "payroll": {
       "exists": "partial",
-      "url": "https://dhr.colorado.gov/state-hr-professionals/state-of-colorado-pay-plans",
-      "format": "pay plan (ranges and steps per job class, searchable HTML)",
-      "machine_readable": false,
+      "url": "https://data.colorado.gov/d/rkmy-yymq",
+      "format": "Socrata dataset (one agency)",
+      "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "FY2026-27 pay plan",
-      "update_frequency": "annual",
-      "notes": "No actual-pay aggregate by job title found. DHR workforce data page https://www.colorado.gov/pacific/dhr/state-employee-demographics reachable (not examined). CDOT Payroll Expenditures (rkmy-yymq: employee count, amount, job title, region, fiscal year) is a Socrata aggregate for one agency.",
-      "dataset_ids": ["rkmy-yymq"]
+      "years": "fiscal years (CDOT only); updated December 8, 2026",
+      "update_frequency": "periodic",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": ["rkmy-yymq"],
+      "notes": "CDOT Payroll Expenditures: job title, personnel area, employee count and amount by fiscal year, for the Department of Transportation only. No statewide payroll dataset on data.colorado.gov (catalog searched for payroll, salary, salaries, compensation, earnings). The TOPS transparency host (cotransparency.state.co.us) did not connect. DHR pay plans give ranges only.",
+      "license": "Public Domain (as marked on data.colorado.gov)",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

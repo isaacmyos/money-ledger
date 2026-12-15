@@ -37,14 +37,32 @@
       "notes": "Mayor presents the proposal to City Council (news items on the site); Budget and Appropriations Committee holds hearings (https://www.bridgeportct.gov/government/boards-and-commissions/city-council/budget-and-appropriations-committee). Specific dates for the next cycle were not found."
     },
     "payroll": {
-      "exists": "unknown",
+      "exists": "no",
       "url": "https://www.bridgeportct.gov/",
-      "format": "n/a",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "n/a",
-      "update_frequency": "n/a",
-      "notes": "No employee pay data found. Budget PDFs list positions by department. CT state OpenPayroll/data.ct.gov does not cover municipal employees."
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "No pay data on the site; the State's Open Payroll does not cover city employees.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: no employee payroll or salary data was found on the city's sites or open data portal (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

@@ -41,14 +41,29 @@
     },
     "payroll": {
       "exists": "yes",
-      "url": "https://data.memphistn.gov (item 8407de8108474e1e987fc7c583fb1ad7)",
-      "format": "ArcGIS Feature Service",
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0",
+      "format": "ArcGIS feature service table (query API)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "current snapshot (item modified 2025-12-04); 8,202 rows",
-      "update_frequency": "periodic",
-      "notes": "COM Employee Titles and Salaries at https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0. Fields: Division_Name, Person_Name, Job_Title, Annual_Salary, Hourly_or_Per_Event_Rate, Category. Contains individual names; aggregate by division and job title only. No history by year.",
-      "ids": ["8407de8108474e1e987fc7c583fb1ad7"]
+      "years": "one snapshot (8,202 rows; item modified December 4, 2025)",
+      "update_frequency": "irregular",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["8407de8108474e1e987fc7c583fb1ad7"],
+      "notes": "COM Employee Titles and Salaries: Division_Name, Person_Name, Job_Title, Annual_Salary, Hourly_or_Per_Event_Rate, Category (values not read; it may mark full or part time). One snapshot, no history and no earnings.",
+      "license": "No license attached to the item; public record of the City of Memphis",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

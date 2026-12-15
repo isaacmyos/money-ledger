@@ -43,15 +43,32 @@
       "dataset_ids": []
     },
     "payroll": {
-      "exists": "unknown",
-      "url": "",
-      "format": "",
+      "exists": "no",
+      "url": "https://www.portland.gov/",
+      "format": "none found",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "",
       "update_frequency": "",
-      "notes": "No employee pay dataset found on the sites checked. Position counts (FTE) are in the budget book. Builders can try a public records request page or the employees.portland.gov site (not checked).",
-      "dataset_ids": []
+      "fields": {
+        "agency": false,
+        "division": false,
+        "job_title": false,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "Not on the Hub or ArcGIS Online; www.portland.gov blocked scripted requests in the checkbook triage.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "No payroll data was found, and the City's website blocks scripted requests (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

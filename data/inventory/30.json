@@ -40,15 +40,32 @@
       "dataset_ids": []
     },
     "payroll": {
-      "exists": "partial",
+      "exists": "yes",
       "url": "https://tableau-ext.mt.gov/t/DOA/views/SABHRSStateEmployeeData/EmployeeDataDashboard",
-      "format": "Tableau dashboard (State Employee Data)",
+      "format": "Tableau dashboard",
       "machine_readable": false,
       "reachable_from_workspace": true,
       "years": "current",
-      "update_frequency": "unknown",
-      "notes": "Dashboard on the Transparency in Government portal; fields and export not read from the workspace. Aggregate by agency and title only.",
-      "dataset_ids": []
+      "update_frequency": "",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "State Employee Data dashboard on Tableau; no file or documented API, as for Montana's checkbook.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Montana's employee data is only a Tableau dashboard with no file or documented API (checked December 15, 2026)."
     },
     "grants": {
       "exists": "unknown",

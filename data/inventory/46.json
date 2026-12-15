@@ -41,14 +41,32 @@
       "notes": "Page returns 200."
     },
     "payroll": {
-      "exists": "partial",
+      "exists": "yes",
       "url": "https://open.sd.gov/executive_salaries.aspx",
-      "format": "web table (executive salaries by title); employee salary query on Open SD",
+      "format": "web tables and lookups",
       "machine_readable": false,
-      "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Executive salaries by title only; other employees via individual lookups. Current Staffing Level report listed on the site."
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": false
+      },
+      "dataset_ids": [],
+      "notes": "open.sd.gov's robots.txt has User-agent: * with Disallow: /.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "open.sd.gov disallows every path for all agents in robots.txt (checked December 15, 2026)."
     },
     "grants": {
       "exists": "yes",

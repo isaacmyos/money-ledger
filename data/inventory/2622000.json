@@ -39,14 +39,32 @@
       "blockedReason": "detroitmi.gov answers even robots.txt with a Cloudflare challenge 403; data.detroitmi.gov has no budget dataset (checked 2026-12-14). Lead: the portal's FY2018-2021 checkbook dataset is a checkbook lead."
     },
     "payroll": {
-      "exists": "unknown",
-      "url": null,
-      "format": null,
-      "machine_readable": false,
+      "exists": "partial",
+      "url": "https://data.detroitmi.gov",
+      "format": "ArcGIS (one 2019 table)",
+      "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Only 'Mayoral Appointee Salaries' (eb2dce7b5bb9416aa08c3a5cbda93052, 86 rows, 2019). No citywide payroll or headcount dataset found on the hub; headcount (positions by department) is in the budget PDFs."
+      "years": "2019",
+      "update_frequency": "",
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": true,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": ["eb2dce7b5bb9416aa08c3a5cbda93052"],
+      "notes": "Only Mayoral Appointee Salaries (86 rows, 2019). No citywide payroll or headcount dataset.",
+      "license": "",
+      "verdict": "blocked",
+      "checked": "2026-12-15",
+      "blocked": true,
+      "blockedReason": "Not published: Detroit's only pay data is a 2019 list of 86 mayoral appointees (checked December 15, 2026)."
     },
     "grants": {
       "exists": "partial",

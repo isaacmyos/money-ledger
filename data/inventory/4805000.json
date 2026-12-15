@@ -53,13 +53,28 @@
     "payroll": {
       "exists": "partial",
       "url": "https://data.austintexas.gov/d/fxtq-ff2c",
-      "format": "Socrata dataset",
+      "format": "Socrata dataset (aggregated counts)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "workforce demographics from about 2020 on (data current as of 2025-06-14 per description)",
+      "years": "fiscal years from about 2020 (updated September 9, 2025)",
       "update_frequency": "periodic",
-      "notes": "City of Austin Workforce Demographics has hr_f_year_id, department_desc, position_title_desc, staffing_level_desc, employee_count, employee_class, plus demographic fields. That gives headcount by department and job title but no pay. No Socrata salary-by-title dataset was found by catalog search (searched salary, payroll, compensation, wages, pay). Also City of Austin Staff Vacancies rwxt-hhfi and an HR story page gv8x-jf38 (All City of Austin Employees). Austin's individual salary list may exist elsewhere; not found.",
-      "ids": ["fxtq-ff2c", "rwxt-hhfi", "gv8x-jf38", "ym8w-n945 (attrition)"]
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": true,
+        "regular_pay": false,
+        "overtime_pay": false,
+        "other_pay": false,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": true,
+        "names_present": false
+      },
+      "dataset_ids": ["fxtq-ff2c"],
+      "notes": "City of Austin Workforce Demographics: hr_f_year_id, department_desc, position_title_desc, staffing_level_desc, employee_class, employee_count (with ethnicity, gender and age groups). Headcount by department and title, but no pay; no salary dataset in the catalog.",
+      "license": "Public Domain (dataset license); City of Austin Open Data Terms of Use ask for credit",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

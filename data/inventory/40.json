@@ -39,15 +39,34 @@
       "notes": "Process timeline not extracted."
     },
     "payroll": {
-      "exists": "yes",
+      "exists": "partial",
       "url": "https://data.ok.gov/dataset/state-of-oklahoma-payroll-fiscal-year-2027",
-      "format": "CSV by month via CKAN",
+      "format": "CSV per quarter (2010-2020) or month (FY2021-FY2027) on CKAN",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "2010-FY2027 (through Oct 2026)",
+      "years": "calendar 2010-2020 and FY2021-FY2027",
       "update_frequency": "monthly",
-      "notes": "Verified header: REPORT_DATE, AGENCY_NUMBER, AGENCY_NAME, LAST_NAME, FIRST_INITIAL, MIDDLE_INITIAL, HOURS, AMOUNT, CHECK_DATE, ACCOUNT, ACCOUNT_DESCRIPTION. Names present: aggregate by agency and account only. No job title field, so headcount is agency-level only.",
-      "dataset_ids": ["state-of-oklahoma-payroll-fiscal-year-2027"]
+      "fields": {
+        "agency": true,
+        "division": false,
+        "job_title": false,
+        "regular_pay": true,
+        "overtime_pay": true,
+        "other_pay": true,
+        "annual_salary": false,
+        "hire_date": false,
+        "full_part_time": false,
+        "names_present": true
+      },
+      "dataset_ids": [
+        "state-of-oklahoma-payroll-fiscal-year-2027",
+        "state-of-oklahoma-payroll-fiscal-year-2026",
+        "state-of-oklahoma-payroll-2019"
+      ],
+      "notes": "Columns: REPORT_DATE, AGENCY_NUMBER, AGENCY_NAME, LAST_NAME, FIRST_INITIAL, MIDDLE_INITIAL, HOURS, AMOUNT, CHECK_DATE, ACCOUNT, ACCOUNT_DESCRIPTION. The account splits regular pay, overtime and other pay types, so agency payroll by pay type and approximate headcount work, but there is no job title. CKAN Action API is on the reviewed exemption list (docs/operations.md).",
+      "license": "Creative Commons Attribution (as licensed on data.ok.gov for 2010-FY2024; FY2025 onward show none)",
+      "verdict": "partial",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "partial",
