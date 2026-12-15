@@ -68,9 +68,11 @@
         "d4398684-4ffe-4cc7-b8ee-6c989d3f2b74",
         "2e2a7235-707e-41f5-bf72-c9472d24bb76"
       ],
-      "notes": "Columns: Name, Department, Dept ID, Start Date, Termination Date, Effective Date, Job Code, Job Title, Full/Part, Hourly Rate, Total Gross, Overtime Premium, Overtime Regular, Compensatory Time, Sick Leave Payout, Vacation Leave Payout. The resource download link redirects to the file store and works; the dataset pages answer with a Cloudflare Turnstile check (as in the budgets triage), so the license can't be read and the other years' resource IDs come from the inventory. robots.txt allows the download path; crawl-delay 10.",
+      "notes": "Columns: Name, Department, Dept ID, Start Date, Termination Date, Effective Date, Job Code, Job Title, Full/Part, Hourly Rate, Total Gross, Overtime Premium, Overtime Regular, Compensatory Time, Sick Leave Payout, Vacation Leave Payout. The resource download link redirects to the file store and works; the dataset pages answer with a Cloudflare Turnstile check (as in the budgets triage), so the license can't be read and the other years' resource IDs come from the inventory. robots.txt allows the download path; crawl-delay 10. December 15, 2026 (payroll worker): not built. The yearly files are served only from data.milwaukee.gov (the 2025 file is /dataset/95905131-8293-4d4c-92c3-2d59cda7f29d/resource/562e3c33-d7c0-4fa2-b7da-6aa31026ae53/download/2025_salary_data_request_final_redacted.csv, on the same host), the host whose pages answer with a Cloudflare Turnstile 403, as the checkbook and budget items record; under the lead's instruction a bot block on the host means blocked, so no payroll file was downloaded. robots.txt (one * group plus a Crawl-delay 10 group, no group naming EveryTaxDollarBot or Claude's agents) disallows /api/ and /datastore/*, and data.milwaukee.gov is not on the reviewed API allowlist, so the CKAN Action API and datastore are not a route either. One CKAN resource_show request was made before robots.txt's /api/ line was read; it was not repeated and nothing from it was used beyond confirming the file's host.",
       "license": "Not readable (dataset pages answer with a browser check); public record of the City of Milwaukee",
-      "verdict": "buildable",
+      "verdict": "blocked",
+      "blocked": true,
+      "blockedReason": "Milwaukee's yearly salary files are served only from data.milwaukee.gov, which answers with a Cloudflare Turnstile bot block (HTTP 403), and its robots.txt disallows the API and datastore for all agents (checked December 15, 2026).",
       "checked": "2026-12-15"
     },
     "grants": {
