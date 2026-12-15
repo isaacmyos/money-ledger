@@ -1,0 +1,309 @@
+{
+  "worker": "payroll-mo",
+  "entries": [
+    {
+      "url": "https://data.mo.gov/resource/32yd-5xay.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2012 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2012.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "529b719143656b9526ad7c6a76b25e0a1412c202958755e96fbd064b0fc778f4",
+      "bytes": 5380957
+    },
+    {
+      "url": "https://data.mo.gov/resource/32yd-5xay.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2012 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2012.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d62b19038a183715325f29ce2dcf5921278761198a5fcaefb4bb29bb7469193e",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/53ys-svak.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2020 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2020.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "53b8a949b09fa4a307241c1fe0279703bc712306eed3e70c79cda6b8272ae5b6",
+      "bytes": 7400435
+    },
+    {
+      "url": "https://data.mo.gov/resource/53ys-svak.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2020 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2020.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a3eb0a1b1c1051b855f213e0da6e185016959bb5aeffe52cd8e9ce5815513b54",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/7j8x-y8ki.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2021 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2021.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "be62904482ad58a99e709f105e22214c8b477417ab99eaf911c6bef0be0dd84f",
+      "bytes": 5237754
+    },
+    {
+      "url": "https://data.mo.gov/resource/7j8x-y8ki.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2021 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1cb8e79d13ffd6b9d4ade455d70a9e68523bc3856191d38c098cadc042e2c4a3",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/7m33-xh7t.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2022 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2022.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "7171dd49b4dbb498b0145dbb5f3dd05dd14227bd5046a89340262aa77bdee88a",
+      "bytes": 5273936
+    },
+    {
+      "url": "https://data.mo.gov/resource/7m33-xh7t.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2022 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8e75cdb7eb04bf75a286dc13c2fdacd8e44084a77ab17ee2f245078a131faf28",
+      "bytes": 152
+    },
+    {
+      "url": "https://data.mo.gov/resource/8ama-dpbv.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2010 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2010.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "85a6a453e3e4afbf4730a08b94b1200a2900df28687a1276195bea43adf4395f",
+      "bytes": 5335960
+    },
+    {
+      "url": "https://data.mo.gov/resource/8ama-dpbv.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2010 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2010.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9c68504a1d1478e285a01355fd2459ac4cd9416c6d7da8a58729ac0332f957a9",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/8yf2-bu4d.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2015 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2015.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "246d166691bd9126a8402595dbb9ac2b61485f1b3536c213b73763feeb8a7a9f",
+      "bytes": 5417956
+    },
+    {
+      "url": "https://data.mo.gov/resource/8yf2-bu4d.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2015 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2015.json",
+      "retrieved": "2026-12-15",
+      "sha256": "48eab3bf1005ecf82779fdd372b7474882d7b4d90cc2c35acc310376593331e2",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/a6nm-4wbm.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2013 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2013.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "ba5f76104ec5e70be6c3e193f19b37e467d20f26f29fb791720f6d1d8aa40a2a",
+      "bytes": 5336431
+    },
+    {
+      "url": "https://data.mo.gov/resource/a6nm-4wbm.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2013 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2013.json",
+      "retrieved": "2026-12-15",
+      "sha256": "413e9f1a3c33cc7077fa6e594c5d82a2443f62083638ef7bd7eb8c10e96e25f3",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/d5qn-3gs9.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2023 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2023.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "89b5ed3291ec5853eef723ec6645ab88adf8cd17605ad681eb2af618cc978199",
+      "bytes": 5387116
+    },
+    {
+      "url": "https://data.mo.gov/resource/d5qn-3gs9.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2023 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3d472301197ee997a658087a9c5d18a480aa30ce2b9aef62d079da54d72f475f",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/g8g2-6fyn.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2018 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2018.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "31a368e198c825e8993efb434aeeb99ec4fd41cfb0ea524186afd4d267fcf279",
+      "bytes": 5662483
+    },
+    {
+      "url": "https://data.mo.gov/resource/g8g2-6fyn.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2018 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2018.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ddddd7f5db80b940c24d0a83b5de7f831b3a99bf641bdd86fa9a37145ed95e80",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/gapb-jve5.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2007 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2007.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "b480d5d885ea3b068b616cd4dee935c434236f20242fcb847ec9ddc28bc3c281",
+      "bytes": 6348050
+    },
+    {
+      "url": "https://data.mo.gov/resource/gapb-jve5.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2007 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2007.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8fc8897e7e367aa66ab89458d8021813b41db3f1ee826fd3d8f05a02d3caff99",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/hj93-xter.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2011 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2011.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "b22d4b1df977f66b9abf0f62b10b38c3e08f69d1f88d4c57de0d90b7849aeaed",
+      "bytes": 5729392
+    },
+    {
+      "url": "https://data.mo.gov/resource/hj93-xter.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2011 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2011.json",
+      "retrieved": "2026-12-15",
+      "sha256": "45a63666da7120ce686901f6d9d2baf75ed53cc1f83adf3845415d62bf885798",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/i6tz-nkqw.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2014 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2014.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "f69f25987a0d464b7735ae918a8e3997e1aaf9276ca21a0bf9751e24f3c8c0b0",
+      "bytes": 5509415
+    },
+    {
+      "url": "https://data.mo.gov/resource/i6tz-nkqw.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2014 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2014.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8fa18df4a92be116203d14f494e33b67730807ce5013dbd720cd516b66cf4306",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/j82q-875v.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2009 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2009.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "9706316274b06827a516c3fc8b9db1098f033dcffeb5ccdd28ecd0c6b82d9093",
+      "bytes": 5696238
+    },
+    {
+      "url": "https://data.mo.gov/resource/j82q-875v.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2009 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2009.json",
+      "retrieved": "2026-12-15",
+      "sha256": "dccb20a5afe6487cd53887b75cdab8069dd7951116dbd35a7c958fc8da3965c7",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/mesr-3mki.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2017 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2017.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "86a0d23c3baeb1c1adc59882fdfc3332c4a5e1ce02ca3bdcb8248bac83eab45e",
+      "bytes": 5547037
+    },
+    {
+      "url": "https://data.mo.gov/resource/mesr-3mki.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2017 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2017.json",
+      "retrieved": "2026-12-15",
+      "sha256": "43514d6e269ea2033ebc645ac0f81c4dd6cc6ac57a9c57f6493fef1c92e9ae8c",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/nkgr-ek2r.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2024 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2024.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "c563dee16b17c03f3f2ec88c40da8468467c8e5237b6ebd2ecf1ec26aabf1e2f",
+      "bytes": 5409536
+    },
+    {
+      "url": "https://data.mo.gov/resource/nkgr-ek2r.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2024 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "43e6997d9baed0046a456d3e0c40a05ce216aa54668fce295e50baab6af13c05",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/przm-8aj2.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2025 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2025.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "f14e133515bd2922ba03ba50ea0a7f410e7a8fbda5f4be2c72097d23ae579e35",
+      "bytes": 5477195
+    },
+    {
+      "url": "https://data.mo.gov/resource/przm-8aj2.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2025 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a70d02ebc7a615d89d63665460ea696e470a5976725b295d6eea5ec9609909a7",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/qy64-qzrf.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2016 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2016.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "a9813c9bdf4ab7e9c1984017cc2894026d688bac01503f01b0a23aa8bc1357ef",
+      "bytes": 5617993
+    },
+    {
+      "url": "https://data.mo.gov/resource/qy64-qzrf.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2016 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2016.json",
+      "retrieved": "2026-12-15",
+      "sha256": "bba4a68b77b52ee299e72874e7f89e8ff2c38046b469b7a44041ff15418e1f24",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/uccy-42en.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2008 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2008.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "3420e27fb042b836ee02691dbab3650dba43d9eb170376126e99a7b23be736d1",
+      "bytes": 6315695
+    },
+    {
+      "url": "https://data.mo.gov/resource/uccy-42en.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2008 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2008.json",
+      "retrieved": "2026-12-15",
+      "sha256": "24283f357acb99fa17e585ec03001ed439fcbb7e7e5b1cd5db3aa931dee91b3f",
+      "bytes": 151
+    },
+    {
+      "url": "https://data.mo.gov/resource/wnyf-5ce9.csv?%24query=SELECT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_name%29%29%20AS%20person%2C%20agency_name%20AS%20agency%2C%20position_title%20AS%20title%2C%20ytd_gross_pay%20AS%20pay%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "2019 State Employee Pay, rows without names (SoQL)",
+      "path": "data/raw/payroll/mo/2019.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "cf8ad09b0d826f269c72b25e511a314a3c61a033791ab9a5fd00ad467bb2b0f9",
+      "bytes": 5499366
+    },
+    {
+      "url": "https://data.mo.gov/resource/wnyf-5ce9.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross_pay%29%20AS%20total%2C%20count%28DISTINCT%20case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%20NULL%2C%20true%2C%20employee_name%29%29%20AS%20named%2C%20sum%28case%28starts_with%28employee_name%2C%20%27PROTECTED%20%28PUBLIC%20SAFETY%29%27%29%2C%201%2C%20true%2C%200%29%29%20AS%20protected%2C%20sum%28case%28ytd_gross_pay%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negatives%2C%20sum%28case%28agency_name%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20noagency%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20min%28calendar_year%29%20AS%20first%2C%20max%28calendar_year%29%20AS%20last",
+      "label": "2019 State Employee Pay, rows, gross pay and distinct names counted on data.mo.gov (SoQL)",
+      "path": "data/raw/payroll/mo/totals-2019.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2efebde0e4705244ffb6e2be3980bf6b17c4676849889dfd90050f121da28e09",
+      "bytes": 151
+    }
+  ]
+}
