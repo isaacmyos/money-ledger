@@ -1,0 +1,85 @@
+{
+  "worker": "payroll-or",
+  "entries": [
+    {
+      "url": "https://data.oregon.gov/resource/4cmg-5yp4.json?%24query=SELECT%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%2C%20count%28*%29%20AS%20n%20WHERE%20fiscal_year%20%3D%20%272022%27%20GROUP%20BY%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%20ORDER%20BY%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%20LIMIT%20200000",
+      "label": "DAS Salaries of State Agencies, fiscal year 2022, grouped (SoQL)",
+      "path": "data/raw/payroll/or/fy2022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "414318f0a2c6f82303e97ccde6507c5569c36415416f4e66bbfa7555cc6a7b8a",
+      "bytes": 3052791
+    },
+    {
+      "url": "https://data.oregon.gov/resource/4cmg-5yp4.json?%24query=SELECT%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%2C%20count%28*%29%20AS%20n%20WHERE%20fiscal_year%20%3D%20%272023%27%20GROUP%20BY%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%20ORDER%20BY%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%20LIMIT%20200000",
+      "label": "DAS Salaries of State Agencies, fiscal year 2023, grouped (SoQL)",
+      "path": "data/raw/payroll/or/fy2023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "832a920d2b51afa4dc6210cd1f0b830c040cb13167435dc62d299ccb5685429b",
+      "bytes": 3061339
+    },
+    {
+      "url": "https://data.oregon.gov/resource/4cmg-5yp4.json?%24query=SELECT%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%2C%20count%28*%29%20AS%20n%20WHERE%20fiscal_year%20%3D%20%272024%27%20GROUP%20BY%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%20ORDER%20BY%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%20LIMIT%20200000",
+      "label": "DAS Salaries of State Agencies, fiscal year 2024, grouped (SoQL)",
+      "path": "data/raw/payroll/or/fy2024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f4b5ac1cd2fc5a23537ae6c521ab55ea942447250bafa3e725b637a86e409a75",
+      "bytes": 3043670
+    },
+    {
+      "url": "https://data.oregon.gov/resource/4cmg-5yp4.json?%24query=SELECT%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%2C%20count%28*%29%20AS%20n%20WHERE%20fiscal_year%20%3D%20%272025%27%20GROUP%20BY%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%20ORDER%20BY%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%20LIMIT%20200000",
+      "label": "DAS Salaries of State Agencies, fiscal year 2025, grouped (SoQL)",
+      "path": "data/raw/payroll/or/fy2025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e67279f13f3a81f78125c18e9c1e73cd38f6b00ca6f60e0e2a5dfbe75225ae44",
+      "bytes": 2967946
+    },
+    {
+      "url": "https://data.oregon.gov/resource/4cmg-5yp4.json?%24query=SELECT%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%2C%20count%28*%29%20AS%20n%20WHERE%20fiscal_year%20%3D%20%272026%27%20GROUP%20BY%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%20ORDER%20BY%20agency%2C%20agency_title%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20annual_salary%20LIMIT%20200000",
+      "label": "DAS Salaries of State Agencies, fiscal year 2026, grouped (SoQL)",
+      "path": "data/raw/payroll/or/fy2026.json",
+      "retrieved": "2026-12-15",
+      "sha256": "167d06b0468dd8330e6e2f208f1601878e088e220923beff66c4469458843c20",
+      "bytes": 2852569
+    },
+    {
+      "url": "https://data.oregon.gov/resource/4cmg-5yp4.json?%24query=SELECT%20fiscal_year%2C%20agency%2C%20count%28*%29%20AS%20rows%20GROUP%20BY%20fiscal_year%2C%20agency%20ORDER%20BY%20fiscal_year%2C%20agency%20LIMIT%205000",
+      "label": "DAS Salaries of State Agencies, rows by fiscal year and agency number (SoQL)",
+      "path": "data/raw/payroll/or/agencies.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8f23f677577942e348cd1dc03a3d25b6a9135bee3667e54db984cfb4379a5afc",
+      "bytes": 49452
+    },
+    {
+      "url": "https://data.oregon.gov/resource/4cmg-5yp4.json?%24query=SELECT%20fiscal_year%2C%20classification%2C%20count%28*%29%20AS%20rows%20WHERE%20classification%20IN%20%28%27GOVERNOR%27%2C%20%27SECRETARY%20OF%20STATE%27%2C%20%27ATTORNEY%20GENERAL%27%2C%20%27SPEAKER%20OF%20THE%20HOUSE%27%2C%20%27PRESIDENT%20OF%20THE%20SENATE%27%2C%20%27REPRESENTATIVE%27%2C%20%27SENATOR%27%29%20GROUP%20BY%20fiscal_year%2C%20classification%20ORDER%20BY%20fiscal_year%2C%20classification%20LIMIT%201000",
+      "label": "DAS Salaries of State Agencies, rows for statewide offices and legislative seats by fiscal year (SoQL)",
+      "path": "data/raw/payroll/or/offices.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d609e85a77488fe4056d07d01cfc4bee866fc18f7290966674eb72ce59a13bed",
+      "bytes": 5704
+    },
+    {
+      "url": "https://data.oregon.gov/resource/4cmg-5yp4.json?%24query=SELECT%20fiscal_year%2C%20count%28*%29%20AS%20rows%2C%20sum%28annual_salary%29%20AS%20salary%20GROUP%20BY%20fiscal_year%20ORDER%20BY%20fiscal_year%20LIMIT%20100",
+      "label": "DAS Salaries of State Agencies, rows and annual salaries summed by fiscal year (SoQL)",
+      "path": "data/raw/payroll/or/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d42c3b255f2d2b1f7409025c9219ba697b32c8e3742baa4c78f66faedde507f4",
+      "bytes": 769
+    },
+    {
+      "url": "https://data.oregon.gov/resource/a4i6-ntr6.json?%24query=SELECT%20fiscal_year%2C%20agency_1%2C%20agency%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20salary%2C%20count%28*%29%20AS%20n%20WHERE%20fiscal_year%20IN%20%28%272022%27%2C%20%272023%27%2C%20%272024%27%2C%20%272025%27%2C%20%272026%27%29%20GROUP%20BY%20fiscal_year%2C%20agency_1%2C%20agency%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20salary%20ORDER%20BY%20fiscal_year%2C%20agency_1%2C%20agency%2C%20classification%2C%20full_part_time%2C%20service_type%2C%20salary%20LIMIT%2020000",
+      "label": "Oregon Lottery salaries, fiscal years 2022 to 2026, grouped (SoQL)",
+      "path": "data/raw/payroll/or/lottery.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b3fa9157b0798c9571afecdcdef110c613081ac632f64434675382f3205b7360",
+      "bytes": 193270
+    },
+    {
+      "url": "https://data.oregon.gov/resource/a4i6-ntr6.json?%24query=SELECT%20fiscal_year%2C%20count%28*%29%20AS%20rows%2C%20sum%28salary%29%20AS%20salary%20GROUP%20BY%20fiscal_year%20ORDER%20BY%20fiscal_year%20LIMIT%20100",
+      "label": "Oregon Lottery salaries, rows and salaries summed by fiscal year (SoQL)",
+      "path": "data/raw/payroll/or/lottery-totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "79e7a99796152c028f3bc013cecc880269bcbd784d9ac134eae79a882e3690bf",
+      "bytes": 631
+    }
+  ]
+}
