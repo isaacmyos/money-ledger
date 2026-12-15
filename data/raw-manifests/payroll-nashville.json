@@ -1,0 +1,1349 @@
+{
+  "worker": "payroll-nashville",
+  "entries": [
+    {
+      "url": "https://nashville.maps.arcgis.com/sharing/rest/content/items/9cf6b90ded004e218df2c037f0c4f94b/data",
+      "label": "Metro Government Employee Earnings Metadata (Department of Finance, PDF)",
+      "path": "data/raw/payroll/nashville/metadata.pdf",
+      "retrieved": "2026-12-15",
+      "sha256": "cd137241b2891ca38b56886252fa82354b3919ce1abf5ff19982235be9ab71bb",
+      "bytes": 168451
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Regular_Pay%22%2C%22outStatisticFieldName%22%3A%22Regular_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Overtime_Pay%22%2C%22outStatisticFieldName%22%3A%22Overtime_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Supplemental_Pay%22%2C%22outStatisticFieldName%22%3A%22Supplemental_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Longevity%22%2C%22outStatisticFieldName%22%3A%22Longevity%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Payouts%22%2C%22outStatisticFieldName%22%3A%22Payouts%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Other_Pay%22%2C%22outStatisticFieldName%22%3A%22Other_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Total_Pay%22%2C%22outStatisticFieldName%22%3A%22Total_Pay%22%7D%5D&groupByFieldsForStatistics=Fiscal_Year&orderByFields=Fiscal_Year&f=json",
+      "label": "Metro Government Employee Earnings, rows and pay columns summed by fiscal year on the server (outStatistics)",
+      "path": "data/raw/payroll/nashville/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "33b561bc536d1c86a2055265fbfe1f7fb2b2431c7b88f2f02f5c62a51bc7fdfe",
+      "bytes": 4326
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, the table's row count",
+      "path": "data/raw/payroll/nashville/count.json",
+      "retrieved": "2026-12-15",
+      "sha256": "de9aa2f57d71ebf31e15885be2db891500d68929d7ec16ec13051d9db0f5637b",
+      "bytes": 16
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2015&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, fiscal 2015, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/nashville/people-fy2015.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d32165786510f8af625964c8476c77309a6fee2221fd69cfd2c4b88973d8a80f",
+      "bytes": 17
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2016&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, fiscal 2016, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/nashville/people-fy2016.json",
+      "retrieved": "2026-12-15",
+      "sha256": "aa1e95f4a7fcc745056004dbf7d11026c464959125c8d2d236c59ede9c50368e",
+      "bytes": 17
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2017&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, fiscal 2017, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/nashville/people-fy2017.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a1b5814144c134be01653dd20c106e0f82167bcbf505bc509b445d821bfa8684",
+      "bytes": 17
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2018&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, fiscal 2018, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/nashville/people-fy2018.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9daf1ea1c5153a199b42bf7bf65c74ab4faa598abdb2285a00d1295bf715f038",
+      "bytes": 17
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2019&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, fiscal 2019, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/nashville/people-fy2019.json",
+      "retrieved": "2026-12-15",
+      "sha256": "259bc419a26ebf24c436ad8430ab14a7489215ebaee66060b6a5c5767844f329",
+      "bytes": 17
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2020&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, fiscal 2020, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/nashville/people-fy2020.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7d2be4e842d5c2bcddfe9d1888df505cd191c668db2d22ba699325d7e8e32184",
+      "bytes": 17
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2021&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, fiscal 2021, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/nashville/people-fy2021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "38d99db16c43db8edc67eba2449b75d77c6c6964cd43b1b3c97481a8fa8a1a59",
+      "bytes": 17
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2022&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, fiscal 2022, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/nashville/people-fy2022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e7a3798c116b45e7a08f8cf69f63cf9b8dd28647ef771d67fabde6de6f92b820",
+      "bytes": 17
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2023&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, fiscal 2023, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/nashville/people-fy2023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "bc9270077ff98191b288a98ef77071726f01ce182ff11a2ffe844f8fe12f5c3f",
+      "bytes": 17
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2024&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, fiscal 2024, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/nashville/people-fy2024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4fe2214d3b87825d08691cb492a819355ece419477090bdfec5b54e41f484ba6",
+      "bytes": 17
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2025&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Metro Government Employee Earnings, fiscal 2025, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/nashville/people-fy2025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "23edd26587d0d4e1878505bb26e7d846050446f00b0b89b58497e746a08979f7",
+      "bytes": 17
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 1 to 2000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-000.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b61a01712032bcfecf734215d0bf0c676ef51fc2460fba8fd0e4a652ff2fb0db",
+      "bytes": 597369
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=10000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 10001 to 12000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-005.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fc627cd3e79615d0cb11176125aff015604435dbd608228724bc24c099be5786",
+      "bytes": 615965
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=100000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 100001 to 102000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-050.json",
+      "retrieved": "2026-12-15",
+      "sha256": "311a8ab46656e286a1f6b70a95e780c717fa4c21ce9840d33140fdb34e5d1210",
+      "bytes": 600314
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=102000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 102001 to 104000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-051.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0430f3df8cbf531ee77ec94c4376fd48843ce31a79112bea776383f6c3eb551d",
+      "bytes": 617546
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=104000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 104001 to 106000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-052.json",
+      "retrieved": "2026-12-15",
+      "sha256": "97e2bb625045b6a76120d65ce38b5831261a8d09f6ff2f218b95c5ef2cf291f8",
+      "bytes": 612288
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=106000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 106001 to 108000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-053.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6c76c30153f008669ef9671b51b5c8b883cf4570244865798670c45fc3bd558b",
+      "bytes": 616735
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=108000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 108001 to 110000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-054.json",
+      "retrieved": "2026-12-15",
+      "sha256": "874e60b2e574abfc033cee1f79dd2f9726eb0a8a79053b0c53ff63a85f80de3d",
+      "bytes": 627928
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=110000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 110001 to 112000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-055.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3627558071b8e1d2c37fd88fd8584fca4e2516e47bd08063b58552a6e9841a55",
+      "bytes": 621753
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=112000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 112001 to 114000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-056.json",
+      "retrieved": "2026-12-15",
+      "sha256": "cf727e0b43a6969bef28fb4d96fd009d7d459764489fd56712c8ee7ace2b7c73",
+      "bytes": 621035
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=114000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 114001 to 116000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-057.json",
+      "retrieved": "2026-12-15",
+      "sha256": "17a0c2148f0e663c29160ac93266a6e480877f47c582021bac591f819938e95f",
+      "bytes": 620601
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=116000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 116001 to 118000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-058.json",
+      "retrieved": "2026-12-15",
+      "sha256": "dc9da8fb0e31e699b4c4d4f1964acde5de71be180fe9422fc5cee409c98b7ac4",
+      "bytes": 624307
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=118000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 118001 to 120000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-059.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b5d4cfc66a23ff902b4355e8e9522222d05971952375024615575939361d17d1",
+      "bytes": 621351
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=12000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 12001 to 14000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-006.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8a1b779e2765a50f3fab80b91099590bc590bccf2f304f3b60f1fcec34a0bb6d",
+      "bytes": 616196
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=120000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 120001 to 122000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-060.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c1109cede2c5bb7293ec6aee4e8e885ac2197ead798b12452bd1be13002f8e23",
+      "bytes": 624971
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=122000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 122001 to 124000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-061.json",
+      "retrieved": "2026-12-15",
+      "sha256": "61124a11af27f09cbcb6424261eca25783745157ad5dce99dc2bfd7cfe6572a9",
+      "bytes": 621988
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=124000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 124001 to 126000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-062.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e94f206260137df71c3c16ad5b8b41b5547b830111c6dd2a9735b6f69c756dfe",
+      "bytes": 617257
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=126000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 126001 to 128000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-063.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e3be2e7a773b64cb768e52e2d7a4c15b15df281c446264a8c2aaaf660ae0218b",
+      "bytes": 604828
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=128000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 128001 to 130000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-064.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7d52edd1e1c0871dedd84e6d044c62e2ce18dc675140bbfce40ba65b416763f7",
+      "bytes": 609264
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=130000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 130001 to 132000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-065.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fe596a61ade9c8581eda1bb0a2d7f94fc391804bfd8f5717b89877c6f36f085a",
+      "bytes": 610187
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=132000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 132001 to 134000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-066.json",
+      "retrieved": "2026-12-15",
+      "sha256": "712ee6b34d5775018825d2b9deeb11ae6014783c06405f372047dd0bb1bc9b86",
+      "bytes": 615029
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=134000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 134001 to 136000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-067.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e181f5413de8e909403d462f65240051792a56fbd9110aef59fd403957326c92",
+      "bytes": 617162
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=136000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 136001 to 138000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-068.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a404cdde7cce34bab5bae6daa2dd3002d41cabd52c2d1869082bfe58aa237c67",
+      "bytes": 616957
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=138000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 138001 to 140000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-069.json",
+      "retrieved": "2026-12-15",
+      "sha256": "71061a176fd0858444f2b4fa01307bbe8171a8d532acb94a31f7ecedb2bfb826",
+      "bytes": 621025
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=14000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 14001 to 16000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-007.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f29d45697138acbb3a1d5b41f097845913644c4f7d2ac544cec551a5012e305f",
+      "bytes": 617425
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=140000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 140001 to 142000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-070.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c96df259a59b2b5b716312f0085195ffc460e912a9ea765c0ba055404c2f3a6a",
+      "bytes": 619874
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=142000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 142001 to 144000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-071.json",
+      "retrieved": "2026-12-15",
+      "sha256": "775486e7075d7025af9c1d66592a94f7cdc1dd3c510fe1baf89c4774fb6ccc41",
+      "bytes": 620497
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=144000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 144001 to 146000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-072.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0c20202c09a0efe48243a8e7942e2d8e8de8d9671c4dc614bb05d469ffc92f12",
+      "bytes": 617417
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=146000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 146001 to 148000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-073.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c23a82f69c3fa80cc05abaea8a7243337ffbfdc60a8ecb633f3ad6f2a546b8f4",
+      "bytes": 621315
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=148000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 148001 to 150000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-074.json",
+      "retrieved": "2026-12-15",
+      "sha256": "adf078956c5e46cf5b76561482468f44f90ed79155c9d73df4e58d8749302d67",
+      "bytes": 623590
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=150000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 150001 to 152000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-075.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6e463976cc1d6b487e124020ea006eeb19a95a702ab8a3a15b4177472cd969d9",
+      "bytes": 622775
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=152000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 152001 to 154000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-076.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e68e69e0c5734a63fcc70cf875b63314af0036a80c75a4fa63c5a7c82133217f",
+      "bytes": 606240
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=154000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 154001 to 156000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-077.json",
+      "retrieved": "2026-12-15",
+      "sha256": "40ae417258db3220b32d14da7d53934582afdd23e389c0e98fb8261c1a91ca62",
+      "bytes": 603937
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=156000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 156001 to 158000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-078.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d989e804415117ff490b1117501e698744304f28b3215ad21b27528436752c76",
+      "bytes": 614616
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=158000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 158001 to 160000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-079.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2f264cad38f247c4d3384b7056405f0d9582db0d31df9b708fa7ac6293e4a8dd",
+      "bytes": 616081
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=16000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 16001 to 18000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-008.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c11c6055b5a669c06fd362334987456dd686f77c067bafa9f64e236a20efccb1",
+      "bytes": 619066
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=160000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 160001 to 162000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-080.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e47c5695822ebc717a48cd941589258aa4689e3bfba8ca8778d78363542c5fa5",
+      "bytes": 619267
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=162000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 162001 to 164000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-081.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c3a80bf28ef3507b76dfc07f1425342cede188845557dc9c0ad35e7d6e28b42f",
+      "bytes": 623837
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=164000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 164001 to 166000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-082.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0b0770a96140f3c9830ad57b889388a512905ea8083d87865b1e95d465e7fd48",
+      "bytes": 625481
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=166000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 166001 to 168000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-083.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9b9769e27cb08ea8a9b7a9f3b48ca175f2b1c0655e460a3abe2c6f6eac826463",
+      "bytes": 626452
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=168000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 168001 to 170000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-084.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ff3856fd70877452644eb01408514fca4d6fe36af3d9cc8048b259733d4fe084",
+      "bytes": 628242
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=170000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 170001 to 172000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-085.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d74dab5bcff0806d127be68aef5be11dff90eb1ea2179b3006fa665aa71ccfb6",
+      "bytes": 626491
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=172000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 172001 to 174000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-086.json",
+      "retrieved": "2026-12-15",
+      "sha256": "24ede3e535f85e29e6ddd75fb877ff1cd6a95f3caffa31d016c8def68c6b3022",
+      "bytes": 621652
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=174000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 174001 to 176000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-087.json",
+      "retrieved": "2026-12-15",
+      "sha256": "cde1a0989216aa2c3c565430d97610895b180788d1c6227bd6252bee66c3b190",
+      "bytes": 623526
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=176000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 176001 to 178000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-088.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1a556edff3763947958c06f8fb224b975227eaa9720addddd501c6159584b2e4",
+      "bytes": 628945
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=178000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 178001 to 180000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-089.json",
+      "retrieved": "2026-12-15",
+      "sha256": "69d134682becea34a0e564b3a04fbc315736f727b25388e7dbea1eed9201f363",
+      "bytes": 625600
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=18000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 18001 to 20000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-009.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0ad5239a16ab075faae39169d91566f9277f67c740beaab3df9ba93c390a3363",
+      "bytes": 617094
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=180000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 180001 to 182000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-090.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3f8261cf87ef6c63345054b0a700a7b33550a8cdccc8649e37acd8c2720d2ed3",
+      "bytes": 610114
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=182000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 182001 to 184000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-091.json",
+      "retrieved": "2026-12-15",
+      "sha256": "41b54ce55dbf0a764db3ae166247096fb0ad0b0977efe3a84c47887a2cbc1cb1",
+      "bytes": 613080
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=184000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 184001 to 186000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-092.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4de1564b7058223e95a27cc8ff395cf7874082270ab1882468d666e72d63e981",
+      "bytes": 611745
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=186000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 186001 to 188000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-093.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2d92def1c2446d40ce045eb4b6cdab08d199e13677e0675da14bf7f922b0110b",
+      "bytes": 615357
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=188000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 188001 to 190000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-094.json",
+      "retrieved": "2026-12-15",
+      "sha256": "08633db5e6b297aa998eb1f5555365f671854ba3477b942c657540460f33a4e4",
+      "bytes": 614696
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=190000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 190001 to 192000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-095.json",
+      "retrieved": "2026-12-15",
+      "sha256": "93e62811d5cd7713b402c29d0863c7d4763001634c23603e98e5d26ba1b4c034",
+      "bytes": 619693
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=192000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 192001 to 194000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-096.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3b6d169d05bfa84f331b0fc203f7e9d372b9a57dc206bc805f256357d54c47eb",
+      "bytes": 620071
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=194000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 194001 to 196000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-097.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1cea92f8071121ba9517b198a9f30dcd3da50a620ca60cc46021c407e7821def",
+      "bytes": 620075
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=196000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 196001 to 198000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-098.json",
+      "retrieved": "2026-12-15",
+      "sha256": "df6b04a6681c6ac6b41aeaec304d9015350496545c77c0e1076dc9aac841ff10",
+      "bytes": 618910
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=198000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 198001 to 200000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-099.json",
+      "retrieved": "2026-12-15",
+      "sha256": "217982df7ce26d14d0e9a99aee5a37d56b76ee531f87789b06f0de97b0f67acd",
+      "bytes": 623583
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=2000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 2001 to 4000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-001.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1995a2a7f0c1e0d5b35227a79cc17bbf15426f3242ac7bfbf3ac78916630e161",
+      "bytes": 601603
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=20000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 20001 to 22000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-010.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b85309fe04c35661ffd0959761c14988f7fdb4f8b56232f8fb637d3617cd0a3f",
+      "bytes": 621185
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=200000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 200001 to 202000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-100.json",
+      "retrieved": "2026-12-15",
+      "sha256": "52c0b9e89251bbfc9e3a9f23d5e145da633fa1ab667cf3fc1cc3e3c0414727fc",
+      "bytes": 617471
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=202000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 202001 to 204000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-101.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ca97f6ea5999e3df299493994940ee51f50d7c719be405fb57f4ba76f50a6a34",
+      "bytes": 623497
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=204000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 204001 to 206000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-102.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e93cbfa8baa2edb437a8c1486dbbd22fe4472e56818d4216e7e776c6db7f7407",
+      "bytes": 624286
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=206000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 206001 to 208000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-103.json",
+      "retrieved": "2026-12-15",
+      "sha256": "062f5b2eba2763ad516b0e2851f782829dde9e7deddda2b949c3d9ad6a102dc1",
+      "bytes": 623753
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=208000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 208001 to 210000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-104.json",
+      "retrieved": "2026-12-15",
+      "sha256": "bd133101b73e2b8e7a80a9b46f96f11737bcb2c8cd49721991a00dc37faa9ab8",
+      "bytes": 617334
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=210000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 210001 to 212000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-105.json",
+      "retrieved": "2026-12-15",
+      "sha256": "254b6e046a458777a3aa982a3b16d7b74627e543c57a92d1edeed71ffc567bfa",
+      "bytes": 580763
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=212000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 212001 to 214000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-106.json",
+      "retrieved": "2026-12-15",
+      "sha256": "5017c47f675894c007f5fa2d7cf332945817f83f3b329457ee52210156f46d3c",
+      "bytes": 592503
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=214000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 214001 to 216000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-107.json",
+      "retrieved": "2026-12-15",
+      "sha256": "90cf2a2e912c98c4e450bc823c59bf982663a6dba34eedb0b682aa0c887fc434",
+      "bytes": 603821
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=216000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 216001 to 218000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-108.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fd5685445dc17590e51ff2d652429add8354a4b89f0ee10d0255b8883ecf8743",
+      "bytes": 614082
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=218000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 218001 to 220000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-109.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4c16c42a023c0b0f3068a567b76a604fc6c3d75697b7af6268d5f228ee35f510",
+      "bytes": 603705
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=22000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 22001 to 24000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-011.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1bebc9002672f2334cfdece8592110a7f5f39b119f70ec9c30c5578ec35214cc",
+      "bytes": 617157
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=220000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 220001 to 222000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-110.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b50717f34359d8f8572afff2122c16041c5edc4ce47a979afd64b9c5ef1f7724",
+      "bytes": 597913
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=222000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 222001 to 224000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-111.json",
+      "retrieved": "2026-12-15",
+      "sha256": "65249ca70bb79f78d008d9a71b3a33bae47dc3a37bbd5d3d6939c94eea082d61",
+      "bytes": 599437
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=224000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 224001 to 226000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-112.json",
+      "retrieved": "2026-12-15",
+      "sha256": "243d2b03790229211067819f7bd3d383aea4503429288c50115a539fede97ad1",
+      "bytes": 602860
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=226000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 226001 to 228000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-113.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d839e9369bde11bf601ada8d7c1f2102ff9866385593d003886ab724ef628f40",
+      "bytes": 610353
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=228000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 228001 to 230000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-114.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8192ae70a332a79b115f8d849d6b7025a712c1e76c5141360a802828c8bf60ef",
+      "bytes": 609956
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=230000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 230001 to 232000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-115.json",
+      "retrieved": "2026-12-15",
+      "sha256": "04ebd3b02da764c7f079d7887d6cc1b6f37525ca0ea3a59f42a51cc640aeda5b",
+      "bytes": 610961
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=232000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 232001 to 234000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-116.json",
+      "retrieved": "2026-12-15",
+      "sha256": "62dde1f8ae0acbdcc8e08156d51442eaf9dfd013ed70c63892f364893113bfd1",
+      "bytes": 606835
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=234000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 234001 to 236000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-117.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2ca15bbc8830734269aa4e916c1a34a04f34099da78972d9f76875912dc8bfd9",
+      "bytes": 611357
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=236000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 236001 to 238000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-118.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9b857f26defbe5dcbec539efab9243fc97c53058c584ce66cb7c7239ee1a1031",
+      "bytes": 609555
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=238000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 238001 to 240000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-119.json",
+      "retrieved": "2026-12-15",
+      "sha256": "171bd27225b62c4f59846bc692660b605332b10c9d4b1dd17596ec8dcc372a37",
+      "bytes": 608290
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=24000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 24001 to 26000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-012.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a1db6090356cc8c8a3f0e12b5af4623bd3d71f021f9c6aa2f1f66ceb6a7e3e32",
+      "bytes": 602995
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=240000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 240001 to 242000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-120.json",
+      "retrieved": "2026-12-15",
+      "sha256": "00d112c565133d08499541eb5573e43777903e176e063f1d70d90b9d53ac04ad",
+      "bytes": 591106
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=242000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 242001 to 244000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-121.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ec490375471fa1bc603e2a53811cc05be7b3a85b65086151b67cb0643cfb15da",
+      "bytes": 583133
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=244000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 244001 to 246000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-122.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b74b7f707a20d8b0784a7fd009405654d73486c834da449e9abccc0db7c14d56",
+      "bytes": 604983
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=246000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 246001 to 248000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-123.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c4d892f134bb6fc00791eda744f503a665eb118e43aa94e5698fdcb43168b6ab",
+      "bytes": 600272
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=248000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 248001 to 250000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-124.json",
+      "retrieved": "2026-12-15",
+      "sha256": "43f66873802cbca2628640530e4eb61d5bb56cd9e657b2a8fefc628a392f5e01",
+      "bytes": 600909
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=250000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 250001 to 252000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-125.json",
+      "retrieved": "2026-12-15",
+      "sha256": "73069ed788fcc77cec92880e24aa88f6b3decf94438deadcb1e99f9b0d89c7bf",
+      "bytes": 606325
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=252000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 252001 to 254000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-126.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a85599024e10bebc8f86a153e9483450ec29deb6e441ad79ffb7d7b8f74cceb9",
+      "bytes": 605814
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=254000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 254001 to 256000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-127.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3c58f490913be570a1febc858910b66256933f457857967288b98d61e2bbd59a",
+      "bytes": 605928
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=256000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 256001 to 258000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-128.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9525485a11fce52b9726804705c74ad111ba940446a1b4747e4224312c10a4c2",
+      "bytes": 603038
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=258000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 258001 to 260000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-129.json",
+      "retrieved": "2026-12-15",
+      "sha256": "97470288e2e9569c1015fa074471e554072ffd7e3350b60b18558e8cdc46372d",
+      "bytes": 608298
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=26000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 26001 to 28000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-013.json",
+      "retrieved": "2026-12-15",
+      "sha256": "5f382b24194b54038c7082b7a55365cb1ebb259bd352199452c9cf66afa77725",
+      "bytes": 601932
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=260000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 260001 to 262000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-130.json",
+      "retrieved": "2026-12-15",
+      "sha256": "77f66d55e48318246a8661751e4beaa8dcf02c6a150c3df2496ff515b354a509",
+      "bytes": 603833
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=262000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 262001 to 264000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-131.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d86fa1ab533e365dda6cd3c14f8cc424983e96467d997b9df3de9975605a21b9",
+      "bytes": 599618
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=264000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 264001 to 266000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-132.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d96005d43b734dff17bba16b2c3c3212ca0afe3feaad6e32c5ade770e0f432e0",
+      "bytes": 590668
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=266000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 266001 to 268000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-133.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c7a5ca5ccc1f0d77cdf701e50aa83c1df5543df869a3ac62b5fc1b5b26212137",
+      "bytes": 607236
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=268000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 268001 to 270000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-134.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3b2a470410bba9bd294abb755af569016513b95a7a66b323bae36c5556920327",
+      "bytes": 605663
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=270000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 270001 to 272000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-135.json",
+      "retrieved": "2026-12-15",
+      "sha256": "759edebe6536339f71fc5d5234219a4d82c1263df8136419849184772c44e293",
+      "bytes": 611835
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=272000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 272001 to 274000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-136.json",
+      "retrieved": "2026-12-15",
+      "sha256": "028b11dfbf2ce2b2716b6989d3d395b8d7339f313610da67c873e28ccb4a1073",
+      "bytes": 637561
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=274000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 274001 to 276000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-137.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2346ba592226b9862f1f8f3e0a30d42a9a4b805201de9eac8c9549973c261549",
+      "bytes": 655034
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=276000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 276001 to 278000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-138.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2ec86e77992635f77011fee1ed5e5242697b6c65611fafb3509e1193a0da2ee8",
+      "bytes": 653669
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=278000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 278001 to 280000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-139.json",
+      "retrieved": "2026-12-15",
+      "sha256": "eea5de5486ead45c8d131aae439563be3fc3338331037701178d0bdf78d00184",
+      "bytes": 653106
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=28000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 28001 to 30000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-014.json",
+      "retrieved": "2026-12-15",
+      "sha256": "def6785c444f19a0eb52457516c54414c3d2438b60945132075337e32b2fad76",
+      "bytes": 610590
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=280000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 280001 to 282000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-140.json",
+      "retrieved": "2026-12-15",
+      "sha256": "07872ca5e104b0367dcdf2431342700434f8e26fae90c309fcef6f4af52cca66",
+      "bytes": 652945
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=282000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 282001 to 284000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-141.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ab1067ee0f9a51d0f8926bcde73a49d3e0a34ba6c37fd2b0c85ad19702e94bd0",
+      "bytes": 653665
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=284000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 284001 to 286000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-142.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d3939310a27ee2d4b792ea06373ea2ce17995c2c1e29348284b580f56b7bf767",
+      "bytes": 652692
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=286000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 286001 to 288000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-143.json",
+      "retrieved": "2026-12-15",
+      "sha256": "62e01a774fe66fa414da176208ed4738e3c1fc98ada161e0f634a9bf2b280af2",
+      "bytes": 653460
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=288000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 288001 to 290000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-144.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6a9c8f299b82f3625f11097b06cae7a828487c84d6209311ba59a22cd000440d",
+      "bytes": 652635
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=290000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 290001 to 292000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-145.json",
+      "retrieved": "2026-12-15",
+      "sha256": "65ec18b0f3e3fe125512313abe6bfd15176ed5bd97871ba624d33e3d52ce2f1d",
+      "bytes": 653056
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=292000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 292001 to 294000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-146.json",
+      "retrieved": "2026-12-15",
+      "sha256": "757dec9691463b53462221238fa8b22b434242fa19ae249743c846a58d784b4a",
+      "bytes": 654366
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=294000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 294001 to 296000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-147.json",
+      "retrieved": "2026-12-15",
+      "sha256": "69b185c555d7a5f9a70028ae5144503c2d0ef051cad75c3883782c86e74bad12",
+      "bytes": 651655
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=296000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 296001 to 298000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-148.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1f9e2cb62ae1cb2c91110df07d175da86f1e162d9da48e4a2042d50227df03d5",
+      "bytes": 653407
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=298000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 298001 to 300000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-149.json",
+      "retrieved": "2026-12-15",
+      "sha256": "cb8b3fa290b8958c6e715aa16691fb4c0c65fbffc05e98299d25251f44b12e06",
+      "bytes": 652024
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=30000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 30001 to 32000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-015.json",
+      "retrieved": "2026-12-15",
+      "sha256": "53b69a1b0fb12cbef28e7f676f208ce028e01b5718f681373711a244c20de08e",
+      "bytes": 606916
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=300000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 300001 to 302000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-150.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c9c99164563ca46dceb427257eee1324267f2128970cffff5d0cd6242203f489",
+      "bytes": 652577
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=302000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 302001 to 304000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-151.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1c72f447e20350e71ff8dd4627edfdabc6d970975739e5bf5232cb01b3e0bb56",
+      "bytes": 652680
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=304000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 304001 to 304832 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-152.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8a1cee3142413ef9a63b5ae82d91b9cf179354ab3e513c69c3c5bf22ea874a49",
+      "bytes": 273584
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=32000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 32001 to 34000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-016.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8e38877cddf39ab772de298e653fe972a31cdabb5179308a853953abc1280d16",
+      "bytes": 619855
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=34000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 34001 to 36000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-017.json",
+      "retrieved": "2026-12-15",
+      "sha256": "52fc5a12a57ca0c0e9ee5e36c010c645fefde002cdeddf85369aa9496a8bc448",
+      "bytes": 616522
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=36000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 36001 to 38000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-018.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8b9c6b838ce0def0cbc6010bcd260a2da3839c3870f7f4af4ecd0a87b862ff0b",
+      "bytes": 614044
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=38000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 38001 to 40000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-019.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ea76a5bb0a2eff39834096d1238a66daf6a8a1ef9b9f00479453c0ba38da9ad2",
+      "bytes": 617024
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=4000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 4001 to 6000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-002.json",
+      "retrieved": "2026-12-15",
+      "sha256": "acc0fa4e214e5097ff736558e708bf063568245ff46dd0977466d648ae8c38ef",
+      "bytes": 605973
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=40000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 40001 to 42000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-020.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2a78778167d563ec80775e5f5c677c7bc7fc04ce46463fec6e2f3217bc6c9dd2",
+      "bytes": 618463
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=42000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 42001 to 44000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "5af4f1a722dea2a36e45ad19b3f65e59f30e1091662be63e149aab62f88ed7ef",
+      "bytes": 617626
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=44000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 44001 to 46000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c1a004abb81471016aaf80a84ce3d76f9e4c2877fcc54d3799dcd1d3bfc6e695",
+      "bytes": 617733
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=46000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 46001 to 48000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "aef39aee6123b73b00805cc8e35b32856a7356d2c106c0fffbc72ed97615ec81",
+      "bytes": 614925
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=48000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 48001 to 50000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a85f6ca8320183da8644dfe2379b1c6dece80b2c2c76684260eceb286f0a8ca0",
+      "bytes": 619932
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=50000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 50001 to 52000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f49466bab63d1f2b70b9b40afac6e491bd52363f4dbd885a855e1afca9146792",
+      "bytes": 600152
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=52000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 52001 to 54000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-026.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a0c9337fc9c475ade4ecf2a75c0ed2b5dd309f12a5ef3e4545ccc228bc6d9b31",
+      "bytes": 607743
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=54000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 54001 to 56000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-027.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ff3bba732f092f1657700c9f2e1a7789157d5296290b329510e69b0e6d831187",
+      "bytes": 606100
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=56000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 56001 to 58000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-028.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8162f533efda0591c2a4d4cee971a2ba314ebaac40774783064f7e382c14c309",
+      "bytes": 613540
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=58000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 58001 to 60000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-029.json",
+      "retrieved": "2026-12-15",
+      "sha256": "26cf7dd1fefbd89e338605abb78046bb1bcd9e1cda1a81492f9a97b807b91362",
+      "bytes": 619084
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=6000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 6001 to 8000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-003.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ae7d7d25592ecf2e92887a3f3c19fe9de9aca130733e6aac85e934e4a44c81d1",
+      "bytes": 605103
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=60000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 60001 to 62000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-030.json",
+      "retrieved": "2026-12-15",
+      "sha256": "13bbbd6ffe25790d92f5feffb952406e104e7fd96e30b2af346bd4869a310e16",
+      "bytes": 618512
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=62000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 62001 to 64000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-031.json",
+      "retrieved": "2026-12-15",
+      "sha256": "06588d7791c12c9eaf4effe0a5cf262dfc13b46330b9cbdfa6e8bff8b7de385f",
+      "bytes": 614898
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=64000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 64001 to 66000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-032.json",
+      "retrieved": "2026-12-15",
+      "sha256": "09e26127c700df78d3eace9afc24689eaee68ae5923292a365c10944cbc527f1",
+      "bytes": 615538
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=66000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 66001 to 68000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-033.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c6ca77cea95b17cdc0f81085aa11a309a3f315e971be17522f78fc1da32e4b44",
+      "bytes": 618068
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=68000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 68001 to 70000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-034.json",
+      "retrieved": "2026-12-15",
+      "sha256": "975eda1183e9ed53bd23c531751738ef093f834b7e39a42d38ee2dc957512e59",
+      "bytes": 618468
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=70000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 70001 to 72000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-035.json",
+      "retrieved": "2026-12-15",
+      "sha256": "afc135fc473f6d7a94067d890234bcb9e6f9b8edd5189e413585c64d1414803e",
+      "bytes": 621964
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=72000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 72001 to 74000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-036.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a54076838f3d96ec029e14c017211670704168ac08485ed107892924046f8196",
+      "bytes": 617626
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=74000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 74001 to 76000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-037.json",
+      "retrieved": "2026-12-15",
+      "sha256": "883a6d738c0ba501c9a253657ec45cdb7424158a55012e2a023eb5ae05537584",
+      "bytes": 613038
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=76000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 76001 to 78000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-038.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ef5fe213a8db4722c53afe20d6805dc488c91827d9acf99d8a39619f69ab2772",
+      "bytes": 600644
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=78000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 78001 to 80000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-039.json",
+      "retrieved": "2026-12-15",
+      "sha256": "98e1f1acf1b6a5989e12ea725ec6cf0c7e306c9e0006d1fe274962e4e346e6e0",
+      "bytes": 611312
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=8000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 8001 to 10000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-004.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e7b2cfb84b8fad182651c02f5e067c5b40eabb1108a2005ce53641175f65ed79",
+      "bytes": 620974
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=80000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 80001 to 82000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-040.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b2297441809fe2e32caa8fb3bcbfae6a640e55ca9969fcb19e52965efcbea845",
+      "bytes": 606203
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=82000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 82001 to 84000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-041.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0347fa6c5de838fbe7fb3117dd61eea259e2d7c6123556a87a16a5ca975f4114",
+      "bytes": 615454
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=84000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 84001 to 86000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-042.json",
+      "retrieved": "2026-12-15",
+      "sha256": "27f24650f8883f11cc673a5e100d772eaa00edf976b0565339f340d72c1a7caa",
+      "bytes": 621490
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=86000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 86001 to 88000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-043.json",
+      "retrieved": "2026-12-15",
+      "sha256": "93824a45e9ba0325d19f8d6e8989b4d7b961ea8821e0737018e213822b91b8fa",
+      "bytes": 614772
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=88000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 88001 to 90000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-044.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e1d58afcb512e1898187a5e737e1532d359a99dee97e1507c34c56628c625549",
+      "bytes": 619000
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=90000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 90001 to 92000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-045.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ee51c3fb790922c3aee6490231608c2299c013266954ca9d297875dc56f002cd",
+      "bytes": 618076
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=92000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 92001 to 94000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-046.json",
+      "retrieved": "2026-12-15",
+      "sha256": "33f6eb232baa57acc8aa092102db3de62e5643f013675841db85f6ac4c51479c",
+      "bytes": 617692
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=94000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 94001 to 96000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-047.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7e55d02a3bf03935ae8343fe5758095955e4ca12c1a7b5b960f81628d82a0159",
+      "bytes": 621378
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=96000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 96001 to 98000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-048.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6d50cda70be31d6b7dbfcadc8f13eeaf9db7fd315a28b0ffe969d8328974c3db",
+      "bytes": 615785
+    },
+    {
+      "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=98000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "Metro Government Employee Earnings, rows 98001 to 100000 by OBJECTID, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/nashville/rows-049.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2596523bcbd671ea49b9167f82bd7e274c025b0fc65d460d448d9e859e4b2808",
+      "bytes": 621352
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/e413edb1a0854c5ab58102b001249e24?f=json",
+      "label": "Metro Government Employee Earnings, ArcGIS item metadata (description, license)",
+      "path": "data/raw/payroll/nashville/item.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c794075166c0dcc2bf2a2dc53a5a94e6dc8932973afca24f85297d45f41e4bbf",
+      "bytes": 2922
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "payroll-nashville-earnings-item",
+    "name": "Metropolitan Government of Nashville and Davidson County, Metro Government Employee Earnings",
+    "dataset": "The dataset's ArcGIS item (data.nashville.gov): its description, license and the link to the Department of Finance's metadata document",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/e413edb1a0854c5ab58102b001249e24?f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "c794075166c0dcc2bf2a2dc53a5a94e6dc8932973afca24f85297d45f41e4bbf",
+    "terms": "Metro Nashville Open Data Executive Order (the item's license, https://www.nashville.gov/departments/metro-clerk/legal-resources/executive-orders/mayor-freddie-oconnell/fo018), and Metro's website Terms of Service (https://www.nashville.gov/departments/government/terms-service), which set Tennessee law, exclusive venue in the Davidson County courts and a time limit on claims; accepted by the site owner on December 15, 2026. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-nashville-earnings-metadata",
+    "name": "Metropolitan Government of Nashville and Davidson County, Metro Government Employee Earnings",
+    "dataset": "Metro Government Employee Earnings Metadata (Department of Finance, version 2.0, last updated June 13, 2023): what the data hold, where they come from and what each column means",
+    "url": "https://nashville.maps.arcgis.com/sharing/rest/content/items/9cf6b90ded004e218df2c037f0c4f94b/data",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "cd137241b2891ca38b56886252fa82354b3919ce1abf5ff19982235be9ab71bb",
+    "terms": "Metro Nashville Open Data Executive Order (the item's license, https://www.nashville.gov/departments/metro-clerk/legal-resources/executive-orders/mayor-freddie-oconnell/fo018), and Metro's website Terms of Service (https://www.nashville.gov/departments/government/terms-service), which set Tennessee law, exclusive venue in the Davidson County courts and a time limit on claims; accepted by the site owner on December 15, 2026. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-nashville-earnings-people",
+    "name": "Metropolitan Government of Nashville and Davidson County, Metro Government Employee Earnings",
+    "dataset": "The number of distinct employee names in each fiscal year, counted on Metro's server (returnDistinctValues with returnCountOnly, one query a year, 2015 to 2025; this is the last year's address): a count only, no name",
+    "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=Fiscal_Year%3D2025&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "23edd26587d0d4e1878505bb26e7d846050446f00b0b89b58497e746a08979f7",
+    "terms": "Metro Nashville Open Data Executive Order (the item's license, https://www.nashville.gov/departments/metro-clerk/legal-resources/executive-orders/mayor-freddie-oconnell/fo018), and Metro's website Terms of Service (https://www.nashville.gov/departments/government/terms-service), which set Tennessee law, exclusive venue in the Davidson County courts and a time limit on claims; accepted by the site owner on December 15, 2026. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-nashville-earnings-rows",
+    "name": "Metropolitan Government of Nashville and Davidson County, Metro Government Employee Earnings",
+    "dataset": "Every row of the table, fiscal 2015 to 2025, without names, in 153 pages of 2,000 rows by OBJECTID (resultOffset 0 to 304,000; this is the first page's address), with a person key computed on Metro's server: the lowest OBJECTID among the rows with the same name. data/raw-manifests/payroll-nashville.json lists each page's SHA-256.",
+    "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&dataFormat=json&f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Metro Nashville Open Data Executive Order (the item's license, https://www.nashville.gov/departments/metro-clerk/legal-resources/executive-orders/mayor-freddie-oconnell/fo018), and Metro's website Terms of Service (https://www.nashville.gov/departments/government/terms-service), which set Tennessee law, exclusive venue in the Davidson County courts and a time limit on claims; accepted by the site owner on December 15, 2026. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-nashville-earnings-totals",
+    "name": "Metropolitan Government of Nashville and Davidson County, Metro Government Employee Earnings",
+    "dataset": "Rows and pay columns summed by fiscal year on Metro's server (outStatistics [{\"statisticType\":\"count\",\"onStatisticField\":\"OBJECTID\",\"outStatisticFieldName\":\"rows\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Regular_Pay\",\"outStatisticFieldName\":\"Regular_Pay\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Overtime_Pay\",\"outStatisticFieldName\":\"Overtime_Pay\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Supplemental_Pay\",\"outStatisticFieldName\":\"Supplemental_Pay\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Longevity\",\"outStatisticFieldName\":\"Longevity\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Payouts\",\"outStatisticFieldName\":\"Payouts\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Other_Pay\",\"outStatisticFieldName\":\"Other_Pay\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Total_Pay\",\"outStatisticFieldName\":\"Total_Pay\"}], grouped by Fiscal_Year)",
+    "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Regular_Pay%22%2C%22outStatisticFieldName%22%3A%22Regular_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Overtime_Pay%22%2C%22outStatisticFieldName%22%3A%22Overtime_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Supplemental_Pay%22%2C%22outStatisticFieldName%22%3A%22Supplemental_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Longevity%22%2C%22outStatisticFieldName%22%3A%22Longevity%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Payouts%22%2C%22outStatisticFieldName%22%3A%22Payouts%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Other_Pay%22%2C%22outStatisticFieldName%22%3A%22Other_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Total_Pay%22%2C%22outStatisticFieldName%22%3A%22Total_Pay%22%7D%5D&groupByFieldsForStatistics=Fiscal_Year&orderByFields=Fiscal_Year&f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "33b561bc536d1c86a2055265fbfe1f7fb2b2431c7b88f2f02f5c62a51bc7fdfe",
+    "terms": "Metro Nashville Open Data Executive Order (the item's license, https://www.nashville.gov/departments/metro-clerk/legal-resources/executive-orders/mayor-freddie-oconnell/fo018), and Metro's website Terms of Service (https://www.nashville.gov/departments/government/terms-service), which set Tennessee law, exclusive venue in the Davidson County courts and a time limit on claims; accepted by the site owner on December 15, 2026. Nothing was clicked or submitted."
+  }
+]
