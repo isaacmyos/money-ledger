@@ -60,12 +60,10 @@
         "names_present": false
       },
       "dataset_ids": ["33c808ff26ed445c88de2b3f1fc4929e"],
-      "notes": "Employee_Salaries: Department, Supervisory_Organization, Position_ID, Position_Title, FLSA_Exempt, Initial_Hire_Date, Date_in_Title, Base_Pay (no names). The item's use constraints say that by using the data the user agrees to its conditions and to the site's Terms of Use, uses it at the user's own risk, and must show the City's disclaimer on any site using it. That is terms binding by use, so it waits for the owner (Sacramento ruling); nothing was accepted.",
-      "license": "City of Virginia Beach use constraints (bind by use; owner decision pending)",
-      "verdict": "blocked",
-      "checked": "2026-12-15",
-      "blocked": true,
-      "blockedReason": "The data's terms say that using it means agreeing to them, with a required disclaimer and use at your own risk, which only the owner can accept (checked December 15, 2026)."
+      "notes": "Employee_Salaries: Department, Supervisory_Organization, Position_ID, Position_Title, FLSA_Exempt, Initial_Hire_Date, Date_in_Title, Base_Pay (no names). The item's use constraints say that by using the data the user agrees to its conditions and to the site's Terms of Use, uses it at the user's own risk, and must show the City's disclaimer on any site using it: terms that bind by use, with no click-through. The owner accepted the City's open-data terms on December 14, 2026 (docs/agents/payroll-triage.md, Owner decisions), so the payroll was built on December 15, 2026 (data/payroll/5182000.json); nothing was clicked or accepted by an agent. Checked December 15, 2026: Base_Pay holds only hourly and biweekly rates (no annual salaries) and FLSA_Exempt is empty on every row.",
+      "license": "City of Virginia Beach use constraints (bind by use; accepted by the site owner on December 14, 2026)",
+      "verdict": "buildable",
+      "checked": "2026-12-15"
     },
     "grants": {
       "exists": "unknown",

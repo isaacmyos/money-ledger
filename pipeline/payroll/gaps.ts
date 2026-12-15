@@ -373,16 +373,6 @@ const READER: Record<string, Hand> = {
     "Virginia's state salaries on Data Point load one query at a time; there is no file to download.",
     [["Data Point: salaries", "https://www.datapoint.apa.virginia.gov/salaries.php"]],
   ],
-  "5182000": [
-    "terms_required",
-    "Virginia Beach publishes a table of employee salaries, but using it means agreeing to the City's terms and showing its disclaimer, which this site hasn't accepted.",
-    [
-      [
-        "Virginia Beach employee salaries",
-        "https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Employee_Salaries/FeatureServer/0",
-      ],
-    ],
-  ],
   "54": [
     "search_only",
     "West Virginia's employee compensation can only be viewed in an interactive report; there is no file to download.",
