@@ -36,6 +36,10 @@ describe("Baltimore payroll", () => {
         labels: { fullTime: "Paid a yearly salary", partTime: null, other: "Paid by the hour" },
       },
       temporary: false,
+      // Gross pay only: no split into regular, overtime and other pay (request 19).
+      wages: true,
+      payTypes: false,
+      headcount: { kind: "date" },
     });
     expect(file.labels).toEqual({
       job: { one: "job title", many: "job titles" },

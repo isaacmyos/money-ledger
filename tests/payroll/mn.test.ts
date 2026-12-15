@@ -32,6 +32,9 @@ describe("Minnesota payroll", () => {
       hireDates: true,
       schedule: { kind: "published" },
       temporary: true,
+      wages: true,
+      payTypes: true,
+      headcount: { kind: "date" },
     });
   });
 

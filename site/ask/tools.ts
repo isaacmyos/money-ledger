@@ -726,6 +726,43 @@ const WORKFORCE_LISTS = [
   "jobs_by_salary",
 ] as const;
 
+/**
+ * Leaves out the figures a payroll file doesn't publish (they are zeros in the data, never
+ * measurements): wages paid and people paid when it has none, overtime and other pay when it gives
+ * gross pay only.
+ */
+function stripUnpublished(out: ToolResult, wages: boolean, summary: string[]): void {
+  const drop = wages
+    ? ["overtime", "other", "overtime_share_percent"]
+    : [
+        "wages",
+        "overtime",
+        "other",
+        "regular",
+        "overtime_share_percent",
+        "people_paid_during_year",
+        "people_paid_100k_or_more",
+        "people_paid_150k_or_more",
+      ];
+  const clean = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(clean);
+    if (v === null || typeof v !== "object") return v;
+    return Object.fromEntries(
+      Object.entries(v as Record<string, unknown>)
+        .filter(([k]) => !drop.includes(k))
+        .map(([k, x]) => [k, clean(x)]),
+    );
+  };
+  for (const k of Object.keys(out)) if (k !== "summary" && k !== "sources") out[k] = clean(out[k]);
+  // Sentences built from the dropped figures go too.
+  for (let i = summary.length - 1; i >= 0; i--)
+    if (
+      /overtime \(|in overtime|\$0\b/.test(summary[i]!) ||
+      (!wages && / in wages/.test(summary[i]!))
+    )
+      summary.splice(i, 1);
+}
+
 export function getWorkforce(facts: Facts, input: Record<string, unknown>): ToolOutput {
   const place = load(facts, input["place"]);
   if ("error" in place) return place;
@@ -760,14 +797,22 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
   const prev = p.years.find((x) => x.year === y.year - 1);
   const latest = p.years.at(-1)!;
   const limit = clampInt(input["limit"], 1, 25, 10);
+  const pub = p.published ?? { wages: true, payTypes: true, headcountDuringYear: false };
+  const who = pub.headcountDuringYear
+    ? `${countText(y.headcount)} people held a position during the year`
+    : `${countText(y.headcount)} employees on ${y.headcountDate}`;
   const summary = [
-    `${place.name}'s payroll, ${y.label}: ${countText(y.headcount)} employees on ${y.headcountDate}; ${dollars(y.wages)} in wages paid during the year, ${dollars(y.overtime)} of it overtime (${pctText((y.overtime / y.wages) * 100)}).`,
+    !pub.wages
+      ? `${place.name}'s payroll, ${y.label}: ${who}. The file publishes salaries, not wages paid.`
+      : !pub.payTypes
+        ? `${place.name}'s payroll, ${y.label}: ${who}; ${dollars(y.wages)} in wages paid during the year. The file gives gross pay only, with no overtime figure.`
+        : `${place.name}'s payroll, ${y.label}: ${who}; ${dollars(y.wages)} in wages paid during the year, ${dollars(y.overtime)} of it overtime (${pctText((y.overtime / y.wages) * 100)}).`,
   ];
   if (y.medianSalary !== null)
     summary.push(`The median full-time salary was ${salaryText(y.medianSalary)} a year.`);
   if (prev !== undefined)
     summary.push(
-      `Compared with fiscal ${prev.year}: employees ${pctChange(y.headcount, prev.headcount)}%, wages ${pctChange(y.wages, prev.wages)}%${y.medianSalary !== null && prev.medianSalary !== null ? `, median full-time salary ${pctChange(y.medianSalary, prev.medianSalary)}%` : ""}.`,
+      `Compared with fiscal ${prev.year}: employees ${pctChange(y.headcount, prev.headcount)}%${pub.wages ? `, wages ${pctChange(y.wages, prev.wages)}%` : ""}${y.medianSalary !== null && prev.medianSalary !== null ? `, median full-time salary ${pctChange(y.medianSalary, prev.medianSalary)}%` : ""}.`,
     );
   const sources: AskLink[] = [{ label: `${place.name}: workforce`, href: p.href }];
   const out: ToolResult = {
@@ -875,6 +920,7 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
     summary.push(
       `In ${p.census.year} the payroll file counted ${countText(p.census.payroll)} people against Census's ${countText(p.census.census)} for the state government (${pctText(p.census.ratio * 100)}): ${p.excludes[0] ?? ""}`,
     );
+  if (!pub.wages || !pub.payTypes) stripUnpublished(out, pub.wages, summary);
   out["covers"] = p.includes;
   out["leaves_out"] = p.excludes;
   out["cannot_show"] = p.gaps;

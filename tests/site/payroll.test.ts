@@ -183,17 +183,37 @@ describe("fields a file doesn't publish", () => {
           if (p.fields.schedule.labels.partTime === null)
             expect(pay, where).not.toMatch(/Part-time/);
         }
+        // No unpublished figure as a measured zero: no "$0" in a file without wages (a chart axis's
+        // "$0" tick and the salary histogram's "$0K" bin are scales, not figures), and nothing
+        // about wages or overtime where the file has none. A $0 for a field the file publishes
+        // (a title with no overtime) is a measurement and stays.
+        if (!p.fields.wages) expect(pay, where).not.toMatch(/\$0(?![\dK.,])(?!\s+\$)/);
+        if (!p.fields.wages)
+          expect(pay, where).not.toMatch(
+            /Wages paid in|Wages paid each year|Paid to them|People paid in|Paid \$100K|Paid \$150,000|in wages\)|Overtime share|Of wages were overtime|Most overtime/,
+          );
+        if (!(p.fields.wages && p.fields.payTypes))
+          expect(pay, where).not.toMatch(
+            /Most overtime|Overtime share|Of wages were overtime|in overtime|Other pay/,
+          );
+        if (p.fields.headcount.kind === "year")
+          expect(pay, where).not.toMatch(/last day of (each|the) fiscal year|Employees on /);
         if (p.labels.job.one !== "job title") expect(pay, where).not.toMatch(/job title/i);
         if (p.labels.division.one !== "division") expect(pay, where).not.toMatch(/\bdivisions?\b/i);
       }
       const tab = text(own.find(([path]) => path === `${f.place.slug}/workforce`)![1]);
       const missing = [
+        !p.fields.wages,
+        p.fields.wages && !p.fields.payTypes,
         !p.fields.payRates,
         !p.fields.hireDates,
         p.fields.schedule.kind === "none",
         !p.fields.temporary,
       ].some(Boolean);
-      if (missing) expect(tab, p.name).toMatch(/payroll file publishes no /);
+      if (missing)
+        expect(tab, p.name).toMatch(
+          /payroll file publishes (no |salaries but no |gross pay only, with no )/,
+        );
       seen.add(p.name);
     }
     expect(seen.size).toBe(payroll.size);

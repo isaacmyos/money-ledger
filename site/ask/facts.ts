@@ -141,6 +141,8 @@ export interface AskCensusWorkforce {
 
 /** The place's own payroll file (schema/payroll.ts), in the figures Ask AI may quote. */
 export interface AskPayroll {
+  /** What the file publishes: tools leave out the figures it doesn't (schema/payroll.ts fields). */
+  published?: { wages: boolean; payTypes: boolean; headcountDuringYear: boolean };
   href: string;
   jobsHref: string;
   publisher: string;
@@ -566,6 +568,11 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
     .filter((r) => r.check === "aspep_headcount" && r.ratio !== null)
     .at(-1);
   return {
+    published: {
+      wages: p.fields.wages,
+      payTypes: p.fields.wages && p.fields.payTypes,
+      headcountDuringYear: p.fields.headcount.kind === "year",
+    },
     href: `${base}/`,
     jobsHref: `${base}/jobs/`,
     publisher: p.publisher,

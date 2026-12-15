@@ -256,6 +256,24 @@ const fields = z.strictObject({
   schedule: scheduleField,
   /** An appointment type that tells temporary, seasonal or limited-term appointments apart. */
   temporary: z.boolean(),
+  /**
+   * Wages paid in the year (regular, overtime, other). A file of salaries alone (Oregon's) has
+   * none: the pages then show no wage, overtime or people-paid figure.
+   */
+  wages: z.boolean(),
+  /**
+   * Wages split into regular, overtime and other pay. A file of gross pay alone (Baltimore's) has
+   * no split: the pages then show no overtime or other-pay figure.
+   */
+  payTypes: z.boolean(),
+  /**
+   * Who the headcount is: the people holding a position on the headcount date, or everyone who
+   * held one at any time in the year (a file of every position filled during the year).
+   */
+  headcount: z.discriminatedUnion("kind", [
+    z.strictObject({ kind: z.literal("date") }),
+    z.strictObject({ kind: z.literal("year") }),
+  ]),
 });
 export type PayrollFields = z.infer<typeof fields>;
 
@@ -355,6 +373,21 @@ export const payrollFileSchema = z
       issue("fields.payRates is false, but a salary is recorded");
     if (!f.fields.hireDates && groups.some((g) => g.averageTenure !== null))
       issue("fields.hireDates is false, but years since hire are recorded");
+    if (
+      !f.fields.wages &&
+      f.years.some(
+        (y) =>
+          y.wages.total !== 0 || y.peoplePaid !== 0 || y.paid100k !== 0 || y.medianWagesPaid !== 0,
+      )
+    )
+      issue("fields.wages is false, but wages paid are recorded");
+    if (
+      !f.fields.payTypes &&
+      (f.years.some((y) => y.wages.overtime !== 0 || y.wages.other !== 0) ||
+        groups.some((g) => g.overtime !== 0))
+    )
+      issue("fields.payTypes is false, but overtime or other pay is recorded");
+    if (f.fields.payTypes && !f.fields.wages) issue("fields.payTypes needs fields.wages");
     if (
       !f.fields.temporary &&
       (groups.some((g) => g.temporary !== 0) || f.years.some((y) => y.temporary !== 0))

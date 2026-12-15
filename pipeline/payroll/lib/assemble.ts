@@ -46,7 +46,12 @@ export interface PlaceMeta {
    * "Fields and labels"). Pay rates and hire dates are worked out from the rows. Defaults: a
    * full- or part-time field is published, and so is an appointment type.
    */
-  fields?: { schedule?: PayrollScheduleField; temporary?: boolean };
+  fields?: {
+    schedule?: PayrollScheduleField;
+    temporary?: boolean;
+    /** Default "date": the people holding a position on the headcount date. */
+    headcount?: PayrollFields["headcount"];
+  };
   /** The job and division levels' names, when they aren't job titles and divisions. */
   labels?: Partial<PayrollFile["labels"]>;
 }
@@ -126,6 +131,12 @@ export function assemblePayroll(
     hireDates: d.place.averageTenure !== null,
     schedule: meta.fields?.schedule ?? { kind: "published" },
     temporary,
+    // Wages are read off the rows: a file where nobody is paid anything in any year has none.
+    wages: years.some((y) => y.wages.total !== 0 || y.peoplePaid > 0),
+    // A split into regular, overtime and other pay, also read off the rows: a file of gross pay
+    // alone puts everything in one kind.
+    payTypes: years.some((y) => y.wages.overtime !== 0 || y.wages.other !== 0),
+    headcount: meta.fields?.headcount ?? { kind: "date" },
   };
   const file: PayrollFile = {
     schemaVersion: PAYROLL_SCHEMA_VERSION,

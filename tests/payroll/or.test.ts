@@ -40,6 +40,10 @@ describe("Oregon payroll", () => {
       hireDates: false,
       schedule: { kind: "published" },
       temporary: false,
+      // Salaries only, of everyone who held a position during the year (request 18).
+      wages: false,
+      payTypes: false,
+      headcount: { kind: "year" },
     });
     expect(file.labels.job).toEqual({ one: "job title", many: "job titles" });
     for (const y of file.years) {

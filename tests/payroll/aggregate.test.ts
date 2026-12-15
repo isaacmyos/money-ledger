@@ -235,6 +235,9 @@ describe("privacy", () => {
       hireDates: true,
       schedule: { kind: "published" },
       temporary: true,
+      wages: true,
+      payTypes: true,
+      headcount: { kind: "date" },
     });
     expect(valid.labels.job.many).toBe("job titles");
     expect(valid.suppression.note).toMatch(/^Job titles, divisions and agencies/);
@@ -246,7 +249,7 @@ describe("privacy", () => {
       period,
       headcountDate: period.periodEnd,
       positions: positions.map((x) => ({ ...x, annualRate: null, hired: null, temporary: true })),
-      earnings,
+      earnings: earnings.map((e) => ({ ...e, regular: e.total ?? 0, overtime: 0, other: 0 })),
       dedupe: "identical-repeats",
       detail: true,
     });
@@ -284,6 +287,8 @@ describe("privacy", () => {
     expect(valid.fields.hireDates).toBe(false);
     expect(valid.fields.temporary).toBe(false);
     expect(valid.fields.schedule.kind).toBe("proxy");
+    // Gross pay only (no overtime or other pay in any row): no split published.
+    expect(valid.fields.payTypes).toBe(false);
     // Every adapter row said temporary; with no appointment type published, none is counted.
     expect(JSON.stringify(valid)).not.toMatch(/"temporary":[1-9]/);
     expect(valid.suppression.note).toMatch(/^Job categories, divisions and agencies/);

@@ -159,7 +159,8 @@ async function main(): Promise<void> {
       gaps: OR_GAPS,
       aspepBand: OR_ASPEP_BAND,
       // full_part_time is a published schedule; there is no appointment type.
-      fields: { schedule: { kind: "published" }, temporary: false },
+      // Since fiscal 2022 the file lists everyone who held a position during the year.
+      fields: { schedule: { kind: "published" }, temporary: false, headcount: { kind: "year" } },
       notes,
     },
     years,
