@@ -594,6 +594,7 @@ export function aggregateYear(input: YearInput): YearResult {
     return {
       ...x.acc.group(jobIds[i]!),
       agencies: listed,
+      agencyCount: x.agencies.size,
       otherAgencies: x.acc.n - listed.reduce((s, a) => s + a.n, 0),
     };
   });

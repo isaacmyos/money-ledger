@@ -169,6 +169,8 @@ export type PayrollAgency = z.infer<typeof agency>;
 const jobTitle = z.strictObject({
   ...groupShape,
   agencies: z.array(z.strictObject({ id: slug, name: z.string().min(1), n: whole })).max(8),
+  /** How many agencies employ anyone in this title (small ones included, never named). */
+  agencyCount: z.number().int().positive(),
   /** People in this title in agencies not listed above (each agency under MIN_GROUP or past 8). */
   otherAgencies: whole,
 });

@@ -13,7 +13,7 @@ import { isError, runTool, type Facts } from "../../site/ask/tools.ts";
 import { allowedFrom, checkNumbers } from "../../site/ask/verify.ts";
 import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
-import { DIVISION_PAGE_MIN } from "../../site/pages/payroll.ts";
+import { DIVISION_PAGE_MIN, PAYROLL_BUDGET, pagePlan } from "../../site/pages/payroll.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -70,8 +70,9 @@ describe("the Workforce tab with a payroll file", () => {
     expect(html.match(/<h1\b/g)?.length).toBe(1);
   });
 
-  it("gives every agency, every division of 25 or more and every job title a page", () => {
+  it("gives every agency a page, and the largest divisions and titles within the budget", () => {
     const L = file.latest;
+    const plan = pagePlan(file);
     for (const a of L.agencies) {
       expect(pages.has(`mn/workforce/agency/${a.id}`), a.name).toBe(true);
       for (const d of a.divisions ?? [])
@@ -79,8 +80,16 @@ describe("the Workforce tab with a payroll file", () => {
           d.n >= DIVISION_PAGE_MIN,
         );
     }
-    for (const j of L.jobs) expect(pages.has(`mn/workforce/job/${j.id}`), j.name).toBe(true);
+    for (const j of L.jobs)
+      expect(pages.has(`mn/workforce/job/${j.id}`), j.name).toBe(plan.jobs.has(j.id));
+    // The largest titles have pages; every title is a row on the list.
+    const largest = [...L.jobs].sort((a, b) => b.n - a.n).slice(0, plan.jobs.size);
+    expect(new Set(largest.map((j) => j.id))).toEqual(plan.jobs);
+    expect(plan.jobs.size).toBeGreaterThan(50);
     expect(pages.has("mn/workforce/jobs")).toBe(true);
+    const list = pages.get("mn/workforce/jobs")!;
+    expect(list.match(/<tr><th scope="row">/g)?.length).toBe(L.jobs.length);
+    expect(list).toContain('src="/payroll.js"');
   });
 
   it("links only to pages that exist", () => {
@@ -117,6 +126,35 @@ describe("the Workforce tab with a payroll file", () => {
     const jt = text(pages.get(`mn/workforce/job/${j.id}`)!);
     expect(jt).toContain("Where they work");
     expect(jt).toContain(j.agencies[0]!.name);
+  });
+});
+
+describe("size budget", () => {
+  it(`keeps every place's payroll pages within ${PAYROLL_BUDGET.files} files and ${PAYROLL_BUDGET.bytes / 1e6} MB`, () => {
+    // Every place with a payroll file, as the build renders it. The build adds link-preview tags
+    // to each page's head later (site/seo/), counted here as 2 KB a page.
+    const payroll = data.extras?.payroll ?? new Map();
+    expect(payroll.size).toBeGreaterThan(0);
+    for (const id of payroll.keys()) {
+      const f = data.places.find((x) => x.place.id === id)!;
+      const all =
+        id === "27" ? [...pages] : renderPlace(data, f).map((p) => [p.path, p.html] as const);
+      const base = `${f.place.slug}/workforce`;
+      const own = all.filter(([path]) => path === base || path.startsWith(`${base}/`));
+      const bytes = own.reduce((s, [, html]) => s + Buffer.byteLength(html) + 2048, 0);
+      expect(own.length, f.place.name).toBeLessThanOrEqual(PAYROLL_BUDGET.files);
+      expect(bytes, f.place.name).toBeLessThanOrEqual(PAYROLL_BUDGET.bytes);
+      if (id === "27") expect(bytes).toBeLessThanOrEqual(PAYROLL_BUDGET.targetBytes);
+    }
+  });
+
+  it("keeps Ask AI's summary compact: every agency, and only the leading job titles", () => {
+    const place = facts.place("27")!;
+    const p = place.payroll!;
+    expect(p.agencies.length).toBe(file.latest.agencies.length);
+    expect(p.jobs.length).toBeLessThanOrEqual(200);
+    expect(p.jobTitles).toBe(file.latest.jobs.length);
+    expect(JSON.stringify(place).length).toBeLessThan(250_000);
   });
 });
 

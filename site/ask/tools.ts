@@ -693,7 +693,7 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
     out["job_title_matches"] = found;
     if (found.length === 0)
       summary.push(
-        `No job title with 3 or more people matches "${jobQ}". Titles are the state's own and often shortened ("Corr Officer 2"); try one word.`,
+        `None of the ${p.jobs.length} largest job titles (by people, overtime or pay) matches "${jobQ}". Titles are the state's own and often shortened ("Corr Officer 2"): try one word. All ${countText(p.jobTitles)} titles with 3 or more people are on the list of every job title.`,
       );
     for (const j of found.slice(0, 3)) {
       summary.push(

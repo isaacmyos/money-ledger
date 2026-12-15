@@ -55,6 +55,15 @@ Decisions the adapter makes, and must say in `definitions` or `notes`:
 - **Division.** The level between agency and job title, if the file has one. It is optional: an agency with a single division gets none. Divisions under 10 people are folded (`MIN_DIVISION`), so cost-center codes don't flood a page.
 - **Years.** Publish a year only if the file has the same scope all year (the checkbook "one scope per year" rule). Cover as many years as are published with the same columns (2015 on preferred).
 
+## Size budgets (non-negotiable)
+
+Every deploy stores a full copy of `dist/`, and the hosting plan caps total storage, so each place's payroll output is held to a budget (`PAYROLL_BUDGET` in `site/pages/payroll.ts`):
+
+- **At most 200 HTML files and 10 MB** under `/<place>/workforce/` in `dist/`; aim for **8 MB or less**. `tests/site/payroll.test.ts` ("size budget") renders every place with a payroll file and fails past either limit. Minnesota: 200 files, 6.9 MB.
+- **Which pages exist** is decided by `pagePlan`, not by you: the tab, the list of every job title, one page per agency, one per division of 250 or more people, then job titles, largest first (those with 50 or more people, or the 150 largest), as many as the 200-file budget leaves room for. Every other title is a row in the list of every title (`/<place>/workforce/jobs/`, one plain table that `/payroll.js` sorts and filters); every other division is a row on its agency's page.
+- **Keep pages light**: the agency, division and job pages use plain tables, not bar rows with a popover per figure. If a place's agencies or titles are so many that the budget fails, raise `MIN_DIVISION` in your adapter's thinking (fold more) or ask in `docs/payroll-requests.md` for a smaller plan; never raise the budget yourself.
+- **`data/payroll/<id>.json` is never copied into `dist/`.** Ask AI gets a compact summary (`site/ask/facts.ts`, `payrollOf`): every agency, the 150 largest titles plus the overtime and pay leaders. Minnesota's whole Ask file is 160 KB; the test holds it under 250 KB.
+
 ## Privacy (non-negotiable)
 
 - Aggregates only: counts, sums, medians, averages and histograms. No name, ID, or a row that is one person.

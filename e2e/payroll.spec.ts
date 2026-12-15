@@ -5,11 +5,15 @@ import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { PayrollFile } from "../schema/payroll.ts";
+import { pagePlan } from "../site/pages/payroll.ts";
 
 const file = JSON.parse(readFileSync("data/payroll/27.json", "utf8")) as PayrollFile;
-const agency = file.latest.agencies.find((a) => (a.divisions ?? []).some((d) => d.n >= 25))!;
-const division = (agency.divisions ?? []).find((d) => d.n >= 25)!;
-const job = file.latest.jobs[0]!;
+const plan = pagePlan(file);
+const agency = file.latest.agencies.find((a) =>
+  (a.divisions ?? []).some((d) => plan.divisions.has(`${a.id}/${d.id}`)),
+)!;
+const division = (agency.divisions ?? []).find((d) => plan.divisions.has(`${agency.id}/${d.id}`))!;
+const job = file.latest.jobs.find((j) => plan.jobs.has(j.id))!;
 
 const PAGES = {
   "workforce tab": "/mn/workforce/",
@@ -64,26 +68,37 @@ test.describe("the payroll layer", () => {
     expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThan(900);
   });
 
-  test("filters every job title as the reader types, and from ?q=", async ({ page }) => {
+  test("filters and sorts every job title, and reads ?q=", async ({ page }) => {
     await page.goto("/mn/workforce/jobs/");
-    const rows = page.locator("#pr-all-jobs li");
-    const all = await rows.count();
-    expect(all).toBe(file.latest.jobs.length);
+    const rows = page.locator("#pr-jobs-table tbody tr");
+    expect(await rows.count()).toBe(file.latest.jobs.length);
     await page.locator("#pr-find").fill("trooper");
-    const shown = page.locator("#pr-all-jobs li:not([hidden])");
+    const shown = page.locator("#pr-jobs-table tbody tr:not([hidden])");
     await expect(shown.first()).toContainText(/trooper/i);
     expect(await shown.count()).toBeLessThan(10);
     await page.locator("#pr-find").fill("zzzz no such title");
-    await expect(page.locator("#pr-all-jobs-empty")).toBeVisible();
+    await expect(page.locator("#pr-jobs-empty")).toBeVisible();
+    await page.locator("#pr-find").fill("");
+    // Sort by median salary: the first row pays the most.
+    await page.getByRole("button", { name: "Median salary" }).click();
+    await expect(page.getByRole("button", { name: "Median salary" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    const pay = async (i: number) =>
+      Number(((await rows.nth(i).locator("td").nth(1).textContent()) ?? "").replace(/[$,]/g, ""));
+    expect(await pay(0)).toBeGreaterThanOrEqual(await pay(1));
     await page.goto("/mn/workforce/jobs/?q=nurse");
-    await expect(page.locator("#pr-all-jobs li:not([hidden])").first()).toContainText(/nurse/i);
+    await expect(page.locator("#pr-jobs-table tbody tr:not([hidden])").first()).toContainText(
+      /nurse/i,
+    );
   });
 
   test("drills down from the tab to an agency and to a job title", async ({ page }) => {
     await page.goto("/mn/workforce/");
-    await page.locator("#pr-agencies a.row-link").first().click();
+    await page.locator("#pr-agencies tbody th a").first().click();
     await expect(page.locator("h1")).toHaveText(file.latest.agencies[0]!.name);
-    await page.locator("#pr-agency-jobs a.row-link").first().click();
+    await page.locator("#pr-agency-jobs tbody th a").first().click();
     await expect(page.locator(".pr-crumbs")).toContainText("Job titles");
   });
 });

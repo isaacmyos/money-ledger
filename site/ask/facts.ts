@@ -10,6 +10,7 @@ import { GAP_REASON_LABELS } from "../../schema/gaps.ts";
 import { MEASURE_LABELS, type BudgetCycleFile } from "../../schema/budgets.ts";
 import type { SiteData } from "../pages/data.ts";
 import { extras } from "../pages/extras-data.ts";
+import { pagePlan } from "../pages/payroll.ts";
 import { deflator } from "../pages/inflation.ts";
 import { FEDERAL_FUNCTION_LABELS, revenueLabel, spendingLabel } from "../pages/labels.ts";
 import { placeScopes, scopeBase, tabsFor } from "../pages/tabs.ts";
@@ -169,6 +170,8 @@ export interface AskPayroll {
     averageYearsSinceHire: number | null;
     jobTitles: number;
   }[];
+  /** Every title with 3 or more people; `jobs` holds a compact set of them. */
+  jobTitles: number;
   jobs: {
     name: string;
     href: string;
@@ -179,6 +182,7 @@ export interface AskPayroll {
     averageSalary: number | null;
     averageYearsSinceHire: number | null;
     agencies: string[];
+    agencyCount: number;
   }[];
   averageYearsSinceHire: number | null;
   /** Census's count for the same government and year, when both have one. */
@@ -460,6 +464,9 @@ function federalMoneyOf(data: SiteData, file: PlaceFile): AskFederalMoney | null
 
 const plain = (s: string): string => s.replace(/\u00a0/g, " ");
 
+/** Job titles by headcount in Ask's compact payroll summary (plus the overtime and pay leaders). */
+const ASK_JOBS = 150;
+
 function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
   const x = extras(data, file);
   const scope = file.place.kind === "city" ? "city_government" : "state_government";
@@ -467,6 +474,17 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
   if (p === null) return null;
   const base = `/${scopeBase(file, scope)}/workforce`;
   const L = p.latest;
+  const plan = pagePlan(p);
+  const top = (key: (j: (typeof L.jobs)[number]) => number, n: number) =>
+    [...L.jobs]
+      .sort((a, b) => key(b) - key(a))
+      .slice(0, n)
+      .map((j) => j.id);
+  const askJobs = new Set([
+    ...top((j) => j.n, ASK_JOBS),
+    ...top((j) => j.overtime, 25),
+    ...top((j) => ((j.salary?.count ?? 0) >= 5 ? (j.salary?.median ?? 0) : 0), 25),
+  ]);
   const census = p.reconciliation
     .filter((r) => r.check === "aspep_headcount" && r.ratio !== null)
     .at(-1);
@@ -501,17 +519,25 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
       averageYearsSinceHire: a.averageTenure,
       jobTitles: a.jobs.length + (a.otherJobs?.groups ?? 0),
     })),
-    jobs: L.jobs.map((j) => ({
-      name: j.name,
-      href: `${base}/job/${j.id}/`,
-      employees: j.n,
-      wages: j.wages,
-      overtime: j.overtime,
-      medianSalary: j.salary?.median ?? null,
-      averageSalary: j.salary?.average ?? null,
-      averageYearsSinceHire: j.averageTenure,
-      agencies: j.agencies.slice(0, 3).map((a) => a.name),
-    })),
+    jobTitles: L.jobs.length,
+    // A compact set: the largest titles, and those with the most overtime and the highest pay.
+    // Every title is on the list page (jobsHref), which Ask links to for the rest.
+    jobs: L.jobs
+      .filter((j) => askJobs.has(j.id))
+      .map((j) => ({
+        name: j.name,
+        href: plan.jobs.has(j.id)
+          ? `${base}/job/${j.id}/`
+          : `${base}/jobs/?q=${encodeURIComponent(j.name)}`,
+        employees: j.n,
+        wages: j.wages,
+        overtime: j.overtime,
+        medianSalary: j.salary?.median ?? null,
+        averageSalary: j.salary?.average ?? null,
+        averageYearsSinceHire: j.averageTenure,
+        agencies: j.agencies.slice(0, 3).map((a) => a.name),
+        agencyCount: j.agencyCount,
+      })),
     averageYearsSinceHire: L.place.averageTenure,
     census:
       census === undefined

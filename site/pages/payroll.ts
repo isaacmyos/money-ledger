@@ -48,8 +48,49 @@ import type { Context } from "./place.ts";
 import { chips, sourceChip, sourceRows } from "./receipts.ts";
 import { scopeBase } from "./tabs.ts";
 
-/** Divisions this big or bigger get a page of their own. */
-export const DIVISION_PAGE_MIN = 25;
+/**
+ * Size budgets for one place's payroll pages in dist/ (every deploy stores a full copy of the
+ * site): at most PAYROLL_BUDGET.files HTML files and bytes, aiming at targetBytes.
+ * tests/site/payroll.test.ts holds every place with a payroll file to them.
+ */
+export const PAYROLL_BUDGET = { files: 200, bytes: 10_000_000, targetBytes: 8_000_000 } as const;
+/** Divisions this big or bigger get a page of their own; the rest are rows on the agency's. */
+export const DIVISION_PAGE_MIN = 250;
+/** Job titles with this many people, or the TOP largest if that is more, may get a page. */
+export const JOB_PAGE_MIN = 50;
+export const JOB_PAGE_TOP = 150;
+
+export interface PagePlan {
+  /** Ids of the job titles with a page of their own. */
+  jobs: ReadonlySet<string>;
+  /** "<agency id>/<division id>" of the divisions with a page of their own. */
+  divisions: ReadonlySet<string>;
+}
+
+const plans = new WeakMap<PayrollFile, PagePlan>();
+
+/**
+ * Which titles and divisions get pages. Every agency has one, and the tab and the list of every
+ * title make two more; divisions of DIVISION_PAGE_MIN or more come next; then job titles, largest
+ * first (those with JOB_PAGE_MIN or more, or the JOB_PAGE_TOP largest), as many as the file budget
+ * leaves room for. Every other title is a row in the list of every title.
+ */
+export function pagePlan(p: PayrollFile): PagePlan {
+  const hit = plans.get(p);
+  if (hit !== undefined) return hit;
+  const divisions = new Set(
+    p.latest.agencies.flatMap((a) =>
+      (a.divisions ?? []).filter((d) => d.n >= DIVISION_PAGE_MIN).map((d) => `${a.id}/${d.id}`),
+    ),
+  );
+  const byN = [...p.latest.jobs].sort((a, b) => b.n - a.n);
+  const wanted = Math.max(byN.filter((j) => j.n >= JOB_PAGE_MIN).length, JOB_PAGE_TOP);
+  const room = PAYROLL_BUDGET.files - 2 - p.latest.agencies.length - divisions.size;
+  const jobs = new Set(byN.slice(0, Math.max(0, Math.min(wanted, room))).map((j) => j.id));
+  const plan = { jobs, divisions };
+  plans.set(p, plan);
+  return plan;
+}
 
 const v = (amount: number): Amount => ({ kind: "value", amount });
 
@@ -71,6 +112,9 @@ const divisionHref = (c: Context, a: { id: string }, d: { id: string }) =>
   `${payrollBase(c)}/agency/${a.id}/${d.id}/`;
 const jobHref = (c: Context, j: { id: string }) => `${payrollBase(c)}/job/${j.id}/`;
 const jobsHref = (c: Context) => `${payrollBase(c)}/jobs/`;
+/** A title's page, or its row in the list of every title when it has none. */
+const jobLink = (c: Context, p: PayrollFile, j: { id: string; name: string }) =>
+  pagePlan(p).jobs.has(j.id) ? jobHref(c, j) : `${jobsHref(c)}?q=${encodeURIComponent(j.name)}`;
 
 // ---------- Receipts ----------
 
@@ -179,32 +223,24 @@ function orgCard(p: OrgCardProps): string {
 }
 
 /** The standard four figures for an agency, division or job title. */
-function groupStats(
-  c: Context,
-  y: PayrollYear,
-  g: PayrollGroup,
-  titles: number | null,
-): OrgCardProps["stats"] {
+function groupStats(y: PayrollYear, g: PayrollGroup, titles: number | null): OrgCardProps["stats"] {
   const on = date(y.headcountDate);
   return [
     {
       label: `Employees on ${on}`,
       display: show(v(g.n), "count"),
       exactLabel: `Employees of ${g.name}, ${on}`,
-      receipt: headRows(c, y),
     },
     {
       label: `Paid to them in ${fiscal(y.year)}`,
       display: show(v(g.wages)),
       exactLabel: `Wages paid in ${fiscal(y.year)} to the people on the payroll on ${on}`,
-      receipt: wageRows(c, y),
     },
     titles === null
       ? {
           label: "Overtime",
           display: show(v(g.overtime)),
           exactLabel: `Overtime paid in ${fiscal(y.year)}`,
-          receipt: wageRows(c, y),
         }
       : {
           label: "Job titles",
@@ -215,7 +251,6 @@ function groupStats(
       label: "Median full-time salary",
       display: g.salary === null ? { kind: "not_applicable" } : dollars(g.salary.median),
       exactLabel: `Median full-time salary, ${on}`,
-      receipt: headRows(c, y),
     },
   ];
 }
@@ -230,25 +265,60 @@ function foldedLine(f: PayrollFolded | null, noun: string): string {
   return `<p class="cap">Plus ${esc(count(f.groups))} ${esc(noun)} with fewer than ${f.under} people each (${esc(count(f.n))} employees, ${esc(money(f.wages))} in wages), counted together and not listed by name.</p>`;
 }
 
-function leafRows(
+/** Whole dollars, as a cell: "$85,796", or a dash. */
+const salaryCell = (n: number | null | undefined) =>
+  n === null || n === undefined ? "–" : esc(money(n, { style: "exact" }));
+const shareCell = (part: number, whole: number) => esc(percent(whole > 0 ? part / whole : 0));
+
+/**
+ * A plain table: no popover per figure, so a page of a few hundred rows stays light. The first
+ * cell of each row is its header. Rows past `fold` hide until the reader asks for all (the sort
+ * tables' "Show all" control, which works without JavaScript).
+ */
+function plainTable(p: {
+  caption: string;
+  heads: readonly string[];
+  rows: readonly (readonly string[])[];
+  fold?: number;
+  noun?: string;
+  id?: string;
+}): string {
+  const cut = p.fold !== undefined && p.rows.length > p.fold + 4 ? p.fold : null;
+  const body = p.rows
+    .map(
+      ([head, ...cells], i) =>
+        `<tr${cut !== null && i >= cut ? ' class="st-x"' : ""}><th scope="row">${head}</th>${cells.map((x) => `<td>${x}</td>`).join("")}</tr>`,
+    )
+    .join("");
+  const heads = p.heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("");
+  const table = `<div class="st-wrap" tabindex="0" role="region" aria-label="${esc(p.caption)}"><table class="st-table pr-table"${p.id === undefined ? "" : ` id="${esc(p.id)}"`}><caption class="sr">${esc(p.caption)}</caption><thead><tr>${heads}</tr></thead><tbody>${body}</tbody></table></div>`;
+  if (cut === null) return table;
+  return `<div class="fold">${table}<label class="st-more"><input class="st-more-in" type="checkbox"><span class="st-more-off">Show all ${count(p.rows.length)} ${esc(p.noun ?? "rows")}</span><span class="st-more-on">Show the first ${cut}</span></label></div>`;
+}
+
+/** Job titles inside an agency or division: people, salary, wages, overtime share. */
+function leafTable(
   c: Context,
+  p: PayrollFile,
   leaves: readonly PayrollLeaf[],
-  linkable: ReadonlySet<string>,
-  limit: number,
+  where: string,
+  fold: number,
 ): string {
-  const max = Math.max(1, ...leaves.map((l) => l.n));
-  return barRows(
-    leaves.map((l): BarRow => ({
-      name: esc(l.name),
-      small: `${l.salary === null ? "No full-time positions" : `Median salary ${esc(money(l.salary.median, { style: "exact" }))}`} · ${esc(money(l.wages))} in wages`,
-      display: show(v(l.n), "count"),
-      exactLabel: `Employees, ${l.name}`,
-      bar: l.n / max,
-      href: linkable.has(l.id) ? jobHref(c, l) : undefined,
-    })),
-    "pr-rows",
-    { rows: limit, noun: "job titles" },
-  );
+  return plainTable({
+    caption: `Job titles, ${where}`,
+    heads: ["Job title", "People", "Median salary", "Wages", "Overtime share"],
+    rows: leaves.map((l) => [
+      pagePlan(p).jobs.has(l.id)
+        ? `<a href="${esc(jobHref(c, l))}">${esc(l.name)}</a>`
+        : esc(l.name),
+      esc(count(l.n)),
+      salaryCell(l.salary?.median),
+      esc(money(l.wages)),
+      shareCell(l.overtime, l.wages),
+    ]),
+    fold,
+    noun: "job titles",
+  });
 }
 
 // ---------- Key figures ----------
@@ -356,23 +426,24 @@ function byYearTable(c: Context, p: PayrollFile): string {
 
 function agencyCard(c: Context, p: PayrollFile): string {
   const L = p.latest;
-  const max = Math.max(1, ...L.agencies.map((a) => a.n));
-  const rows = barRows(
-    L.agencies.map((a): BarRow => ({
-      name: esc(a.name),
-      small: `${a.salary === null ? "No full-time positions" : `Median salary ${esc(money(a.salary.median, { style: "exact" }))}`} · ${esc(count(titlesOf(a.jobs, a.otherJobs)))} job titles${a.divisions === null ? "" : ` · ${esc(count(a.divisions.length))} divisions`}`,
-      display: show(v(a.n), "count"),
-      exactLabel: `Employees, ${a.name}`,
-      bar: a.n / max,
-      href: agencyHref(c, a),
-    })),
-    "pr-rows",
-    { rows: 15, noun: "agencies" },
-  );
+  const rows = plainTable({
+    caption: "Agencies",
+    heads: ["Agency", "People", "Median salary", "Wages", "Overtime share", "Job titles"],
+    rows: L.agencies.map((a) => [
+      `<a href="${esc(agencyHref(c, a))}">${esc(a.name)}</a>`,
+      esc(count(a.n)),
+      salaryCell(a.salary?.median),
+      esc(money(a.wages)),
+      shareCell(a.overtime, a.wages),
+      esc(count(titlesOf(a.jobs, a.otherJobs))),
+    ]),
+    fold: 15,
+    noun: "agencies",
+  });
   return card({
     id: "pr-agencies",
     title: `${count(L.agencies.length)} agencies`,
-    cap: "Open an agency for its divisions, job titles, salaries and years of service.",
+    cap: "Open an agency for its divisions, job titles, salaries and years of service. Wages are the year's, paid to the people on the payroll on its last day.",
     body: `${rows}${foldedLine(L.otherAgencies, "agencies, boards and offices")}`,
   });
 }
@@ -418,7 +489,7 @@ function overtimeCards(c: Context, p: PayrollFile): string {
         exactLabel: `Overtime, ${j.name}, ${fiscal(y.year)}`,
         receipt: wageRows(c, y),
         bar: j.overtime / maxJ,
-        href: jobHref(c, j),
+        href: jobLink(c, p, j),
       })),
       "pr-rows",
     ),
@@ -453,7 +524,7 @@ function topJobsCard(c: Context, p: PayrollFile): string {
         display: show(v(j.n), "count"),
         exactLabel: `Employees, ${j.name}`,
         bar: j.n / max,
-        href: jobHref(c, j),
+        href: jobLink(c, p, j),
       })),
       "pr-rows",
     )}`,
@@ -469,7 +540,7 @@ function topJobsCard(c: Context, p: PayrollFile): string {
         display: dollars(j.salary?.median ?? 0),
         exactLabel: `Median full-time salary, ${j.name}`,
         bar: (j.salary?.median ?? 0) / maxP,
-        href: jobHref(c, j),
+        href: jobLink(c, p, j),
       })),
       "pr-rows",
     ),
@@ -733,44 +804,53 @@ function agencyYears(c: Context, p: PayrollFile, id: string): string {
   });
 }
 
-function divisionRows(c: Context, a: PayrollAgency): string {
+function divisionTable(c: Context, p: PayrollFile, a: PayrollAgency): string {
   if (a.divisions === null) return "";
-  const max = Math.max(1, ...a.divisions.map((d) => d.n));
+  const plan = pagePlan(p);
   return card({
     id: "pr-divisions",
     title: `${count(a.divisions.length)} divisions`,
-    cap: `The units the payroll file names (an office, a facility, sometimes a shift) with ${MIN_DIVISION} or more people. Those with ${DIVISION_PAGE_MIN} or more open to a page of their own.`,
-    body: `${barRows(
-      a.divisions.map((d): BarRow => ({
-        name: esc(d.name),
-        small: `${d.salary === null ? "No full-time positions" : `Median salary ${esc(money(d.salary.median, { style: "exact" }))}`} · ${esc(count(titlesOf(d.jobs, d.otherJobs)))} job titles`,
-        display: show(v(d.n), "count"),
-        exactLabel: `Employees, ${d.name}`,
-        bar: d.n / max,
-        href: d.n >= DIVISION_PAGE_MIN ? divisionHref(c, a, d) : undefined,
-      })),
-      "pr-rows",
-      { rows: 15, noun: "divisions" },
-    )}${foldedLine(a.otherDivisions, "smaller divisions")}`,
+    cap: `The units the payroll file names (an office, a facility, sometimes a shift) with ${MIN_DIVISION} or more people. Those with ${count(DIVISION_PAGE_MIN)} or more open to a page of their own.`,
+    body: `${plainTable({
+      caption: `Divisions of ${a.name}`,
+      heads: ["Division", "People", "Median salary", "Wages", "Overtime share", "Job titles"],
+      rows: a.divisions.map((d) => [
+        plan.divisions.has(`${a.id}/${d.id}`)
+          ? `<a href="${esc(divisionHref(c, a, d))}">${esc(d.name)}</a>`
+          : esc(d.name),
+        esc(count(d.n)),
+        salaryCell(d.salary?.median),
+        esc(money(d.wages)),
+        shareCell(d.overtime, d.wages),
+        esc(count(titlesOf(d.jobs, d.otherJobs))),
+      ]),
+      fold: 15,
+      noun: "divisions",
+    })}${foldedLine(a.otherDivisions, "smaller divisions")}`,
   });
 }
 
-function agencyPage(
-  c: Context,
-  p: PayrollFile,
-  a: PayrollAgency,
-  jobIds: ReadonlySet<string>,
-): PayrollPage {
+const aboutNote = (p: PayrollFile, extra = "") =>
+  note(
+    `${extra}<ul class="notes"><li>${esc(p.suppression.note)}</li>${p.gaps
+      .slice(0, 2)
+      .map((g) => `<li>${esc(g.text)}</li>`)
+      .join("")}</ul>`,
+    "About these figures",
+    2,
+  );
+
+function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
   const y = p.years.at(-1)!;
   const base = payrollBase(c);
   const jobs = card({
     id: "pr-agency-jobs",
     title: "Job titles",
-    cap: "Employees in each title at this agency, with the median full-time salary. A title opens to the same job across every agency.",
-    body: `${leafRows(c, a.jobs, jobIds, 12)}${foldedLine(a.otherJobs, "job titles")}`,
+    cap: "People in each title at this agency on the last day of the year, and their pay. A title opens to the same job across every agency.",
+    body: `${leafTable(c, p, a.jobs, a.name, 15)}${foldedLine(a.otherJobs, "job titles")}`,
   });
   const years = agencyYears(c, p, a.id);
-  const divisions = divisionRows(c, a);
+  const divisions = divisionTable(c, p, a);
   const body = `<div class="pr">${crumbs([
     { label: "Workforce", href: `${base}/` },
     { label: a.name },
@@ -782,19 +862,12 @@ function agencyPage(
       id: "pr-agency",
       title: a.name,
       group: a,
-      stats: groupStats(c, y, a, titlesOf(a.jobs, a.otherJobs)),
+      stats: groupStats(y, a, titlesOf(a.jobs, a.otherJobs)),
       foot: sourceChips(c, y),
     }),
     grid(2, jobs, years === "" ? divisions : years),
     years === "" ? "" : divisions,
-    note(
-      `<ul class="notes"><li>${esc(p.suppression.note)}</li>${p.gaps
-        .slice(0, 2)
-        .map((g) => `<li>${esc(g.text)}</li>`)
-        .join("")}</ul>`,
-      "About these figures",
-      2,
-    ),
+    aboutNote(p),
   )}</div>`;
   return {
     path: `${base.slice(1)}/agency/${a.id}`,
@@ -809,7 +882,6 @@ function divisionPage(
   p: PayrollFile,
   a: PayrollAgency,
   d: PayrollDivision,
-  jobIds: ReadonlySet<string>,
 ): PayrollPage {
   const y = p.years.at(-1)!;
   const base = payrollBase(c);
@@ -825,15 +897,15 @@ function divisionPage(
       id: "pr-division",
       title: d.name,
       group: d,
-      stats: groupStats(c, y, d, titlesOf(d.jobs, d.otherJobs)),
+      stats: groupStats(y, d, titlesOf(d.jobs, d.otherJobs)),
       foot: sourceChips(c, y),
     }),
     card({
       id: "pr-division-jobs",
       title: "Job titles",
-      body: `${leafRows(c, d.jobs, jobIds, 15)}${foldedLine(d.otherJobs, "job titles")}`,
+      body: `${leafTable(c, p, d.jobs, d.name, 15)}${foldedLine(d.otherJobs, "job titles")}`,
     }),
-    note(`<ul class="notes"><li>${esc(p.suppression.note)}</li></ul>`, "About these figures", 2),
+    aboutNote(p),
   )}</div>`;
   return {
     path: `${base.slice(1)}/agency/${a.id}/${d.id}`,
@@ -851,21 +923,18 @@ function jobPage(
 ): PayrollPage {
   const y = p.years.at(-1)!;
   const base = payrollBase(c);
-  const max = Math.max(1, ...j.agencies.map((a) => a.n));
   const where = card({
     id: "pr-job-agencies",
     title: "Where they work",
-    cap: "Agencies with 3 or more people in this title.",
-    body: `${barRows(
-      j.agencies.map((a): BarRow => ({
-        name: esc(a.name),
-        display: show(v(a.n), "count"),
-        exactLabel: `${j.name}, ${a.name}`,
-        bar: a.n / max,
-        href: agencyIds.has(a.id) ? agencyHref(c, a) : undefined,
-      })),
-      "pr-rows",
-    )}${j.otherAgencies > 0 ? `<p class="cap">Plus ${esc(count(j.otherAgencies))} in other agencies, each with fewer than 3 in this title or past the eight largest.</p>` : ""}`,
+    cap: `${esc(count(j.agencyCount))} ${j.agencyCount === 1 ? "agency employs" : "agencies employ"} people in this title; those with 3 or more are listed.`,
+    body: `${plainTable({
+      caption: `Agencies with people in ${j.name}`,
+      heads: ["Agency", "People"],
+      rows: j.agencies.map((a) => [
+        agencyIds.has(a.id) ? `<a href="${esc(agencyHref(c, a))}">${esc(a.name)}</a>` : esc(a.name),
+        esc(count(a.n)),
+      ]),
+    })}${j.otherAgencies > 0 ? `<p class="cap">Plus ${esc(count(j.otherAgencies))} in other agencies, each with fewer than 3 in this title or past the eight largest.</p>` : ""}`,
   });
   const ot =
     j.overtime > 0
@@ -883,18 +952,10 @@ function jobPage(
       id: "pr-job",
       title: j.name,
       group: j,
-      stats: groupStats(c, y, j, null),
+      stats: groupStats(y, j, null),
       foot: sourceChips(c, y),
     }),
-    grid(
-      2,
-      where,
-      note(
-        `${ot}<ul class="notes"><li>${esc(p.definitions.salary)}</li><li>${esc(p.suppression.note)}</li></ul>`,
-        "About these figures",
-        2,
-      ),
-    ),
+    grid(2, where, aboutNote(p, `${ot}<p class="cap">${esc(p.definitions.salary)}</p>`)),
   )}</div>`;
   return {
     path: `${base.slice(1)}/job/${j.id}`,
@@ -904,61 +965,80 @@ function jobPage(
   };
 }
 
+/** The path of the script that sorts and filters the list of every title (site/build.ts). */
+export const PAYROLL_JS_PATH = "/payroll.js";
+
+/**
+ * Every job title in one table: people, median salary, wages, overtime share and agencies, with
+ * a link where the title has a page. /payroll.js filters and sorts it; without the script it is
+ * the full table, largest first.
+ */
 function jobsPage(c: Context, p: PayrollFile): PayrollPage {
   const y = p.years.at(-1)!;
   const base = payrollBase(c);
   const L = p.latest;
+  const plan = pagePlan(p);
   const rows = L.jobs
     .map(
       (j) =>
-        `<li><a class="pr-job" href="${esc(jobHref(c, j))}">${esc(j.name)}</a><span class="pr-n">${esc(count(j.n))}<span class="sr"> employees</span></span><span class="pr-sal">${j.salary === null ? "–" : esc(money(j.salary.median, { style: "exact" }))}<span class="sr"> median full-time salary</span></span></li>`,
+        `<tr><th scope="row">${plan.jobs.has(j.id) ? `<a href="${esc(jobHref(c, j))}">${esc(j.name)}</a>` : esc(j.name)}</th><td>${esc(count(j.n))}</td><td>${salaryCell(j.salary?.median)}</td><td>${esc(money(j.wages))}</td><td>${shareCell(j.overtime, j.wages)}</td><td>${j.agencyCount}</td></tr>`,
     )
     .join("");
-  const list = `<div class="pr-list-head" aria-hidden="true"><span>Job title</span><span>Employees</span><span>Median salary</span></div><ul class="pr-list" id="pr-all-jobs" aria-label="Every job title">${rows}</ul><p class="cap" id="pr-all-jobs-empty" hidden>No job title matches. Titles are the state's own, often shortened: try one word.</p>`;
+  const heads = ["People", "Median salary", "Wages", "Overtime share", "Agencies"];
+  const sort = `<div class="pr-sort js-only" role="group" aria-label="Sort by"><span class="pr-sort-label" aria-hidden="true">Sort by</span>${[
+    "Job title",
+    ...heads,
+  ]
+    .map(
+      (h, i) =>
+        `<button type="button" data-col="${i}" aria-pressed="${i === 1}">${esc(h)}</button>`,
+    )
+    .join("")}</div>`;
+  const table = `<div class="st-wrap" tabindex="0" role="region" aria-label="Every job title"><table class="st-table pr-table" id="pr-jobs-table"><caption class="sr">Every job title, largest first</caption><thead><tr><th scope="col">Job title</th>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><p class="cap" id="pr-jobs-empty" hidden>No job title matches. Titles are the state's own, often shortened: try one word.</p><p class="sr" id="pr-jobs-status" aria-live="polite"></p>`;
   const body = `<div class="pr">${crumbs([{ label: "Workforce", href: `${base}/` }, { label: "Job titles" }])}${pageHead(
     {
       title: "Every job title",
-      sub: `${esc(count(L.jobs.length))} job titles held by 3 or more people on ${esc(date(y.headcountDate))}, largest first. Type to filter; open a title for its salaries, years of service and agencies.`,
+      sub: `${esc(count(L.jobs.length))} job titles held by 3 or more people on ${esc(date(y.headcountDate))}, largest first. Wages are the year's, paid to them. The ${esc(count(plan.jobs.size))} largest titles open to a page of their own.`,
     },
   )}${stack(
     card({
       id: "pr-jobs-all",
       title: "Job titles",
-      body: `${jobsSearch(c, "pr-all-jobs")}${list}${foldedLine(L.otherJobs, "job titles")}`,
+      body: `${jobsSearch(c)}${sort}${table}${foldedLine(L.otherJobs, "job titles")}`,
       foot: sourceChips(c, y),
     }),
-  )}</div>`;
+  )}</div><script src="${PAYROLL_JS_PATH}" defer></script>`;
   return {
     path: `${base.slice(1)}/jobs`,
     title: "Every job title · Workforce",
-    description: `Every ${p.name} state job title with 3 or more people: employees and median full-time salary.`,
+    description: `Every ${p.name} state job title with 3 or more people: employees, median full-time salary, wages and overtime.`,
     body,
   };
 }
 
-/** Every page under the Workforce tab: the job list, each agency, large divisions, each title. */
+/**
+ * Every page under the Workforce tab, within PAYROLL_BUDGET (pagePlan): the list of every title,
+ * each agency, the largest divisions and the largest titles.
+ */
 export function payrollPages(c: Context, p: PayrollFile): PayrollPage[] {
   const L = p.latest;
-  const jobIds = new Set(L.jobs.map((j) => j.id));
+  const plan = pagePlan(p);
   const agencyIds = new Set(L.agencies.map((a) => a.id));
-  // A job title inside an agency links to the statewide title of the same name.
+  // A job title inside an agency or division is the statewide title of the same name.
   const statewide = new Map(L.jobs.map((j) => [j.name, j.id]));
-  const linkable = new Set<string>();
   const relink = (leaves: readonly PayrollLeaf[]) =>
     leaves.map((l) => {
       const id = statewide.get(l.name);
-      if (id !== undefined) linkable.add(id);
       return id === undefined ? l : { ...l, id };
     });
   const pages: PayrollPage[] = [jobsPage(c, p)];
   for (const a0 of L.agencies) {
     const a = { ...a0, jobs: relink(a0.jobs) };
-    pages.push(agencyPage(c, p, a, jobIds));
-    for (const d0 of a.divisions ?? []) {
-      if (d0.n < DIVISION_PAGE_MIN) continue;
-      pages.push(divisionPage(c, p, a, { ...d0, jobs: relink(d0.jobs) }, jobIds));
-    }
+    pages.push(agencyPage(c, p, a));
+    for (const d0 of a.divisions ?? [])
+      if (plan.divisions.has(`${a.id}/${d0.id}`))
+        pages.push(divisionPage(c, p, a, { ...d0, jobs: relink(d0.jobs) }));
   }
-  for (const j of L.jobs) pages.push(jobPage(c, p, j, agencyIds));
+  for (const j of L.jobs) if (plan.jobs.has(j.id)) pages.push(jobPage(c, p, j, agencyIds));
   return pages;
 }

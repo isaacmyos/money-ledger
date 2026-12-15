@@ -11,6 +11,7 @@ import { extraFiles, renderSite, type RenderedPage } from "./pages/site.ts";
 import { cssPart, styleguideCss, UI_CSS_BUDGET, uiCss, uiJs } from "./ui/assets.ts";
 import { PART_SHEETS, STYLEGUIDE_CSS_PATH } from "./ui/components/frame.ts";
 import { renderStyleguide } from "./ui/styleguide.ts";
+import { PAYROLL_JS_PATH } from "./pages/payroll.ts";
 import { loadTransparency, type WithTransparency } from "./pages/transparency-data.ts";
 import { TRANSPARENCY_CSS_PATH, transparencyStyles } from "./pages/transparency-parts.ts";
 import { renderTransparency } from "./pages/transparency.ts";
@@ -122,6 +123,16 @@ async function writeAssets(): Promise<void> {
   await bundle({
     entryPoints: [join(ROOT, "site", "pages", "compare-client.ts")],
     outfile: join(DIST, "compare.js"),
+    bundle: true,
+    minify: true,
+    format: "iife",
+    target: "es2022",
+    logLevel: "silent",
+  });
+  // The script that sorts and filters a place's list of every job title (pages/payroll.ts).
+  await bundle({
+    entryPoints: [join(ROOT, "site", "pages", "payroll-client.ts")],
+    outfile: join(DIST, PAYROLL_JS_PATH.slice(1)),
     bundle: true,
     minify: true,
     format: "iife",
