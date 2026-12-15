@@ -68,7 +68,7 @@ function pickerPanel(data: CompareData): string {
     list: false,
   });
   return `<div class="pick">
-<div class="pick-form js-only"><h2 class="pick-title">Choose 2 to 4 states</h2>${pickerForm(data, [], "state_and_local")}</div>
+<div class="pick-form js-only"><h2 class="pick-title">Choose 2 states, or up to 4</h2>${pickerForm(data, [], "state_and_local")}</div>
 <div class="pick-map">${map}</div>
 </div>`;
 }

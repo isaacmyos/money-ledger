@@ -26,15 +26,27 @@
   font-weight: var(--weight-medium);
 }
 
+/* Our own chevron, drawn with two gradients (no image, for the CSP), clear of the border. */
 .picker select {
   width: 100%;
   min-width: 0;
   height: var(--tap);
-  padding: 0 var(--space-4) 0 var(--space-12);
+  padding: 0 36px 0 var(--space-12);
+  -webkit-appearance: none;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 55%,
+    calc(100% - 15px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
   /* A control's border is 3:1 against the page (WCAG 1.4.11). */
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-12);
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--ink);
   font: inherit;
   font-size: var(--text-16);
@@ -222,6 +234,11 @@
   margin-bottom: var(--space-32);
 }
 
+/* Grid items may shrink below their content (an SVG's intrinsic width in some browsers). */
+.pick > * {
+  min-width: 0;
+}
+
 .pick-title {
   margin-bottom: var(--space-12);
   font-size: var(--text-17);
@@ -234,8 +251,9 @@
 .picker-add {
   justify-self: start;
   min-height: var(--tap);
-  padding: 0;
-  border: 0;
+  padding: 0 var(--space-16);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-12);
   background: none;
   color: var(--accent-text);
   font: inherit;
@@ -243,18 +261,50 @@
   cursor: pointer;
 }
 
+.picker-add:hover {
+  background: var(--chip);
+}
+
 .picker-add[hidden],
 .picker label[hidden] {
   display: none;
 }
 
-.map-state.is-picked .map-shape,
-.map-state.is-picked .map-chip {
-  fill: var(--map-5);
+/* Hover tints a state; a picked one is the accent, outlined on the top layer, with its number. */
+.pick-map .map-state:hover .map-shape,
+.pick-map .map-state:hover .map-chip {
+  fill: color-mix(in oklab, var(--accent) 30%, var(--track));
 }
 
-.map-state.is-picked .map-label {
-  fill: var(--map-ink-5);
+.pick-map .map-state.is-picked .map-shape,
+.pick-map .map-state.is-picked .map-chip,
+.pick-map .map-top .map-picked,
+.pick-map .map-b5 {
+  fill: var(--accent);
+  background: var(--accent);
+}
+
+.map-top .map-picked {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.pick-map .map-state.is-picked .map-label {
+  visibility: hidden;
+}
+
+.map-badge {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-badge-n {
+  fill: var(--ink);
+  font-size: 17px;
+  font-weight: var(--weight-semibold);
 }
 
 /* With a comparison shown, the map and the second scope switch give way to the result. */
@@ -263,9 +313,9 @@
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1000px) {
   .pick {
-    grid-template-columns: minmax(18rem, 2fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: var(--space-48);
   }
 }

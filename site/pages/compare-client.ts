@@ -54,6 +54,8 @@ async function run(): Promise<void> {
   }
 }
 
+const SVG_NS = "http://www.w3.org/2000/svg";
+
 /**
  * The pickers and the map are one choice: clicking a state adds it to the first empty picker (or
  * takes it out), the chips list the picks, and "Add another state" shows a third and fourth
@@ -75,14 +77,38 @@ function initPicker(): void {
     selects.forEach((s, i) => {
       if (s.value !== "" && labels[i] !== undefined) labels[i].hidden = false;
     });
-    const picked = new Set(selects.map((s) => s.value).filter((v) => v !== ""));
+    const order = selects.map((s) => s.value).filter((v) => v !== "");
+    // Picked states sit on the map's top layer (interactions.ts) with their number, so their
+    // whole outline shows and the number matches the picker.
+    const layer = document.querySelector("#pick-map .map-top-picked");
+    layer?.replaceChildren();
     for (const a of states) {
-      const on = picked.has(slugOf(a));
-      a.classList.toggle("is-picked", on);
-      a.setAttribute("aria-pressed", String(on));
+      const n = order.indexOf(slugOf(a)) + 1;
+      a.classList.toggle("is-picked", n > 0);
+      a.setAttribute("aria-pressed", String(n > 0));
       // A toggle's name is the state alone ("MN, Minnesota"); pressed says whether it's chosen.
-      const title = a.querySelector("title");
-      if (title !== null) title.textContent = (title.textContent ?? "").replace(/: .*$/, "");
+      a.setAttribute("aria-label", (a.getAttribute("aria-label") ?? "").replace(/: .*$/, ""));
+      if (n === 0 || layer === null) continue;
+      for (const shape of a.querySelectorAll(".map-shape, .map-chip")) {
+        const copy = shape.cloneNode() as SVGElement;
+        copy.classList.add("map-picked");
+        layer.append(copy);
+      }
+      const label = a.querySelector(".map-label");
+      const x = label?.getAttribute("x") ?? "0";
+      const y = Number(label?.getAttribute("y") ?? 0) - 3.5;
+      const badge = document.createElementNS(SVG_NS, "circle");
+      badge.setAttribute("class", "map-badge");
+      badge.setAttribute("cx", x);
+      badge.setAttribute("cy", String(y));
+      badge.setAttribute("r", "14");
+      const num = document.createElementNS(SVG_NS, "text");
+      num.setAttribute("class", "map-badge-n");
+      num.setAttribute("x", x);
+      num.setAttribute("y", String(y + 6));
+      num.setAttribute("text-anchor", "middle");
+      num.textContent = String(n);
+      layer.append(badge, num);
     }
     const hidden = labels.findIndex((l) => l.hidden);
     if (add !== null) add.hidden = hidden === -1;
@@ -103,7 +129,7 @@ function initPicker(): void {
     a.addEventListener("click", (event) => {
       event.preventDefault();
       const slug = slugOf(a);
-      const name = a.querySelector("title")?.textContent?.split(", ")[1] ?? slug;
+      const name = a.getAttribute("aria-label")?.split(", ")[1] ?? slug;
       const has = selects.find((s) => s.value === slug);
       if (has !== undefined) {
         has.value = "";

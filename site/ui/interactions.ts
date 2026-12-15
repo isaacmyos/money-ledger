@@ -473,14 +473,80 @@ function initRank(root: HTMLElement): void {
     });
 }
 
+// The US maps (components/map.ts). A state drawn earlier has half its outline painted over by
+// its neighbors, so the hovered or focused state is copied onto a layer drawn last: its whole
+// outline shows. The layer has a group for picked states (the compare map) under the one for the
+// state in hand. A small tooltip in the site's style names the state and its value.
+const SVG_NS = "http://www.w3.org/2000/svg";
+const lifts = new WeakMap<SVGSVGElement, (state: Element | null, focus?: boolean) => void>();
+
+function initMap(svg: SVGSVGElement): void {
+  const frame = svg.parentElement;
+  if (frame === null) return;
+  const top = document.createElementNS(SVG_NS, "g");
+  top.setAttribute("class", "map-top");
+  top.setAttribute("aria-hidden", "true");
+  const picked = document.createElementNS(SVG_NS, "g");
+  picked.setAttribute("class", "map-top-picked");
+  const hot = document.createElementNS(SVG_NS, "g");
+  top.append(picked, hot);
+  svg.append(top);
+  const tip = document.createElement("div");
+  tip.className = "map-tip";
+  tip.hidden = true;
+  frame.append(tip);
+  const lift = (state: Element | null, focus = false) => {
+    hot.replaceChildren();
+    tip.hidden = state === null;
+    if (state === null) return;
+    for (const shape of state.querySelectorAll(".map-shape, .map-chip")) {
+      const copy = shape.cloneNode() as SVGElement;
+      copy.classList.add(focus ? "map-ring" : "map-hl");
+      hot.append(copy);
+    }
+    const [abbr, rest = ""] = (state.getAttribute("aria-label") ?? "").split(/, (.*)/s);
+    const [name = abbr ?? "", value = ""] = rest.split(/: (.*)/s);
+    const b = document.createElement("b");
+    b.textContent = name;
+    tip.replaceChildren(b, value === "" ? "" : ` ${value}`);
+    const box = (state.querySelector(".map-shape") ?? state).getBoundingClientRect();
+    const f = frame.getBoundingClientRect();
+    tip.style.left = `${Math.min(Math.max(box.left + box.width / 2 - f.left, 60), f.width - 60)}px`;
+    // Above the state, or below it near the top edge, where a card would clip it.
+    const below = box.top - f.top < 40;
+    tip.classList.toggle("is-below", below);
+    tip.style.top = `${(below ? box.bottom : box.top) - f.top}px`;
+  };
+  lifts.set(svg, lift);
+  let focused: Element | null = null;
+  svg.addEventListener("pointerover", (e) => lift((e.target as Element).closest(".map-state")));
+  svg.addEventListener("pointerleave", () => lift(focused, true));
+  svg.addEventListener("focusin", (e) => {
+    focused = (e.target as Element).closest(".map-state");
+    lift(focused, true);
+  });
+  svg.addEventListener("focusout", () => {
+    focused = null;
+    lift(null);
+  });
+}
+
+/** Lifts a state onto its map's top layer, as hovering it does (the federal list's rows). */
+function liftState(state: Element, on: boolean): void {
+  const svg = state.closest<SVGSVGElement>(".map-svg");
+  if (svg !== null) lifts.get(svg)?.(on ? state : null);
+}
+
 // A map and a list of the same places light up together: hovering or focusing a state marks its
 // row, and the other way round.
 function initPairs(): void {
   const mark = (event: Event, on: boolean) => {
     const fips = (event.target as Element).closest?.<HTMLElement>("[data-fips]")?.dataset["fips"];
     if (fips === undefined) return;
-    for (const el of document.querySelectorAll(`[data-fips="${fips}"]`))
+    for (const el of document.querySelectorAll(`[data-fips="${fips}"]`)) {
       el.classList.toggle("is-hot", on);
+      if (el.matches(".map-state") && !el.contains(event.target as Node)) liftState(el, on);
+    }
   };
   for (const [type, on] of [
     ["pointerover", true],
@@ -561,6 +627,7 @@ document.addEventListener("DOMContentLoaded", () => {
   for (const nav of document.querySelectorAll<HTMLElement>("nav.tabs")) initTabs(nav);
   for (const input of document.querySelectorAll<HTMLInputElement>("input[data-filter]"))
     initFilter(input);
+  for (const svg of document.querySelectorAll<SVGSVGElement>(".map-svg")) initMap(svg);
   for (const rank of document.querySelectorAll<HTMLElement>(".rank")) initRank(rank);
   if (document.querySelector(".rank [data-fips]") !== null) initPairs();
   initPopovers();

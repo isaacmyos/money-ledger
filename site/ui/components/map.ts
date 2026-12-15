@@ -129,13 +129,13 @@ function callout(s: GeoState, bucket: number | null, hatch: string, groups: numb
 }
 
 function stateLink(s: GeoState, v: MapValue, hatch: string, groups: number): string {
-  // The link is named by its <title> (also the hover tooltip), which starts with the visible
-  // label, the abbreviation, so speech input can say "click MN" (WCAG 2.5.3, label in name). An
-  // aria-label beside the title would make the title count as visible text and fail that check.
+  // The link's name starts with the visible label, the abbreviation, so speech input can say
+  // "click MN" (WCAG 2.5.3, label in name). No <title>: the browser's slow grey tooltip gives way
+  // to the site's own (interactions.ts), which shows this same name.
   const name = `${s.abbr}, ${s.name}: ${v.label}`;
   const fill = v.bucket === null ? ` fill="${hatch}"` : "";
   const label = `<text class="map-label ${inkClass(v.bucket, groups)}" x="${num(s.labelX)}" y="${num(s.labelY)}" text-anchor="middle" aria-hidden="true">${esc(s.abbr)}</text>`;
-  return `<a class="map-state" href="${esc(v.href)}" data-fips="${esc(s.fips)}"><title>${esc(name)}</title><path class="map-shape ${fillClass(v.bucket, groups)}"${fill} d="${s.d}"/>${callout(s, v.bucket, hatch, groups)}${label}</a>`;
+  return `<a class="map-state" href="${esc(v.href)}" data-fips="${esc(s.fips)}" aria-label="${esc(name)}"><path class="map-shape ${fillClass(v.bucket, groups)}"${fill} d="${s.d}"/>${callout(s, v.bucket, hatch, groups)}${label}</a>`;
 }
 
 function legendHtml(p: UsMapProps, hatch: string, hasNoData: boolean): string {
@@ -185,7 +185,10 @@ function listHtml(p: UsMapProps): string {
 export function usMap(p: UsMapProps): string {
   checked(p);
   const groups = p.legend.buckets.length;
-  const box = geo.viewBox.join(" ");
+  // A little room on the right, so the callout chips of the small eastern states never touch
+  // (or, in a clipping container, lose) the edge.
+  const [vx, vy, vw, vh] = geo.viewBox;
+  const box = [vx, vy, vw + 12, vh].join(" ");
   const hatchId = `${p.id}-nodata`;
   const hatch = `url(#${hatchId})`;
   const hasNoData = ALPHABETICAL.some((s) => (p.values[s.fips] as MapValue).bucket === null);

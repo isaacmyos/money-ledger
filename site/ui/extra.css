@@ -50,7 +50,50 @@
 }
 
 .map-frame {
+  position: relative;
   max-width: 62rem;
+}
+
+/* The state in hand, copied onto a layer drawn last so no neighbor covers its outline
+   (interactions.ts): an ink outline on hover, a thicker one on keyboard focus. */
+.map-top {
+  pointer-events: none;
+}
+
+.map-svg .map-top .map-hl,
+.map-svg .map-top .map-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-svg .map-top .map-ring {
+  stroke-width: 3.5px;
+}
+
+/* The tooltip: the site's ink chip, above the state. */
+.map-tip {
+  position: absolute;
+  z-index: 2;
+  max-width: 16rem;
+  padding: 5px 10px;
+  border-radius: var(--radius-8);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--text-13);
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 6px));
+}
+
+.map-tip.is-below {
+  transform: translate(-50%, 6px);
+}
+
+.map-tip[hidden] {
+  display: none;
 }
 
 .map-svg {
@@ -815,12 +858,6 @@
     padding-top: 2px;
     background: var(--surface);
   }
-}
-
-.map-state.is-hot .map-shape,
-.map-state.is-hot .map-chip {
-  stroke: var(--ink);
-  stroke-width: 2.5;
 }
 
 /* ---------- Dashboard: a map and its ranked list on one screen (Money to states) ---------- */

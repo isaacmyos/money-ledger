@@ -534,10 +534,10 @@ describe("Content-Security-Policy and budgets", () => {
   it("label the style guide's sample values as illustrative", () => {
     expect(html).toContain("Every number on this page is illustrative");
   });
-  // 12 KB since the ranked list's sort and its map pairing (December 2026 audit); the page
-  // budget is 50 KB.
-  it("keep the script under 12 KB and ship the tokens with the styles", () => {
-    expect(Buffer.byteLength(uiJs())).toBeLessThan(12 * 1024);
+  // 14 KB since the ranked list's sort, the map's top layer and its tooltip (December 2026
+  // audit); the page budget is 50 KB.
+  it("keep the script under 14 KB and ship the tokens with the styles", () => {
+    expect(Buffer.byteLength(uiJs())).toBeLessThan(14 * 1024);
     expect(uiCss()).toContain("--accent:");
     expect(uiCss()).toContain(".card {");
   });
