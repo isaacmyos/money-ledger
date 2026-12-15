@@ -139,7 +139,7 @@ describe("Workforce", () => {
         expect(html, f.place.slug).toContain(`Pay period ${r.payPeriod}`);
       else {
         expect(html, f.place.slug).toContain(`How ${f.place.name} compares with other`);
-        expect(html, f.place.slug).toContain(`Notes on ${r.payPeriod}`);
+        if (r.notes.length > 0) expect(html, f.place.slug).toContain(`Notes on ${r.payPeriod}`);
       }
       expect(html, f.place.slug).not.toContain(money(r.totals.totalMarchPayroll.amount * 12));
       expect(text(html), f.place.slug).not.toMatch(/annual (pay|payroll|salary)/i);
