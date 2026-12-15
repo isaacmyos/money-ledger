@@ -142,7 +142,22 @@ export interface AskCensusWorkforce {
 /** The place's own payroll file (schema/payroll.ts), in the figures Ask AI may quote. */
 export interface AskPayroll {
   /** What the file publishes: tools leave out the figures it doesn't (schema/payroll.ts fields). */
-  published?: { wages: boolean; payTypes: boolean; headcountDuringYear: boolean };
+  published?: {
+    wages: boolean;
+    payTypes: boolean;
+    headcountDuringYear: boolean;
+    /** Salaries or pay rates of any kind (false: the file counts people only). */
+    rates?: boolean;
+    /**
+     * How the count is dated: one stated day, a day the publisher doesn't give (never quote the
+     * internal date), or the publisher's current roster ("stated" its own update, "read" the day
+     * it was read), replaced on a cadence ("each month").
+     */
+    day?:
+      | { kind: "stated" }
+      | { kind: "unstated" }
+      | { kind: "roster"; updated: "stated" | "read"; cadence: string };
+  };
   href: string;
   jobsHref: string;
   publisher: string;
@@ -572,6 +587,24 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
       wages: p.fields.wages,
       payTypes: p.fields.wages && p.fields.payTypes,
       headcountDuringYear: p.fields.headcount.kind === "year",
+      rates: p.fields.payRates || p.fields.ratesWithoutSchedule === true,
+      day:
+        p.fields.headcount.kind === "roster"
+          ? {
+              kind: "roster",
+              updated: p.fields.headcount.updated,
+              cadence: {
+                daily: "each day",
+                weekly: "each week",
+                biweekly: "every two weeks",
+                monthly: "each month",
+                quarterly: "each quarter",
+                irregular: "from time to time",
+              }[p.fields.headcount.cadence],
+            }
+          : p.fields.headcount.kind === "date" && p.fields.headcount.stated === false
+            ? { kind: "unstated" }
+            : { kind: "stated" },
     },
     href: `${base}/`,
     jobsHref: `${base}/jobs/`,

@@ -139,9 +139,9 @@ async function main(): Promise<void> {
   const positions = vbPositions(rows);
   const y = aggregateYear({
     period,
-    // The schema's headcount date, used for years of service and never printed (the City doesn't
-    // say what day its roster is drawn on): the day the table was last updated, not the year's
-    // last day, which hasn't come yet.
+    // The headcount date is the day the City last updated the table (the layer's own edit date),
+    // which the pages print as the roster's date ("last updated"), and from which years of
+    // service count. Not the year's last day, which hasn't come yet.
     headcountDate: edited,
     positions,
     // No wages paid in the table: no earnings rows.
@@ -210,12 +210,12 @@ async function main(): Promise<void> {
       // Divisions are the table's supervisory organizations, units of each department ("POL-
       // Operations Division"), so the default label stands.
       // No full- or part-time field (Base Pay's hourly or biweekly form follows pay practice), no
-      // appointment type, and one roster whose day the City doesn't give. Every row has a rate,
-      // but nothing tells full-time salaries apart.
+      // appointment type, and one roster that the City replaces monthly, dated by its last update.
+      // Every row has a rate, but nothing tells full-time salaries apart.
       fields: {
         schedule: { kind: "none" },
         temporary: false,
-        headcount: { kind: "date", stated: false },
+        headcount: { kind: "roster", cadence: "monthly", updated: "stated" },
         ratesWithoutSchedule: true,
       },
       notes,

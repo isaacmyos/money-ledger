@@ -798,12 +798,17 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
   const latest = p.years.at(-1)!;
   const limit = clampInt(input["limit"], 1, 25, 10);
   const pub = p.published ?? { wages: true, payTypes: true, headcountDuringYear: false };
+  const day = pub.day ?? { kind: "stated" };
   const who = pub.headcountDuringYear
     ? `${countText(y.headcount)} people held a position during the year`
-    : `${countText(y.headcount)} employees on ${y.headcountDate}`;
+    : day.kind === "roster"
+      ? `${countText(y.headcount)} employees on the roster ${day.updated === "read" ? "as read on" : "last updated"} ${y.headcountDate}, which the publisher replaces ${day.cadence}`
+      : day.kind === "unstated"
+        ? `${countText(y.headcount)} employees in the year's count (the publisher doesn't say which day it is taken)`
+        : `${countText(y.headcount)} employees on ${y.headcountDate}`;
   const summary = [
     !pub.wages
-      ? `${place.name}'s payroll, ${y.label}: ${who}. The file publishes salaries, not wages paid.`
+      ? `${place.name}'s payroll, ${y.label}: ${who}. ${pub.rates === false ? "The file publishes no pay figures." : "The file publishes salaries or pay rates, not wages paid."}`
       : !pub.payTypes
         ? `${place.name}'s payroll, ${y.label}: ${who}; ${dollars(y.wages)} in wages paid during the year. The file gives gross pay only, with no overtime figure.`
         : `${place.name}'s payroll, ${y.label}: ${who}; ${dollars(y.wages)} in wages paid during the year, ${dollars(y.overtime)} of it overtime (${pctText((y.overtime / y.wages) * 100)}).`,

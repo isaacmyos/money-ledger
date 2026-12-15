@@ -33,7 +33,7 @@ describe("Virginia Beach payroll", () => {
     expect(file.kind).toBe("city");
     expect(file.bins).toEqual({ salary: [...SALARY_BINS], tenure: [...TENURE_BINS] });
     const y = file.years[0]!;
-    // The day the table was last updated: internal only, never printed (stated: false).
+    // The day the City last updated the table: the roster's date, printed as "last updated".
     expect(y.headcountDate).toBe("2026-12-14");
     expect(y.fullTimeSalary).toBeNull();
     expect(y.wages).toEqual({ total: 0, regular: 0, overtime: 0, other: 0 });
@@ -47,7 +47,7 @@ describe("Virginia Beach payroll", () => {
       temporary: false,
       wages: false,
       payTypes: false,
-      headcount: { kind: "date", stated: false },
+      headcount: { kind: "roster", cadence: "monthly", updated: "stated" },
     });
     // Supervisory organizations are units of each department: divisions, by the default label.
     expect(file.labels.division).toEqual({ one: "division", many: "divisions" });

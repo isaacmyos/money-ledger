@@ -286,6 +286,17 @@ const fields = z.strictObject({
       stated: z.literal(false).optional(),
     }),
     z.strictObject({ kind: z.literal("year") }),
+    /**
+     * The publisher's current roster, which it replaces on a cadence and doesn't keep (Virginia
+     * Beach's table, replaced monthly): one count of who is listed. `updated: "stated"` when
+     * `headcountDate` is the publisher's own date for the roster (its last update), `"read"` when
+     * it is only the day the roster was read. The pages say which, and how often it is replaced.
+     */
+    z.strictObject({
+      kind: z.literal("roster"),
+      cadence: z.enum(["daily", "weekly", "biweekly", "monthly", "quarterly", "irregular"]),
+      updated: z.enum(["stated", "read"]),
+    }),
   ]),
 });
 export type PayrollFields = z.infer<typeof fields>;

@@ -288,6 +288,32 @@ describe("fields a file doesn't publish", () => {
         expect(tab, p.name).toMatch(
           /counted once a year; the (City|State) doesn't publish the date/,
         );
+      // A roster the publisher replaces: dated by its update (or the day read), with its cadence,
+      // never "counted once a year".
+      const hc = p.fields.headcount;
+      if (hc.kind === "roster") {
+        const [yy, mm, dd] = p.years.at(-1)!.headcountDate.split("-").map(Number);
+        const day = new Date(Date.UTC(yy!, mm! - 1, dd!)).toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC",
+        });
+        const how = hc.updated === "read" ? "as read on" : "last updated";
+        expect(tab.replace(/\u00a0/g, " "), p.name).toContain(`roster ${how} ${day}`);
+        expect(tab, p.name).toMatch(/replaces its roster (each|every|from)/);
+        expect(tab, p.name).not.toMatch(/counted once a year|on the last day of/i);
+      }
+      // One year (or one roster): no trend, no change from or since an earlier year, no range.
+      if (p.years.length === 1) {
+        const y = String(p.years[0]!.year);
+        expect(tab, p.name).not.toMatch(new RegExp(`(since|than|as) ${y}\\b`));
+        expect(tab, p.name).not.toMatch(/(\d+%) to \1|each year since|About the same as/);
+        expect(
+          own.find(([path]) => path === `${f.place.slug}/workforce`)![1],
+          p.name,
+        ).not.toContain('id="pr-trend"');
+      }
       if (missing)
         expect(tab, p.name).toMatch(
           /payroll file publishes (no |salaries but no |pay rates but no |gross pay only, with no )/,
