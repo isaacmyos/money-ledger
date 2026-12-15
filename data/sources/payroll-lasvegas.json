@@ -1,0 +1,42 @@
+[
+  {
+    "id": "payroll-lasvegas-compensation-item",
+    "name": "City of Las Vegas, Employee Compensation",
+    "dataset": "The dataset's ArcGIS item (the City's open data site): its description and the City's disclaimer",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/b70f465f81df4bda96ecefbd600215b4?f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "1017b58c7a56f3c3812261bcd60ff0be4041b4eb7298b064ecfa21c2fed9b50d",
+    "terms": "No license. The ArcGIS item carries the City of Las Vegas's disclaimer: \"The City of Las Vegas makes no warranty, representation or guarantee of any kind regarding either any maps or other information provided herein\" and \"assumes no liability\" for errors or for decisions made in reliance on it; it asks nothing of the user. The City's open data site (opendata.lasvegasnevada.gov) didn't answer and lasvegasnevada.gov links no terms of use, so no other terms could be read. Nothing was clicked, accepted or submitted."
+  },
+  {
+    "id": "payroll-lasvegas-compensation-people",
+    "name": "City of Las Vegas, Employee Compensation",
+    "dataset": "The number of distinct employee names in each year, counted on the City's server (returnDistinctValues with returnCountOnly, one query a year, 2016 to 2025; this is the last year's address): a count only, no name",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=Year_Ending+%3E%3D+DATE+%272025-12-31%27+AND+Year_Ending+%3C+DATE+%272026-01-01%27&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "070f894ab54d733308d4a9a3335ab1c3f529c47b07d469dbacb475adaaca5e2c",
+    "terms": "No license. The ArcGIS item carries the City of Las Vegas's disclaimer: \"The City of Las Vegas makes no warranty, representation or guarantee of any kind regarding either any maps or other information provided herein\" and \"assumes no liability\" for errors or for decisions made in reliance on it; it asks nothing of the user. The City's open data site (opendata.lasvegasnevada.gov) didn't answer and lasvegasnevada.gov links no terms of use, so no other terms could be read. Nothing was clicked, accepted or submitted."
+  },
+  {
+    "id": "payroll-lasvegas-compensation-rows",
+    "name": "City of Las Vegas, Employee Compensation",
+    "dataset": "Every row of the table, the years ending December 31, 2016 to December 31, 2025, without names, in 21 pages of 2,000 rows by ObjectId (resultOffset 0 to 40,000; this is the first page's address), with a person key computed on the City's server: the lowest ObjectId among the year's rows with the same name. data/raw-manifests/payroll-lasvegas.json lists each page's SHA-256.",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=0&resultRecordCount=2000&dataFormat=json&f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "No license. The ArcGIS item carries the City of Las Vegas's disclaimer: \"The City of Las Vegas makes no warranty, representation or guarantee of any kind regarding either any maps or other information provided herein\" and \"assumes no liability\" for errors or for decisions made in reliance on it; it asks nothing of the user. The City's open data site (opendata.lasvegasnevada.gov) didn't answer and lasvegasnevada.gov links no terms of use, so no other terms could be read. Nothing was clicked, accepted or submitted."
+  },
+  {
+    "id": "payroll-lasvegas-compensation-totals",
+    "name": "City of Las Vegas, Employee Compensation",
+    "dataset": "Rows, their ObjectId span and every pay column summed by year on the City's server (outStatistics [{\"statisticType\":\"count\",\"onStatisticField\":\"ObjectId\",\"outStatisticFieldName\":\"rows\"},{\"statisticType\":\"min\",\"onStatisticField\":\"ObjectId\",\"outStatisticFieldName\":\"first_id\"},{\"statisticType\":\"max\",\"onStatisticField\":\"ObjectId\",\"outStatisticFieldName\":\"last_id\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Gross_Wages\",\"outStatisticFieldName\":\"Gross_Wages\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Base_Salary\",\"outStatisticFieldName\":\"Base_Salary\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Longevity_Pay\",\"outStatisticFieldName\":\"Longevity_Pay\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Overtime\",\"outStatisticFieldName\":\"Overtime\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Other\",\"outStatisticFieldName\":\"Other\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Seperation_Pay\",\"outStatisticFieldName\":\"Seperation_Pay\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Annual_Buybacks\",\"outStatisticFieldName\":\"Annual_Buybacks\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"PERS_Contributions\",\"outStatisticFieldName\":\"PERS_Contributions\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"ER_Paid\",\"outStatisticFieldName\":\"ER_Paid\"}], grouped by Year_Ending)",
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22first_id%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22last_id%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Gross_Wages%22%2C%22outStatisticFieldName%22%3A%22Gross_Wages%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Base_Salary%22%2C%22outStatisticFieldName%22%3A%22Base_Salary%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Longevity_Pay%22%2C%22outStatisticFieldName%22%3A%22Longevity_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Overtime%22%2C%22outStatisticFieldName%22%3A%22Overtime%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Other%22%2C%22outStatisticFieldName%22%3A%22Other%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Seperation_Pay%22%2C%22outStatisticFieldName%22%3A%22Seperation_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Annual_Buybacks%22%2C%22outStatisticFieldName%22%3A%22Annual_Buybacks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PERS_Contributions%22%2C%22outStatisticFieldName%22%3A%22PERS_Contributions%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22ER_Paid%22%2C%22outStatisticFieldName%22%3A%22ER_Paid%22%7D%5D&groupByFieldsForStatistics=Year_Ending&orderByFields=Year_Ending&f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "38194b5e410c20bece529d1c828974900b23826d3afaa435dbb86e7e45af60e3",
+    "terms": "No license. The ArcGIS item carries the City of Las Vegas's disclaimer: \"The City of Las Vegas makes no warranty, representation or guarantee of any kind regarding either any maps or other information provided herein\" and \"assumes no liability\" for errors or for decisions made in reliance on it; it asks nothing of the user. The City's open data site (opendata.lasvegasnevada.gov) didn't answer and lasvegasnevada.gov links no terms of use, so no other terms could be read. Nothing was clicked, accepted or submitted."
+  }
+]

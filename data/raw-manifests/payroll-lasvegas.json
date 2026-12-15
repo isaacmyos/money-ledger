@@ -1,0 +1,285 @@
+{
+  "worker": "payroll-lasvegas",
+  "entries": [
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0?f=json",
+      "label": "City of Las Vegas Employee Compensation, the table's metadata and columns",
+      "path": "data/raw/payroll/lasvegas/layer.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1e990b0544514e591e4687850d368d6d728487416049c79836fc710ead447933",
+      "bytes": 10225
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22first_id%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22last_id%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Gross_Wages%22%2C%22outStatisticFieldName%22%3A%22Gross_Wages%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Base_Salary%22%2C%22outStatisticFieldName%22%3A%22Base_Salary%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Longevity_Pay%22%2C%22outStatisticFieldName%22%3A%22Longevity_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Overtime%22%2C%22outStatisticFieldName%22%3A%22Overtime%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Other%22%2C%22outStatisticFieldName%22%3A%22Other%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Seperation_Pay%22%2C%22outStatisticFieldName%22%3A%22Seperation_Pay%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Annual_Buybacks%22%2C%22outStatisticFieldName%22%3A%22Annual_Buybacks%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PERS_Contributions%22%2C%22outStatisticFieldName%22%3A%22PERS_Contributions%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22ER_Paid%22%2C%22outStatisticFieldName%22%3A%22ER_Paid%22%7D%5D&groupByFieldsForStatistics=Year_Ending&orderByFields=Year_Ending&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows, ObjectId span and pay columns summed by year on the server (outStatistics)",
+      "path": "data/raw/payroll/lasvegas/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "38194b5e410c20bece529d1c828974900b23826d3afaa435dbb86e7e45af60e3",
+      "bytes": 5961
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+      "label": "City of Las Vegas Employee Compensation, the table's row count",
+      "path": "data/raw/payroll/lasvegas/count.json",
+      "retrieved": "2026-12-15",
+      "sha256": "00551b1e7dae465143309763d4117433507008ea0ebb384d9fc7db6394997e4a",
+      "bytes": 15
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=Year_Ending+%3E%3D+DATE+%272016-12-31%27+AND+Year_Ending+%3C+DATE+%272017-01-01%27&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "City of Las Vegas Employee Compensation, the year ending December 31, 2016, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/lasvegas/people-2016.json",
+      "retrieved": "2026-12-15",
+      "sha256": "08bedc923a3cbb1ec68183e15f6b84a1a7a9d2148b4f916d0cdb1ee99dc7824a",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=Year_Ending+%3E%3D+DATE+%272017-12-31%27+AND+Year_Ending+%3C+DATE+%272018-01-01%27&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "City of Las Vegas Employee Compensation, the year ending December 31, 2017, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/lasvegas/people-2017.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3abeaa3e3b6a4a0b0375c1cf9b64ba2bdb31b90973d9097615c0bd3190b2fefa",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=Year_Ending+%3E%3D+DATE+%272018-12-31%27+AND+Year_Ending+%3C+DATE+%272019-01-01%27&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "City of Las Vegas Employee Compensation, the year ending December 31, 2018, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/lasvegas/people-2018.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9d5925afedfa69aee73e0896d6e2660384ba63c41ee5e7cb7e5d90509453dfec",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=Year_Ending+%3E%3D+DATE+%272019-12-31%27+AND+Year_Ending+%3C+DATE+%272020-01-01%27&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "City of Las Vegas Employee Compensation, the year ending December 31, 2019, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/lasvegas/people-2019.json",
+      "retrieved": "2026-12-15",
+      "sha256": "938a901007c7a4ba3abddb978404174f4aa923e4e49f800e02207ba91237ccc8",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=Year_Ending+%3E%3D+DATE+%272020-12-31%27+AND+Year_Ending+%3C+DATE+%272021-01-01%27&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "City of Las Vegas Employee Compensation, the year ending December 31, 2020, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/lasvegas/people-2020.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a6b77d31c04eef824bbd3c7ead3e308ef06e9a5a683aa7eb2c6da189c4767272",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=Year_Ending+%3E%3D+DATE+%272021-12-31%27+AND+Year_Ending+%3C+DATE+%272022-01-01%27&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "City of Las Vegas Employee Compensation, the year ending December 31, 2021, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/lasvegas/people-2021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9c115e207272ce9fa8c10cbbe14aafaaa56ad9bcabd7504b2f8d08fec47692fc",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=Year_Ending+%3E%3D+DATE+%272022-12-31%27+AND+Year_Ending+%3C+DATE+%272023-01-01%27&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "City of Las Vegas Employee Compensation, the year ending December 31, 2022, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/lasvegas/people-2022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a5ba86ed2ac56571a1dfc4fd3c2e72b9cd29d4b7487f870e7db4848fae2c9599",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=Year_Ending+%3E%3D+DATE+%272023-12-31%27+AND+Year_Ending+%3C+DATE+%272024-01-01%27&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "City of Las Vegas Employee Compensation, the year ending December 31, 2023, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/lasvegas/people-2023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ac0fc2760667ad2f5148504285b775a22da1a39028fc76d70e045629be431b63",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=Year_Ending+%3E%3D+DATE+%272024-12-31%27+AND+Year_Ending+%3C+DATE+%272025-01-01%27&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "City of Las Vegas Employee Compensation, the year ending December 31, 2024, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/lasvegas/people-2024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "72305e5c4fe2473718d38e782f34f2b28008a4cb34ac41c80bff9b99e0bd23ff",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/query?where=Year_Ending+%3E%3D+DATE+%272025-12-31%27+AND+Year_Ending+%3C+DATE+%272026-01-01%27&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "City of Las Vegas Employee Compensation, the year ending December 31, 2025, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/lasvegas/people-2025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "070f894ab54d733308d4a9a3335ab1c3f529c47b07d469dbacb475adaaca5e2c",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=0&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 1 to 2000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-000.json",
+      "retrieved": "2026-12-15",
+      "sha256": "32c1b71f9fd7426e413c28286261b944c6ccb1e75ee9896bbf249dd892ae2a21",
+      "bytes": 802310
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=10000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 10001 to 12000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-005.json",
+      "retrieved": "2026-12-15",
+      "sha256": "78892a7d5e3362f51d48339eb5f7594ee336784b461ed49f2500f08d8ab8a51f",
+      "bytes": 788557
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=12000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 12001 to 14000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-006.json",
+      "retrieved": "2026-12-15",
+      "sha256": "668031397bee8c8a6b28bc0031a648cc71f9ca5ddafef641ac3494eff5313807",
+      "bytes": 764723
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=14000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 14001 to 16000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-007.json",
+      "retrieved": "2026-12-15",
+      "sha256": "cfbbc700bb45e25efc0fc047ddf8e810ed13c943e85b0e1112bd831a0eec2572",
+      "bytes": 754363
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=16000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 16001 to 18000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-008.json",
+      "retrieved": "2026-12-15",
+      "sha256": "cd339c8cfec69e60913f70fae46cfe92477009dfec854e137f5b9c792ec4c9a0",
+      "bytes": 717482
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=18000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 18001 to 20000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-009.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2643f2c8d3ee621c50fade1aee572c13c465d266a048a7ce61def67e1adb3770",
+      "bytes": 749509
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=2000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 2001 to 4000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-001.json",
+      "retrieved": "2026-12-15",
+      "sha256": "37c733492e0aeef563ce6a1b6e99fc20d03b32dabea113696f18b90689854253",
+      "bytes": 776895
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=20000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 20001 to 22000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-010.json",
+      "retrieved": "2026-12-15",
+      "sha256": "867f51996780a88ead89e12bdad3a3c2dc803020cc29dc837e70b1d490d02044",
+      "bytes": 717241
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=22000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 22001 to 24000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-011.json",
+      "retrieved": "2026-12-15",
+      "sha256": "19c11c6600383721e72532860d875eb37e689fff581755335b9044b4666d8839",
+      "bytes": 748847
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=24000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 24001 to 26000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-012.json",
+      "retrieved": "2026-12-15",
+      "sha256": "099cf8561350968b087a318dce00cb390532924e887c09110d9c48f98e2ffd7f",
+      "bytes": 727335
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=26000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 26001 to 28000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-013.json",
+      "retrieved": "2026-12-15",
+      "sha256": "dfbc6964bb39895ecca90960a0ef6353fac0e40b61213eb62d9b8123956e55ea",
+      "bytes": 747103
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=28000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 28001 to 30000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-014.json",
+      "retrieved": "2026-12-15",
+      "sha256": "be331ed29ec1fd59384824106ae9c0362ce287250bb6f80b8cece44eeea7e1e4",
+      "bytes": 721334
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=30000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 30001 to 32000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-015.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4be9ec6d24278469290af73c02c5cef1eb26440de00d50331f4b7f8102abb040",
+      "bytes": 751114
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=32000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 32001 to 34000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-016.json",
+      "retrieved": "2026-12-15",
+      "sha256": "68e24d7e736167d388deea8eba535a297d97307de20a6cd053b1a1a83034af0f",
+      "bytes": 722071
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=34000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 34001 to 36000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-017.json",
+      "retrieved": "2026-12-15",
+      "sha256": "5bd55c0ff30a7d27b0db5207d2c9a3185ddf5612936e4eacce766dcaa75dbae8",
+      "bytes": 752751
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=36000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 36001 to 38000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-018.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0903a3cd07b3772986dbc4a3d7f5c58796d01252372d6cee860e782be5e60161",
+      "bytes": 747600
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=38000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 38001 to 40000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-019.json",
+      "retrieved": "2026-12-15",
+      "sha256": "bd529de8d8fb79ab658e982a389386ac838624d1f00a3b428af29f302039b801",
+      "bytes": 862969
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=4000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 4001 to 6000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-002.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fbaefb5cf493861d80e1fe703f071fd7b91de3eabe24884c46431d91f1fa7fff",
+      "bytes": 790733
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=40000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 40001 to 41491 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-020.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fac616790ec49aa916e38974b8aff4e8d9529cd523ee52748ab46805ed88643b",
+      "bytes": 595752
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=6000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 6001 to 8000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-003.json",
+      "retrieved": "2026-12-15",
+      "sha256": "bf3c5c87686468fa74bde82adce9a8b2e99d65aa2919c3435fe7bfbfc8d67a7a",
+      "bytes": 790924
+    },
+    {
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CYear_Ending%2COrganization%2CJob%2CWork_Group%2CGross_Wages%2CBase_Salary%2CLongevity_Pay%2COvertime%2COther%2CSeperation_Pay%2CAnnual_Buybacks%2CPERS_Contributions%2CER_Paid&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%2C%7B%22analyticType%22%3A%22COUNT%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Person_Name%2CYear_Ending%22%7D%2C%22outAnalyticFieldName%22%3A%22person_rows%22%7D%5D&orderByFields=ObjectId&resultOffset=8000&resultRecordCount=2000&dataFormat=json&f=json",
+      "label": "City of Las Vegas Employee Compensation, rows 8001 to 10000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/lasvegas/rows-004.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e4da17f3686310d89fa6a1231df6d1f159449ba5c39b211080309bf04b4e46fa",
+      "bytes": 786242
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/b70f465f81df4bda96ecefbd600215b4?f=json",
+      "label": "City of Las Vegas Employee Compensation, ArcGIS item metadata (description, disclaimer)",
+      "path": "data/raw/payroll/lasvegas/item.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1017b58c7a56f3c3812261bcd60ff0be4041b4eb7298b064ecfa21c2fed9b50d",
+      "bytes": 2846
+    }
+  ]
+}
