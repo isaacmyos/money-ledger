@@ -141,7 +141,14 @@ describe("Workforce", () => {
         expect(html, f.place.slug).toContain(`How ${f.place.name} compares with other`);
         if (r.notes.length > 0) expect(html, f.place.slug).toContain(`Notes on ${r.payPeriod}`);
       }
-      expect(html, f.place.slug).not.toContain(money(r.totals.totalMarchPayroll.amount * 12));
+      // Census's March payroll is never multiplied out. Where the place's own payroll file leads
+      // the tab, its real annual wages can round to the same figure (Massachusetts: $10.9B), so
+      // only Census's section is searched there.
+      const hasPayroll =
+        extras(data, f).payrollFor(placeScopes(f)[0] ?? "city_government") !== null;
+      const census = hasPayroll ? html.slice(html.indexOf('id="pr-census"')) : html;
+      if (hasPayroll) expect(census.length, f.place.slug).toBeLessThan(html.length);
+      expect(census, f.place.slug).not.toContain(money(r.totals.totalMarchPayroll.amount * 12));
       // A place's own payroll file legitimately describes annual salaries; the rule is about Census's March figure.
       if (extras(data, f).payrollFor(placeScopes(f)[0] ?? "city_government") === null)
         expect(text(html), f.place.slug).not.toMatch(/annual (pay|payroll|salary)/i);

@@ -22,6 +22,10 @@ const PAGES = {
   "job title": `/mn/workforce/job/${job.id}/`,
   "every job title": "/mn/workforce/jobs/",
   "a state without a payroll file": "/tx/workforce/",
+  // A city's calendar-year file with no pay rates or hire dates, and a state's with no hire dates.
+  "los angeles, no pay rates": "/ca/los-angeles/workforce/",
+  "los angeles every job title": "/ca/los-angeles/workforce/jobs/",
+  "massachusetts, calendar years": "/ma/workforce/",
 } as const;
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

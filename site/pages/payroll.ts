@@ -100,7 +100,21 @@ function dollars(n: number): Display {
   return { kind: "value", text: t, exact: t, spoken: t };
 }
 
-const fiscal = (y: number) => `fiscal ${y}`;
+/** A year in words, by the file's own basis: "fiscal 2026", or "2023" for a calendar-year file. */
+const yr = (p: PayrollFile, y: number) =>
+  p.yearBasis.kind === "calendar" ? String(y) : `fiscal ${y}`;
+/** "fiscal year" or "year". */
+const yearNoun = (p: PayrollFile) => (p.yearBasis.kind === "calendar" ? "year" : "fiscal year");
+/** "state government" or "city government". */
+const govWords = (p: PayrollFile) => `${p.kind === "city" ? "city" : "state"} government`;
+
+/** What a file can't give: pay rates (salaries) or hire dates (tenure), in any year. */
+export function missingFields(p: PayrollFile): { rates: boolean; hires: boolean } {
+  return {
+    rates: p.latest.place.salary === null && p.years.every((y) => y.fullTimeSalary === null),
+    hires: p.latest.place.averageTenure === null,
+  };
+}
 
 // ---------- Paths ----------
 
@@ -124,12 +138,12 @@ function headRows(c: Context, y: PayrollYear): string | undefined {
 function wageRows(c: Context, y: PayrollYear): string | undefined {
   return sourceRows(c.data, y.receipts.wages.sourceId, [], y.receipts.wages.query);
 }
-function sourceChips(c: Context, y: PayrollYear): string {
+function sourceChips(c: Context, p: PayrollFile, y: PayrollYear): string {
   return chips(
     sourceChip(
       c.data,
       y.receipts.headcount.sourceId,
-      `Employees, ${fiscal(y.year)}`,
+      `Employees, ${yr(p, y.year)}`,
       [],
       y.receipts.headcount.query,
       "employees",
@@ -137,7 +151,7 @@ function sourceChips(c: Context, y: PayrollYear): string {
     sourceChip(
       c.data,
       y.receipts.wages.sourceId,
-      `Wages, ${fiscal(y.year)}`,
+      `Wages, ${yr(p, y.year)}`,
       [],
       y.receipts.wages.query,
       "wages",
@@ -163,33 +177,42 @@ function scheduleMix(g: PayrollGroup, idWords: string): string {
   return `<div class="pr-mix"><h4 class="hist-title">Schedule</h4>${bar}<p class="cap">${esc(percent(g.n > 0 ? g.temporary / g.n : 0))} are in temporary, seasonal or limited-term appointments.</p></div>`;
 }
 
-function groupCharts(g: PayrollGroup, id: string, who: string): string {
-  const ten = histogram(
-    `${id}-tenure`,
-    "Years since hire",
-    g.tenureHist.map((n, i) => ({
-      label: `${TENURE_BIN_LABELS[i]} ${i === 0 ? "year" : "years"}`,
-      amount: n,
-      text: `${count(n)} employees`,
-    })),
-    g.averageTenure === null
-      ? "No hire dates."
-      : `The average employee was hired <b>${esc(String(g.averageTenure))} years</b> ago.`,
-    ["Years since hire", "Employees"],
-  );
-  const sal = histogram(
-    `${id}-salary`,
-    "Full-time salary",
-    g.salaryHist.map((n, i) => ({
-      label: SALARY_BIN_LABELS[i] ?? "",
-      amount: n,
-      text: `${count(n)} full-time positions`,
-    })),
-    g.salary === null
-      ? "No full-time positions."
-      : `The average full-time salary is <b>${esc(money(g.salary.average, { style: "exact" }))}</b> a year.`,
-    ["Full-time salary from", "Positions"],
-  );
+function groupCharts(
+  g: PayrollGroup,
+  id: string,
+  who: string,
+  missing: { rates: boolean; hires: boolean },
+): string {
+  const ten = missing.hires
+    ? ""
+    : histogram(
+        `${id}-tenure`,
+        "Years since hire",
+        g.tenureHist.map((n, i) => ({
+          label: `${TENURE_BIN_LABELS[i]} ${i === 0 ? "year" : "years"}`,
+          amount: n,
+          text: `${count(n)} employees`,
+        })),
+        g.averageTenure === null
+          ? "No hire dates."
+          : `The average employee was hired <b>${esc(String(g.averageTenure))} years</b> ago.`,
+        ["Years since hire", "Employees"],
+      );
+  const sal = missing.rates
+    ? ""
+    : histogram(
+        `${id}-salary`,
+        "Full-time salary",
+        g.salaryHist.map((n, i) => ({
+          label: SALARY_BIN_LABELS[i] ?? "",
+          amount: n,
+          text: `${count(n)} full-time positions`,
+        })),
+        g.salary === null
+          ? "No full-time positions."
+          : `The average full-time salary is <b>${esc(money(g.salary.average, { style: "exact" }))}</b> a year.`,
+        ["Full-time salary from", "Positions"],
+      );
   return `<div class="pr-charts">${ten}${sal}${scheduleMix(g, who)}</div>`;
 }
 
@@ -199,9 +222,27 @@ interface OrgCardProps {
   group: PayrollGroup;
   /** The figures across the top. */
   stats: { label: string; display: Display; exactLabel: string; receipt?: string | undefined }[];
+  /** What the file never publishes, and where the definitions say so. */
+  file: PayrollFile;
+  defsHref: string;
   cap?: string;
   foot?: string;
   control?: string;
+}
+
+/** Said once, in the org card: what the file has no figures for, with the definitions' link. */
+function missingLine(p: PayrollFile, defsHref: string): string {
+  const m = missingFields(p);
+  const what =
+    m.rates && m.hires
+      ? "no pay rates and no hire dates, so there are no salaries or years of service here"
+      : m.rates
+        ? "no pay rates, so there are no salaries here: pay figures are the wages paid in the year"
+        : m.hires
+          ? "no hire dates, so there are no years of service here"
+          : "";
+  if (what === "") return "";
+  return `<p class="cap pr-missing">${esc(p.publisher)}'s payroll file publishes ${esc(what)}. <a href="${esc(defsHref)}">How we count</a></p>`;
 }
 
 function orgCard(p: OrgCardProps): string {
@@ -217,13 +258,18 @@ function orgCard(p: OrgCardProps): string {
     cap: p.cap,
     control: p.control,
     className: "pr-org",
-    body: `${stats}${groupCharts(p.group, p.id, ` in ${p.title}`)}`,
+    body: `${stats}${missingLine(p.file, p.defsHref)}${groupCharts(p.group, p.id, ` in ${p.title}`, missingFields(p.file))}`,
     foot: p.foot,
   });
 }
 
 /** The standard four figures for an agency, division or job title. */
-function groupStats(y: PayrollYear, g: PayrollGroup, titles: number | null): OrgCardProps["stats"] {
+function groupStats(
+  p: PayrollFile,
+  y: PayrollYear,
+  g: PayrollGroup,
+  titles: number | null,
+): OrgCardProps["stats"] {
   const on = date(y.headcountDate);
   return [
     {
@@ -232,26 +278,32 @@ function groupStats(y: PayrollYear, g: PayrollGroup, titles: number | null): Org
       exactLabel: `Employees of ${g.name}, ${on}`,
     },
     {
-      label: `Paid to them in ${fiscal(y.year)}`,
+      label: `Paid to them in ${yr(p, y.year)}`,
       display: show(v(g.wages)),
-      exactLabel: `Wages paid in ${fiscal(y.year)} to the people on the payroll on ${on}`,
+      exactLabel: `Wages paid in ${yr(p, y.year)} to the people on the payroll on ${on}`,
     },
     titles === null
       ? {
           label: "Overtime",
           display: show(v(g.overtime)),
-          exactLabel: `Overtime paid in ${fiscal(y.year)}`,
+          exactLabel: `Overtime paid in ${yr(p, y.year)}`,
         }
       : {
           label: "Job titles",
           display: show(v(titles), "count"),
           exactLabel: "Job titles",
         },
-    {
-      label: "Median full-time salary",
-      display: g.salary === null ? { kind: "not_applicable" } : dollars(g.salary.median),
-      exactLabel: `Median full-time salary, ${on}`,
-    },
+    missingFields(p).rates
+      ? {
+          label: `Average paid in ${yr(p, y.year)}`,
+          display: dollars(Math.round(g.wages / g.n)),
+          exactLabel: `Wages paid in ${yr(p, y.year)} divided by the ${count(g.n)} people on the payroll on ${on}`,
+        }
+      : {
+          label: "Median full-time salary",
+          display: g.salary === null ? { kind: "not_applicable" } : dollars(g.salary.median),
+          exactLabel: `Median full-time salary, ${on}`,
+        },
   ];
 }
 
@@ -266,6 +318,20 @@ function foldedLine(f: PayrollFolded | null, noun: string): string {
 }
 
 /** Whole dollars, as a cell: "$85,796", or a dash. */
+/** The pay column: median full-time salary, or the average paid when the file has no rates. */
+const payHead = (p: PayrollFile) => (missingFields(p).rates ? "Average paid" : "Median salary");
+const payCell = (
+  p: PayrollFile,
+  g: { n: number; wages: number; salary: { median: number } | null },
+) =>
+  missingFields(p).rates ? salaryCell(Math.round(g.wages / g.n)) : salaryCell(g.salary?.median);
+/** The line under a name: its median salary, or why there is none. */
+const salaryWords = (p: PayrollFile, s: { median: number } | null) =>
+  s !== null
+    ? `Median salary ${esc(money(s.median, { style: "exact" }))}`
+    : missingFields(p).rates
+      ? "No pay rate published"
+      : "No full-time positions";
 const salaryCell = (n: number | null | undefined) =>
   n === null || n === undefined ? "–" : esc(money(n, { style: "exact" }));
 const shareCell = (part: number, whole: number) => esc(percent(whole > 0 ? part / whole : 0));
@@ -306,13 +372,13 @@ function leafTable(
 ): string {
   return plainTable({
     caption: `Job titles, ${where}`,
-    heads: ["Job title", "People", "Median salary", "Wages", "Overtime share"],
+    heads: ["Job title", "People", payHead(p), "Wages", "Overtime share"],
     rows: leaves.map((l) => [
       pagePlan(p).jobs.has(l.id)
         ? `<a href="${esc(jobHref(c, l))}">${esc(l.name)}</a>`
         : esc(l.name),
       esc(count(l.n)),
-      salaryCell(l.salary?.median),
+      payCell(p, l),
       esc(money(l.wages)),
       shareCell(l.overtime, l.wages),
     ]),
@@ -326,7 +392,7 @@ function leafTable(
 function keyFigures(c: Context, p: PayrollFile): string {
   const y = p.years.at(-1)!;
   const prev = p.years.at(-2);
-  const than = prev === undefined ? "" : fiscal(prev.year);
+  const than = prev === undefined ? "" : yr(p, prev.year);
   const chg = (a: number, b: number | undefined) =>
     prev === undefined || b === undefined ? null : compare(a, b, than);
   const share = y.wages.total > 0 ? y.wages.overtime / y.wages.total : 0;
@@ -341,20 +407,24 @@ function keyFigures(c: Context, p: PayrollFile): string {
       change: chg(y.headcount, prev?.headcount),
       accent: true,
     },
-    {
-      display:
-        y.fullTimeSalary === null ? { kind: "not_reported" } : dollars(y.fullTimeSalary.median),
-      label: "Median full-time salary",
-      exactLabel: `Median full-time salary, ${date(y.headcountDate)}`,
-      receipt: headRows(c, y),
-      change:
-        y.fullTimeSalary === null
-          ? null
-          : chg(y.fullTimeSalary.median, prev?.fullTimeSalary?.median),
-    },
+    y.fullTimeSalary === null
+      ? {
+          display: dollars(y.medianWagesPaid),
+          label: `Median wages paid in ${yr(p, y.year)}`,
+          exactLabel: `Median wages paid, everyone paid in ${yr(p, y.year)}`,
+          receipt: wageRows(c, y),
+          change: chg(y.medianWagesPaid, prev?.medianWagesPaid),
+        }
+      : {
+          display: dollars(y.fullTimeSalary.median),
+          label: "Median full-time salary",
+          exactLabel: `Median full-time salary, ${date(y.headcountDate)}`,
+          receipt: headRows(c, y),
+          change: chg(y.fullTimeSalary.median, prev?.fullTimeSalary?.median),
+        },
     {
       display: show(v(y.wages.total)),
-      label: `Wages paid in ${fiscal(y.year)}`,
+      label: `Wages paid in ${yr(p, y.year)}`,
       exactLabel: `Wages paid, ${y.label}`,
       receipt: wageRows(c, y),
       change: chg(y.wages.total, prev?.wages.total),
@@ -362,7 +432,7 @@ function keyFigures(c: Context, p: PayrollFile): string {
     {
       display: show(v(share), "percent"),
       label: "Of wages were overtime",
-      exactLabel: `Overtime as a share of wages, ${fiscal(y.year)}`,
+      exactLabel: `Overtime as a share of wages, ${yr(p, y.year)}`,
       receipt: wageRows(c, y),
       sub: `${esc(money(y.wages.overtime))} in overtime${prevShare === null ? "" : `; ${esc(percent(prevShare))} in ${esc(than)}`}`,
     },
@@ -372,16 +442,26 @@ function keyFigures(c: Context, p: PayrollFile): string {
 
 // ---------- Trend and by year ----------
 
+/**
+ * The shared inflation label names every year "fiscal" ("in fiscal 2025 dollars"); a calendar-year
+ * payroll file's years are calendar years, so its chart says "in 2025 dollars".
+ */
+function calendarWords(p: PayrollFile, html: string): string {
+  return p.yearBasis.kind === "calendar"
+    ? html.replace(/fiscal(\u00a0| |&nbsp;)(\d{4}) dollars/g, "$2 dollars")
+    : html;
+}
+
 function trendCards(c: Context, p: PayrollFile): string {
   const first = p.years[0]!;
   const last = p.years.at(-1)!;
   const employees = card({
     id: "pr-trend",
-    title: `Employees since ${fiscal(first.year)}`,
-    cap: `People on the payroll on the last day of each fiscal year. ${esc(compare(last.headcount, first.headcount, fiscal(first.year))?.text ?? "")}.`,
+    title: `Employees since ${yr(p, first.year)}`,
+    cap: `People on the payroll on the last day of each ${yearNoun(p)}. ${esc(compare(last.headcount, first.headcount, yr(p, first.year))?.text ?? "")}.`,
     body: trendChart({
       id: "pr-trend-employees",
-      title: "Employees on the last day of the fiscal year",
+      title: `Employees on the last day of the ${yearNoun(p)}`,
       points: p.years.map((y) => ({ year: y.year, amount: v(y.headcount) })),
       valueLabel: "Employees",
       format: "number",
@@ -392,14 +472,23 @@ function trendCards(c: Context, p: PayrollFile): string {
     id: "pr-wages",
     title: "Wages paid each year",
     cap: "Everyone paid during the year, including people who left: regular pay, overtime and other pay.",
-    body: trendPair(c.data, {
-      id: "pr-trend-wages",
-      title: "Wages paid",
-      points: p.years.map((y) => ({ year: y.year, amount: v(y.wages.total) })),
-      valueLabel: "Wages",
-      fy: c.file.place.fiscalYear,
-      level: 3,
-    }),
+    body: calendarWords(
+      p,
+      trendPair(c.data, {
+        id: "pr-trend-wages",
+        title: "Wages paid",
+        points: p.years.map((y) => ({ year: y.year, amount: v(y.wages.total) })),
+        valueLabel: "Wages",
+        fy:
+          p.yearBasis.kind === "calendar"
+            ? { startMonth: 1, endMonth: 12 }
+            : {
+                startMonth: p.yearBasis.startMonth,
+                endMonth: ((p.yearBasis.startMonth + 10) % 12) + 1,
+              },
+        level: 3,
+      }),
+    ),
   });
   return grid(2, employees, wages);
 }
@@ -409,16 +498,16 @@ function byYearTable(c: Context, p: PayrollFile): string {
     .reverse()
     .map(
       (y) =>
-        `<tr><th scope="row">${esc(fiscal(y.year))}</th><td class="st-num">${esc(count(y.headcount))}</td><td class="st-num">${y.fte === null ? "–" : esc(count(Math.round(y.fte)))}</td><td class="st-num">${esc(money(y.wages.total))}</td><td class="st-num">${esc(money(y.wages.overtime))}</td><td class="st-num">${esc(money(y.wages.other))}</td><td class="st-num">${y.fullTimeSalary === null ? "–" : esc(money(y.fullTimeSalary.median, { style: "exact" }))}</td><td class="st-num">${esc(count(y.paid100k))}</td></tr>`,
+        `<tr><th scope="row">${esc(yr(p, y.year))}</th><td class="st-num">${esc(count(y.headcount))}</td><td class="st-num">${y.fte === null ? "–" : esc(count(Math.round(y.fte)))}</td><td class="st-num">${esc(money(y.wages.total))}</td><td class="st-num">${esc(money(y.wages.overtime))}</td><td class="st-num">${esc(money(y.wages.other))}</td><td class="st-num">${missingFields(p).rates ? esc(money(y.medianWagesPaid, { style: "exact" })) : y.fullTimeSalary === null ? "–" : esc(money(y.fullTimeSalary.median, { style: "exact" }))}</td><td class="st-num">${esc(count(y.paid100k))}</td></tr>`,
     )
     .join("");
-  const table = `<div class="st-wrap" tabindex="0" role="region" aria-label="The payroll by year"><table class="st-table"><caption class="sr">The payroll by year</caption><thead><tr><th scope="col">Year</th><th scope="col" class="st-num">Employees</th><th scope="col" class="st-num">Full-time equivalent</th><th scope="col" class="st-num">Wages</th><th scope="col" class="st-num">Overtime</th><th scope="col" class="st-num">Other pay</th><th scope="col" class="st-num">Median full-time salary</th><th scope="col" class="st-num">Paid $100K or more</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const table = `<div class="st-wrap" tabindex="0" role="region" aria-label="The payroll by year"><table class="st-table"><caption class="sr">The payroll by year</caption><thead><tr><th scope="col">Year</th><th scope="col" class="st-num">Employees</th><th scope="col" class="st-num">Full-time equivalent</th><th scope="col" class="st-num">Wages</th><th scope="col" class="st-num">Overtime</th><th scope="col" class="st-num">Other pay</th><th scope="col" class="st-num">${missingFields(p).rates ? "Median wages paid" : "Median full-time salary"}</th><th scope="col" class="st-num">Paid $100K or more</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   return card({
     id: "pr-years",
     title: "By year",
-    cap: `Employees and full-time equivalents on the last day of each fiscal year; wages for the whole year. ${esc(p.definitions.wages)}`,
+    cap: `Employees and full-time equivalents on the last day of each ${yearNoun(p)}; wages for the whole year. ${esc(p.definitions.wages)}`,
     body: table,
-    foot: sourceChips(c, p.years.at(-1)!),
+    foot: sourceChips(c, p, p.years.at(-1)!),
   });
 }
 
@@ -428,11 +517,11 @@ function agencyCard(c: Context, p: PayrollFile): string {
   const L = p.latest;
   const rows = plainTable({
     caption: "Agencies",
-    heads: ["Agency", "People", "Median salary", "Wages", "Overtime share", "Job titles"],
+    heads: ["Agency", "People", payHead(p), "Wages", "Overtime share", "Job titles"],
     rows: L.agencies.map((a) => [
       `<a href="${esc(agencyHref(c, a))}">${esc(a.name)}</a>`,
       esc(count(a.n)),
-      salaryCell(a.salary?.median),
+      payCell(p, a),
       esc(money(a.wages)),
       shareCell(a.overtime, a.wages),
       esc(count(titlesOf(a.jobs, a.otherJobs))),
@@ -458,13 +547,13 @@ function overtimeCards(c: Context, p: PayrollFile): string {
   const agencies = card({
     id: "pr-overtime",
     title: "Most overtime, by agency",
-    cap: `Overtime paid in ${esc(fiscal(y.year))} to the people on the payroll on ${esc(date(y.headcountDate))}, and its share of their wages.`,
+    cap: `Overtime paid in ${esc(yr(p, y.year))} to the people on the payroll on ${esc(date(y.headcountDate))}, and its share of their wages.`,
     body: barRows(
       byOt.slice(0, 8).map((a): BarRow => ({
         name: esc(a.name),
         small: `${esc(percent(a.wages > 0 ? a.overtime / a.wages : 0))} of its wages · ${esc(count(a.n))} employees`,
         display: show(v(a.overtime)),
-        exactLabel: `Overtime, ${a.name}, ${fiscal(y.year)}`,
+        exactLabel: `Overtime, ${a.name}, ${yr(p, y.year)}`,
         receipt: wageRows(c, y),
         bar: a.overtime / maxA,
         href: ids.has(a.id) ? agencyHref(c, a) : undefined,
@@ -486,7 +575,7 @@ function overtimeCards(c: Context, p: PayrollFile): string {
         name: esc(j.name),
         small: `About ${esc(money(Math.round(j.overtime / j.n), { style: "exact" }))} each · ${esc(count(j.n))} employees`,
         display: show(v(j.overtime)),
-        exactLabel: `Overtime, ${j.name}, ${fiscal(y.year)}`,
+        exactLabel: `Overtime, ${j.name}, ${yr(p, y.year)}`,
         receipt: wageRows(c, y),
         bar: j.overtime / maxJ,
         href: jobLink(c, p, j),
@@ -520,7 +609,7 @@ function topJobsCard(c: Context, p: PayrollFile): string {
     body: `${jobsSearch(c)}${barRows(
       top.map((j): BarRow => ({
         name: esc(j.name),
-        small: `${j.salary === null ? "No full-time positions" : `Median salary ${esc(money(j.salary.median, { style: "exact" }))}`}${j.agencies[0] === undefined ? "" : ` · most at ${esc(j.agencies[0].name)}`}`,
+        small: `${salaryWords(p, j.salary)}${j.agencies[0] === undefined ? "" : ` · most at ${esc(j.agencies[0].name)}`}`,
         display: show(v(j.n), "count"),
         exactLabel: `Employees, ${j.name}`,
         bar: j.n / max,
@@ -545,7 +634,8 @@ function topJobsCard(c: Context, p: PayrollFile): string {
       "pr-rows",
     ),
   });
-  return grid(2, common, highest);
+  // No pay rates, no ranking by salary.
+  return missingFields(p).rates ? common : grid(2, common, highest);
 }
 
 // ---------- Compared with Census, and what the files can't show ----------
@@ -555,9 +645,15 @@ function censusStrip(c: Context, p: PayrollFile): string {
   const wf = extraData(c.data).workforce;
   const own = wf.get(p.placeId);
   const scope = p.kind === "city" ? "city_government" : "state_government";
+  // The latest year both count: a payroll file can end before Census's latest survey.
+  const payrollYears = new Set(p.years.map((y) => y.year));
   const census = own?.records
     .filter(
-      (r) => r.scope === scope && r.population !== null && r.totals.totalEmployees.kind === "value",
+      (r) =>
+        r.scope === scope &&
+        r.population !== null &&
+        r.totals.totalEmployees.kind === "value" &&
+        payrollYears.has(r.year),
     )
     .sort((a, b) => a.year - b.year)
     .at(-1);
@@ -601,13 +697,13 @@ function censusStrip(c: Context, p: PayrollFile): string {
       name: `${esc(p.name)}'s payroll file`,
       small: `${esc(count(py.headcount))} people on ${esc(date(py.headcountDate))}`,
       display: per(ours),
-      exactLabel: `Payroll employees per 1,000 residents, ${fiscal(year)}`,
+      exactLabel: `Payroll employees per 1,000 residents, ${yr(p, year)}`,
       receipt: headRows(c, py),
       bar: ours / max,
     },
     {
       name: `Census survey, ${esc(p.name)}`,
-      small: `${esc(count(census.totals.totalEmployees.amount))} state government employees, March ${year}`,
+      small: `${esc(count(census.totals.totalEmployees.amount))} ${govWords(p)} employees, March ${year}`,
       display: per(theirs),
       exactLabel: `Census employees per 1,000 residents, March ${year}`,
       receipt: sourceRows(c.data, census.receipts.totals.sourceId, census.receipts.totals.items),
@@ -637,7 +733,7 @@ function censusStrip(c: Context, p: PayrollFile): string {
 function gapNotes(c: Context, p: PayrollFile): string {
   const gaps = `<ul class="notes">${p.gaps.map((g) => `<li>${noteHtml(g.text)}</li>`).join("")}</ul>`;
   const coverage = `<details class="note-more"><summary>What the files include and leave out</summary><div class="note-more-body"><p>Included:</p><ul class="notes">${p.coverage.includes.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p>Left out:</p><ul class="notes">${p.coverage.excludes.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></details>`;
-  const defs = `<details class="note-more"><summary>How we count</summary><div class="note-more-body"><ul class="notes">${Object.values(
+  const defs = `<details class="note-more" id="pr-defs"><summary>How we count</summary><div class="note-more-body"><ul class="notes">${Object.values(
     p.definitions,
   )
     .map((t) => `<li>${esc(t)}</li>`)
@@ -645,6 +741,10 @@ function gapNotes(c: Context, p: PayrollFile): string {
   const checks = reconciliationNote(p);
   return note(`${gaps}${coverage}${defs}${checks}`, "What the payroll files can't show", 2);
 }
+
+/** Who published the figures a cross-check compares with, from the check's note ("against X's count"). */
+const crossChecker = (note: string) =>
+  /against (.+?)(?:'s)? (?:count|figure)/.exec(note)?.[1] ?? "another publisher";
 
 function reconciliationNote(p: PayrollFile): string {
   const by = (check: string) => p.reconciliation.filter((r) => r.check === check);
@@ -659,14 +759,14 @@ function reconciliationNote(p: PayrollFile): string {
   if (pub.length > 0 && ok("published_crosscheck")) {
     const years = [...new Set(pub.map((r) => r.year))];
     items.push(
-      `Employees, wages and overtime equal the Minnesota Money Ledger's figures from the same files for ${years.length} years (fiscal ${years[0]} to ${years.at(-1)}).`,
+      `Employees, wages and overtime equal ${crossChecker(pub[0]!.note)}'s figures from the same files for ${years.length} years (${yr(p, years[0]!)} to ${years.at(-1)}).`,
     );
   }
   const census = by("aspep_headcount");
   if (census.length > 0) {
     const rs = census.map((r) => r.ratio ?? 0);
     items.push(
-      `Against Census's survey the files hold ${percent(Math.min(...rs))} to ${percent(Math.max(...rs))} of the state government's employees each year since ${census[0]!.year}, steady as the difference in what each counts would suggest.`,
+      `Against Census's survey the files hold ${percent(Math.min(...rs))} to ${percent(Math.max(...rs))} of the ${govWords(p)}'s employees each year since ${census[0]!.year}, steady as the difference in what each counts would suggest.`,
     );
   }
   if (items.length === 0) return "";
@@ -685,6 +785,8 @@ export function payrollTab(c: Context, p: PayrollFile, census: string): string {
   const place = L.place;
   const org = orgCard({
     id: "pr-all",
+    file: p,
+    defsHref: "#pr-defs",
     title: p.kind === "city" ? `The ${p.name} workforce` : `The State of ${p.name}`,
     cap: `${esc(p.coverage.includes[1] ?? p.coverage.includes[0] ?? "")} Hover or tap any bar for the count.`,
     group: place,
@@ -699,27 +801,31 @@ export function payrollTab(c: Context, p: PayrollFile, census: string): string {
         display: show(v(L.jobs.length + (L.otherJobs?.groups ?? 0)), "count"),
         exactLabel: "Job titles held on the headcount date",
       },
-      {
-        label: "Average years since hire",
-        display:
-          place.averageTenure === null
-            ? { kind: "not_reported" }
-            : {
-                kind: "value",
-                text: place.averageTenure.toFixed(1),
-                exact: `${place.averageTenure.toFixed(1)} years`,
-                spoken: `${place.averageTenure.toFixed(1)} years`,
-              },
-        exactLabel: "Average years since hire",
-      },
+      place.averageTenure === null
+        ? {
+            label: `People paid in ${yr(p, y.year)}`,
+            display: show(v(y.peoplePaid), "count"),
+            exactLabel: `People paid anything in ${yr(p, y.year)}, including those who left`,
+            receipt: wageRows(c, y),
+          }
+        : {
+            label: "Average years since hire",
+            display: {
+              kind: "value",
+              text: place.averageTenure.toFixed(1),
+              exact: `${place.averageTenure.toFixed(1)} years`,
+              spoken: `${place.averageTenure.toFixed(1)} years`,
+            },
+            exactLabel: "Average years since hire",
+          },
       {
         label: "Paid $150,000 or more",
         display: show(v(y.paid150k), "count"),
-        exactLabel: `People paid $150,000 or more in ${fiscal(y.year)}`,
+        exactLabel: `People paid $150,000 or more in ${yr(p, y.year)}`,
         receipt: wageRows(c, y),
       },
     ],
-    foot: sourceChips(c, y),
+    foot: sourceChips(c, p, y),
   });
   const censusHead = `<section class="pr-census" id="pr-census" aria-labelledby="pr-census-h"><header class="pr-section-head"><h2 id="pr-census-h" class="pr-section-title">How ${esc(p.name)} compares with other ${p.kind === "city" ? "cities" : "states"}</h2><p class="cap">Census's survey counts every ${p.kind === "city" ? "city" : "state"} government the same way, for one March pay period, so it is the measure to compare places with. It is a different count from the payroll file above.</p></header>${census}</section>`;
   return `<div class="pr">${pageHead({
@@ -734,7 +840,10 @@ export function payrollTab(c: Context, p: PayrollFile, census: string): string {
     overtimeCards(c, p),
     topJobsCard(c, p),
     byYearTable(c, p),
-    grid(2, censusStrip(c, p), gapNotes(c, p)),
+    // Side by side when there is a comparison; the notes alone take the full width.
+    ((strip) => (strip === "" ? gapNotes(c, p) : grid(2, strip, gapNotes(c, p))))(
+      censusStrip(c, p),
+    ),
     censusHead,
   )}</div>`;
 }
@@ -777,6 +886,7 @@ function crumbs(items: readonly { label: string; href?: string }[]): string {
 }
 
 function agencyYears(c: Context, p: PayrollFile, id: string): string {
+  const rates = !missingFields(p).rates;
   const rows = p.years
     .map((y) => ({ y, a: y.agencies.find((x) => x.id === id) }))
     .filter((r): r is { y: PayrollYear; a: PayrollYear["agencies"][number] } => r.a !== undefined);
@@ -785,12 +895,12 @@ function agencyYears(c: Context, p: PayrollFile, id: string): string {
     .reverse()
     .map(
       ({ y, a }) =>
-        `<tr><th scope="row">${esc(fiscal(y.year))}</th><td class="st-num">${esc(count(a.n))}</td><td class="st-num">${esc(money(a.wages))}</td><td class="st-num">${esc(money(a.overtime))}</td><td class="st-num">${a.medianSalary === null ? "–" : esc(money(a.medianSalary, { style: "exact" }))}</td></tr>`,
+        `<tr><th scope="row">${esc(yr(p, y.year))}</th><td class="st-num">${esc(count(a.n))}</td><td class="st-num">${esc(money(a.wages))}</td><td class="st-num">${esc(money(a.overtime))}</td>${rates ? `<td class="st-num">${a.medianSalary === null ? "–" : esc(money(a.medianSalary, { style: "exact" }))}</td>` : ""}</tr>`,
     )
     .join("");
   const chart = trendChart({
     id: "pr-agency-trend",
-    title: "Employees on the last day of the fiscal year",
+    title: `Employees on the last day of the ${yearNoun(p)}`,
     points: rows.map(({ y, a }) => ({ year: y.year, amount: v(a.n) })),
     valueLabel: "Employees",
     format: "number",
@@ -799,8 +909,8 @@ function agencyYears(c: Context, p: PayrollFile, id: string): string {
   return card({
     id: "pr-agency-years",
     title: "By year",
-    cap: "Employees on the last day of each fiscal year, and their wages that year. The agency keeps its state agency number across renames.",
-    body: `${chart}<div class="st-wrap" tabindex="0" role="region" aria-label="By year"><table class="st-table"><caption class="sr">The agency by year</caption><thead><tr><th scope="col">Year</th><th scope="col" class="st-num">Employees</th><th scope="col" class="st-num">Wages</th><th scope="col" class="st-num">Overtime</th><th scope="col" class="st-num">Median full-time salary</th></tr></thead><tbody>${body}</tbody></table></div>`,
+    cap: `Employees on the last day of each ${yearNoun(p)}, and their wages that year. An agency is followed across years by the publisher's agency code where it has one, so a renamed agency keeps one row.`,
+    body: `${chart}<div class="st-wrap" tabindex="0" role="region" aria-label="By year"><table class="st-table"><caption class="sr">The agency by year</caption><thead><tr><th scope="col">Year</th><th scope="col" class="st-num">Employees</th><th scope="col" class="st-num">Wages</th><th scope="col" class="st-num">Overtime</th>${rates ? '<th scope="col" class="st-num">Median full-time salary</th>' : ""}</tr></thead><tbody>${body}</tbody></table></div>`,
   });
 }
 
@@ -813,13 +923,13 @@ function divisionTable(c: Context, p: PayrollFile, a: PayrollAgency): string {
     cap: `The units the payroll file names (an office, a facility, sometimes a shift) with ${MIN_DIVISION} or more people. Those with ${count(DIVISION_PAGE_MIN)} or more open to a page of their own.`,
     body: `${plainTable({
       caption: `Divisions of ${a.name}`,
-      heads: ["Division", "People", "Median salary", "Wages", "Overtime share", "Job titles"],
+      heads: ["Division", "People", payHead(p), "Wages", "Overtime share", "Job titles"],
       rows: a.divisions.map((d) => [
         plan.divisions.has(`${a.id}/${d.id}`)
           ? `<a href="${esc(divisionHref(c, a, d))}">${esc(d.name)}</a>`
           : esc(d.name),
         esc(count(d.n)),
-        salaryCell(d.salary?.median),
+        payCell(p, d),
         esc(money(d.wages)),
         shareCell(d.overtime, d.wages),
         esc(count(titlesOf(d.jobs, d.otherJobs))),
@@ -860,10 +970,12 @@ function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
   })}${stack(
     orgCard({
       id: "pr-agency",
+      file: p,
+      defsHref: `${payrollBase(c)}/#pr-defs`,
       title: a.name,
       group: a,
-      stats: groupStats(y, a, titlesOf(a.jobs, a.otherJobs)),
-      foot: sourceChips(c, y),
+      stats: groupStats(p, y, a, titlesOf(a.jobs, a.otherJobs)),
+      foot: sourceChips(c, p, y),
     }),
     grid(2, jobs, years === "" ? divisions : years),
     years === "" ? "" : divisions,
@@ -895,10 +1007,12 @@ function divisionPage(
   })}${stack(
     orgCard({
       id: "pr-division",
+      file: p,
+      defsHref: `${payrollBase(c)}/#pr-defs`,
       title: d.name,
       group: d,
-      stats: groupStats(y, d, titlesOf(d.jobs, d.otherJobs)),
-      foot: sourceChips(c, y),
+      stats: groupStats(p, y, d, titlesOf(d.jobs, d.otherJobs)),
+      foot: sourceChips(c, p, y),
     }),
     card({
       id: "pr-division-jobs",
@@ -938,7 +1052,7 @@ function jobPage(
   });
   const ot =
     j.overtime > 0
-      ? `<p class="cap">Overtime: ${esc(money(j.overtime))} in ${esc(fiscal(y.year))}, about ${esc(money(Math.round(j.overtime / j.n), { style: "exact" }))} for each person and ${esc(percent(j.wages > 0 ? j.overtime / j.wages : 0))} of their wages.</p>`
+      ? `<p class="cap">Overtime: ${esc(money(j.overtime))} in ${esc(yr(p, y.year))}, about ${esc(money(Math.round(j.overtime / j.n), { style: "exact" }))} for each person and ${esc(percent(j.wages > 0 ? j.overtime / j.wages : 0))} of their wages.</p>`
       : "";
   const body = `<div class="pr">${crumbs([
     { label: "Workforce", href: `${base}/` },
@@ -950,17 +1064,19 @@ function jobPage(
   })}${stack(
     orgCard({
       id: "pr-job",
+      file: p,
+      defsHref: `${payrollBase(c)}/#pr-defs`,
       title: j.name,
       group: j,
-      stats: groupStats(y, j, null),
-      foot: sourceChips(c, y),
+      stats: groupStats(p, y, j, null),
+      foot: sourceChips(c, p, y),
     }),
     grid(2, where, aboutNote(p, `${ot}<p class="cap">${esc(p.definitions.salary)}</p>`)),
   )}</div>`;
   return {
     path: `${base.slice(1)}/job/${j.id}`,
     title: `${j.name} · Workforce`,
-    description: `${j.name}: ${count(j.n)} ${p.name} state employees, their salaries, years of service and the agencies they work in.`,
+    description: `${j.name}: ${count(j.n)} ${p.name} ${p.kind === "city" ? "city" : "state"} employees, their pay, years of service and the agencies they work in.`,
     body,
   };
 }
@@ -981,10 +1097,10 @@ function jobsPage(c: Context, p: PayrollFile): PayrollPage {
   const rows = L.jobs
     .map(
       (j) =>
-        `<tr><th scope="row">${plan.jobs.has(j.id) ? `<a href="${esc(jobHref(c, j))}">${esc(j.name)}</a>` : esc(j.name)}</th><td>${esc(count(j.n))}</td><td>${salaryCell(j.salary?.median)}</td><td>${esc(money(j.wages))}</td><td>${shareCell(j.overtime, j.wages)}</td><td>${j.agencyCount}</td></tr>`,
+        `<tr><th scope="row">${plan.jobs.has(j.id) ? `<a href="${esc(jobHref(c, j))}">${esc(j.name)}</a>` : esc(j.name)}</th><td>${esc(count(j.n))}</td><td>${payCell(p, j)}</td><td>${esc(money(j.wages))}</td><td>${shareCell(j.overtime, j.wages)}</td><td>${j.agencyCount}</td></tr>`,
     )
     .join("");
-  const heads = ["People", "Median salary", "Wages", "Overtime share", "Agencies"];
+  const heads = ["People", payHead(p), "Wages", "Overtime share", "Agencies"];
   const sort = `<div class="pr-sort js-only" role="group" aria-label="Sort by"><span class="pr-sort-label" aria-hidden="true">Sort by</span>${[
     "Job title",
     ...heads,
@@ -994,7 +1110,7 @@ function jobsPage(c: Context, p: PayrollFile): PayrollPage {
         `<button type="button" data-col="${i}" aria-pressed="${i === 1}">${esc(h)}</button>`,
     )
     .join("")}</div>`;
-  const table = `<div class="st-wrap" tabindex="0" role="region" aria-label="Every job title"><table class="st-table pr-table" id="pr-jobs-table"><caption class="sr">Every job title, largest first</caption><thead><tr><th scope="col">Job title</th>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><p class="cap" id="pr-jobs-empty" hidden>No job title matches. Titles are the state's own, often shortened: try one word.</p><p class="sr" id="pr-jobs-status" aria-live="polite"></p>`;
+  const table = `<div class="st-wrap" tabindex="0" role="region" aria-label="Every job title"><table class="st-table pr-table" id="pr-jobs-table"><caption class="sr">Every job title, largest first</caption><thead><tr><th scope="col">Job title</th>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><p class="cap" id="pr-jobs-empty" hidden>No job title matches. Titles are the publisher's own, often shortened: try one word.</p><p class="sr" id="pr-jobs-status" aria-live="polite"></p>`;
   const body = `<div class="pr">${crumbs([{ label: "Workforce", href: `${base}/` }, { label: "Job titles" }])}${pageHead(
     {
       title: "Every job title",
@@ -1005,13 +1121,13 @@ function jobsPage(c: Context, p: PayrollFile): PayrollPage {
       id: "pr-jobs-all",
       title: "Job titles",
       body: `${jobsSearch(c)}${sort}${table}${foldedLine(L.otherJobs, "job titles")}`,
-      foot: sourceChips(c, y),
+      foot: sourceChips(c, p, y),
     }),
   )}</div><script src="${PAYROLL_JS_PATH}" defer></script>`;
   return {
     path: `${base.slice(1)}/jobs`,
     title: "Every job title · Workforce",
-    description: `Every ${p.name} state job title with 3 or more people: employees, median full-time salary, wages and overtime.`,
+    description: `Every ${p.name} ${p.kind === "city" ? "city" : "state"} job title with 3 or more people: employees, median full-time salary, wages and overtime.`,
     body,
   };
 }
