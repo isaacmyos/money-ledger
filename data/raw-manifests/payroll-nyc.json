@@ -1,0 +1,125 @@
+{
+  "worker": "payroll-nyc",
+  "entries": [
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202014%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2014, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2014.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "8cef92fe9ed6f27fa0c9183bd754e55e8205d8cad2ec2f922012a3c490146c14",
+      "bytes": 73199666
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202015%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2015, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2015.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "03b451d639a4ae48590d55e780b6c0bd206ada058cd0ca3fdf45e249b2dcb955",
+      "bytes": 80101135
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202016%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2016, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2016.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "4b4384f058c94c8fd2bdbf9985ef52a0f3f5df2c7022fbda05c7352ff72dc2fe",
+      "bytes": 75473250
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202017%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2017, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2017.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "d832a8fcf868bdf2b71994a8ef8ed284e58ba45e402eca8716a6854546779086",
+      "bytes": 78075618
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202018%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2018, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2018.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "997de397536d2923ff03dce31cc1d6067f9b0f5608cf47963be68b3b2b5c6dc9",
+      "bytes": 78719333
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202019%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2019, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2019.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "30b7f2ef003d949c2c9d173a4fa4010e61f83633eb2c043ac750797d734fb85c",
+      "bytes": 85404603
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202020%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2020, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2020.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "3badd64acf979cb1c6f277418f709aea2e7be863dce05f61f40189cafbb02717",
+      "bytes": 85622078
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202021%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2021, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2021.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "d17a0df5a763cf9d328637bf82a6835c9608755e5a70c989ba0816ca85e17a9f",
+      "bytes": 82974857
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202022%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2022, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2022.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "4d75af4161fe2aa880c9ef39e6680ac901dffb4fa2d175214371d4f057471e86",
+      "bytes": 88845179
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202023%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2023, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2023.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "23c6c7e64330c0911e43d89a36a800d81bdc72e4416a45fc89ce6a8a3abf46d0",
+      "bytes": 80326066
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202024%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2024, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2024.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "a8708399223b54731187acc463f1224b392102c9625708931dbfb83a3c197edd",
+      "bytes": 81839710
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202025%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2025, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2025.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "ddbf4aff41e13ba8786648f760d9b8dc73112ce73396a23728851f6343779938",
+      "bytes": 80068209
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.csv?%24query=SELECT%20case%28last_name%20IS%20NULL%20OR%20first_name%20IS%20NULL%20OR%20upper%28last_name%29%20like%20%27%25XXX%25%27%20OR%20upper%28first_name%29%20like%20%27%25XXX%25%27%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20last_name%2C%20first_name%2C%20mid_init%2C%20agency_start_date%29%29%20AS%20person%2C%20payroll_number%2C%20agency_name%2C%20date_extract_y%28agency_start_date%29*10000%20%2B%20date_extract_m%28agency_start_date%29*100%20%2B%20date_extract_d%28agency_start_date%29%20AS%20start%2C%20title_description%2C%20leave_status_as_of_june_30%20AS%20status%2C%20pay_basis%2C%20base_salary%2C%20regular_gross_paid%2C%20total_ot_paid%2C%20total_other_pay%20WHERE%20fiscal_year%20%3D%202026%20ORDER%20BY%20%3Aid%20LIMIT%202000000",
+      "label": "OPA Citywide Payroll Data, fiscal year 2026, rows without names (SoQL)",
+      "path": "data/raw/payroll/nyc/fy2026.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "f58b971002977504d05e120b88f003efb97c85f375c4917ba67e73d781d46447",
+      "bytes": 66463384
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.json?%24query=SELECT%20fiscal_year%2C%20count%28*%29%20AS%20rows%2C%20sum%28regular_gross_paid%29%20AS%20regular%2C%20sum%28total_ot_paid%29%20AS%20overtime%2C%20sum%28total_other_pay%29%20AS%20other%20GROUP%20BY%20fiscal_year%20ORDER%20BY%20fiscal_year%20LIMIT%20100",
+      "label": "OPA Citywide Payroll Data, rows and pay summed by fiscal year (SoQL)",
+      "path": "data/raw/payroll/nyc/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c0f96bb16b07ecb7733847af042161c66cc4bde9030402427415fa2c75338da4",
+      "bytes": 1535
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/k397-673e.json?%24query=SELECT%20payroll_number%2C%20agency_name%2C%20max%28fiscal_year%29%20AS%20last_year%2C%20count%28*%29%20AS%20rows%20GROUP%20BY%20payroll_number%2C%20agency_name%20ORDER%20BY%20payroll_number%2C%20agency_name%20LIMIT%205000",
+      "label": "OPA Citywide Payroll Data, payroll numbers and agency names (SoQL)",
+      "path": "data/raw/payroll/nyc/agencies.json",
+      "retrieved": "2026-12-15",
+      "sha256": "5de0b516488970e0ba7972db69a900677f4d04bf7133c52fad22bd7b5af10c80",
+      "bytes": 37940
+    }
+  ]
+}
