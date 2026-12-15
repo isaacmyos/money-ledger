@@ -1,0 +1,52 @@
+[
+  {
+    "id": "payroll-dc-agencies",
+    "name": "District of Columbia, District Government Agencies",
+    "dataset": "The District's list of its agencies (acronym, name, budget code), from which the table's agency codes are named",
+    "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/6/query?where=1%3D1&outFields=ACRONYM%2CAGENCY_DISPLAY_NAME%2CBUDGETCODE%2CTYPE&orderByFields=OBJECTID&returnGeometry=false&f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "97bc64a7645b57ce79ca7eb537b27f812cc95f684b2c7b3770e9b6db21581c92",
+    "terms": "Licensed under the Creative Commons Attribution 4.0 International License (the item's license on Open Data DC); credit: DC Department of Human Resources. The District's terms of use for its data (dc.gov, \"Terms and Conditions of Use for District Data\") bind by use but ask only lawful use, with no indemnity, venue or law clause (docs/data-terms.md, class A). Nothing was clicked or submitted: the table was read through the District's public query API, counted by every column but the names."
+  },
+  {
+    "id": "payroll-dc-counts",
+    "name": "DC Department of Human Resources, DC Public Employee Salary",
+    "dataset": "The table's row count and its rows by agency and by type of appointment, counted on the District's server (this is the count by agency's address), which the grouped answers equal",
+    "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/35/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=DESCRSHORT&orderByFields=DESCRSHORT&f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "69cfeb686bf4af2bea12abdda4c7046efc9837e8dd7ac5de76884363bd2d779d",
+    "terms": "Licensed under the Creative Commons Attribution 4.0 International License (the item's license on Open Data DC); credit: DC Department of Human Resources. The District's terms of use for its data (dc.gov, \"Terms and Conditions of Use for District Data\") bind by use but ask only lawful use, with no indemnity, venue or law clause (docs/data-terms.md, class A). Nothing was clicked or submitted: the table was read through the District's public query API, counted by every column but the names."
+  },
+  {
+    "id": "payroll-dc-dchr",
+    "name": "DC Department of Human Resources, Public Employee Salary Information",
+    "dataset": "DCHR's page for the data (\"Public Body Employee Information is updated quarterly\"; this is its address) and its search tool's page (https://dchr.dc.gov/publicbodyinfo), which says when the list was last updated; the pages only, no search",
+    "url": "https://dchr.dc.gov/public-employee-salary-information",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "ee406a0a9ab56c1ef449efc02388b216a1a588c18017fcfeab5ead8ff79d9b53",
+    "terms": "Licensed under the Creative Commons Attribution 4.0 International License (the item's license on Open Data DC); credit: DC Department of Human Resources. The District's terms of use for its data (dc.gov, \"Terms and Conditions of Use for District Data\") bind by use but ask only lawful use, with no indemnity, venue or law clause (docs/data-terms.md, class A). Nothing was clicked or submitted: the table was read through the District's public query API, counted by every column but the names."
+  },
+  {
+    "id": "payroll-dc-groups",
+    "name": "DC Department of Human Resources, DC Public Employee Salary",
+    "dataset": "Every row of the table counted on the District's server by DESCRSHORT, JOBTITLE, GRADE, COMPRATE, HIREDATE_STRING, GVT_TYPE_OF_APPT (outStatistics; no name requested or returned), one agency at a time and, where an answer reached the service's 1,000-record limit, one span of hire dates at a time: 157 answers (this is the first one's address). data/raw-manifests/payroll-dc.json lists each answer's SHA-256.",
+    "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/35/query?where=DESCRSHORT%3D%27ABCA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=DESCRSHORT%2CJOBTITLE%2CGRADE%2CCOMPRATE%2CHIREDATE_STRING%2CGVT_TYPE_OF_APPT&orderByFields=DESCRSHORT%2CJOBTITLE%2CGRADE%2CCOMPRATE%2CHIREDATE_STRING%2CGVT_TYPE_OF_APPT&f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Licensed under the Creative Commons Attribution 4.0 International License (the item's license on Open Data DC); credit: DC Department of Human Resources. The District's terms of use for its data (dc.gov, \"Terms and Conditions of Use for District Data\") bind by use but ask only lawful use, with no indemnity, venue or law clause (docs/data-terms.md, class A). Nothing was clicked or submitted: the table was read through the District's public query API, counted by every column but the names."
+  },
+  {
+    "id": "payroll-dc-item",
+    "name": "DC Department of Human Resources, DC Public Employee Salary",
+    "dataset": "The dataset's ArcGIS item on Open Data DC: its description and license",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/c9a03cab565b44849bcfc57e63fd3591?f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "51dfb2293dc993d5d5866d8fc4ed344e8d1bfa3d071ad7c14e8d5395b38834a8",
+    "terms": "Licensed under the Creative Commons Attribution 4.0 International License (the item's license on Open Data DC); credit: DC Department of Human Resources. The District's terms of use for its data (dc.gov, \"Terms and Conditions of Use for District Data\") bind by use but ask only lawful use, with no indemnity, venue or law clause (docs/data-terms.md, class A). Nothing was clicked or submitted: the table was read through the District's public query API, counted by every column but the names."
+  }
+]
