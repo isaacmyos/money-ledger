@@ -1,0 +1,69 @@
+{
+  "worker": "payroll-seattle",
+  "entries": [
+    {
+      "url": "https://data.seattle.gov/api/views/metadata/v1/2khk-5ukd",
+      "label": "City of Seattle Wage Data, dataset metadata (license, refresh frequency, last update)",
+      "path": "data/raw/payroll/seattle/meta.json",
+      "retrieved": "2026-12-15",
+      "sha256": "bc45e787d11df49858876b5b06d19f5378033887cfd313498de6515cd3dface3",
+      "bytes": 1998
+    },
+    {
+      "url": "https://data.seattle.gov/api/views/metadata/v1/5avq-r9hj",
+      "label": "City of Seattle Staff Demographics, dataset metadata (description, last update)",
+      "path": "data/raw/payroll/seattle/demographics-meta.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a2736adbb8a7952d0afa0048b807235ab1a4e71429692e509e58e01c1eb8e3c9",
+      "bytes": 1988
+    },
+    {
+      "url": "https://data.seattle.gov/resource/2khk-5ukd.json?%24query=SELECT%20count%28*%29%20AS%20n%2C%20count%28hourly_rate%29%20AS%20rated%2C%20count%28distinct%20department%29%20AS%20departments%2C%20count%28distinct%20job_title%29%20AS%20titles",
+      "label": "City of Seattle Wage Data, rows, rows with an hourly rate, departments and job titles, counted on the server",
+      "path": "data/raw/payroll/seattle/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9e9f64bcbbbaaaf7f06d5ceb19be4ac841ecc6efc0b38328b86d4b54c0a3c37a",
+      "bytes": 67
+    },
+    {
+      "url": "https://data.seattle.gov/resource/2khk-5ukd.json?%24query=SELECT%20department%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20department%20ORDER%20BY%20department%20LIMIT%201000",
+      "label": "City of Seattle Wage Data, employees by department, counted on the server (SoQL GROUP BY)",
+      "path": "data/raw/payroll/seattle/departments.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1a0aff2346046a6d85bce518544e322804ae56c258628823ed6021f796462f63",
+      "bytes": 2210
+    },
+    {
+      "url": "https://data.seattle.gov/resource/2khk-5ukd.json?%24query=SELECT%20department%2C%20job_title%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20department%2C%20job_title%20ORDER%20BY%20department%2C%20job_title%20LIMIT%2050000",
+      "label": "City of Seattle Wage Data, employees by department and job title, counted on the server (SoQL GROUP BY)",
+      "path": "data/raw/payroll/seattle/groups.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7d1b6dc83542f7483aaba3b74e837a66b5d33b4e7916a82fb24f35d0ff58dbe9",
+      "bytes": 211115
+    },
+    {
+      "url": "https://data.seattle.gov/resource/2khk-5ukd.json?%24query=SELECT%20last_name%2C%20first_name%2C%20count%28*%29%20AS%20c%20GROUP%20BY%20last_name%2C%20first_name%20%7C%3E%20SELECT%20count%28*%29%20AS%20names%2C%20sum%28c%29%20AS%20n",
+      "label": "City of Seattle Wage Data, the number of distinct name pairs (a count only; no name is returned)",
+      "path": "data/raw/payroll/seattle/names.json",
+      "retrieved": "2026-12-15",
+      "sha256": "5b1f8c440393ed5dc4c4daf58df6202d9b9d66c8dc3f06a13f97923064a6fd5b",
+      "bytes": 32
+    },
+    {
+      "url": "https://data.seattle.gov/resource/2khk-5ukd.json?%24query=SELECT%20last_name%2C%20first_name%2C%20count%28*%29%20AS%20c%2C%20count%28distinct%20department%29%20AS%20dd%2C%20count%28distinct%20job_title%29%20AS%20tt%20GROUP%20BY%20last_name%2C%20first_name%20HAVING%20count%28*%29%20%3E%201%20%7C%3E%20SELECT%20c%2C%20dd%2C%20tt%2C%20count%28*%29%20AS%20names%20GROUP%20BY%20c%2C%20dd%2C%20tt%20ORDER%20BY%20c%2C%20dd%2C%20tt",
+      "label": "City of Seattle Wage Data, name pairs on more than one row, by rows, departments and titles (counts only; no name is returned)",
+      "path": "data/raw/payroll/seattle/repeats.json",
+      "retrieved": "2026-12-15",
+      "sha256": "28c83b4187fb9cba22aeba7c76ef9800a82c34156f030cb4fc907d7781d1a878",
+      "bytes": 290
+    },
+    {
+      "url": "https://data.seattle.gov/resource/5avq-r9hj.json?%24query=SELECT%20deptname%2C%20reg_temp%2C%20empl_status%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20deptname%2C%20reg_temp%2C%20empl_status%20ORDER%20BY%20deptname%2C%20reg_temp%2C%20empl_status%20LIMIT%205000",
+      "label": "City of Seattle Staff Demographics, employees by department, regular or temporary appointment and status, counted on the server",
+      "path": "data/raw/payroll/seattle/demographics.json",
+      "retrieved": "2026-12-15",
+      "sha256": "aba657a336619f9ae962b8c9415636847e58102c1814e0dd2d7a40f474b61b91",
+      "bytes": 11276
+    }
+  ]
+}

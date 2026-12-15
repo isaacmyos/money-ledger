@@ -1,0 +1,52 @@
+[
+  {
+    "id": "payroll-seattle-counts",
+    "name": "City of Seattle, City of Seattle Wage Data",
+    "dataset": "How many distinct name pairs the file holds, counted on the City's server (this is that query's address); a second query counts name pairs on more than one row by rows, departments and titles, and a third the rows, hourly rates, departments and titles. Counts only: no name is returned. data/raw-manifests/payroll-seattle.json lists each query's address and SHA-256.",
+    "url": "https://data.seattle.gov/resource/2khk-5ukd.json?%24query=SELECT%20last_name%2C%20first_name%2C%20count%28*%29%20AS%20c%20GROUP%20BY%20last_name%2C%20first_name%20%7C%3E%20SELECT%20count%28*%29%20AS%20names%2C%20sum%28c%29%20AS%20n",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "5b1f8c440393ed5dc4c4daf58df6202d9b9d66c8dc3f06a13f97923064a6fd5b",
+    "terms": "Public domain: the dataset's license is \"Public Domain\", attribution \"Seattle Department of Human Resources\", published on data.seattle.gov. The portal's Terms of Use (https://data.seattle.gov/stories/s/Terms-of-Use/6ukr-wvup/, read December 15, 2026) say \"By using data made available through this site the user agrees to all the conditions stated in the following paragraphs\"; data that is, or can be configured as, a list of individuals \"is not to be used for a commercial purpose\"; they disclaim warranties, say the data is \"used at one's own risk\", and \"Unless otherwise indicated, data on this site does not require specific attribution\". No indemnity, venue or choice of law: class A in docs/data-terms.md. This site publishes no list of individuals, only counts by department and job title, counted on the City's server; no names were downloaded. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-seattle-demographics",
+    "name": "City of Seattle, City of Seattle Staff Demographics",
+    "dataset": "The City's companion file of current employees (5avq-r9hj), counted on the City's server by department, regular or temporary appointment and employment status; no names, ages or other personal fields are returned",
+    "url": "https://data.seattle.gov/resource/5avq-r9hj.json?%24query=SELECT%20deptname%2C%20reg_temp%2C%20empl_status%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20deptname%2C%20reg_temp%2C%20empl_status%20ORDER%20BY%20deptname%2C%20reg_temp%2C%20empl_status%20LIMIT%205000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "aba657a336619f9ae962b8c9415636847e58102c1814e0dd2d7a40f474b61b91",
+    "terms": "Public domain: the dataset's license is \"Public Domain\", attribution \"Seattle Department of Human Resources\", published on data.seattle.gov. The portal's Terms of Use (https://data.seattle.gov/stories/s/Terms-of-Use/6ukr-wvup/, read December 15, 2026) say \"By using data made available through this site the user agrees to all the conditions stated in the following paragraphs\"; data that is, or can be configured as, a list of individuals \"is not to be used for a commercial purpose\"; they disclaim warranties, say the data is \"used at one's own risk\", and \"Unless otherwise indicated, data on this site does not require specific attribution\". No indemnity, venue or choice of law: class A in docs/data-terms.md. This site publishes no list of individuals, only counts by department and job title, counted on the City's server; no names were downloaded. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-seattle-departments",
+    "name": "City of Seattle, City of Seattle Wage Data",
+    "dataset": "Employees by department, counted on the City's server (SoQL GROUP BY), which the department and title counts equal department by department",
+    "url": "https://data.seattle.gov/resource/2khk-5ukd.json?%24query=SELECT%20department%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20department%20ORDER%20BY%20department%20LIMIT%201000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "1a0aff2346046a6d85bce518544e322804ae56c258628823ed6021f796462f63",
+    "terms": "Public domain: the dataset's license is \"Public Domain\", attribution \"Seattle Department of Human Resources\", published on data.seattle.gov. The portal's Terms of Use (https://data.seattle.gov/stories/s/Terms-of-Use/6ukr-wvup/, read December 15, 2026) say \"By using data made available through this site the user agrees to all the conditions stated in the following paragraphs\"; data that is, or can be configured as, a list of individuals \"is not to be used for a commercial purpose\"; they disclaim warranties, say the data is \"used at one's own risk\", and \"Unless otherwise indicated, data on this site does not require specific attribution\". No indemnity, venue or choice of law: class A in docs/data-terms.md. This site publishes no list of individuals, only counts by department and job title, counted on the City's server; no names were downloaded. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-seattle-groups",
+    "name": "City of Seattle, City of Seattle Wage Data",
+    "dataset": "Employees by department and job title, counted on the City's server (SoQL GROUP BY); no names or rates are returned",
+    "url": "https://data.seattle.gov/resource/2khk-5ukd.json?%24query=SELECT%20department%2C%20job_title%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20department%2C%20job_title%20ORDER%20BY%20department%2C%20job_title%20LIMIT%2050000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "7d1b6dc83542f7483aaba3b74e837a66b5d33b4e7916a82fb24f35d0ff58dbe9",
+    "terms": "Public domain: the dataset's license is \"Public Domain\", attribution \"Seattle Department of Human Resources\", published on data.seattle.gov. The portal's Terms of Use (https://data.seattle.gov/stories/s/Terms-of-Use/6ukr-wvup/, read December 15, 2026) say \"By using data made available through this site the user agrees to all the conditions stated in the following paragraphs\"; data that is, or can be configured as, a list of individuals \"is not to be used for a commercial purpose\"; they disclaim warranties, say the data is \"used at one's own risk\", and \"Unless otherwise indicated, data on this site does not require specific attribution\". No indemnity, venue or choice of law: class A in docs/data-terms.md. This site publishes no list of individuals, only counts by department and job title, counted on the City's server; no names were downloaded. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-seattle-metadata",
+    "name": "City of Seattle, City of Seattle Wage Data",
+    "dataset": "The dataset's metadata on data.seattle.gov (https://data.seattle.gov/d/2khk-5ukd): its description, license, refresh frequency (monthly) and last update",
+    "url": "https://data.seattle.gov/api/views/metadata/v1/2khk-5ukd",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "bc45e787d11df49858876b5b06d19f5378033887cfd313498de6515cd3dface3",
+    "terms": "Public domain: the dataset's license is \"Public Domain\", attribution \"Seattle Department of Human Resources\", published on data.seattle.gov. The portal's Terms of Use (https://data.seattle.gov/stories/s/Terms-of-Use/6ukr-wvup/, read December 15, 2026) say \"By using data made available through this site the user agrees to all the conditions stated in the following paragraphs\"; data that is, or can be configured as, a list of individuals \"is not to be used for a commercial purpose\"; they disclaim warranties, say the data is \"used at one's own risk\", and \"Unless otherwise indicated, data on this site does not require specific attribution\". No indemnity, venue or choice of law: class A in docs/data-terms.md. This site publishes no list of individuals, only counts by department and job title, counted on the City's server; no names were downloaded. Nothing was clicked or submitted."
+  }
+]
