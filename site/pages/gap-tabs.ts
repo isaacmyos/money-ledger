@@ -11,13 +11,20 @@ import type { Context } from "./place.ts";
 import { cityGovernment, possessiveName } from "./names.ts";
 import { tabsFor, type TabKey } from "./tabs.ts";
 
-/** The reader-facing reason a place has no checkbook or budget, if one is recorded. */
+/** The reader-facing reason a place has no checkbook, budget or payroll file, if one is recorded. */
 export function gapFor(c: Pick<Context, "data" | "file">, dataset: GapDataset): Gap | undefined {
   return c.data.gaps?.get(`${c.file.place.id} ${dataset}`);
 }
 
+/** Each dataset's "Why there's no …" title, on its tab and in the Sources tab. */
+export const WHY_TITLE: Record<GapDataset, string> = {
+  budget: "Why there's no budget here",
+  checkbook: "Why there's no checkbook here",
+  payroll: "Why there's no payroll file here",
+};
+
 /** "See it yourself: <a>A</a> or <a>B</a>." */
-function seeIt(gap: Gap): string {
+export function seeIt(gap: Gap): string {
   if (gap.links.length === 0) return "";
   const links = gap.links.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`);
   const words =
@@ -28,8 +35,7 @@ function seeIt(gap: Gap): string {
 /** The panel that says why: the recorded reason, or that it hasn't been added yet. */
 export function whyPanel(c: Context, dataset: GapDataset): string {
   const gap = gapFor(c, dataset);
-  const title =
-    dataset === "budget" ? "Why there's no budget here" : "Why there's no checkbook here";
+  const title = WHY_TITLE[dataset];
   const whose = possessiveName(c.name);
   const what = dataset === "budget" ? `${whose} budget books` : `${whose} payment records`;
   const body =
@@ -120,8 +126,7 @@ export function agenciesGapTab(c: Context): string {
 /** One sentence for the Sources tab's coverage list. */
 export function gapSentence(c: Context, dataset: GapDataset, href: string): string {
   const gap = gapFor(c, dataset);
-  const label =
-    dataset === "budget" ? "Why there's no budget here" : "Why there's no checkbook here";
+  const label = WHY_TITLE[dataset];
   return gap === undefined
     ? `<p>Not added yet. <a href="${esc(href)}">${esc(label)}</a></p>`
     : `<p>${esc(gap.text)} <a href="${esc(href)}">${esc(label)}</a></p>`;

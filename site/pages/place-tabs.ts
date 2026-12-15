@@ -1075,9 +1075,11 @@ function coverageOf(c: Context): GapItem[] {
                 status: "not_available",
                 title: "Payroll (the government's own files)",
                 body:
-                  gapFor(c, "payroll") === undefined
-                    ? "<p>Not added yet.</p>"
-                    : `<p>${esc(gapFor(c, "payroll")?.text ?? "")}</p>`,
+                  x.workforceFor(c.scope) === null
+                    ? gapFor(c, "payroll") === undefined
+                      ? "<p>Not added yet.</p>"
+                      : `<p>${esc(gapFor(c, "payroll")?.text ?? "")}</p>`
+                    : gapSentence(c, "payroll", `${tabHref(c, "workforce")}#why-payroll`),
               } as const),
         ]),
     x.pensionsFor(c.scope) !== null

@@ -302,7 +302,8 @@ describe("a Workforce tab without a payroll file", () => {
   it("keeps Census's view and says the state's payroll isn't here yet", () => {
     const t = text(tx.get("tx/workforce")!);
     expect(t).toContain("March payroll, a one-month figure");
-    expect(t).toContain("The state's own payroll");
+    expect(t).toContain("Why there's no payroll file here");
+    expect(t).toContain("Texas's own payroll file hasn't been added to this site yet");
     expect(t).not.toContain("How Texas compares with other states");
     expect([...tx.keys()].some((k) => k.startsWith("tx/workforce/"))).toBe(false);
   });

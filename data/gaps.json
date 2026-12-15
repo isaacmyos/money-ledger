@@ -1,5 +1,5 @@
 {
-  "about": "Why a place has no checkbook (Agencies & payees) or no budget (Budget) on the site, in words for readers, with the official pages where anyone can look. Written from data/inventory/*.json (blockedReason), docs/agents/checkbook-triage-states.md, docs/checkbooks-requests.md and docs/budgets-requests.md. Validated by schema/gaps.ts. A place with neither data nor an entry here hasn't been tried yet, and its tab says so.",
+  "about": "Why a place has no checkbook (Agencies & payees), no budget (Budget) or no payroll file (Workforce) on the site, in words for readers, with the official pages where anyone can look. Written from data/inventory/*.json (blockedReason), docs/agents/checkbook-triage-states.md, docs/checkbooks-requests.md and docs/budgets-requests.md; the payroll entries are written by pipeline/payroll/gaps.ts. Validated by schema/gaps.ts. A place with neither data nor an entry here hasn't been tried yet, and its tab says so.",
   "gaps": [
     {
       "placeId": "0137000",
@@ -1172,6 +1172,981 @@
         }
       ],
       "checked": "2026-12-14"
+    },
+    {
+      "placeId": "01",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Alabama doesn't publish its employees' pay: Open Alabama no longer has a payroll page, and no salary file or report was found.",
+      "links": [
+        {
+          "label": "Open Alabama",
+          "url": "https://open.alabama.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "0137000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Huntsville doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "City of Huntsville",
+          "url": "https://www.huntsvilleal.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "02",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "Alaska publishes only totals of its employees and payroll by department, and the open data site that holds them has rules for automated tools that don't allow collecting anything from it.",
+      "links": [
+        {
+          "label": "Alaska open data portal",
+          "url": "https://stateofalaska.data.socrata.com/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "0203000",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "No payroll file for Anchorage was found on the Municipality's open data portal, and its website, payroll page included, has rules for automated tools that don't allow reading it.",
+      "links": [
+        {
+          "label": "Anchorage open data portal",
+          "url": "https://data-muniofanchorage.opendata.arcgis.com"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "04",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Arizona doesn't publish its employees' pay: its human resources website has only pay ranges and workforce reports, and the state's open data catalog has no payroll dataset.",
+      "links": [
+        {
+          "label": "Arizona classification and compensation",
+          "url": "https://hr.az.gov/classification-and-compensation"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "0477000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Tucson doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Tucson open data portal",
+          "url": "https://gisdata.tucsonaz.gov"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "05",
+      "dataset": "payroll",
+      "reason": "blocks_automated",
+      "text": "Arkansas publishes employee pay on its transparency website, but the site doesn't allow automated collection of its payroll downloads.",
+      "links": [
+        {
+          "label": "Transparency Arkansas: employee compensation",
+          "url": "https://transparency.arkansas.gov/employee_compensation.php?tab=byagency"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "0541000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Little Rock doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "City of Little Rock",
+          "url": "https://www.littlerock.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "06",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "California's State Controller publishes pay for state, county and city employees, but its pay website has rules for automated tools that don't allow collecting it.",
+      "links": [
+        {
+          "label": "Government Compensation in California",
+          "url": "https://publicpay.ca.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "0627000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Fresno doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Fresno open data portal",
+          "url": "https://data-fresno.opendata.arcgis.com"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "0666000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "San Diego doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "San Diego open data portal",
+          "url": "https://data.sandiego.gov/datasets/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "0668000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "San Jose publishes only the pay ranges of its job classifications, not what employees are paid, and the City's website doesn't allow automated collection, so its own pay pages couldn't be checked.",
+      "links": [
+        {
+          "label": "San Jose employee compensation plan",
+          "url": "https://data.sanjoseca.gov/dataset/employee-compensation-plan"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "0820000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Denver doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Denver open data portal",
+          "url": "https://opendata-geospatialdenver.hub.arcgis.com/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "0908000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Bridgeport doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "City of Bridgeport",
+          "url": "https://www.bridgeportct.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "1077580",
+      "dataset": "payroll",
+      "reason": "blocks_automated",
+      "text": "Wilmington's website doesn't allow automated collection, and no payroll file for the city was found on Delaware's open data portal.",
+      "links": [
+        {
+          "label": "City of Wilmington",
+          "url": "https://www.wilmingtonde.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "12",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "Florida publishes a weekly state payroll file, but the site that holds it has rules for automated tools that don't allow collecting it, and Transparency Florida doesn't allow automated collection either.",
+      "links": [
+        {
+          "label": "Florida Has a Right to Know: state payroll",
+          "url": "https://www.floridahasarighttoknow.myflorida.com/search_state_payroll"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "1235000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Jacksonville doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "City of Jacksonville",
+          "url": "https://www.jacksonville.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "13",
+      "dataset": "payroll",
+      "reason": "terms_required",
+      "text": "Georgia's salaries can be searched on Open Georgia only after accepting its disclaimer, and this site hasn't accepted it.",
+      "links": [
+        {
+          "label": "Open Georgia",
+          "url": "https://open.ga.gov/openga/stHome/acceptDisclaimer"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "1304000",
+      "dataset": "payroll",
+      "reason": "blocks_automated",
+      "text": "Atlanta's website doesn't allow automated collection, and no payroll file for the city was found elsewhere.",
+      "links": [
+        {
+          "label": "City of Atlanta",
+          "url": "https://www.atlantaga.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "15",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Hawaii doesn't publish its employees' pay: only salary schedules by bargaining unit, as PDF files.",
+      "links": [
+        {
+          "label": "Hawaii salary schedules",
+          "url": "https://dhrd.hawaii.gov/state-hr-professionals/class-and-comp/salary-schedules/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "1517000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Honolulu doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Honolulu open data portal",
+          "url": "https://data.honolulu.gov"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "16",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "Idaho's pay rates for state employees can only be viewed in an interactive report on Transparent Idaho; there is no file to download.",
+      "links": [
+        {
+          "label": "Transparent Idaho",
+          "url": "https://transparent.idaho.gov/state"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "1608830",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Boise doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Boise Open Book",
+          "url": "https://cityofboise.openbook.questica.com/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "18",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "Indiana's state salaries can only be searched one agency or name at a time; there is no file to download.",
+      "links": [
+        {
+          "label": "Indiana state employee salaries",
+          "url": "https://www.in.gov/itp/state-employees/employee-salaries"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "1836000",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "Indianapolis has no payroll file of its own. Indiana Gateway publishes local employee pay, but only one report at a time through a form, with no file to download.",
+      "links": [
+        {
+          "label": "Indiana Gateway employee compensation report",
+          "url": "https://gateway.ifionline.org/report_builder/Default3a.aspx?rptType=employComp&rpt=EmployComp&rptName=Employee%20Compensation"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "19",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "Iowa's salary book is on the state's open data portal, which has rules for automated tools that don't allow collecting it, so it can only be viewed there by a person.",
+      "links": [
+        {
+          "label": "State of Iowa salary book",
+          "url": "https://data.iowa.gov/catalog/lookerartifact/27"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "1921000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Des Moines doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "City of Des Moines",
+          "url": "https://www.dsm.city/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "20",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "Kansas publishes state pay on KanView, whose rules for automated tools don't allow collecting anything from it.",
+      "links": [
+        {
+          "label": "KanView pay rates",
+          "url": "https://kanview.ks.gov/PayRates/PayRates_Job.aspx"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "2079000",
+      "dataset": "payroll",
+      "reason": "blocks_automated",
+      "text": "Wichita's website doesn't allow automated collection, and no payroll file for the city was found on its open data site.",
+      "links": [
+        {
+          "label": "City of Wichita",
+          "url": "https://www.wichita.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "21",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "Kentucky's state salaries can only be searched, with each search's export capped; there is no file of every employee.",
+      "links": [
+        {
+          "label": "Kentucky salary search",
+          "url": "https://transparency.ky.gov/search/Pages/SalarySearch.aspx#/salary"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "22",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "Louisiana Checkbook has rules for automated tools that don't allow collecting its state employees section, so state pay can only be viewed there by a person.",
+      "links": [
+        {
+          "label": "Louisiana Checkbook: state employees",
+          "url": "https://checkbook.la.gov/stateEmployees/index.cfm"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "2255000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "New Orleans doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "New Orleans open data portal",
+          "url": "https://data.nola.gov"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "23",
+      "dataset": "payroll",
+      "reason": "blocks_automated",
+      "text": "Maine publishes a yearly file of state employee pay, but the state's website doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "Maine State Controller data share",
+          "url": "https://www.maine.gov/osc/administration/data-share"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "2360545",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Portland, Maine, doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "City of Portland, Maine",
+          "url": "https://www.portlandmaine.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "26",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Michigan doesn't publish its employees' pay: only the pay ranges of its civil service classifications.",
+      "links": [
+        {
+          "label": "Michigan civil service job specifications",
+          "url": "https://mcsc.state.mi.us/MCSCJobSpecifications/JobSpecMain.aspx"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "2622000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Detroit doesn't publish its employees' pay: its open data portal has only a 2019 list of the salaries of 86 mayoral appointees.",
+      "links": [
+        {
+          "label": "Detroit open data portal",
+          "url": "https://data.detroitmi.gov"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "2743000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Minneapolis doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Minneapolis open data portal",
+          "url": "https://opendata.minneapolismn.gov"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "28",
+      "dataset": "payroll",
+      "reason": "blocks_automated",
+      "text": "Mississippi's transparency website publishes state salary statistics, but it doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "Transparency Mississippi: salary statistics",
+          "url": "https://www.transparency.ms.gov/workforce/salaryStatistics.aspx"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "2836000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Jackson, Mississippi, doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "City of Jackson, Mississippi",
+          "url": "https://jacksonms.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "30",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "Montana's state employee data can only be viewed in an interactive dashboard; there is no file to download.",
+      "links": [
+        {
+          "label": "Montana state employee data",
+          "url": "https://tableau-ext.mt.gov/t/DOA/views/SABHRSStateEmployeeData/EmployeeDataDashboard"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "3006550",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Billings doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Billings compensation and payroll",
+          "url": "https://www.billingsmt.gov/410/Compensation-and-Payroll"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "31",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Nebraska doesn't publish its employees' pay: only the pay ranges of its job classifications.",
+      "links": [
+        {
+          "label": "Nebraska pay plan",
+          "url": "https://das.nebraska.gov/personnel/classcomp/payplan.html"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "3137000",
+      "dataset": "payroll",
+      "reason": "blocks_automated",
+      "text": "Omaha's website doesn't allow automated collection, and the city has no open data portal with a payroll file.",
+      "links": [
+        {
+          "label": "City of Omaha",
+          "url": "https://www.cityofomaha.org/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "32",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Nevada doesn't publish its employees' pay: only pay grade schedules and a workforce report. The salary site that lists Nevada's employees is privately run, not the State's.",
+      "links": [
+        {
+          "label": "Nevada compensation schedules",
+          "url": "https://hr.nv.gov/Sections/Compensation/Compensation_Schedules/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "33",
+      "dataset": "payroll",
+      "reason": "blocks_automated",
+      "text": "New Hampshire publishes a state employee pay search, but its website doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "New Hampshire state employee pay search",
+          "url": "https://business.nh.gov/paytransparency/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "3345140",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Manchester, New Hampshire, doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Manchester payroll",
+          "url": "https://www.manchesternh.gov/Departments/Human-Resources/Payroll"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "3451000",
+      "dataset": "payroll",
+      "reason": "needs_login",
+      "text": "Newark's data hub shows its listings only after signing in, and the City's website doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "Newark data hub",
+          "url": "https://data.newarknj.gov"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "3502000",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "Albuquerque publishes only its 250 highest earners each year, not its full payroll, and its open data site has rules for automated tools that don't allow collecting even that.",
+      "links": [
+        {
+          "label": "Albuquerque top 250 earners",
+          "url": "https://data.cabq.gov/government/top250/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "37",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "North Carolina doesn't publish a file of its employees' pay: only pay plans and a yearly compensation report.",
+      "links": [
+        {
+          "label": "North Carolina state compensation",
+          "url": "https://oshr.nc.gov/state-employee-resources/classification-compensation/compensation"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "3755000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Raleigh doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Raleigh open data portal",
+          "url": "https://data.raleighnc.gov"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "38",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "North Dakota's employee pay can only be viewed in an interactive dashboard; there is no file to download.",
+      "links": [
+        {
+          "label": "North Dakota employee compensation dashboard",
+          "url": "https://www.omb.nd.gov/financial-transparency/dashboards/employee-compensation-dashboard"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "3825700",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Fargo doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Fargo open data portal",
+          "url": "https://data.fargond.gov"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "39",
+      "dataset": "payroll",
+      "reason": "blocks_automated",
+      "text": "Ohio's checkbook website, which shows state salaries, doesn't allow automated collection, and no other official payroll file was found.",
+      "links": [
+        {
+          "label": "Ohio Checkbook: state salaries",
+          "url": "https://checkbook.ohio.gov/Salaries/State.aspx"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "3918000",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "The Columbus City Auditor's transparency website has rules for automated tools that don't allow collecting anything from it, and no other payroll file for the city was found.",
+      "links": [
+        {
+          "label": "Columbus City Auditor",
+          "url": "https://www.columbusauditor.org"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "4055000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Oklahoma City doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Oklahoma City claims and payroll",
+          "url": "https://www.okc.gov/Government/Budget-and-Finance/Claims-And-Payroll"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "4159000",
+      "dataset": "payroll",
+      "reason": "blocks_automated",
+      "text": "Portland, Oregon, has no payroll file on its open data site, and the city's website doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "City of Portland, Oregon",
+          "url": "https://www.portland.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "42",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "Pennsylvania's state salaries can only be searched on PennWATCH, one search at a time, with no file to download.",
+      "links": [
+        {
+          "label": "PennWATCH employee salaries",
+          "url": "https://pennwatch.pa.gov/Employees/Salaries"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "44",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "Rhode Island's transparency portal has rules for automated tools that don't allow collecting anything from it, its payroll included.",
+      "links": [
+        {
+          "label": "Rhode Island transparency portal: payroll",
+          "url": "https://transparency.ri.gov/payroll/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "4459000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Providence doesn't publish its employees' pay: its open data portal has only salary ranges from 2013 to 2015.",
+      "links": [
+        {
+          "label": "Providence open data portal",
+          "url": "https://data.providenceri.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "45",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "South Carolina's state salaries can only be searched one query at a time; there is no file to download.",
+      "links": [
+        {
+          "label": "South Carolina state salaries",
+          "url": "https://www.admin.sc.gov/transparency/state-salaries"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "4513330",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Charleston, South Carolina, doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "City of Charleston, South Carolina",
+          "url": "https://www.charleston-sc.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "46",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "South Dakota's open government website has rules for automated tools that don't allow collecting anything from it, its salaries included.",
+      "links": [
+        {
+          "label": "Open SD: executive branch salaries",
+          "url": "https://open.sd.gov/executive_salaries.aspx"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "4659020",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Sioux Falls doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "City of Sioux Falls",
+          "url": "https://www.siouxfalls.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "47",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "Tennessee's state salaries can only be searched through a form; there is no file to download.",
+      "links": [
+        {
+          "label": "Tennessee state salary search",
+          "url": "https://salary.app.tn.gov/salary/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "4824000",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "El Paso doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "City of El Paso",
+          "url": "https://www.elpasotexas.gov/"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "4827000",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "Fort Worth publishes only employment statistics, in an interactive dashboard, with no pay file to download.",
+      "links": [
+        {
+          "label": "Fort Worth open data portal",
+          "url": "https://data.fortworthtexas.gov"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "4865000",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "San Antonio's website has rules for automated tools that don't allow collecting anything from it, the city's open data portal doesn't allow automated collection either, and no payroll file was found.",
+      "links": [
+        {
+          "label": "San Antonio open data portal",
+          "url": "https://data.sanantonio.gov"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "5010675",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Burlington doesn't publish its employees' pay: only a 2023 page on its workforce's demographics.",
+      "links": [
+        {
+          "label": "Burlington open data portal",
+          "url": "https://data.burlingtonvt.gov"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "51",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "Virginia's state salaries on Data Point load one query at a time; there is no file to download.",
+      "links": [
+        {
+          "label": "Data Point: salaries",
+          "url": "https://www.datapoint.apa.virginia.gov/salaries.php"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "5182000",
+      "dataset": "payroll",
+      "reason": "terms_required",
+      "text": "Virginia Beach publishes a table of employee salaries, but using it means agreeing to the City's terms and showing its disclaimer, which this site hasn't accepted.",
+      "links": [
+        {
+          "label": "Virginia Beach employee salaries",
+          "url": "https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Employee_Salaries/FeatureServer/0"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "54",
+      "dataset": "payroll",
+      "reason": "search_only",
+      "text": "West Virginia's employee compensation can only be viewed in an interactive report; there is no file to download.",
+      "links": [
+        {
+          "label": "West Virginia total compensation",
+          "url": "https://stories.opengov.com/westvirginia/a3f1a82b-80a0-4ecf-8962-5bc43a9f7d6e/published/AiYMFCo5g"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "5414600",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Charleston, West Virginia, doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "Charleston, West Virginia transparency site",
+          "url": "https://charlestonwv.opengov.com/transparency"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "55",
+      "dataset": "payroll",
+      "reason": "rules_disallow",
+      "text": "Wisconsin's OpenBook website has rules for automated tools that don't allow collecting anything from it, its payroll data included.",
+      "links": [
+        {
+          "label": "OpenBook Wisconsin: payroll",
+          "url": "https://openbook.wi.gov/PayrollData.aspx"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "5553000",
+      "dataset": "payroll",
+      "reason": "blocks_automated",
+      "text": "Milwaukee publishes a city employee salary file for each year on its open data portal, but the portal doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "Milwaukee city employee salary data",
+          "url": "https://data.milwaukee.gov/dataset/city-employee-salary-data"
+        }
+      ],
+      "checked": "2026-12-15"
+    },
+    {
+      "placeId": "5613900",
+      "dataset": "payroll",
+      "reason": "not_published",
+      "text": "Cheyenne doesn't appear to publish its employees' pay: no payroll or salary file was found on its website or open data portal.",
+      "links": [
+        {
+          "label": "City of Cheyenne",
+          "url": "https://www.cheyennecity.org"
+        }
+      ],
+      "checked": "2026-12-15"
     }
   ]
 }

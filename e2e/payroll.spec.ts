@@ -38,6 +38,7 @@ const PAGES = {
   "louisville, rates without a schedule": "/ky/louisville/workforce/",
   "missouri, gross pay only": "/mo/workforce/",
   "austin, no pay and no count date": "/tx/austin/workforce/",
+  "milwaukee, why there's no payroll file": "/wi/milwaukee/workforce/",
 } as const;
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

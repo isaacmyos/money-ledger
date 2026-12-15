@@ -42,7 +42,8 @@ import { compare, count, date, money, percent, show, type Display } from "../ui/
 import { esc } from "../ui/html.ts";
 import { noteHtml } from "../ui/words.ts";
 import { extraData } from "./extras-data.ts";
-import { gapFor } from "./gap-tabs.ts";
+import { gapFor, seeIt, WHY_TITLE } from "./gap-tabs.ts";
+import { capitalFirst, possessiveName } from "./names.ts";
 import { trendPair } from "./inflation.ts";
 import type { Context } from "./place.ts";
 import { chips, sourceChip, sourceRows } from "./receipts.ts";
@@ -1208,15 +1209,14 @@ export function payrollTab(c: Context, p: PayrollFile, census: string): string {
  */
 export function payrollGapNote(c: Context): string {
   const gap = gapFor(c, "payroll");
-  const whose = c.file.place.kind === "city" ? "city's" : "state's";
   const body =
     gap === undefined
-      ? `<p>This tab shows Census's survey only. Where a ${whose.replace("'s", "")} publishes its own payroll file, the tab adds employees by agency and job title, salaries, years of service and overtime; ${esc(c.inName)}'s hasn't been added yet.</p>`
-      : `<p>${esc(gap.text)}</p>${gap.links.length === 0 ? "" : `<p>See it for yourself: ${gap.links.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join(" or ")}.</p>`}<p class="cap">Checked ${esc(date(gap.checked))}.</p>`;
-  return note(
-    body,
-    `${c.file.place.kind === "city" ? "The city's" : "The state's"} own payroll`,
-    2,
+      ? `<p>This tab shows Census's survey only. Where a ${c.file.place.kind === "city" ? "city" : "state"} publishes its own payroll file, the tab adds employees by agency and job title, salaries, years of service and overtime. ${esc(capitalFirst(possessiveName(c.name)))} own payroll file hasn't been added to this site yet.</p>`
+      : `<p>${esc(gap.text)}</p>${seeIt(gap)}<p class="cap">So this tab shows Census's survey only. Checked ${esc(date(gap.checked))}.</p>`;
+  // Its own address, so the Sources tab's line can point to it.
+  return note(body, WHY_TITLE.payroll, 2).replace(
+    '<div class="note">',
+    '<div class="note" id="why-payroll">',
   );
 }
 

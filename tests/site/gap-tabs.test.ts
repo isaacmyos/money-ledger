@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
+import { payrollGaps } from "../../pipeline/payroll/gaps.ts";
 import { INTERNAL_WORDS, validateGapsFile, type GapsFile } from "../../schema/gaps.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { loadSiteData } from "../../site/load.ts";
@@ -49,8 +50,29 @@ const why = (html: string): string => {
   return mainText(`<main>${html.slice(start, html.indexOf('id="instead"', at))}</main>`);
 };
 
-const hasData = (f: PlaceFile, dataset: "checkbook" | "budget"): boolean =>
-  dataset === "checkbook" ? extras(data, f).checkbook !== null : extras(data, f).budgets.length > 0;
+/** The scope a payroll file describes: the state's or the city's own government. */
+const ownScope = (f: PlaceFile) =>
+  f.place.kind === "city" ? ("city_government" as const) : ("state_government" as const);
+
+const hasData = (f: PlaceFile, dataset: "checkbook" | "budget" | "payroll"): boolean =>
+  dataset === "checkbook"
+    ? extras(data, f).checkbook !== null
+    : dataset === "budget"
+      ? extras(data, f).budgets.length > 0
+      : extras(data, f).payrollFor(ownScope(f)) !== null;
+
+/** The Workforce tab of a place's own government, if it has one. */
+const workforcePage = (f: PlaceFile): string | undefined => {
+  const tab = tabsFor(data, f, ownScope(f)).find((t) => t.key === "workforce");
+  return tab === undefined ? undefined : pages.get(tab.path);
+};
+
+/** The "Why there's no payroll file here" panel of a Workforce tab, as text. */
+const payrollWhy = (html: string): string => {
+  const at = html.indexOf('id="why-payroll"');
+  if (at < 0) return "";
+  return mainText(`<main>${html.slice(at, html.indexOf("</div>", at))}</main>`);
+};
 
 describe("Budget and Agencies & payees on every place", () => {
   it("are tabs of every state and city, in every scope, each a page", () => {
@@ -119,10 +141,52 @@ describe("Budget and Agencies & payees on every place", () => {
     expect(xml).toContain("/ak/budget/</loc>");
   });
 
+  it("Workforce says why there's no payroll file, and only where there is none", () => {
+    let reasons = 0;
+    let notYet = 0;
+    for (const f of places()) {
+      const html = workforcePage(f);
+      if (html === undefined) continue;
+      const where = `${f.place.slug} workforce`;
+      const panel = payrollWhy(html);
+      if (hasData(f, "payroll")) {
+        expect(html, where).not.toContain("no payroll file here");
+        continue;
+      }
+      // Census's view, then the reason or that the file hasn't been added.
+      expect(mainText(html), where).toContain("Annual Survey of Public Employment and Payroll");
+      expect(panel, where).toContain("Why there's no payroll file here");
+      const gap = data.gaps?.get(`${f.place.id} payroll`);
+      if (gap === undefined) {
+        expect(panel, where).toContain("own payroll file hasn't been added to this site yet");
+        notYet += 1;
+      } else {
+        expect(panel, where).toContain(gap.text);
+        for (const l of gap.links)
+          expect(html, where).toContain(`href="${l.url.replace(/&/g, "&amp;")}"`);
+        expect(panel, where).toMatch(/Checked [A-Z][a-z]+ \d{1,2}, \d{4}\./);
+        reasons += 1;
+      }
+      expect(panel, where).not.toMatch(INTERNAL_WORDS);
+    }
+    expect(reasons).toBeGreaterThan(70);
+    expect(notYet).toBeGreaterThan(0);
+    // Milwaukee, as request 29 asked.
+    const mke = payrollWhy(pages.get("wi/milwaukee/workforce") ?? "");
+    expect(mke).toContain("the portal doesn't allow automated collection");
+    expect(pages.get("wi/milwaukee/workforce")).toContain(
+      'href="https://data.milwaukee.gov/dataset/city-employee-salary-data"',
+    );
+  });
+
   it("keep the Sources tab's coverage list in step", () => {
     const tx = mainText(pages.get("tx/sources") ?? "");
     expect(tx).toContain("Texas doesn't publish its payments as a downloadable file");
     expect(tx).toContain("Why there's no checkbook here");
+    // The payroll line points to the Workforce tab's reason.
+    const ca = pages.get("ca/sources") ?? "";
+    expect(mainText(ca)).toContain("its pay website has rules for automated tools");
+    expect(ca).toContain('href="/ca/workforce/#why-payroll"');
   });
 });
 
@@ -165,7 +229,13 @@ describe("data/gaps.json", () => {
     ).not.toThrow();
   });
 
-  it("has a reason for every blocked checkbook and budget in the inventory without data", () => {
+  it("has the payroll entries pipeline/payroll/gaps.ts writes from the inventory", () => {
+    // payrollGaps() stops on a blocked place without a sentence, or a sentence without one.
+    const want = payrollGaps();
+    expect(gaps.gaps.filter((g) => g.dataset === "payroll")).toEqual(want);
+  });
+
+  it("has a reason for every blocked checkbook, budget and payroll file in the inventory without data", () => {
     const dir = join(ROOT, "data", "inventory");
     const missing: string[] = [];
     const blocked = new Set<string>();
@@ -178,6 +248,7 @@ describe("data/gaps.json", () => {
         ["checkbook", "checkbook"],
         ["budget_enacted", "budget"],
         ["budget_proposed", "budget"],
+        ["payroll", "payroll"],
       ] as const) {
         if (inv.items[item]?.blocked !== true) continue;
         blocked.add(`${id} ${dataset}`);

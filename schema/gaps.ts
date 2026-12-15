@@ -1,4 +1,4 @@
-// Shape of data/gaps.json: why a place has no checkbook or no budget on the site, in words for
+// Shape of data/gaps.json: why a place has no checkbook, budget or payroll file on the site, in words for
 // readers. The working notes behind each entry (the inventory's `blockedReason`, the checkbook
 // triage and the requests logs) are written for the people building the site; this file says the
 // same thing for the public, with the official page where anyone can look for themselves.
@@ -20,6 +20,7 @@ export const GAP_REASONS = [
   "not_published", // the government doesn't publish it (or publishes only totals)
   "incomplete", // published, but leaving out too much, or changing too much, to total honestly
   "pending_terms", // built, and waiting on a decision about the terms that come with the data
+  "terms_required", // reading it means first agreeing to terms (a disclaimer to accept, conditions binding by use)
 ] as const;
 export type GapReason = (typeof GAP_REASONS)[number];
 
@@ -33,6 +34,7 @@ export const GAP_REASON_LABELS: Record<GapReason, string> = {
   not_published: "Not published",
   incomplete: "Published, but too incomplete to add up",
   pending_terms: "Built, waiting on a decision about the data's terms",
+  terms_required: "Available only after agreeing to terms of use",
 };
 
 /**
