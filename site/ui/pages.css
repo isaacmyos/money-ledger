@@ -225,6 +225,12 @@
   gap: var(--space-12);
 }
 
+/* Compact, so the toggle and its prices chip share a line in a half-width card. */
+.dollars-head .toggle > button {
+  padding: 0 10px;
+  font-size: var(--text-13);
+}
+
 .dollars-view {
   display: grid;
   gap: var(--space-48);

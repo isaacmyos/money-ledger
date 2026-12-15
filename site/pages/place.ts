@@ -18,7 +18,7 @@ import {
 import { PROGRAMS, splitTop, type Part } from "../ui/categories.ts";
 import { categoryList } from "../ui/components/category-list.ts";
 import { hero } from "../ui/components/hero.ts";
-import { changeInline } from "../ui/components/kit.ts";
+import { card, changeInline, grid, stack } from "../ui/components/kit.ts";
 import { figure } from "../ui/figure.ts";
 import { drawer, drawerLink } from "../ui/components/drawer.ts";
 import { glossaryTerm } from "../ui/components/glossary.ts";
@@ -1223,10 +1223,7 @@ export function flowsSection(c: Context, flows: FlowsPlaceFile): string {
   });
   const programs = categoryList({
     title: "Grants by program",
-    description:
-      c.file.place.kind === "city"
-        ? `The largest federal grant programs for work in ${c.name}, to every recipient there, ${period}.`
-        : `The largest federal grant programs, ${period}.`,
+    quietTitle: true,
     parts: [
       ...flows.grants.byProgram.rows.map((r) => ({
         label: programName(r.name),
@@ -1333,15 +1330,31 @@ export function flowsSection(c: Context, flows: FlowsPlaceFile): string {
 <li>Place is where the work is done or the program runs, not where residents live.</li>
 <li>${passOn}</li>
 </ul>`;
-  return section({
-    id: "federal-money",
-    title: "Federal money",
-    intro: `Federal awards obligated for work in ${c.inName} in ${period}.`,
-    body: `<div class="cards">${cityCard ?? ""}${all}${cityCard === null ? grantCard : ""}</div>
-${caveats}
-${columns(`${programs}${programNotes}`, `<div class="block">${sideBySide}<p>${drawerLink({ target: "flows-detail", content: `All award types and notes${icon("chevron", "icon cat-chevron")}`, className: "cat-link" })}</p><p class="block-note">${icon("info", "icon")}<span><a href="/federal/states/">Federal grants per resident in every state</a></span></p></div>`)}
-${detail}`,
-  });
+  // The tab as the others: the totals and how to read them beside the programs; on a phone the
+  // totals come first.
+  return `<div id="federal-money">${grid(
+    2,
+    stack(
+      `<div class="cards">${cityCard ?? ""}${all}${cityCard === null ? grantCard : ""}</div>`,
+      card({
+        id: "reading-federal-money",
+        title: "Reading these figures",
+        cap: esc(`Federal awards obligated for work in ${c.inName} in ${period}.`),
+        body: `${caveats}${sideBySide}<p>${drawerLink({ target: "flows-detail", content: `All award types and notes${icon("chevron", "icon cat-chevron")}`, className: "cat-link" })}</p><p class="block-note">${icon("info", "icon")}<span><a href="/federal/states/">Federal grants per resident in every state</a></span></p>`,
+      }),
+    ),
+    card({
+      id: "grant-programs",
+      title: "Grants by program",
+      cap: esc(
+        c.file.place.kind === "city"
+          ? `The largest federal grant programs for work in ${c.name}, to every recipient there, ${period}.`
+          : `The largest federal grant programs, ${period}.`,
+      ),
+      body: `${programs}${programNotes}`,
+    }),
+  )}
+${detail}</div>`;
 }
 
 export function responsibilities(c: Context): string {

@@ -883,7 +883,7 @@ function renderFederalMoney(c: Context): string {
     "federal-money",
     "Federal money",
     `Federal grants, contracts and other awards for work in ${c.inName}, by program and type, from USAspending.`,
-    `${head}${stack(flowsSection(c, flows))}`,
+    `${head}${flowsSection(c, flows)}`,
   );
 }
 

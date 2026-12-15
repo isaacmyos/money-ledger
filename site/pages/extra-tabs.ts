@@ -1217,28 +1217,30 @@ export function workforceTab(c: Context): string {
           `<ul>${r.notes.map((n) => `<li>${noteHtml(n)}</li>`).join("")}</ul>`,
           `Notes on ${r.payPeriod}`,
         );
+  const totals = card({
+    id: "workforce-totals",
+    title: r.payPeriod,
+    body: `${stats}${schedule}`,
+    foot: chips(
+      sourceChip(
+        data,
+        r.receipts.totals.sourceId,
+        `Employees and payroll, ${r.payPeriod}`,
+        r.receipts.totals.items,
+        r.receipts.totals.note,
+        "employees",
+      ),
+    ),
+  });
   return `${pageHead({
     above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>Pay period ${esc(r.payPeriod)}</span></p>`,
     title: "Workforce",
     sub: `Employees of ${esc(c.who)} and their pay for one month, ${esc(r.payPeriod)}, from Census's Annual Survey of Public Employment and Payroll. Payroll is March's, not a year's, and isn't multiplied out.`,
   })}${stack(
-    card({
-      id: "workforce-totals",
-      title: r.payPeriod,
-      body: `${stats}${schedule}`,
-      foot: chips(
-        sourceChip(
-          data,
-          r.receipts.totals.sourceId,
-          `Employees and payroll, ${r.payPeriod}`,
-          r.receipts.totals.items,
-          r.receipts.totals.note,
-          "employees",
-        ),
-      ),
-    }),
+    // The month's totals beside how they have changed, as the other tabs pair a figure with
+    // its trend; the full breakdown follows.
+    trend === "" ? totals : grid(2, totals, trend),
     byFunction,
-    trend,
     notes,
   )}`;
 }

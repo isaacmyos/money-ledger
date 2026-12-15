@@ -80,7 +80,7 @@ export function deflator(data: SiteData, fy: FiscalYearShape, baseYear: number):
       const skipped = new Set(years.flatMap((y) => fiscalYearIndex(cpi, y, fy)?.skipped ?? []));
       if (skipped.size === 0) return null;
       const which = [...skipped].sort().map(monthWords).join(" and ");
-      return `BLS published no price index for ${which}; the prices source says how that year is adjusted.`;
+      return `BLS published no price index for ${which}; the prices source explains.`;
     },
     gapNote: (years) => {
       const skipped = new Set(years.flatMap((y) => fiscalYearIndex(cpi, y, fy)?.skipped ?? []));

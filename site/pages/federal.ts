@@ -6,6 +6,7 @@ import type { Part } from "../ui/categories.ts";
 import { hero } from "../ui/components/hero.ts";
 import {
   card,
+  card as kcard,
   changeInline,
   foldedNote,
   grid,
@@ -19,12 +20,10 @@ import { tabBar } from "../ui/components/tabs.ts";
 import { figure } from "../ui/figure.ts";
 import { categoryList } from "../ui/components/category-list.ts";
 import { page } from "../ui/components/frame.ts";
-import { columns, section } from "../ui/components/layout.ts";
 import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";
 import { rankList, type RankRow } from "../ui/components/rank-list.ts";
 import { sortTable } from "../ui/components/sort-table.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
-import { statCard } from "../ui/components/stat-card.ts";
 import { perHundredBar } from "../ui/components/per-hundred.ts";
 import {
   date,
@@ -339,7 +338,7 @@ function trends(
     valueLabel: "Surplus or deficit",
   });
   return {
-    span: `Federal fiscal ${first} to ${last}. Charts are adjusted for inflation, with each year's actual dollars one tap away.`,
+    span: `Federal fiscal ${first} to ${last}, after inflation unless you choose actual dollars.`,
     receipts: chart("trend-receipts", "Receipts", "Receipts", (r) => r.revenue.total),
     outlays: chart("trend-outlays", "Net outlays", "Net outlays", (r) => r.spending.total),
     balance,
@@ -358,42 +357,38 @@ function yearToDate(data: SiteData): string {
   const [t1] = ytd.sourceIds ?? [];
   const t9 = ytd.sourceIds?.[1];
   const through = `${fy(now.fiscalYear)} through ${ytd.dataThroughLabel}`;
-  const card = (title: string, n: number, before: number | undefined, items: string[]) =>
-    statCard({
-      title,
-      figures: [
-        {
-          label: `${span}`,
-          display: valueDisplay(Math.abs(n)),
-          comparison:
-            before === undefined || Math.sign(before) !== Math.sign(n)
-              ? null
-              : realChangeOverMonths(
-                  data,
-                  now.months.map((m) => ({
-                    now: calendarMonth(now.fiscalYear, m.month),
-                    before: calendarMonth(now.fiscalYear - 1, m.month),
-                  })),
-                  Math.abs(n),
-                  Math.abs(before),
-                  vs,
-                ),
-          exactLabel: `${title}, ${through}`,
-        },
-      ],
-      receipt:
-        t1 === undefined
-          ? undefined
-          : sourceChip(
-              data,
-              t1,
-              `${title}, ${through}`,
-              items,
-              "Fiscal year to date, from the month-by-month rows of Table 1.",
-            ),
-    });
+  // The year's three figures as the KPI row every tab opens with; the months and the baseline
+  // are said once, under the card's title, not on each figure.
+  const tile = (title: string, n: number, before: number | undefined, items: string[]): Kpi => ({
+    display: valueDisplay(Math.abs(n)),
+    label: title,
+    exactLabel: `${title}, ${through}`,
+    change:
+      before === undefined || Math.sign(before) !== Math.sign(n)
+        ? null
+        : realChangeOverMonths(
+            data,
+            now.months.map((m) => ({
+              now: calendarMonth(now.fiscalYear, m.month),
+              before: calendarMonth(now.fiscalYear - 1, m.month),
+            })),
+            Math.abs(n),
+            Math.abs(before),
+            vs,
+          ),
+    receipt:
+      t1 === undefined
+        ? undefined
+        : sourceRows(
+            data,
+            t1,
+            items,
+            "Fiscal year to date, from the month-by-month rows of Table 1.",
+          ),
+  });
   const outlays = categoryList({
     title: "Spending so far, by function",
+    quietTitle: true,
     parts: now.outlaysByFunction
       .filter((c) => c.amount >= 0)
       .map((c) => ({
@@ -411,14 +406,49 @@ function yearToDate(data: SiteData): string {
     .slice(1)
     .map((n) => `<li>${esc(readerWords(n))}</li>`)
     .join("");
-  return section({
-    id: "this-year",
+  // The tab as the others: the year's three figures, then the breakdown beside its notes.
+  return `${pageHead({
+    above: dataStamp({
+      through: ytd.dataThroughLabel,
+      updated: data.updated,
+      href: "/corrections/",
+    }),
     title: `${fy(now.fiscalYear).replace(/^f/, "F")} so far`,
-    intro: `The first ${ytd.monthsReported === 1 ? "month" : `${ytd.monthsReported} months`} of the federal fiscal year, from the latest Monthly Treasury Statement.`,
-    body: `${dataStamp({ through: ytd.dataThroughLabel, updated: data.updated, href: "/corrections/" })}
-<div class="cards">${card("Receipts", now.total.receipts, last?.total.receipts, ["Total receipts"])}${card("Net outlays", now.total.outlays, last?.total.outlays, ["Total outlays"])}${card(now.total.balance < 0 ? "Deficit" : "Surplus", now.total.balance, last?.total.balance, ["Deficit/surplus"])}</div>
-${columns(outlays, `<div class="block"><h3 class="block-title">About these figures</h3><ul class="notes">${notes}</ul></div>`)}`,
-  });
+    sub: `The first ${ytd.monthsReported === 1 ? "month" : `${ytd.monthsReported} months`} of the federal fiscal year, from Treasury's monthly statement.`,
+  })}${grid(
+    2,
+    stack(
+      kcard({
+        id: "ytd-totals",
+        title: "The totals",
+        cap: `${esc(span ?? "")}${vs === "" ? "" : `, with the change from ${esc(vs)}, after inflation`}.`,
+        body: kpis(`${fy(now.fiscalYear)} so far`, [
+          tile("Receipts", now.total.receipts, last?.total.receipts, ["Total receipts"]),
+          {
+            ...tile("Net outlays", now.total.outlays, last?.total.outlays, ["Total outlays"]),
+            accent: true,
+          },
+          tile(
+            now.total.balance < 0 ? "Deficit" : "Surplus",
+            now.total.balance,
+            last?.total.balance,
+            ["Deficit/surplus"],
+          ),
+        ]),
+      }),
+      kcard({
+        id: "ytd-about",
+        title: "About these figures",
+        body: `<ul class="notes">${notes}</ul>`,
+      }),
+    ),
+    kcard({
+      id: "ytd-functions",
+      title: "Spending so far, by function",
+      cap: `Net outlays, ${esc(span ?? "")}.`,
+      body: outlays,
+    }),
+  )}`;
 }
 
 function toStates(data: SiteData): string {
@@ -647,16 +677,27 @@ export function renderFederalPages(data: SiteData): { path: string; html: string
             body: tr.outlays,
           }),
     )}`,
-    debt: `${pageHead({ title: "Deficit and debt", sub: "Each year's receipts minus net outlays, and the debt held by the public at the end of September." })}${stack(
+    // Each year's gap beside the debt it adds to: two columns on wide screens, as the other tabs.
+    debt: `${pageHead({ title: "Deficit and debt" })}${
       tr === null
         ? ""
-        : card({ id: "balance", title: "Surplus or deficit", cap: esc(tr.span), body: tr.balance }),
-      tr === null ? "" : card({ id: "debt", title: "Debt held by the public", body: tr.debt }),
-    )}`,
-    "this-year":
-      ytd === ""
-        ? ""
-        : `${pageHead({ title: "This year so far", sub: "Treasury's monthly figures for the fiscal year under way." })}${stack(ytd)}`,
+        : grid(
+            2,
+            card({
+              id: "balance",
+              title: "Surplus or deficit",
+              cap: esc(tr.span),
+              body: tr.balance,
+            }),
+            card({
+              id: "debt",
+              title: "Debt held by the public",
+              cap: esc(tr.span),
+              body: tr.debt,
+            }),
+          )
+    }`,
+    "this-year": ytd,
     states: states === "" ? "" : `${pageHead({ title: "Money to states" })}${states}`,
     sources: `${pageHead({ title: "Sources", sub: "Treasury's Monthly Treasury Statement, Census population and USAspending, and every note on the figures." })}${stack(
       card({
