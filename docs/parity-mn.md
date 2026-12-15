@@ -1,0 +1,694 @@
+# Minnesota parity audit: Minnesota Money Ledger and Every Tax Dollar
+
+Written December 15, 2026, for the lead. It compares the owner's original site, Minnesota Money Ledger, with Every Tax Dollar's Minnesota pages, and plans how the national site reaches the owner's bar everywhere.
+
+The owner asked for three things:
+
+- "I want us to have the level of detail on the MN site we made on the other states and cities."
+- "Same data plus more if we can."
+- "Same UI/UX."
+
+## What was read
+
+- **Minnesota Money Ledger** (`/home/claude/minnesota-money-ledger`, commit `fa3bd5a`): everything in `public/index.html`.
+  - The page script: views, search, Ask tools and router.
+  - The inline data blob, `const D=…` on line 352 (about 570 KB, data pulled December 2, 2026), including its `SRC` source keys.
+  - The lazy files `payees-all.json`, `agency-payees-2026.json` and `review.json`.
+  - `api/` (ask, feedback), `lib/tools.js`, `scripts/review/*.py`, `scripts/privacy/` and `ops/`.
+  - The site has no data-build scripts in the repo: its numbers were pulled and parsed by hand or in sessions. The repo keeps only the Closer look pipeline (`scripts/review/`) and the privacy aggregation.
+- **Every Tax Dollar** (`/home/claude/money-ledger`, commit `70a2168`):
+  - `dist/` as built at 03:41 UTC today, after that commit, from a tree with other agents' uncommitted `site/` changes. It wasn't rebuilt, to save disk.
+  - Pages read: `dist/mn/**`, `dist/mn/minneapolis/**`, and `al`, `ca` and `ct` for contrast.
+  - The tab list of every state, plus `/compare/`, `/places/`, `/federal/`, `/transparency/`, `/audit-findings/` and `/data/`.
+  - `docs/` (PROJECT, ARCHITECTURE, the checkbook, budget, payroll and workforce methods, and the queue and triage files), `schema/`, `data/inventory/*.json` (115 files), `data/checkbooks/27.json`, `data/gaps.json` and `site/ask/`.
+- **Network:** one check of the live Minnesota site (robots.txt, then three ranged GETs with the honest User-Agent). It found that `legacy-projects.json` returns 404 (see Appendix A).
+
+### Legend
+
+- **Effort:**
+  - **S** is under a day of agent work: one change, one review.
+  - **M** is two to five days, including tests and review.
+  - **L** is one to three weeks, or rolling work place by place.
+- **Coverage on Every Tax Dollar** counts 116 places: the federal government, 50 states plus DC, and 64 cities.
+  - "All" means all 116 (or all 51 states, or all 64 cities).
+  - "Checkbook places" means the 41 places with `data/checkbooks/<id>.json`: 21 states and 20 cities.
+  - "Budget places" means the 100 places with `data/budgets/<id>/`: 49 states and 51 cities.
+  - "Payroll file" means `data/payroll/`, which has Minnesota only. The payroll triage found 29 places buildable and 12 partial.
+
+## Summary
+
+Every Tax Dollar at Minnesota already matches or beats the original on these:
+
+- the overview's shape (hero with three views, household calculator, "of every $100");
+- "what they bought" categories;
+- the workforce drill-down (the payroll pilot is Minnesota);
+- the budget (proposed versus adopted, timeline);
+- federal grants by program;
+- single-audit findings, in more detail;
+- receipts, inflation and per-person defaults, cross-state comparison, and transparency.
+
+Its depth stops where the original's best material starts:
+
+- the payee ledger: every payee, every year, by agency;
+- per-agency pages that join payments, budget, staff and audits;
+- Grants;
+- Finances: the General Fund outlook, reserve, balance sheet, bonding bill, contracts, purchase orders, tax breaks and subsidies;
+- the Legislative Auditor's reports;
+- Closer look;
+- Local: 858 cities, 86 counties, 328 school districts and the townships;
+- search across all of them.
+
+Two kinds of gap need different fixes:
+
+- **The ledger depth is a schema limit.** The checkbook framework stores only the top 100 payees a year and no agency × payee, even though the raw downloads behind them are cached in `data/raw/checkbooks/` (13 GB, 44 folders).
+- **Local, Grants, fiscal condition and audit reports need new shared frameworks.** National sources exist for each: Census unit files and school finances (F-33), USAspending subawards, ACFRs, and FAC pass-through records.
+
+---
+
+## 1–2. Every Minnesota site feature, with its Every Tax Dollar equivalent
+
+The Minnesota site is one page with hash routes. Its navigation is: Overview, Agencies, Payees, Finances, Grants, Audits, Closer look, Workforce, Local, Federal and Sources. The header also has search, share, the theme switch and the Ask button.
+
+Its source keys (`SRC` in `public/index.html`, used by `src(...)` under every card):
+
+| Key | Source | Years used |
+| --- | --- | --- |
+| `pay` | Open Checkbook State Payments (MMB) | FY2012–FY2027 to date |
+| `bud` | Open Checkbook State Budgets (MMB) | FY2026–27 |
+| `po` | Open Checkbook Purchase Orders | FY2012–2027 |
+| `payroll` | MMB payroll files | FY2011–2026 |
+| `fcst` | MMB General Fund balance analysis, end of 2026 session | FY2026–29 |
+| `reserve` | MMB Budget Reserve Report 2026 | 2026 |
+| `debt` | MMB Debt Capacity Forecast | November 2025 |
+| `acfr` | MMB ACFR | FY2025, history FY2016–2025 |
+| `cap` | 2026 enacted capital budget listing | 2026 session |
+| `pens` | GASB 67 reports via LCPR | June 30, 2025 |
+| `cons` | Administration's professional/technical contracts report | FY2026 |
+| `te` | Revenue's tax expenditure list | FY2026–29 |
+| `tax` | Revenue's Tax Handbook collections | FY2025 |
+| `deed` | DEED business assistance report | 1999–2024 |
+| `legacy` | LCC Legacy Amendment projects CSV | FY2010–2026 |
+| `ola` / `olar` | Office of the Legislative Auditor | 2021–2026 |
+| `cities` | State Auditor city finances | 2023, with 2019 and 2022 |
+| `counties` | State Auditor county finances | 2021 |
+| `towns` | State Auditor town finances | 2023 |
+| `schools` | Census School System Finances | FY2024 |
+| `fed` | USAspending Minnesota profile | FFY2019–2026 |
+| `pop` | Census population estimates | |
+| `cpi` | BLS CPI-U, fiscal-year average | |
+
+Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State business records, ProPublica (IRS Form 990) and Open Checkbook payments for FY2019–2026.
+
+### 1. Overview (`#/`)
+
+**Minnesota site**
+
+- **Data:**
+  - **Hero:** state payments in FY2026 ($69.6B), with a trend for FY2012–2026 in three views: dollars, after inflation and per person.
+  - **KPIs:**
+    - spending per Minnesotan;
+    - state employees, with the change from last year;
+    - the share paid with federal money;
+    - the FY2027 budget and the share spent so far.
+  - **Where it goes:** 12 payment categories per person for FY2026, each with its change from FY2025, and a household-size calculator.
+  - **Where it comes from:** FY2025 tax collections by tax (10 taxes).
+  - **Budget versus spent:** FY2026 and FY2027 to date, and the 7 largest FY2027 budgets with the share spent.
+  - **By area of government:** the site's own grouping of the 122 agencies.
+  - **Finances KPIs:** General Fund balance, reserve, debt and contracts.
+  - **Three teaser cards:** Legacy grants, Legislative Auditor reports and the balance sheet.
+  - **Workforce card:** tenure and salary histograms and the work schedule.
+  - **Top 10 payees,** with "the 10 largest got X%".
+  - **Ask teaser** with 6 sample questions, and "what the data can't show".
+- **Interactions:** the three-way view toggle with animated draw-in and hover tooltips, the household calculator, and links into every section.
+- **Sources:** `pay`, `pop`, `cpi`, `tax`, `bud`, `payroll`, `fcst`, `reserve`, `debt`, `cons`, `legacy`, `olar`, `acfr`.
+
+**Every Tax Dollar** (`/mn/` and `/mn/state-and-local/`)
+
+- **What matches:**
+  - the hero with the same three views (FY2012–2024);
+  - the household calculator over "of every $100" spending categories;
+  - revenue by source;
+  - KPI cards for spending per resident, revenue, debt and federal awards;
+  - cards into each tab, including "Agencies & payees: $69.6B paid in FY2026";
+  - "what these numbers can't show".
+- **What's ahead:** a state-and-local view, comparisons with neighboring states, receipts on every number, and no-JavaScript pages.
+- **Shallower:**
+  - The headline is Census general spending for FY2024, two years older than the original's FY2026 payments.
+  - There's no budget-versus-spent, no area-of-government grouping, no workforce histogram card and no finances card.
+  - There's no top-payee card (the top-10 share is only a KPI on the Agencies tab).
+- **Coverage:** all places.
+
+### 2. Agencies (`#/agencies`, `#/agencies/<area>`)
+
+**Minnesota site**
+
+- **Data:**
+  - 122 agencies, boards and accounts, with payments for FY2012–2026 and FY2027 to date;
+  - the FY2026–27 budget and spent amounts by agency;
+  - area-of-government labels.
+- **Interactions:**
+  - A base-year toggle (2012, 2019 or 2025) against FY2026, with the change in dollars and after inflation.
+  - A sparkline and the FY2027 budget column.
+  - A filter, a sortable table and "show more".
+  - Area sub-pages; each row opens the agency's page.
+- **Sources:** `pay`, `bud`, `cpi`, `payroll`.
+
+**Every Tax Dollar** (`/mn/agencies/`, "Every agency")
+
+- **What matches:** 118 agencies for FY2026 with FY2025 beside them, the change, the change after inflation, a sparkline, sorting, and readable names with "recorded as …".
+- **What's missing:**
+  - FY2012–2014 (the file starts at FY2015) and FY2027 to date;
+  - the base-year choice;
+  - the budget column;
+  - areas;
+  - rows that open anything.
+- **Coverage:** checkbook places (41). The rest get a "why there's no checkbook here" page (`data/gaps.json`).
+
+### 3. Agency page (`#/agency/<name>`)
+
+**Minnesota site**
+
+- **Data:**
+  - **Payments trend** FY2012–2026 in dollars or after inflation, with the agency's rank and share of all payments.
+  - **Budget:** the share of the FY2026 budget spent, the FY2027 budget and its change, and FY2027 spent so far.
+  - **The FY2026 budget by program** (63 agencies have programs), budget against spent.
+  - **Legislative Auditor reports** that cover the agency.
+  - **Workforce:** employees, wages and job-title count; tenure and salary histograms and schedule; the 8 most common jobs; and a by-year table of employees, wages, overtime and median salary for FY2020–2026.
+  - **"Who <agency> paid in FY2026":** every payee (75,478 agency-payee pairs in all), the top 10 as bars, a filterable table and each payee's share.
+  - "Check it yourself" links.
+- **Interactions:** the view toggle, a lazy-loaded payee table with search, and links into the job pages.
+- **Sources:** `pay`, `bud`, `cpi`, `olar`, `payroll`; `agency-payees-2026.json` (2 MB).
+
+**Every Tax Dollar**
+
+- **There's no equivalent.** The pieces exist on separate tabs and aren't joined:
+  - the checkbook's agency rows;
+  - `/mn/budget/` agency rows, proposed against adopted;
+  - `/mn/workforce/agency/<slug>/`: 100 agencies with divisions, jobs, histograms and by-year figures. This matches the original's workforce card and is deeper, with divisions.
+- **What's missing:**
+  - the agency's own payees;
+  - budget execution and programs;
+  - its audits;
+  - a single page.
+- **Coverage:** none anywhere. It could be built for checkbook places (41) and enriched where budgets (100) and payroll files (MN now) exist.
+
+### 4. Payees (`#/recipients`, `#/recipients/<name>`, `#/recipients/q:<query>`)
+
+**Minnesota site**
+
+- **Data:**
+  - **FY2026 concentration:** the top 10 and top 100 shares, how many payees got $100M or more, and how many got under $10K.
+  - **By type of recipient:** the site's labels for payees over $20M.
+  - **The 256 payees** that got $20M or more in any year since FY2019: type, FY2026 amount, change, sparkline for 2019–26 and 8-year total.
+  - **"Search every payee":** 54,716 payees paid $5,000 or more in a year from FY2019–2026, with yearly amounts (`payees-all.json`, 2.9 MB). Individuals are aggregated into one row.
+  - A note explaining bulk, masked and pension lines.
+- **Interactions:**
+  - type filter and search;
+  - a row expands to the state's spelling, a trend chart and a checkbook link;
+  - deep links from search (`q:`) and from Closer look ("State payments to …").
+- **Sources:** `pay`.
+
+**Every Tax Dollar** (`/mn/agencies/`, "Who was paid" and "Names not shown")
+
+- **What matches:** the top 100 organizations for FY2026 with kind, change since FY2025 and a trend; the top-10 share; the individuals and not-itemized totals; the redaction log; and privacy enforced in the schema.
+- **What's missing:**
+  - every payee beyond the top 100;
+  - search;
+  - 8-year totals;
+  - payee pages or drill-down;
+  - agency × payee;
+  - payee × category;
+  - concentration beyond the top 10;
+  - a year choice (the pages show the latest year only, though the file holds the top 100 for each year from FY2019).
+- **Coverage:** checkbook places (41).
+- **Why it's limited:** `schema/checkbook.ts` caps payees at the top 100 for each year. That's the main structural cause of the gap.
+
+### 5. Finances (`#/finances/<f-gf|f-res|f-bs|f-cap|f-pen|f-con|f-po|f-te|f-sub>`)
+
+**Minnesota site:** nine sections with a jump bar, all copied by hand from PDFs.
+
+- **`f-gf`, the outlook:**
+  - The General Fund for 2026–27: resources, spending, reserves and the projected balance.
+  - How the projection moved.
+  - Planning estimates for 2028–29: revenue, spending with inflation, reserves (including a new hospital reserve) and the balance with and without inflation.
+  - General Fund spending by area, with 2028–29.
+  - General Fund taxes for 2026–27.
+- **`f-res`, the reserve and debt:**
+  - The rainy-day reserve against MMB's recommended target, plus the cash-flow account.
+  - General obligation and other tax-supported debt, against three capacity limits.
+- **`f-bs`, the balance sheet (ACFR FY2025):** assets, liabilities, net position and its change; net position FY2016–2025; liabilities by kind; and debt per Minnesotan FY2016–2025.
+- **`f-cap`, the 2026 bonding bill:** 244 projects, $1.32B gross, by agency, the largest projects, and a filterable table of every project.
+- **`f-pen`, pensions:** 9 plans from their GASB 67 reports: owed, assets, shortfall and funded percentage, with a total.
+- **`f-con`, professional and technical contracts in FY2026:** 4,574 documents, $805M, by agency and by type of work; the largest approvals (40) and the top vendors (60), both in tables.
+- **`f-po`, purchase orders:** committed amounts FY2012–2026 and FY2026 by agency, committed against paid.
+- **`f-te`, tax breaks:** 333 provisions by tax, the largest, and a table of every provision (FY2026, FY2027, year enacted).
+- **`f-sub`, business subsidies:** DEED totals of agreements that met their goals, are still active or were terminated, with 2023–24 counts.
+
+**Every Tax Dollar**
+
+- **Partial equivalents:**
+  - `/mn/debt/`: Census debt FY2012–2024 with per-resident and after-inflation figures, and the Census pension survey (7 of 10 state-run systems: assets, funded percentage, members, money in and out, a per-system table).
+  - `/mn/budget/`: the proposed and adopted totals and General Fund totals, the timeline, agencies and revenue categories, every budget FY2022–2027, and the Census cross-check.
+- **What's ahead:** the budget's proposed-against-adopted comparison and timeline, and pensions for all places on one basis.
+- **What's missing:**
+  - the General Fund balance and forecast;
+  - the reserve against its target;
+  - debt-capacity limits;
+  - the ACFR balance sheet and net position;
+  - the bonding bill;
+  - pensions on the GASB 67 accounting basis (Census figures differ);
+  - contracts;
+  - purchase orders;
+  - tax breaks;
+  - business subsidies.
+- **Coverage:** Census debt and pensions for all places; budgets for 100 places; everything else nowhere.
+
+### 6. Grants (`#/grants`, `#/grants/q:<query>`)
+
+**Minnesota site** (Legacy Amendment grants only)
+
+- **Data:**
+  - $6.31B across 44,509 projects for FY2010–2026, with the FY2025 total;
+  - a by-year trend;
+  - by fund, by administering agency and by recipient type (individual artists are counted but not named);
+  - the largest recipients (60, with obvious spelling variants merged);
+  - by county, with per-resident figures for single-county projects (87 rows), and the statewide total;
+  - "search every project".
+- **Interactions:** sortable and filterable tables, deep links from search and Ask, and project links to legacy.mn.gov.
+- **Sources:** `legacy`, `counties`.
+- **Bug:** "search every project" loads `legacy-projects.json`, which isn't in the repo and returns 404 on the live site, so the table and Ask's `search_legacy_projects` fall back to an error (Appendix A).
+- **Stated gap:** no statewide list of non-Legacy grants exists. Grant payments appear only inside payments by payee.
+
+**Every Tax Dollar:** none.
+
+- The nearest things are the checkbook's "Grants to organizations" category total ($1.9B in FY2026, `/mn/agencies/`) and federal-to-state grants by program (`/mn/federal-money/`), which is a different flow.
+- **Coverage:** none.
+
+### 7. Audits (`#/audits`, `#/audits/<query>`)
+
+**Minnesota site**
+
+- **Data:**
+  - 95 Legislative Auditor reports from 2021–2026: financial audits, program evaluations, special reviews, special examinations, IT audits and required audits;
+  - finding counts from each report's summary;
+  - by year with the kinds of reports;
+  - the agencies reviewed most often, linked to their agency pages.
+- **Interactions:** a filterable table with a type filter, links to the reports, and the audit list on each agency page.
+- **Sources:** `olar`.
+
+**Every Tax Dollar** (`/mn/audit-findings/`, `/audit-findings/`)
+
+- **What's ahead:** every finding in the state government's single audits for FY2025 and FY2024 from the FAC, grouped by federal program, with type, repeat, questioned costs, the auditor's text and links, and filters (material weaknesses, repeats, questioned costs). There's also a national page across all states and cities.
+- **What's missing:**
+  - the Legislative Auditor's own reports (evaluations, special reviews, state-law compliance);
+  - per-agency audit lists;
+  - audit years before FY2024.
+- **Coverage:** FAC for all 116 places; state-auditor reports nowhere.
+
+### 8. Closer look (`#/review/<rv-off|rv-pat|rv-how|rv-log>`)
+
+**Minnesota site** (`review.json`, built by `scripts/review/*.py`)
+
+- **Official findings:** 1,950 in all.
+  - 292 are Legislative Auditor findings from 2021–2026.
+  - 1,658 are federal single-audit findings from 2019–2026 for state agencies and for counties, cities, school districts, nonprofits, tribes and colleges that receive state or state-passed money.
+  - Each has its type, a repeat flag, questioned costs, the program, the pass-through agency, the auditor's text, a source link and a link to the state's payments to that entity.
+- **Patterns:**
+  - 2 named flags, each with two or more independent signals, payments for 2019–2026, innocent explanations, and court or Attorney General records.
+  - 10 unnamed aggregate patterns: repeat findings, a tenfold growth screen, child nutrition sponsors, new Human Services payees, autism/ABA names, home care agencies, one-year spikes, a 990 revenue cross-check, agency growth and overtime concentration.
+- **Also:** a method page with 8 parts, a review log, and a feedback form for errors and named organizations' responses.
+- **Interactions:**
+  - a source selector (all, OLA, FAC, questioned costs, repeats);
+  - an entity-kind filter;
+  - expandable rows;
+  - flag charts.
+- **Sources:** OLA, FAC bulk, the Secretary of State (40 lookups), ProPublica 990 and payments FY2019–2026.
+
+**Every Tax Dollar:** none.
+
+- The FAC pipeline covers only the place's own government, not the subrecipients of its pass-through money.
+- **Coverage:** none.
+
+### 9. Workforce (`#/workforce`, `#/workforce/n/<node>`, `#/workforce/job/<title>`)
+
+**Minnesota site** (MMB payroll FY2020–2026, history FY2011–2019)
+
+- **Data:**
+  - **A drill-down tree:** state → area of government → agency → job title. Every node has employees on June 30, wages, the job-title count, tenure and salary histograms, and the full-time, part-time and intermittent mix with the temporary share.
+  - **KPIs:** wages, overtime, people paid $150K or more, and real wage change since 2020.
+  - **Since 2012:** employees, wages and wages after inflation.
+  - **Rankings:** most overtime by title; every title with 25 or more people (count, median rate, median wages, overtime); the highest-paid titles.
+  - **By work-location county,** and **the largest bargaining units.**
+- **Interactions:** the tree drill-down with a breadcrumb trail, a segmented trend, filterable tables, and histogram tooltips.
+- **Sources:** `payroll`, `cpi`.
+
+**Every Tax Dollar** (`/mn/workforce/`, `/mn/workforce/agency/<slug>/` for 100 agencies, `/mn/workforce/job/<slug>/`, `/mn/workforce/jobs/`)
+
+- **What matches:** headcount, median salary, wages and overtime share; histograms and schedule; agencies with divisions (deeper); job titles and job pages; the highest paid; overtime by agency and by title; by year FY2016–2026.
+- **What's ahead:**
+  - the comparison with Census;
+  - the ranking against other states on Census's measure;
+  - "what the files can't show";
+  - "how these figures were checked";
+  - static pages.
+- **What's missing:**
+  - the county and bargaining-unit breakdowns;
+  - the area-of-government tier;
+  - FY2011–2015;
+  - the people-paid-$150K-or-more and real-wage-change KPIs. The state node shows "paid $150,000 or more", but not the KPI row.
+- **Coverage:** the payroll-file layer is Minnesota only (29 buildable, 12 partial per `docs/agents/payroll-triage.md`). The Census survey (ASPEP) layer covers all places.
+
+### 10. Local (`#/local/<cities|counties|schools|towns>/<name>`)
+
+**Minnesota site**
+
+- **Cities (858, State Auditor 2023):**
+  - population, spending, per resident, change since 2019, property tax per resident, employees;
+  - a size-band filter;
+  - a detail row with spending by 6 functions per resident against the median of similar-size cities, plus state aid (LGA) and bonds per resident.
+- **Counties (86, 2021):** spending, per resident, human-services share and property tax per resident, with a breakdown by function.
+- **School districts (328, Census F-33 FY2024):** enrollment, spending, per student, state share and debt, with revenue by source, salaries and benefits.
+- **Townships:** totals for 1,659 townships.
+- **Interactions:** a segmented tab bar, search, a size filter, expandable peer comparisons, and deep links from search.
+- **Sources:** `cities`, `counties`, `towns`, `schools`.
+
+**Every Tax Dollar**
+
+- `/mn/cities/` lists one city, Minneapolis. Its page (`/mn/minneapolis/`) is a full city profile: Census, budget, Census workforce, debt, federal money and audits.
+- `/mn/state-and-local/` gives the statewide state-plus-local totals.
+- **What's missing:** 857 cities, every county, every school district, townships and the peer medians.
+- **Coverage:** nationally, 64 cities (500,000 people or more, plus each state's largest). No counties, school districts or towns.
+
+### 11. Federal (`#/federal`)
+
+**Minnesota site**
+
+- **Data:**
+  - FY2026 payments from federal funds against the General Fund, with the change from last year;
+  - payments by fund (the 14 largest), FY2026 against FY2025;
+  - federal grants to Minnesota for FFY2019–2026 (USAspending), as a trend;
+  - a note on direct payments.
+- **Sources:** `pay`, `fed`.
+
+**Every Tax Dollar** (`/mn/federal-money/`, `/federal/states/`)
+
+- **What's ahead:**
+  - awards and grants per resident;
+  - the share of grants to the state government;
+  - grants by program (the top 15 plus the rest);
+  - award types;
+  - the caveats;
+  - the Census federal-aid comparison;
+  - a cross-state ranking.
+- **What's missing:**
+  - a multi-year trend (FFY2025 only);
+  - payments by fund and the federal-fund share of what the state actually paid, which comes from the checkbook's fund dimension.
+- **Coverage:** USAspending for all places. A fund dimension would come only from checkbooks that carry fund codes.
+
+### 12. Sources (`#/about`)
+
+**Minnesota site**
+
+- 23 "included" and "gap" entries;
+- "what would make the state's own site better" (5 fixes);
+- the sources table with years;
+- methods;
+- a download of the whole dataset;
+- a corrections log.
+
+**Every Tax Dollar** (`/mn/sources/`, `/methods/`, `/corrections/`, `/data/`, `/glossary/`, `/mn/transparency/`)
+
+- **What's ahead:** receipts on every figure, per-year notes, the methods page, a glossary, the corrections page, data downloads, and transparency evidence for 16 criteria.
+- **What's shallower:** there's no per-place "what's covered and what's missing" across every dataset. `data/gaps.json` explains only missing checkbooks and budgets.
+- **Coverage:** all places.
+
+### 13. Search (header)
+
+**Minnesota site:** type-ahead over:
+
+- agencies;
+- the 256 payees;
+- 858 cities, 86 counties and 328 districts;
+- contract vendors;
+- the 95 reports;
+- the Legacy recipients;
+- the 244 bonding projects;
+- 381 job titles;
+- and "search every payee for X", which opens the full payee file.
+
+**Every Tax Dollar:** search over 125 entries: places only (`dist/data/search.json`).
+
+- **What's missing:** agencies, payees, job titles, programs and local governments.
+- **Coverage:** all places, places only.
+
+### 14. Ask the ledger (button and drawer)
+
+**Minnesota site**
+
+- **How it runs:** on the server (`api/ask.js`, Claude Haiku 5.5).
+- **Safeguards:** Turnstile, per-IP and site-wide limits, $2 a day and $20 a month caps, a 24-hour cache, and a kill switch.
+- **Tools:**
+  - `get_overview`;
+  - `search_data` (agencies, payees, cities, counties, districts, jobs, reports, Legacy, bonding);
+  - `rank_data` (15 datasets);
+  - `search_all_payees`, `search_legacy_projects` and `agency_payees`;
+  - `show_chart`.
+- **Extras:** page-aware suggestions and links back to pages.
+
+**Every Tax Dollar** (`site/ask/`, `api/ask.js`)
+
+- **Status:** built with the same safeguards, minus Turnstile. It's hidden unless the build has `ANTHROPIC_API_KEY`, so `dist/` shows no Ask button.
+- **What's ahead:** `compare_places`, `rank_places` and `why_missing` across 116 places, with numbers checked by code.
+- **What's missing:** searching every payee, an agency's payees, local governments, audit reports and grants, and charts in answers.
+- **Coverage:** all places, once switched on.
+
+### 15. Feedback, share, theme, download
+
+- **Minnesota site:**
+  - a feedback form (on Closer look) posting to `api/feedback.js`, with a private `inbox.html`;
+  - a share button;
+  - light, auto and dark themes;
+  - "download data" (the whole JSON);
+  - a footer link to the Minneapolis site.
+- **Every Tax Dollar:**
+  - share and the theme match;
+  - downloads are on `/data/`;
+  - feedback is a "Report a problem" link to GitHub issues, with no form or inbox. That's a barrier for citizens and for named organizations that want to respond.
+
+### Parity matrix (Minnesota on Every Tax Dollar)
+
+| Minnesota site feature | Every Tax Dollar | Parity | Coverage beyond Minnesota |
+| --- | --- | --- | --- |
+| Overview hero, three views, household calculator | `/mn/` | Match; data two years older (Census) | All |
+| What they bought (categories) | `/mn/agencies/` | Match | 41 checkbook places |
+| Agencies table | `/mn/agencies/` | Shallower: no base-year choice, no budget, no areas, rows not clickable | 41 |
+| Agency page | none (pieces on workforce and budget) | Missing | none |
+| Payees: top lists | `/mn/agencies/` top 100 | Shallower | 41 |
+| Payees: every payee, multi-year, search | none | Missing | none |
+| Agency × payee | none | Missing | none |
+| Budget against spent, by program | none; proposed against adopted instead | Different; execution missing | 100 budget places |
+| General Fund outlook and reserve | none | Missing | none |
+| Balance sheet (ACFR) | none | Missing | none |
+| Debt | `/mn/debt/` (Census) | Different basis; capacity limits missing | All |
+| Pensions | `/mn/debt/` (Census survey) | Different basis (Census, not GASB 67) | All |
+| Bonding bill projects | none | Missing | none |
+| Contracts, purchase orders | none | Missing | none |
+| Tax breaks | none (transparency criterion 16 only) | Missing | none |
+| Business subsidies | none | Missing | none |
+| Grants (Legacy) | none | Missing | none |
+| Legislative Auditor reports | none | Missing | none |
+| Single-audit findings | `/mn/audit-findings/` | Ahead | All (own government only) |
+| Closer look | none | Missing | none |
+| Workforce drill-down | `/mn/workforce/**` | Match or ahead; county and union missing | Payroll file MN only; Census all |
+| Local: cities, counties, schools, towns | `/mn/cities/` (Minneapolis only) | Missing | 64 cities nationally |
+| Federal grants trend and fund share | `/mn/federal-money/` (one year, by program) | Ahead on programs; trend and fund share missing | All |
+| Search | places only | Shallower | All |
+| Ask | built, off without a key | Shallower toolset | All |
+| Feedback form | GitHub link | Missing | All |
+| Sources and gaps | `/mn/sources/` and more | Ahead (receipts); gaps list narrower | All |
+| Transparency, compare, rankings | national pages | National only | All |
+
+---
+
+## 3. The gaps, ranked by reader value
+
+Ranked by what a resident, reporter or skeptic loses today, weighted by how many places a fix reaches. In the national-source column:
+
+- **(all)** is a source that exists for every state or city;
+- **(some)** exists only in some places;
+- **(MN)** is Minnesota-only.
+
+| # | Gap | National sources | In `data/inventory`? | Effort | Shared framework? |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Payee depth:** every payee with multi-year history, search, agency × payee, payee × category, payee pages | **(some)** Checkbooks: 41 built, with raw downloads cached in `data/raw/checkbooks/`. Minnesota's are already exported by the original site (`payees-all.json`, `agency-payees-2026.json`) | Yes: `checkbook`, and the queue is triaged | **M** for the framework, then **S** per place from cached raw | **Yes: extend the checkbook framework** (schema v2), not a new one |
+| 2 | **Local governments in the state:** cities, counties, school districts and townships with peer medians | **(all)** Census Individual Unit Files: every county, municipality and township in the 2017 and 2022 Census of Governments, a sample in other years. Census school finances (F-33): every district, every year to FY2024. Census employment (ASPEP) unit files. **(some)** State-auditor local data like Minnesota's | No. The inventory is per government and doesn't list state-published local datasets: **needs triage** | **L** | **Yes:** a `local` pipeline reusing `pipeline/cities` parsing |
+| 3 | **Grants to organizations** | **(some)** The checkbook's "Grants to organizations" payees, once gap 1 adds payee × category (41). **(all)** USAspending subawards from state and city primes (federal pass-through only, and incomplete). **(some)** State grant databases: 10 machine-readable (CA, MD, VT, NYC, Chicago, Philadelphia, Seattle, Louisville, Nashville, Burlington). **(MN)** Legacy CSV | Yes, `grants`, but mostly "unknown" (74 of 115): **needs triage** | **M** (checkbook plus subawards), **L** for portals | **Yes:** one grants schema with three feeders |
+| 4 | **Per-agency pages** joining payments, payees, budget, staff and audits | **(some)** Wherever two or more of checkbook (41), budget (100) and payroll (1 now, 29 buildable) exist | Covered by those items; needs an agency name crosswalk per place | **M** | **Yes:** a shared `data/agencies/<id>.json` crosswalk and one page template |
+| 5 | **Fiscal condition:** General Fund balance and forecast, reserve against target, balance sheet, net position, budget against actual | **(all)** ACFRs (states 49 "yes" and cities 36 in inventory; URLs in transparency criterion 8). **(all states)** NASBO Fiscal Survey (General Fund balances, rainy-day funds). **(some)** Revenue forecasts and reserve reports (PDF) | `acfr` yes. NASBO and forecasts aren't listed: **needs triage** (terms and robots) | **L** (ACFR extraction), **S–M** (NASBO, if allowed) | **Yes:** the planned annual-report extraction (PROJECT.md), with arithmetic checks |
+| 6 | **Audit depth:** state-auditor reports, and findings among the state's subrecipients | **(all)** The FAC's pass-through fields let every place's subrecipient findings come from the existing findings pipeline. **(all states, varied formats)** Legislative or state auditor report lists | FAC needs no triage. Auditor sites appear only under `other_notable`: **needs triage** | **M** (subrecipients), **L** (report indexes) | **Yes** for subrecipients. A light shared "report index" schema for auditor reports |
+| 7 | **Search across everything** (agencies, payees, jobs, programs, local governments, reports) | **(all)** It's built from the place's own data | n/a | **M** | **Yes:** a build-time per-place search index, lazy-loaded |
+| 8 | **Closer look:** official findings for subrecipients plus statistical patterns | **(all)** FAC. **(some)** Multi-year payees from gap 1. **(all)** IRS 990 (ProPublica or IRS bulk). **(some)** Secretary of State records | Not an inventory item | **L**, plus review time per place | **Partly:** shared screens and unnamed aggregates. Named flags stay case by case and are held for the owner (ops/RULES.md) |
+| 9 | **Budget execution and programs:** spent so far, budget by program | **(MN)** Open Checkbook Budgets. **(some)** Budget portals with actuals (machine-readable `budget_enacted`: 14 states and 20 cities). **(all)** ACFR budget-to-actual schedules (General Fund) | `budget_enacted` and `acfr` | **M** | **Yes:** extend `schema/budgets.ts` with actuals and programs |
+| 10 | **Federal trend and fund share:** FFY2019–2026 trend; the share of state payments from federal funds | **(all)** USAspending for prior years. **(some)** Fund codes in checkbooks | n/a | **S** (trend), **M** (fund share) | Trend: extend `pipeline/flows`. Fund share: checkbook v2 |
+| 11 | **Contracts and purchase orders** | **(some)** Contracts machine-readable in 21 places (Sacramento, San Diego, San Francisco, Delaware, DC, Chicago, Louisiana, New Jersey, NYC, Oregon, Washington, Wisconsin and others), with 55 partial | Yes, `contracts` | **M** framework, **S–M** per place | **Yes**, after gaps 1–3 |
+| 12 | **Tax breaks** (tax expenditure reports) | **(most states)** Transparency criterion 16 records who publishes one; mostly PDF | Partly (`data/transparency`) | **M** per state | Light shared schema; don't add across states (definitions differ) |
+| 13 | **Capital and bonding projects** | **(some)** Capital budgets and CIPs: `capital_debt` machine-readable in 17 places | Yes, `capital_debt` | **M** | Later |
+| 14 | **Workforce extras:** by county, by union, area tier, FY2011–2015 | **(some)** Fields vary by payroll file; Minnesota's files have them | `payroll` | **S** (MN) | Extend `schema/payroll.ts` with optional breakdowns |
+| 15 | **Business subsidies** | **(some)** State-specific reports (DEED); the national trackers aren't official | No: **needs triage** | **M** per state | No; per place if at all |
+| 16 | **Feedback form and inbox** | n/a | n/a | **S** | One shared API route (Upstash is already used by Ask) |
+| 17 | **Ask toolset parity** (payee search, agency payees, local, reports, grants, charts) | Follows gaps 1–7 | n/a | **M** | Yes: Ask tools read the same files |
+| 18 | **Freshness:** FY2012–2014 and FY2027 to date for Minnesota's checkbook; a fresher headline where a checkbook exists | **(some)** Checkbook places | n/a | **S** | Checkbook v2 option |
+
+### Notes on the top gaps
+
+**1. Payee depth: the core of a "ledger".**
+
+- **Schema v2 should add, per place:**
+  - (a) a lazy `payees-all` file: every organization at or above a threshold, with yearly amounts (Minnesota: $5,000 in a year);
+  - (b) agency × payee for the latest one to three years;
+  - (c) payee × category, which feeds Grants;
+  - (d) the fund, where the source has it, which feeds the federal-fund share.
+- **Pages:** static payee pages only for the largest payees (for example the top 500 or those at $1M or more), plus a client search over the lazy file. 54,716 static pages for Minnesota alone would break the build-time budget (warn at 5 s, fail at 8 s) and bloat `dist/`.
+- **Privacy:** keep `pipeline/checkbooks/lib/privacy.ts` and `person.ts` and the redaction log unchanged.
+- **Data:** for Minnesota no fetch is needed, because the original's files are the export. Other places re-aggregate from `data/raw/checkbooks/<id>/`.
+
+**2. Local: the most-asked reader question ("what about my city or my school district?").**
+
+- **Base layer:** the Census unit files and F-33 give every state the same base, comparable across states.
+- **Volume:** about 19,000 municipalities, 16,000 townships, 3,000 counties and 13,000 school districts. Plan per-state lazy tables, with static pages only above a population threshold.
+- **Peer medians by size band** (the original's best idea) port directly.
+- **Fresher state-auditor data,** where it exists (Minnesota's is 2023 for cities), is a second layer after triage.
+- **Pilot check:** Minnesota's 858 cities and 328 districts in the original are a ready cross-check.
+
+**3. Grants.**
+
+- **Cheapest first:** checkbook payees in the grants category (free after gap 1), then USAspending subawards. Minnesota's own FY2025 single audit (finding 2025-009) says 38 of 63 sampled subawards weren't reported to FSRS, so label subawards as incomplete.
+- **Minnesota specifics:** Legacy is a Minnesota-only add-on. Port it with the 404 fixed.
+
+**4. Agency pages.** Most of the data is built. The work is a crosswalk ("Human Services Dept", "Department of Human Services", "Human Services") per place, kept as data with receipts, and one template.
+
+**5. Fiscal condition.**
+
+- **ACFR extraction** is already the planned "fresher data" framework. It yields the balance sheet, net position history, debt per resident and General Fund budget-to-actual for every state and city with an ACFR.
+- **NASBO's Fiscal Survey** would give General Fund balances and rainy-day funds for all 50 states in one table, if its terms and robots allow it. That's a triage question for the owner.
+- **The forecast and outlook** (Minnesota's best Finances card) stay per state and are PDF-only.
+
+**6. Audits.**
+
+- **Subrecipient findings:** the FAC already used by `pipeline/findings` records the pass-through entity for each federal award. Selecting audits whose pass-through is the state yields Minnesota's 1,658-row view for every state at once. That's also the official-findings half of Closer look.
+- **Auditor report indexes:** state auditors' report lists need triage per state.
+
+---
+
+## 4. "Plus more": what the national site can do that Minnesota's can't
+
+Ideas that only work across places, listed with the data they need. Most become possible as frameworks 1–3 land.
+
+1. **The same payee across states.**
+   - Who is paid by many governments (Medicaid managed-care plans, IT and consulting firms, health systems)?
+   - Needs checkbook v2 plus name normalization; organization IDs (UEI from USAspending, EIN from 990s) where they can be matched.
+   - Organizations only, per the privacy rules.
+2. **Rankings on any shared measure**, per resident and after inflation:
+   - spending by function;
+   - debt;
+   - pension funded status (Census, one basis);
+   - federal grants per resident (already at `/federal/states/`);
+   - employees per 1,000 residents (already on Workforce);
+   - single-audit findings and repeats.
+   - Ranks follow the same "shown, not graded" wording as transparency.
+3. **Peer comparisons beyond the state.** Minnesota's "median of similar-size cities" generalizes to cities and school districts nationally (F-33 per-student spending against similar-size districts in other states) and to states with similar population or income.
+4. **Same job, different states.** Median pay for common titles (corrections officer, state trooper, registered nurse, IT specialist) and the overtime share, across the payroll states (29 buildable), with title crosswalks.
+5. **Program-level federal money across states:** Medicaid, highway, TANF and school lunch grants per resident by state and year, from USAspending, which is already piped.
+6. **Audit patterns across states:** which federal programs draw the most material weaknesses and repeats nationally, and how a state's repeat rate compares (FAC, already piped). Avoid any "worst" framing.
+7. **Federal → state → local flows,** the planned flow chart: combine USAspending subawards, state checkbook aid categories (aid to schools and to local governments) and the Census local layer.
+8. **"What's being decided now" across places:** the budget timelines of 100 places on one calendar.
+9. **Budget against outcome on one basis:** each place's adopted budget against Census spending and its ACFR, already partly in "Budgets and the Census figures".
+10. **Transparency index and "what would make your state's site better",** generated from the 16 criteria. It's the national version of the original's five-point list, and needs the owner's criteria approval.
+11. **Ask across places:** "compare Minnesota's payments to health plans with Wisconsin's". The compare and rank tools exist; they'd gain the payee, local and grant tools.
+12. **An open dataset and API:** per-place JSON for payees, local governments and grants, under `/data/`, as a citable product.
+
+---
+
+## 5. Recommended build sequence
+
+The principle: build the shared framework once, pilot it on Minnesota (where the original gives a ready answer key) plus one place with a clean machine-readable source, then roll out place by place with the existing queue mechanics.
+
+### Next three frameworks
+
+1. **Checkbook v2: payee depth.** It closes gaps 1, 18 and half of 10, and it's the data under gaps 3, 4, 7, 8 and 17.
+   - Extend `schema/checkbook.ts`: the lazy all-payee file, agency × payee, payee × category, optional fund, and optional years before 2015 and year to date.
+   - Extend `pipeline/checkbooks/lib/` and build the payee search, payee pages (capped) and agency payee lists in `site/pages/`.
+   - **Pilots:**
+     - **Minnesota:** from the original's files, no fetch. The answer key is its 54,716 payees and 75,478 pairs.
+     - **Connecticut:** exact to the dollar, Socrata, monthly.
+     - **Boston or Austin:** a city, with long history.
+   - **Rollout:** the other checkbook places from cached raw files, about S each.
+2. **Local governments.** This closes gap 2.
+   - A `pipeline/local/` from Census unit files (2022 Census of Governments, plus sample years) and the F-33 school finances (FY2024 and earlier). Add ASPEP employees later.
+   - Write per-state lazy tables, peer medians by size band, static pages above a threshold, and `/<st>/local/` tabs (cities, counties, schools, townships).
+   - **Pilots:**
+     - **Minnesota:** cross-check against the original's 858 cities, 86 counties and 328 districts.
+     - **Ohio or Texas:** many townships or districts, a stress test.
+   - **Then:** triage state-auditor local datasets as a fresher second layer.
+3. **Grants (with agency pages close behind).** This closes gap 3.
+   - One `schema/grants.ts` with three feeders:
+     - (a) checkbook v2 payees in the grants category (all 41 checkbook places);
+     - (b) USAspending subawards from state and city primes (all places, labeled incomplete);
+     - (c) state grant portals where machine-readable.
+   - **Pilots:**
+     - **Minnesota:** the checkbook, plus Legacy ported with the 404 fixed.
+     - **California and Maryland:** machine-readable grant data per the inventory.
+   - **Triage** the `grants` item, unknown for 74 of 115 places.
+
+### After those
+
+1. **Agency pages** (gap 4): the crosswalk and template. Pilot Minnesota (checkbook, budget, payroll and Legislative Auditor reports), then Connecticut.
+2. **Audits v2** (gap 6):
+   - FAC subrecipient findings for all places (M; it extends `pipeline/findings`). This feeds Closer look's official half.
+   - Then auditor report indexes after triage. Pilot Minnesota's Legislative Auditor, the Texas State Auditor and the California State Auditor.
+3. **Fiscal condition** (gap 5): ACFR extraction.
+   - Pilot Minnesota first: the original's hand-copied FY2025 ACFR figures are the check.
+   - Then Connecticut and one city.
+   - In parallel, ask the owner about NASBO.
+4. **Search** (gap 7) and **Ask toolset** (gap 17), once the new files exist.
+5. **Closer look nationally** (gap 8): unnamed aggregate patterns and subrecipient findings first. Named flags only with the owner's approval, place by place.
+6. **Budget execution** (gap 9), **contracts** (11), **tax breaks** (12), **capital** (13): per-place depth, queued like budgets.
+
+### Quick wins (S), any time
+
+- **Federal awards trend** for FFY2019–2026 in `pipeline/flows`, for all places.
+- **Feedback form and inbox:** port `api/feedback.js` and `inbox.html`.
+- **Minnesota workforce extras:** county and bargaining unit, and FY2011–2015, from the files already downloaded.
+- **Minnesota checkbook extras:** FY2012–2014 and FY2027 to date, from the original's data.
+- **Report the Minnesota site's missing `legacy-projects.json` to the owner.** That repo isn't ours to edit here.
+
+---
+
+## Appendix A: findings about the Minnesota site itself
+
+- **`legacy-projects.json` is missing.** The Grants page's "search every project" and Ask's `search_legacy_projects` load `legacy-projects.json` (`LEG_FILE` in `public/index.html`). The file isn't in the repo (`git ls-files public/` has only `agency-payees-2026.json`, `payees-all.json`, `review.json`, `index.html`, `inbox.html` and `og.jpg`), and the live site answers 404 for it (checked December 15, 2026). Readers see "The project list couldn't load here" instead of 44,509 projects.
+- **The Finances page is copied by hand** from PDFs: the forecast, reserve, debt capacity, pensions, contracts, the bonding bill, the ACFR and DEED (Sources, "Forecasts, debt and pensions as data"). It has no build script, so it can go stale silently. MMB's November 2026 forecast was due in early December. A national ACFR extraction would also refresh Minnesota.
+- **Data freshness:** the data blob is as of December 2, 2026. Every Tax Dollar's Minnesota checkbook reuses that export because `mn.gov` and the checkbook dashboard block the workspace (`data/inventory/27.json`). Refreshing either site's payments needs the original's export path, a browser session the owner runs.
+
+## Appendix B: coverage counts used above
+
+| Dataset on Every Tax Dollar | States (of 51) | Cities (of 64) |
+| --- | --- | --- |
+| Census finances, debt, pensions, ASPEP workforce, FAC findings, USAspending | 51 | 64 |
+| Budget (`data/budgets/`) | 49 | 51 |
+| Checkbook (`data/checkbooks/`) | 21 | 20 |
+| Payroll file (`data/payroll/`) | 1 (MN) | 0 |
+| Payroll buildable or partial per triage | 29 buildable and 12 partial (states and cities together) | |
+
+From `data/inventory/*.json`, items marked exists "yes" and machine-readable:
+
+| Item | States | Cities |
+| --- | --- | --- |
+| Grants | 3 | 7 |
+| Contracts | 7 | 13 |
+| Capital and debt | 3 | 14 |
+| Revenue detail | 9 | 11 |
+| Property tax | 2 | 5 |
+| Payroll | 17 | 19 |
+
+"Unknown" is common for grants (29 states and 45 cities) and contracts (39 cities).
