@@ -122,6 +122,7 @@ export function aspepChecks(
   aspep: ReadonlyMap<number, AspepYear>,
   headcountBand: Band,
   wageBand: Band,
+  government: "state government" | "city government" = "state government",
 ): PayrollReconciliation[] {
   const out: PayrollReconciliation[] = [];
   for (const y of years) {
@@ -136,7 +137,7 @@ export function aspepChecks(
       theirs: a.employees,
       ratio: r,
       status: ok ? "explained" : "fail",
-      note: `Ratio ${r.toFixed(2)} (${ok ? "within" : "outside"} the expected ${headcountBand.min}–${headcountBand.max}): ${y.headcount.toLocaleString("en-US")} people on the payroll against Census's ${a.employees.toLocaleString("en-US")} state government employees in March ${a.year}. ${headcountBand.justification}`,
+      note: `Ratio ${r.toFixed(2)} (${ok ? "within" : "outside"} the expected ${headcountBand.min}–${headcountBand.max}): ${y.headcount.toLocaleString("en-US")} people on the payroll against Census's ${a.employees.toLocaleString("en-US")} ${government} employees in March ${a.year}. ${headcountBand.justification}`,
       sourceId: a.sourceId,
     });
     const w = ratio4(y.wages.total, a.marchPayroll);

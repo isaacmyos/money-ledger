@@ -103,7 +103,13 @@ async function main(): Promise<void> {
     );
   }
   reconciliation.push(
-    ...aspepChecks(years, aspepFigures(o.repoRoot, NYC.placeId), NYC_ASPEP_BAND, NYC_WAGE_BAND),
+    ...aspepChecks(
+      years,
+      aspepFigures(o.repoRoot, NYC.placeId),
+      NYC_ASPEP_BAND,
+      NYC_WAGE_BAND,
+      "city government",
+    ),
   );
 
   const last = years.at(-1)!;
