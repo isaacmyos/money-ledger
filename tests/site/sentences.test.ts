@@ -184,8 +184,12 @@ describe("the District, consolidated governments and Commonwealths", () => {
     expect(
       plainWords("the State Of Texas C/O Comptroller Of Public Accounts FY2025 single audit"),
     ).toBe("the State of Texas fiscal 2025 single audit");
-    for (const p of pages)
-      expect(words(p.html), p.path).not.toMatch(/\b(State|Commonwealth) Of\b|C\/O /);
+    for (const p of pages) {
+      expect(words(p.html), p.path).not.toMatch(/\b(State|Commonwealth) Of\b/);
+      // "C/O" is a care-of mailing line in a payee or auditee name, but in a payroll job title
+      // (Massachusetts's "C/O Utility Maintenance") it is the employer's own abbreviation.
+      if (!p.path.includes("/workforce")) expect(words(p.html), p.path).not.toMatch(/C\/O /);
+    }
   });
 });
 
