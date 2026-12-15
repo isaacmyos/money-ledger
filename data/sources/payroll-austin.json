@@ -1,0 +1,32 @@
+[
+  {
+    "id": "payroll-austin-counts",
+    "name": "Austin Human Resources, City of Austin Workforce Demographics (data.austintexas.gov)",
+    "dataset": "City of Austin Workforce Demographics (dataset fxtq-ff2c), fiscal 2010 to 2025 (October to September): employees summed on the portal by fiscal year, department, position title, staffing level and employee class",
+    "url": "https://data.austintexas.gov/resource/fxtq-ff2c.csv?%24query=SELECT%20hr_f_year_id%20AS%20year%2C%20department_desc%20AS%20department%2C%20position_title_desc%20AS%20title%2C%20staffing_level_desc%20AS%20level%2C%20employee_class%20AS%20class%2C%20sum%28employee_count%3A%3Anumber%29%20AS%20n%2C%20count%28*%29%20AS%20rows%20GROUP%20BY%20hr_f_year_id%2C%20department_desc%2C%20position_title_desc%2C%20staffing_level_desc%2C%20employee_class%20ORDER%20BY%20hr_f_year_id%2C%20department_desc%2C%20position_title_desc%2C%20staffing_level_desc%2C%20employee_class%20LIMIT%20200000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-15",
+    "sha256": "3c71682cfcbb2ee1428c5a7ac56d702cb7d0d681959763b7b16685865774fc17",
+    "terms": "License: Public Domain (the dataset's own license). The City of Austin Open Data Terms of Use (https://data.austintexas.gov/stories/s/ranj-cccq) put the portal's datasets in the public domain unless their metadata says otherwise, say that \"By using data made available through City of Austin Open Data Portal ... the user agrees to all the conditions stated\", forbid re-identifying the data, and ask for credit to the City and to the department that is the data's source (City of Austin, Texas - data.austintexas.gov; Austin Human Resources). No indemnity, venue or law clause (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-austin-page",
+    "name": "Austin Human Resources, City of Austin Workforce Demographics (data.austintexas.gov)",
+    "dataset": "The portal's page for City of Austin Workforce Demographics, with Austin Human Resources' description (data current as of June 14, 2025; fiscal 2010 to 2025)",
+    "url": "https://data.austintexas.gov/d/fxtq-ff2c",
+    "coversYear": 2024,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "License: Public Domain (the dataset's own license). The City of Austin Open Data Terms of Use (https://data.austintexas.gov/stories/s/ranj-cccq) put the portal's datasets in the public domain unless their metadata says otherwise, say that \"By using data made available through City of Austin Open Data Portal ... the user agrees to all the conditions stated\", forbid re-identifying the data, and ask for credit to the City and to the department that is the data's source (City of Austin, Texas - data.austintexas.gov; Austin Human Resources). No indemnity, venue or law clause (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-austin-totals",
+    "name": "Austin Human Resources, City of Austin Workforce Demographics (data.austintexas.gov)",
+    "dataset": "City of Austin Workforce Demographics (dataset fxtq-ff2c): the portal's own count of rows and sum of employee counts per fiscal year (SoQL: SELECT hr_f_year_id AS year, count(*) AS rows, sum(employee_count::number) AS n, count(DISTINCT department_desc) AS departments, count(DISTINCT position_title_desc) AS titles, sum(case(department_desc IS NULL, 1, true, 0)) AS nodept, sum(case(position_title_desc IS NULL, 1, true, 0)) AS notitle GROUP BY hr_f_year_id ORDER BY hr_f_year_id)",
+    "url": "https://data.austintexas.gov/resource/fxtq-ff2c.json?%24query=SELECT%20hr_f_year_id%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20sum%28employee_count%3A%3Anumber%29%20AS%20n%2C%20count%28DISTINCT%20department_desc%29%20AS%20departments%2C%20count%28DISTINCT%20position_title_desc%29%20AS%20titles%2C%20sum%28case%28department_desc%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20nodept%2C%20sum%28case%28position_title_desc%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%20GROUP%20BY%20hr_f_year_id%20ORDER%20BY%20hr_f_year_id",
+    "coversYear": 2024,
+    "retrieved": "2026-12-15",
+    "sha256": "51085947b69564cbbe7e58a777172250f99dbbcea718228326c57c6ac8292b00",
+    "terms": "License: Public Domain (the dataset's own license). The City of Austin Open Data Terms of Use (https://data.austintexas.gov/stories/s/ranj-cccq) put the portal's datasets in the public domain unless their metadata says otherwise, say that \"By using data made available through City of Austin Open Data Portal ... the user agrees to all the conditions stated\", forbid re-identifying the data, and ask for credit to the City and to the department that is the data's source (City of Austin, Texas - data.austintexas.gov; Austin Human Resources). No indemnity, venue or law clause (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  }
+]

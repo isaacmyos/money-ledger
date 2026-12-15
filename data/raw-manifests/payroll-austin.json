@@ -1,0 +1,21 @@
+{
+  "worker": "payroll-austin",
+  "entries": [
+    {
+      "url": "https://data.austintexas.gov/resource/fxtq-ff2c.csv?%24query=SELECT%20hr_f_year_id%20AS%20year%2C%20department_desc%20AS%20department%2C%20position_title_desc%20AS%20title%2C%20staffing_level_desc%20AS%20level%2C%20employee_class%20AS%20class%2C%20sum%28employee_count%3A%3Anumber%29%20AS%20n%2C%20count%28*%29%20AS%20rows%20GROUP%20BY%20hr_f_year_id%2C%20department_desc%2C%20position_title_desc%2C%20staffing_level_desc%2C%20employee_class%20ORDER%20BY%20hr_f_year_id%2C%20department_desc%2C%20position_title_desc%2C%20staffing_level_desc%2C%20employee_class%20LIMIT%20200000",
+      "label": "City of Austin Workforce Demographics: employees per fiscal year by department, position title, staffing level and employee class, summed on data.austintexas.gov (SoQL)",
+      "path": "data/raw/payroll/austin/counts.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "3c71682cfcbb2ee1428c5a7ac56d702cb7d0d681959763b7b16685865774fc17",
+      "bytes": 3801546
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/fxtq-ff2c.json?%24query=SELECT%20hr_f_year_id%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20sum%28employee_count%3A%3Anumber%29%20AS%20n%2C%20count%28DISTINCT%20department_desc%29%20AS%20departments%2C%20count%28DISTINCT%20position_title_desc%29%20AS%20titles%2C%20sum%28case%28department_desc%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20nodept%2C%20sum%28case%28position_title_desc%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%20GROUP%20BY%20hr_f_year_id%20ORDER%20BY%20hr_f_year_id",
+      "label": "City of Austin Workforce Demographics: rows, employees, departments and titles per fiscal year, counted on data.austintexas.gov (SoQL)",
+      "path": "data/raw/payroll/austin/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "51085947b69564cbbe7e58a777172250f99dbbcea718228326c57c6ac8292b00",
+      "bytes": 1697
+    }
+  ]
+}
