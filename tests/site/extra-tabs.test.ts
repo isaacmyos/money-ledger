@@ -142,7 +142,9 @@ describe("Workforce", () => {
         if (r.notes.length > 0) expect(html, f.place.slug).toContain(`Notes on ${r.payPeriod}`);
       }
       expect(html, f.place.slug).not.toContain(money(r.totals.totalMarchPayroll.amount * 12));
-      expect(text(html), f.place.slug).not.toMatch(/annual (pay|payroll|salary)/i);
+      // A place's own payroll file legitimately describes annual salaries; the rule is about Census's March figure.
+      if (extras(data, f).payrollFor(placeScopes(f)[0] ?? "city_government") === null)
+        expect(text(html), f.place.slug).not.toMatch(/annual (pay|payroll|salary)/i);
     }
   });
 });
