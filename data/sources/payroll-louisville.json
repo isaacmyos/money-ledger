@@ -1,0 +1,62 @@
+[
+  {
+    "id": "payroll-louisville-salary-blank-names",
+    "name": "Louisville/Jefferson County Metro Government, Louisville Metro KY - Employee Salary Data",
+    "dataset": "The rows whose name is blank, by ObjectId and calendar year only (no name is returned), with the yearly counts of distinct names (the people source)",
+    "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=Employee_Name+IS+NULL+OR+Employee_Name+%3D+%27%27&outFields=ObjectId%2CCalYear&orderByFields=ObjectId&f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "9629381e3d11bdeca01434247b42c711bfeb7feed1e0a5130632bc3f7e90e06d",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0: the dataset's license links Louisville Metro's open data portal page \"Terms Of Use and License\" (ArcGIS Hub page item d71a5507a1d04a679c7c49861d52a9eb, read December 15, 2026), which says its open datasets are published under the PDDL with no copyright or attribution requirements, and asks anyone re-publishing a dataset to identify its source, version and modifications, which these source notes and definitions do. The same page says that by accessing the datasets the user agrees to the Terms of Use of LouisvilleKY.gov; that site answered with a Cloudflare challenge on December 15, 2026, so those terms couldn't be read. Nothing was accepted or clicked."
+  },
+  {
+    "id": "payroll-louisville-salary-item",
+    "name": "Louisville/Jefferson County Metro Government, Louisville Metro KY - Employee Salary Data",
+    "dataset": "The dataset's ArcGIS item (Louisville Metro's open data portal, data.louisvilleky.gov): its description with Human Resources' data dictionary, and its license link",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/8bd82421c9b94c37925fb37edaa1c5e8?f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "edb404bc1ef5114dadc83e1e03e80fb6c520693562fe0a25e8307db534e0ae3a",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0: the dataset's license links Louisville Metro's open data portal page \"Terms Of Use and License\" (ArcGIS Hub page item d71a5507a1d04a679c7c49861d52a9eb, read December 15, 2026), which says its open datasets are published under the PDDL with no copyright or attribution requirements, and asks anyone re-publishing a dataset to identify its source, version and modifications, which these source notes and definitions do. The same page says that by accessing the datasets the user agrees to the Terms of Use of LouisvilleKY.gov; that site answered with a Cloudflare challenge on December 15, 2026, so those terms couldn't be read. Nothing was accepted or clicked."
+  },
+  {
+    "id": "payroll-louisville-salary-people",
+    "name": "Louisville/Jefferson County Metro Government, Louisville Metro KY - Employee Salary Data",
+    "dataset": "The number of distinct employee names in each calendar year, counted on Metro's server (returnDistinctValues with returnCountOnly, one query a year, 2021 to 2026; this is the last year's address): a count only, no name",
+    "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=CalYear%3D2026&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "109d7916872b233f1bde65d4326b0bf69e8f9c7448d6701ba1f25a7b89dab5d1",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0: the dataset's license links Louisville Metro's open data portal page \"Terms Of Use and License\" (ArcGIS Hub page item d71a5507a1d04a679c7c49861d52a9eb, read December 15, 2026), which says its open datasets are published under the PDDL with no copyright or attribution requirements, and asks anyone re-publishing a dataset to identify its source, version and modifications, which these source notes and definitions do. The same page says that by accessing the datasets the user agrees to the Terms of Use of LouisvilleKY.gov; that site answered with a Cloudflare challenge on December 15, 2026, so those terms couldn't be read. Nothing was accepted or clicked."
+  },
+  {
+    "id": "payroll-louisville-salary-rows",
+    "name": "Louisville/Jefferson County Metro Government, Louisville Metro KY - Employee Salary Data",
+    "dataset": "Every row of the table, calendar 2021 to 2026, without names, in 42 pages of 1,000 rows by ObjectId (resultOffset 0 to 41,000; this is the first page's address), with a person key computed on Metro's server: the lowest ObjectId among the rows with the same name. data/raw-manifests/payroll-louisville.json lists each page's SHA-256.",
+    "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=0&resultRecordCount=1000&dataFormat=json&f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0: the dataset's license links Louisville Metro's open data portal page \"Terms Of Use and License\" (ArcGIS Hub page item d71a5507a1d04a679c7c49861d52a9eb, read December 15, 2026), which says its open datasets are published under the PDDL with no copyright or attribution requirements, and asks anyone re-publishing a dataset to identify its source, version and modifications, which these source notes and definitions do. The same page says that by accessing the datasets the user agrees to the Terms of Use of LouisvilleKY.gov; that site answered with a Cloudflare challenge on December 15, 2026, so those terms couldn't be read. Nothing was accepted or clicked."
+  },
+  {
+    "id": "payroll-louisville-salary-totals",
+    "name": "Louisville/Jefferson County Metro Government, Louisville Metro KY - Employee Salary Data",
+    "dataset": "Rows and pay columns summed by calendar year on Metro's server (outStatistics [{\"statisticType\":\"count\",\"onStatisticField\":\"ObjectId\",\"outStatisticFieldName\":\"rows\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Annual_Rate\",\"outStatisticFieldName\":\"Annual_Rate\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Regular_Rate\",\"outStatisticFieldName\":\"Regular_Rate\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Overtime_Rate\",\"outStatisticFieldName\":\"Overtime_Rate\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Incentive_Allowance\",\"outStatisticFieldName\":\"Incentive_Allowance\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"Other\",\"outStatisticFieldName\":\"Other\"},{\"statisticType\":\"sum\",\"onStatisticField\":\"YTD_Total\",\"outStatisticFieldName\":\"YTD_Total\"}], grouped by CalYear)",
+    "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Annual_Rate%22%2C%22outStatisticFieldName%22%3A%22Annual_Rate%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Regular_Rate%22%2C%22outStatisticFieldName%22%3A%22Regular_Rate%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Overtime_Rate%22%2C%22outStatisticFieldName%22%3A%22Overtime_Rate%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Incentive_Allowance%22%2C%22outStatisticFieldName%22%3A%22Incentive_Allowance%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Other%22%2C%22outStatisticFieldName%22%3A%22Other%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22YTD_Total%22%2C%22outStatisticFieldName%22%3A%22YTD_Total%22%7D%5D&groupByFieldsForStatistics=CalYear&orderByFields=CalYear&f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "e74869010e1ea515658ca1ff2b0c5b902a7e7abfe87e3809dad0f3855b170bc0",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0: the dataset's license links Louisville Metro's open data portal page \"Terms Of Use and License\" (ArcGIS Hub page item d71a5507a1d04a679c7c49861d52a9eb, read December 15, 2026), which says its open datasets are published under the PDDL with no copyright or attribution requirements, and asks anyone re-publishing a dataset to identify its source, version and modifications, which these source notes and definitions do. The same page says that by accessing the datasets the user agrees to the Terms of Use of LouisvilleKY.gov; that site answered with a Cloudflare challenge on December 15, 2026, so those terms couldn't be read. Nothing was accepted or clicked."
+  },
+  {
+    "id": "payroll-louisville-terms",
+    "name": "Louisville Metro Government Open Data Platform, Terms Of Use and License",
+    "dataset": "The portal page the dataset's license links (https://louisville-metro-opendata-lojic.hub.arcgis.com/pages/terms-of-use-and-license), read as its ArcGIS Hub page item",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/d71a5507a1d04a679c7c49861d52a9eb/data?f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "d8e56768adda6bfa7cdaca316ac1375ccba26c610dcdb08420f305520e243057",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0: the dataset's license links Louisville Metro's open data portal page \"Terms Of Use and License\" (ArcGIS Hub page item d71a5507a1d04a679c7c49861d52a9eb, read December 15, 2026), which says its open datasets are published under the PDDL with no copyright or attribution requirements, and asks anyone re-publishing a dataset to identify its source, version and modifications, which these source notes and definitions do. The same page says that by accessing the datasets the user agrees to the Terms of Use of LouisvilleKY.gov; that site answered with a Cloudflare challenge on December 15, 2026, so those terms couldn't be read. Nothing was accepted or clicked."
+  }
+]

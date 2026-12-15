@@ -1,0 +1,429 @@
+{
+  "worker": "payroll-louisville",
+  "entries": [
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Annual_Rate%22%2C%22outStatisticFieldName%22%3A%22Annual_Rate%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Regular_Rate%22%2C%22outStatisticFieldName%22%3A%22Regular_Rate%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Overtime_Rate%22%2C%22outStatisticFieldName%22%3A%22Overtime_Rate%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Incentive_Allowance%22%2C%22outStatisticFieldName%22%3A%22Incentive_Allowance%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Other%22%2C%22outStatisticFieldName%22%3A%22Other%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22YTD_Total%22%2C%22outStatisticFieldName%22%3A%22YTD_Total%22%7D%5D&groupByFieldsForStatistics=CalYear&orderByFields=CalYear&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows and pay columns summed by calendar year on the server (outStatistics)",
+      "path": "data/raw/payroll/louisville/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e74869010e1ea515658ca1ff2b0c5b902a7e7abfe87e3809dad0f3855b170bc0",
+      "bytes": 2576
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, the row count",
+      "path": "data/raw/payroll/louisville/count.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3b66e2bcfcf366294b9530083caf61861b4ca4a7cb22e9633fe53cac929da771",
+      "bytes": 15
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=CalYear%3D2021&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, calendar 2021, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/louisville/people-2021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "13b252a17307cd9a0f9569cde2b7cc215491470ee24d41cc5682adcb26b45ea0",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=CalYear%3D2022&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, calendar 2022, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/louisville/people-2022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "98950f88cb0d6bb28a647191739dfe97a5c879f0b712b245ba3860fcdfe3f11b",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=CalYear%3D2023&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, calendar 2023, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/louisville/people-2023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6b480f643ef391297a22de279033ac47fd52e6e616f0163b4f4b782eb92c631c",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=CalYear%3D2024&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, calendar 2024, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/louisville/people-2024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "01c3e8c03d3e4a358e34acd0b9a5a2e2e408a0828e13ecce040a854f56d4764f",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=CalYear%3D2025&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, calendar 2025, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/louisville/people-2025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "278cd9953a4c9be6921d3082fe936965ff2157b4bbaa885f962d1e2b85663463",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=CalYear%3D2026&outFields=Employee_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, calendar 2026, the number of distinct employee names (a count only)",
+      "path": "data/raw/payroll/louisville/people-2026.json",
+      "retrieved": "2026-12-15",
+      "sha256": "109d7916872b233f1bde65d4326b0bf69e8f9c7448d6701ba1f25a7b89dab5d1",
+      "bytes": 16
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/query?where=Employee_Name+IS+NULL+OR+Employee_Name+%3D+%27%27&outFields=ObjectId%2CCalYear&orderByFields=ObjectId&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, the ObjectId and year of each row whose name is blank (no name is returned)",
+      "path": "data/raw/payroll/louisville/blank-names.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9629381e3d11bdeca01434247b42c711bfeb7feed1e0a5130632bc3f7e90e06d",
+      "bytes": 491
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=0&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 1 to 1000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-000.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ae225aa751ace83b9e1b7591fc3d68b23c1bd1f5f9007fe8a8f61f7b765677f1",
+      "bytes": 264328
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=1000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 1001 to 2000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-001.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a0f31362f05e7d7a2f4f2445292f59b79108cac0faed4e417faa1d98786a6fe7",
+      "bytes": 262798
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=10000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 10001 to 11000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-010.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0178fa9ad3ee93dfc56c6c43501e2cc5a0c979da8e07cf4b255e5e0521a9b151",
+      "bytes": 275593
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=11000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 11001 to 12000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-011.json",
+      "retrieved": "2026-12-15",
+      "sha256": "29fc00505586c0be1951551ac04e7753cbe7c59b97cd57e7b1aa1b3d8b1e4a96",
+      "bytes": 272735
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=12000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 12001 to 13000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-012.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6c04ddc7fa8f9fa01aca40fbc7971d4fabc5b98c0352bbdce87112844cc60662",
+      "bytes": 273010
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=13000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 13001 to 14000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-013.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4937720f7294f77b662363fafb3ec34fc30ba6013e5cf00356760653b8ad62e1",
+      "bytes": 273735
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=14000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 14001 to 15000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-014.json",
+      "retrieved": "2026-12-15",
+      "sha256": "be4dee0e5ce36684aa976adcb5dfa646a4166711cbcff76842dba741d14b3d4f",
+      "bytes": 274678
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=15000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 15001 to 16000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-015.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7fe9c332d9cd1b4106590c1226ab9c51c2d9dd721b7efa1705f4c5eabdc23881",
+      "bytes": 272515
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=16000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 16001 to 17000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-016.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9d3bb2cb54d08a42dfb353daaeda57fe4cb58c224fda1fa458c97eaeb17d0229",
+      "bytes": 272701
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=17000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 17001 to 18000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-017.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e07d10d423e17fc03e589832188744ca5099506271aec05ac66bbb4900f7d45b",
+      "bytes": 272103
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=18000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 18001 to 19000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-018.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b99399b61af0936b5fadac6ab1edc322c0673b978ceabf6cdd048823610d5814",
+      "bytes": 274666
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=19000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 19001 to 20000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-019.json",
+      "retrieved": "2026-12-15",
+      "sha256": "285eab7f4096734d60b83f3fefa6ecd5b7d34b07531e84f814c118faca143973",
+      "bytes": 273538
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=2000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 2001 to 3000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-002.json",
+      "retrieved": "2026-12-15",
+      "sha256": "657265305b838496575aed83cafa42bc377fc004ed3d144f901625a8503c4792",
+      "bytes": 266054
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=20000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 20001 to 21000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-020.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e27e235f45c1446b1579ccc72f81dd7fd52a83acb90fe1bf8e5f0b4f2c629981",
+      "bytes": 275100
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=21000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 21001 to 22000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c98db4e2ce8a7d632c148256a01f06f04930b9cae9db28d1bb4fa1c15a2c0cd0",
+      "bytes": 274979
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=22000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 22001 to 23000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9073b50ecc59de5af710bf4a8f5a2d90c7f478ad048ff12c5e0601a3cd91b086",
+      "bytes": 270608
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=23000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 23001 to 24000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9a2608751d1ce4a70b694267e11b6ab78d568e550d06dee767baaceaaa2b7bf8",
+      "bytes": 269274
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=24000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 24001 to 25000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "24f8a9de7553314a720110c3f3c550d2eff595d8878754fe920d597f7ae0fa27",
+      "bytes": 269298
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=25000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 25001 to 26000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c52c5a5b697ce0d35281aefe9148d1add227c5238f587c50c33016f4b602ac5f",
+      "bytes": 273859
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=26000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 26001 to 27000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-026.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ad0b2b4f274695242d23ce68f98fbc5034c55f8f985499e462cbc849f2f12aa2",
+      "bytes": 269261
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=27000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 27001 to 28000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-027.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b81344f1c3b69aa51c5b891a9b16235216ec206c398c8fe1b2479666ccffaaef",
+      "bytes": 266269
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=28000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 28001 to 29000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-028.json",
+      "retrieved": "2026-12-15",
+      "sha256": "99bdb1837525311799316a32b9146c2e757294d50fabf8346f14a91f2be49775",
+      "bytes": 271310
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=29000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 29001 to 30000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-029.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0000d8704896041fd20c3fb362fbc97320e03881645dcb1493b2f76c6566615f",
+      "bytes": 269301
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=3000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 3001 to 4000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-003.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b9a1668549c5a43ad5258ca9874ae318528dc9ae30e492bad9f7e13d59c08844",
+      "bytes": 264026
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=30000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 30001 to 31000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-030.json",
+      "retrieved": "2026-12-15",
+      "sha256": "97eed57b5c7288117c68277295a98648988127f45d387458c167aff8250987ad",
+      "bytes": 272397
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=31000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 31001 to 32000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-031.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ddbdb1ffef3b93509b002b0b8aa0621fc9f69137ad5a6d93b58456fe48317f7f",
+      "bytes": 269712
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=32000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 32001 to 33000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-032.json",
+      "retrieved": "2026-12-15",
+      "sha256": "20765d54cb823777135ee816803bcbcf2337042dbde009cd96860fba68fbc520",
+      "bytes": 268150
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=33000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 33001 to 34000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-033.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8af86626081bad9725d4d2fd1126214a2efa34f7b8c5a7c9283aaa49c3cba3d5",
+      "bytes": 269121
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=34000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 34001 to 35000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-034.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b22ae81376c038c22e859fc4a8184f740d8545d622b2424e2a7de72dbe98aea5",
+      "bytes": 269457
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=35000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 35001 to 36000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-035.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f54a79e566141cfb63011028b7a31d9bf0285bd4d8d205a7961dacd2a1850c1c",
+      "bytes": 268665
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=36000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 36001 to 37000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-036.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4f53f27ae26049ad71af8536b7a4d5077ee57bb40da25bdb11fa7eaaf574c2fc",
+      "bytes": 265386
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=37000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 37001 to 38000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-037.json",
+      "retrieved": "2026-12-15",
+      "sha256": "5b14dc0fc6f9867f0f5112a2c652e7cd8230ac973e6ff3a5eab092651b257a34",
+      "bytes": 270289
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=38000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 38001 to 39000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-038.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c2bfa15cf373016798bb0f3fc7a30c7dfa2049b677f4bfbf1ab747ae08e26c12",
+      "bytes": 267323
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=39000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 39001 to 40000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-039.json",
+      "retrieved": "2026-12-15",
+      "sha256": "da5b3d211390e7654a304089403a09f8eb521f47b8402cf6aba960d03042fa72",
+      "bytes": 265186
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=4000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 4001 to 5000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-004.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fd5c6b091f8a36e4ab4f0351a31ca08c78b8bb211c8f6b26f2eef0cc77e5c698",
+      "bytes": 265483
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=40000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 40001 to 41000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-040.json",
+      "retrieved": "2026-12-15",
+      "sha256": "03cad41c283715e5a9f0a1af33b24313aa0af6309d8699f0380ce1ef922c1efa",
+      "bytes": 263405
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=41000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 41001 to 41887 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-041.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9eb1ef6f23c131a5fc241a2c00b4005885ac26af77d5e301774a62dddd5b6f6d",
+      "bytes": 235044
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=5000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 5001 to 6000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-005.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3717be23ce0c2278485f3ec95e859666605c01d8f07252bb198a66827dc3718b",
+      "bytes": 269471
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=6000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 6001 to 7000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-006.json",
+      "retrieved": "2026-12-15",
+      "sha256": "71dbbca88a97c05773f796ac83812974c388763ffd7a35782b027c33f2d7af98",
+      "bytes": 269560
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=7000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 7001 to 8000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-007.json",
+      "retrieved": "2026-12-15",
+      "sha256": "786aae259e7217ad25bb240533d7e229e269d8063bb6e0dfebfe07b735023425",
+      "bytes": 266756
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=8000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 8001 to 9000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-008.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c5de95e6597ca1c6edee8135e92d395367c18cfebeadcbb6c109044c5458e953",
+      "bytes": 260171
+    },
+    {
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=ObjectId%2CCalYear%2CDepartment%2CjobTitle%2CAnnual_Rate%2CRegular_Rate%2COvertime_Rate%2CIncentive_Allowance%2COther%2CYTD_Total&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22ObjectId%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=ObjectId&resultOffset=9000&resultRecordCount=1000&dataFormat=json&f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, rows 9001 to 10000 by ObjectId, without names, with a person key computed on the server (queryAnalytic)",
+      "path": "data/raw/payroll/louisville/rows-009.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7a4409aa01c1c7ec868e54bb3cc97c9ed69c54cef7deabf28dd003542d1c4e60",
+      "bytes": 258386
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/8bd82421c9b94c37925fb37edaa1c5e8?f=json",
+      "label": "Louisville Metro KY - Employee Salary Data, ArcGIS item metadata (description with the data dictionary, license link)",
+      "path": "data/raw/payroll/louisville/item.json",
+      "retrieved": "2026-12-15",
+      "sha256": "edb404bc1ef5114dadc83e1e03e80fb6c520693562fe0a25e8307db534e0ae3a",
+      "bytes": 11608
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/d71a5507a1d04a679c7c49861d52a9eb/data?f=json",
+      "label": "Louisville Metro Government Open Data Platform, Terms Of Use and License (ArcGIS Hub page item)",
+      "path": "data/raw/payroll/louisville/terms.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d8e56768adda6bfa7cdaca316ac1375ccba26c610dcdb08420f305520e243057",
+      "bytes": 11811
+    }
+  ]
+}
