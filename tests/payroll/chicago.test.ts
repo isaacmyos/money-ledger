@@ -67,11 +67,13 @@ describe("Chicago payroll", () => {
   });
 
   it("maps every pay element, leaving out only reimbursements", () => {
-    const totals = JSON.parse(readFileSync(join(RAW, "totals.json"), "utf8")) as {
-      pay_element: string;
-    }[];
-    if (existsSync(join(RAW, "totals.json")))
+    // The raw cache isn't in the repo; check every downloaded pay element only where it is.
+    if (existsSync(join(RAW, "totals.json"))) {
+      const totals = JSON.parse(readFileSync(join(RAW, "totals.json"), "utf8")) as {
+        pay_element: string;
+      }[];
       for (const t of totals) expect(CHI_PAY_ELEMENTS.has(t.pay_element), t.pay_element).toBe(true);
+    }
     const left = [...CHI_PAY_ELEMENTS].filter(([, k]) => k === null).map(([e]) => e);
     expect(left.sort()).toEqual(["EXPENSE REIMBURSEMENT", "MILEAGE", "REQ CERT RENEWAL"]);
     expect(CHI_PAY_ELEMENTS.get("REGULAR SALARY")).toBe("regular");
