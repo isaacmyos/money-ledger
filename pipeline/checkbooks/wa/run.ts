@@ -79,6 +79,8 @@ interface YearData {
   >;
   /** Keyed by the state type the row gives the vendor and the vendor as written. */
   payees: Map<string, { name: string; stateType: string | null; cents: number }>;
+  /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
+  pairs: Map<string, number>;
   months: Map<string, number>;
 }
 
@@ -91,6 +93,7 @@ function emptyYear(fy: number): YearData {
     agencies: new Map(),
     ledger: new Map(),
     payees: new Map(),
+    pairs: new Map(),
     months: new Map(),
   };
 }
@@ -148,6 +151,8 @@ async function readBiennium(
     const p = d.payees.get(pkey);
     if (p) p.cents += r.cents;
     else d.payees.set(pkey, { name: r.vendor, stateType, cents: r.cents });
+    const pair = `${r.agency}\u0000${r.vendor}`;
+    d.pairs.set(pair, (d.pairs.get(pair) ?? 0) + r.cents);
   }
   return years;
 }
@@ -184,7 +189,18 @@ function buildYear(d: YearData): {
     cents: p.cents,
     stateType: p.stateType,
   }));
-  const payees = buildPayees(payeeInputs, d.totalCents, WA_PRIVACY, WA.topPayees, waDisplayName);
+  const payees = buildPayees(
+    payeeInputs,
+    d.totalCents,
+    WA_PRIVACY,
+    WA.topPayees,
+    waDisplayName,
+    // Who each agency paid, for the payee ledger.
+    [...d.pairs].map(([k, cents]) => {
+      const [agency = "", name = ""] = k.split("\u0000");
+      return { name, cents, agency };
+    }),
+  );
   printHeldForReview(fy, payees.heldForReview);
 
   const url = workbookUrl(bienniumOf(fy));

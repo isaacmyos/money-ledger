@@ -38,6 +38,8 @@ export interface NcYearData {
   agencies: Map<string, number>;
   /** By payee name as recorded. */
   vendors: Map<string, number>;
+  /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
+  pairs: Map<string, number>;
   /** By account title, account group and mapped category. */
   categories: Map<string, NcCategoryRow>;
   /** By budget code title, for the cross-check with the budget files. */
@@ -81,6 +83,7 @@ export async function fetchNcYear(options: CacheOptions, fy: number): Promise<Nc
     residueRows: 0,
     agencies: new Map(),
     vendors: new Map(),
+    pairs: new Map(),
     categories: new Map(),
     budgetCodes: new Map(),
     file: { url: spec.url, path },
@@ -107,6 +110,8 @@ export async function fetchNcYear(options: CacheOptions, fy: number): Promise<Nc
     data.agencies.set(agency, (data.agencies.get(agency) ?? 0) + cents);
     const vendor = r.vendor!;
     data.vendors.set(vendor, (data.vendors.get(vendor) ?? 0) + cents);
+    const pair = `${agency}\u0000${vendor}`;
+    data.pairs.set(pair, (data.pairs.get(pair) ?? 0) + cents);
     data.budgetCodes.set(budgetCode, (data.budgetCodes.get(budgetCode) ?? 0) + cents);
 
     const code = r.account_description!.trim();

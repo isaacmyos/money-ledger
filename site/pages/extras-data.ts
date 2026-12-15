@@ -3,6 +3,7 @@
 // (Budget) and its transparency evidence. Each is looked up by the place's id in whatever the
 // build loaded, so a file that lands in data/ shows up with no code naming the place.
 import type { BudgetCensusCrosscheck, BudgetCycleFile } from "../../schema/budgets.ts";
+import type { PayeeLedgerFile } from "../../schema/checkbook-payees.ts";
 import type { CheckbookFile } from "../../schema/checkbook.ts";
 import type { PayrollFile } from "../../schema/payroll.ts";
 import type { CityPensionFile, StatePensionFile } from "../../schema/pensions.ts";
@@ -26,6 +27,8 @@ export interface ExtraData {
   budgets: ReadonlyMap<string, PlaceBudgets>;
   /** The place's own payroll files (data/payroll/), where one is published and built. */
   payroll?: ReadonlyMap<string, PayrollFile>;
+  /** Every payee a checkbook paid (data/checkbooks/payees/), where the run wrote a ledger. */
+  payees?: ReadonlyMap<string, PayeeLedgerFile>;
   /** Place ids with a transparency evidence page in the place's tabs. */
   transparency: ReadonlySet<string>;
 }

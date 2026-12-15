@@ -84,6 +84,12 @@ function buildYear(d: MnData, fy: number) {
           MN_PRIVACY,
           MN.topPayees,
           (s) => s.replace(/\s+/g, " ").trim(),
+          // Who each agency paid: the site publishes it for FY2026 only, as its own file.
+          fy === 2026
+            ? [...d.agencyPayees2026].flatMap(([agency, list]) =>
+                list.map((p) => ({ name: p.name, cents: p.dollars * 100, agency })),
+              )
+            : undefined,
         )
       : { note: `The Minnesota site's payee file starts in FY${MN.firstPayeeYear}.` };
   if ("rows" in payees) printHeldForReview(fy, payees.heldForReview);
@@ -321,7 +327,11 @@ async function main(): Promise<void> {
       "Payees MMB masks as not public data are counted with payments to individuals, as is the Minnesota site's own combined row of payees it judged to be private individuals (one row in its file, so the count of withheld payees is a floor).",
     ],
   };
-  await writeOutputs(MN.st, file, sources(d), options.manifest);
+  await writeOutputs(MN.st, file, sources(d), options.manifest, {
+    sourceThreshold: 5_000,
+    basisNote:
+      "Payees by year come from the Minnesota site's file of every payee paid $5,000 or more in a fiscal year (FY2019 to FY2026); who each agency paid comes from its FY2026 agency-to-payee file.",
+  });
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${MN.fips}.json: ${years.length} years, ${failed.length} failed checks`,

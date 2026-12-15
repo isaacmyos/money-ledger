@@ -202,8 +202,9 @@ function buildYear(files: BosYearFiles, sums: BosYearSums): Built {
       ].join(", ")}`,
     );
 
+  // Every ledger row names its department and payee, so the payee ledger gets who paid whom.
   const payees = buildPayees(
-    [...sums.payees.entries()].map(([name, cents]) => ({ name, cents })),
+    [...sums.ledger.values()].map((r) => ({ name: r.payee, cents: r.cents, agency: r.dept })),
     totalCents,
     BOS_PRIVACY,
     BOS.topPayees,

@@ -329,6 +329,12 @@ export function buildYear(y: BalYearSums, total: TableTotal): Built {
     BAL_PRIVACY,
     BAL.topPayees,
     balCleanName,
+    // Who each agency paid, for the payee ledger: the ledger rows name both.
+    [...y.ledger.values()].map((r) => ({
+      name: r.payee,
+      cents: r.cents,
+      agency: r.agency || NO_AGENCY,
+    })),
   );
   printHeldForReview(fy, payees.heldForReview);
 

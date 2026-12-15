@@ -12,6 +12,7 @@ import {
 import { apportion, centsToDollars } from "./apportion.ts";
 import { fiscalYearLabel, nameKey, slug } from "./normalize.ts";
 import type { PayeeTotals } from "./privacy.ts";
+import { collectLedgerYear, type LedgerYear } from "./ledger.ts";
 
 export interface AgencyInput {
   /** The state's own agency label. */
@@ -185,6 +186,59 @@ function monthly(input: YearInput, total: number): CheckbookYear["monthly"] {
 /** sha256 of the empty string: no names withheld because no payee names were read. */
 const EMPTY_DIGEST = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
 
+/**
+ * The payee ledger's view of the year (lib/ledger.ts): every listed organization in whole
+ * dollars, the top rows exactly as the checkbook file has them, and who each agency paid.
+ */
+function ledgerYear(input: YearInput, year: CheckbookYear): LedgerYear | null {
+  if (!("rows" in input.payees) || !("rows" in year.payees)) return null;
+  const p = input.payees;
+  const yp = year.payees;
+  const top = new Map<string, number>();
+  p.rows.forEach((r, i) => {
+    if (r.key !== undefined) top.set(r.key, yp.rows[i]!.amount);
+  });
+  const dollarsOf = (key: string, cents: number) => top.get(key) ?? centsToDollars(cents);
+  // An agency label to the id the year's agency rows give it.
+  const ids = new Map(year.byAgency.map((a) => [nameKey(a.name), a]));
+  const agencies =
+    p.ledger.byAgency === null
+      ? null
+      : [...p.ledger.byAgency.entries()].map(([label, a]) => {
+          const row = ids.get(nameKey(input.agencyName(label)));
+          return {
+            id: row?.id ?? slug(input.agencyName(label)),
+            name: row?.name ?? input.agencyName(label),
+            payees: new Map([...a.payees].map(([k, c]) => [k, centsToDollars(c)])),
+            individuals: centsToDollars(a.individualsCents),
+            notItemized: centsToDollars(a.notItemizedCents),
+            held: centsToDollars(a.heldCents),
+            other: centsToDollars(a.otherCents),
+          };
+        });
+  return {
+    fiscalYear: year.fiscalYear,
+    label: year.label,
+    complete: year.complete,
+    precision: year.precision,
+    total: yp.total,
+    rows: p.ledger.rows.map((r) => ({
+      key: r.key,
+      name: r.name,
+      originalNames: r.originalNames,
+      kind: r.kind,
+      amount: dollarsOf(r.key, r.cents),
+    })),
+    individuals: yp.individuals.amount,
+    individualsPayees: yp.individuals.payees,
+    notItemized: yp.notItemized.amount,
+    held: centsToDollars(p.ledger.heldCents),
+    heldPayees: p.ledger.heldCount,
+    personKeys: p.ledger.personKeys,
+    agencies,
+  };
+}
+
 export function assembleYear(input: YearInput): {
   year: CheckbookYear;
   redaction: CheckbookRedactionYear;
@@ -220,5 +274,7 @@ export function assembleYear(input: YearInput): {
     })),
     namesDigest: p?.namesDigest ?? EMPTY_DIGEST,
   };
+  const ledger = ledgerYear(input, year);
+  if (ledger !== null) collectLedgerYear(ledger);
   return { year, redaction };
 }

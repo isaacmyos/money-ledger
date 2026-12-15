@@ -159,6 +159,8 @@ function buildYear(y: YearFiles, codeNames: ReadonlyMap<string, string>): Built 
   const agencies: AgencyInput[] = [];
   const categories: CategoryInput[] = [];
   const payees = new Map<string, number>();
+  // Who each agency paid, for the payee ledger.
+  const pairs: { name: string; cents: number; agency: string }[] = [];
   let zeroLines = 0;
   for (const g of y.groups) {
     const label = agencyLabel(g.agencyCode, g.agencyName, codeNames);
@@ -171,6 +173,7 @@ function buildYear(y: YearFiles, codeNames: ReadonlyMap<string, string>): Built 
       cents: g.cents,
     });
     payees.set(g.supplier, (payees.get(g.supplier) ?? 0) + g.cents);
+    pairs.push({ name: g.supplier, cents: g.cents, agency: label });
     if (g.cents === 0) zeroLines += g.lines;
   }
   const unmapped = categories
@@ -185,6 +188,7 @@ function buildYear(y: YearFiles, codeNames: ReadonlyMap<string, string>): Built 
     DC_PRIVACY,
     DC.topPayees,
     dcCleanName,
+    pairs,
   );
   printHeldForReview(fy, built.heldForReview);
 

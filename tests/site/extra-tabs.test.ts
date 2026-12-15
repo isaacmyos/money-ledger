@@ -85,7 +85,9 @@ describe("Agencies & payees", () => {
         html.indexOf("</table>", html.indexOf('id="payee-table"')),
       );
       // Rows past the first 25 are folded under "Show all" (class st-x), still in the page.
-      const shown = [...table.matchAll(/<tr(?: class="st-x")?><th scope="row">([^<]*)/g)].map((m) =>
+      // A name links to its payee page or its row in the table of every payee (pages/payees.ts).
+      const rowName = /<tr(?: class="st-x")?><th scope="row">(?:<a [^>]*>)?([^<]*)/g;
+      const shown = [...table.matchAll(rowName)].map((m) =>
         // A name the source cut off is shown with an ellipsis (site/pages/shortened.ts).
         text(m[1] ?? "")
           .trim()

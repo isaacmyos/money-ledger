@@ -104,6 +104,7 @@ import {
   workforceTab,
 } from "./extra-tabs.ts";
 import { payrollPages } from "./payroll.ts";
+import { payeePages } from "./payees.ts";
 import { agenciesGapTab, budgetGapTab, gapFor, gapSentence } from "./gap-tabs.ts";
 
 // ---------- Frame ----------
@@ -1279,6 +1280,11 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
       if (payroll !== null && html !== "")
         for (const p of payrollPages(c, payroll))
           pages.push({ path: p.path, html: frame(c, "workforce", p.title, p.description, p.body) });
+      // The payee ledger's pages under the Payees tab: every payee, and the largest payees.
+      const checkbook = tab.key === "agencies" ? extras(data, file).checkbook : null;
+      if (checkbook !== null && html !== "")
+        for (const p of payeePages(c, checkbook))
+          pages.push({ path: p.path, html: frame(c, "agencies", p.title, p.description, p.body) });
     }
   });
   return pages;

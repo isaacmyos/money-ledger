@@ -29,6 +29,8 @@ export interface SdYearData {
   agencies: Map<string, { cents: number; rows: number }>;
   /** By payee name as recorded. */
   vendors: Map<string, number>;
+  /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
+  pairs: Map<string, number>;
   /** By calendar month of the payment date, "YYYY-MM". */
   months: Map<string, number>;
   /** Earliest and latest payment and invoice dates (YYYYMMDD). */
@@ -62,6 +64,7 @@ export async function fetchSdYear(options: CacheOptions, fy: number): Promise<Sd
     negative: { rows: 0, cents: 0 },
     agencies: new Map(),
     vendors: new Map(),
+    pairs: new Map(),
     months: new Map(),
     paymentDates: { first: "99999999", last: "00000000" },
     firstDocumentDate: "99999999",
@@ -94,6 +97,8 @@ export async function fetchSdYear(options: CacheOptions, fy: number): Promise<Sd
     data.agencies.set(agency, a);
     const vendor = r[SD_FIELDS.vendorName]!;
     data.vendors.set(vendor, (data.vendors.get(vendor) ?? 0) + cents);
+    const pair = `${agency}\u0000${vendor}`;
+    data.pairs.set(pair, (data.pairs.get(pair) ?? 0) + cents);
     const month = `${paid.slice(0, 4)}-${paid.slice(4, 6)}`;
     data.months.set(month, (data.months.get(month) ?? 0) + cents);
     if (paid < data.paymentDates.first) data.paymentDates.first = paid;

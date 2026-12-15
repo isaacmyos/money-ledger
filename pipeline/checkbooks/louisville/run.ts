@@ -344,6 +344,8 @@ export function buildYear(files: LouYearFiles, sums: LouYearSums): Built {
     LOU_PRIVACY,
     LOU.topPayees,
     louCleanName,
+    // Who each agency paid, for the payee ledger: the ledger rows name both.
+    [...sums.ledger.values()].map((r) => ({ name: r.payee, cents: r.cents, agency: r.agency })),
   );
   printHeldForReview(fy, payees.heldForReview);
 

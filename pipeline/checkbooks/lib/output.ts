@@ -1,12 +1,15 @@
 // Write a state's checkbook outputs: the validated file data/checkbooks/<fips>.json, its sources
 // data/sources/checkbooks-<st>.json and the raw-file manifest data/raw-manifests/checkbooks-<st>.json.
 // Nothing is written unless the checkbook file validates, so a failed check never lands in data/.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { validatePayeeLedger } from "../../../schema/checkbook-payees.ts";
 import { validateCheckbookFile, type CheckbookFile } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
 import { validateSources } from "../../../schema/validate.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { readManifest, sortedManifest, type Manifest } from "../../lib/manifest.ts";
+import { buildLedgerFile, ledgerText, takeLedgerYears } from "./ledger.ts";
 import type { CacheOptions } from "./stream-download.ts";
 
 export const REPO_ROOT = join(import.meta.dirname, "..", "..", "..");
@@ -42,11 +45,20 @@ export function printHeldForReview(
     );
 }
 
+/** How the payee ledger was built, when a run knows more than the shared defaults. */
+export interface LedgerOptions {
+  /** A line for the ledger's notes, e.g. where agency × payee comes from. */
+  basisNote?: string;
+  /** The source's own listing threshold in dollars, when it has one (Minnesota: $5,000). */
+  sourceThreshold?: number;
+}
+
 export async function writeOutputs(
   st: string,
   file: CheckbookFile,
   sources: Source[],
   manifest: Manifest,
+  ledgerOptions: LedgerOptions = {},
 ): Promise<void> {
   // The manifest records what was downloaded, so it is kept even when a check below fails.
   await writeJsonIfChanged(manifestPath(st), sortedManifest(manifest));
@@ -65,5 +77,20 @@ export async function writeOutputs(
       if (r && !known.has(r.sourceId))
         throw new Error(`FY${y.fiscalYear}: unknown source ${r.sourceId}`);
   await writeJsonIfChanged(join(REPO_ROOT, "data", "checkbooks", `${valid.placeId}.json`), valid);
+  // The payee ledger beside it: every organization, from the years this run assembled.
+  const ledger = buildLedgerFile(valid, takeLedgerYears(), ledgerOptions);
+  if (ledger !== null) {
+    const checked = validatePayeeLedger(ledger, `payee ledger ${st}`);
+    const dir = join(REPO_ROOT, "data", "checkbooks", "payees");
+    const path = join(dir, `${valid.placeId}.json`);
+    const text = ledgerText(checked);
+    if (!existsSync(path) || readFileSync(path, "utf8") !== text) {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(path, text);
+    }
+    console.log(
+      `Payee ledger: ${checked.payees.length.toLocaleString("en-US")} payees, threshold $${checked.threshold.dollars.toLocaleString("en-US")}, ${checked.agencies.length} agencies × ${checked.agencyYears.length} years, ${(text.length / 1e6).toFixed(2)} MB`,
+    );
+  }
   await writeJsonIfChanged(join(REPO_ROOT, "data", "sources", `checkbooks-${st}.json`), sorted);
 }

@@ -21,7 +21,7 @@ export function uiCss(): string {
 /** Bytes the minified ui.css may weigh: 60 KB, counted as the reviews count (1 KB = 1,000). */
 export const UI_CSS_BUDGET = 60_000;
 
-export type CssPart = "compare" | "extra" | "go-deeper" | "payroll" | "styleguide";
+export type CssPart = "compare" | "extra" | "go-deeper" | "payees" | "payroll" | "styleguide";
 
 /** A part some pages add after ui.css. */
 export function cssPart(name: CssPart): string {
@@ -32,7 +32,7 @@ export function cssPart(name: CssPart): string {
 export function styleguideCss(): string {
   return [
     uiCss(),
-    ...(["extra", "compare", "go-deeper", "payroll", "styleguide"] as const).map(cssPart),
+    ...(["extra", "compare", "go-deeper", "payroll", "payees", "styleguide"] as const).map(cssPart),
   ].join("\n");
 }
 

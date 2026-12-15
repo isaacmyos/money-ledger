@@ -64,6 +64,8 @@ interface YearData {
     { agency: string; category: string; detail: string; type: string; cents: number }
   >;
   payees: Map<string, number>;
+  /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
+  pairs: Map<string, number>;
   page: { asOf: string; agencies: { name: string; cents: number }[] };
 }
 
@@ -80,6 +82,7 @@ async function readYear(
     agencies: new Map(),
     ledger: new Map(),
     payees: new Map(),
+    pairs: new Map(),
     page: parseAgencyPage(readFileSync(join(REPO_ROOT, agencyPagePath(fy)), "utf8"), fy),
   };
   for await (const r of moRows(REPO_ROOT, fy)) {
@@ -104,6 +107,8 @@ async function readYear(
         cents: r.cents,
       });
     d.payees.set(r.vendor, (d.payees.get(r.vendor) ?? 0) + r.cents);
+    const pair = `${r.agency}\u0000${r.vendor}`;
+    d.pairs.set(pair, (d.pairs.get(pair) ?? 0) + r.cents);
   }
   return d;
 }
@@ -147,7 +152,17 @@ function buildYear(d: YearData): {
     );
 
   const payeeInputs: PayeeInput[] = [...d.payees].map(([name, cents]) => ({ name, cents }));
-  const payees = buildPayees(payeeInputs, d.totalCents, MO_PRIVACY, MO.topPayees, (s) => s);
+  const payees = buildPayees(
+    payeeInputs,
+    d.totalCents,
+    MO_PRIVACY,
+    MO.topPayees,
+    (s) => s,
+    [...d.pairs].map(([k, cents]) => {
+      const [agency = "", name = ""] = k.split("\u0000");
+      return { name, cents, agency };
+    }),
+  );
   printHeldForReview(fy, payees.heldForReview);
 
   const file = `${fileUrl(fy)} (Expenditures ${fy}.txt, served as EXP_${fy}.txt by the page's "Expenditures ${fy}" link)`;

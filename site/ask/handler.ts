@@ -21,7 +21,7 @@ import {
   type ModelResponse,
   type Usage,
 } from "./answer.ts";
-import type { AskData, AskIndexEntry, AskLink, AskPlace } from "./facts.ts";
+import type { AskData, AskIndexEntry, AskLink, AskPayees, AskPlace } from "./facts.ts";
 import { storeFor, type Store } from "./store.ts";
 import type { Facts } from "./tools.ts";
 
@@ -95,10 +95,24 @@ export function fileFacts(dir: string): Facts {
   const read = (name: string): unknown => JSON.parse(readFileSync(join(dir, name), "utf8"));
   const head = read("index.json") as Pick<AskData, "index" | "updated">;
   const cache = new Map<string, AskPlace | null>();
+  const payeeCache = new Map<string, AskPayees | null>();
   const ids = new Set(head.index.map((p) => p.id));
   return {
     index: head.index,
     updated: head.updated,
+    payees: (id) => {
+      if (!ids.has(id)) return null;
+      let p = payeeCache.get(id);
+      if (p === undefined) {
+        try {
+          p = read(`payees/${id}.json`) as AskPayees;
+        } catch {
+          p = null;
+        }
+        payeeCache.set(id, p);
+      }
+      return p;
+    },
     place: (id) => {
       if (!ids.has(id)) return null;
       let p = cache.get(id);
@@ -114,7 +128,13 @@ export function fileFacts(dir: string): Facts {
 /** Facts held in memory (tests, and the build's own checks). */
 export function memoryFacts(data: AskData): Facts {
   const byId = new Map(data.places.map((p) => [p.id, p]));
-  return { index: data.index, updated: data.updated, place: (id) => byId.get(id) ?? null };
+  const payees = new Map((data.payees ?? []).map((p) => [p.id, p]));
+  return {
+    index: data.index,
+    updated: data.updated,
+    place: (id) => byId.get(id) ?? null,
+    payees: (id) => payees.get(id) ?? null,
+  };
 }
 
 // ---------- the reader's page ----------

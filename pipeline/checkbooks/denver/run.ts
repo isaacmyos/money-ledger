@@ -263,6 +263,8 @@ function buildYear(files: DenYearFiles, sums: DenYearSums): Built {
     DEN_PRIVACY,
     DEN.topPayees,
     denCleanName,
+    // Who each department paid, for the payee ledger: the ledger rows name both.
+    [...sums.ledger.values()].map((r) => ({ name: r.payee, cents: r.cents, agency: r.dept })),
   );
   printHeldForReview(fy, payees.heldForReview);
 

@@ -2,6 +2,7 @@
 // (for agencies and categories), by payee, by month, and by payment status (the independent total).
 // Results are cached as CSV pages in data/raw/checkbooks/ct/ and streamed back. Aliases never
 // reuse a column name: SoQL resolves GROUP BY and ORDER BY names to aliases first.
+import { AGENCY_PAYEE_YEARS } from "../../../schema/checkbook-payees.ts";
 import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
 import type { CacheOptions } from "../lib/stream-download.ts";
@@ -12,7 +13,7 @@ const where = (fy: number, paidOnly = true) =>
 
 export function ctQueries(
   fy: number,
-): Record<"ledger" | "payees" | "monthly" | "status", SoqlQuery> {
+): Record<"ledger" | "payees" | "agencyPayees" | "monthly" | "status", SoqlQuery> {
   const base = { domain: CT.domain, dataset: CT.dataset };
   return {
     ledger: {
@@ -36,6 +37,18 @@ export function ctQueries(
       where: where(fy),
       group: ["vendor", "vendor_type"],
       order: ["vendor", "vendor_type"],
+    },
+    agencyPayees: {
+      ...base,
+      select: [
+        `${CT.agencyField} AS agency_name`,
+        "vendor",
+        "vendor_type",
+        "sum(amount) AS amount",
+      ],
+      where: where(fy),
+      group: [CT.agencyField, "vendor", "vendor_type"],
+      order: [CT.agencyField, "vendor", "vendor_type"],
     },
     monthly: {
       ...base,
@@ -77,6 +90,8 @@ export interface CtYearData {
   fiscalYear: number;
   ledger: CtLedgerRow[];
   payees: CtPayeeRow[];
+  /** Who each agency paid, for the payee ledger's latest years; null for earlier years. */
+  agencyPayees: (CtPayeeRow & { agency: string })[] | null;
   monthly: { period: number; cents: number }[];
   status: { status: string; cents: number; payments: number }[];
   receipts: Record<"ledger" | "payees" | "monthly" | "status", string>;
@@ -92,6 +107,11 @@ export async function fetchCtYear(options: CacheOptions, fy: number): Promise<Ct
     payees: await fetchSoqlPages(options, q.payees, dir, "payees"),
     monthly: await fetchSoqlPages(options, q.monthly, dir, "monthly"),
     status: await fetchSoqlPages(options, q.status, dir, "status"),
+    // Agency × payee only for the years the payee ledger keeps it (AGENCY_PAYEE_YEARS).
+    agencyPayees:
+      fy > CT.lastYear - AGENCY_PAYEE_YEARS
+        ? await fetchSoqlPages(options, q.agencyPayees, dir, "agency-payees")
+        : null,
   };
   const ledger: CtLedgerRow[] = [];
   for await (const r of pagedRecords(pages.ledger))
@@ -111,6 +131,17 @@ export async function fetchCtYear(options: CacheOptions, fy: number): Promise<Ct
       vendorType: r.vendor_type ?? "",
       cents: parseCents(r.amount ?? ""),
     });
+  let agencyPayees: CtYearData["agencyPayees"] = null;
+  if (pages.agencyPayees !== null) {
+    agencyPayees = [];
+    for await (const r of pagedRecords(pages.agencyPayees))
+      agencyPayees.push({
+        agency: r.agency_name ?? "",
+        vendor: r.vendor ?? "",
+        vendorType: r.vendor_type ?? "",
+        cents: parseCents(r.amount ?? ""),
+      });
+  }
   const monthly: CtYearData["monthly"] = [];
   for await (const r of pagedRecords(pages.monthly))
     monthly.push({ period: count(r.fy_period), cents: parseCents(r.amount ?? "") });
@@ -125,6 +156,7 @@ export async function fetchCtYear(options: CacheOptions, fy: number): Promise<Ct
     fiscalYear: fy,
     ledger,
     payees,
+    agencyPayees,
     monthly,
     status,
     receipts: {

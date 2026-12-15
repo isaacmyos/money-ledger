@@ -27,6 +27,7 @@ import { validateCpi, type CpiFile } from "../pipeline/prices/schema.ts";
 import { validatePlaceFile, validateSources } from "../schema/validate.ts";
 import { validateBudgetCrosscheck, validateBudgetCycle } from "../schema/budgets.ts";
 import { validateCheckbookFile, type CheckbookFile } from "../schema/checkbook.ts";
+import { validatePayeeLedger, type PayeeLedgerFile } from "../schema/checkbook-payees.ts";
 import { validateGapsFile, type Gap } from "../schema/gaps.ts";
 import { validateCityPensionFile, validateStatePensionFile } from "../schema/pensions.ts";
 import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.ts";
@@ -288,6 +289,9 @@ async function loadExtras(
           ] as const,
       ),
     );
+  // The payee ledgers beside the checkbooks (data/checkbooks/payees/), read alongside them.
+  const ledgers = read<PayeeLedgerFile>(join("checkbooks", "payees"), validatePayeeLedger);
+  ledgers.catch(() => undefined);
   const [checkbooks, workforce, payroll, pensions, budgetDirs, licenses] = await Promise.all([
     read<CheckbookFile>("checkbooks", validateCheckbookFile),
     read<WorkforceFile>("workforce", validateWorkforceFile),
@@ -300,6 +304,7 @@ async function loadExtras(
     names(join(DATA, "budgets")),
     readLicenses(join(DATA, "checkbooks", "LICENSES.md")),
   ]);
+  const payees = await ledgers;
   const budgets = await Promise.all(
     budgetDirs
       .filter((d) => /^(\d{2}|\d{7})$/.test(d))
@@ -324,6 +329,7 @@ async function loadExtras(
   );
   return {
     checkbooks: new Map(checkbooks),
+    payees: new Map(payees),
     workforce: new Map(workforce),
     payroll: new Map(payroll),
     pensions: new Map(pensions),

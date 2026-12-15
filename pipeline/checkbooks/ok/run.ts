@@ -81,6 +81,8 @@ interface YearData {
     { account: string; accountName: string; agency: string; type: string; cents: number }
   >;
   payees: Map<string, number>;
+  /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
+  pairs: Map<string, number>;
   months: Map<string, number>;
   store: { lines: number; cents: number };
 }
@@ -108,6 +110,7 @@ async function readYear(
     agencies: new Map(),
     ledger: new Map(),
     payees: new Map(),
+    pairs: new Map(),
     months: new Map(),
     store: { lines: 0, cents: 0 },
   };
@@ -140,6 +143,8 @@ async function readYear(
           cents: row.cents,
         });
       d.payees.set(row.vendor, (d.payees.get(row.vendor) ?? 0) + row.cents);
+      const pair = `${row.agency}\u0000${row.vendor}`;
+      d.pairs.set(pair, (d.pairs.get(pair) ?? 0) + row.cents);
     }
     // Each file holds one quarter: its three months, in order.
     const expected = [0, 1, 2].map((i) => {
@@ -177,7 +182,17 @@ function buildYear(src: OkYearSource, d: YearData) {
     );
 
   const payeeInputs: PayeeInput[] = [...d.payees].map(([name, cents]) => ({ name, cents }));
-  const payees = buildPayees(payeeInputs, d.totalCents, OK_PRIVACY, OK.topPayees, (s) => s);
+  const payees = buildPayees(
+    payeeInputs,
+    d.totalCents,
+    OK_PRIVACY,
+    OK.topPayees,
+    (s) => s,
+    [...d.pairs].map(([k, cents]) => {
+      const [agency = "", name = ""] = k.split("\u0000");
+      return { name, cents, agency };
+    }),
+  );
   printHeldForReview(fy, payees.heldForReview);
 
   const files = src.resources.map((r) => resourceUrl(src, r)).join(", ");

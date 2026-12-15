@@ -110,6 +110,7 @@ function buildYear(d: OrYearData) {
   const agencies = new Map<string, number>();
   const categories = new Map<string, CategoryInput>();
   const payees = new Map<string, PayeeInput>();
+  const pairs = new Map<string, number>();
   let unmapped = 0;
   for (const r of d.rows) {
     if (!r.agencyCode) throw new Error(`FY${fy}: a row has no agency number`);
@@ -135,6 +136,8 @@ function buildYear(d: OrYearData) {
     const p = payees.get(pk) ?? { name: vendor, cents: 0, stateType };
     p.cents += r.cents;
     payees.set(pk, p);
+    const pair = `${r.agency}\u0000${vendor}`;
+    pairs.set(pair, (pairs.get(pair) ?? 0) + r.cents);
   }
   if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
     throw new Error(
@@ -147,6 +150,11 @@ function buildYear(d: OrYearData) {
     OR_PRIVACY,
     OR.topPayees,
     (s) => s,
+    // Who each agency paid, for the payee ledger.
+    [...pairs].map(([k, cents]) => {
+      const [agency = "", name = ""] = k.split("\u0000");
+      return { name, cents, agency };
+    }),
   );
   printHeldForReview(fy, payeeTotals.heldForReview);
 

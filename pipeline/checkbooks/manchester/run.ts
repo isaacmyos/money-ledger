@@ -185,7 +185,10 @@ export function buildYear(fy: number, list: ManList): Built {
   const agencies: AgencyInput[] = [];
   const categories: CategoryInput[] = [];
   const payeeCents = new Map<string, number>();
+  // Who each department paid, for the payee ledger.
+  const pairs: { name: string; cents: number; agency: string }[] = [];
   for (const r of list.rows) {
+    pairs.push({ name: r.vendor, cents: r.cents, agency: r.department });
     agencies.push({ name: r.department, cents: r.cents, count: null });
     const mapped = mapCategory(MAN_CATEGORY_RULES, {
       code: r.description,
@@ -213,6 +216,7 @@ export function buildYear(fy: number, list: ManList): Built {
     MAN_PRIVACY,
     MAN.topPayees,
     manCleanName,
+    pairs,
   );
   printHeldForReview(fy, payees.heldForReview);
 

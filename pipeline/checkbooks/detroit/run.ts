@@ -302,6 +302,8 @@ function buildYear(fy: number, files: DetFiles, sums: DetYearSums): Built {
     DET_PRIVACY,
     DET.topPayees,
     detCleanName,
+    // Who each agency paid, for the payee ledger: the ledger rows name both.
+    [...sums.ledger.values()].map((r) => ({ name: r.payee, cents: r.cents, agency: r.agency })),
   );
   printHeldForReview(fy, payees.heldForReview);
 

@@ -211,6 +211,8 @@ function buildYear(fy: number, slices: SliceData[]): Built {
   const agencies: AgencyInput[] = [];
   const categories: CategoryInput[] = [];
   const payeeCents = new Map<string, number>();
+  // Who each department paid, for the payee ledger.
+  const pairs: { name: string; cents: number; agency: string }[] = [];
   const monthCents = new Map<string, number>();
   const kinds = new Map<string, string>();
   const kindOf = (payee: string) => {
@@ -288,6 +290,11 @@ function buildYear(fy: number, slices: SliceData[]): Built {
           cents,
           count: l.lines,
         });
+        pairs.push({
+          name: p.vendor,
+          cents,
+          agency: l.deptName === "" ? NO_COST_CENTER : l.deptName,
+        });
         const mapped = mapCategory(KC_CATEGORY_RULES, {
           code: l.account,
           name: l.accountName,
@@ -318,6 +325,7 @@ function buildYear(fy: number, slices: SliceData[]): Built {
     KC_PRIVACY,
     KC.topPayees,
     (spelling) => kcCleanName(spelling),
+    pairs,
   );
   printHeldForReview(fy, payees.heldForReview);
 

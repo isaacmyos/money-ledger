@@ -10,6 +10,7 @@ import { renderHome } from "./home.ts";
 import { renderInfoPages } from "./info.ts";
 import { renderPlace, type RenderedPage } from "./place.ts";
 import { renderPlaces } from "./places.ts";
+import { payeeDataFiles } from "./payees.ts";
 import { searchIndex } from "./search-data.ts";
 
 export type { RenderedPage };
@@ -37,5 +38,7 @@ export function extraFiles(data: SiteData): { path: string; body: string }[] {
       path: `data/places/${f.place.id}.json`,
       body: JSON.stringify(f),
     })),
+    // The table of every payee reads these (pages/payees.ts, payees-client.ts).
+    ...payeeDataFiles(data),
   ];
 }

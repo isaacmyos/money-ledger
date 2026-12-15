@@ -178,6 +178,38 @@
       "bytes": 2120956
     },
     {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20program%20AS%20agency_name%2C%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202024%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20program%2C%20vendor%2C%20vendor_type%20ORDER%20BY%20program%2C%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "agency-payees, page 1",
+      "path": "data/raw/checkbooks/ct/fy2024/agency-payees-p0.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "a6d8b36e041923448fc3d530d9fc6880dd22a5c4dd1b0705ee9bf7226bbd2a00",
+      "bytes": 4038884
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20program%20AS%20agency_name%2C%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202024%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20program%2C%20vendor%2C%20vendor_type%20ORDER%20BY%20program%2C%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%2050000",
+      "label": "agency-payees, page 2",
+      "path": "data/raw/checkbooks/ct/fy2024/agency-payees-p1.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "14bb4a15207b5570883f44d5fe06e8477c323e6a8fda07dc7b1feaeb36bb929e",
+      "bytes": 3031
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20program%20AS%20agency_name%2C%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202025%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20program%2C%20vendor%2C%20vendor_type%20ORDER%20BY%20program%2C%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "agency-payees, page 1",
+      "path": "data/raw/checkbooks/ct/fy2025/agency-payees-p0.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "938c614a78bf41e17b5054ca04fd5a62735ba01b84604b09483c3140fd497971",
+      "bytes": 4021304
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20program%20AS%20agency_name%2C%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202026%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20program%2C%20vendor%2C%20vendor_type%20ORDER%20BY%20program%2C%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "agency-payees, page 1",
+      "path": "data/raw/checkbooks/ct/fy2026/agency-payees-p0.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "5bb5c9f7991593ed1b926c321ed552914eac7c5f3d07b6ffe6e6d5606da0e409",
+      "bytes": 3740316
+    },
+    {
       "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202020%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20vendor%2C%20vendor_type%20ORDER%20BY%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
       "label": "payees, page 1",
       "path": "data/raw/checkbooks/ct/fy2020/payees-p0.csv",

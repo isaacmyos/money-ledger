@@ -40,6 +40,8 @@ export interface NvYearData {
   agencies: Map<string, number>;
   /** By payee name as recorded and the vendor type derived from its code (nvVendorType). */
   payees: Map<string, { name: string; type: string; cents: number }>;
+  /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
+  pairs: Map<string, number>;
   /** By object code, object name and mapping rule. */
   categories: Map<string, NvCategoryRow>;
   /** The Statewide Expenditure Summary's total for the year, in cents. */
@@ -138,6 +140,7 @@ export async function fetchNvYear(options: CacheOptions, fy: number): Promise<Nv
     noVendor: { rows: 0, cents: 0 },
     agencies: new Map(),
     payees: new Map(),
+    pairs: new Map(),
     categories: new Map(),
     summaryCents: nvSummaryTotalCents(readFileSync(join(options.repoRoot, summaryPath), "utf8")),
     csv: { url: nvCsvUrl(fy), path: csvPath },
@@ -168,6 +171,8 @@ export async function fetchNvYear(options: CacheOptions, fy: number): Promise<Nv
     const p = data.payees.get(pkey) ?? { name, type, cents: 0 };
     p.cents += cents;
     data.payees.set(pkey, p);
+    const pair = `${dept}\u0000${name}`;
+    data.pairs.set(pair, (data.pairs.get(pair) ?? 0) + cents);
 
     const code = nvCode(r["General Ledger Code"]);
     const glName = r["General Ledger Description"].trim();

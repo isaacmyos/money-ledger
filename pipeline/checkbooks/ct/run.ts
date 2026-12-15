@@ -78,7 +78,18 @@ function buildYear(d: CtYearData): {
     CT_PRIVACY,
     CT.topPayees,
     (s) => s.replace(/\s+/g, " ").trim(),
+    d.agencyPayees?.map((p) => ({
+      name: p.vendor,
+      cents: p.cents,
+      stateType: p.vendorType,
+      agency: p.agency,
+    })),
   );
+  if (d.agencyPayees !== null) {
+    const pairCents = d.agencyPayees.reduce((s, p) => s + p.cents, 0);
+    if (pairCents !== totalCents)
+      throw new Error(`FY${fy}: agency × payee sums to ${pairCents} cents, not ${totalCents}`);
+  }
   printHeldForReview(fy, payees.heldForReview);
   const receipt = (query: string, note?: string) => ({
     sourceId: sourceId(fy),

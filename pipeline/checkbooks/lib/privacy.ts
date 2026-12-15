@@ -38,6 +38,49 @@ export interface PayeeInput {
   cents: number;
   /** The state's entity type for this payee, when it records one. */
   stateType?: string | null;
+  /**
+   * The agency that paid, as the state labels it (the same label the run passes to assembleYear's
+   * agencies): rows with one give the payee ledger its agency × payee totals.
+   */
+  agency?: string;
+}
+
+/** One payee in the payee ledger (data/checkbooks/payees/): an organization, by name. */
+export interface LedgerCandidate {
+  key: string;
+  name: string;
+  originalNames: string[];
+  kind: "organization" | "government";
+  cents: number;
+}
+
+/** What one agency paid, by payee key and by bucket, for the payee ledger. */
+export interface AgencyPayeeCents {
+  /** Listed organizations: payee key → cents. */
+  payees: Map<string, number>;
+  individualsCents: number;
+  notItemizedCents: number;
+  /** Payees held back as not confirmed organizations. */
+  heldCents: number;
+  /** Organizations the year's payee totals don't list (a source that publishes agency pairs
+   *  below its payee threshold). */
+  otherCents: number;
+}
+
+/**
+ * The payee ledger's view of the same year: every verified organization (not only the top
+ * rows), the payees held back as unverified, and, where the run gave agencies, who paid whom.
+ * Privacy is the same: people are only ever in `individualsCents`.
+ */
+export interface PayeeLedgerCents {
+  rows: LedgerCandidate[];
+  heldCents: number;
+  heldCount: number;
+  /** Keys withheld as people this year: the ledger keeps a key out in every year if it is one
+   *  in any. Never written to a file. */
+  personKeys: ReadonlySet<string>;
+  /** By the state's agency label; null when the run gave no agencies. */
+  byAgency: Map<string, AgencyPayeeCents> | null;
 }
 
 export type PayeeClass =
@@ -89,6 +132,8 @@ export function classifyPayee(
 
 export interface PayeeTotals {
   rows: {
+    /** The grouping key (nameKey of the cleaned name): never written to a file. */
+    key?: string;
     name: string;
     originalNames: string[];
     kind: "organization" | "government";
@@ -110,6 +155,8 @@ export interface PayeeTotals {
   /** Names held back as unverified: printed by `run.ts --review` for a person to check, and never
    *  written to any file. */
   heldForReview: { name: string; cents: number }[];
+  /** Every organization and the agency pairs, for the payee ledger (lib/ledger.ts). */
+  ledger: PayeeLedgerCents;
 }
 
 interface Group {
@@ -137,6 +184,11 @@ export function buildPayees(
   config: PrivacyConfig,
   topN: number,
   displayName: (spelling: string) => string,
+  /**
+   * Agency × payee rows, for a source that publishes them apart from the payee totals (Minnesota).
+   * Without it, the inputs' own `agency` labels are used, when they have them.
+   */
+  pairs?: readonly PayeeInput[],
 ): PayeeTotals {
   const groups = new Map<string, Group>();
   const clean = config.cleanName ?? ((s: string) => s.trim());
@@ -154,16 +206,20 @@ export function buildPayees(
   const candidates: { g: Group; cls: Extract<PayeeClass, { bucket: "candidate" }> }[] = [];
   let notItemizedCents = 0;
   const notItemizedLabels = new Set<string>();
+  /** What each key is, for the agency pairs: a person, a bulk line, listed or held. */
+  const status = new Map<string, "person" | "bulk" | "listed" | "held" | "other">();
   for (const g of groups.values()) {
     // Any spelling that reads as a person's makes the whole group a person.
     const classes = [...g.spellings.keys()].map((s) => classifyPayee(s, [...g.types], config));
     const person = classes.find((c) => c.bucket === "individual");
     const bulk = classes.find((c) => c.bucket === "not_itemized");
-    if (person)
+    if (person) {
       withheld.push({ key: g.key, reason: person.reason, rule: person.rule, cents: g.cents });
-    else if (bulk) {
+      status.set(g.key, "person");
+    } else if (bulk) {
       notItemizedCents += g.cents;
       notItemizedLabels.add(bulk.label);
+      status.set(g.key, "bulk");
     } else {
       const cls = classes[0] as Extract<PayeeClass, { bucket: "candidate" }>;
       const verified = classes.every((c) => c.bucket === "candidate" && c.verified);
@@ -183,11 +239,79 @@ export function buildPayees(
     }
     const spellings = spellingsByAmount(g);
     rows.push({
+      key: g.key,
       name: displayName(spellings[0]!),
       originalNames: spellings,
       kind: cls.kind,
       cents: g.cents,
     });
+  }
+
+  // The payee ledger: every verified organization, and every unverified one held back. The top
+  // rows above are its first rows, in the same order.
+  const ledgerRows: LedgerCandidate[] = [];
+  let heldCents = 0;
+  let heldCount = 0;
+  for (const { g, cls } of candidates) {
+    if (!cls.verified) {
+      heldCents += g.cents;
+      heldCount += 1;
+      status.set(g.key, "held");
+      continue;
+    }
+    if (g.cents === 0) {
+      status.set(g.key, "other");
+      continue;
+    }
+    const spellings = spellingsByAmount(g);
+    ledgerRows.push({
+      key: g.key,
+      name: displayName(spellings[0]!),
+      originalNames: spellings,
+      kind: cls.kind,
+      cents: g.cents,
+    });
+    status.set(g.key, "listed");
+  }
+  const personKeys = new Set(
+    withheld.filter((w) => w.reason !== "unverified_name_held").map((w) => w.key),
+  );
+  const agencyRows = pairs ?? inputs.filter((p) => p.agency !== undefined);
+  let byAgency: Map<string, AgencyPayeeCents> | null = null;
+  if (agencyRows.length > 0) {
+    byAgency = new Map();
+    for (const p of agencyRows) {
+      const label = p.agency ?? "";
+      const a = byAgency.get(label) ?? {
+        payees: new Map<string, number>(),
+        individualsCents: 0,
+        notItemizedCents: 0,
+        heldCents: 0,
+        otherCents: 0,
+      };
+      byAgency.set(label, a);
+      const name = clean(p.name);
+      const key = nameKey(name);
+      let s = status.get(key);
+      if (s === undefined) {
+        // A pair whose payee the year's totals don't have: classified on its own.
+        const cls = classifyPayee(name, p.stateType ? [p.stateType] : [], config);
+        s =
+          cls.bucket === "individual" ? "person" : cls.bucket === "not_itemized" ? "bulk" : "other";
+      } else if (s === "listed" && pairs !== undefined) {
+        // A separate file may spell a listed payee another way: a spelling that reads as a
+        // person's is counted as one, whatever the totals said.
+        if (classifyPayee(name, p.stateType ? [p.stateType] : [], config).bucket === "individual") {
+          s = "person";
+          personKeys.add(key);
+        }
+      }
+      if (s === "listed") a.payees.set(key, (a.payees.get(key) ?? 0) + p.cents);
+      else if (s === "person") a.individualsCents += p.cents;
+      else if (s === "bulk") a.notItemizedCents += p.cents;
+      else if (s === "held") a.heldCents += p.cents;
+      else a.otherCents += p.cents;
+    }
   }
 
   const individuals = withheld.filter((w) => w.reason !== "unverified_name_held");
@@ -236,5 +360,6 @@ export function buildPayees(
     redaction,
     namesDigest: createHash("sha256").update(digestText).digest("hex"),
     heldForReview,
+    ledger: { rows: ledgerRows, heldCents, heldCount, personKeys, byAgency },
   };
 }

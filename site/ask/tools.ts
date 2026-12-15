@@ -9,6 +9,7 @@ import type {
   AskCheckbookYear,
   AskIndexEntry,
   AskLink,
+  AskPayees,
   AskPlace,
   AskScope,
   AskYear,
@@ -19,6 +20,8 @@ import type {
 export interface Facts {
   index: readonly AskIndexEntry[];
   place(id: string): AskPlace | null;
+  /** The place's payee ledger (every payee), when the site has one. */
+  payees?(id: string): AskPayees | null;
   /** When the data was last refreshed, in words. */
   updated: string;
 }
@@ -534,6 +537,142 @@ export function getCheckbook(facts: Facts, input: Record<string, unknown>): Tool
       "Payments in the government's own accounting system: a different measure from the Census figures, so they won't match.",
     summary,
     sources: [{ label: `${place.name}: payees`, href: place.checkbook.href }],
+  };
+}
+
+// ---------- every payee (the payee ledger) ----------
+
+const PEOPLE_NOTE =
+  "People are never named: every payment to a person is one total, Payments to individuals (names not shown).";
+
+/** The place and its payee ledger, or why there is none. */
+function ledgerOf(
+  facts: Facts,
+  input: Record<string, unknown>,
+): { ok: true; place: AskPlace; l: AskPayees } | { ok: false; out: ToolOutput } {
+  const place = load(facts, input["place"]);
+  if ("error" in place) return { ok: false, out: place };
+  if (place.kind === "federal")
+    return { ok: false, out: { error: "This site has no federal checkbook or payees." } };
+  if (place.checkbook === null) return { ok: false, out: gapResult(place, "checkbook") };
+  const l = facts.payees?.(place.id) ?? null;
+  if (l === null)
+    return {
+      ok: false,
+      out: {
+        error: `The site lists only ${place.name}'s largest payees; call get_checkbook for them.`,
+      },
+    };
+  return { ok: true, place, l };
+}
+
+/** Search every payee of a place by name: every word must appear. */
+export function searchPayees(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const got = ledgerOf(facts, input);
+  if (!got.ok) return got.out;
+  const { place, l } = got;
+  const q = str(input["query"], 80);
+  const words = norm(q).split(" ").filter(Boolean);
+  if (words.length === 0) return { error: "Give one or two words of the payee's name." };
+  const limit = clampInt(input["limit"], 1, 20, 12);
+  const pages = new Map(l.pages);
+  const names = l.names.split("\n");
+  const hits = names
+    .map((name, i) => ({ r: [name, l.paid[i] ?? 0, l.total[i] ?? 0] as const, i }))
+    .filter(({ r }) => {
+      const n = norm(r[0]);
+      return words.every((w) => n.includes(w));
+    })
+    .sort((a, b) => b.r[1] - a.r[1] || b.r[2] - a.r[2]);
+  const find = `${l.href}?q=${encodeURIComponent(q)}`;
+  const span = `fiscal ${l.first} to fiscal ${l.last}`;
+  const matches = hits.slice(0, limit).map(({ r, i }) => ({
+    payee: r[0],
+    [`paid_fiscal_${l.year}`]: r[1],
+    [`total_fiscal_${l.first}_to_${l.last}`]: r[2],
+    page: pages.get(i) ?? `${l.href}?q=${encodeURIComponent(r[0])}`,
+  }));
+  const summary =
+    hits.length === 0
+      ? [`No payee of ${place.name} matches "${q}" in ${span}. ${PEOPLE_NOTE}`]
+      : [
+          `${hits.length} payee${hits.length === 1 ? "" : "s"} of ${place.name} match "${q}".`,
+          ...hits
+            .slice(0, 3)
+            .map(
+              ({ r }) => `${r[0]}: ${dollars(r[1])} in ${fy(l.year)}, ${dollars(r[2])} in ${span}.`,
+            ),
+        ];
+  return {
+    place: place.name,
+    query: q,
+    unit: "dollars",
+    fiscal_year: l.year,
+    years: span,
+    match_count: hits.length,
+    matches,
+    payments_to_individuals: { fiscal_year: l.year, amount: l.individuals },
+    list_threshold: l.threshold,
+    privacy: PEOPLE_NOTE,
+    summary,
+    sources: [
+      { label: `${place.name}: every payee`, href: find },
+      ...matches.slice(0, 2).map((m) => ({ label: m.payee, href: m.page })),
+    ],
+  };
+}
+
+/** Who one agency or department paid, from the payee ledger's latest agency × payee year. */
+export function agencyPayees(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const got = ledgerOf(facts, input);
+  if (!got.ok) return got.out;
+  const { place, l } = got;
+  if (l.agencies.length === 0 || l.agencyYear === null)
+    return {
+      error: `${place.name}'s checkbook doesn't say which agency paid each payee in a form this site reads.`,
+    };
+  const want = tokens(str(input["agency"], 80));
+  const scored = l.agencies
+    .map((a) => {
+      const t = tokens(a[0]);
+      const hit = want.filter((w) => t.includes(w)).length;
+      return { a, score: want.length === 0 ? 0 : hit / Math.max(want.length, t.length) + hit };
+    })
+    .filter((x) => x.score > 0)
+    .sort((x, y) => y.score - x.score);
+  const a = scored[0]?.a;
+  if (a === undefined)
+    return {
+      error: `No agency of ${place.name} matches "${str(input["agency"], 60)}".`,
+      agencies: l.agencies.slice(0, 40).map((x) => x[0]),
+    };
+  const [name, href, total, listed, individuals, top] = a;
+  const names = l.names.split("\n");
+  const limit = clampInt(input["limit"], 1, 10, 10);
+  const share = (n: number) => (total > 0 ? round1((n / total) * 100) : null);
+  const largest = top.slice(0, limit).map(([i, amount]) => ({
+    payee: names[i] ?? "",
+    amount,
+    share_percent: share(amount),
+  }));
+  const summary = [
+    `${name} paid ${dollars(total)} in ${fy(l.agencyYear)}, to ${listed} organizations listed by name and the lines below.`,
+  ];
+  if (largest[0] !== undefined)
+    summary.push(`Its largest payee was ${largest[0].payee}: ${dollars(largest[0].amount)}.`);
+  return {
+    place: place.name,
+    agency: name,
+    fiscal_year: l.agencyYear,
+    unit: "dollars",
+    total_paid: total,
+    payees_listed: listed,
+    largest_payees: largest,
+    payments_to_individuals: individuals,
+    other_matches: scored.slice(1, 4).map((x) => x.a[0]),
+    privacy: PEOPLE_NOTE,
+    summary,
+    sources: [{ label: `${name}: payees`, href }],
   };
 }
 
@@ -1133,6 +1272,33 @@ export const TOOL_DEFS: readonly ToolDef[] = [
     },
   },
   {
+    name: "search_payees",
+    description:
+      "Search every payee in a state's or city's checkbook by name (companies, nonprofits, counties, school districts, vendors): for each match, what it was paid in the latest complete year and over every year, and a page link. Use for any named organization, including ones too small for get_checkbook's top payees. People are never listed.",
+    input_schema: {
+      type: "object",
+      properties: {
+        place,
+        query: {
+          type: "string",
+          description: 'One or two distinctive words of the name: "Medica", "Hennepin County".',
+        },
+        limit: { type: "integer" },
+      },
+      required: ["place", "query"],
+    },
+  },
+  {
+    name: "agency_payees",
+    description:
+      "Who one agency or department of a state or city paid, from its checkbook: the largest payees with amounts and shares, and the agency's total. Give the agency as named on the site (get_checkbook lists the largest).",
+    input_schema: {
+      type: "object",
+      properties: { place, agency: { type: "string" }, limit: { type: "integer" } },
+      required: ["place", "agency"],
+    },
+  },
+  {
     name: "get_workforce",
     description:
       "Who works for a state or city and what they're paid, from its own payroll file where the site has one: employees, wages (regular, overtime, other), median full-time salary and changes by year; one agency or job title by name (titles are the publisher's own, often abbreviated); or a ranked list of agencies or job titles by employees, overtime or salary. No person is ever named. Without a payroll file it says why and gives Census's count.",
@@ -1217,6 +1383,8 @@ const RUN: Record<string, (facts: Facts, input: Record<string, unknown>) => Tool
   get_finances: getFinances,
   get_budget: getBudget,
   get_checkbook: getCheckbook,
+  search_payees: searchPayees,
+  agency_payees: agencyPayees,
   get_workforce: getWorkforce,
   get_federal_money: getFederalMoney,
   compare_places: comparePlaces,
@@ -1235,6 +1403,10 @@ export function stepLabel(name: string, input: Record<string, unknown>): string 
       return `Read ${p}'s budget`;
     case "get_checkbook":
       return `Read ${p}'s payments`;
+    case "search_payees":
+      return `Searched ${p}'s payees for “${str(input["query"], 30)}”`;
+    case "agency_payees":
+      return `Listed who ${str(input["agency"], 30)} paid`;
     case "get_workforce":
       return `Looked up ${p}'s workforce`;
     case "get_federal_money":

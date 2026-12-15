@@ -346,6 +346,8 @@ export function buildYear(y: FtwYearSums): Built {
     FTW_PRIVACY,
     FTW.topPayees,
     ftwCleanName,
+    // Who each fund paid, for the payee ledger (the checkbook's agency rows are funds).
+    [...y.ledger.values()].map((r) => ({ name: r.payee, cents: r.cents, agency: r.fund })),
   );
   printHeldForReview(fy, payees.heldForReview);
 

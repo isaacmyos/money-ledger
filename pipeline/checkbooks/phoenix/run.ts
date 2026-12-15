@@ -200,6 +200,12 @@ function buildYear(y: PhxYearSums): Built {
     PHX_PRIVACY,
     PHX.topPayees,
     phxCleanName,
+    // Who each department paid, for the payee ledger: the ledger rows name both.
+    [...y.ledger.values()].map((r) => ({
+      name: r.payee,
+      cents: r.cents,
+      agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
+    })),
   );
   printHeldForReview(fy, payees.heldForReview);
   const monthly = [...y.months.entries()]

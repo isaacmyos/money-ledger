@@ -61,6 +61,7 @@ import { noteHtml } from "../ui/words.ts";
 import type { SiteData } from "./data.ts";
 import { extras, type PensionFile } from "./extras-data.ts";
 import { payrollGapNote, payrollTab } from "./payroll.ts";
+import { payeeLinks } from "./payees.ts";
 import { deflator } from "./inflation.ts";
 import { spendingLabel } from "./labels.ts";
 import type { Context } from "./place.ts";
@@ -168,6 +169,9 @@ export function agenciesTab(c: Context): string {
       ? ""
       : ` The source publishes these figures rounded to the nearest ${money(y.precision)}.`;
   const payees = "rows" in y.payees ? y.payees : null;
+  // The payee ledger, where the run wrote one: every payee, and pages for the largest.
+  const ledger = payeeLinks(c);
+  const listedAll = ledger?.listed(y.fiscalYear) ?? null;
   const top10 = payees === null ? null : payees.rows.slice(0, 10).reduce((s, r) => s + r.amount, 0);
 
   const tiles = kpis(`Payments, ${label}`, [
@@ -185,10 +189,14 @@ export function agenciesTab(c: Context): string {
       receipt: checkbookRows(data, y.receipts.byAgency),
     },
     {
-      display: payees === null ? { kind: "not_reported" } : show(v(payees.rows.length), "count"),
+      display:
+        payees === null
+          ? { kind: "not_reported" }
+          : show(v(listedAll ?? payees.rows.length), "count"),
       label: "Organizations listed by name",
       exactLabel: `Payees listed, ${y.label}`,
       receipt: checkbookRows(data, y.receipts.payees),
+      sub: ledger === null ? undefined : `<a href="${esc(ledger.all)}">See every payee</a>`,
     },
     {
       display:
@@ -275,7 +283,7 @@ export function agenciesTab(c: Context): string {
 
   // A name the source cut off at its field's width ends in "…", with a word on why (shortened.ts).
   const cut = shortenedNames(data, file);
-  const nameCell = (name: string, originals: readonly string[]): string => {
+  const nameCell = (name: string, originals: readonly string[], href?: string | null): string => {
     // Spellings that differ from the name only in case or spacing say nothing new.
     const key = (n: string) => n.toLowerCase().replace(/\s+/g, " ").trim();
     const seen = new Set([key(name)]);
@@ -290,7 +298,8 @@ export function agenciesTab(c: Context): string {
           )}</span>`
         : "";
     const why = cut.has(name) ? `<span class="st-sub">Name shortened by the source</span>` : "";
-    return `${esc(shownName(name, cut))}${recorded}${why}`;
+    const shown = esc(shownName(name, cut));
+    return `${href === undefined || href === null ? shown : `<a href="${esc(href)}">${shown}</a>`}${recorded}${why}`;
   };
 
   // Every agency, with change from the year before when both years are complete.
@@ -314,7 +323,7 @@ export function agenciesTab(c: Context): string {
     return {
       name: a.name,
       cells: [
-        nameCell(a.name, a.originalNames),
+        nameCell(a.name, a.originalNames, ledger?.agency(a.id)),
         tappable(
           show(v(a.amount)),
           `${shownName(a.name, cut)}, ${y.label}`,
@@ -383,7 +392,7 @@ export function agenciesTab(c: Context): string {
             return {
               name: p.name,
               cells: [
-                nameCell(p.name, p.originalNames),
+                nameCell(p.name, p.originalNames, ledger?.payee(p.name)),
                 esc(p.kind === "government" ? "Government" : "Organization"),
                 tappable(
                   show(v(p.amount)),
@@ -436,7 +445,11 @@ export function agenciesTab(c: Context): string {
           return card({
             id: "payees",
             title: "Who was paid",
-            cap: `The ${esc(count(payees.rows.length))} largest organizations paid in ${esc(label)}. People are never named: every payment to a person, and every payee the ${isCity ? "city" : "state"} withheld, is one total.`,
+            cap: `The ${esc(count(payees.rows.length))} largest organizations paid in ${esc(label)}${
+              ledger === null
+                ? ""
+                : `; <a href="${esc(ledger.all)}">see every payee${listedAll === null ? "" : ` (${esc(count(listedAll))} this year)`}</a>, with search, years and ${isCity ? "departments" : "agencies"}`
+            }. People are never named: every payment to a person, and every payee the ${isCity ? "city" : "state"} withheld, is one total.`,
             body: `${sortTable({
               id: "payee-table",
               limit: { rows: 25, noun: "payees" },

@@ -11,6 +11,7 @@ import { MEASURE_LABELS, type BudgetCycleFile } from "../../schema/budgets.ts";
 import type { SiteData } from "../pages/data.ts";
 import { extras } from "../pages/extras-data.ts";
 import { pagePlan } from "../pages/payroll.ts";
+import { payeeLedger, payeePlan, payeesHref } from "../pages/payees.ts";
 import { deflator } from "../pages/inflation.ts";
 import { FEDERAL_FUNCTION_LABELS, revenueLabel, spendingLabel } from "../pages/labels.ts";
 import { placeScopes, scopeBase, tabsFor } from "../pages/tabs.ts";
@@ -213,9 +214,85 @@ export interface AskPlace extends AskIndexEntry {
   sourcesPage: string;
 }
 
+/**
+ * Every payee a place's checkbook lists (the payee ledger), for search_payees and agency_payees:
+ * a compact file per place, dist/_ask/payees/<id>.json. Organizations only, as on the pages.
+ */
+export interface AskPayees {
+  id: string;
+  /** The table of every payee. */
+  href: string;
+  /** The year `rows` give an amount for: the latest complete year. */
+  year: number;
+  first: number;
+  last: number;
+  threshold: string;
+  /** Payee names, one to a line; `paid` and `total` follow the same order. */
+  names: string;
+  /** Amount in `year`, whole dollars. */
+  paid: number[];
+  /** Total over every year, whole dollars. */
+  total: number[];
+  /** [payee index, page address] for the payees with a page. */
+  pages: [number, string][];
+  /** The lines under every list, in `year`. */
+  individuals: number;
+  /** Who each agency paid, in the latest year that has it. */
+  agencyYear: number | null;
+  /** [name, address, total, payees listed, individuals, [[payee index, amount]] (largest)]. */
+  agencies: [string, string, number, number, number, [number, number][]][];
+}
+
+/** Payees per agency kept in Ask's file: enough to answer from, and the table has all. */
+const ASK_AGENCY_TOP = 10;
+
+export function askPayees(data: SiteData, file: PlaceFile): AskPayees | null {
+  const l = payeeLedger(data, file.place.id);
+  if (l === null || extras(data, file).checkbook === null) return null;
+  const plan = payeePlan(l);
+  const base = `/${file.place.slug}/agencies`;
+  let lead = l.years.length - 1;
+  l.years.forEach((y, i) => {
+    if (y.complete) lead = i;
+  });
+  const ay = l.agencyYears.at(-1) ?? null;
+  const table = payeesHref({ file });
+  return {
+    id: file.place.id,
+    href: table,
+    year: l.years[lead]!.fiscalYear,
+    first: l.years[0]!.fiscalYear,
+    last: l.years.at(-1)!.fiscalYear,
+    threshold: l.threshold.reason,
+    names: l.payees.map((r) => r[0].replace(/\s+/g, " ")).join("\n"),
+    paid: l.payees.map((r) => r[2][lead] ?? 0),
+    total: l.payees.map((r) => r[2].reduce((a, b) => a + b, 0)),
+    pages: [...plan.payees].map(([i, s]) => [i, `${base}/payee/${s}/`]),
+    individuals: l.years[lead]!.individuals,
+    agencyYear: ay,
+    agencies: l.agencies.flatMap((a) => {
+      const y = a.years.find((x) => x.fiscalYear === ay);
+      return y === undefined
+        ? []
+        : [
+            [
+              a.name,
+              `${table}?agency=${encodeURIComponent(a.id)}#pe-all`,
+              y.total,
+              y.payees.length,
+              y.individuals,
+              y.payees.slice(0, ASK_AGENCY_TOP),
+            ] as AskPayees["agencies"][number],
+          ];
+    }),
+  };
+}
+
 export interface AskData {
   index: AskIndexEntry[];
   places: AskPlace[];
+  /** Payee ledgers, for the places that have one. */
+  payees?: AskPayees[];
   /** When the data was last refreshed, in words. */
   updated: string;
 }
@@ -645,5 +722,8 @@ export function askData(data: SiteData): AskData {
     };
   });
   const places = data.places.map((f, i) => placeOf(data, f, index[i] as AskIndexEntry));
-  return { index, places, updated: data.updated === "" ? "" : plain(date(data.updated)) };
+  const payees = data.places
+    .map((f) => askPayees(data, f))
+    .filter((p): p is AskPayees => p !== null);
+  return { index, places, payees, updated: data.updated === "" ? "" : plain(date(data.updated)) };
 }

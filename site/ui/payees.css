@@ -1,0 +1,142 @@
+/* The Payees tab's payee ledger (site/pages/payees.ts): the table of every payee with its find,
+   filters and sort, breadcrumbs, and the payee and agency pages. A part sheet (PART_SHEETS in
+   components/frame.ts), linked only on pages with class="pe". */
+
+/* ---------- Breadcrumbs ---------- */
+
+.pe-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: var(--text-14);
+}
+
+.pe-crumbs li + li::before {
+  content: "/";
+  margin: 0 8px;
+  color: var(--ink-3);
+}
+
+.pe-crumbs a {
+  color: var(--ink-2);
+}
+
+.pe-crumbs a:hover,
+.pe-crumbs [aria-current] {
+  color: var(--ink);
+}
+
+/* ---------- Find, filters and sort ---------- */
+
+.pe .find {
+  margin-bottom: var(--space-16);
+}
+
+.pe-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  margin-top: var(--space-8);
+}
+
+.pe-filter {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: var(--text-14);
+}
+
+.pe-filter span {
+  color: var(--ink-2);
+}
+
+.pe-filter select {
+  max-width: min(100%, 24rem);
+  min-height: 44px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-12);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.pe-filter select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.pe-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--space-12);
+  font-size: var(--text-13);
+}
+
+.pe-sort-label {
+  margin-right: 4px;
+  color: var(--ink-2);
+}
+
+.pe-sort button,
+.pe-more {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pe-sort button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.pe-sort button:focus-visible,
+.pe-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pe-more {
+  min-height: 44px;
+  margin-top: var(--space-12);
+  font-size: var(--text-14);
+}
+
+/* ---------- Tables ---------- */
+
+.pe-table tbody th {
+  overflow-wrap: anywhere;
+}
+
+/* Figures align right; the table writes no class on them, to stay light. */
+.pe-table td,
+.pe-table thead th + th {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pe-nm {
+  font-weight: var(--weight-medium);
+}
+
+.pe-h3 {
+  margin: var(--space-16) 0 var(--space-8);
+  font-size: var(--text-16);
+  font-weight: var(--weight-semibold);
+}
+
+.pe-h3:first-child {
+  margin-top: 0;
+}

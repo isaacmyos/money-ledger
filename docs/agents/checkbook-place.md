@@ -42,11 +42,34 @@ Write pipeline/checkbooks/<code>/ and data/checkbooks/<placeId>/, where <code> i
 - Add receipts, reconciliation tests and the arithmetic checks the recipe requires.
 - Stream large files; never load multi-GB files into memory. The workspace has 2 CPU cores, so be frugal.
 
+## Outputs
+A run writes, for its place:
+- `data/checkbooks/<placeId>.json` (schema/checkbook.ts): totals, agencies, categories, months and the 100 largest payees a year, with the redaction log and reconciliation.
+- `data/checkbooks/payees/<placeId>.json` (schema/checkbook-payees.ts), the **payee ledger**: every organization paid, with an amount for each year, and who each agency paid (agency × payee) for the latest three years that have it. `writeOutputs` builds it from the years `assembleYear` collected, so you write no code for it beyond the agency labels below. Prettier skips this folder; the file is one payee to a line.
+
+### The payee ledger
+- **Every payee.** `buildPayees` lists every verified organization in the ledger, not only the top rows. The privacy rules are the checkbook's, unchanged: people are only ever in the one "Payments to individuals (names not shown)" line (per year, and per agency list), and names without positive evidence of an organization are held back as one "Names not confirmed as organizations" line. A name withheld as a person in any year is held in every year.
+- **Agency × payee.** Give each payee input the agency label it was paid by (`agency`, the same raw label you pass to `assembleYear`'s agencies), or pass the agency rows as `buildPayees`' sixth argument when the source publishes them apart from the payee totals (Minnesota). Without either, the ledger has every payee but no agency filter or "who each agency paid" section. Sum payee inputs by (payee, agency) while you stream; don't keep raw rows.
+- **Size.** The ledger may weigh `PAYEE_LEDGER_MAX_BYTES` (3 MB). Past it, the run first keeps agency × payee for the latest year only, then raises the listing threshold through `THRESHOLD_STEPS` ($0, then $1,000, $5,000 and so on, in a payee's largest year) and says so in `threshold.reason`; smaller payees become one line a year. A source with its own threshold passes `sourceThreshold` to `writeOutputs` (Minnesota: $5,000).
+- **Recompute from cache.** The ledger reads only what the run already summed, so `npx tsx pipeline/checkbooks/<code>/run.ts --offline` rebuilds it. If the cache lacks agency × payee, add a query for the latest three years only (`AGENCY_PAYEE_YEARS`), as Connecticut's `agencyPayees` does, and follow the fetch rules above.
+- **Checks.** tests/checkbooks/ledger.test.ts holds every ledger to its checkbook file (same totals and lines, top payees to the dollar), to the size budget, and to "no name reads as a person's".
+
+### Pages and budget
+The Payees tab (`/<place>/agencies/`) links to pages built from the ledger (site/pages/payees.ts):
+- `/<place>/agencies/payees/`: the table of every payee. The page draws the 200 largest, so it works without JavaScript; /payees.js loads the rest on demand from `payees/data/index.json`, `p<k>.json` (5,000 payees a chunk, by column: names one to a line, a kind letter each, and each year's amounts in whole dollars) and `a/<agency id>.json`, with search, sort and filters by year and agency. Who each agency paid is a section of this page: the agency filter, and a list of the 25 agencies that paid the most, each linking to the filtered table (`?agency=<id>`). There are no agency pages.
+- `/<place>/agencies/payee/<slug>/`: the 25 largest payees by their total over every year: years, and which agencies paid them.
+
+Budget (`PAYEE_BUDGET`; every deploy stores the whole site, under the host's storage cap):
+- **Per place:** 60 HTML files or fewer under the Payees tab (besides the tab itself), and 5 MB or less for the payee layer in dist/: those pages, the table's JSON and Ask AI's payee file.
+- **Whole site:** the payee layer adds 150 MB or less in total.
+
+tests/site/payees.test.ts checks every place with a ledger and prints the total and the largest place. Ask AI's `search_payees` and `agency_payees` read a compact copy (dist/_ask/payees/<id>.json: each payee's latest-year amount and total, and each agency's 10 largest payees).
+
 ## Licenses
 Record the data's license or terms in data/sources/checkbooks-<code>.json `terms`. If the publisher attaches a license (ODbL, CC-BY and so on), add a row with the attribution to data/checkbooks/LICENSES.md, committed by path. Give tests that read large raw files a 60-second timeout.
 
 ## Rules
-- Other workers commit in this repo at the same time. Touch only pipeline/checkbooks/<code>/, data/checkbooks/<placeId>/, data/raw/checkbooks/<placeId>/ (gitignored), data/raw-manifests/checkbooks-<code>.json, data/sources/checkbooks-<code>.json and tests/checkbooks/<code>*.
+- Other workers commit in this repo at the same time. Touch only pipeline/checkbooks/<code>/, data/checkbooks/<placeId>.json, data/checkbooks/payees/<placeId>.json, data/raw/checkbooks/<placeId>/ (gitignored), data/raw-manifests/checkbooks-<code>.json, data/sources/checkbooks-<code>.json and tests/checkbooks/<code>*.
 - If the shared lib needs a change, don't edit it. Write the request to docs/checkbooks-requests.md.
 - Commit ONLY your files, by naming them in the commit command: `git commit -m "..." -- <your paths>`. That commits just those paths even if other agents staged files. Never run `git add -A`, `git commit -a` or a bare `git commit`. Messages end with:
   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -57,4 +80,4 @@ Record the data's license or terms in data/sources/checkbooks-<code>.json `terms
 - `npx vitest run tests/checkbooks` must pass.
 
 ## Final message (under 100 words)
-Years covered, the route used, the reconciliation result against Census and the ACFR, the redaction count, and any problems.
+Years covered, the route used, the reconciliation result against Census and the ACFR, the redaction count, the payee ledger (payees, threshold, agency × payee years), and any problems.

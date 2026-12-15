@@ -72,6 +72,8 @@ interface YearData {
   >;
   /** Keyed by vendor and the state type the line gives it. */
   payees: Map<string, { name: string; stateType: string | null; cents: number }>;
+  /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
+  pairs: Map<string, number>;
   withheld: Set<string>;
   months: Map<string, number>;
   ledgerEntries: { lines: number; cents: number };
@@ -90,6 +92,7 @@ async function readYear(
     agencies: new Map(),
     ledger: new Map(),
     payees: new Map(),
+    pairs: new Map(),
     withheld: new Set(),
     months: new Map(),
     ledgerEntries: { lines: 0, cents: 0 },
@@ -141,6 +144,8 @@ async function readYear(
     const p = d.payees.get(pkey);
     if (p) p.cents += r.cents;
     else d.payees.set(pkey, { name: vendor, stateType, cents: r.cents });
+    const pair = `${r.agency}\u0000${vendor}`;
+    d.pairs.set(pair, (d.pairs.get(pair) ?? 0) + r.cents);
   }
   return d;
 }
@@ -183,6 +188,11 @@ function buildYear(d: YearData): {
     ndPrivacy(d.withheld),
     ND.topPayees,
     ndDisplayName,
+    // Who each agency paid, for the payee ledger.
+    [...d.pairs].map(([k, cents]) => {
+      const [agency = "", name = ""] = k.split("\u0000");
+      return { name, cents, agency };
+    }),
   );
   printHeldForReview(fy, payees.heldForReview);
 

@@ -77,6 +77,11 @@ function buildYear(d: NmYearData) {
     NM_PRIVACY,
     NM.topPayees,
     (s) => s,
+    // Who each agency paid, for the payee ledger.
+    [...d.pairs].map(([k, cents]) => {
+      const [agency = "", name = ""] = k.split("\u0000");
+      return { name, cents, agency };
+    }),
   );
   printHeldForReview(fy, payees.heldForReview);
 
