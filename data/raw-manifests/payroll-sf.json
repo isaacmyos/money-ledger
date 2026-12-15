@@ -1,0 +1,85 @@
+{
+  "worker": "payroll-sf",
+  "entries": [
+    {
+      "url": "https://data.sf.gov/resource/88g8-5mnd.csv?%24query=SELECT%20%3Aid%20AS%20rid%2C%20year%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20person%2C%20max%28case%28year%20%3D%20%272018%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20next_paid%2C%20max%28case%28year%20%3D%20%272018%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%2C%20department_code%2C%20job_code%29%20AS%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year_type%20%3D%20%27Calendar%27%20AND%20year%20IN%20%28%272017%27%2C%20%272018%27%29%20%7C%3E%20SELECT%20person%2C%20next_paid%2C%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year%20%3D%20%272017%27%20ORDER%20BY%20rid%20LIMIT%20500000",
+      "label": "Controller's Employee Compensation, calendar 2017, rows without names (SoQL)",
+      "path": "data/raw/payroll/sf/2017.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "c0730f238df70a5001300c0e13568c2a1d8fc8734264084c46fb6f6a14603e17",
+      "bytes": 9064535
+    },
+    {
+      "url": "https://data.sf.gov/resource/88g8-5mnd.csv?%24query=SELECT%20%3Aid%20AS%20rid%2C%20year%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20person%2C%20max%28case%28year%20%3D%20%272019%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20next_paid%2C%20max%28case%28year%20%3D%20%272019%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%2C%20department_code%2C%20job_code%29%20AS%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year_type%20%3D%20%27Calendar%27%20AND%20year%20IN%20%28%272018%27%2C%20%272019%27%29%20%7C%3E%20SELECT%20person%2C%20next_paid%2C%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year%20%3D%20%272018%27%20ORDER%20BY%20rid%20LIMIT%20500000",
+      "label": "Controller's Employee Compensation, calendar 2018, rows without names (SoQL)",
+      "path": "data/raw/payroll/sf/2018.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "99441796c6bbc7636be2420cf02cb22c49dceaf174774780df520b2497c8de3d",
+      "bytes": 9219257
+    },
+    {
+      "url": "https://data.sf.gov/resource/88g8-5mnd.csv?%24query=SELECT%20%3Aid%20AS%20rid%2C%20year%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20person%2C%20max%28case%28year%20%3D%20%272020%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20next_paid%2C%20max%28case%28year%20%3D%20%272020%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%2C%20department_code%2C%20job_code%29%20AS%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year_type%20%3D%20%27Calendar%27%20AND%20year%20IN%20%28%272019%27%2C%20%272020%27%29%20%7C%3E%20SELECT%20person%2C%20next_paid%2C%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year%20%3D%20%272019%27%20ORDER%20BY%20rid%20LIMIT%20500000",
+      "label": "Controller's Employee Compensation, calendar 2019, rows without names (SoQL)",
+      "path": "data/raw/payroll/sf/2019.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "f9ff36b034459883e480fb50704ff60d480eb236798d68ffca9c2736b8036269",
+      "bytes": 9598543
+    },
+    {
+      "url": "https://data.sf.gov/resource/88g8-5mnd.csv?%24query=SELECT%20%3Aid%20AS%20rid%2C%20year%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20person%2C%20max%28case%28year%20%3D%20%272021%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20next_paid%2C%20max%28case%28year%20%3D%20%272021%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%2C%20department_code%2C%20job_code%29%20AS%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year_type%20%3D%20%27Calendar%27%20AND%20year%20IN%20%28%272020%27%2C%20%272021%27%29%20%7C%3E%20SELECT%20person%2C%20next_paid%2C%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year%20%3D%20%272020%27%20ORDER%20BY%20rid%20LIMIT%20500000",
+      "label": "Controller's Employee Compensation, calendar 2020, rows without names (SoQL)",
+      "path": "data/raw/payroll/sf/2020.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "88ea4be88acad1f9a5e50af084d3411237e56b25d8150975a9208f7ec27726f9",
+      "bytes": 8825239
+    },
+    {
+      "url": "https://data.sf.gov/resource/88g8-5mnd.csv?%24query=SELECT%20%3Aid%20AS%20rid%2C%20year%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20person%2C%20max%28case%28year%20%3D%20%272022%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20next_paid%2C%20max%28case%28year%20%3D%20%272022%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%2C%20department_code%2C%20job_code%29%20AS%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year_type%20%3D%20%27Calendar%27%20AND%20year%20IN%20%28%272021%27%2C%20%272022%27%29%20%7C%3E%20SELECT%20person%2C%20next_paid%2C%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year%20%3D%20%272021%27%20ORDER%20BY%20rid%20LIMIT%20500000",
+      "label": "Controller's Employee Compensation, calendar 2021, rows without names (SoQL)",
+      "path": "data/raw/payroll/sf/2021.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "7e9df7514f86e35b710852ba941a4b678e23a72b46e7a6571c7cce408c71e08d",
+      "bytes": 8671537
+    },
+    {
+      "url": "https://data.sf.gov/resource/88g8-5mnd.csv?%24query=SELECT%20%3Aid%20AS%20rid%2C%20year%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20person%2C%20max%28case%28year%20%3D%20%272023%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20next_paid%2C%20max%28case%28year%20%3D%20%272023%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%2C%20department_code%2C%20job_code%29%20AS%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year_type%20%3D%20%27Calendar%27%20AND%20year%20IN%20%28%272022%27%2C%20%272023%27%29%20%7C%3E%20SELECT%20person%2C%20next_paid%2C%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year%20%3D%20%272022%27%20ORDER%20BY%20rid%20LIMIT%20500000",
+      "label": "Controller's Employee Compensation, calendar 2022, rows without names (SoQL)",
+      "path": "data/raw/payroll/sf/2022.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "e981c38ed023f53d33b00cf29054b871ae989a9cc315dbb166d9af9e01728faf",
+      "bytes": 8852795
+    },
+    {
+      "url": "https://data.sf.gov/resource/88g8-5mnd.csv?%24query=SELECT%20%3Aid%20AS%20rid%2C%20year%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20person%2C%20max%28case%28year%20%3D%20%272024%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20next_paid%2C%20max%28case%28year%20%3D%20%272024%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%2C%20department_code%2C%20job_code%29%20AS%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year_type%20%3D%20%27Calendar%27%20AND%20year%20IN%20%28%272023%27%2C%20%272024%27%29%20%7C%3E%20SELECT%20person%2C%20next_paid%2C%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year%20%3D%20%272023%27%20ORDER%20BY%20rid%20LIMIT%20500000",
+      "label": "Controller's Employee Compensation, calendar 2023, rows without names (SoQL)",
+      "path": "data/raw/payroll/sf/2023.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "5f48fc451368d8513e5a569aa4ad2f1d389f8c0366742b66ced9eddb28b0b531",
+      "bytes": 9052369
+    },
+    {
+      "url": "https://data.sf.gov/resource/88g8-5mnd.csv?%24query=SELECT%20%3Aid%20AS%20rid%2C%20year%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20person%2C%20max%28case%28year%20%3D%20%272025%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20next_paid%2C%20max%28case%28year%20%3D%20%272025%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%2C%20department_code%2C%20job_code%29%20AS%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year_type%20%3D%20%27Calendar%27%20AND%20year%20IN%20%28%272024%27%2C%20%272025%27%29%20%7C%3E%20SELECT%20person%2C%20next_paid%2C%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year%20%3D%20%272024%27%20ORDER%20BY%20rid%20LIMIT%20500000",
+      "label": "Controller's Employee Compensation, calendar 2024, rows without names (SoQL)",
+      "path": "data/raw/payroll/sf/2024.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "c14aaa8c717969f65219b20f02c514edc65ca5abcbb52a78e41bc08b8512c3d1",
+      "bytes": 9430434
+    },
+    {
+      "url": "https://data.sf.gov/resource/88g8-5mnd.csv?%24query=SELECT%20%3Aid%20AS%20rid%2C%20year%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20person%2C%20max%28case%28year%20%3D%20%272026%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%29%20AS%20next_paid%2C%20max%28case%28year%20%3D%20%272026%27%20AND%20salaries%20%3E%200%2C%201%2C%20true%2C%200%29%29%20OVER%20%28PARTITION%20BY%20employee_identifier%2C%20department_code%2C%20job_code%29%20AS%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year_type%20%3D%20%27Calendar%27%20AND%20year%20IN%20%28%272025%27%2C%20%272026%27%29%20%7C%3E%20SELECT%20person%2C%20next_paid%2C%20next_same%2C%20organization_group_code%2C%20organization_group%2C%20department_code%2C%20department%2C%20job_family_code%2C%20job_family%2C%20job_code%2C%20job%2C%20employment_type%2C%20salaries%2C%20overtime%2C%20other_salaries%2C%20total_salary%2C%20hours%20WHERE%20year%20%3D%20%272025%27%20ORDER%20BY%20rid%20LIMIT%20500000",
+      "label": "Controller's Employee Compensation, calendar 2025, rows without names (SoQL)",
+      "path": "data/raw/payroll/sf/2025.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "2827a6837b932e3f6de54dceaf1df1da579ad82516adec4e0361a50e05a57f26",
+      "bytes": 9202711
+    },
+    {
+      "url": "https://data.sf.gov/resource/88g8-5mnd.json?%24query=SELECT%20year%2C%20count%28*%29%20AS%20rows%2C%20sum%28salaries%29%20AS%20salaries%2C%20sum%28overtime%29%20AS%20overtime%2C%20sum%28other_salaries%29%20AS%20other%2C%20sum%28total_salary%29%20AS%20total%20WHERE%20year_type%20%3D%20%27Calendar%27%20GROUP%20BY%20year%20ORDER%20BY%20year%20LIMIT%20100",
+      "label": "Controller's Employee Compensation, rows and pay summed by calendar year (SoQL)",
+      "path": "data/raw/payroll/sf/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "92a23ac43949f728ee56dbedec9d3136766da164de3954d6f7ff1677b24c04e0",
+      "bytes": 1849
+    }
+  ]
+}
