@@ -1,0 +1,332 @@
+[
+  {
+    "id": "payroll-boston-categories",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Payroll Categories (last revised February 28, 2025): what each pay column holds",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/609a6014-5ab0-49d9-8c38-1389e7bf0d41/download/payroll_categories.xlsx",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "3124ab8bf89d431e0bc2b64e86555fbe1faef5e5e15174491cd60b341ed967b9",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2011",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2011 (January 1 to December 31, 2011) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22Name%22%29%20AS%20person%2C%20%28%22Name%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22Department%20Name%22%20AS%20department%2C%20%22Title%22%20AS%20title%2C%20%22Regular%22%20AS%20regular%2C%20%22Retro%22%20AS%20retro%2C%20%22Other%22%20AS%20other%2C%20%22Overtime%22%20AS%20overtime%2C%20%22Injured%22%20AS%20injured%2C%20%22Detail%22%20AS%20detail%2C%20%22Quinn%22%20AS%20quinn%2C%20%22Total%20Earnings%22%20AS%20total%20FROM%20%22a861eff8-facc-4372-9b2d-262c2887b19e%22%20ORDER%20BY%20_id",
+    "coversYear": 2011,
+    "retrieved": "2026-12-15",
+    "sha256": "9a146594c8b151dd761ef0c92984516797963f100a6978c45c73b8c228b700fc",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2012",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2012 (January 1 to December 31, 2012) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%22d96dd8ad-9396-484a-87af-4d15e9e2ccb2%22%20ORDER%20BY%20_id",
+    "coversYear": 2012,
+    "retrieved": "2026-12-15",
+    "sha256": "0ea64d1316ca689d7a7a7b152528e8450e9a155feee6655b80cc19fca16fd456",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2013",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2013 (January 1 to December 31, 2013) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%22fac6a421-72fb-4f85-b4ac-4aca1e32d94e%22%20ORDER%20BY%20_id",
+    "coversYear": 2013,
+    "retrieved": "2026-12-15",
+    "sha256": "144624a1c2bf0a928c52ea92965fe1496d2e76366be216a47b0886f3860b5200",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2014",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2014 (January 1 to December 31, 2014) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT%20NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%22941c9de4-fb91-41bb-ad5a-43a35f5dc80f%22%20ORDER%20BY%20_id",
+    "coversYear": 2014,
+    "retrieved": "2026-12-15",
+    "sha256": "6c26977aced79fee1fa65595b93e7e03516cdb2cd8971918470fee364a6788ba",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2015",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2015 (January 1 to December 31, 2015) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAILS%22%20AS%20detail%2C%20%22QUINN%2FEDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%222ff6343f-850d-46e7-98d1-aca79b619fd6%22%20ORDER%20BY%20_id",
+    "coversYear": 2015,
+    "retrieved": "2026-12-15",
+    "sha256": "d6dcc073516d2918eadd6673d586c2d56be09cea06adb7c667847a59a2f66a43",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2016",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2016 (January 1 to December 31, 2016) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%2FEDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%228368bd3d-3633-4927-8355-2a2f9811ab4f%22%20ORDER%20BY%20_id",
+    "coversYear": 2016,
+    "retrieved": "2026-12-15",
+    "sha256": "74b629db80ad1f0c99924c97695bbf995c333c47c75af8f353256fdd87310c75",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2017",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2017 (January 1 to December 31, 2017) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT%20NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%2FEDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%2270129b87-bd4e-49bb-aa09-77644da73503%22%20ORDER%20BY%20_id",
+    "coversYear": 2017,
+    "retrieved": "2026-12-15",
+    "sha256": "eea44fa8421591256295d9d9c27c46df93f7988d2cc4bd3330be52bbf05a1b38",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2018",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2018 (January 1 to December 31, 2018) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%2FEDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%2231358fd1-849a-48e0-8285-e813f6efbdf1%22%20ORDER%20BY%20_id",
+    "coversYear": 2018,
+    "retrieved": "2026-12-15",
+    "sha256": "11dda39464be85b43b9ff759bd42549978e9e65af8ae14a38956cb7bad42c035",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2019",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2019 (January 1 to December 31, 2019) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%2FEDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%223bdfe6dc-3a81-49ce-accc-22161e2f7e74%22%20ORDER%20BY%20_id",
+    "coversYear": 2019,
+    "retrieved": "2026-12-15",
+    "sha256": "efdc413622c9b80112f04bdf1c9be065db64b969d46e6c33c494d36cd3e08973",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2020",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2020 (January 1 to December 31, 2020) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%20%2F%20EDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%22e2e2c23a-6fc7-4456-8751-5321d8aa869b%22%20ORDER%20BY%20_id",
+    "coversYear": 2020,
+    "retrieved": "2026-12-15",
+    "sha256": "6069c46459e8e27221e4916c925f2fc15169832dfcc435ef65f892e187293e02",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2021",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2021 (January 1 to December 31, 2021) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN_EDUCATION_INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL_GROSS%22%20AS%20total%20FROM%20%22ec5aaf93-1509-4641-9310-28e62e028457%22%20ORDER%20BY%20_id",
+    "coversYear": 2021,
+    "retrieved": "2026-12-15",
+    "sha256": "f70fa7c88c5cf9e03b1e487bb9802911a32fbbe9d22e09c33cfd454d5cd13a37",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2022",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2022 (January 1 to December 31, 2022) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN_EDUCATION%22%20AS%20quinn%2C%20%22TOTAL_%20GROSS%22%20AS%20total%20FROM%20%2263ac638b-36c4-487d-9453-1d83eb5090d2%22%20ORDER%20BY%20_id",
+    "coversYear": 2022,
+    "retrieved": "2026-12-15",
+    "sha256": "d76a60c8bfe55b198f71c9275da36af269511dfcb39ae8eaedd9d7aa1e28b308",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2023",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2023 (January 1 to December 31, 2023) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN_EDUCATION%22%20AS%20quinn%2C%20%22TOTAL%20GROSS%22%20AS%20total%20FROM%20%226b3c5333-1dcb-4b3d-9cd7-6a03fb526da7%22%20ORDER%20BY%20_id",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": "bc797085b364f2fec8d98564fc50d37c6d91e72cfe508ca6a0c62aa817fd6c11",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2024",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2024 (January 1 to December 31, 2024) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN_EDUCATION%22%20AS%20quinn%2C%20%22TOTAL%20GROSS%22%20AS%20total%20FROM%20%22579a4be3-9ca7-4183-bc95-7d67ee715b6d%22%20ORDER%20BY%20_id",
+    "coversYear": 2024,
+    "retrieved": "2026-12-15",
+    "sha256": "fb4eddd455dfbd2e56eb5870f83c233c09287cdd3166826f6a43ecc36a8e87b7",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-2025",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Earnings rows for calendar 2025 (January 1 to December 31, 2025) without names: department, title and the year's regular, retro, other, overtime, injured, detail, Quinn education and total earnings, with a person key computed on Analyze Boston",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN_EDUCATION%22%20AS%20quinn%2C%20%22TOTAL%20GROSS%22%20AS%20total%20FROM%20%2229b3544f-752a-4cb1-a6af-a1de153d20a0%22%20ORDER%20BY%20_id",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "6f879aa5879f9705a25915c5e1e3b577d2985aba82dc4fb5e81b5d89f45cdf55",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-page",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Analyze Boston's page for the dataset, with the City's description, the yearly files and the Payroll Categories file",
+    "url": "https://data.boston.gov/dataset/employee-earnings-report",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-earnings-totals",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "Rows, rows with a name and distinct names counted by year on Analyze Boston (datastore_search_sql: SELECT 2011 AS year, count(*) AS rows, count(\"Name\") AS named, count(DISTINCT \"Name\") AS names FROM \"a861eff8-facc-4372-9b2d-262c2887b19e\" UNION ALL SELECT 2012 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"d96dd8ad-9396-484a-87af-4d15e9e2ccb2\" UNION ALL SELECT 2013 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"fac6a421-72fb-4f85-b4ac-4aca1e32d94e\" UNION ALL SELECT 2014 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"941c9de4-fb91-41bb-ad5a-43a35f5dc80f\" UNION ALL SELECT 2015 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"2ff6343f-850d-46e7-98d1-aca79b619fd6\" UNION ALL SELECT 2016 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"8368bd3d-3633-4927-8355-2a2f9811ab4f\" UNION ALL SELECT 2017 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"70129b87-bd4e-49bb-aa09-77644da73503\" UNION ALL SELECT 2018 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"31358fd1-849a-48e0-8285-e813f6efbdf1\" UNION ALL SELECT 2019 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"3bdfe6dc-3a81-49ce-accc-22161e2f7e74\" UNION ALL SELECT 2020 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"e2e2c23a-6fc7-4456-8751-5321d8aa869b\" UNION ALL SELECT 2021 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"ec5aaf93-1509-4641-9310-28e62e028457\" UNION ALL SELECT 2022 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"63ac638b-36c4-487d-9453-1d83eb5090d2\" UNION ALL SELECT 2023 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"6b3c5333-1dcb-4b3d-9cd7-6a03fb526da7\" UNION ALL SELECT 2024 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"579a4be3-9ca7-4183-bc95-7d67ee715b6d\" UNION ALL SELECT 2025 AS year, count(*) AS rows, count(\"NAME\") AS named, count(DISTINCT \"NAME\") AS names FROM \"29b3544f-752a-4cb1-a6af-a1de153d20a0\")",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%202011%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22Name%22%29%20AS%20named%2C%20count%28DISTINCT%20%22Name%22%29%20AS%20names%20FROM%20%22a861eff8-facc-4372-9b2d-262c2887b19e%22%20UNION%20ALL%20SELECT%202012%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22d96dd8ad-9396-484a-87af-4d15e9e2ccb2%22%20UNION%20ALL%20SELECT%202013%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22fac6a421-72fb-4f85-b4ac-4aca1e32d94e%22%20UNION%20ALL%20SELECT%202014%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22941c9de4-fb91-41bb-ad5a-43a35f5dc80f%22%20UNION%20ALL%20SELECT%202015%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%222ff6343f-850d-46e7-98d1-aca79b619fd6%22%20UNION%20ALL%20SELECT%202016%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%228368bd3d-3633-4927-8355-2a2f9811ab4f%22%20UNION%20ALL%20SELECT%202017%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%2270129b87-bd4e-49bb-aa09-77644da73503%22%20UNION%20ALL%20SELECT%202018%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%2231358fd1-849a-48e0-8285-e813f6efbdf1%22%20UNION%20ALL%20SELECT%202019%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%223bdfe6dc-3a81-49ce-accc-22161e2f7e74%22%20UNION%20ALL%20SELECT%202020%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22e2e2c23a-6fc7-4456-8751-5321d8aa869b%22%20UNION%20ALL%20SELECT%202021%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22ec5aaf93-1509-4641-9310-28e62e028457%22%20UNION%20ALL%20SELECT%202022%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%2263ac638b-36c4-487d-9453-1d83eb5090d2%22%20UNION%20ALL%20SELECT%202023%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%226b3c5333-1dcb-4b3d-9cd7-6a03fb526da7%22%20UNION%20ALL%20SELECT%202024%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22579a4be3-9ca7-4183-bc95-7d67ee715b6d%22%20UNION%20ALL%20SELECT%202025%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%2229b3544f-752a-4cb1-a6af-a1de153d20a0%22%20ORDER%20BY%20year",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "6febc827b5da10f6ef9af58e417deeb86616c434eb6f06e0161a5ac71aec35df",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2011",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2011 (employee-earnings-report-2011.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/a861eff8-facc-4372-9b2d-262c2887b19e/download/employee-earnings-report-2011.csv",
+    "coversYear": 2011,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2012",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2012 (employee-earnings-report-2012.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/d96dd8ad-9396-484a-87af-4d15e9e2ccb2/download/employee-earnings-report-2012.csv",
+    "coversYear": 2012,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2013",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2013 (employee-earnings-report-2013.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/fac6a421-72fb-4f85-b4ac-4aca1e32d94e/download/employee-earnings-report-2013.csv",
+    "coversYear": 2013,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2014",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2014 (employee-earnings-report-2014.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/941c9de4-fb91-41bb-ad5a-43a35f5dc80f/download/employee-earnings-report-2014.csv",
+    "coversYear": 2014,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2015",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2015 (employee-earnings-report-2015.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/2ff6343f-850d-46e7-98d1-aca79b619fd6/download/employee-earnings-report-2015.csv",
+    "coversYear": 2015,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2016",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2016 (employee-earnings-report-2016.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/8368bd3d-3633-4927-8355-2a2f9811ab4f/download/employee-earnings-report-2016.csv",
+    "coversYear": 2016,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2017",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2017 (employee-earnings-report-2017.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/70129b87-bd4e-49bb-aa09-77644da73503/download/employee-earnings-report-2017.csv",
+    "coversYear": 2017,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2018",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2018 (employeeearningscy18full.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/31358fd1-849a-48e0-8285-e813f6efbdf1/download/employeeearningscy18full.csv",
+    "coversYear": 2018,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2019",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2019 (allemployeescy2019_feb19_20final-all.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/3bdfe6dc-3a81-49ce-accc-22161e2f7e74/download/allemployeescy2019_feb19_20final-all.csv",
+    "coversYear": 2019,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2020",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2020 (city-of-boston-calendar-year-2020-earnings.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/e2e2c23a-6fc7-4456-8751-5321d8aa869b/download/city-of-boston-calendar-year-2020-earnings.csv",
+    "coversYear": 2020,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2021",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2021 (employee-earnings-report-2021.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/ec5aaf93-1509-4641-9310-28e62e028457/download/employee-earnings-report-2021.csv",
+    "coversYear": 2021,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2022",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2022 (finalconsolidatedcy22earnings_feb2023.xlsx-sheet1.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/63ac638b-36c4-487d-9453-1d83eb5090d2/download/finalconsolidatedcy22earnings_feb2023.xlsx-sheet1.csv",
+    "coversYear": 2022,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2023",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2023 (employee-earnings-report-2023.xlsx), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/6b3c5333-1dcb-4b3d-9cd7-6a03fb526da7/download/employee-earnings-report-2023.xlsx",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2024",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2024 (employee_earnings_report_2024.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/579a4be3-9ca7-4183-bc95-7d67ee715b6d/download/employee_earnings_report_2024.csv",
+    "coversYear": 2024,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-boston-file-2025",
+    "name": "City of Boston, Employee Earnings Report (Analyze Boston)",
+    "dataset": "The published file for calendar 2025 (employee-earnings-report-2025.csv), read once in memory to count its rows and sum its total earnings column; not kept, since it holds names",
+    "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/29b3544f-752a-4cb1-a6af-a1de153d20a0/download/employee-earnings-report-2025.csv",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md). Nothing was clicked or submitted on the portal."
+  }
+]

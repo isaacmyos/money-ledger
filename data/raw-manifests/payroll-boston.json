@@ -1,0 +1,141 @@
+{
+  "worker": "payroll-boston",
+  "entries": [
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN_EDUCATION_INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL_GROSS%22%20AS%20total%20FROM%20%22ec5aaf93-1509-4641-9310-28e62e028457%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2021, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f70fa7c88c5cf9e03b1e487bb9802911a32fbbe9d22e09c33cfd454d5cd13a37",
+      "bytes": 6025652
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN_EDUCATION%22%20AS%20quinn%2C%20%22TOTAL_%20GROSS%22%20AS%20total%20FROM%20%2263ac638b-36c4-487d-9453-1d83eb5090d2%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2022, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d76a60c8bfe55b198f71c9275da36af269511dfcb39ae8eaedd9d7aa1e28b308",
+      "bytes": 6222569
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN_EDUCATION%22%20AS%20quinn%2C%20%22TOTAL%20GROSS%22%20AS%20total%20FROM%20%2229b3544f-752a-4cb1-a6af-a1de153d20a0%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2025, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6f879aa5879f9705a25915c5e1e3b577d2985aba82dc4fb5e81b5d89f45cdf55",
+      "bytes": 6595786
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN_EDUCATION%22%20AS%20quinn%2C%20%22TOTAL%20GROSS%22%20AS%20total%20FROM%20%22579a4be3-9ca7-4183-bc95-7d67ee715b6d%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2024, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fb4eddd455dfbd2e56eb5870f83c233c09287cdd3166826f6a43ecc36a8e87b7",
+      "bytes": 6846275
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN_EDUCATION%22%20AS%20quinn%2C%20%22TOTAL%20GROSS%22%20AS%20total%20FROM%20%226b3c5333-1dcb-4b3d-9cd7-6a03fb526da7%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2023, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "bc797085b364f2fec8d98564fc50d37c6d91e72cfe508ca6a0c62aa817fd6c11",
+      "bytes": 6848924
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%20%2F%20EDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%22e2e2c23a-6fc7-4456-8751-5321d8aa869b%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2020, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2020.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6069c46459e8e27221e4916c925f2fc15169832dfcc435ef65f892e187293e02",
+      "bytes": 6044444
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%2FEDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%2231358fd1-849a-48e0-8285-e813f6efbdf1%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2018, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2018.json",
+      "retrieved": "2026-12-15",
+      "sha256": "11dda39464be85b43b9ff759bd42549978e9e65af8ae14a38956cb7bad42c035",
+      "bytes": 6360129
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%2FEDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%223bdfe6dc-3a81-49ce-accc-22161e2f7e74%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2019, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2019.json",
+      "retrieved": "2026-12-15",
+      "sha256": "efdc413622c9b80112f04bdf1c9be065db64b969d46e6c33c494d36cd3e08973",
+      "bytes": 6878110
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%2FEDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%228368bd3d-3633-4927-8355-2a2f9811ab4f%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2016, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2016.json",
+      "retrieved": "2026-12-15",
+      "sha256": "74b629db80ad1f0c99924c97695bbf995c333c47c75af8f353256fdd87310c75",
+      "bytes": 5947879
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT_NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAILS%22%20AS%20detail%2C%20%22QUINN%2FEDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%222ff6343f-850d-46e7-98d1-aca79b619fd6%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2015, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2015.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d6dcc073516d2918eadd6673d586c2d56be09cea06adb7c667847a59a2f66a43",
+      "bytes": 6167987
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT%20NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%22941c9de4-fb91-41bb-ad5a-43a35f5dc80f%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2014, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2014.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6c26977aced79fee1fa65595b93e7e03516cdb2cd8971918470fee364a6788ba",
+      "bytes": 6274068
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22Name%22%29%20AS%20person%2C%20%28%22Name%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22Department%20Name%22%20AS%20department%2C%20%22Title%22%20AS%20title%2C%20%22Regular%22%20AS%20regular%2C%20%22Retro%22%20AS%20retro%2C%20%22Other%22%20AS%20other%2C%20%22Overtime%22%20AS%20overtime%2C%20%22Injured%22%20AS%20injured%2C%20%22Detail%22%20AS%20detail%2C%20%22Quinn%22%20AS%20quinn%2C%20%22Total%20Earnings%22%20AS%20total%20FROM%20%22a861eff8-facc-4372-9b2d-262c2887b19e%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2011, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2011.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9a146594c8b151dd761ef0c92984516797963f100a6978c45c73b8c228b700fc",
+      "bytes": 5779249
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT%20NAME%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%2FEDUCATION%20INCENTIVE%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%2270129b87-bd4e-49bb-aa09-77644da73503%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2017, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2017.json",
+      "retrieved": "2026-12-15",
+      "sha256": "eea44fa8421591256295d9d9c27c46df93f7988d2cc4bd3330be52bbf05a1b38",
+      "bytes": 6091671
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%22d96dd8ad-9396-484a-87af-4d15e9e2ccb2%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2012, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2012.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0ea64d1316ca689d7a7a7b152528e8450e9a155feee6655b80cc19fca16fd456",
+      "bytes": 5963594
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%20_id%20AS%20row%2C%20min%28_id%29%20OVER%20%28PARTITION%20BY%20%22NAME%22%29%20AS%20person%2C%20%28%22NAME%22%20IS%20NULL%29%20AS%20unnamed%2C%20%22DEPARTMENT%22%20AS%20department%2C%20%22TITLE%22%20AS%20title%2C%20%22REGULAR%22%20AS%20regular%2C%20%22RETRO%22%20AS%20retro%2C%20%22OTHER%22%20AS%20other%2C%20%22OVERTIME%22%20AS%20overtime%2C%20%22INJURED%22%20AS%20injured%2C%20%22DETAIL%22%20AS%20detail%2C%20%22QUINN%22%20AS%20quinn%2C%20%22TOTAL%20EARNINGS%22%20AS%20total%20FROM%20%22fac6a421-72fb-4f85-b4ac-4aca1e32d94e%22%20ORDER%20BY%20_id",
+      "label": "Employee Earnings Report, calendar 2013, rows without names (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/2013.json",
+      "retrieved": "2026-12-15",
+      "sha256": "144624a1c2bf0a928c52ea92965fe1496d2e76366be216a47b0886f3860b5200",
+      "bytes": 6351918
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT%202011%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22Name%22%29%20AS%20named%2C%20count%28DISTINCT%20%22Name%22%29%20AS%20names%20FROM%20%22a861eff8-facc-4372-9b2d-262c2887b19e%22%20UNION%20ALL%20SELECT%202012%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22d96dd8ad-9396-484a-87af-4d15e9e2ccb2%22%20UNION%20ALL%20SELECT%202013%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22fac6a421-72fb-4f85-b4ac-4aca1e32d94e%22%20UNION%20ALL%20SELECT%202014%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22941c9de4-fb91-41bb-ad5a-43a35f5dc80f%22%20UNION%20ALL%20SELECT%202015%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%222ff6343f-850d-46e7-98d1-aca79b619fd6%22%20UNION%20ALL%20SELECT%202016%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%228368bd3d-3633-4927-8355-2a2f9811ab4f%22%20UNION%20ALL%20SELECT%202017%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%2270129b87-bd4e-49bb-aa09-77644da73503%22%20UNION%20ALL%20SELECT%202018%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%2231358fd1-849a-48e0-8285-e813f6efbdf1%22%20UNION%20ALL%20SELECT%202019%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%223bdfe6dc-3a81-49ce-accc-22161e2f7e74%22%20UNION%20ALL%20SELECT%202020%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22e2e2c23a-6fc7-4456-8751-5321d8aa869b%22%20UNION%20ALL%20SELECT%202021%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22ec5aaf93-1509-4641-9310-28e62e028457%22%20UNION%20ALL%20SELECT%202022%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%2263ac638b-36c4-487d-9453-1d83eb5090d2%22%20UNION%20ALL%20SELECT%202023%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%226b3c5333-1dcb-4b3d-9cd7-6a03fb526da7%22%20UNION%20ALL%20SELECT%202024%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%22579a4be3-9ca7-4183-bc95-7d67ee715b6d%22%20UNION%20ALL%20SELECT%202025%20AS%20year%2C%20count%28*%29%20AS%20rows%2C%20count%28%22NAME%22%29%20AS%20named%2C%20count%28DISTINCT%20%22NAME%22%29%20AS%20names%20FROM%20%2229b3544f-752a-4cb1-a6af-a1de153d20a0%22%20ORDER%20BY%20year",
+      "label": "Employee Earnings Report, rows, rows with a name and distinct names counted by year on Analyze Boston (datastore_search_sql)",
+      "path": "data/raw/payroll/boston/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6febc827b5da10f6ef9af58e417deeb86616c434eb6f06e0161a5ac71aec35df",
+      "bytes": 3552
+    },
+    {
+      "url": "https://data.boston.gov/dataset/418983dc-7cae-42bb-88e4-d56f5adcf869/resource/609a6014-5ab0-49d9-8c38-1389e7bf0d41/download/payroll_categories.xlsx",
+      "label": "Employee Earnings Report, Payroll Categories (what each pay column holds)",
+      "path": "data/raw/payroll/boston/payroll_categories.xlsx",
+      "retrieved": "2026-12-15",
+      "sha256": "3124ab8bf89d431e0bc2b64e86555fbe1faef5e5e15174491cd60b341ed967b9",
+      "bytes": 13225
+    }
+  ]
+}
