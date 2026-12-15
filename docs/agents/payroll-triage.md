@@ -186,3 +186,9 @@ Partial places, for a reduced section (headcount or pay totals without the full 
 - **App endpoints**: Utah and Salt Lake City come from Transparent Utah's own JSON endpoints (static files on storage.googleapis.com for the State, a query service for other entities). Neither host has a robots.txt, and the site is CC BY 4.0, but the endpoints are not a documented API; the owner may want to confirm them the way `docs/operations.md` reviews APIs.
 - **Third-party sites not used**: SeeThroughNY (New York), transparentnevada.com (Nevada) and news outlets' Texas salary databases are not official sources.
 - **Coverage caveats**: city payrolls include utilities, airports and (Boston, New York City) schools in some places; Los Angeles includes Water and Power, Harbor and Airports. Several sets are snapshots of rates, not earnings (DC, Seattle, Memphis, Oregon, Charlotte). Sacramento stops at 2023 and DC's snapshot dates from 2024.
+
+## Owner decisions (December 14, 2026)
+
+- **Utah and Salt Lake City:** allowed. The site owner approved reading the JSON feeds that the official transparency pages themselves load, by plain GET, where robots.txt allows them and there's no login, form or terms gate. This is an exception for these two places only.
+- **Virginia Beach:** the owner accepted the City's open-data terms, which treat use of the data as acceptance. Build it and record the acceptance in the sources and in data/checkbooks/LICENSES.md style notes, as done for Sacramento.
+- **Open Georgia:** the owner accepted its disclaimer. Agents still may not click, script or POST anything to get past it. Build Georgia only if the data can be fetched by plain GET without the disclaimer step (record the owner's acceptance in sources). If the files sit behind the click or a session cookie, leave it blocked with that reason.
