@@ -638,8 +638,30 @@ function initPicker(select: HTMLSelectElement): void {
   apply();
 }
 
+// A page's contents rail marks the section being read (Methods).
+function initToc(nav: Element): void {
+  const links = new Map(
+    [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].map((a) => [a.hash.slice(1), a]),
+  );
+  const seen = new IntersectionObserver(
+    (entries) => {
+      const hit = entries.find((e) => e.isIntersecting);
+      if (hit === undefined) return;
+      for (const a of links.values())
+        a.classList.toggle("is-current", a === links.get(hit.target.id));
+    },
+    { rootMargin: "0px 0px -70% 0px" },
+  );
+  for (const id of links.keys()) {
+    const h = document.getElementById(id);
+    if (h !== null) seen.observe(h);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   oldAnchor();
+  const toc = document.querySelector(".ref-toc");
+  if (toc !== null) initToc(toc);
   const pick = document.getElementById("trx-pick");
   if (pick instanceof HTMLSelectElement) initPicker(pick);
   openTarget();

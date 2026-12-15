@@ -1035,3 +1035,183 @@
     row-gap: 3px;
   }
 }
+
+/* ---------- Reference pages (Methods): a contents rail and a comfortable measure ---------- */
+
+.ref-toc-m {
+  margin-bottom: var(--space-16);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+}
+
+.ref-toc-m > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-16);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.ref-toc ul,
+.ref-toc-m ul {
+  margin: 0;
+  padding: 0 0 8px;
+  list-style: none;
+}
+
+.ref-toc a,
+.ref-toc-m a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-16);
+  border-left: 2px solid transparent;
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  text-decoration: none;
+}
+
+.ref-toc a:hover,
+.ref-toc-m a:hover,
+.ref-toc a.is-current {
+  border-left-color: var(--accent);
+  color: var(--ink);
+}
+
+.ref-toc {
+  display: none;
+}
+
+.ref-toc-title {
+  padding: 0 var(--space-16) 6px;
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (min-width: 1024px) {
+  .ref-toc-m {
+    display: none;
+  }
+
+  .ref {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 46rem);
+    gap: var(--space-48);
+    align-items: start;
+  }
+
+  .ref-toc {
+    display: block;
+    position: sticky;
+    top: calc(var(--head-h) + var(--space-16));
+    max-height: calc(100vh - var(--head-h) - 32px);
+    overflow-y: auto;
+  }
+}
+
+.ref-body .prose {
+  max-width: none;
+}
+
+.ref-body .prose h2 {
+  margin-top: var(--space-24);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--line);
+}
+
+.ref-body .prose h2:first-child {
+  margin-top: var(--space-24);
+}
+
+/* "#" beside each heading, shown on hover or focus, to share a section. */
+.ref-anchor {
+  margin-left: 8px;
+  color: var(--ink-2);
+  font-weight: var(--weight-regular);
+  text-decoration: none;
+  opacity: 0;
+}
+
+h2:hover > .ref-anchor,
+.ref-anchor:focus-visible {
+  opacity: 1;
+}
+
+.ref-brief {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-tile);
+  background: var(--surface);
+}
+
+.ref-brief h2 {
+  font-size: var(--text-17);
+}
+
+.ref-brief ul {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding-left: 1.25rem;
+}
+
+.ref-brief a {
+  text-decoration: none;
+}
+
+.ref-table th[scope="row"] {
+  min-width: 9rem;
+}
+
+.ref-sample {
+  color: var(--ink-2);
+  font-size: var(--text-14);
+}
+
+.ref-table th,
+.ref-table td {
+  padding-right: var(--space-16);
+  vertical-align: top;
+}
+
+.ref-fold > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--accent-text);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+/* Phones: a wide reference table reads as one block per row, each cell under its label. */
+@media (max-width: 639px) {
+  .ref-table--stack thead {
+    display: none;
+  }
+
+  .ref-table--stack tr,
+  .ref-table--stack th,
+  .ref-table--stack td {
+    display: block;
+  }
+
+  .ref-table--stack tr {
+    padding-block: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .ref-table--stack th,
+  .ref-table--stack td {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .ref-table--stack td::before {
+    content: attr(data-label) ": ";
+    color: var(--ink-2);
+  }
+}

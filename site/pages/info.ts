@@ -5,9 +5,10 @@ import { REPO_URL, REPORT_URL } from "../repo.ts";
 import { page } from "../ui/components/frame.ts";
 import { pageIntro, prose } from "../ui/components/layout.ts";
 import { emptyState } from "../ui/components/notices.ts";
-import { date, NOT_APPLICABLE, NOT_COUNTED, NOT_REPORTED } from "../ui/format.ts";
+import { date, MONTHS, NOT_APPLICABLE, NOT_COUNTED, NOT_REPORTED } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
-import type { SiteData } from "./data.ts";
+import { states, type SiteData } from "./data.ts";
+import { GAP_REASON_LABELS } from "../../schema/gaps.ts";
 import { GLOSSARY, REVENUE_LABELS, SPENDING_LABELS } from "./labels.ts";
 import type { RenderedPage } from "./place.ts";
 
@@ -37,68 +38,212 @@ function mappingTable(data: SiteData): string {
   return `<div class="chart-table chart-table--text"><table><caption class="sr">How Census items map to our categories</caption><thead><tr><th scope="col">Category</th><th scope="col">Census items</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+/** When each state's fiscal year starts: one row per start month, the states named. */
+function fiscalYearTable(data: SiteData): string {
+  const byStart = new Map<number, string[]>();
+  for (const s of states(data)) {
+    const m = s.place.fiscalYear.startMonth;
+    byStart.set(m, [...(byStart.get(m) ?? []), s.place.name]);
+  }
+  const rows = [...byStart]
+    .sort((a, b) => b[1].length - a[1].length || a[0] - b[0])
+    .map(([m, names]) => {
+      const end = MONTHS[(m + 10) % 12] ?? "";
+      const dc = names.includes("District of Columbia");
+      const n = names.length - (dc ? 1 : 0);
+      const who =
+        names.length > 6
+          ? `${n} states${dc ? " and DC" : ""}: all but those below`
+          : names.join(", ");
+      // The federal year runs October to September too.
+      const fed = m === 10 ? "; and the federal government" : "";
+      return `<tr><th scope="row">${esc(MONTHS[m - 1] ?? "")} to ${esc(end)}</th><td>${esc(who + fed)}</td></tr>`;
+    })
+    .join("");
+  return `<div class="chart-table chart-table--text ref-table"><table><caption class="sr">When each state's fiscal year runs</caption><thead><tr><th scope="col">Fiscal year runs</th><th scope="col">States</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/** The rules a reader needs most, each said in full in a section below. */
+const IN_BRIEF = [
+  ["Every number links to its source: tap it for the table, the lines and the file.", "sources"],
+  [
+    "Missing is never shown as zero: it says not reported, doesn't apply or not counted.",
+    "missing",
+  ],
+  [
+    "States are compared as state and local governments together; cities as the city government.",
+    "scope",
+  ],
+  ["Per resident uses the population of the same year, on July 1.", "per-resident"],
+  ["Charts are after inflation (CPI-U); every chart can switch to actual dollars.", "per-resident"],
+  ["Figures from different years or sources sit side by side, never added or divided.", "years"],
+] as const;
+
 function methods(data: SiteData): string {
-  const body = `${pageIntro({ context: "Methods", title: "How we count", lede: "Where every number comes from, what it includes and what it leaves out, in plain words." })}
-${prose(`
-<h2 id="sources">Sources</h2>
-<ul>
-<li><strong>States and cities:</strong> the US Census Bureau's Annual Survey of State and Local Government Finances, fiscal 2012 to 2024. It is the only source that counts every state the same way.</li>
-<li><strong>Federal:</strong> the Treasury's Monthly Treasury Statement for receipts and spending, and its Monthly Statement of the Public Debt for debt.</li>
-<li><strong>Federal money in the states:</strong> USAspending.gov, the Treasury's database of federal awards.</li>
-<li><strong>Population:</strong> Census Bureau estimates for July 1 of the same year as each figure.</li>
-</ul>
-<p>Every figure has a receipt: tap a number or a source chip to see the table, the lines added up, the date we downloaded the file and its fingerprint (sha256), and a link to the original.</p>
-
-<h2 id="basis">What the totals include</h2>
-<p>State and city figures are Census <strong>general revenue</strong> and <strong>general spending</strong>. They cover taxes, aid, fees and spending on public services. They leave out utilities, liquor stores and pension and insurance funds, which some governments run as businesses and others don't. Pension fund investment gains and losses also swing by hundreds of billions a year, which would hide everything else. Where a category falls outside these totals we say <em>${NOT_COUNTED}</em>, never zero.</p>
-<p>Federal figures are <strong>net outlays</strong>: spending after money that flows back in, such as Medicare premiums. Receipts are net of refunds. The deficit is receipts minus net outlays; we compute it, Treasury doesn't publish it as a line. Federal debt is <strong>debt held by the public</strong>, which leaves out what the government owes its own trust funds. State and city debt is Census's total debt outstanding. It includes debt of any utilities or transit systems a government runs, even though their spending is outside the general totals: Census doesn't split debt by purpose, so we can't take it out. Debt per resident is therefore not comparable between a city that runs its own power or water utility and one that doesn't, and we don't rank cities by it. Federal debt and Census debt are different measures and are never set side by side.</p>
-
-<h2 id="scope">State government, or state and local</h2>
-<p><strong>State government</strong> is the state's own budget, including the aid it sends to local governments, counted under what it pays for (school aid under K–12 schools). <strong>State and local</strong> adds every local government in the state (counties, cities, towns, townships, school districts and special districts, where the state has them), and counts money passed between them once. States split work differently between levels, so state and local is the fairer way to compare states. Census's local figures for 2024 are estimates from a sample of local governments.</p>
+  const gapList = Object.values(GAP_REASON_LABELS)
+    .map((l) => `<li>${esc(l)}</li>`)
+    .join("");
+  const sections: { id: string; title: string; short: string; body: string }[] = [
+    {
+      id: "sources",
+      title: "Sources",
+      short: "Sources",
+      body: `<div class="chart-table chart-table--text ref-table ref-table--stack"><table><caption class="sr">The sources behind the site's figures</caption><thead><tr><th scope="col">Source</th><th scope="col">What we use it for</th><th scope="col">Years</th><th scope="col">Updates</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.census.gov/programs-surveys/gov-finances.html">Census Bureau, Annual Survey of State and Local Government Finances</a></th><td data-label="What we use it for">Revenue, spending and debt of every state, its local governments and the cities. The only source that counts every state the same way.</td><td data-label="Years">Fiscal 2012 to 2024</td><td data-label="Updates">Yearly, about two years after the year ends</td></tr>
+<tr><th scope="row"><a href="https://fiscaldata.treasury.gov/">Treasury, Monthly Treasury Statement and Monthly Statement of the Public Debt</a></th><td data-label="What we use it for">Federal receipts, spending and debt held by the public</td><td data-label="Years">Federal fiscal 2015 to this year</td><td data-label="Updates">Monthly</td></tr>
+<tr><th scope="row"><a href="https://www.usaspending.gov/">USAspending.gov</a></th><td data-label="What we use it for">Federal money in each state and city</td><td data-label="Years">Federal fiscal 2025</td><td data-label="Updates">Daily at the source; we take one fiscal year</td></tr>
+<tr><th scope="row"><a href="https://www.census.gov/programs-surveys/popest.html">Census Bureau, population estimates</a></th><td data-label="What we use it for">Every per-resident figure</td><td data-label="Years">July 1 of each year</td><td data-label="Updates">Yearly</td></tr>
+<tr><th scope="row"><a href="https://www.bls.gov/cpi/">Bureau of Labor Statistics, Consumer Price Index (CPI-U)</a></th><td data-label="What we use it for">Adjusting for inflation</td><td data-label="Years">Each month</td><td data-label="Updates">Monthly</td></tr>
+<tr><th scope="row"><a href="https://www.census.gov/programs-surveys/apes.html">Census Bureau, Annual Survey of Public Employment and Payroll</a></th><td data-label="What we use it for">Employees and March payroll on the Workforce tab</td><td data-label="Years">2012 to 2025</td><td data-label="Updates">Yearly</td></tr>
+<tr><th scope="row"><a href="https://www.census.gov/programs-surveys/aspp.html">Census Bureau, Annual Survey of Public Pensions</a></th><td data-label="What we use it for">Pension systems' assets, members and payments</td><td data-label="Years">2012 to 2025</td><td data-label="Updates">Yearly</td></tr>
+<tr><th scope="row"><a href="https://www.fac.gov/">Federal Audit Clearinghouse</a></th><td data-label="What we use it for">Single audits of federal awards, and what auditors found</td><td data-label="Years">The latest audits</td><td data-label="Updates">As audits are filed</td></tr>
+<tr><th scope="row">Each government's own records</th><td data-label="What we use it for">Payment records (checkbooks), budget books and payroll files, where a government publishes them</td><td data-label="Years">As published</td><td data-label="Updates">As the government publishes</td></tr>
+</tbody></table></div>
+<p>Every figure has a receipt: tap a number or a source chip to see the table, the lines added up, the date we downloaded the file and its fingerprint (sha256), and a link to the original. Every file is on <a href="/data/">Data downloads</a>.</p>`,
+    },
+    {
+      id: "basis",
+      title: "What the totals include",
+      short: "What totals include",
+      body: `<p>State and city figures are Census <strong>general revenue</strong> and <strong>general spending</strong>. They cover taxes, aid, fees and spending on public services. They leave out utilities, liquor stores and pension and insurance funds, which some governments run as businesses and others don't. Pension fund investment gains and losses also swing by hundreds of billions a year, which would hide everything else. Where a category falls outside these totals we say <em>${NOT_COUNTED}</em>, never zero.</p>
+<p>Federal figures are <strong>net outlays</strong>: spending after money that flows back in, such as Medicare premiums. Receipts are net of refunds. The deficit is receipts minus net outlays; we compute it, Treasury doesn't publish it as a line. Federal debt is <strong>debt held by the public</strong>, which leaves out what the government owes its own trust funds. State and city debt is Census's total debt outstanding. It includes debt of any utilities or transit systems a government runs, even though their spending is outside the general totals: Census doesn't split debt by purpose, so we can't take it out. Debt per resident is therefore not comparable between a city that runs its own power or water utility and one that doesn't, and we don't rank cities by it. Federal debt and Census debt are different measures and are never set side by side.</p>`,
+    },
+    {
+      id: "scope",
+      title: "State government, or state and local",
+      short: "State, or state and local",
+      body: `<p><strong>State government</strong> is the state's own budget, including the aid it sends to local governments, counted under what it pays for (school aid under K–12 schools). <strong>State and local</strong> adds every local government in the state (counties, cities, towns, townships, school districts and special districts, where the state has them), and counts money passed between them once. States split work differently between levels, so state and local is the fairer way to compare states. Census's local figures for 2024 are estimates from a sample of local governments.</p>
 <p>City figures are the city government alone; for a consolidated city and county, such as Denver or Nashville, the one government that serves both. Schools, transit and other services run by a separate government are not in them, and comparisons only use services both places run. Where the city runs its own schools, as in Boston or New York City, its page says so.</p>
-<p>On the maps, each color holds about a fifth of the states, with the breaks rounded to round numbers, so the ranges differ in width. The list under each map has every state's own figure.</p>
-
-<h2 id="mapping">Categories</h2>
-<p>Census reports hundreds of item codes. We add them up into about 30 categories, following Census's own groupings. Some choices to know: Medicaid is in public welfare, as Census classes it. "Sales taxes" means general sales taxes; fuel, tobacco and alcohol taxes are in other taxes. General aid to local governments, such as Minnesota's Local Government Aid, is in other, because it pays for whatever the local government does.</p>
+<p>On the maps, each color holds about a fifth of the states, with the breaks rounded to round numbers, so the ranges differ in width. The list under each map has every state's own figure.</p>`,
+    },
+    {
+      id: "mapping",
+      title: "Categories",
+      short: "Categories",
+      body: `<p>Census reports hundreds of item codes. We add them up into about 30 categories, following Census's own groupings. Some choices to know: Medicaid is in public welfare, as Census classes it. "Sales taxes" means general sales taxes; fuel, tobacco and alcohol taxes are in other taxes. General aid to local governments, such as Minnesota's Local Government Aid, is in other, because it pays for whatever the local government does.</p>
 <p id="pass-through">Many states now let partnerships and S corporations choose to pay state income tax for their owners, a way around the federal cap on deducting state and local taxes. Census's survey has one item for corporate income tax and one for individual income tax, and it appears to count these pass-through entity taxes as corporate. So from the year a state's tax began, corporate income tax here is higher, and individual income tax lower, than in the state's own books; each of those records says so, and the corporate income tax row points to the note.</p>
-${mappingTable(data)}
-
-<h2 id="missing">Missing, zero and doesn't apply</h2>
-<ul>
-<li><strong>${NOT_REPORTED}:</strong> the source has no figure for this place and year. We leave a gap, and charts break the line instead of dropping to zero.</li>
-<li><strong>None recorded:</strong> the source lists the place but no amount for that item, such as income tax in a state that has none. Lists name these once, as "None recorded in fiscal 2024", rather than showing $0 rows.</li>
-<li><strong>${NOT_APPLICABLE}:</strong> the government doesn't do this. For example, Census records fire protection only for local governments, and the District of Columbia has no separate state government.</li>
-<li><strong>${NOT_COUNTED}:</strong> the activity may exist, but this measure leaves it out by definition, like utilities under general spending.</li>
-</ul>
-
-<h2 id="estimates">Figures Census estimated</h2>
-<p>When a government doesn't answer part of Census's annual finance survey, Census fills in those items with its own estimates, so its national totals are complete. An estimate starts from what the government reported before or from similar governments. It isn't what the government reported, and it can miss things: Salt Lake City's 2024 estimate leaves out about $800 million of airport and sewer construction the City's audited report shows.</p>
-<p>Census marks each estimated item, and we count them. Every city record says how many of its items Census estimated. When half or more of a record's items or dollars are estimates, the page says so next to its headline, doesn't lead with the change from the year before, and doesn't name what it spent the most on. State figures are Census's own compilation and carry no such marks.</p>
-
-<h2 id="understated">Figures Census is known to understate</h2>
-<p>A figure the government did report can still leave things out. We check Census's figures for some cities against the city's own audited annual report. Where Census leaves out a large part of a category, the record says so: the page names the category and the audited figure next to its headline, calls the total Census's count, doesn't lead with the change from the year before, and doesn't name what the city spent the most on. Minneapolis is one: from fiscal 2021 Census counts only construction in its housing and community development spending, $140 million to $198 million a year less than the City's audited community planning and economic development expenses. We keep Census's figures, because the two reports measure things differently and only Census's are comparable across cities.</p>
-
-<h2 id="per-resident">Per resident and inflation</h2>
-<p>Per-resident figures divide by the population on July 1 of the same year. When Census hasn't published that year's estimate yet, we don't borrow another year's; the figure waits. For city-counties such as Jacksonville or Nashville, the county's population is used, because the government serves the whole county. Charts and changes are adjusted for inflation with the Consumer Price Index (CPI-U), averaged over each fiscal year's months; totals are each year's actual dollars, and every chart can switch to them.</p>
-
-<h2 id="years">Fiscal years</h2>
-<p>A fiscal year is named for the year it ends. Most states' fiscal 2024 ran July 2023 to June 2024; the federal fiscal year runs October to September. Each figure keeps its own year label. Figures from different years are shown side by side, never added together or divided into each other.</p>
-
-<h2 id="revisions">Revisions</h2>
-<p>Census sometimes revises a year's figures after publishing them. We use Census's latest release that matches its item-level detail, so categories add up to the totals. Where a later release changed a total, the page says so under the chart for that measure and gives the revised figure. Treasury's monthly figures for the current year can also change in later reports; we update them when Treasury publishes a new one. Notes on earlier years, such as a revision or a change in what Census counts, are listed under the chart they explain, and the years are marked on it.</p>
-
-<h2 id="federal">Federal money in the states</h2>
-<p>These figures come from USAspending and cover federal fiscal 2025. Three things to keep in mind:</p>
+<details class="ref-fold"><summary>Which Census items go in each category</summary>${mappingTable(data)}</details>`,
+    },
+    {
+      id: "missing",
+      title: "Missing, zero and doesn't apply",
+      short: "Missing, zero, doesn't apply",
+      body: `<p>Four different things, never confused with each other, and never shown as $0:</p>
+<div class="chart-table chart-table--text ref-table"><table><caption class="sr">How the site shows a figure that isn't there</caption><thead><tr><th scope="col">On the site</th><th scope="col">What it means</th></tr></thead><tbody>
+<tr><th scope="row"><span class="fig fig--small fig--missing">${NOT_REPORTED}</span></th><td>The source has no figure for this place and year. We leave a gap, and charts break the line instead of dropping to zero.</td></tr>
+<tr><th scope="row"><span class="ref-sample">None recorded in fiscal 2024</span></th><td>The source lists the place but no amount for that item, such as income tax in a state that has none. Lists name these once, rather than showing $0 rows.</td></tr>
+<tr><th scope="row"><span class="fig fig--small fig--na">${NOT_APPLICABLE}</span></th><td>The government doesn't do this. For example, Census records fire protection only for local governments, and the District of Columbia has no separate state government.</td></tr>
+<tr><th scope="row"><span class="fig fig--small fig--outside">${NOT_COUNTED}</span></th><td>The activity may exist, but this measure leaves it out by definition, like utilities under general spending.</td></tr>
+</tbody></table></div>`,
+    },
+    {
+      id: "estimates",
+      title: "Figures Census estimated",
+      short: "Census estimates",
+      body: `<p>When a government doesn't answer part of Census's annual finance survey, Census fills in those items with its own estimates, so its national totals are complete. An estimate starts from what the government reported before or from similar governments. It isn't what the government reported, and it can miss things: Salt Lake City's 2024 estimate leaves out about $800 million of airport and sewer construction the City's audited report shows.</p>
+<p>Census marks each estimated item, and we count them. Every city record says how many of its items Census estimated. When half or more of a record's items or dollars are estimates, the page says so next to its headline, doesn't lead with the change from the year before, and doesn't name what it spent the most on. State figures are Census's own compilation and carry no such marks.</p>`,
+    },
+    {
+      id: "understated",
+      title: "Figures Census is known to understate",
+      short: "Known undercounts",
+      body: `<p>A figure the government did report can still leave things out. We check Census's figures for some cities against the city's own audited annual report. Where Census leaves out a large part of a category, the record says so: the page names the category and the audited figure next to its headline, calls the total Census's count, doesn't lead with the change from the year before, and doesn't name what the city spent the most on. Minneapolis is one: from fiscal 2021 Census counts only construction in its housing and community development spending, $140 million to $198 million a year less than the City's audited community planning and economic development expenses. We keep Census's figures, because the two reports measure things differently and only Census's are comparable across cities.</p>`,
+    },
+    {
+      id: "per-resident",
+      title: "Per resident and inflation",
+      short: "Per resident and inflation",
+      body: `<p>Per-resident figures divide by the population on July 1 of the same year. When Census hasn't published that year's estimate yet, we don't borrow another year's; the figure waits. For city-counties such as Jacksonville or Nashville, the county's population is used, because the government serves the whole county. Charts and changes are adjusted for inflation with the Consumer Price Index (CPI-U), averaged over each fiscal year's months; totals are each year's actual dollars, and every chart can switch to them.</p>`,
+    },
+    {
+      id: "years",
+      title: "Fiscal years",
+      short: "Fiscal years",
+      body: `<p>A fiscal year is named for the year it ends: most states' fiscal 2024 ran July 2023 to June 2024. Each figure keeps its own year label. Figures from different years are shown side by side, never added together or divided into each other.</p>
+${fiscalYearTable(data)}`,
+    },
+    {
+      id: "revisions",
+      title: "Revisions",
+      short: "Revisions",
+      body: `<p>Census sometimes revises a year's figures after publishing them. We use Census's latest release that matches its item-level detail, so categories add up to the totals. Where a later release changed a total, the page says so under the chart for that measure and gives the revised figure. Treasury's monthly figures for the current year can also change in later reports; we update them when Treasury publishes a new one. Notes on earlier years, such as a revision or a change in what Census counts, are listed under the chart they explain, and the years are marked on it.</p>`,
+    },
+    {
+      id: "federal",
+      title: "Federal money in the states",
+      short: "Federal money in states",
+      body: `<p>These figures come from USAspending and cover federal fiscal 2025. Three things to keep in mind:</p>
 <ul>
 <li>They are <strong>obligations</strong>: commitments recorded in the year, not cash paid out in it.</li>
 <li>They are counted by <strong>place of performance</strong>, where the work is done or the program runs, not where residents live.</li>
 <li>Money a state passes on to local governments, schools and people appears as going to the state. That <strong>pass-through</strong> isn't visible.</li>
 </ul>
-<p>Loans count at their federal subsidy cost, which can be small or negative, not their face value. Some benefit payments have no state and are left out of the state figures. We never describe states as "givers" or "takers".</p>
-
-<h2 id="checks">How we check</h2>
-<p>Every Census total must equal the source's own published total to the dollar, after converting units, or the data isn't accepted. Category sums are checked against the published lines too, and Treasury's lines must add up to its reported totals to the cent. USAspending grants are cross-checked against the federal aid states report to Census.</p>
-`)}`;
+<p>Loans count at their federal subsidy cost, which can be small or negative, not their face value. Some benefit payments have no state and are left out of the state figures. We never describe states as "givers" or "takers".</p>`,
+    },
+    {
+      id: "checkbooks",
+      title: "Payments (checkbooks)",
+      short: "Payments",
+      body: `<p>Where a government publishes its payment records, its Payees tab totals them by agency, payee, category and month, for each fiscal year.</p>
+<ul>
+<li><strong>Not total spending.</strong> Payroll isn't in a checkbook, some money moved between a government's own accounts appears twice, and bulk payments such as Medicaid claims have no single payee. So a checkbook total is never shown as what a government spent.</li>
+<li><strong>People are never named.</strong> Payments to individuals, and names a government withheld, are counted together as "payments to individuals", with no names. Some businesses named for a person are counted there too; the tab says so.</li>
+<li><strong>Checked before publishing.</strong> Agencies, categories, payees and months must each add up to the year's total, and the total must match the source's own total. It is also compared with Census and with the government's audited annual report, where the expected gap is written down.</li>
+</ul>`,
+    },
+    {
+      id: "budgets",
+      title: "Budgets",
+      short: "Budgets",
+      body: `<p>A Budget tab shows what a government proposed and what it adopted for a fiscal year, read from its own budget books, each figure with the page it came from.</p>
+<ul>
+<li><strong>Plans, not spending.</strong> Budget figures are never added to or divided by the Census figures on the other tabs.</li>
+<li><strong>Stages.</strong> "Proposed" is the executive's budget before the legislature or council acts; "adopted" is what it passed. A figure comes only from a column that names its stage, never from actuals, estimates or projections.</li>
+<li><strong>Restated years.</strong> When a year's own adopted book can't be read, we use that year as the next book restates it, and say so.</li>
+</ul>`,
+    },
+    {
+      id: "workforce",
+      title: "Workforce and pay",
+      short: "Workforce and pay",
+      body: `<p>Every state and city has Census's survey of public employment: employees and their pay for one month, March, counted the same way everywhere, so places can be compared. Payroll is March's, not a year's, and isn't multiplied by twelve. It doesn't include benefits.</p>
+<p>Where a government publishes its own payroll file, its Workforce tab will add what only that file has: employees by agency and job title, salaries and years of service. These pages show counts and totals only; groups of fewer than three people are folded into "Other", so no one can be singled out.</p>`,
+    },
+    {
+      id: "gaps",
+      title: "Why data is missing",
+      short: "Why data is missing",
+      body: `<p>When a place has no payments, budget or payroll on the site, its tab says why, in one of these words, with a link to the government's own page:</p>
+<ul>${gapList}</ul>
+<p>We read each site's rules for automated tools, identify ourselves, and never sign in, accept terms or fill in forms to get data.</p>`,
+    },
+    {
+      id: "ask",
+      title: "Ask AI",
+      short: "Ask AI",
+      body: `<p>Ask AI answers questions from the same data as these pages. The model chooses which figures to look up; code computes them. Before an answer is shown, code checks that every number in it is one the lookups returned (allowing rounding) and keeps only links to pages it used. An answer that fails the check is rewritten once; if it fails again, you see the looked-up figures themselves instead.</p>`,
+    },
+    {
+      id: "checks",
+      title: "How we check",
+      short: "How we check",
+      body: `<p>Every Census total must equal the source's own published total to the dollar, after converting units, or the data isn't accepted. Category sums are checked against the published lines too, and Treasury's lines must add up to its reported totals to the cent. USAspending grants are cross-checked against the federal aid states report to Census.</p>`,
+    },
+  ];
+  const toc = sections.map((x) => `<li><a href="#${x.id}">${esc(x.short)}</a></li>`).join("");
+  const brief = `<section class="ref-brief" aria-labelledby="brief-title"><h2 id="brief-title">In brief</h2><ul>${IN_BRIEF.map(([line, id]) => `<li>${esc(line)} <a href="#${id}"><span aria-hidden="true">→</span><span class="sr">More on this</span></a></li>`).join("")}</ul></section>`;
+  const content = sections
+    .map(
+      (x) =>
+        `<h2 id="${x.id}">${esc(x.title)}<a class="ref-anchor" href="#${x.id}"><span aria-hidden="true">#</span><span class="sr">Link to this section</span></a></h2>\n${x.body}`,
+    )
+    .join("\n\n");
+  const body = `${pageIntro({ context: "Methods", title: "How we count", lede: "Where every number comes from, what it includes and what it leaves out, in plain words." })}
+<details class="ref-toc-m"><summary>On this page</summary><ul>${toc}</ul></details>
+<div class="ref">
+<nav class="ref-toc" aria-label="On this page"><p class="ref-toc-title">On this page</p><ul>${toc}</ul></nav>
+<div class="ref-body">${brief}${prose(content)}</div>
+</div>`;
   return page({
     title: "How we count",
     description:
