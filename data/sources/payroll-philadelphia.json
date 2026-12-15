@@ -1,0 +1,82 @@
+[
+  {
+    "id": "payroll-philadelphia-2020",
+    "name": "City of Philadelphia, City Employee Earnings",
+    "dataset": "Payroll rows for calendar 2020 without names: quarter, department, title, salary type, base salary and the quarter's base, overtime, longevity, post-separation and miscellaneous pay, with a person key computed on the portal",
+    "url": "https://phl.carto.com/api/v2/sql?format=csv&q=SELECT%20CASE%20WHEN%20public_id%20IS%20NULL%20THEN%20cartodb_id%20ELSE%20min%28cartodb_id%29%20OVER%20%28PARTITION%20BY%20public_id%29%20END%20AS%20person%2C%20quarter%2C%20department_number%2C%20department_name%2C%20title%2C%20salary_type%2C%20base_salary%2C%20base_gross_pay_qtd%2C%20overtime_gross_pay_qtd%2C%20longevity_gross_pay_qtd%2C%20post_separation_gross_pay_qtd%2C%20miscellaneous_gross_pay_qtd%20FROM%20employee_earnings%20WHERE%20calendar_year%20%3D%20%272020%27%20ORDER%20BY%20cartodb_id",
+    "coversYear": 2020,
+    "retrieved": "2026-12-15",
+    "sha256": "97768676bc80f375d1ba6cd6403305d95b2757e06f2fc76b5ba489c180c30d31",
+    "terms": "Published by the City of Philadelphia on OpenDataPhilly under the City of Philadelphia License. The City's terms of use on the dataset page say that browsing City data is acceptance of the license and the City's terms, and that the user will hold the City of Philadelphia harmless from claims arising from use of the data; these terms were accepted by the site owner on December 15, 2026. The data was read through the Carto SQL API; nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-philadelphia-2021",
+    "name": "City of Philadelphia, City Employee Earnings",
+    "dataset": "Payroll rows for calendar 2021 without names: quarter, department, title, salary type, base salary and the quarter's base, overtime, longevity, post-separation and miscellaneous pay, with a person key computed on the portal",
+    "url": "https://phl.carto.com/api/v2/sql?format=csv&q=SELECT%20CASE%20WHEN%20public_id%20IS%20NULL%20THEN%20cartodb_id%20ELSE%20min%28cartodb_id%29%20OVER%20%28PARTITION%20BY%20public_id%29%20END%20AS%20person%2C%20quarter%2C%20department_number%2C%20department_name%2C%20title%2C%20salary_type%2C%20base_salary%2C%20base_gross_pay_qtd%2C%20overtime_gross_pay_qtd%2C%20longevity_gross_pay_qtd%2C%20post_separation_gross_pay_qtd%2C%20miscellaneous_gross_pay_qtd%20FROM%20employee_earnings%20WHERE%20calendar_year%20%3D%20%272021%27%20ORDER%20BY%20cartodb_id",
+    "coversYear": 2021,
+    "retrieved": "2026-12-15",
+    "sha256": "848524a15b49c3145420bb4ab3285182486c7f8e737bc7022bcb7dabd8c87277",
+    "terms": "Published by the City of Philadelphia on OpenDataPhilly under the City of Philadelphia License. The City's terms of use on the dataset page say that browsing City data is acceptance of the license and the City's terms, and that the user will hold the City of Philadelphia harmless from claims arising from use of the data; these terms were accepted by the site owner on December 15, 2026. The data was read through the Carto SQL API; nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-philadelphia-2022",
+    "name": "City of Philadelphia, City Employee Earnings",
+    "dataset": "Payroll rows for calendar 2022 without names: quarter, department, title, salary type, base salary and the quarter's base, overtime, longevity, post-separation and miscellaneous pay, with a person key computed on the portal",
+    "url": "https://phl.carto.com/api/v2/sql?format=csv&q=SELECT%20CASE%20WHEN%20public_id%20IS%20NULL%20THEN%20cartodb_id%20ELSE%20min%28cartodb_id%29%20OVER%20%28PARTITION%20BY%20public_id%29%20END%20AS%20person%2C%20quarter%2C%20department_number%2C%20department_name%2C%20title%2C%20salary_type%2C%20base_salary%2C%20base_gross_pay_qtd%2C%20overtime_gross_pay_qtd%2C%20longevity_gross_pay_qtd%2C%20post_separation_gross_pay_qtd%2C%20miscellaneous_gross_pay_qtd%20FROM%20employee_earnings%20WHERE%20calendar_year%20%3D%20%272022%27%20ORDER%20BY%20cartodb_id",
+    "coversYear": 2022,
+    "retrieved": "2026-12-15",
+    "sha256": "f053e5bcc16a9dfb2248fbfc7e9ad33be50774132bfc0a4b491ef97b725dfcd3",
+    "terms": "Published by the City of Philadelphia on OpenDataPhilly under the City of Philadelphia License. The City's terms of use on the dataset page say that browsing City data is acceptance of the license and the City's terms, and that the user will hold the City of Philadelphia harmless from claims arising from use of the data; these terms were accepted by the site owner on December 15, 2026. The data was read through the Carto SQL API; nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-philadelphia-2024",
+    "name": "City of Philadelphia, City Employee Earnings",
+    "dataset": "Payroll rows for calendar 2024 without names: quarter, department, title, salary type, base salary and the quarter's base, overtime, longevity, post-separation and miscellaneous pay, with a person key computed on the portal",
+    "url": "https://phl.carto.com/api/v2/sql?format=csv&q=SELECT%20CASE%20WHEN%20public_id%20IS%20NULL%20THEN%20cartodb_id%20ELSE%20min%28cartodb_id%29%20OVER%20%28PARTITION%20BY%20public_id%29%20END%20AS%20person%2C%20quarter%2C%20department_number%2C%20department_name%2C%20title%2C%20salary_type%2C%20base_salary%2C%20base_gross_pay_qtd%2C%20overtime_gross_pay_qtd%2C%20longevity_gross_pay_qtd%2C%20post_separation_gross_pay_qtd%2C%20miscellaneous_gross_pay_qtd%20FROM%20employee_earnings%20WHERE%20calendar_year%20%3D%20%272024%27%20ORDER%20BY%20cartodb_id",
+    "coversYear": 2024,
+    "retrieved": "2026-12-15",
+    "sha256": "b7dfbc7d29ab954f33da0c693abb16b3b7fd1127c5987974d6c83ab6f9b5e5ee",
+    "terms": "Published by the City of Philadelphia on OpenDataPhilly under the City of Philadelphia License. The City's terms of use on the dataset page say that browsing City data is acceptance of the license and the City's terms, and that the user will hold the City of Philadelphia harmless from claims arising from use of the data; these terms were accepted by the site owner on December 15, 2026. The data was read through the Carto SQL API; nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-philadelphia-2025",
+    "name": "City of Philadelphia, City Employee Earnings",
+    "dataset": "Payroll rows for calendar 2025 without names: quarter, department, title, salary type, base salary and the quarter's base, overtime, longevity, post-separation and miscellaneous pay, with a person key computed on the portal",
+    "url": "https://phl.carto.com/api/v2/sql?format=csv&q=SELECT%20CASE%20WHEN%20public_id%20IS%20NULL%20THEN%20cartodb_id%20ELSE%20min%28cartodb_id%29%20OVER%20%28PARTITION%20BY%20public_id%29%20END%20AS%20person%2C%20quarter%2C%20department_number%2C%20department_name%2C%20title%2C%20salary_type%2C%20base_salary%2C%20base_gross_pay_qtd%2C%20overtime_gross_pay_qtd%2C%20longevity_gross_pay_qtd%2C%20post_separation_gross_pay_qtd%2C%20miscellaneous_gross_pay_qtd%20FROM%20employee_earnings%20WHERE%20calendar_year%20%3D%20%272025%27%20ORDER%20BY%20cartodb_id",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "0a0eab19501375076fa317e8525adf69610257e9b66847efe58ab3737773a423",
+    "terms": "Published by the City of Philadelphia on OpenDataPhilly under the City of Philadelphia License. The City's terms of use on the dataset page say that browsing City data is acceptance of the license and the City's terms, and that the user will hold the City of Philadelphia harmless from claims arising from use of the data; these terms were accepted by the site owner on December 15, 2026. The data was read through the Carto SQL API; nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-philadelphia-departments",
+    "name": "City of Philadelphia, City Employee Earnings",
+    "dataset": "Department numbers and names on the City's Carto portal (SQL: SELECT department_number, department_name, max(calendar_year) AS last_year, count(*) AS rows FROM employee_earnings GROUP BY department_number, department_name ORDER BY department_number, department_name)",
+    "url": "https://phl.carto.com/api/v2/sql?format=csv&q=SELECT%20department_number%2C%20department_name%2C%20max%28calendar_year%29%20AS%20last_year%2C%20count%28*%29%20AS%20rows%20FROM%20employee_earnings%20GROUP%20BY%20department_number%2C%20department_name%20ORDER%20BY%20department_number%2C%20department_name",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "fd0d4b75bc696693773a06f63df36367bbdb3a5373e33e72884c6b169b63989c",
+    "terms": "Published by the City of Philadelphia on OpenDataPhilly under the City of Philadelphia License. The City's terms of use on the dataset page say that browsing City data is acceptance of the license and the City's terms, and that the user will hold the City of Philadelphia harmless from claims arising from use of the data; these terms were accepted by the site owner on December 15, 2026. The data was read through the Carto SQL API; nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-philadelphia-page",
+    "name": "City of Philadelphia, City Employee Earnings",
+    "dataset": "The OpenDataPhilly page for the dataset, with the City's description, license and terms of use",
+    "url": "https://opendataphilly.org/datasets/city-employee-earnings/",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Published by the City of Philadelphia on OpenDataPhilly under the City of Philadelphia License. The City's terms of use on the dataset page say that browsing City data is acceptance of the license and the City's terms, and that the user will hold the City of Philadelphia harmless from claims arising from use of the data; these terms were accepted by the site owner on December 15, 2026. The data was read through the Carto SQL API; nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-philadelphia-totals",
+    "name": "City of Philadelphia, City Employee Earnings",
+    "dataset": "Rows and pay summed by calendar year and quarter on the City's Carto portal (SQL: SELECT calendar_year, quarter, count(*) AS rows, sum(CASE WHEN base_gross_pay_qtd > 0 THEN 1 ELSE 0 END) AS paid_base, sum(base_gross_pay_qtd) AS base, sum(overtime_gross_pay_qtd) AS overtime, sum(longevity_gross_pay_qtd) AS longevity, sum(post_separation_gross_pay_qtd) AS post_separation, sum(miscellaneous_gross_pay_qtd) AS miscellaneous FROM employee_earnings GROUP BY calendar_year, quarter ORDER BY calendar_year, quarter)",
+    "url": "https://phl.carto.com/api/v2/sql?format=csv&q=SELECT%20calendar_year%2C%20quarter%2C%20count%28*%29%20AS%20rows%2C%20sum%28CASE%20WHEN%20base_gross_pay_qtd%20%3E%200%20THEN%201%20ELSE%200%20END%29%20AS%20paid_base%2C%20sum%28base_gross_pay_qtd%29%20AS%20base%2C%20sum%28overtime_gross_pay_qtd%29%20AS%20overtime%2C%20sum%28longevity_gross_pay_qtd%29%20AS%20longevity%2C%20sum%28post_separation_gross_pay_qtd%29%20AS%20post_separation%2C%20sum%28miscellaneous_gross_pay_qtd%29%20AS%20miscellaneous%20FROM%20employee_earnings%20GROUP%20BY%20calendar_year%2C%20quarter%20ORDER%20BY%20calendar_year%2C%20quarter",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "b8abef655322f7ea6e3227c44258fceebe19b0ab9d9bbf64ed4efc27dd53ba98",
+    "terms": "Published by the City of Philadelphia on OpenDataPhilly under the City of Philadelphia License. The City's terms of use on the dataset page say that browsing City data is acceptance of the license and the City's terms, and that the user will hold the City of Philadelphia harmless from claims arising from use of the data; these terms were accepted by the site owner on December 15, 2026. The data was read through the Carto SQL API; nothing was clicked or submitted."
+  }
+]
