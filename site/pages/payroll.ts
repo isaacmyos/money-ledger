@@ -120,6 +120,18 @@ const hasPayTypes = (p: PayrollFile) => p.fields.wages && p.fields.payTypes;
 /** Who the headcount is, after "employees": "on June 30, 2026", or "during fiscal 2026". */
 const when = (p: PayrollFile, y: PayrollYear) =>
   p.fields.headcount.kind === "year" ? `during ${yr(p, y.year)}` : `on ${date(y.headcountDate)}`;
+/** "to the people on the payroll on June 30, 2026", or "to the people who held a position during 2025". */
+const toPeople = (p: PayrollFile, y: PayrollYear) =>
+  p.fields.headcount.kind === "year"
+    ? `to the people who held a position during ${yr(p, y.year)}`
+    : `to the people on the payroll on ${date(y.headcountDate)}`;
+/** When a salary figure applies: the headcount date, or the year. */
+const asOf = (p: PayrollFile, y: PayrollYear) =>
+  p.fields.headcount.kind === "year" ? yr(p, y.year) : date(y.headcountDate);
+/** "Employees", or "People" for a file of everyone who held a position during the year. */
+const peopleWord = (p: PayrollFile) =>
+  p.fields.headcount.kind === "year" ? "People" : "Employees";
+
 /** The headcount's label: "Employees on June 30, 2026", "People who held a position in fiscal 2026". */
 const headLabel = (p: PayrollFile, y: PayrollYear) =>
   p.fields.headcount.kind === "year"
@@ -362,7 +374,7 @@ function groupStats(
       ? {
           label: `Paid to them in ${yr(p, y.year)}`,
           display: show(v(g.wages)),
-          exactLabel: `Wages paid in ${yr(p, y.year)} to the people on the payroll on ${on}`,
+          exactLabel: `Wages paid in ${yr(p, y.year)} ${toPeople(p, y)}`,
         }
       : average,
     titles === null
@@ -392,12 +404,12 @@ function groupStats(
       ? {
           label: `Average paid in ${yr(p, y.year)}`,
           display: dollars(Math.round(g.wages / g.n)),
-          exactLabel: `Wages paid in ${yr(p, y.year)} divided by the ${count(g.n)} people on the payroll on ${on}`,
+          exactLabel: `Wages paid in ${yr(p, y.year)} divided by the ${count(g.n)} people ${p.fields.headcount.kind === "year" ? `who held a position during ${yr(p, y.year)}` : `on the payroll on ${on}`}`,
         }
       : {
           label: "Median full-time salary",
           display: g.salary === null ? { kind: "not_applicable" } : dollars(g.salary.median),
-          exactLabel: `Median full-time salary, ${on}`,
+          exactLabel: `Median full-time salary, ${asOf(p, y)}`,
         },
   ];
 }
@@ -554,7 +566,7 @@ function keyFigures(c: Context, p: PayrollFile): string {
       : {
           display: dollars(y.fullTimeSalary.median),
           label: "Median full-time salary",
-          exactLabel: `Median full-time salary, ${date(y.headcountDate)}`,
+          exactLabel: `Median full-time salary, ${asOf(p, y)}`,
           receipt: headRows(c, y),
           change: chg(y.fullTimeSalary.median, prev?.fullTimeSalary?.median),
         },
@@ -601,13 +613,13 @@ function trendCards(c: Context, p: PayrollFile): string {
   const last = p.years.at(-1)!;
   const employees = card({
     id: "pr-trend",
-    title: `Employees since ${yr(p, first.year)}`,
+    title: `${peopleWord(p)} since ${yr(p, first.year)}`,
     cap: `${eachYearPeople(p)}. ${esc(compare(last.headcount, first.headcount, yr(p, first.year))?.text ?? "")}.`,
     body: trendChart({
       id: "pr-trend-employees",
       title: trendTitle(p),
       points: p.years.map((y) => ({ year: y.year, amount: v(y.headcount) })),
-      valueLabel: "Employees",
+      valueLabel: peopleWord(p),
       format: "number",
       level: 3,
     }),
@@ -663,7 +675,7 @@ function byYearTable(c: Context, p: PayrollFile): string {
   const fte = p.years.some((y) => y.fte !== null);
   const cols: { head: string; cell: (y: PayrollYear) => string }[] = [
     {
-      head: p.fields.headcount.kind === "year" ? "People" : "Employees",
+      head: peopleWord(p),
       cell: (y) => count(y.headcount),
     },
     ...(fte
@@ -750,7 +762,7 @@ function agencyCard(c: Context, p: PayrollFile): string {
       .replace(
         /, ([^,]+)$/,
         " and $1",
-      )}.${hasWages(p) ? " Wages are the year's, paid to the people on the payroll on its last day." : ""}`,
+      )}.${!hasWages(p) ? "" : p.fields.headcount.kind === "year" ? " Wages are the year's, paid to the people who held a position during it." : " Wages are the year's, paid to the people on the payroll on its last day."}`,
     body: `${rows}${foldedLine(p, L.otherAgencies, "agencies, boards and offices")}`,
   });
 }
@@ -766,7 +778,7 @@ function overtimeCards(c: Context, p: PayrollFile): string {
   const agencies = card({
     id: "pr-overtime",
     title: "Most overtime, by agency",
-    cap: `Overtime paid in ${esc(yr(p, y.year))} to the people on the payroll ${esc(when(p, y))}, and its share of their wages.`,
+    cap: `Overtime paid in ${esc(yr(p, y.year))} ${esc(toPeople(p, y))}, and its share of their wages.`,
     body: barRows(
       byOt.slice(0, 8).map((a): BarRow => ({
         name: esc(a.name),
@@ -1143,7 +1155,7 @@ function agencyYears(c: Context, p: PayrollFile, id: string): string {
     id: "pr-agency-years",
     title: "By year",
     cap: `${eachYearPeople(p)}${hasWages(p) ? ", and their wages that year" : ""}. An agency is followed across years by the publisher's agency code where it has one, so a renamed agency keeps one row.`,
-    body: `${chart}<div class="st-wrap" tabindex="0" role="region" aria-label="By year"><table class="st-table"><caption class="sr">The agency by year</caption><thead><tr><th scope="col">Year</th><th scope="col" class="st-num">Employees</th>${hasWages(p) ? '<th scope="col" class="st-num">Wages</th>' : ""}${hasPayTypes(p) ? '<th scope="col" class="st-num">Overtime</th>' : ""}${rates ? '<th scope="col" class="st-num">Median full-time salary</th>' : ""}</tr></thead><tbody>${body}</tbody></table></div>`,
+    body: `${chart}<div class="st-wrap" tabindex="0" role="region" aria-label="By year"><table class="st-table"><caption class="sr">The agency by year</caption><thead><tr><th scope="col">Year</th><th scope="col" class="st-num">${peopleWord(p)}</th>${hasWages(p) ? '<th scope="col" class="st-num">Wages</th>' : ""}${hasPayTypes(p) ? '<th scope="col" class="st-num">Overtime</th>' : ""}${rates ? '<th scope="col" class="st-num">Median full-time salary</th>' : ""}</tr></thead><tbody>${body}</tbody></table></div>`,
   });
 }
 

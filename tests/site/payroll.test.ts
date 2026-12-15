@@ -133,7 +133,7 @@ describe("size budget", () => {
   it(`keeps every place's payroll pages within ${PAYROLL_BUDGET.files} files and ${PAYROLL_BUDGET.bytes / 1e6} MB`, () => {
     // Every place with a payroll file, as the build renders it. The build adds link-preview tags
     // to each page's head later (site/seo/), counted here as 2 KB a page.
-    const payroll = data.extras?.payroll ?? new Map();
+    const payroll = data.extras?.payroll ?? new Map<string, PayrollFile>();
     expect(payroll.size).toBeGreaterThan(0);
     for (const id of payroll.keys()) {
       const f = data.places.find((x) => x.place.id === id)!;
@@ -160,7 +160,7 @@ describe("size budget", () => {
 
 describe("fields a file doesn't publish", () => {
   it("are left out or said not to be published, never shown as zero, on every place's pages", () => {
-    const payroll = data.extras?.payroll ?? new Map();
+    const payroll = data.extras?.payroll ?? new Map<string, PayrollFile>();
     const seen = new Set<string>();
     for (const [id, p] of payroll) {
       const f = data.places.find((x) => x.place.id === id)!;
@@ -196,8 +196,29 @@ describe("fields a file doesn't publish", () => {
           expect(pay, where).not.toMatch(
             /Most overtime|Overtime share|Of wages were overtime|in overtime|Other pay/,
           );
-        if (p.fields.headcount.kind === "year")
-          expect(pay, where).not.toMatch(/last day of (each|the) fiscal year|Employees on /);
+        // A whole-year headcount never reads as one day's: no "December 31", no "last day", no
+        // "on the payroll on" (popover labels included: they are read from the page's HTML too).
+        if (p.fields.headcount.kind === "year") {
+          const day = /last day|December 31|June 30|September 30|Employees on |on the payroll on/;
+          // The publisher's own definitions and notes may explain why there's no one-day count
+          // ("who was on the payroll on June 30 can't be told"): only the page's words are checked.
+          const own = [
+            ...Object.values(p.definitions),
+            ...p.notes,
+            ...p.gaps.map((g) => g.text),
+            ...p.coverage.includes,
+            ...p.coverage.excludes,
+          ]
+            .flatMap((t) => t.split(/(?<=\.) /))
+            .map((t) => t.replace(/\.$/, ""))
+            .filter((t) => t.length >= 15);
+          const words = own.reduce((acc, t) => acc.split(t).join(" "), pay.replace(/\s+/g, " "));
+          expect(words, where).not.toMatch(day);
+          // Figures' popover labels too ("Wages paid in 2025 to the people..."); a source's own
+          // period ("January 1 to December 31, 2025") is a span, not a headcount date.
+          const labels = [...html.matchAll(/class="pop-label">([^<]*)</g)].map((m) => m[1]);
+          expect(labels.join(" | "), `${where} popover labels`).not.toMatch(day);
+        }
         if (p.labels.job.one !== "job title") expect(pay, where).not.toMatch(/job title/i);
         if (p.labels.division.one !== "division") expect(pay, where).not.toMatch(/\bdivisions?\b/i);
       }

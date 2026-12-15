@@ -30,6 +30,9 @@ const PAGES = {
   "oregon, no wages paid": "/or/workforce/",
   "oregon every job title": "/or/workforce/jobs/",
   "baltimore, gross pay only": "/md/baltimore/workforce/",
+  // Whole-year headcounts with wages paid.
+  "boston, whole-year headcount": "/ma/boston/workforce/",
+  "nashville, whole-year headcount": "/tn/nashville/workforce/",
 } as const;
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
