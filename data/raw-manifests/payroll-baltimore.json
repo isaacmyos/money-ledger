@@ -1,0 +1,781 @@
+{
+  "worker": "payroll-baltimore",
+  "entries": [
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0?f=json",
+      "label": "Baltimore City Employee Salaries, the table's metadata and columns",
+      "path": "data/raw/payroll/baltimore/layer.json",
+      "retrieved": "2026-12-15",
+      "sha256": "85f6e335f34df166c92b649e168445d9fd44d0584bbca6467fa9ed33af4ea30b",
+      "bytes": 7267
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22GrossPay%22%2C%22outStatisticFieldName%22%3A%22gross%22%7D%2C%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22GrossPay%22%2C%22outStatisticFieldName%22%3A%22with_gross%22%7D%2C%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22HireDate%22%2C%22outStatisticFieldName%22%3A%22with_hire%22%7D%5D&groupByFieldsForStatistics=FiscalYear&orderByFields=FiscalYear&f=json",
+      "label": "Baltimore City Employee Salaries, rows and gross pay by fiscal year, all rows (statistics query)",
+      "path": "data/raw/payroll/baltimore/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3b8278d38b341e71b781aa21825aa13af97f777613779d67c56ad48c1cb96e70",
+      "bytes": 2503
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=AgencyID+IS+NOT+NULL+AND+AgencyID+NOT+IN+%28%27N%2FA%27%2C%27NA%27%2C%27%27%29+AND+AgencyName+NOT+LIKE+%27%25_ELJ%27+AND+JobTitle+IS+NOT+NULL+AND+JobTitle+NOT+IN+%28%27NA%27%2C%27%27%29+AND+AnnualSalary+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22GrossPay%22%2C%22outStatisticFieldName%22%3A%22gross%22%7D%2C%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22GrossPay%22%2C%22outStatisticFieldName%22%3A%22with_gross%22%7D%2C%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22HireDate%22%2C%22outStatisticFieldName%22%3A%22with_hire%22%7D%5D&groupByFieldsForStatistics=FiscalYear&orderByFields=FiscalYear&f=json",
+      "label": "Baltimore City Employee Salaries, rows and gross pay by fiscal year, rows with an agency code, a job title and a pay rate (statistics query)",
+      "path": "data/raw/payroll/baltimore/roster-totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "75ae16c75cca036092131ddd150c5b308eb8e963533e43c1faad1b7705e9426c",
+      "bytes": 2513
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2015%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2015, employees counted by agency, job title, hire date, annual salary and gross pay, page 1 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2015-p00.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7c12e4a068bd8f43872ece6dc941c266b8d79984f6ec64f478789fbe9c8e9075",
+      "bytes": 373009
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2015%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2015, employees counted by agency, job title, hire date, annual salary and gross pay, page 6 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2015-p05.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9d611e356405ec9983ccaa138db7f48c7fb70d645d6484e456727f4d9015ace8",
+      "bytes": 360537
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2015%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2015, employees counted by agency, job title, hire date, annual salary and gross pay, page 7 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2015-p06.json",
+      "retrieved": "2026-12-15",
+      "sha256": "056f451c56a06613ead5cad1e22f3265dc7fdaa2ec7a96902762361cff6a081f",
+      "bytes": 338966
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2015%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2015, employees counted by agency, job title, hire date, annual salary and gross pay, page 2 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2015-p01.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a4f8ce8392d61f632d922bd3b55e8f8e03a011e6f7da61854ffcea46b4ffce64",
+      "bytes": 372804
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2015%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2015, employees counted by agency, job title, hire date, annual salary and gross pay, page 3 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2015-p02.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4d91a171a9fd834966b1217bbccb94d77eb7a1099102b14bd876f2286ff32136",
+      "bytes": 380595
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2015%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2015, employees counted by agency, job title, hire date, annual salary and gross pay, page 4 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2015-p03.json",
+      "retrieved": "2026-12-15",
+      "sha256": "dd196a5b9476707a20dc5cfc889ce0842eb592f1c52f220acdfdad108c6037b1",
+      "bytes": 374181
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2015%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2015, employees counted by agency, job title, hire date, annual salary and gross pay, page 5 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2015-p04.json",
+      "retrieved": "2026-12-15",
+      "sha256": "79f5b43ba09fefed23de18aee14375de0ae0544c66e5c9c59c84cced97bdf59e",
+      "bytes": 367082
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2015%27&returnDistinctValues=true&returnCountOnly=true&outFields=Name%2CHireDate&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2015, the number of distinct name and hire-date pairs (count only)",
+      "path": "data/raw/payroll/baltimore/fy2015-distinct.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1a05cbdf829e9c4d3f53d31381f78cf9a0d8ded1760fa01a40bd44eaef2b6f63",
+      "bytes": 17
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2016%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2016, employees counted by agency, job title, hire date, annual salary and gross pay, page 1 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2016-p00.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7bb07e2875c6f8e00fbef6d4037a465cd332c6b2f1352593385ab6acaaa838bd",
+      "bytes": 373942
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2016%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2016, employees counted by agency, job title, hire date, annual salary and gross pay, page 6 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2016-p05.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4435614d7ab343b26d516843c48f1004db2461a1bcb818594b65f3b0602d98ec",
+      "bytes": 362047
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2016%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2016, employees counted by agency, job title, hire date, annual salary and gross pay, page 7 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2016-p06.json",
+      "retrieved": "2026-12-15",
+      "sha256": "cfb2e9ff3aacf5f2d03579ad85ec2a196f8e0e707bd85d1aa9354e16ed6670ae",
+      "bytes": 306642
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2016%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2016, employees counted by agency, job title, hire date, annual salary and gross pay, page 2 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2016-p01.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2734349a6c44e38e12b5bca6a4a3f17a44d2891012f939f7d9b58e5378fc245a",
+      "bytes": 375341
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2016%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2016, employees counted by agency, job title, hire date, annual salary and gross pay, page 3 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2016-p02.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e02ac738c02fdbcb50fd67424a021a377548e1b312822417c1a2d71c3cace696",
+      "bytes": 380027
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2016%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2016, employees counted by agency, job title, hire date, annual salary and gross pay, page 4 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2016-p03.json",
+      "retrieved": "2026-12-15",
+      "sha256": "85aaec035d4481e7e4b528da182f51c29f5f0dc2d94bc466f9c2fbf5333ee175",
+      "bytes": 374752
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2016%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2016, employees counted by agency, job title, hire date, annual salary and gross pay, page 5 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2016-p04.json",
+      "retrieved": "2026-12-15",
+      "sha256": "52cb94d9c0cd3b099ad384c9ef683d55b860dd268f499630752a4d6b9a24f52f",
+      "bytes": 367105
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2016%27&returnDistinctValues=true&returnCountOnly=true&outFields=Name%2CHireDate&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2016, the number of distinct name and hire-date pairs (count only)",
+      "path": "data/raw/payroll/baltimore/fy2016-distinct.json",
+      "retrieved": "2026-12-15",
+      "sha256": "43f3746de05b98671597a1442f4103a6e05f04df5444faeff48374bfb5761a2e",
+      "bytes": 17
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2017%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2017, employees counted by agency, job title, hire date, annual salary and gross pay, page 1 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2017-p00.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e4ac68596a7ddcf1769dd5558dd3622bb4d3c76492551a78483638612bad7493",
+      "bytes": 373993
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2017%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2017, employees counted by agency, job title, hire date, annual salary and gross pay, page 6 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2017-p05.json",
+      "retrieved": "2026-12-15",
+      "sha256": "436c065f76e0bdd542cd88604b3ed4023a313d7ba1a958c5df732bef43c8d8d1",
+      "bytes": 363087
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2017%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2017, employees counted by agency, job title, hire date, annual salary and gross pay, page 7 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2017-p06.json",
+      "retrieved": "2026-12-15",
+      "sha256": "74f2acdd748a19328e5dbdf40a1cbf628cf38afab3168417096c7d1c0764938b",
+      "bytes": 232142
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2017%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2017, employees counted by agency, job title, hire date, annual salary and gross pay, page 2 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2017-p01.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c2a5af9c5a1c5669d0449871d8fa84d4b5ab20ced09cc37eb39e718b234bdd32",
+      "bytes": 377106
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2017%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2017, employees counted by agency, job title, hire date, annual salary and gross pay, page 3 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2017-p02.json",
+      "retrieved": "2026-12-15",
+      "sha256": "5acdd51eb17849217bd030b6a186386b6c9d05a643359dd0ba9a8a4312e6da42",
+      "bytes": 378802
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2017%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2017, employees counted by agency, job title, hire date, annual salary and gross pay, page 4 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2017-p03.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e586ec271731963bf6a80d95c29558ee17b2cb87972f43eee626825bf7ccaf7f",
+      "bytes": 374301
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2017%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2017, employees counted by agency, job title, hire date, annual salary and gross pay, page 5 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2017-p04.json",
+      "retrieved": "2026-12-15",
+      "sha256": "10bc93771004ec09464c74e2cba5867af8be92019c4185d4e30636b7c0b70958",
+      "bytes": 365996
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2017%27&returnDistinctValues=true&returnCountOnly=true&outFields=Name%2CHireDate&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2017, the number of distinct name and hire-date pairs (count only)",
+      "path": "data/raw/payroll/baltimore/fy2017-distinct.json",
+      "retrieved": "2026-12-15",
+      "sha256": "df13c19b1a53cc5f31b415ae63bd9c095016b9d6bb4a0f3ae2bde5a592e2998f",
+      "bytes": 17
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2018%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2018, employees counted by agency, job title, hire date, annual salary and gross pay, page 1 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2018-p00.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c5eba1a9a6d59fd0400f0b947d780968fbecf52a393a64485ebb7cfb5e0f8e6e",
+      "bytes": 374878
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2018%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2018, employees counted by agency, job title, hire date, annual salary and gross pay, page 6 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2018-p05.json",
+      "retrieved": "2026-12-15",
+      "sha256": "00853fbb4f61655255ea8acb7be830d3f33471feb1ca2a2db2b614d922ec0154",
+      "bytes": 362817
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2018%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2018, employees counted by agency, job title, hire date, annual salary and gross pay, page 7 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2018-p06.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f059c0f843ad7b30a67ee01084358be9328d440199a57867a5ea2b4f715d08f9",
+      "bytes": 288219
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2018%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2018, employees counted by agency, job title, hire date, annual salary and gross pay, page 2 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2018-p01.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8946ebb067fdb36fa5fba86f6bf3c6f7c683e09bf361b13ebd5c514f64ce6143",
+      "bytes": 372737
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2018%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2018, employees counted by agency, job title, hire date, annual salary and gross pay, page 3 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2018-p02.json",
+      "retrieved": "2026-12-15",
+      "sha256": "cd5216ba979742a8c44b788a381fc8e969dc5519f1423936a3eef43bc414a007",
+      "bytes": 378666
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2018%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2018, employees counted by agency, job title, hire date, annual salary and gross pay, page 4 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2018-p03.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b56e83891b2e567c011a0d71fd9ac83b47c6aefdbba3fd0e643316c0f53d46c6",
+      "bytes": 374406
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2018%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2018, employees counted by agency, job title, hire date, annual salary and gross pay, page 5 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2018-p04.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b8abe35aff20a26475440ac3c1db4d8324f6f7cbb4c5d218c8d8715a62f730e7",
+      "bytes": 370640
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2018%27&returnDistinctValues=true&returnCountOnly=true&outFields=Name%2CHireDate&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2018, the number of distinct name and hire-date pairs (count only)",
+      "path": "data/raw/payroll/baltimore/fy2018-distinct.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a2bd248aac7c4462463738e960641c60d592d08c4268efd26f2e907b37d23dbe",
+      "bytes": 17
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2019%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2019, employees counted by agency, job title, hire date, annual salary and gross pay, page 1 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2019-p00.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9be2fcf26b156fd8c4e46cfb21de710b2f81ad13d76cdc0efd4542c51f69024a",
+      "bytes": 372046
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2019%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2019, employees counted by agency, job title, hire date, annual salary and gross pay, page 6 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2019-p05.json",
+      "retrieved": "2026-12-15",
+      "sha256": "bf9d37c559dcc6bd30272a5e6bfaf1b718a65bf9d4534734c3bcedbbb3c278d8",
+      "bytes": 361544
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2019%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2019, employees counted by agency, job title, hire date, annual salary and gross pay, page 7 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2019-p06.json",
+      "retrieved": "2026-12-15",
+      "sha256": "08d4b9a9cbd278388209025a6e8d2c9b21727c3f614413f04834b8d484774657",
+      "bytes": 286117
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2019%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2019, employees counted by agency, job title, hire date, annual salary and gross pay, page 2 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2019-p01.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b79d30e2a0529303703192c5b124cdbc0976faf6ff58e021b9a36846fed5f962",
+      "bytes": 372446
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2019%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2019, employees counted by agency, job title, hire date, annual salary and gross pay, page 3 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2019-p02.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2ac66487967821628c2c16b0f6ffd826a85df72dff482e6ab5a8eb00505d8485",
+      "bytes": 379679
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2019%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2019, employees counted by agency, job title, hire date, annual salary and gross pay, page 4 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2019-p03.json",
+      "retrieved": "2026-12-15",
+      "sha256": "400e51f3f1fe2f830c9c4959cd2cd76a70ff22075b35ffb3befbe1cdee0529be",
+      "bytes": 374900
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2019%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2019, employees counted by agency, job title, hire date, annual salary and gross pay, page 5 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2019-p04.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a64c508471c632c024a8e275fb98d6780121f92cd26691644720bf04dd741d92",
+      "bytes": 371292
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2019%27&returnDistinctValues=true&returnCountOnly=true&outFields=Name%2CHireDate&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2019, the number of distinct name and hire-date pairs (count only)",
+      "path": "data/raw/payroll/baltimore/fy2019-distinct.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3bc9f5889732d46fb5fbdc0c3ffa7a114696a05b55bbb09fb7812c290c00a07e",
+      "bytes": 17
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2020%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2020, employees counted by agency, job title, hire date, annual salary and gross pay, page 1 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2020-p00.json",
+      "retrieved": "2026-12-15",
+      "sha256": "113942142f5d69fc6a7eb433944ece17fedd2149c3ec1db61a605278db2f6a7b",
+      "bytes": 369644
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2020%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2020, employees counted by agency, job title, hire date, annual salary and gross pay, page 6 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2020-p05.json",
+      "retrieved": "2026-12-15",
+      "sha256": "13db789965218eebd8f2079f23a2c74bc56c562c0ea77573dc688ceecd91db79",
+      "bytes": 368357
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2020%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2020, employees counted by agency, job title, hire date, annual salary and gross pay, page 7 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2020-p06.json",
+      "retrieved": "2026-12-15",
+      "sha256": "92d8b9e212a3535992d6f81c63f9482d053c8a7c381e704cd85aafb9051fac30",
+      "bytes": 363890
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2020%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=14000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2020, employees counted by agency, job title, hire date, annual salary and gross pay, page 8 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2020-p07.json",
+      "retrieved": "2026-12-15",
+      "sha256": "5008b15c6711c12d6d5f5f5bdc03dc6d45583378ad0123ac8651976f1920b386",
+      "bytes": 238616
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2020%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2020, employees counted by agency, job title, hire date, annual salary and gross pay, page 2 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2020-p01.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0feeda3ce6f182861df54d99b276672093fdcc9dd9019e02b178159df85f24c0",
+      "bytes": 369869
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2020%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2020, employees counted by agency, job title, hire date, annual salary and gross pay, page 3 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2020-p02.json",
+      "retrieved": "2026-12-15",
+      "sha256": "047497857568586b769a0f29fea985e60313e26b716201a27792f889db102b03",
+      "bytes": 376784
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2020%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2020, employees counted by agency, job title, hire date, annual salary and gross pay, page 4 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2020-p03.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8af34193c512773c8072e0d38d2fe9fb70181f97c4c93d2621a102a14ebae731",
+      "bytes": 373770
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2020%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2020, employees counted by agency, job title, hire date, annual salary and gross pay, page 5 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2020-p04.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b14bb58e8191f3b03c156b871d2ed24eab872a586c6763189e5734f0bb15b7f1",
+      "bytes": 372201
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2020%27&returnDistinctValues=true&returnCountOnly=true&outFields=Name%2CHireDate&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2020, the number of distinct name and hire-date pairs (count only)",
+      "path": "data/raw/payroll/baltimore/fy2020-distinct.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2be84b15862ffaadd7a67446427adbf86c1687c59ba6eb2af9e31ec640e82153",
+      "bytes": 17
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2021, employees counted by agency, job title, hire date, annual salary and gross pay, page 1 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2021-p00.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fd5f27e547aa9a70644db2fa4b412b9397229aba243016a39b8952669e64ddd6",
+      "bytes": 377191
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2021, employees counted by agency, job title, hire date, annual salary and gross pay, page 6 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2021-p05.json",
+      "retrieved": "2026-12-15",
+      "sha256": "47e935e7f60b12d09725d531065f0181b9b68baf37dd252c8eee713d195be2d4",
+      "bytes": 350949
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2021, employees counted by agency, job title, hire date, annual salary and gross pay, page 7 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2021-p06.json",
+      "retrieved": "2026-12-15",
+      "sha256": "018647e5df2d4ae0650ccc179f3d9e2502bdecd7388a8635ccaae77db1e041c6",
+      "bytes": 336662
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2021, employees counted by agency, job title, hire date, annual salary and gross pay, page 2 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2021-p01.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fd2ce8e17ff1a93b34c9dbf805d03f9c796167d24c5be0c647a37f0333bdc263",
+      "bytes": 375275
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2021, employees counted by agency, job title, hire date, annual salary and gross pay, page 3 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2021-p02.json",
+      "retrieved": "2026-12-15",
+      "sha256": "68bff6d81b3aa76091f547a880e499b0596e670b1fc528037629dac4eee1e3a2",
+      "bytes": 378813
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2021, employees counted by agency, job title, hire date, annual salary and gross pay, page 4 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2021-p03.json",
+      "retrieved": "2026-12-15",
+      "sha256": "5201990b056ab0fe58ebc4994ece5eb0d63e9fcebebc86dbde9b870b8504d645",
+      "bytes": 361100
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2021, employees counted by agency, job title, hire date, annual salary and gross pay, page 5 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2021-p04.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9472251bf4d4ae4e6570c0021273455958d86f16f14aa2a58c42322d92955af8",
+      "bytes": 370204
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2021%27&returnDistinctValues=true&returnCountOnly=true&outFields=Name%2CHireDate&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2021, the number of distinct name and hire-date pairs (count only)",
+      "path": "data/raw/payroll/baltimore/fy2021-distinct.json",
+      "retrieved": "2026-12-15",
+      "sha256": "59cfd549683d0e44787ca7816e30605c3409ba7d686f7d9f20000b78d4de37cf",
+      "bytes": 17
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2022, employees counted by agency, job title, hire date, annual salary and gross pay, page 1 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2022-p00.json",
+      "retrieved": "2026-12-15",
+      "sha256": "621bd783b60670db7fb377af3380b6eb97abd1c92585ad42a53edcab2e6aa148",
+      "bytes": 376520
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2022, employees counted by agency, job title, hire date, annual salary and gross pay, page 6 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2022-p05.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7fcd62db4620bef68164684ddd62c325a4860052d2b382d6ff3ac0a611662626",
+      "bytes": 371716
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2022, employees counted by agency, job title, hire date, annual salary and gross pay, page 7 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2022-p06.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d6eaa766642f9bab4d983670c245a4d13bf96437f14223920b72babb897b824c",
+      "bytes": 357817
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=14000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2022, employees counted by agency, job title, hire date, annual salary and gross pay, page 8 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2022-p07.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4373c114d784c1c403e8b703aff2398f060e65209861fac1bd703ec12cd389c9",
+      "bytes": 154202
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2022, employees counted by agency, job title, hire date, annual salary and gross pay, page 2 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2022-p01.json",
+      "retrieved": "2026-12-15",
+      "sha256": "674eaeec08c7ef97417e19b8eb27f698976b98b30104ae602bed969d15cbb328",
+      "bytes": 380636
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2022, employees counted by agency, job title, hire date, annual salary and gross pay, page 3 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2022-p02.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2a2c8664cd13432af33ee2e5b3e0fbf3314660d630b5880b51aefa36a47b5ed1",
+      "bytes": 391804
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2022, employees counted by agency, job title, hire date, annual salary and gross pay, page 4 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2022-p03.json",
+      "retrieved": "2026-12-15",
+      "sha256": "2f5981d3fa31bb6e58070e27a2eff6ba18d6626e4a3def7769a76d470f8f2ddf",
+      "bytes": 373055
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2022, employees counted by agency, job title, hire date, annual salary and gross pay, page 5 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2022-p04.json",
+      "retrieved": "2026-12-15",
+      "sha256": "25f7827bab412d8e17243f57710fa4c3ba078f7aa000e4fde52bb67eaa299acd",
+      "bytes": 369926
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2022%27&returnDistinctValues=true&returnCountOnly=true&outFields=Name%2CHireDate&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2022, the number of distinct name and hire-date pairs (count only)",
+      "path": "data/raw/payroll/baltimore/fy2022-distinct.json",
+      "retrieved": "2026-12-15",
+      "sha256": "40a00987dd88faf98574e3bbb48952d0e839557a51b934856f0b7892c14eef25",
+      "bytes": 17
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2023, employees counted by agency, job title, hire date, annual salary and gross pay, page 1 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2023-p00.json",
+      "retrieved": "2026-12-15",
+      "sha256": "890e0424a4d62a9bc77c6d266be5433f5c2480160d2bab84e5dd48e7b7576eda",
+      "bytes": 395938
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2023, employees counted by agency, job title, hire date, annual salary and gross pay, page 6 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2023-p05.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c3c27e1a37bae108270d313e2b9be05a022c223e59f6a8dde30c08496b569af9",
+      "bytes": 369364
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2023, employees counted by agency, job title, hire date, annual salary and gross pay, page 7 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2023-p06.json",
+      "retrieved": "2026-12-15",
+      "sha256": "af95363e7e41e56bdb42d7460a5d26d954f12ad719def37424081ae9cd106e2c",
+      "bytes": 316910
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=14000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2023, employees counted by agency, job title, hire date, annual salary and gross pay, page 8 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2023-p07.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7a52957a001a3885e0f6fbe5a945c28f827ec2d9104cb58dbe323271c20c218b",
+      "bytes": 178187
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2023, employees counted by agency, job title, hire date, annual salary and gross pay, page 2 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2023-p01.json",
+      "retrieved": "2026-12-15",
+      "sha256": "959e84fc473155a4a6df52de7e8b7225a962329e78debc16a5aa57b0ec14778c",
+      "bytes": 397591
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2023, employees counted by agency, job title, hire date, annual salary and gross pay, page 3 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2023-p02.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0f43b30c0d97882955ecedc084ba074e486228db73003f510ed51485e4d5ca25",
+      "bytes": 392139
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2023, employees counted by agency, job title, hire date, annual salary and gross pay, page 4 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2023-p03.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6a49f1fcb8c63a13271c500a56ce81e72096106e52a13e1b8f3aba7280cd9db2",
+      "bytes": 386349
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2023, employees counted by agency, job title, hire date, annual salary and gross pay, page 5 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2023-p04.json",
+      "retrieved": "2026-12-15",
+      "sha256": "33c75b198a3f4b7103eeb87f35e454546e2666219c8e4503b508e6ee32b20c92",
+      "bytes": 382201
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2023%27&returnDistinctValues=true&returnCountOnly=true&outFields=Name%2CHireDate&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2023, the number of distinct name and hire-date pairs (count only)",
+      "path": "data/raw/payroll/baltimore/fy2023-distinct.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8539615d0dcefc74704eccc775bc1933b005062ab3cfc3808e4d13fbf007af54",
+      "bytes": 17
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2024%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2024, employees counted by agency, job title, hire date, annual salary and gross pay, page 1 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2024-p00.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c4b0d45cf39279f2aa83eac1f39b7a9f738f797a6dc344dc42d8bdbe48506376",
+      "bytes": 398925
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2024%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2024, employees counted by agency, job title, hire date, annual salary and gross pay, page 6 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2024-p05.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1df41f9f4ad44548f28a867a49b8593e92016489eaa77ef7d739b26851efba83",
+      "bytes": 366032
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2024%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2024, employees counted by agency, job title, hire date, annual salary and gross pay, page 7 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2024-p06.json",
+      "retrieved": "2026-12-15",
+      "sha256": "07e00491acde4a10cffb21d04a30de5adc884ebf52fa23435a03fcf00ec5c3f3",
+      "bytes": 347032
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2024%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=14000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2024, employees counted by agency, job title, hire date, annual salary and gross pay, page 8 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2024-p07.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b2979237277a810a41eb16515241891cadaa18781776f018c4111d2e2ffa9e17",
+      "bytes": 167564
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2024%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2024, employees counted by agency, job title, hire date, annual salary and gross pay, page 2 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2024-p01.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0b3d26f23f4938fe40dfcf1b31381ff7d2bae09754cc519d3eccd1bb003c16f3",
+      "bytes": 397530
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2024%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2024, employees counted by agency, job title, hire date, annual salary and gross pay, page 3 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2024-p02.json",
+      "retrieved": "2026-12-15",
+      "sha256": "cb5f103ef5d5c707f7e3d5e720134c2467a84cc0b4bcaab07feda04d3b778d79",
+      "bytes": 411473
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2024%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2024, employees counted by agency, job title, hire date, annual salary and gross pay, page 4 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2024-p03.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f1b4975a6145945cc4843b7dfa72d3e1ea7614d200d650448115055ef99c4cc9",
+      "bytes": 395102
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2024%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2024, employees counted by agency, job title, hire date, annual salary and gross pay, page 5 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2024-p04.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fb780e32785c78c5ef4fc5942e8e97b48f54228509cd13a739a258e76134e1f2",
+      "bytes": 391284
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2024%27&returnDistinctValues=true&returnCountOnly=true&outFields=Name%2CHireDate&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2024, the number of distinct name and hire-date pairs (count only)",
+      "path": "data/raw/payroll/baltimore/fy2024-distinct.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4a2da1587b8ebdcda2cf91a2ef8b43682692788389df502093e33c9a90afa323",
+      "bytes": 17
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2025%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2025, employees counted by agency, job title, hire date, annual salary and gross pay, page 1 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2025-p00.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3c861c16f1809d2d567752209edc17245cc314a465c1a04e0b5cf1564896aa20",
+      "bytes": 385034
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2025%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2025, employees counted by agency, job title, hire date, annual salary and gross pay, page 6 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2025-p05.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d7e812767529aa4604d6a03750be20b1dcda096cf39a39bf4fe856272514d96d",
+      "bytes": 354621
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2025%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2025, employees counted by agency, job title, hire date, annual salary and gross pay, page 7 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2025-p06.json",
+      "retrieved": "2026-12-15",
+      "sha256": "443d695897b7c0bd60649b00ab57cbba6af65cfadd2e1408a268609160fcd16b",
+      "bytes": 198095
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2025%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2025, employees counted by agency, job title, hire date, annual salary and gross pay, page 2 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2025-p01.json",
+      "retrieved": "2026-12-15",
+      "sha256": "38d6fb25477d8dea0d999b2d16d11c32ea839b9c9d8ac4377b95eb1db9962018",
+      "bytes": 378731
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2025%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2025, employees counted by agency, job title, hire date, annual salary and gross pay, page 3 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2025-p02.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6d0db4619539f3fb77e81bd3ae6caaa4d3aecfce28dd5fc66bf3e93630d3ddc3",
+      "bytes": 396028
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2025%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2025, employees counted by agency, job title, hire date, annual salary and gross pay, page 4 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2025-p03.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4b1221c4db7168310e27514e685799d234521d3e52d6bd6f38da779f38d761c9",
+      "bytes": 377212
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2025%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22people%22%7D%5D&groupByFieldsForStatistics=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&orderByFields=AgencyID%2CAgencyName%2CJobTitle%2CHireDate%2CAnnualSalary%2CGrossPay&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2025, employees counted by agency, job title, hire date, annual salary and gross pay, page 5 (statistics query, no names)",
+      "path": "data/raw/payroll/baltimore/fy2025-p04.json",
+      "retrieved": "2026-12-15",
+      "sha256": "665f15f7eb70eaf356cd61a04c5005edab21a067d21fd2336dcbe4ae6c99e4c0",
+      "bytes": 373201
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=FiscalYear%3D%27FY2025%27&returnDistinctValues=true&returnCountOnly=true&outFields=Name%2CHireDate&f=json",
+      "label": "Baltimore City Employee Salaries, fiscal 2025, the number of distinct name and hire-date pairs (count only)",
+      "path": "data/raw/payroll/baltimore/fy2025-distinct.json",
+      "retrieved": "2026-12-15",
+      "sha256": "84e3ee38876ee5230d3d0bbb5301e7d7dd49800d881cf55fda1b9c770d3d0a83",
+      "bytes": 17
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0/query?where=UPPER%28JobTitle%29+LIKE+%27%25BLUE+CHIP%25%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%5D&groupByFieldsForStatistics=FiscalYear&orderByFields=FiscalYear&f=json",
+      "label": "Baltimore City Employee Salaries, rows titled Aide Blue Chip by fiscal year (statistics query)",
+      "path": "data/raw/payroll/baltimore/youth.json",
+      "retrieved": "2026-12-15",
+      "sha256": "55de5c02038b5c902319c112568155726b92c7a561c32a55c2ee9088337bdf81",
+      "bytes": 645
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/0bceed42ed994e65bec410bdf9c383c8?f=json",
+      "label": "Baltimore City Employee Salaries, the ArcGIS item's description, license and change log",
+      "path": "data/raw/payroll/baltimore/item.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9cb6511ecee540f29bc51cddc378583942a6d9cca32bb4b770e17d612767fd03",
+      "bytes": 2846
+    }
+  ]
+}
