@@ -1,0 +1,82 @@
+[
+  {
+    "id": "payroll-sacramento-item",
+    "name": "City of Sacramento, HR Payroll Dataset",
+    "dataset": "The dataset's ArcGIS item (data.cityofsacramento.org): its description and license",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/1884a7c3c1df47839ff582a267a1fcee?f=json",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": "76280a1cc846bce9497aad955941d74e18c86de4d2f779ec83711a2f68c8f9d6",
+    "terms": "Public record published by the City of Sacramento on its open data portal; no license is attached. The item's license field reads: 'All maps and data provided are subject to Terms of Use identified in the City of Sacramento Open Data Policy at https://www.cityofsacramento.org/transparency. The map and data are provided for informational purposes only.' The City's Open Data Terms of Use (https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf) say that machine-consuming, or downloading and using, the data is acceptance, disclaim all warranties, ask users to indemnify, defend and hold harmless the City and set venue in Sacramento County; they grant no license and reserve the City's rights. The site's owner accepted these terms on December 14, 2026 (data/checkbooks/LICENSES.md). Nothing was clicked or submitted: the data were read through the public query API as counts and sums computed on the City's server."
+  },
+  {
+    "id": "payroll-sacramento-layer",
+    "name": "City of Sacramento, HR Payroll Dataset",
+    "dataset": "The table's description on the City's ArcGIS server: its fields and the date its data were last edited",
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0?f=json",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": "b4471596c573f790dc580820d530dfc706ed6658f9b2731ad6839380ba0cca3b",
+    "terms": "Public record published by the City of Sacramento on its open data portal; no license is attached. The item's license field reads: 'All maps and data provided are subject to Terms of Use identified in the City of Sacramento Open Data Policy at https://www.cityofsacramento.org/transparency. The map and data are provided for informational purposes only.' The City's Open Data Terms of Use (https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf) say that machine-consuming, or downloading and using, the data is acceptance, disclaim all warranties, ask users to indemnify, defend and hold harmless the City and set venue in Sacramento County; they grant no license and reserve the City's rights. The site's owner accepted these terms on December 14, 2026 (data/checkbooks/LICENSES.md). Nothing was clicked or submitted: the data were read through the public query API as counts and sums computed on the City's server."
+  },
+  {
+    "id": "payroll-sacramento-pay-by-person",
+    "name": "City of Sacramento, HR Payroll Dataset",
+    "dataset": "Pay for each calendar year 2021 to 2023, summed on the City's server by employee identifier, department, division, business title and earning code (outStatistics: lines, amount and the latest pay period), in pages of 2,000 groups: 26 pages for 2021, 33 pages for 2022, 28 pages for 2023. This is the first page of 2023 (28 pages); data/raw-manifests/payroll-sacramento.json lists every page's address and SHA-256.",
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=0&resultRecordCount=2000&f=json",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Public record published by the City of Sacramento on its open data portal; no license is attached. The item's license field reads: 'All maps and data provided are subject to Terms of Use identified in the City of Sacramento Open Data Policy at https://www.cityofsacramento.org/transparency. The map and data are provided for informational purposes only.' The City's Open Data Terms of Use (https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf) say that machine-consuming, or downloading and using, the data is acceptance, disclaim all warranties, ask users to indemnify, defend and hold harmless the City and set venue in Sacramento County; they grant no license and reserve the City's rights. The site's owner accepted these terms on December 14, 2026 (data/checkbooks/LICENSES.md). Nothing was clicked or submitted: the data were read through the public query API as counts and sums computed on the City's server."
+  },
+  {
+    "id": "payroll-sacramento-people",
+    "name": "City of Sacramento, HR Payroll Dataset",
+    "dataset": "The number of distinct employee identifiers with a line in each year, the pension payroll aside, counted on the City's server (returnDistinctValues with returnCountOnly, one query a year, 2021 to 2023; this is 2023's address): a count only",
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27+AND+Department_Name%3C%3E%27SCERS+Pension+Payroll%27&outFields=KEY1&returnDistinctValues=true&returnCountOnly=true&f=json",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": "948be39ea5c1a9e3b17ca7c07db373da67e48de710602ad6a2a69a463aa12f16",
+    "terms": "Public record published by the City of Sacramento on its open data portal; no license is attached. The item's license field reads: 'All maps and data provided are subject to Terms of Use identified in the City of Sacramento Open Data Policy at https://www.cityofsacramento.org/transparency. The map and data are provided for informational purposes only.' The City's Open Data Terms of Use (https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf) say that machine-consuming, or downloading and using, the data is acceptance, disclaim all warranties, ask users to indemnify, defend and hold harmless the City and set venue in Sacramento County; they grant no license and reserve the City's rights. The site's owner accepted these terms on December 14, 2026 (data/checkbooks/LICENSES.md). Nothing was clicked or submitted: the data were read through the public query API as counts and sums computed on the City's server."
+  },
+  {
+    "id": "payroll-sacramento-people-march",
+    "name": "City of Sacramento, HR Payroll Dataset",
+    "dataset": "The number of distinct employees paid in the biweekly pay period that includes March 12, counted on the City's server (one query a year, 2021 to 2023; this is 2023's address): a count only",
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Pay_End_Date+%3D+DATE+%272023-03-24%27+AND+Department_Name%3C%3E%27SCERS+Pension+Payroll%27+AND+Earning_Code+NOT+IN+%28%271FB%27%2C%271FP%27%2C%271MC%27%2C%271SF%27%2C%27CTA%27%2C%27CTV%27%29&outFields=KEY1&returnDistinctValues=true&returnCountOnly=true&f=json",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": "bd15de382fd027803bb0d2d5947af2a60778746b4aca8e20b731d8bed7b4372c",
+    "terms": "Public record published by the City of Sacramento on its open data portal; no license is attached. The item's license field reads: 'All maps and data provided are subject to Terms of Use identified in the City of Sacramento Open Data Policy at https://www.cityofsacramento.org/transparency. The map and data are provided for informational purposes only.' The City's Open Data Terms of Use (https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf) say that machine-consuming, or downloading and using, the data is acceptance, disclaim all warranties, ask users to indemnify, defend and hold harmless the City and set venue in Sacramento County; they grant no license and reserve the City's rights. The site's owner accepted these terms on December 14, 2026 (data/checkbooks/LICENSES.md). Nothing was clicked or submitted: the data were read through the public query API as counts and sums computed on the City's server."
+  },
+  {
+    "id": "payroll-sacramento-totals-by-code",
+    "name": "City of Sacramento, HR Payroll Dataset",
+    "dataset": "Lines and amount summed by year and earning code (with its description) on the City's server (outStatistics)",
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%5D&groupByFieldsForStatistics=Year%2CEarning_Code%2CDescription&orderByFields=Year%2CEarning_Code%2CDescription&f=json",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": "6b955f1ed6c0ab36afa95b7d6adc15ee87b352d14ad23fa17406423beab066f0",
+    "terms": "Public record published by the City of Sacramento on its open data portal; no license is attached. The item's license field reads: 'All maps and data provided are subject to Terms of Use identified in the City of Sacramento Open Data Policy at https://www.cityofsacramento.org/transparency. The map and data are provided for informational purposes only.' The City's Open Data Terms of Use (https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf) say that machine-consuming, or downloading and using, the data is acceptance, disclaim all warranties, ask users to indemnify, defend and hold harmless the City and set venue in Sacramento County; they grant no license and reserve the City's rights. The site's owner accepted these terms on December 14, 2026 (data/checkbooks/LICENSES.md). Nothing was clicked or submitted: the data were read through the public query API as counts and sums computed on the City's server."
+  },
+  {
+    "id": "payroll-sacramento-totals-by-department",
+    "name": "City of Sacramento, HR Payroll Dataset",
+    "dataset": "Lines and amount summed by year and department on the City's server (outStatistics)",
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%5D&groupByFieldsForStatistics=Year%2CDepartment_Name&orderByFields=Year%2CDepartment_Name&f=json",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": "b33ff58b10a77e0d2ebea09ced1f2b51d6e13266e898fb54df80f3867993bb83",
+    "terms": "Public record published by the City of Sacramento on its open data portal; no license is attached. The item's license field reads: 'All maps and data provided are subject to Terms of Use identified in the City of Sacramento Open Data Policy at https://www.cityofsacramento.org/transparency. The map and data are provided for informational purposes only.' The City's Open Data Terms of Use (https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf) say that machine-consuming, or downloading and using, the data is acceptance, disclaim all warranties, ask users to indemnify, defend and hold harmless the City and set venue in Sacramento County; they grant no license and reserve the City's rights. The site's owner accepted these terms on December 14, 2026 (data/checkbooks/LICENSES.md). Nothing was clicked or submitted: the data were read through the public query API as counts and sums computed on the City's server."
+  },
+  {
+    "id": "payroll-sacramento-totals-by-period",
+    "name": "City of Sacramento, HR Payroll Dataset",
+    "dataset": "Employees' lines and pay summed by pay period end date on the City's server, the pension payroll and the codes that aren't pay left out (outStatistics)",
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Department_Name%3C%3E%27SCERS+Pension+Payroll%27+AND+Earning_Code+NOT+IN+%28%271FB%27%2C%271FP%27%2C%271MC%27%2C%271SF%27%2C%27CTA%27%2C%27CTV%27%29&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%5D&groupByFieldsForStatistics=Year%2CPay_End_Date&orderByFields=Pay_End_Date&f=json",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": "5ab3f6c974d621d1340b68e40077b306ed28209d8702bdb2fa97818511a512f9",
+    "terms": "Public record published by the City of Sacramento on its open data portal; no license is attached. The item's license field reads: 'All maps and data provided are subject to Terms of Use identified in the City of Sacramento Open Data Policy at https://www.cityofsacramento.org/transparency. The map and data are provided for informational purposes only.' The City's Open Data Terms of Use (https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf) say that machine-consuming, or downloading and using, the data is acceptance, disclaim all warranties, ask users to indemnify, defend and hold harmless the City and set venue in Sacramento County; they grant no license and reserve the City's rights. The site's owner accepted these terms on December 14, 2026 (data/checkbooks/LICENSES.md). Nothing was clicked or submitted: the data were read through the public query API as counts and sums computed on the City's server."
+  }
+]

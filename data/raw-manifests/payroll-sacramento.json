@@ -1,0 +1,797 @@
+{
+  "worker": "payroll-sacramento",
+  "entries": [
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0?f=json",
+      "label": "HR Payroll Dataset, the table's fields and last edit",
+      "path": "data/raw/payroll/sacramento/layer.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b4471596c573f790dc580820d530dfc706ed6658f9b2731ad6839380ba0cca3b",
+      "bytes": 7787
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%5D&groupByFieldsForStatistics=Year%2CDepartment_Name&orderByFields=Year%2CDepartment_Name&f=json",
+      "label": "HR Payroll Dataset, lines and amount by year and department, summed on the server (outStatistics)",
+      "path": "data/raw/payroll/sacramento/totals-departments.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b33ff58b10a77e0d2ebea09ced1f2b51d6e13266e898fb54df80f3867993bb83",
+      "bytes": 6796
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%5D&groupByFieldsForStatistics=Year%2CEarning_Code%2CDescription&orderByFields=Year%2CEarning_Code%2CDescription&f=json",
+      "label": "HR Payroll Dataset, lines and amount by year and earning code, summed on the server (outStatistics)",
+      "path": "data/raw/payroll/sacramento/totals-codes.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6b955f1ed6c0ab36afa95b7d6adc15ee87b352d14ad23fa17406423beab066f0",
+      "bytes": 85267
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+      "label": "HR Payroll Dataset, row count",
+      "path": "data/raw/payroll/sacramento/count.json",
+      "retrieved": "2026-12-15",
+      "sha256": "818a07531d2958c4390b986e14e172958e05976f84c77a70d094b718332a9f55",
+      "bytes": 17
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Department_Name%3C%3E%27SCERS+Pension+Payroll%27+AND+Earning_Code+NOT+IN+%28%271FB%27%2C%271FP%27%2C%271MC%27%2C%271SF%27%2C%27CTA%27%2C%27CTV%27%29&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%5D&groupByFieldsForStatistics=Year%2CPay_End_Date&orderByFields=Pay_End_Date&f=json",
+      "label": "HR Payroll Dataset, employees' lines and pay by pay period end date, summed on the server (outStatistics)",
+      "path": "data/raw/payroll/sacramento/totals-periods.json",
+      "retrieved": "2026-12-15",
+      "sha256": "5ab3f6c974d621d1340b68e40077b306ed28209d8702bdb2fa97818511a512f9",
+      "bytes": 8549
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Pay_End_Date+%3D+DATE+%272021-03-12%27+AND+Department_Name%3C%3E%27SCERS+Pension+Payroll%27+AND+Earning_Code+NOT+IN+%28%271FB%27%2C%271FP%27%2C%271MC%27%2C%271SF%27%2C%27CTA%27%2C%27CTV%27%29&outFields=KEY1&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "HR Payroll Dataset, 2021, the number of distinct employees paid in the pay period that includes March 12 (a count only)",
+      "path": "data/raw/payroll/sacramento/people-march-2021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4ecee11d9d99845ad5aaa6c2a9dc27efb23c3f4c2543135ab5272872eee8f6c5",
+      "bytes": 16
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Pay_End_Date+%3D+DATE+%272022-03-25%27+AND+Department_Name%3C%3E%27SCERS+Pension+Payroll%27+AND+Earning_Code+NOT+IN+%28%271FB%27%2C%271FP%27%2C%271MC%27%2C%271SF%27%2C%27CTA%27%2C%27CTV%27%29&outFields=KEY1&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "HR Payroll Dataset, 2022, the number of distinct employees paid in the pay period that includes March 12 (a count only)",
+      "path": "data/raw/payroll/sacramento/people-march-2022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f84ee8b997ca2b27e1fe844eac6c52576c05d9244ebb99e28b15c4583c8b1a70",
+      "bytes": 16
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Pay_End_Date+%3D+DATE+%272023-03-24%27+AND+Department_Name%3C%3E%27SCERS+Pension+Payroll%27+AND+Earning_Code+NOT+IN+%28%271FB%27%2C%271FP%27%2C%271MC%27%2C%271SF%27%2C%27CTA%27%2C%27CTV%27%29&outFields=KEY1&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "HR Payroll Dataset, 2023, the number of distinct employees paid in the pay period that includes March 12 (a count only)",
+      "path": "data/raw/payroll/sacramento/people-march-2023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "bd15de382fd027803bb0d2d5947af2a60778746b4aca8e20b731d8bed7b4372c",
+      "bytes": 16
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 1 to 2000",
+      "path": "data/raw/payroll/sacramento/rows-2021-000.json",
+      "retrieved": "2026-12-15",
+      "sha256": "92b5a4f92bd0bccc820a4e3a87f6e70582702641b350ab3e12a9178fb947a3d8",
+      "bytes": 451337
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 10001 to 12000",
+      "path": "data/raw/payroll/sacramento/rows-2021-005.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1928dec09cd86c771c98fe661032dd8733aab7848494ede3a49eac91f2167277",
+      "bytes": 451961
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 12001 to 14000",
+      "path": "data/raw/payroll/sacramento/rows-2021-006.json",
+      "retrieved": "2026-12-15",
+      "sha256": "79e191b2e42598932014b65039b87ace0461cd79fd057595961bb451b0f495fe",
+      "bytes": 448116
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=14000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 14001 to 16000",
+      "path": "data/raw/payroll/sacramento/rows-2021-007.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d021278996792f3564f0a01ef170eeb145adc9d06720e2d5cb25f31dbdcfc950",
+      "bytes": 449748
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=16000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 16001 to 18000",
+      "path": "data/raw/payroll/sacramento/rows-2021-008.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3abe72d5ad671a663b3f982267fe85274feffbfd0598754d1a20a2bf6cc2569a",
+      "bytes": 450488
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=18000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 18001 to 20000",
+      "path": "data/raw/payroll/sacramento/rows-2021-009.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d69ad93a848d85e2804d25b03922daafdeb40f6a082aaf0042a5cf4c35325556",
+      "bytes": 445812
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 2001 to 4000",
+      "path": "data/raw/payroll/sacramento/rows-2021-001.json",
+      "retrieved": "2026-12-15",
+      "sha256": "690d482f50d1dad9fcfa73df558fc5a3f35bcd3fc8ce12b50a2a72f50d6a6680",
+      "bytes": 452661
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=20000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 20001 to 22000",
+      "path": "data/raw/payroll/sacramento/rows-2021-010.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9f2194cde01d3d2434e4556da1114ffb686fd6564b6b36548dcea6c94906edc2",
+      "bytes": 445446
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=22000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 22001 to 24000",
+      "path": "data/raw/payroll/sacramento/rows-2021-011.json",
+      "retrieved": "2026-12-15",
+      "sha256": "919b14b868d0dec6a7f171353df6a01a9f241b8904f301d7d29c41fa09326b19",
+      "bytes": 449791
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=24000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 24001 to 26000",
+      "path": "data/raw/payroll/sacramento/rows-2021-012.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c9c02a3d16330be70bebee2a8d89afab818b82d57e0db0c8f8f3efb1eeb70692",
+      "bytes": 447690
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=26000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 26001 to 28000",
+      "path": "data/raw/payroll/sacramento/rows-2021-013.json",
+      "retrieved": "2026-12-15",
+      "sha256": "778a92e4c5c46ff391a62d3f41caefa1020e4ec7a4a244ad17abfdc8907f940c",
+      "bytes": 443573
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=28000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 28001 to 30000",
+      "path": "data/raw/payroll/sacramento/rows-2021-014.json",
+      "retrieved": "2026-12-15",
+      "sha256": "32b3f317489bad2729087325bfd3587559dd6c28886e51f566757f71291f08d1",
+      "bytes": 447356
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=30000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 30001 to 32000",
+      "path": "data/raw/payroll/sacramento/rows-2021-015.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e3e52e08374d67332b7720e673e57e4694ef14c7c6521cfc49696bc943a7ac9b",
+      "bytes": 448096
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=32000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 32001 to 34000",
+      "path": "data/raw/payroll/sacramento/rows-2021-016.json",
+      "retrieved": "2026-12-15",
+      "sha256": "44196bc853ba0f16d6bb6fcb4bbd9344afa88dc8d51fa716e8586fc085fc0574",
+      "bytes": 446849
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=34000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 34001 to 36000",
+      "path": "data/raw/payroll/sacramento/rows-2021-017.json",
+      "retrieved": "2026-12-15",
+      "sha256": "75541ba17f09cdf859b427a237c116c7a9e2c343db06d03201fdac65ff3dd5e8",
+      "bytes": 446395
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=36000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 36001 to 38000",
+      "path": "data/raw/payroll/sacramento/rows-2021-018.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c7e514c8f8d38616c4a78750067e292097ff874319ef51d361a277211e1b0e9c",
+      "bytes": 451488
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=38000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 38001 to 40000",
+      "path": "data/raw/payroll/sacramento/rows-2021-019.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c749187909411464058fa2c13778e8b0205b80d74d49219bf3fe9c238c8e4680",
+      "bytes": 445060
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 4001 to 6000",
+      "path": "data/raw/payroll/sacramento/rows-2021-002.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0deda97100687fdf4d9df6e936f5612824d4ba5001c871d82d20701947e3fe3a",
+      "bytes": 447539
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=40000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 40001 to 42000",
+      "path": "data/raw/payroll/sacramento/rows-2021-020.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c4411d0cc76fb4d4e5c45da310c059425c719b173105eeff4f51282f478f332a",
+      "bytes": 449531
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=42000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 42001 to 44000",
+      "path": "data/raw/payroll/sacramento/rows-2021-021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b890e5b6f9d3df0329f64b2c5776ec5da727097639031d060b993e2e55dfc5eb",
+      "bytes": 448127
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=44000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 44001 to 46000",
+      "path": "data/raw/payroll/sacramento/rows-2021-022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b91052a25cb6b90543bfc762c7a9ddf7af9d09fe9f38d31b7ee799bfefb90936",
+      "bytes": 445686
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=46000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 46001 to 48000",
+      "path": "data/raw/payroll/sacramento/rows-2021-023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "136126eb93eb7221c025fbd01709cd3166797ad6739039e07ddaf7494c580bd2",
+      "bytes": 448360
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=48000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 48001 to 50000",
+      "path": "data/raw/payroll/sacramento/rows-2021-024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "418e7f6d6d707ca5d7fd6e37c555351ba5e377f4106a7a2d21813b31e7b9dda6",
+      "bytes": 448624
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=50000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 50001 to 52000",
+      "path": "data/raw/payroll/sacramento/rows-2021-025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ef00918f3b3ab0e98d057978cab239c18e9ff94a2dba93b845c556d7b99f3a89",
+      "bytes": 378012
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 6001 to 8000",
+      "path": "data/raw/payroll/sacramento/rows-2021-003.json",
+      "retrieved": "2026-12-15",
+      "sha256": "bf0c72a8ec90617bfc73b60d16cd7ef3bae9331a9c2ed18999c79ca745b10aa3",
+      "bytes": 447685
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2021, pay summed on the server by employee identifier, department, division, title and earning code, groups 8001 to 10000",
+      "path": "data/raw/payroll/sacramento/rows-2021-004.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8eaf17d8b7325c2bdb63f579a9bce4f07464fe9e931db2dd9e29f07629c186e3",
+      "bytes": 454172
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272021%27+AND+Department_Name%3C%3E%27SCERS+Pension+Payroll%27&outFields=KEY1&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "HR Payroll Dataset, 2021, the number of distinct employee identifiers (a count only)",
+      "path": "data/raw/payroll/sacramento/people-2021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a9bbd45e814d9ecbc27f181fdc12e0302ef37965946d78a450d259e041cf0ddb",
+      "bytes": 16
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 1 to 2000",
+      "path": "data/raw/payroll/sacramento/rows-2022-000.json",
+      "retrieved": "2026-12-15",
+      "sha256": "26e329c37ba03b48942a71ff7edb4a307cc279d2f1f84ab7487602f5d7b8ae42",
+      "bytes": 448153
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 10001 to 12000",
+      "path": "data/raw/payroll/sacramento/rows-2022-005.json",
+      "retrieved": "2026-12-15",
+      "sha256": "bbaa22172180de52e0cef7eb775af53bcfaea76a278c9511538ad3c6b8412f40",
+      "bytes": 455782
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 12001 to 14000",
+      "path": "data/raw/payroll/sacramento/rows-2022-006.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ff299b53b7271ba889ca8d104ea0dbd56f1a55dce36d640e81b56c67aed801fe",
+      "bytes": 449784
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=14000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 14001 to 16000",
+      "path": "data/raw/payroll/sacramento/rows-2022-007.json",
+      "retrieved": "2026-12-15",
+      "sha256": "10fff9748e4d0dd493c487893ebdb2af2fdda0e5ab8d56623206b2b847e82cdb",
+      "bytes": 448825
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=16000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 16001 to 18000",
+      "path": "data/raw/payroll/sacramento/rows-2022-008.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9e9a81ae67723eee6a1392f96c8632323355c03e92560e7b5cc08cc53d1c9367",
+      "bytes": 453814
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=18000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 18001 to 20000",
+      "path": "data/raw/payroll/sacramento/rows-2022-009.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c7d5dcf99686ddda665e743ece0f6b2258f7b13b968e2cbae7f8ec3182f59ac6",
+      "bytes": 445060
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 2001 to 4000",
+      "path": "data/raw/payroll/sacramento/rows-2022-001.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b2be3823204c719073338e5915e95ce23890c696916ce7e26a3ab87eb0131840",
+      "bytes": 452245
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=20000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 20001 to 22000",
+      "path": "data/raw/payroll/sacramento/rows-2022-010.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d68de0a9d813bbbb34b9a8ef4abb8c5fc3e7dca84a8253cb6057c1be4b136ecc",
+      "bytes": 448760
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=22000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 22001 to 24000",
+      "path": "data/raw/payroll/sacramento/rows-2022-011.json",
+      "retrieved": "2026-12-15",
+      "sha256": "fab1106c7c15570b1f45d957e71126f41810a8b1906e058c704b91b9aeabc60b",
+      "bytes": 449052
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=24000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 24001 to 26000",
+      "path": "data/raw/payroll/sacramento/rows-2022-012.json",
+      "retrieved": "2026-12-15",
+      "sha256": "176e3b3398d6b0d986fa14dabad648e55917919ed81c6bc3eb895097ef5df7e4",
+      "bytes": 444744
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=26000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 26001 to 28000",
+      "path": "data/raw/payroll/sacramento/rows-2022-013.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f96e39b877d2bd0a81d104313c437ef78009ab588badc6c91d5327cd4f43d6f3",
+      "bytes": 445204
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=28000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 28001 to 30000",
+      "path": "data/raw/payroll/sacramento/rows-2022-014.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7a77923a9e17139bf1ebaf2474430a3a7e31e107215a7664ffa3b63638cea112",
+      "bytes": 446724
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=30000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 30001 to 32000",
+      "path": "data/raw/payroll/sacramento/rows-2022-015.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1ea6c5be26d29fa2a4bf977ed681930818dcefa1a66f7d61d8440ee878752b1a",
+      "bytes": 447785
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=32000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 32001 to 34000",
+      "path": "data/raw/payroll/sacramento/rows-2022-016.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a3071ce767da115be1cabc75b5b4c994301c478c145982daf0fa49be11b9f3b0",
+      "bytes": 444487
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=34000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 34001 to 36000",
+      "path": "data/raw/payroll/sacramento/rows-2022-017.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f107b0166ca8089a381fdd8509820efd6d2c8f8c8d6f4b41bec95dbe7f511e45",
+      "bytes": 444061
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=36000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 36001 to 38000",
+      "path": "data/raw/payroll/sacramento/rows-2022-018.json",
+      "retrieved": "2026-12-15",
+      "sha256": "debee503e984b888cf8a40a69f24fac69cf099754aca22af5efd1826f5e8a3fd",
+      "bytes": 449627
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=38000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 38001 to 40000",
+      "path": "data/raw/payroll/sacramento/rows-2022-019.json",
+      "retrieved": "2026-12-15",
+      "sha256": "8b86eebc24f0214166eb66186b9b04c4bb05e32a526b916520e4035ecacbb5f0",
+      "bytes": 447923
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 4001 to 6000",
+      "path": "data/raw/payroll/sacramento/rows-2022-002.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6ee3c86f2ed510e3a2f38cb511a50a20f60891da55dd19a280454958577007de",
+      "bytes": 448735
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=40000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 40001 to 42000",
+      "path": "data/raw/payroll/sacramento/rows-2022-020.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7f4f654b82546a6cd40e2da6068c9e31751b2b276436a5bb0193cf9a5d093cce",
+      "bytes": 446468
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=42000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 42001 to 44000",
+      "path": "data/raw/payroll/sacramento/rows-2022-021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f133ec711c7cc12f56d40c8b808418d8b6837336603e1f97524d8a502b97a62d",
+      "bytes": 447043
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=44000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 44001 to 46000",
+      "path": "data/raw/payroll/sacramento/rows-2022-022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "d9b8617d4be58a138dcbc5d5df922091b886137cb6de51f66df61e73b58c2c38",
+      "bytes": 445110
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=46000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 46001 to 48000",
+      "path": "data/raw/payroll/sacramento/rows-2022-023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3e4e22d1a79b2b2d5f5384a0c80407d4d2d9a0640d4ce162ebdd1bb338e239a5",
+      "bytes": 450463
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=48000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 48001 to 50000",
+      "path": "data/raw/payroll/sacramento/rows-2022-024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "86a0034707a92b781da39a4bd1b364f310d36919f62171dfc01aff6276d34989",
+      "bytes": 446914
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=50000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 50001 to 52000",
+      "path": "data/raw/payroll/sacramento/rows-2022-025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "265d483c2b4d893c1ab941a4ecf46a98718f2ebb820efcebc1d2378d760f3644",
+      "bytes": 446188
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=52000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 52001 to 54000",
+      "path": "data/raw/payroll/sacramento/rows-2022-026.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3b2ef9084020cee7c65d247570612ef2e5e0156850e15d672f7de8f9e2e1ea94",
+      "bytes": 448363
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=54000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 54001 to 56000",
+      "path": "data/raw/payroll/sacramento/rows-2022-027.json",
+      "retrieved": "2026-12-15",
+      "sha256": "3bd847060c51fe0ba846aaf51ca6fd06357854287b3cb4c7bf2b28c942e15a10",
+      "bytes": 444164
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=56000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 56001 to 58000",
+      "path": "data/raw/payroll/sacramento/rows-2022-028.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7d5c82cb941d789b61222c3675aa8c67861fec8bb00c20a7697dc08d6764cae7",
+      "bytes": 443923
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=58000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 58001 to 60000",
+      "path": "data/raw/payroll/sacramento/rows-2022-029.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6cafa1215d2a6a6b0209169f4a45f6b06e15bc3c28ba216c45ce65a16cf8506f",
+      "bytes": 449294
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 6001 to 8000",
+      "path": "data/raw/payroll/sacramento/rows-2022-003.json",
+      "retrieved": "2026-12-15",
+      "sha256": "89d3ca902664fde471edba0980d2f855bf82d818f33275858c904a9739af522a",
+      "bytes": 446722
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=60000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 60001 to 62000",
+      "path": "data/raw/payroll/sacramento/rows-2022-030.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f49877808ae3740b852de4c5a9ce8baee675c5db107b9bfda3c3c5c01b92e624",
+      "bytes": 446473
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=62000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 62001 to 64000",
+      "path": "data/raw/payroll/sacramento/rows-2022-031.json",
+      "retrieved": "2026-12-15",
+      "sha256": "954edd514a55a0a99f29d6f0885c77320799ffb9a3068f6004ee80783804558b",
+      "bytes": 442933
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=64000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 64001 to 66000",
+      "path": "data/raw/payroll/sacramento/rows-2022-032.json",
+      "retrieved": "2026-12-15",
+      "sha256": "613d9c4b482a53d15027f6b24624b5da17811fbcd6a5cbe86bb1798458b8a913",
+      "bytes": 26777
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2022, pay summed on the server by employee identifier, department, division, title and earning code, groups 8001 to 10000",
+      "path": "data/raw/payroll/sacramento/rows-2022-004.json",
+      "retrieved": "2026-12-15",
+      "sha256": "36c63e407ada1ca6ec2380d817bc8a0da62db46928afd2fe96de30c1f9850009",
+      "bytes": 446682
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272022%27+AND+Department_Name%3C%3E%27SCERS+Pension+Payroll%27&outFields=KEY1&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "HR Payroll Dataset, 2022, the number of distinct employee identifiers (a count only)",
+      "path": "data/raw/payroll/sacramento/people-2022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "e0ca4662963e334c31b939c3d8ddb51f937712c3c036561110311897df1e6bf0",
+      "bytes": 16
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=0&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 1 to 2000",
+      "path": "data/raw/payroll/sacramento/rows-2023-000.json",
+      "retrieved": "2026-12-15",
+      "sha256": "11478948ac3dcc49679e9d418433c8488b1d8ebd02784adf1972f839f81a13f0",
+      "bytes": 448108
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=10000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 10001 to 12000",
+      "path": "data/raw/payroll/sacramento/rows-2023-005.json",
+      "retrieved": "2026-12-15",
+      "sha256": "065ef6734d65ca5fc030b0c340875eb668a812d127c9dd91baed94f6d0fd3f4f",
+      "bytes": 454006
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=12000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 12001 to 14000",
+      "path": "data/raw/payroll/sacramento/rows-2023-006.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a6aec7daf7867fbb1146eeb17255b6ea917265d329a8cd5d1dc9ba7b2c40e09f",
+      "bytes": 448465
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=14000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 14001 to 16000",
+      "path": "data/raw/payroll/sacramento/rows-2023-007.json",
+      "retrieved": "2026-12-15",
+      "sha256": "43e81fc1b8147ee28a49ff20c2ac62662eea901cd2346807b6f3e210e1d02bcd",
+      "bytes": 451630
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=16000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 16001 to 18000",
+      "path": "data/raw/payroll/sacramento/rows-2023-008.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a5fbad70ea71413a3378aeda73d0f6ed9795b276fba3d3bd40067a2b019abb27",
+      "bytes": 443588
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=18000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 18001 to 20000",
+      "path": "data/raw/payroll/sacramento/rows-2023-009.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0413532c0ddb7a0f5c8bfbcb2cd31f872215e7d3cb87f33b573af7e5516a299e",
+      "bytes": 450434
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=2000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 2001 to 4000",
+      "path": "data/raw/payroll/sacramento/rows-2023-001.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7fced0cdd5821cbaa188c8b8b2f3353f989903dca1c095599a9d919fd29c9ab9",
+      "bytes": 451148
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=20000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 20001 to 22000",
+      "path": "data/raw/payroll/sacramento/rows-2023-010.json",
+      "retrieved": "2026-12-15",
+      "sha256": "aacf388bc8c027d0dedec41f658f9d0960326d8f1af4b51e7fa6145eb73f8ee5",
+      "bytes": 446532
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=22000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 22001 to 24000",
+      "path": "data/raw/payroll/sacramento/rows-2023-011.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f31f51e8faf7dc9b33218b5d742a4f3a0edcb56cea24c8dbccf07ef6a1ee0ab1",
+      "bytes": 442255
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=24000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 24001 to 26000",
+      "path": "data/raw/payroll/sacramento/rows-2023-012.json",
+      "retrieved": "2026-12-15",
+      "sha256": "db648f775d62f446ef0d2322d4119ec04fc183f44c802fbedaedb165f13e1d28",
+      "bytes": 448008
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=26000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 26001 to 28000",
+      "path": "data/raw/payroll/sacramento/rows-2023-013.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a01ccd8fa1ab8b9d5ec33f200f0d9ef80ff5be7c1c215e6e9f2f8f0385a1b139",
+      "bytes": 448148
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=28000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 28001 to 30000",
+      "path": "data/raw/payroll/sacramento/rows-2023-014.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1cf72afde4ca12705bf3aadfb76769edf1e1b612854dbe6d55ad12f6b60d6ef9",
+      "bytes": 444495
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=30000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 30001 to 32000",
+      "path": "data/raw/payroll/sacramento/rows-2023-015.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ad0c99d419fb3813907352878e6bbd2034daa9e3784bb76656409af4b6956b56",
+      "bytes": 448188
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=32000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 32001 to 34000",
+      "path": "data/raw/payroll/sacramento/rows-2023-016.json",
+      "retrieved": "2026-12-15",
+      "sha256": "26a14c44fcd78101f20278c9194096303e77ae2135dbc8bab89b528fa0feedf9",
+      "bytes": 450499
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=34000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 34001 to 36000",
+      "path": "data/raw/payroll/sacramento/rows-2023-017.json",
+      "retrieved": "2026-12-15",
+      "sha256": "80c81d3ddca1f26593e4d9f680526f6cb7333254f4d10be238610c4f0c48e089",
+      "bytes": 445512
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=36000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 36001 to 38000",
+      "path": "data/raw/payroll/sacramento/rows-2023-018.json",
+      "retrieved": "2026-12-15",
+      "sha256": "afbe461d53f446bfde9c8cc84910b74fd6169dd5b361e10ecc23a27fa674c43d",
+      "bytes": 442321
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=38000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 38001 to 40000",
+      "path": "data/raw/payroll/sacramento/rows-2023-019.json",
+      "retrieved": "2026-12-15",
+      "sha256": "b3c595f815327fc7a0cb869f4fd78fe6937186126794b6d53428e4186b422d5d",
+      "bytes": 446887
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=4000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 4001 to 6000",
+      "path": "data/raw/payroll/sacramento/rows-2023-002.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ff2b023e92a76754abf4cf1ca6c9093ac33515087bdf34d961752a19246a38ac",
+      "bytes": 447263
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=40000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 40001 to 42000",
+      "path": "data/raw/payroll/sacramento/rows-2023-020.json",
+      "retrieved": "2026-12-15",
+      "sha256": "040de9254dd34f83334a6e82a3f146fcffceec07162514d849addab54c09f824",
+      "bytes": 448944
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=42000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 42001 to 44000",
+      "path": "data/raw/payroll/sacramento/rows-2023-021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4ff63be48c5dc1522ad98e451bbbcf449f96bb2f9787910755ea521e0932c778",
+      "bytes": 446159
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=44000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 44001 to 46000",
+      "path": "data/raw/payroll/sacramento/rows-2023-022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "81611a4525b3559948be172ffb2e417795eed9d8d798650b064a8cbeff9855b9",
+      "bytes": 447098
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=46000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 46001 to 48000",
+      "path": "data/raw/payroll/sacramento/rows-2023-023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "9fa5490c9914e6c7a66614579cfc4c907dfad3151b3359e03aa443a77275c35f",
+      "bytes": 444074
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=48000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 48001 to 50000",
+      "path": "data/raw/payroll/sacramento/rows-2023-024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "6d4c211d483d7d718b353726b00bfe2ae8f27a449fdf4870bee4834208bf6105",
+      "bytes": 443866
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=50000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 50001 to 52000",
+      "path": "data/raw/payroll/sacramento/rows-2023-025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "841d7982e8c28a6f74c62ebef0a4c34b950f2d0b792dc2c4d64190a55fc04c9d",
+      "bytes": 450243
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=52000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 52001 to 54000",
+      "path": "data/raw/payroll/sacramento/rows-2023-026.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4535f03b8c64efe05247bfc949cfd9139f17c8400d0bc379578ac174108df348",
+      "bytes": 446181
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=54000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 54001 to 56000",
+      "path": "data/raw/payroll/sacramento/rows-2023-027.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4f7be1a03dc9276eec2b95c995c61e557e82c40a6c4d7e097fc9b18ad223c539",
+      "bytes": 364546
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=6000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 6001 to 8000",
+      "path": "data/raw/payroll/sacramento/rows-2023-003.json",
+      "retrieved": "2026-12-15",
+      "sha256": "c3af93e648a8fd60b86aa73a4e07db7ca120f92eed7fb04363a317ec82d1ee88",
+      "bytes": 446790
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22CAST%28Amount+AS+FLOAT%29%22%2C%22outStatisticFieldName%22%3A%22paid%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Pay_End_Date%22%2C%22outStatisticFieldName%22%3A%22last_paid%22%7D%5D&groupByFieldsForStatistics=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&orderByFields=KEY1%2CDepartment_Name%2CDivision_Name%2CBusiness_Title%2CEarning_Code&resultOffset=8000&resultRecordCount=2000&f=json",
+      "label": "HR Payroll Dataset, 2023, pay summed on the server by employee identifier, department, division, title and earning code, groups 8001 to 10000",
+      "path": "data/raw/payroll/sacramento/rows-2023-004.json",
+      "retrieved": "2026-12-15",
+      "sha256": "40357ed2718941d8675a16c7135b576b8f6d323ca4b333be50bbbe4fe3c2701f",
+      "bytes": 451633
+    },
+    {
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer/0/query?where=Year%3D%272023%27+AND+Department_Name%3C%3E%27SCERS+Pension+Payroll%27&outFields=KEY1&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "HR Payroll Dataset, 2023, the number of distinct employee identifiers (a count only)",
+      "path": "data/raw/payroll/sacramento/people-2023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "948be39ea5c1a9e3b17ca7c07db373da67e48de710602ad6a2a69a463aa12f16",
+      "bytes": 16
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/1884a7c3c1df47839ff582a267a1fcee?f=json",
+      "label": "HR Payroll Dataset, ArcGIS item metadata (description, license)",
+      "path": "data/raw/payroll/sacramento/item.json",
+      "retrieved": "2026-12-15",
+      "sha256": "76280a1cc846bce9497aad955941d74e18c86de4d2f779ec83711a2f68c8f9d6",
+      "bytes": 2131
+    }
+  ]
+}
