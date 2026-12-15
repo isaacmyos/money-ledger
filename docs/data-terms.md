@@ -2,6 +2,8 @@
 
 Audit of the terms of use, licenses and disclaimers of every host behind Every Tax Dollar's published layers (every host in `data/sources/*.json`) and planned layers (the `payroll` items marked buildable or partial in `data/inventory/*.json` that have no published payroll yet, the hosts in `docs/agents/payroll-triage.md`, and the owner-accepted Virginia Beach payroll). Every checkbook item that is not blocked in the inventory is already published. Read on December 15, 2026. Nothing was built or changed, and nothing was accepted, clicked or submitted.
 
+> **Owner decision, December 15, 2026:** the site's owner accepted the terms of every class-B host listed below (indemnity, duty to defend, hold-harmless, venue and choice-of-law clauses included), so the layers built from them stay published and new layers may be built from them. Agents still never click, submit or script past a terms gate; this acceptance covers terms that bind by use. Class-C hosts (terms unreadable) are unchanged: report a host's terms to the lead when they become readable.
+
 ## Summary
 
 **35 of the 158 published layers rely on at least one class-B host** (terms that bind by use and put obligations on the user). 28 of them involve an indemnity, hold-harmless or venue clause; 7 involve only a choice-of-law clause (the "B (law only)" rows).
