@@ -1,0 +1,3881 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4835000",
+  "name": "Houston",
+  "kind": "city",
+  "publisher": "City of Houston",
+  "yearBasis": { "kind": "calendar" },
+  "bins": {
+    "salary": [
+      0, 10000, 20000, 30000, 40000, 50000, 60000, 70000, 80000, 90000, 100000, 110000, 120000,
+      130000, 140000, 150000, 160000, 170000, 180000, 190000, 200000, 210000, 220000, 230000,
+      240000, 250000
+    ],
+    "tenure": [0, 1, 5, 10, 15, 20, 25, 30]
+  },
+  "definitions": {
+    "headcount": "Employees are the people on the City's payroll on December 31: those with a position the file marks Active whose record has no end date before then. Positions at pay grade 03, which hold seasonal summer jobs, and people whose only open position is marked Inactive are not counted (see the notes). Each person is counted once, in one position: full-time before part-time before temporary, then the higher salary. The file identifies each person by a hashed code that changes from year to year, so people can't be followed from one year to the next.",
+    "salary": "Full-time salaries are the file's \"Annual Base Salary\" for each full-time position held on December 31, as the City writes it. Base salary leaves out overtime and other pay; a salary of zero counts as none.",
+    "wages": "Wages are what the City paid in the calendar year: base pay, overtime pay and other pay, as the file splits each position's gross pay. Other pay holds everything that is neither base pay nor overtime, such as assignment and incentive pay, longevity pay and payouts on leaving. Benefits are not included.",
+    "tenure": "The file gives no hire date, so years of service aren't shown. Its \"Date Position Began\" marks when a position's record began, which changes with promotions and pay changes; in the 2023 file nearly every record begins in 2023."
+  },
+  "coverage": {
+    "includes": [
+      "City of Houston employees, in the City's words \"the City of Houston employee payroll, including salary and year to date pay\", in every City department: Police, Fire, Houston Public Works, the Houston Airport System, Health and Human Services, the Library, Parks and Recreation, Solid Waste Management, the Municipal Courts, the Mayor's Office, the City Council, the Controller and the administrative departments.",
+      "Full-time, part-time and temporary workers, each position with its department, federal EEO job category, pay grade, employment type, status, annual base salary and the year's base, overtime and other pay."
+    ],
+    "excludes": [
+      "Benefits: health insurance, pensions and other employer costs are not in the file.",
+      "Harris County, the Houston Independent School District, METRO and other governments in the city: each has its own payroll.",
+      "People paid through contracts rather than the payroll."
+    ]
+  },
+  "gaps": [
+    {
+      "topic": "age",
+      "text": "The file gives each employee's birth year, but the site doesn't read it."
+    },
+    {
+      "topic": "benefits",
+      "text": "The file has no health insurance, pension or other benefit costs; the site shows wages only."
+    },
+    { "topic": "hours", "text": "The file doesn't give hours worked, regular or overtime." },
+    {
+      "topic": "demographics",
+      "text": "The file gives each employee's gender and race, but the site doesn't read them."
+    },
+    {
+      "topic": "other",
+      "text": "The file has no job titles: each position carries a pay grade and one of the eight federal EEO job categories, which the site shows in place of titles. It has no hire date either, so years of service can't be shown, and no division below the department."
+    }
+  ],
+  "suppression": {
+    "minimum": 3,
+    "note": "Job titles, divisions and agencies with fewer than 3 people are never listed by name: they are counted together as \"Other\". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people."
+  },
+  "aspepBand": {
+    "min": 0.95,
+    "max": 1.08,
+    "justification": "Census's city government and the City's payroll cover the same departments, the Houston Airport System included, so the counts come within a few percent of each other. They still differ: the payroll counts the people in an active position on December 31, while Census counts everyone paid for the pay period that includes March 12, temporary and seasonal workers included, nine months earlier."
+  },
+  "years": [
+    {
+      "year": 2018,
+      "label": "calendar 2018",
+      "periodStart": "2018-01-01",
+      "periodEnd": "2018-12-31",
+      "headcountDate": "2018-12-31",
+      "headcount": 21726,
+      "fte": null,
+      "peoplePaid": 24694,
+      "wages": {
+        "total": 1459885296,
+        "regular": 1246931750,
+        "overtime": 85276578,
+        "other": 127676968
+      },
+      "fullTimeSalary": { "count": 21263, "average": 60939, "median": 59340 },
+      "medianWagesPaid": 58400,
+      "paid100k": 2446,
+      "paid150k": 141,
+      "schedule": { "fullTime": 21262, "partTime": 453, "other": 11 },
+      "temporary": 11,
+      "agencies": [
+        {
+          "id": "police",
+          "name": "Police",
+          "n": 7078,
+          "wages": 537198274,
+          "overtime": 31079340,
+          "medianSalary": 68117
+        },
+        {
+          "id": "fire",
+          "name": "Fire",
+          "n": 4132,
+          "wages": 279430588,
+          "overtime": 17575501,
+          "medianSalary": 61921
+        },
+        {
+          "id": "houston-public-works",
+          "name": "Houston Public Works",
+          "n": 3692,
+          "wages": 200413521,
+          "overtime": 18292712,
+          "medianSalary": 47174
+        },
+        {
+          "id": "health-and-human-services",
+          "name": "Health & Human Services",
+          "n": 1173,
+          "wages": 59750461,
+          "overtime": 860891,
+          "medianSalary": 51043
+        },
+        {
+          "id": "houston-airport-system",
+          "name": "Houston Airport System",
+          "n": 1079,
+          "wages": 63129513,
+          "overtime": 4686546,
+          "medianSalary": 44658
+        },
+        {
+          "id": "parks-and-recreation",
+          "name": "Parks & Recreation",
+          "n": 737,
+          "wages": 28288121,
+          "overtime": 775911,
+          "medianSalary": 38355
+        },
+        {
+          "id": "library",
+          "name": "Library",
+          "n": 492,
+          "wages": 19491804,
+          "overtime": 2493,
+          "medianSalary": 39083
+        },
+        {
+          "id": "solid-waste-management",
+          "name": "Solid Waste Management",
+          "n": 404,
+          "wages": 22191647,
+          "overtime": 5223297,
+          "medianSalary": 40310
+        },
+        {
+          "id": "admin-and-regulatory-affairs",
+          "name": "Admin. & Regulatory Affairs",
+          "n": 362,
+          "wages": 17384500,
+          "overtime": 133755,
+          "medianSalary": 42432
+        },
+        {
+          "id": "fleet-management",
+          "name": "Fleet Management",
+          "n": 356,
+          "wages": 19051380,
+          "overtime": 2283579,
+          "medianSalary": 47445
+        },
+        {
+          "id": "municipal-courts",
+          "name": "Municipal Courts",
+          "n": 309,
+          "wages": 15020284,
+          "overtime": 128,
+          "medianSalary": 43971
+        },
+        {
+          "id": "general-services",
+          "name": "General Services",
+          "n": 268,
+          "wages": 14225781,
+          "overtime": 432251,
+          "medianSalary": 46904
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 267,
+          "wages": 16243009,
+          "overtime": 18455,
+          "medianSalary": 59987
+        },
+        {
+          "id": "houston-emergency-center",
+          "name": "Houston Emergency Center",
+          "n": 242,
+          "wages": 12149694,
+          "overtime": 826469,
+          "medianSalary": 46717
+        },
+        {
+          "id": "housing-and-community-devlpmnt",
+          "name": "Housing & Community Devlpmnt.",
+          "n": 181,
+          "wages": 10206430,
+          "overtime": 24673,
+          "medianSalary": 64979
+        },
+        {
+          "id": "information-technology",
+          "name": "Information Technology",
+          "n": 177,
+          "wages": 14146073,
+          "overtime": 226979,
+          "medianSalary": 74143
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 167,
+          "wages": 13868361,
+          "overtime": 7002,
+          "medianSalary": 80661
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 150,
+          "wages": 11092160,
+          "overtime": 9787,
+          "medianSalary": 72405
+        },
+        {
+          "id": "department-of-neighborhoods",
+          "name": "Department of Neighborhoods",
+          "n": 132,
+          "wages": 6565493,
+          "overtime": 31506,
+          "medianSalary": 46155
+        },
+        {
+          "id": "mayor-s-office",
+          "name": "Mayor's Office",
+          "n": 99,
+          "wages": 7116889,
+          "overtime": 67730,
+          "medianSalary": 67993
+        },
+        {
+          "id": "planning-and-development",
+          "name": "Planning & Development",
+          "n": 72,
+          "wages": 4569808,
+          "overtime": 40315,
+          "medianSalary": 59557
+        },
+        {
+          "id": "city-council",
+          "name": "City Council",
+          "n": 66,
+          "wages": 3655111,
+          "overtime": 1407,
+          "medianSalary": 62983
+        },
+        {
+          "id": "controllers",
+          "name": "Controllers",
+          "n": 54,
+          "wages": 4563758,
+          "overtime": 534,
+          "medianSalary": 77324
+        },
+        {
+          "id": "business-opportunity",
+          "name": "Business Opportunity",
+          "n": 27,
+          "wages": 1546091,
+          "overtime": 90,
+          "medianSalary": 54412
+        },
+        {
+          "id": "city-secretary",
+          "name": "City Secretary",
+          "n": 10,
+          "wages": 458292,
+          "overtime": 25653,
+          "medianSalary": 37295
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-houston-2018",
+          "query": "Payroll 2018 CSV (resource ff0e292b-77c0-47ca-ba52-b1564ded43d7): people (Hash1) with a row whose Status is Active and whose Date Position Ended is blank or on or after December 31, 2018, each counted once"
+        },
+        "wages": {
+          "sourceId": "payroll-houston-2018",
+          "query": "The same rows: sums of Base Pay, Overtime Pay and Other Pay (and Gross Pay)"
+        }
+      }
+    },
+    {
+      "year": 2019,
+      "label": "calendar 2019",
+      "periodStart": "2019-01-01",
+      "periodEnd": "2019-12-31",
+      "headcountDate": "2019-12-31",
+      "headcount": 21451,
+      "fte": null,
+      "peoplePaid": 24236,
+      "wages": {
+        "total": 1499104428,
+        "regular": 1276363643,
+        "overtime": 92923757,
+        "other": 129817029
+      },
+      "fullTimeSalary": { "count": 21022, "average": 62914, "median": 61921 },
+      "medianWagesPaid": 62394,
+      "paid100k": 2855,
+      "paid150k": 165,
+      "schedule": { "fullTime": 21047, "partTime": 379, "other": 25 },
+      "temporary": 25,
+      "agencies": [
+        {
+          "id": "police",
+          "name": "Police",
+          "n": 6962,
+          "wages": 555198484,
+          "overtime": 32314766,
+          "medianSalary": 70841
+        },
+        {
+          "id": "fire",
+          "name": "Fire",
+          "n": 4015,
+          "wages": 293376200,
+          "overtime": 20212483,
+          "medianSalary": 62540
+        },
+        {
+          "id": "houston-public-works",
+          "name": "Houston Public Works",
+          "n": 3781,
+          "wages": 210385285,
+          "overtime": 19122247,
+          "medianSalary": 48318
+        },
+        {
+          "id": "health-and-human-services",
+          "name": "Health & Human Services",
+          "n": 1081,
+          "wages": 58791448,
+          "overtime": 845201,
+          "medianSalary": 52686
+        },
+        {
+          "id": "houston-airport-system",
+          "name": "Houston Airport System",
+          "n": 1061,
+          "wages": 63586546,
+          "overtime": 4915603,
+          "medianSalary": 45261
+        },
+        {
+          "id": "parks-and-recreation",
+          "name": "Parks & Recreation",
+          "n": 671,
+          "wages": 26484302,
+          "overtime": 682245,
+          "medianSalary": 39146
+        },
+        {
+          "id": "library",
+          "name": "Library",
+          "n": 483,
+          "wages": 18928578,
+          "overtime": 2063,
+          "medianSalary": 39874
+        },
+        {
+          "id": "solid-waste-management",
+          "name": "Solid Waste Management",
+          "n": 410,
+          "wages": 24645664,
+          "overtime": 7336368,
+          "medianSalary": 42619
+        },
+        {
+          "id": "fleet-management",
+          "name": "Fleet Management",
+          "n": 357,
+          "wages": 19957318,
+          "overtime": 3170140,
+          "medianSalary": 49130
+        },
+        {
+          "id": "admin-and-regulatory-affairs",
+          "name": "Admin. & Regulatory Affairs",
+          "n": 350,
+          "wages": 17473646,
+          "overtime": 181330,
+          "medianSalary": 42286
+        },
+        {
+          "id": "municipal-courts",
+          "name": "Municipal Courts",
+          "n": 308,
+          "wages": 15126996,
+          "overtime": 190,
+          "medianSalary": 45011
+        },
+        {
+          "id": "housing-and-community-devlpmnt",
+          "name": "Housing & Community Devlpmnt.",
+          "n": 278,
+          "wages": 14984278,
+          "overtime": 94094,
+          "medianSalary": 64272
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 268,
+          "wages": 16302609,
+          "overtime": 14286,
+          "medianSalary": 59545
+        },
+        {
+          "id": "general-services",
+          "name": "General Services",
+          "n": 249,
+          "wages": 13524293,
+          "overtime": 183698,
+          "medianSalary": 47840
+        },
+        {
+          "id": "houston-emergency-center",
+          "name": "Houston Emergency Center",
+          "n": 230,
+          "wages": 12054730,
+          "overtime": 769037,
+          "medianSalary": 46727
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 182,
+          "wages": 15248718,
+          "overtime": 331,
+          "medianSalary": 81667
+        },
+        {
+          "id": "information-technology",
+          "name": "Information Technology",
+          "n": 168,
+          "wages": 13750216,
+          "overtime": 257484,
+          "medianSalary": 78529
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 142,
+          "wages": 10931762,
+          "overtime": 883,
+          "medianSalary": 75883
+        },
+        {
+          "id": "department-of-neighborhoods",
+          "name": "Department of Neighborhoods",
+          "n": 122,
+          "wages": 6172307,
+          "overtime": 80292,
+          "medianSalary": 47726
+        },
+        {
+          "id": "mayor-s-office",
+          "name": "Mayor's Office",
+          "n": 97,
+          "wages": 7503957,
+          "overtime": 68154,
+          "medianSalary": 71386
+        },
+        {
+          "id": "city-council",
+          "name": "City Council",
+          "n": 72,
+          "wages": 4004876,
+          "overtime": 6365,
+          "medianSalary": 62983
+        },
+        {
+          "id": "planning-and-development",
+          "name": "Planning & Development",
+          "n": 71,
+          "wages": 4626640,
+          "overtime": 62070,
+          "medianSalary": 68847
+        },
+        {
+          "id": "controllers",
+          "name": "Controllers",
+          "n": 52,
+          "wages": 4336902,
+          "overtime": 1,
+          "medianSalary": 73082
+        },
+        {
+          "id": "business-opportunity",
+          "name": "Business Opportunity",
+          "n": 31,
+          "wages": 1667183,
+          "overtime": 0,
+          "medianSalary": 61200
+        },
+        {
+          "id": "city-secretary",
+          "name": "City Secretary",
+          "n": 10,
+          "wages": 498591,
+          "overtime": 14642,
+          "medianSalary": 45240
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-houston-2019",
+          "query": "Payroll 2019 CSV (resource 1a13398e-bee8-4d50-b265-d5e60a698071): people (Hash1) with a row whose Status is Active and whose Date Position Ended is blank or on or after December 31, 2019, each counted once"
+        },
+        "wages": {
+          "sourceId": "payroll-houston-2019",
+          "query": "The same rows: sums of Base Pay, Overtime Pay and Other Pay (and Gross Pay)"
+        }
+      }
+    },
+    {
+      "year": 2020,
+      "label": "calendar 2020",
+      "periodStart": "2020-01-01",
+      "periodEnd": "2020-12-31",
+      "headcountDate": "2020-12-31",
+      "headcount": 21637,
+      "fte": null,
+      "peoplePaid": 24181,
+      "wages": {
+        "total": 1563406985,
+        "regular": 1291554945,
+        "overtime": 139648696,
+        "other": 132203345
+      },
+      "fullTimeSalary": { "count": 20996, "average": 64057, "median": 63764 },
+      "medianWagesPaid": 62915,
+      "paid100k": 3873,
+      "paid150k": 278,
+      "schedule": { "fullTime": 21020, "partTime": 348, "other": 269 },
+      "temporary": 269,
+      "agencies": [
+        {
+          "id": "police",
+          "name": "Police",
+          "n": 6836,
+          "wages": 598012462,
+          "overtime": 63722141,
+          "medianSalary": 72966
+        },
+        {
+          "id": "fire",
+          "name": "Fire",
+          "n": 3920,
+          "wages": 291048659,
+          "overtime": 41612225,
+          "medianSalary": 66293
+        },
+        {
+          "id": "houston-public-works",
+          "name": "Houston Public Works",
+          "n": 3860,
+          "wages": 215618850,
+          "overtime": 15408181,
+          "medianSalary": 49483
+        },
+        {
+          "id": "health-and-human-services",
+          "name": "Health & Human Services",
+          "n": 1309,
+          "wages": 65333127,
+          "overtime": 1752340,
+          "medianSalary": 54205
+        },
+        {
+          "id": "houston-airport-system",
+          "name": "Houston Airport System",
+          "n": 1124,
+          "wages": 63842762,
+          "overtime": 1863407,
+          "medianSalary": 45885
+        },
+        {
+          "id": "parks-and-recreation",
+          "name": "Parks & Recreation",
+          "n": 657,
+          "wages": 26583059,
+          "overtime": 1187534,
+          "medianSalary": 40123
+        },
+        {
+          "id": "library",
+          "name": "Library",
+          "n": 452,
+          "wages": 19493604,
+          "overtime": 1666,
+          "medianSalary": 41184
+        },
+        {
+          "id": "solid-waste-management",
+          "name": "Solid Waste Management",
+          "n": 418,
+          "wages": 25405277,
+          "overtime": 6629268,
+          "medianSalary": 42598
+        },
+        {
+          "id": "fleet-management",
+          "name": "Fleet Management",
+          "n": 372,
+          "wages": 20163112,
+          "overtime": 2251821,
+          "medianSalary": 49629
+        },
+        {
+          "id": "admin-and-regulatory-affairs",
+          "name": "Admin. & Regulatory Affairs",
+          "n": 346,
+          "wages": 17638107,
+          "overtime": 211451,
+          "medianSalary": 42848
+        },
+        {
+          "id": "housing-and-community-devlpmnt",
+          "name": "Housing & Community Devlpmnt.",
+          "n": 297,
+          "wages": 19135539,
+          "overtime": 237599,
+          "medianSalary": 65650
+        },
+        {
+          "id": "municipal-courts",
+          "name": "Municipal Courts",
+          "n": 295,
+          "wages": 14972212,
+          "overtime": 43158,
+          "medianSalary": 45531
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 280,
+          "wages": 16837680,
+          "overtime": 17351,
+          "medianSalary": 59449
+        },
+        {
+          "id": "general-services",
+          "name": "General Services",
+          "n": 253,
+          "wages": 13657404,
+          "overtime": 204316,
+          "medianSalary": 49213
+        },
+        {
+          "id": "houston-emergency-center",
+          "name": "Houston Emergency Center",
+          "n": 221,
+          "wages": 12213991,
+          "overtime": 1418587,
+          "medianSalary": 48339
+        },
+        {
+          "id": "information-technology",
+          "name": "Information Technology",
+          "n": 182,
+          "wages": 14681834,
+          "overtime": 264234,
+          "medianSalary": 80203
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 173,
+          "wages": 15235087,
+          "overtime": 2191,
+          "medianSalary": 83899
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 166,
+          "wages": 11867902,
+          "overtime": 461,
+          "medianSalary": 74092
+        },
+        {
+          "id": "department-of-neighborhoods",
+          "name": "Department of Neighborhoods",
+          "n": 120,
+          "wages": 6204122,
+          "overtime": 51031,
+          "medianSalary": 48495
+        },
+        {
+          "id": "mayor-s-office",
+          "name": "Mayor's Office",
+          "n": 104,
+          "wages": 7911733,
+          "overtime": 38903,
+          "medianSalary": 71551
+        },
+        {
+          "id": "planning-and-development",
+          "name": "Planning & Development",
+          "n": 80,
+          "wages": 5707015,
+          "overtime": 36784,
+          "medianSalary": 71731
+        },
+        {
+          "id": "city-council",
+          "name": "City Council",
+          "n": 76,
+          "wages": 4090172,
+          "overtime": 2746,
+          "medianSalary": 62983
+        },
+        {
+          "id": "controllers",
+          "name": "Controllers",
+          "n": 53,
+          "wages": 4502677,
+          "overtime": 281,
+          "medianSalary": 76715
+        },
+        {
+          "id": "business-opportunity",
+          "name": "Business Opportunity",
+          "n": 36,
+          "wages": 2011622,
+          "overtime": 1249,
+          "medianSalary": 50500
+        },
+        {
+          "id": "city-secretary",
+          "name": "City Secretary",
+          "n": 7,
+          "wages": 374479,
+          "overtime": 34109,
+          "medianSalary": 45594
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-houston-2020",
+          "query": "Payroll 2020 CSV (resource 239a50df-0cf9-4f91-afc6-2673c113d5f1): people (Hash1) with a row whose Status is Active and whose Date Position Ended is blank or on or after December 31, 2020, each counted once"
+        },
+        "wages": {
+          "sourceId": "payroll-houston-2020",
+          "query": "The same rows: sums of Base Pay, Overtime Pay and Other Pay (and Gross Pay)"
+        }
+      }
+    },
+    {
+      "year": 2021,
+      "label": "calendar 2021",
+      "periodStart": "2021-01-01",
+      "periodEnd": "2021-12-31",
+      "headcountDate": "2021-12-31",
+      "headcount": 21340,
+      "fte": null,
+      "peoplePaid": 24684,
+      "wages": {
+        "total": 1594238002,
+        "regular": 1321257039,
+        "overtime": 141740924,
+        "other": 131240040
+      },
+      "fullTimeSalary": { "count": 20859, "average": 66359, "median": 65894 },
+      "medianWagesPaid": 63812,
+      "paid100k": 3967,
+      "paid150k": 314,
+      "schedule": { "fullTime": 20930, "partTime": 340, "other": 70 },
+      "temporary": 70,
+      "agencies": [
+        {
+          "id": "police",
+          "name": "Police",
+          "n": 6793,
+          "wages": 589455278,
+          "overtime": 51812171,
+          "medianSalary": 75779
+        },
+        {
+          "id": "fire",
+          "name": "Fire",
+          "n": 3920,
+          "wages": 303118500,
+          "overtime": 49423232,
+          "medianSalary": 68794
+        },
+        {
+          "id": "houston-public-works",
+          "name": "Houston Public Works",
+          "n": 3780,
+          "wages": 219608857,
+          "overtime": 17515535,
+          "medianSalary": 51464
+        },
+        {
+          "id": "health-and-human-services",
+          "name": "Health & Human Services",
+          "n": 1324,
+          "wages": 71625248,
+          "overtime": 3254566,
+          "medianSalary": 56077
+        },
+        {
+          "id": "houston-airport-system",
+          "name": "Houston Airport System",
+          "n": 1105,
+          "wages": 64890688,
+          "overtime": 2613903,
+          "medianSalary": 49556
+        },
+        {
+          "id": "parks-and-recreation",
+          "name": "Parks & Recreation",
+          "n": 649,
+          "wages": 26377996,
+          "overtime": 1037982,
+          "medianSalary": 41257
+        },
+        {
+          "id": "library",
+          "name": "Library",
+          "n": 436,
+          "wages": 17875772,
+          "overtime": 5422,
+          "medianSalary": 42058
+        },
+        {
+          "id": "solid-waste-management",
+          "name": "Solid Waste Management",
+          "n": 399,
+          "wages": 24705008,
+          "overtime": 6894069,
+          "medianSalary": 43940
+        },
+        {
+          "id": "admin-and-regulatory-affairs",
+          "name": "Admin. & Regulatory Affairs",
+          "n": 352,
+          "wages": 17932753,
+          "overtime": 401570,
+          "medianSalary": 44117
+        },
+        {
+          "id": "fleet-management",
+          "name": "Fleet Management",
+          "n": 343,
+          "wages": 19302849,
+          "overtime": 2325186,
+          "medianSalary": 51126
+        },
+        {
+          "id": "municipal-courts",
+          "name": "Municipal Courts",
+          "n": 284,
+          "wages": 14414791,
+          "overtime": 4151,
+          "medianSalary": 47424
+        },
+        {
+          "id": "housing-and-community-devlpmnt",
+          "name": "Housing & Community Devlpmnt.",
+          "n": 273,
+          "wages": 18270018,
+          "overtime": 11704,
+          "medianSalary": 69045
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 263,
+          "wages": 16791475,
+          "overtime": 10371,
+          "medianSalary": 63786
+        },
+        {
+          "id": "general-services",
+          "name": "General Services",
+          "n": 236,
+          "wages": 12746883,
+          "overtime": 218826,
+          "medianSalary": 53300
+        },
+        {
+          "id": "houston-emergency-center",
+          "name": "Houston Emergency Center",
+          "n": 199,
+          "wages": 11523524,
+          "overtime": 1695912,
+          "medianSalary": 53009
+        },
+        {
+          "id": "information-technology",
+          "name": "Information Technology",
+          "n": 191,
+          "wages": 15825580,
+          "overtime": 332558,
+          "medianSalary": 83018
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 180,
+          "wages": 15401394,
+          "overtime": 408,
+          "medianSalary": 90521
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 154,
+          "wages": 11999060,
+          "overtime": 312,
+          "medianSalary": 77292
+        },
+        {
+          "id": "department-of-neighborhoods",
+          "name": "Department of Neighborhoods",
+          "n": 115,
+          "wages": 5802648,
+          "overtime": 32279,
+          "medianSalary": 48620
+        },
+        {
+          "id": "mayor-s-office",
+          "name": "Mayor's Office",
+          "n": 101,
+          "wages": 7593228,
+          "overtime": 34916,
+          "medianSalary": 73992
+        },
+        {
+          "id": "planning-and-development",
+          "name": "Planning & Development",
+          "n": 80,
+          "wages": 5557296,
+          "overtime": 36721,
+          "medianSalary": 69371
+        },
+        {
+          "id": "city-council",
+          "name": "City Council",
+          "n": 76,
+          "wages": 4454369,
+          "overtime": 345,
+          "medianSalary": 62983
+        },
+        {
+          "id": "controllers",
+          "name": "Controllers",
+          "n": 52,
+          "wages": 4603266,
+          "overtime": 0,
+          "medianSalary": 77406
+        },
+        {
+          "id": "business-opportunity",
+          "name": "Business Opportunity",
+          "n": 28,
+          "wages": 1849266,
+          "overtime": 292,
+          "medianSalary": 67308
+        },
+        {
+          "id": "city-secretary",
+          "name": "City Secretary",
+          "n": 7,
+          "wages": 454340,
+          "overtime": 82550,
+          "medianSalary": 46966
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-houston-2021",
+          "query": "Payroll 2021 CSV (resource 0ac86376-bf8a-49a8-8966-802ee615a78f): people (Hash1) with a row whose Status is Active and whose Date Position Ended is blank or on or after December 31, 2021, each counted once"
+        },
+        "wages": {
+          "sourceId": "payroll-houston-2021",
+          "query": "The same rows: sums of Base Pay, Overtime Pay and Other Pay (and Gross Pay)"
+        }
+      }
+    },
+    {
+      "year": 2022,
+      "label": "calendar 2022",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "headcountDate": "2022-12-31",
+      "headcount": 21306,
+      "fte": null,
+      "peoplePaid": 24558,
+      "wages": {
+        "total": 1644660368,
+        "regular": 1364677470,
+        "overtime": 148654144,
+        "other": 131328754
+      },
+      "fullTimeSalary": { "count": 20883, "average": 68095, "median": 67120 },
+      "medianWagesPaid": 66897,
+      "paid100k": 4691,
+      "paid150k": 392,
+      "schedule": { "fullTime": 20926, "partTime": 343, "other": 37 },
+      "temporary": 37,
+      "agencies": [
+        {
+          "id": "police",
+          "name": "Police",
+          "n": 6689,
+          "wages": 604087601,
+          "overtime": 54184296,
+          "medianSalary": 78810
+        },
+        {
+          "id": "fire",
+          "name": "Fire",
+          "n": 3895,
+          "wages": 317457706,
+          "overtime": 50111984,
+          "medianSalary": 69574
+        },
+        {
+          "id": "houston-public-works",
+          "name": "Houston Public Works",
+          "n": 3785,
+          "wages": 230488309,
+          "overtime": 21424481,
+          "medianSalary": 54078
+        },
+        {
+          "id": "health-and-human-services",
+          "name": "Health & Human Services",
+          "n": 1358,
+          "wages": 77489178,
+          "overtime": 2372078,
+          "medianSalary": 57533
+        },
+        {
+          "id": "houston-airport-system",
+          "name": "Houston Airport System",
+          "n": 1187,
+          "wages": 71674205,
+          "overtime": 4009185,
+          "medianSalary": 50856
+        },
+        {
+          "id": "parks-and-recreation",
+          "name": "Parks & Recreation",
+          "n": 674,
+          "wages": 27574521,
+          "overtime": 1156051,
+          "medianSalary": 41662
+        },
+        {
+          "id": "library",
+          "name": "Library",
+          "n": 455,
+          "wages": 18795327,
+          "overtime": 1143,
+          "medianSalary": 42702
+        },
+        {
+          "id": "solid-waste-management",
+          "name": "Solid Waste Management",
+          "n": 411,
+          "wages": 25435922,
+          "overtime": 6679245,
+          "medianSalary": 45739
+        },
+        {
+          "id": "admin-and-regulatory-affairs",
+          "name": "Admin. & Regulatory Affairs",
+          "n": 336,
+          "wages": 18787263,
+          "overtime": 510086,
+          "medianSalary": 47840
+        },
+        {
+          "id": "fleet-management",
+          "name": "Fleet Management",
+          "n": 326,
+          "wages": 19238013,
+          "overtime": 2617050,
+          "medianSalary": 52666
+        },
+        {
+          "id": "municipal-courts",
+          "name": "Municipal Courts",
+          "n": 271,
+          "wages": 14403821,
+          "overtime": 29143,
+          "medianSalary": 48942
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 265,
+          "wages": 16747468,
+          "overtime": 4754,
+          "medianSalary": 65699
+        },
+        {
+          "id": "general-services",
+          "name": "General Services",
+          "n": 247,
+          "wages": 13791647,
+          "overtime": 280672,
+          "medianSalary": 54850
+        },
+        {
+          "id": "housing-and-community-devlpmnt",
+          "name": "Housing & Community Devlpmnt.",
+          "n": 243,
+          "wages": 17195169,
+          "overtime": 5410,
+          "medianSalary": 71533
+        },
+        {
+          "id": "houston-emergency-center",
+          "name": "Houston Emergency Center",
+          "n": 204,
+          "wages": 12004489,
+          "overtime": 2082095,
+          "medianSalary": 53747
+        },
+        {
+          "id": "information-technology",
+          "name": "Information Technology",
+          "n": 193,
+          "wages": 17437610,
+          "overtime": 367665,
+          "medianSalary": 85796
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 186,
+          "wages": 17836607,
+          "overtime": 8,
+          "medianSalary": 98905
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 145,
+          "wages": 11498444,
+          "overtime": 51,
+          "medianSalary": 80975
+        },
+        {
+          "id": "department-of-neighborhoods",
+          "name": "Department of Neighborhoods",
+          "n": 113,
+          "wages": 6234094,
+          "overtime": 19068,
+          "medianSalary": 54725
+        },
+        {
+          "id": "mayor-s-office",
+          "name": "Mayor's Office",
+          "n": 97,
+          "wages": 7640413,
+          "overtime": 29257,
+          "medianSalary": 76518
+        },
+        {
+          "id": "planning-and-development",
+          "name": "Planning & Development",
+          "n": 75,
+          "wages": 5443131,
+          "overtime": 34421,
+          "medianSalary": 76099
+        },
+        {
+          "id": "city-council",
+          "name": "City Council",
+          "n": 71,
+          "wages": 4360258,
+          "overtime": 7863,
+          "medianSalary": 62983
+        },
+        {
+          "id": "controllers",
+          "name": "Controllers",
+          "n": 45,
+          "wages": 4201768,
+          "overtime": 0,
+          "medianSalary": 82701
+        },
+        {
+          "id": "business-opportunity",
+          "name": "Business Opportunity",
+          "n": 28,
+          "wages": 1698678,
+          "overtime": 0,
+          "medianSalary": 61800
+        },
+        {
+          "id": "city-secretary",
+          "name": "City Secretary",
+          "n": 7,
+          "wages": 451714,
+          "overtime": 62850,
+          "medianSalary": 48381
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-houston-2022",
+          "query": "Payroll 2022 CSV (resource c491f9be-b5e3-49d5-a909-67b7cb614aee): people (Hash1) with a row whose Status is Active and whose Date Position Ended is blank or on or after December 31, 2022, each counted once"
+        },
+        "wages": {
+          "sourceId": "payroll-houston-2022",
+          "query": "The same rows: sums of Base Pay, Overtime Pay and Other Pay (and Gross Pay)"
+        }
+      }
+    },
+    {
+      "year": 2023,
+      "label": "calendar 2023",
+      "periodStart": "2023-01-01",
+      "periodEnd": "2023-12-31",
+      "headcountDate": "2023-12-31",
+      "headcount": 21463,
+      "fte": null,
+      "peoplePaid": 24690,
+      "wages": {
+        "total": 1723104440,
+        "regular": 1427494163,
+        "overtime": 161231932,
+        "other": 134378345
+      },
+      "fullTimeSalary": { "count": 20896, "average": 70900, "median": 70117 },
+      "medianWagesPaid": 69883,
+      "paid100k": 5502,
+      "paid150k": 523,
+      "schedule": { "fullTime": 20441, "partTime": 784, "other": 238 },
+      "temporary": 238,
+      "agencies": [
+        {
+          "id": "police",
+          "name": "Police",
+          "n": 6759,
+          "wages": 630087656,
+          "overtime": 56430784,
+          "medianSalary": 79725
+        },
+        {
+          "id": "fire",
+          "name": "Fire",
+          "n": 3876,
+          "wages": 338547594,
+          "overtime": 55223000,
+          "medianSalary": 73749
+        },
+        {
+          "id": "houston-public-works",
+          "name": "Houston Public Works",
+          "n": 3776,
+          "wages": 240288758,
+          "overtime": 25241447,
+          "medianSalary": 57574
+        },
+        {
+          "id": "houston-airport-system",
+          "name": "Houston Airport System",
+          "n": 1257,
+          "wages": 81988194,
+          "overtime": 4552126,
+          "medianSalary": 55027
+        },
+        {
+          "id": "health-and-human-services",
+          "name": "Health & Human Services",
+          "n": 1241,
+          "wages": 74933631,
+          "overtime": 1715989,
+          "medianSalary": 59654
+        },
+        {
+          "id": "parks-and-recreation",
+          "name": "Parks & Recreation",
+          "n": 689,
+          "wages": 28914101,
+          "overtime": 1592132,
+          "medianSalary": 42578
+        },
+        {
+          "id": "library",
+          "name": "Library",
+          "n": 487,
+          "wages": 20761401,
+          "overtime": 63625,
+          "medianSalary": 42702
+        },
+        {
+          "id": "solid-waste-management",
+          "name": "Solid Waste Management",
+          "n": 415,
+          "wages": 26503196,
+          "overtime": 6753025,
+          "medianSalary": 47112
+        },
+        {
+          "id": "admin-and-regulatory-affairs",
+          "name": "Admin. & Regulatory Affairs",
+          "n": 358,
+          "wages": 20621652,
+          "overtime": 527226,
+          "medianSalary": 49275
+        },
+        {
+          "id": "fleet-management",
+          "name": "Fleet Management",
+          "n": 346,
+          "wages": 20649042,
+          "overtime": 3109966,
+          "medianSalary": 54246
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 287,
+          "wages": 18415252,
+          "overtime": 5742,
+          "medianSalary": 66334
+        },
+        {
+          "id": "municipal-courts",
+          "name": "Municipal Courts",
+          "n": 269,
+          "wages": 14021582,
+          "overtime": 3564,
+          "medianSalary": 49234
+        },
+        {
+          "id": "general-services",
+          "name": "General Services",
+          "n": 258,
+          "wages": 15514787,
+          "overtime": 384244,
+          "medianSalary": 56514
+        },
+        {
+          "id": "houston-emergency-center",
+          "name": "Houston Emergency Center",
+          "n": 217,
+          "wages": 14282394,
+          "overtime": 2474626,
+          "medianSalary": 55494
+        },
+        {
+          "id": "housing-and-community-devlpmnt",
+          "name": "Housing & Community Devlpmnt.",
+          "n": 212,
+          "wages": 15767048,
+          "overtime": 5337,
+          "medianSalary": 74314
+        },
+        {
+          "id": "information-technology",
+          "name": "Information Technology",
+          "n": 194,
+          "wages": 17352880,
+          "overtime": 392689,
+          "medianSalary": 88267
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 190,
+          "wages": 19815597,
+          "overtime": 17,
+          "medianSalary": 107393
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 173,
+          "wages": 14189740,
+          "overtime": 329,
+          "medianSalary": 83281
+        },
+        {
+          "id": "department-of-neighborhoods",
+          "name": "Department of Neighborhoods",
+          "n": 103,
+          "wages": 6150863,
+          "overtime": 22473,
+          "medianSalary": 56680
+        },
+        {
+          "id": "mayor-s-office",
+          "name": "Mayor's Office",
+          "n": 96,
+          "wages": 8201233,
+          "overtime": 62307,
+          "medianSalary": 82083
+        },
+        {
+          "id": "city-council",
+          "name": "City Council",
+          "n": 84,
+          "wages": 4918727,
+          "overtime": 2781,
+          "medianSalary": 62983
+        },
+        {
+          "id": "planning-and-development",
+          "name": "Planning & Development",
+          "n": 84,
+          "wages": 6128989,
+          "overtime": 17600,
+          "medianSalary": 73595
+        },
+        {
+          "id": "controllers",
+          "name": "Controllers",
+          "n": 48,
+          "wages": 4171677,
+          "overtime": 332,
+          "medianSalary": 79028
+        },
+        {
+          "id": "business-opportunity",
+          "name": "Business Opportunity",
+          "n": 36,
+          "wages": 2219775,
+          "overtime": 0,
+          "medianSalary": 63651
+        },
+        {
+          "id": "city-secretary",
+          "name": "City Secretary",
+          "n": 8,
+          "wages": 477338,
+          "overtime": 69742,
+          "medianSalary": 48620
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-houston-2023",
+          "query": "Payroll 2023 CSV (resource 1db82ef7-f755-488c-b092-a1e086f7ff10): people (Hash1) with a row whose Status is Active and whose Date Position Ended is blank or on or after December 31, 2023, each counted once"
+        },
+        "wages": {
+          "sourceId": "payroll-houston-2023",
+          "query": "The same rows: sums of Base Pay, Overtime Pay and Other Pay (and Gross Pay)"
+        }
+      }
+    }
+  ],
+  "latest": {
+    "year": 2023,
+    "place": {
+      "id": "all",
+      "name": "Houston",
+      "n": 21463,
+      "wages": 1644923105,
+      "overtime": 158651100,
+      "salary": { "count": 20896, "average": 70900, "median": 70117 },
+      "salaryHist": [
+        0, 0, 0, 1775, 3151, 2058, 3445, 4093, 2963, 827, 1427, 489, 161, 182, 97, 61, 33, 36, 29,
+        14, 16, 18, 7, 3, 6, 5
+      ],
+      "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+      "averageTenure": null,
+      "schedule": { "fullTime": 20441, "partTime": 784, "other": 238 },
+      "temporary": 238
+    },
+    "agencies": [
+      {
+        "id": "police",
+        "name": "Police",
+        "n": 6759,
+        "wages": 630087656,
+        "overtime": 56430784,
+        "salary": { "count": 6858, "average": 79311, "median": 79725 },
+        "salaryHist": [
+          0, 0, 0, 170, 585, 160, 1077, 1439, 1920, 207, 955, 240, 13, 52, 9, 3, 0, 8, 9, 4, 0, 5,
+          0, 0, 1, 1
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 6651, "partTime": 91, "other": 17 },
+        "temporary": 17,
+        "code": "1000",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "protective-service-workers",
+            "name": "Protective Service Workers",
+            "n": 4492,
+            "wages": 403679843,
+            "overtime": 39743650,
+            "salary": { "count": 4590, "average": 74619, "median": 73808 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 4407, "partTime": 77, "other": 8 },
+            "temporary": 8
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 1208,
+            "wages": 141260465,
+            "overtime": 14850488,
+            "salary": { "count": 1217, "average": 96642, "median": 100589 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 1207, "partTime": 0, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 545,
+            "wages": 51601533,
+            "overtime": 907465,
+            "salary": { "count": 547, "average": 91657, "median": 105103 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 539, "partTime": 5, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 197,
+            "wages": 8234074,
+            "overtime": 369398,
+            "salary": { "count": 190, "average": 41946, "median": 41142 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 188, "partTime": 5, "other": 4 },
+            "temporary": 4
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 180,
+            "wages": 7790870,
+            "overtime": 487747,
+            "salary": { "count": 178, "average": 42518, "median": 40425 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 175, "partTime": 3, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 119,
+            "wages": 16420023,
+            "overtime": 52811,
+            "salary": { "count": 118, "average": 144489, "median": 135560 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 117, "partTime": 1, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "skilled-craft-workers",
+            "name": "Skilled Craft Workers",
+            "n": 11,
+            "wages": 852231,
+            "overtime": 13264,
+            "salary": { "count": 11, "average": 76395, "median": 82264 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 11, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "service-maintenance",
+            "name": "Service/Maintenance",
+            "n": 7,
+            "wages": 248617,
+            "overtime": 5960,
+            "salary": { "count": 7, "average": 33114, "median": 33114 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 7, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "fire",
+        "name": "Fire",
+        "n": 3876,
+        "wages": 338547594,
+        "overtime": 55223000,
+        "salary": { "count": 4004, "average": 72122, "median": 73749 },
+        "salaryHist": [
+          0, 0, 0, 99, 128, 477, 765, 1660, 501, 219, 123, 17, 1, 1, 6, 2, 0, 0, 0, 0, 1, 1, 0, 0,
+          2, 1
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 3821, "partTime": 52, "other": 3 },
+        "temporary": 3,
+        "code": "1200",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "protective-service-workers",
+            "name": "Protective Service Workers",
+            "n": 2897,
+            "wages": 237369995,
+            "overtime": 41667143,
+            "salary": { "count": 3037, "average": 67021, "median": 72921 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 2860, "partTime": 36, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 721,
+            "wages": 72061059,
+            "overtime": 10391797,
+            "salary": { "count": 710, "average": 84428, "median": 84108 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 706, "partTime": 14, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 148,
+            "wages": 19672987,
+            "overtime": 2299969,
+            "salary": { "count": 146, "average": 114398, "median": 106703 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 146, "partTime": 2, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 87,
+            "wages": 8509136,
+            "overtime": 835209,
+            "salary": { "count": 88, "average": 86549, "median": 84108 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 87, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 14,
+            "wages": 583217,
+            "overtime": 15792,
+            "salary": { "count": 14, "average": 41090, "median": 42370 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 14, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 5,
+            "wages": 147319,
+            "overtime": 0,
+            "salary": { "count": 4, "average": 39900, "median": 40217 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 4, "partTime": 0, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "skilled-craft-workers",
+            "name": "Skilled Craft Workers",
+            "n": 4,
+            "wages": 203882,
+            "overtime": 13091,
+            "salary": { "count": 5, "average": 47199, "median": 47403 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 4, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "houston-public-works",
+        "name": "Houston Public Works",
+        "n": 3776,
+        "wages": 240288758,
+        "overtime": 25241447,
+        "salary": { "count": 3607, "average": 62134, "median": 57574 },
+        "salaryHist": [
+          0, 0, 0, 532, 924, 458, 773, 332, 173, 95, 130, 62, 43, 39, 23, 6, 5, 3, 0, 0, 7, 0, 0, 0,
+          1, 1
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 3597, "partTime": 159, "other": 20 },
+        "temporary": 20,
+        "code": "2000",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 1325,
+            "wages": 92957150,
+            "overtime": 6289638,
+            "salary": { "count": 1280, "average": 69588, "median": 67912 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 1279, "partTime": 39, "other": 7 },
+            "temporary": 7
+          },
+          {
+            "id": "skilled-craft-workers",
+            "name": "Skilled Craft Workers",
+            "n": 872,
+            "wages": 42468175,
+            "overtime": 7483350,
+            "salary": { "count": 820, "average": 46119, "median": 43222 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 816, "partTime": 54, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 860,
+            "wages": 55166605,
+            "overtime": 8296531,
+            "salary": { "count": 830, "average": 58560, "median": 61235 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 828, "partTime": 29, "other": 3 },
+            "temporary": 3
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 335,
+            "wages": 36451551,
+            "overtime": 2057659,
+            "salary": { "count": 335, "average": 106073, "median": 105060 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 334, "partTime": 1, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "service-maintenance",
+            "name": "Service/Maintenance",
+            "n": 181,
+            "wages": 6296121,
+            "overtime": 750844,
+            "salary": { "count": 171, "average": 34830, "median": 34778 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 170, "partTime": 10, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 156,
+            "wages": 5132666,
+            "overtime": 297454,
+            "salary": { "count": 126, "average": 41888, "median": 39437 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 125, "partTime": 25, "other": 6 },
+            "temporary": 6
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 47,
+            "wages": 1816490,
+            "overtime": 65972,
+            "salary": { "count": 45, "average": 41165, "median": 42037 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 45, "partTime": 1, "other": 1 },
+            "temporary": 1
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "houston-airport-system",
+        "name": "Houston Airport System",
+        "n": 1257,
+        "wages": 81988194,
+        "overtime": 4552126,
+        "salary": { "count": 1192, "average": 66642, "median": 55027 },
+        "salaryHist": [
+          0, 0, 0, 214, 281, 139, 133, 124, 60, 61, 67, 36, 18, 19, 6, 6, 7, 7, 4, 1, 6, 0, 0, 0, 2,
+          1
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 1183, "partTime": 46, "other": 28 },
+        "temporary": 28,
+        "code": "2800",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 405,
+            "wages": 31860256,
+            "overtime": 450410,
+            "salary": { "count": 398, "average": 81053, "median": 77776 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 395, "partTime": 6, "other": 4 },
+            "temporary": 4
+          },
+          {
+            "id": "service-maintenance",
+            "name": "Service/Maintenance",
+            "n": 290,
+            "wages": 11335431,
+            "overtime": 1269913,
+            "salary": { "count": 260, "average": 39711, "median": 36088 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 258, "partTime": 21, "other": 11 },
+            "temporary": 11
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 154,
+            "wages": 8527514,
+            "overtime": 1211317,
+            "salary": { "count": 141, "average": 51182, "median": 46010 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 141, "partTime": 6, "other": 7 },
+            "temporary": 7
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 139,
+            "wages": 16627625,
+            "overtime": 442163,
+            "salary": { "count": 138, "average": 120382, "median": 110313 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 137, "partTime": 0, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 121,
+            "wages": 5527799,
+            "overtime": 487450,
+            "salary": { "count": 114, "average": 44498, "median": 44304 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 112, "partTime": 8, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "skilled-craft-workers",
+            "name": "Skilled Craft Workers",
+            "n": 112,
+            "wages": 5947899,
+            "overtime": 491708,
+            "salary": { "count": 106, "average": 55527, "median": 52645 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 105, "partTime": 4, "other": 3 },
+            "temporary": 3
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 36,
+            "wages": 2161670,
+            "overtime": 199165,
+            "salary": { "count": 35, "average": 58998, "median": 51230 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 35, "partTime": 1, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "health-and-human-services",
+        "name": "Health & Human Services",
+        "n": 1241,
+        "wages": 74933631,
+        "overtime": 1715989,
+        "salary": { "count": 1119, "average": 65023, "median": 59654 },
+        "salaryHist": [
+          0, 0, 0, 117, 278, 190, 166, 145, 66, 56, 29, 28, 14, 12, 5, 6, 0, 0, 2, 3, 0, 1, 0, 1, 0,
+          0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 1116, "partTime": 101, "other": 24 },
+        "temporary": 24,
+        "code": "3800",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 777,
+            "wages": 47002984,
+            "overtime": 925634,
+            "salary": { "count": 695, "average": 65585, "median": 65177 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 693, "partTime": 65, "other": 19 },
+            "temporary": 19
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 160,
+            "wages": 8569765,
+            "overtime": 607011,
+            "salary": { "count": 141, "average": 57212, "median": 58178 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 140, "partTime": 19, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 121,
+            "wages": 4575212,
+            "overtime": 112752,
+            "salary": { "count": 116, "average": 39626, "median": 38730 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 116, "partTime": 5, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 105,
+            "wages": 11697350,
+            "overtime": 11182,
+            "salary": { "count": 99, "average": 118223, "median": 110476 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 99, "partTime": 5, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 77,
+            "wages": 3049123,
+            "overtime": 59411,
+            "salary": { "count": 67, "average": 41372, "median": 40331 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 67, "partTime": 7, "other": 3 },
+            "temporary": 3
+          }
+        ],
+        "otherJobs": { "groups": 1, "n": 1, "wages": 39198, "under": 3 }
+      },
+      {
+        "id": "parks-and-recreation",
+        "name": "Parks & Recreation",
+        "n": 689,
+        "wages": 28914101,
+        "overtime": 1592132,
+        "salary": { "count": 565, "average": 49167, "median": 42578 },
+        "salaryHist": [
+          0, 0, 0, 217, 184, 52, 36, 29, 10, 19, 7, 4, 1, 0, 4, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 551, "partTime": 102, "other": 36 },
+        "temporary": 36,
+        "code": "3600",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 244,
+            "wages": 11917204,
+            "overtime": 702845,
+            "salary": { "count": 219, "average": 53681, "median": 49005 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 211, "partTime": 18, "other": 15 },
+            "temporary": 15
+          },
+          {
+            "id": "skilled-craft-workers",
+            "name": "Skilled Craft Workers",
+            "n": 124,
+            "wages": 5400820,
+            "overtime": 540874,
+            "salary": { "count": 121, "average": 41314, "median": 38064 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 121, "partTime": 1, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "service-maintenance",
+            "name": "Service/Maintenance",
+            "n": 109,
+            "wages": 2857004,
+            "overtime": 193889,
+            "salary": { "count": 84, "average": 33084, "median": 33114 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 81, "partTime": 16, "other": 12 },
+            "temporary": 12
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 100,
+            "wages": 1947791,
+            "overtime": 49306,
+            "salary": { "count": 31, "average": 36378, "median": 32136 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 31, "partTime": 64, "other": 5 },
+            "temporary": 5
+          },
+          {
+            "id": "protective-service-workers",
+            "name": "Protective Service Workers",
+            "n": 43,
+            "wages": 1621757,
+            "overtime": 66626,
+            "salary": { "count": 40, "average": 40524, "median": 40706 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 39, "partTime": 2, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 41,
+            "wages": 4062228,
+            "overtime": 0,
+            "salary": { "count": 42, "average": 102344, "median": 96980 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 41, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 14,
+            "wages": 492555,
+            "overtime": 4855,
+            "salary": { "count": 15, "average": 37602, "median": 37835 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 14, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 14,
+            "wages": 614743,
+            "overtime": 33737,
+            "salary": { "count": 13, "average": 48787, "median": 46134 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 13, "partTime": 1, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "library",
+        "name": "Library",
+        "n": 487,
+        "wages": 20761401,
+        "overtime": 63625,
+        "salary": { "count": 419, "average": 50878, "median": 42702 },
+        "salaryHist": [
+          0, 0, 0, 181, 79, 54, 43, 27, 12, 5, 6, 4, 1, 3, 2, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 415, "partTime": 50, "other": 22 },
+        "temporary": 22,
+        "code": "3400",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 205,
+            "wages": 10608612,
+            "overtime": 40583,
+            "salary": { "count": 189, "average": 56718, "median": 55978 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 188, "partTime": 13, "other": 4 },
+            "temporary": 4
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 192,
+            "wages": 4769876,
+            "overtime": 18259,
+            "salary": { "count": 142, "average": 35042, "median": 34840 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 140, "partTime": 35, "other": 17 },
+            "temporary": 17
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 31,
+            "wages": 3114173,
+            "overtime": 0,
+            "salary": { "count": 30, "average": 106879, "median": 102314 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 30, "partTime": 0, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 31,
+            "wages": 1185816,
+            "overtime": 3528,
+            "salary": { "count": 32, "average": 38156, "median": 34019 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 31, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 28,
+            "wages": 1082924,
+            "overtime": 1254,
+            "salary": { "count": 26, "average": 45962, "median": 42099 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 26, "partTime": 2, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "solid-waste-management",
+        "name": "Solid Waste Management",
+        "n": 415,
+        "wages": 26503196,
+        "overtime": 6753025,
+        "salary": { "count": 389, "average": 54562, "median": 47112 },
+        "salaryHist": [
+          0, 0, 0, 32, 197, 84, 16, 33, 5, 4, 3, 4, 0, 5, 3, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 378, "partTime": 34, "other": 3 },
+        "temporary": 3,
+        "code": "2100",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "skilled-craft-workers",
+            "name": "Skilled Craft Workers",
+            "n": 269,
+            "wages": 15780260,
+            "overtime": 5630617,
+            "salary": { "count": 237, "average": 45720, "median": 44803 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 233, "partTime": 33, "other": 3 },
+            "temporary": 3
+          },
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 66,
+            "wages": 4772231,
+            "overtime": 316487,
+            "salary": { "count": 70, "average": 71008, "median": 73589 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 65, "partTime": 1, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "service-maintenance",
+            "name": "Service/Maintenance",
+            "n": 48,
+            "wages": 2932403,
+            "overtime": 710572,
+            "salary": { "count": 48, "average": 46980, "median": 47112 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 48, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 16,
+            "wages": 2131812,
+            "overtime": 0,
+            "salary": { "count": 17, "average": 134680, "median": 134497 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 16, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 15,
+            "wages": 836771,
+            "overtime": 94024,
+            "salary": { "count": 16, "average": 51568, "median": 49951 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 15, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": { "groups": 1, "n": 1, "wages": 49720, "under": 3 }
+      },
+      {
+        "id": "admin-and-regulatory-affairs",
+        "name": "Admin. & Regulatory Affairs",
+        "n": 358,
+        "wages": 20621652,
+        "overtime": 527226,
+        "salary": { "count": 332, "average": 62781, "median": 49275 },
+        "salaryHist": [
+          0, 0, 0, 33, 145, 37, 35, 13, 16, 14, 12, 6, 6, 1, 1, 3, 3, 6, 0, 1, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 328, "partTime": 17, "other": 13 },
+        "temporary": 13,
+        "code": "6500",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 138,
+            "wages": 8050286,
+            "overtime": 288830,
+            "salary": { "count": 134, "average": 60852, "median": 56251 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 130, "partTime": 6, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 52,
+            "wages": 1850100,
+            "overtime": 63513,
+            "salary": { "count": 42, "average": 40482, "median": 39135 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 42, "partTime": 2, "other": 8 },
+            "temporary": 8
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 51,
+            "wages": 5827816,
+            "overtime": 18812,
+            "salary": { "count": 51, "average": 120873, "median": 110200 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 51, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "skilled-craft-workers",
+            "name": "Skilled Craft Workers",
+            "n": 49,
+            "wages": 2047479,
+            "overtime": 52835,
+            "salary": { "count": 43, "average": 46504, "median": 47091 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 43, "partTime": 4, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 41,
+            "wages": 1721557,
+            "overtime": 71856,
+            "salary": { "count": 38, "average": 45430, "median": 44897 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 38, "partTime": 3, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "service-maintenance",
+            "name": "Service/Maintenance",
+            "n": 27,
+            "wages": 1124414,
+            "overtime": 31379,
+            "salary": { "count": 24, "average": 45770, "median": 44512 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 24, "partTime": 2, "other": 1 },
+            "temporary": 1
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "fleet-management",
+        "name": "Fleet Management",
+        "n": 346,
+        "wages": 20649042,
+        "overtime": 3109966,
+        "salary": { "count": 324, "average": 54981, "median": 54246 },
+        "salaryHist": [
+          0, 0, 0, 39, 87, 123, 40, 19, 6, 1, 0, 5, 2, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 322, "partTime": 13, "other": 11 },
+        "temporary": 11,
+        "code": "6700",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "skilled-craft-workers",
+            "name": "Skilled Craft Workers",
+            "n": 184,
+            "wages": 11102887,
+            "overtime": 1873263,
+            "salary": { "count": 178, "average": 52583, "median": 54246 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 178, "partTime": 6, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 90,
+            "wages": 6198287,
+            "overtime": 1075989,
+            "salary": { "count": 88, "average": 58702, "median": 60816 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 87, "partTime": 2, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "service-maintenance",
+            "name": "Service/Maintenance",
+            "n": 34,
+            "wages": 892540,
+            "overtime": 76599,
+            "salary": { "count": 23, "average": 35268, "median": 34861 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 23, "partTime": 4, "other": 7 },
+            "temporary": 7
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 19,
+            "wages": 843602,
+            "overtime": 57837,
+            "salary": { "count": 16, "average": 46549, "median": 42588 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 16, "partTime": 1, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 12,
+            "wages": 1392040,
+            "overtime": 0,
+            "salary": { "count": 13, "average": 115594, "median": 116390 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 12, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 6,
+            "wages": 211232,
+            "overtime": 26278,
+            "salary": { "count": 6, "average": 38265, "median": 38646 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 6, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": { "groups": 1, "n": 1, "wages": 8455, "under": 3 }
+      },
+      {
+        "id": "human-resources",
+        "name": "Human Resources",
+        "n": 287,
+        "wages": 18415252,
+        "overtime": 5742,
+        "salary": { "count": 270, "average": 72967, "median": 66334 },
+        "salaryHist": [
+          0, 0, 0, 4, 27, 42, 80, 53, 15, 18, 9, 8, 3, 1, 4, 4, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 268, "partTime": 12, "other": 7 },
+        "temporary": 7,
+        "code": "8000",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 227,
+            "wages": 12968687,
+            "overtime": 222,
+            "salary": { "count": 209, "average": 66033, "median": 63204 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 209, "partTime": 11, "other": 7 },
+            "temporary": 7
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 45,
+            "wages": 4748560,
+            "overtime": 0,
+            "salary": { "count": 46, "average": 111775, "median": 104617 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 44, "partTime": 1, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 6,
+            "wages": 186947,
+            "overtime": 0,
+            "salary": { "count": 6, "average": 40044, "median": 39739 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 6, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 6,
+            "wages": 381441,
+            "overtime": 1067,
+            "salary": { "count": 6, "average": 64747, "median": 65312 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 6, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 3,
+            "wages": 129617,
+            "overtime": 4453,
+            "salary": { "count": 3, "average": 43236, "median": 42890 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 3, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "municipal-courts",
+        "name": "Municipal Courts",
+        "n": 269,
+        "wages": 14021582,
+        "overtime": 3564,
+        "salary": { "count": 217, "average": 63161, "median": 49234 },
+        "salaryHist": [
+          0, 0, 0, 44, 68, 38, 9, 15, 4, 9, 5, 2, 4, 11, 2, 1, 0, 4, 0, 1, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 217, "partTime": 47, "other": 5 },
+        "temporary": 5,
+        "code": "1600",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 154,
+            "wages": 8671045,
+            "overtime": 3516,
+            "salary": { "count": 110, "average": 72197, "median": 56690 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 110, "partTime": 42, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 76,
+            "wages": 2455126,
+            "overtime": 49,
+            "salary": { "count": 68, "average": 39582, "median": 37066 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 68, "partTime": 5, "other": 3 },
+            "temporary": 3
+          },
+          {
+            "id": "protective-service-workers",
+            "name": "Protective Service Workers",
+            "n": 19,
+            "wages": 727798,
+            "overtime": 0,
+            "salary": { "count": 19, "average": 45803, "median": 45656 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 19, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 18,
+            "wages": 2090812,
+            "overtime": 0,
+            "salary": { "count": 18, "average": 118004, "median": 100762 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 18, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": { "groups": 1, "n": 2, "wages": 76802, "under": 3 }
+      },
+      {
+        "id": "general-services",
+        "name": "General Services",
+        "n": 258,
+        "wages": 15514787,
+        "overtime": 384244,
+        "salary": { "count": 246, "average": 64099, "median": 56514 },
+        "salaryHist": [
+          0, 0, 0, 41, 60, 31, 39, 20, 7, 18, 4, 14, 3, 7, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 246, "partTime": 11, "other": 1 },
+        "temporary": 1,
+        "code": "2500",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 105,
+            "wages": 6931627,
+            "overtime": 124072,
+            "salary": { "count": 100, "average": 73342, "median": 69015 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 100, "partTime": 4, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "skilled-craft-workers",
+            "name": "Skilled Craft Workers",
+            "n": 66,
+            "wages": 3226521,
+            "overtime": 165220,
+            "salary": { "count": 61, "average": 50748, "median": 48838 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 61, "partTime": 5, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "service-maintenance",
+            "name": "Service/Maintenance",
+            "n": 41,
+            "wages": 1247108,
+            "overtime": 8005,
+            "salary": { "count": 39, "average": 33128, "median": 33114 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 39, "partTime": 2, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 24,
+            "wages": 2804888,
+            "overtime": 3272,
+            "salary": { "count": 24, "average": 115408, "median": 118656 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 24, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "protective-service-workers",
+            "name": "Protective Service Workers",
+            "n": 14,
+            "wages": 846125,
+            "overtime": 45678,
+            "salary": { "count": 14, "average": 60052, "median": 64553 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 14, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 3,
+            "wages": 115805,
+            "overtime": 660,
+            "salary": { "count": 3, "average": 43320, "median": 43930 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 3, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 3,
+            "wages": 245983,
+            "overtime": 36606,
+            "salary": { "count": 3, "average": 70401, "median": 72592 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 3, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": { "groups": 1, "n": 2, "wages": 96729, "under": 3 }
+      },
+      {
+        "id": "houston-emergency-center",
+        "name": "Houston Emergency Center",
+        "n": 217,
+        "wages": 14282394,
+        "overtime": 2474626,
+        "salary": { "count": 191, "average": 61844, "median": 55494 },
+        "salaryHist": [
+          0, 0, 0, 33, 45, 24, 26, 21, 20, 9, 6, 1, 2, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 191, "partTime": 9, "other": 17 },
+        "temporary": 17,
+        "code": "1500",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 122,
+            "wages": 7180189,
+            "overtime": 1679344,
+            "salary": { "count": 111, "average": 48853, "median": 44699 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 111, "partTime": 7, "other": 4 },
+            "temporary": 4
+          },
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 58,
+            "wages": 5291648,
+            "overtime": 759743,
+            "salary": { "count": 55, "average": 81826, "median": 82077 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 55, "partTime": 2, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 24,
+            "wages": 427386,
+            "overtime": 34861,
+            "salary": { "count": 12, "average": 39608, "median": 32136 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 12, "partTime": 0, "other": 12 },
+            "temporary": 12
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 10,
+            "wages": 1261281,
+            "overtime": 0,
+            "salary": { "count": 10, "average": 126983, "median": 123360 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 10, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": { "groups": 2, "n": 3, "wages": 121891, "under": 3 }
+      },
+      {
+        "id": "housing-and-community-devlpmnt",
+        "name": "Housing & Community Devlpmnt.",
+        "n": 212,
+        "wages": 15767048,
+        "overtime": 5337,
+        "salary": { "count": 203, "average": 79352, "median": 74314 },
+        "salaryHist": [
+          0, 0, 0, 0, 3, 30, 47, 49, 20, 27, 13, 4, 4, 0, 2, 3, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 203, "partTime": 7, "other": 2 },
+        "temporary": 2,
+        "code": "3200",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 146,
+            "wages": 9863155,
+            "overtime": 2985,
+            "salary": { "count": 140, "average": 72222, "median": 71399 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 140, "partTime": 4, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 46,
+            "wages": 4819896,
+            "overtime": 0,
+            "salary": { "count": 45, "average": 108847, "median": 104356 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 45, "partTime": 1, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 14,
+            "wages": 897526,
+            "overtime": 1714,
+            "salary": { "count": 14, "average": 64709, "median": 64917 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 14, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 6,
+            "wages": 186471,
+            "overtime": 638,
+            "salary": { "count": 4, "average": 48313, "median": 48579 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 4, "partTime": 2, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "information-technology",
+        "name": "Information Technology",
+        "n": 194,
+        "wages": 17352880,
+        "overtime": 392689,
+        "salary": { "count": 183, "average": 96189, "median": 88267 },
+        "salaryHist": [
+          0, 0, 0, 0, 4, 7, 40, 18, 25, 12, 22, 17, 13, 9, 3, 3, 2, 4, 1, 1, 0, 0, 1, 1, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 183, "partTime": 6, "other": 5 },
+        "temporary": 5,
+        "code": "6800",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 107,
+            "wages": 9453284,
+            "overtime": 30113,
+            "salary": { "count": 101, "average": 96779, "median": 94387 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 101, "partTime": 4, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 49,
+            "wages": 3080284,
+            "overtime": 362467,
+            "salary": { "count": 46, "average": 64333, "median": 62827 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 46, "partTime": 2, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 35,
+            "wages": 4596836,
+            "overtime": 0,
+            "salary": { "count": 33, "average": 140782, "median": 132355 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 33, "partTime": 0, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 3,
+            "wages": 222475,
+            "overtime": 109,
+            "salary": { "count": 3, "average": 74242, "median": 74797 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 3, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "legal",
+        "name": "Legal",
+        "n": 190,
+        "wages": 19815597,
+        "overtime": 17,
+        "salary": { "count": 180, "average": 113844, "median": 107393 },
+        "salaryHist": [
+          0, 0, 0, 1, 10, 11, 15, 22, 17, 9, 7, 7, 11, 13, 17, 16, 8, 1, 0, 0, 0, 10, 4, 0, 0, 1
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 179, "partTime": 8, "other": 3 },
+        "temporary": 3,
+        "code": "9000",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 164,
+            "wages": 15964864,
+            "overtime": 17,
+            "salary": { "count": 155, "average": 106959, "median": 103000 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 154, "partTime": 7, "other": 3 },
+            "temporary": 3
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 16,
+            "wages": 3332506,
+            "overtime": 0,
+            "salary": { "count": 16, "average": 215589, "median": 212180 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 16, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 5,
+            "wages": 242168,
+            "overtime": 0,
+            "salary": { "count": 4, "average": 45979, "median": 48256 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 4, "partTime": 1, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 5,
+            "wages": 276059,
+            "overtime": 0,
+            "salary": { "count": 5, "average": 55985, "median": 54101 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 5, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "finance",
+        "name": "Finance",
+        "n": 173,
+        "wages": 14189740,
+        "overtime": 329,
+        "salary": { "count": 165, "average": 90258, "median": 83281 },
+        "salaryHist": [
+          0, 0, 0, 1, 3, 18, 28, 17, 33, 18, 13, 11, 11, 0, 3, 2, 1, 0, 3, 1, 1, 1, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 164, "partTime": 1, "other": 8 },
+        "temporary": 8,
+        "code": "6400",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 130,
+            "wages": 9128534,
+            "overtime": 181,
+            "salary": { "count": 122, "average": 79216, "median": 80340 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 121, "partTime": 1, "other": 8 },
+            "temporary": 8
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 36,
+            "wages": 4762922,
+            "overtime": 0,
+            "salary": { "count": 36, "average": 136012, "median": 121912 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 36, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 4,
+            "wages": 194256,
+            "overtime": 0,
+            "salary": { "count": 4, "average": 50029, "median": 50336 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 4, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 3,
+            "wages": 104028,
+            "overtime": 147,
+            "salary": { "count": 3, "average": 43888, "median": 47590 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 3, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "department-of-neighborhoods",
+        "name": "Department of Neighborhoods",
+        "n": 103,
+        "wages": 6150863,
+        "overtime": 22473,
+        "salary": { "count": 101, "average": 62513, "median": 56680 },
+        "salaryHist": [
+          0, 0, 0, 8, 29, 21, 14, 9, 7, 5, 5, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 101, "partTime": 2, "other": 0 },
+        "temporary": 0,
+        "code": "1100",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 41,
+            "wages": 2598071,
+            "overtime": 4574,
+            "salary": { "count": 41, "average": 63981, "median": 62004 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 41, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 37,
+            "wages": 1746940,
+            "overtime": 13688,
+            "salary": { "count": 36, "average": 50836, "median": 47892 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 36, "partTime": 1, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 17,
+            "wages": 1546100,
+            "overtime": 0,
+            "salary": { "count": 16, "average": 97915, "median": 92155 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 16, "partTime": 1, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 3,
+            "wages": 112429,
+            "overtime": 0,
+            "salary": { "count": 3, "average": 37891, "median": 37794 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 3, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "service-maintenance",
+            "name": "Service/Maintenance",
+            "n": 3,
+            "wages": 93737,
+            "overtime": 2928,
+            "salary": { "count": 3, "average": 33114, "median": 33114 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 3, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": { "groups": 1, "n": 2, "wages": 53585, "under": 3 }
+      },
+      {
+        "id": "mayor-s-office",
+        "name": "Mayor's Office",
+        "n": 96,
+        "wages": 8201233,
+        "overtime": 62307,
+        "salary": { "count": 90, "average": 92621, "median": 82083 },
+        "salaryHist": [
+          0, 0, 0, 1, 5, 15, 9, 11, 18, 5, 4, 5, 2, 3, 3, 1, 0, 2, 2, 1, 0, 0, 2, 1, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 90, "partTime": 4, "other": 2 },
+        "temporary": 2,
+        "code": "5000",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 56,
+            "wages": 4043505,
+            "overtime": 50586,
+            "salary": { "count": 52, "average": 79519, "median": 79511 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 52, "partTime": 2, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 24,
+            "wages": 3379020,
+            "overtime": 0,
+            "salary": { "count": 24, "average": 144484, "median": 139179 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 24, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "technicians",
+            "name": "Technicians",
+            "n": 11,
+            "wages": 528164,
+            "overtime": 1798,
+            "salary": { "count": 9, "average": 52966, "median": 53706 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 9, "partTime": 2, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 4,
+            "wages": 206984,
+            "overtime": 9923,
+            "salary": { "count": 4, "average": 52432, "median": 55463 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 4, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": { "groups": 1, "n": 1, "wages": 43560, "under": 3 }
+      },
+      {
+        "id": "city-council",
+        "name": "City Council",
+        "n": 84,
+        "wages": 4918727,
+        "overtime": 2781,
+        "salary": { "count": 67, "average": 71283, "median": 62983 },
+        "salaryHist": [
+          0, 0, 0, 4, 3, 10, 24, 8, 6, 4, 2, 3, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 65, "partTime": 10, "other": 9 },
+        "temporary": 9,
+        "code": "5500",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 41,
+            "wages": 1884810,
+            "overtime": 330,
+            "salary": { "count": 31, "average": 62570, "median": 63000 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 30, "partTime": 4, "other": 7 },
+            "temporary": 7
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 32,
+            "wages": 2601001,
+            "overtime": 0,
+            "salary": { "count": 31, "average": 83601, "median": 62983 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 31, "partTime": 0, "other": 1 },
+            "temporary": 1
+          },
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 11,
+            "wages": 432916,
+            "overtime": 2451,
+            "salary": { "count": 5, "average": 48930, "median": 51334 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 4, "partTime": 6, "other": 1 },
+            "temporary": 1
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "planning-and-development",
+        "name": "Planning & Development",
+        "n": 84,
+        "wages": 6128989,
+        "overtime": 17600,
+        "salary": { "count": 84, "average": 80184, "median": 73595 },
+        "salaryHist": [
+          0, 0, 0, 0, 0, 24, 14, 13, 12, 6, 1, 6, 4, 0, 1, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 82, "partTime": 0, "other": 2 },
+        "temporary": 2,
+        "code": "7000",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 61,
+            "wages": 3739102,
+            "overtime": 17371,
+            "salary": { "count": 61, "average": 67719, "median": 65092 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 59, "partTime": 0, "other": 2 },
+            "temporary": 2
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 22,
+            "wages": 2318974,
+            "overtime": 11,
+            "salary": { "count": 22, "average": 115131, "median": 113328 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 22, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": { "groups": 1, "n": 1, "wages": 70913, "under": 3 }
+      },
+      {
+        "id": "controllers",
+        "name": "Controllers",
+        "n": 48,
+        "wages": 4171677,
+        "overtime": 332,
+        "salary": { "count": 48, "average": 91106, "median": 79028 },
+        "salaryHist": [
+          0, 0, 0, 1, 1, 4, 5, 14, 6, 4, 2, 4, 1, 1, 0, 1, 1, 0, 3, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 48, "partTime": 0, "other": 0 },
+        "temporary": 0,
+        "code": "6000",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 38,
+            "wages": 2995338,
+            "overtime": 332,
+            "salary": { "count": 38, "average": 81325, "median": 77351 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 38, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 8,
+            "wages": 1114060,
+            "overtime": 0,
+            "salary": { "count": 8, "average": 149737, "median": 159373 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 8, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": { "groups": 2, "n": 2, "wages": 62279, "under": 3 }
+      },
+      {
+        "id": "business-opportunity",
+        "name": "Business Opportunity",
+        "n": 36,
+        "wages": 2219775,
+        "overtime": 0,
+        "salary": { "count": 34, "average": 73325, "median": 63651 },
+        "salaryHist": [
+          0, 0, 0, 0, 3, 7, 11, 2, 4, 2, 2, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 34, "partTime": 2, "other": 0 },
+        "temporary": 0,
+        "code": "5100",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "professionals",
+            "name": "Professionals",
+            "n": 25,
+            "wages": 1454105,
+            "overtime": 0,
+            "salary": { "count": 25, "average": 66976, "median": 63651 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 25, "partTime": 0, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "officials-and-administrators",
+            "name": "Officials & Administrators",
+            "n": 6,
+            "wages": 591422,
+            "overtime": 0,
+            "salary": { "count": 5, "average": 124356, "median": 112312 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 5, "partTime": 1, "other": 0 },
+            "temporary": 0
+          },
+          {
+            "id": "para-professionals",
+            "name": "Para-Professionals",
+            "n": 4,
+            "wages": 122812,
+            "overtime": 0,
+            "salary": { "count": 3, "average": 45080, "median": 44054 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 3, "partTime": 1, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": { "groups": 1, "n": 1, "wages": 51435, "under": 3 }
+      },
+      {
+        "id": "city-secretary",
+        "name": "City Secretary",
+        "n": 8,
+        "wages": 477338,
+        "overtime": 69742,
+        "salary": { "count": 8, "average": 53669, "median": 48620 },
+        "salaryHist": [
+          0, 0, 0, 3, 2, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 8, "partTime": 0, "other": 0 },
+        "temporary": 0,
+        "code": "7500",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "administrative-support",
+            "name": "Administrative Support",
+            "n": 4,
+            "wages": 133404,
+            "overtime": 2709,
+            "salary": { "count": 4, "average": 38896, "median": 36286 },
+            "averageTenure": null,
+            "schedule": { "fullTime": 4, "partTime": 0, "other": 0 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": { "groups": 3, "n": 4, "wages": 343934, "under": 3 }
+      }
+    ],
+    "otherAgencies": null,
+    "jobs": [
+      {
+        "id": "protective-service-workers",
+        "name": "Protective Service Workers",
+        "n": 7465,
+        "wages": 644245518,
+        "overtime": 81523096,
+        "salary": { "count": 7700, "average": 71348, "median": 73749 },
+        "salaryHist": [
+          0, 0, 0, 100, 517, 491, 1725, 2880, 1987, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 7339, "partTime": 115, "other": 11 },
+        "temporary": 11,
+        "agencies": [
+          { "id": "police", "name": "Police", "n": 4492 },
+          { "id": "fire", "name": "Fire", "n": 2897 },
+          { "id": "parks-and-recreation", "name": "Parks & Recreation", "n": 43 },
+          { "id": "municipal-courts", "name": "Municipal Courts", "n": 19 },
+          { "id": "general-services", "name": "General Services", "n": 14 }
+        ],
+        "agencyCount": 5,
+        "otherAgencies": 0
+      },
+      {
+        "id": "professionals",
+        "name": "Professionals",
+        "n": 5870,
+        "wages": 432073959,
+        "overtime": 22383720,
+        "salary": { "count": 5571, "average": 74513, "median": 71738 },
+        "salaryHist": [
+          0, 0, 0, 58, 747, 852, 968, 941, 796, 463, 220, 365, 65, 42, 21, 18, 8, 3, 1, 2, 0, 1, 0,
+          0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 5529, "partTime": 250, "other": 91 },
+        "temporary": 91,
+        "agencies": [
+          { "id": "houston-public-works", "name": "Houston Public Works", "n": 1325 },
+          { "id": "health-and-human-services", "name": "Health & Human Services", "n": 777 },
+          { "id": "fire", "name": "Fire", "n": 721 },
+          { "id": "police", "name": "Police", "n": 545 },
+          { "id": "houston-airport-system", "name": "Houston Airport System", "n": 405 },
+          { "id": "parks-and-recreation", "name": "Parks & Recreation", "n": 244 },
+          { "id": "human-resources", "name": "Human Resources", "n": 227 },
+          { "id": "library", "name": "Library", "n": 205 }
+        ],
+        "agencyCount": 25,
+        "otherAgencies": 1421
+      },
+      {
+        "id": "technicians",
+        "name": "Technicians",
+        "n": 2743,
+        "wages": 236736592,
+        "overtime": 27721952,
+        "salary": { "count": 2672, "average": 75639, "median": 70845 },
+        "salaryHist": [
+          0, 0, 0, 108, 436, 297, 486, 154, 66, 219, 905, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 2657, "partTime": 68, "other": 18 },
+        "temporary": 18,
+        "agencies": [
+          { "id": "police", "name": "Police", "n": 1208 },
+          { "id": "houston-public-works", "name": "Houston Public Works", "n": 860 },
+          { "id": "health-and-human-services", "name": "Health & Human Services", "n": 160 },
+          { "id": "houston-airport-system", "name": "Houston Airport System", "n": 154 },
+          { "id": "houston-emergency-center", "name": "Houston Emergency Center", "n": 122 },
+          { "id": "fire", "name": "Fire", "n": 87 },
+          { "id": "department-of-neighborhoods", "name": "Department of Neighborhoods", "n": 37 },
+          { "id": "library", "name": "Library", "n": 28 }
+        ],
+        "agencyCount": 18,
+        "otherAgencies": 87
+      },
+      {
+        "id": "skilled-craft-workers",
+        "name": "Skilled Craft Workers",
+        "n": 1691,
+        "wages": 87030154,
+        "overtime": 16264222,
+        "salary": { "count": 1582, "average": 47452, "median": 44803 },
+        "salaryHist": [
+          0, 0, 0, 321, 810, 277, 127, 34, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 1572, "partTime": 107, "other": 12 },
+        "temporary": 12,
+        "agencies": [
+          { "id": "houston-public-works", "name": "Houston Public Works", "n": 872 },
+          { "id": "solid-waste-management", "name": "Solid Waste Management", "n": 269 },
+          { "id": "fleet-management", "name": "Fleet Management", "n": 184 },
+          { "id": "parks-and-recreation", "name": "Parks & Recreation", "n": 124 },
+          { "id": "houston-airport-system", "name": "Houston Airport System", "n": 112 },
+          { "id": "general-services", "name": "General Services", "n": 66 },
+          { "id": "admin-and-regulatory-affairs", "name": "Admin. & Regulatory Affairs", "n": 49 },
+          { "id": "police", "name": "Police", "n": 11 }
+        ],
+        "agencyCount": 9,
+        "otherAgencies": 4
+      },
+      {
+        "id": "officials-and-administrators",
+        "name": "Officials & Administrators",
+        "n": 1337,
+        "wages": 157486181,
+        "overtime": 4885879,
+        "salary": { "count": 1324, "average": 118096, "median": 108212 },
+        "salaryHist": [
+          0, 0, 0, 0, 0, 19, 71, 62, 95, 145, 302, 123, 96, 140, 76, 43, 25, 33, 28, 12, 16, 17, 7,
+          3, 6, 5
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 1316, "partTime": 13, "other": 8 },
+        "temporary": 8,
+        "agencies": [
+          { "id": "houston-public-works", "name": "Houston Public Works", "n": 335 },
+          { "id": "fire", "name": "Fire", "n": 148 },
+          { "id": "houston-airport-system", "name": "Houston Airport System", "n": 139 },
+          { "id": "police", "name": "Police", "n": 119 },
+          { "id": "health-and-human-services", "name": "Health & Human Services", "n": 105 },
+          { "id": "admin-and-regulatory-affairs", "name": "Admin. & Regulatory Affairs", "n": 51 },
+          {
+            "id": "housing-and-community-devlpmnt",
+            "name": "Housing & Community Devlpmnt.",
+            "n": 46
+          },
+          { "id": "human-resources", "name": "Human Resources", "n": 45 }
+        ],
+        "agencyCount": 25,
+        "otherAgencies": 349
+      },
+      {
+        "id": "administrative-support",
+        "name": "Administrative Support",
+        "n": 821,
+        "wages": 29761354,
+        "overtime": 1180026,
+        "salary": { "count": 721, "average": 40423, "median": 39645 },
+        "salaryHist": [
+          0, 0, 0, 371, 310, 36, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 713, "partTime": 63, "other": 45 },
+        "temporary": 45,
+        "agencies": [
+          { "id": "police", "name": "Police", "n": 197 },
+          { "id": "library", "name": "Library", "n": 192 },
+          { "id": "houston-airport-system", "name": "Houston Airport System", "n": 121 },
+          { "id": "health-and-human-services", "name": "Health & Human Services", "n": 121 },
+          { "id": "admin-and-regulatory-affairs", "name": "Admin. & Regulatory Affairs", "n": 52 },
+          { "id": "houston-public-works", "name": "Houston Public Works", "n": 47 },
+          { "id": "houston-emergency-center", "name": "Houston Emergency Center", "n": 24 },
+          { "id": "fire", "name": "Fire", "n": 14 }
+        ],
+        "agencyCount": 20,
+        "otherAgencies": 53
+      },
+      {
+        "id": "para-professionals",
+        "name": "Para-Professionals",
+        "n": 793,
+        "wages": 30466436,
+        "overtime": 1642115,
+        "salary": { "count": 664, "average": 44247, "median": 40331 },
+        "salaryHist": [
+          0, 0, 0, 299, 247, 53, 37, 22, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 659, "partTime": 113, "other": 21 },
+        "temporary": 21,
+        "agencies": [
+          { "id": "police", "name": "Police", "n": 180 },
+          { "id": "houston-public-works", "name": "Houston Public Works", "n": 156 },
+          { "id": "parks-and-recreation", "name": "Parks & Recreation", "n": 100 },
+          { "id": "health-and-human-services", "name": "Health & Human Services", "n": 77 },
+          { "id": "municipal-courts", "name": "Municipal Courts", "n": 76 },
+          { "id": "information-technology", "name": "Information Technology", "n": 49 },
+          { "id": "admin-and-regulatory-affairs", "name": "Admin. & Regulatory Affairs", "n": 41 },
+          { "id": "houston-airport-system", "name": "Houston Airport System", "n": 36 }
+        ],
+        "agencyCount": 23,
+        "otherAgencies": 78
+      },
+      {
+        "id": "service-maintenance",
+        "name": "Service/Maintenance",
+        "n": 743,
+        "wages": 27122911,
+        "overtime": 3050089,
+        "salary": { "count": 662, "average": 37716, "median": 34778 },
+        "salaryHist": [
+          0, 0, 0, 518, 84, 33, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 656, "partTime": 55, "other": 32 },
+        "temporary": 32,
+        "agencies": [
+          { "id": "houston-airport-system", "name": "Houston Airport System", "n": 290 },
+          { "id": "houston-public-works", "name": "Houston Public Works", "n": 181 },
+          { "id": "parks-and-recreation", "name": "Parks & Recreation", "n": 109 },
+          { "id": "solid-waste-management", "name": "Solid Waste Management", "n": 48 },
+          { "id": "general-services", "name": "General Services", "n": 41 },
+          { "id": "fleet-management", "name": "Fleet Management", "n": 34 },
+          { "id": "admin-and-regulatory-affairs", "name": "Admin. & Regulatory Affairs", "n": 27 },
+          { "id": "police", "name": "Police", "n": 7 }
+        ],
+        "agencyCount": 11,
+        "otherAgencies": 6
+      }
+    ],
+    "otherJobs": null
+  },
+  "reconciliation": [
+    {
+      "check": "wage_split",
+      "year": 2018,
+      "ours": 1459885296,
+      "theirs": 1459885296,
+      "ratio": null,
+      "status": "pass",
+      "note": "The publisher gives no total of its own; total wages are regular plus overtime plus other.",
+      "sourceId": "payroll-houston-2018"
+    },
+    {
+      "check": "source_total",
+      "year": 2018,
+      "ours": 1459885296,
+      "theirs": 1459885296,
+      "ratio": null,
+      "status": "pass",
+      "note": "Total wages equal the sum of the file's Base Pay, Overtime Pay and Other Pay columns as the City's portal sums them for the year (its Gross Pay column is not used this year; see the notes).",
+      "sourceId": "payroll-houston-portal-total-2018"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2018,
+      "ours": 21726,
+      "theirs": 21726,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-houston-2018"
+    },
+    {
+      "check": "wage_split",
+      "year": 2019,
+      "ours": 1499104428,
+      "theirs": 1499104428,
+      "ratio": null,
+      "status": "pass",
+      "note": "The publisher gives no total of its own; total wages are regular plus overtime plus other.",
+      "sourceId": "payroll-houston-2019"
+    },
+    {
+      "check": "source_total",
+      "year": 2019,
+      "ours": 1499104428,
+      "theirs": 1499104428,
+      "ratio": null,
+      "status": "pass",
+      "note": "Total wages equal the sum of the file's Base Pay, Overtime Pay and Other Pay columns as the City's portal sums them for the year (its Gross Pay column is not used this year; see the notes).",
+      "sourceId": "payroll-houston-portal-total-2019"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2019,
+      "ours": 21451,
+      "theirs": 21451,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-houston-2019"
+    },
+    {
+      "check": "wage_split",
+      "year": 2020,
+      "ours": 1563406985,
+      "theirs": 1563406985,
+      "ratio": null,
+      "status": "pass",
+      "note": "The publisher gives no total of its own; total wages are regular plus overtime plus other.",
+      "sourceId": "payroll-houston-2020"
+    },
+    {
+      "check": "source_total",
+      "year": 2020,
+      "ours": 1563406985,
+      "theirs": 1563406985,
+      "ratio": null,
+      "status": "pass",
+      "note": "Total wages equal the sum of the file's Base Pay, Overtime Pay and Other Pay columns as the City's portal sums them for the year (its Gross Pay column is not used this year; see the notes).",
+      "sourceId": "payroll-houston-portal-total-2020"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2020,
+      "ours": 21637,
+      "theirs": 21637,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-houston-2020"
+    },
+    {
+      "check": "wage_split",
+      "year": 2021,
+      "ours": 1594238002,
+      "theirs": 1594238002,
+      "ratio": null,
+      "status": "pass",
+      "note": "The publisher gives no total of its own; total wages are regular plus overtime plus other.",
+      "sourceId": "payroll-houston-2021"
+    },
+    {
+      "check": "source_total",
+      "year": 2021,
+      "ours": 1594238002,
+      "theirs": 1594238002,
+      "ratio": null,
+      "status": "pass",
+      "note": "Total wages equal the sum of the file's Base Pay, Overtime Pay and Other Pay columns as the City's portal sums them for the year (its Gross Pay column is not used this year; see the notes).",
+      "sourceId": "payroll-houston-portal-total-2021"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2021,
+      "ours": 21340,
+      "theirs": 21340,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-houston-2021"
+    },
+    {
+      "check": "wage_split",
+      "year": 2022,
+      "ours": 1644660368,
+      "theirs": 1644660368,
+      "ratio": null,
+      "status": "pass",
+      "note": "Regular, overtime and other wages add up to the publisher's total wages, to the dollar.",
+      "sourceId": "payroll-houston-2022"
+    },
+    {
+      "check": "source_total",
+      "year": 2022,
+      "ours": 1644660368,
+      "theirs": 1644660368,
+      "ratio": null,
+      "status": "pass",
+      "note": "Total wages equal the sum of the file's Gross Pay column as the City's portal sums it for the year.",
+      "sourceId": "payroll-houston-portal-total-2022"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2022,
+      "ours": 21306,
+      "theirs": 21306,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-houston-2022"
+    },
+    {
+      "check": "wage_split",
+      "year": 2023,
+      "ours": 1723104440,
+      "theirs": 1723104440,
+      "ratio": null,
+      "status": "pass",
+      "note": "Regular, overtime and other wages add up to the publisher's total wages, to the dollar.",
+      "sourceId": "payroll-houston-2023"
+    },
+    {
+      "check": "source_total",
+      "year": 2023,
+      "ours": 1723104440,
+      "theirs": 1723104440,
+      "ratio": null,
+      "status": "pass",
+      "note": "Total wages equal the sum of the file's Gross Pay column as the City's portal sums it for the year.",
+      "sourceId": "payroll-houston-portal-total-2023"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2023,
+      "ours": 21463,
+      "theirs": 21463,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-houston-2023"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2018,
+      "ours": 21726,
+      "theirs": 21592,
+      "ratio": 1.0062,
+      "status": "explained",
+      "note": "Ratio 1.01 (within the expected 0.95–1.08): 21,726 people on the payroll against Census's 21,592 city government employees in March 2018. Census's city government and the City's payroll cover the same departments, the Houston Airport System included, so the counts come within a few percent of each other. They still differ: the payroll counts the people in an active position on December 31, while Census counts everyone paid for the pay period that includes March 12, temporary and seasonal workers included, nine months earlier.",
+      "sourceId": "workforce-aspep-units-2018"
+    },
+    {
+      "check": "aspep_payroll",
+      "year": 2018,
+      "ours": 1459885296,
+      "theirs": 111577664,
+      "ratio": 13.084,
+      "status": "explained",
+      "note": "The year's wages are 13.08 times Census's one-month March 2018 payroll (within the expected 12–14.5). A year holds about 12 months of pay, and both cover the same departments, but the year's wages come to 13.0 to 13.5 times Census's one-month March payroll. Base pay alone comes to 10.8 to 11.3 times it; the rest is overtime and other pay (assignment, incentive and longevity pay, and payouts to people leaving), 15 to 17 percent of the year's wages, which a single March shows only in part.",
+      "sourceId": "workforce-aspep-units-2018"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2019,
+      "ours": 21451,
+      "theirs": 21296,
+      "ratio": 1.0073,
+      "status": "explained",
+      "note": "Ratio 1.01 (within the expected 0.95–1.08): 21,451 people on the payroll against Census's 21,296 city government employees in March 2019. Census's city government and the City's payroll cover the same departments, the Houston Airport System included, so the counts come within a few percent of each other. They still differ: the payroll counts the people in an active position on December 31, while Census counts everyone paid for the pay period that includes March 12, temporary and seasonal workers included, nine months earlier.",
+      "sourceId": "workforce-aspep-units-2019"
+    },
+    {
+      "check": "aspep_payroll",
+      "year": 2019,
+      "ours": 1499104428,
+      "theirs": 112869307,
+      "ratio": 13.2818,
+      "status": "explained",
+      "note": "The year's wages are 13.28 times Census's one-month March 2019 payroll (within the expected 12–14.5). A year holds about 12 months of pay, and both cover the same departments, but the year's wages come to 13.0 to 13.5 times Census's one-month March payroll. Base pay alone comes to 10.8 to 11.3 times it; the rest is overtime and other pay (assignment, incentive and longevity pay, and payouts to people leaving), 15 to 17 percent of the year's wages, which a single March shows only in part.",
+      "sourceId": "workforce-aspep-units-2019"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2020,
+      "ours": 21637,
+      "theirs": 21079,
+      "ratio": 1.0265,
+      "status": "explained",
+      "note": "Ratio 1.03 (within the expected 0.95–1.08): 21,637 people on the payroll against Census's 21,079 city government employees in March 2020. Census's city government and the City's payroll cover the same departments, the Houston Airport System included, so the counts come within a few percent of each other. They still differ: the payroll counts the people in an active position on December 31, while Census counts everyone paid for the pay period that includes March 12, temporary and seasonal workers included, nine months earlier.",
+      "sourceId": "workforce-aspep-units-2020"
+    },
+    {
+      "check": "aspep_payroll",
+      "year": 2020,
+      "ours": 1563406985,
+      "theirs": 116028351,
+      "ratio": 13.4744,
+      "status": "explained",
+      "note": "The year's wages are 13.47 times Census's one-month March 2020 payroll (within the expected 12–14.5). A year holds about 12 months of pay, and both cover the same departments, but the year's wages come to 13.0 to 13.5 times Census's one-month March payroll. Base pay alone comes to 10.8 to 11.3 times it; the rest is overtime and other pay (assignment, incentive and longevity pay, and payouts to people leaving), 15 to 17 percent of the year's wages, which a single March shows only in part.",
+      "sourceId": "workforce-aspep-units-2020"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2021,
+      "ours": 21340,
+      "theirs": 21583,
+      "ratio": 0.9887,
+      "status": "explained",
+      "note": "Ratio 0.99 (within the expected 0.95–1.08): 21,340 people on the payroll against Census's 21,583 city government employees in March 2021. Census's city government and the City's payroll cover the same departments, the Houston Airport System included, so the counts come within a few percent of each other. They still differ: the payroll counts the people in an active position on December 31, while Census counts everyone paid for the pay period that includes March 12, temporary and seasonal workers included, nine months earlier.",
+      "sourceId": "workforce-aspep-units-2021"
+    },
+    {
+      "check": "aspep_payroll",
+      "year": 2021,
+      "ours": 1594238002,
+      "theirs": 122498287,
+      "ratio": 13.0144,
+      "status": "explained",
+      "note": "The year's wages are 13.01 times Census's one-month March 2021 payroll (within the expected 12–14.5). A year holds about 12 months of pay, and both cover the same departments, but the year's wages come to 13.0 to 13.5 times Census's one-month March payroll. Base pay alone comes to 10.8 to 11.3 times it; the rest is overtime and other pay (assignment, incentive and longevity pay, and payouts to people leaving), 15 to 17 percent of the year's wages, which a single March shows only in part.",
+      "sourceId": "workforce-aspep-units-2021"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2022,
+      "ours": 21306,
+      "theirs": 21293,
+      "ratio": 1.0006,
+      "status": "explained",
+      "note": "Ratio 1.00 (within the expected 0.95–1.08): 21,306 people on the payroll against Census's 21,293 city government employees in March 2022. Census's city government and the City's payroll cover the same departments, the Houston Airport System included, so the counts come within a few percent of each other. They still differ: the payroll counts the people in an active position on December 31, while Census counts everyone paid for the pay period that includes March 12, temporary and seasonal workers included, nine months earlier.",
+      "sourceId": "workforce-aspep-units-2022"
+    },
+    {
+      "check": "aspep_payroll",
+      "year": 2022,
+      "ours": 1644660368,
+      "theirs": 124614354,
+      "ratio": 13.198,
+      "status": "explained",
+      "note": "The year's wages are 13.20 times Census's one-month March 2022 payroll (within the expected 12–14.5). A year holds about 12 months of pay, and both cover the same departments, but the year's wages come to 13.0 to 13.5 times Census's one-month March payroll. Base pay alone comes to 10.8 to 11.3 times it; the rest is overtime and other pay (assignment, incentive and longevity pay, and payouts to people leaving), 15 to 17 percent of the year's wages, which a single March shows only in part.",
+      "sourceId": "workforce-aspep-units-2022"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2023,
+      "ours": 21463,
+      "theirs": 21378,
+      "ratio": 1.004,
+      "status": "explained",
+      "note": "Ratio 1.00 (within the expected 0.95–1.08): 21,463 people on the payroll against Census's 21,378 city government employees in March 2023. Census's city government and the City's payroll cover the same departments, the Houston Airport System included, so the counts come within a few percent of each other. They still differ: the payroll counts the people in an active position on December 31, while Census counts everyone paid for the pay period that includes March 12, temporary and seasonal workers included, nine months earlier.",
+      "sourceId": "workforce-aspep-units-2023"
+    },
+    {
+      "check": "aspep_payroll",
+      "year": 2023,
+      "ours": 1723104440,
+      "theirs": 129877962,
+      "ratio": 13.2671,
+      "status": "explained",
+      "note": "The year's wages are 13.27 times Census's one-month March 2023 payroll (within the expected 12–14.5). A year holds about 12 months of pay, and both cover the same departments, but the year's wages come to 13.0 to 13.5 times Census's one-month March payroll. Base pay alone comes to 10.8 to 11.3 times it; the rest is overtime and other pay (assignment, incentive and longevity pay, and payouts to people leaving), 15 to 17 percent of the year's wages, which a single March shows only in part.",
+      "sourceId": "workforce-aspep-units-2023"
+    }
+  ],
+  "notes": [
+    "2024 and 2025 are not shown: their files hold less than a year's pay. City Council members, whose salary was $62,983 in every year from 2018 to 2025, were paid exactly 26 biweekly pay periods of it in each year from 2018 to 2023, but 24 in the 2024 file and 21 in the 2025 file; across full-time employees with one position all year, the files hold 25.1 to 25.6 pay periods of base salary in 2018 to 2023, 22.8 in 2024 and 20.5 in 2025. The City describes the 2025 file as pay \"from January 2025 to date\".",
+    "The 2024 file also holds most of the City's $650 million settlement with the Houston Professional Fire Fighters' Association, which the City's annual financial report for fiscal 2025 describes as overtime owed to classified fire fighters for July 1, 2017 to June 30, 2024. The file books it as other pay: the Fire Department's other pay is $658 million in 2024, against $25 million in 2023, and the year's gross pay comes to $2,331 million.",
+    "Houston's file has no job titles. Each position carries one of the eight job categories of the federal EEO-4 report that state and local governments file (such as Protective Service Workers, Professionals or Skilled Craft Workers), which the site shows in place of job titles, and a pay grade, which it doesn't.",
+    "The file names no person: it identifies each one by two hashed codes, and the site reads only the first, to tell one person's positions apart within a year. A person holds more than one position in a year after a promotion or a move; their pay is split among those positions, and they are counted once.",
+    "People whose only open position on December 31 is marked Inactive are not counted among employees (265 in 2023); the file doesn't say what Inactive means, and their pay counts among the year's wages.",
+    "In 2018, 2019, 2020 and 2021 the file writes a few pay figures rounded to three digits in scientific notation (such as 1.37E+03): 1 row in 2018, 3 rows in 2019, 2 rows in 2020 and 18 rows in 2021. On those rows gross pay is not the sum of its parts, so for those years total wages are base plus overtime plus other pay, which differs from the sum of the file's Gross Pay column by $4 in 2018, $72 in 2019, $4 in 2020 and $602 in 2021.",
+    "Pay grade 03, the City's lowest, appears to hold seasonal summer jobs: it first appears in 2021; of its 1,245 positions in 2021 to 2023, 1,127 begin in May to August, and half of each year's were paid no more than $2,378 in 2021, $2,470 in 2022 and $2,460 in 2023. The 2023 file leaves 436 people in such positions open at the year's end (against 0 in 2021 and 14 in 2022), so these positions never count as held on December 31; their pay counts among the year's wages.",
+    "Departments are written as the City writes them (\"Housing & Community Devlpmnt.\", \"Admin. & Regulatory Affairs\")."
+  ]
+}
