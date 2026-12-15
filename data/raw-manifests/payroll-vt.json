@@ -1,0 +1,197 @@
+{
+  "worker": "payroll-vt",
+  "entries": [
+    {
+      "url": "https://data.vermont.gov/resource/2is8-zt8g.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%202020%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2020 - 2024, fiscal 2020: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2020.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "148b96ef039e9c9f448a1102e4ac6c39a12cb063ebc6de6c2a9f6c4c12bf0b5a",
+      "bytes": 1840607
+    },
+    {
+      "url": "https://data.vermont.gov/resource/2is8-zt8g.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%202021%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2020 - 2024, fiscal 2021: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2021.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "a1575645daa40c86610b079f9facb98d1eb610c992e0656589e2526f1030c67e",
+      "bytes": 1725296
+    },
+    {
+      "url": "https://data.vermont.gov/resource/2is8-zt8g.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%202022%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2020 - 2024, fiscal 2022: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2022.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "7b6c3a6696a0125dcd84a27290dfac2a6f63df4b7e81388fad72b7244ebed5e1",
+      "bytes": 1915187
+    },
+    {
+      "url": "https://data.vermont.gov/resource/2is8-zt8g.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%202023%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2020 - 2024, fiscal 2023: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2023.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "072417697d031ace1a7037167b2e72993126d2c0d9eb0f7d4ccdccca68539577",
+      "bytes": 1924375
+    },
+    {
+      "url": "https://data.vermont.gov/resource/2is8-zt8g.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%202024%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2020 - 2024, fiscal 2024: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2024.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "c7876e4c36d8e79fdedfce697664375405ad979934072eb398d333a7bb507205",
+      "bytes": 1954965
+    },
+    {
+      "url": "https://data.vermont.gov/resource/2is8-zt8g.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%202020",
+      "label": "Total Compensation and Expenses FY2020 - 2024, fiscal 2020: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2020.json",
+      "retrieved": "2026-12-15",
+      "sha256": "87899b931e48ad9fee01646a4818fb614723c1f65454af52ba7695f476fd87f9",
+      "bytes": 199
+    },
+    {
+      "url": "https://data.vermont.gov/resource/2is8-zt8g.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%202021",
+      "label": "Total Compensation and Expenses FY2020 - 2024, fiscal 2021: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2021.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ee7064192b0e85b5cb72ea68965f59c190328ec0cbac94a0a61d163d11307e91",
+      "bytes": 198
+    },
+    {
+      "url": "https://data.vermont.gov/resource/2is8-zt8g.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%202022",
+      "label": "Total Compensation and Expenses FY2020 - 2024, fiscal 2022: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2022.json",
+      "retrieved": "2026-12-15",
+      "sha256": "0fd17f7c50ee0973a0471d404535811ef5a146a4ce0f8809c61018e2b8643f2e",
+      "bytes": 198
+    },
+    {
+      "url": "https://data.vermont.gov/resource/2is8-zt8g.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%202023",
+      "label": "Total Compensation and Expenses FY2020 - 2024, fiscal 2023: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2023.json",
+      "retrieved": "2026-12-15",
+      "sha256": "7bf447895bab478f17695b5b428bb235b27c3cec3e565b623a04782e97bea8b9",
+      "bytes": 199
+    },
+    {
+      "url": "https://data.vermont.gov/resource/2is8-zt8g.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%202024",
+      "label": "Total Compensation and Expenses FY2020 - 2024, fiscal 2024: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2024.json",
+      "retrieved": "2026-12-15",
+      "sha256": "f23a268b5d501ba24f857063803692f9de5a5f95e993dd9ee6b3fc99c04a39db",
+      "bytes": 198
+    },
+    {
+      "url": "https://data.vermont.gov/resource/69uf-6qeu.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%20%272015%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2015-2019, fiscal 2015: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2015.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "0f80a7b272a6e677705751ccf3011d04ed6c2b3f25dda8fff2f5dd83ff30d15d",
+      "bytes": 1829431
+    },
+    {
+      "url": "https://data.vermont.gov/resource/69uf-6qeu.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%20%272016%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2015-2019, fiscal 2016: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2016.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "8d096992c00b3336923b4404681dcd58884b2dfa0b7fc1febf9244de7c338de4",
+      "bytes": 1881871
+    },
+    {
+      "url": "https://data.vermont.gov/resource/69uf-6qeu.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%20%272017%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2015-2019, fiscal 2017: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2017.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "768ad9055d801788b3cd383859bbd1da76d75b377007ecabf2f10b96ba3e4a05",
+      "bytes": 1916017
+    },
+    {
+      "url": "https://data.vermont.gov/resource/69uf-6qeu.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%20%272018%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2015-2019, fiscal 2018: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2018.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "4b4266fa9b36ac8949200ad693a071e67f8d0349fe4a1666bad9c01b59085a1b",
+      "bytes": 1859600
+    },
+    {
+      "url": "https://data.vermont.gov/resource/69uf-6qeu.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%20%272019%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2015-2019, fiscal 2019: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2019.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "50925e6efb2e9556b70d09179187187bb9366711fd24fae7114988b5b1eb2849",
+      "bytes": 1894658
+    },
+    {
+      "url": "https://data.vermont.gov/resource/69uf-6qeu.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%20%272015%27",
+      "label": "Total Compensation and Expenses FY2015-2019, fiscal 2015: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2015.json",
+      "retrieved": "2026-12-15",
+      "sha256": "089d29a3dfddfab5ae76b37a5c748c40de1639244541d25993d319a37acb7aa6",
+      "bytes": 199
+    },
+    {
+      "url": "https://data.vermont.gov/resource/69uf-6qeu.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%20%272016%27",
+      "label": "Total Compensation and Expenses FY2015-2019, fiscal 2016: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2016.json",
+      "retrieved": "2026-12-15",
+      "sha256": "02dad397a2bb6ccd14500ad217fcb41cce34de9b16bd638139152f1a53306474",
+      "bytes": 199
+    },
+    {
+      "url": "https://data.vermont.gov/resource/69uf-6qeu.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%20%272017%27",
+      "label": "Total Compensation and Expenses FY2015-2019, fiscal 2017: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2017.json",
+      "retrieved": "2026-12-15",
+      "sha256": "629915b51c908b537048266b983f4f11ec1142b66407c012a92b4cd11822dcfb",
+      "bytes": 199
+    },
+    {
+      "url": "https://data.vermont.gov/resource/69uf-6qeu.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%20%272018%27",
+      "label": "Total Compensation and Expenses FY2015-2019, fiscal 2018: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2018.json",
+      "retrieved": "2026-12-15",
+      "sha256": "ae37f495c63ccb4919b0ab08278736ced482986a8465b2092ba3442819f7f3d7",
+      "bytes": 199
+    },
+    {
+      "url": "https://data.vermont.gov/resource/69uf-6qeu.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%20%272019%27",
+      "label": "Total Compensation and Expenses FY2015-2019, fiscal 2019: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2019.json",
+      "retrieved": "2026-12-15",
+      "sha256": "a6e8bedd3ed16371aa1f3582813ff2a0b02eee7facd0ff74cd27364b392c264b",
+      "bytes": 199
+    },
+    {
+      "url": "https://data.vermont.gov/resource/g7qe-dtz3.csv?%24query=SELECT%20case%28multiple%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fy%2C%20name%2C%20multiple%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fy%20%3D%20%272025%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2025 - 2026, fiscal 2025: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2025.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "992408442a54122a6cd55fd41951fe0e8117dff9272d85d4876aa521ff9d1331",
+      "bytes": 1881274
+    },
+    {
+      "url": "https://data.vermont.gov/resource/g7qe-dtz3.csv?%24query=SELECT%20case%28multiple%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fy%2C%20name%2C%20multiple%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fy%20%3D%20%272026%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "Total Compensation and Expenses FY2025 - 2026, fiscal 2026: rows without names (SoQL)",
+      "path": "data/raw/payroll/vt/fy2026.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "a66014133fc44a11f05a6452706dfd9065ed218f76bbdc90ae10af6eed596537",
+      "bytes": 1925827
+    },
+    {
+      "url": "https://data.vermont.gov/resource/g7qe-dtz3.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fy%20%3D%20%272025%27",
+      "label": "Total Compensation and Expenses FY2025 - 2026, fiscal 2025: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2025.json",
+      "retrieved": "2026-12-15",
+      "sha256": "73fb0152dc34ee9a2aa13e4c656e91ae6311939fb57107cdcc5765ec3c462d2c",
+      "bytes": 199
+    },
+    {
+      "url": "https://data.vermont.gov/resource/g7qe-dtz3.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fy%20%3D%20%272026%27",
+      "label": "Total Compensation and Expenses FY2025 - 2026, fiscal 2026: rows, pay sums and the count of names with several records, counted on data.vermont.gov (SoQL)",
+      "path": "data/raw/payroll/vt/totals-fy2026.json",
+      "retrieved": "2026-12-15",
+      "sha256": "1488dd7d82115d5668bb96d4e7ec893194116ea1293ae51e7678865301aca818",
+      "bytes": 199
+    }
+  ]
+}

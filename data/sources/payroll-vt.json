@@ -1,0 +1,252 @@
+[
+  {
+    "id": "payroll-vt-page",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "The portal's page for Total Compensation and Expenses FY2025 - 2026, with the Department of Human Resources' description and column definitions; fiscal 2015 to 2019 and 2020 to 2024 are in two earlier datasets of the same name",
+    "url": "https://data.vermont.gov/d/g7qe-dtz3",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": null,
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2015",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2015-2019 (dataset 69uf-6qeu), fiscal 2015 (July 1, 2014 to June 30, 2015): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/69uf-6qeu.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%20%272015%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2015,
+    "retrieved": "2026-12-15",
+    "sha256": "0f80a7b272a6e677705751ccf3011d04ed6c2b3f25dda8fff2f5dd83ff30d15d",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2016",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2015-2019 (dataset 69uf-6qeu), fiscal 2016 (July 1, 2015 to June 30, 2016): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/69uf-6qeu.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%20%272016%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2016,
+    "retrieved": "2026-12-15",
+    "sha256": "8d096992c00b3336923b4404681dcd58884b2dfa0b7fc1febf9244de7c338de4",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2017",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2015-2019 (dataset 69uf-6qeu), fiscal 2017 (July 1, 2016 to June 30, 2017): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/69uf-6qeu.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%20%272017%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2017,
+    "retrieved": "2026-12-15",
+    "sha256": "768ad9055d801788b3cd383859bbd1da76d75b377007ecabf2f10b96ba3e4a05",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2018",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2015-2019 (dataset 69uf-6qeu), fiscal 2018 (July 1, 2017 to June 30, 2018): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/69uf-6qeu.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%20%272018%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2018,
+    "retrieved": "2026-12-15",
+    "sha256": "4b4266fa9b36ac8949200ad693a071e67f8d0349fe4a1666bad9c01b59085a1b",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2019",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2015-2019 (dataset 69uf-6qeu), fiscal 2019 (July 1, 2018 to June 30, 2019): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/69uf-6qeu.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%20%272019%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2019,
+    "retrieved": "2026-12-15",
+    "sha256": "50925e6efb2e9556b70d09179187187bb9366711fd24fae7114988b5b1eb2849",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2020",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2020 - 2024 (dataset 2is8-zt8g), fiscal 2020 (July 1, 2019 to June 30, 2020): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/2is8-zt8g.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%202020%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2020,
+    "retrieved": "2026-12-15",
+    "sha256": "148b96ef039e9c9f448a1102e4ac6c39a12cb063ebc6de6c2a9f6c4c12bf0b5a",
+    "terms": "No license is marked on this dataset (the State's other compensation datasets on data.vermont.gov carry the Open Data Commons Open Database License (ODbL) 1.0, and our derived database, data/payroll/50.json, is offered under it); attribution \"Department of Human Resources\". data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2021",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2020 - 2024 (dataset 2is8-zt8g), fiscal 2021 (July 1, 2020 to June 30, 2021): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/2is8-zt8g.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%202021%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2021,
+    "retrieved": "2026-12-15",
+    "sha256": "a1575645daa40c86610b079f9facb98d1eb610c992e0656589e2526f1030c67e",
+    "terms": "No license is marked on this dataset (the State's other compensation datasets on data.vermont.gov carry the Open Data Commons Open Database License (ODbL) 1.0, and our derived database, data/payroll/50.json, is offered under it); attribution \"Department of Human Resources\". data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2022",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2020 - 2024 (dataset 2is8-zt8g), fiscal 2022 (July 1, 2021 to June 30, 2022): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/2is8-zt8g.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%202022%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-15",
+    "sha256": "7b6c3a6696a0125dcd84a27290dfac2a6f63df4b7e81388fad72b7244ebed5e1",
+    "terms": "No license is marked on this dataset (the State's other compensation datasets on data.vermont.gov carry the Open Data Commons Open Database License (ODbL) 1.0, and our derived database, data/payroll/50.json, is offered under it); attribution \"Department of Human Resources\". data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2023",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2020 - 2024 (dataset 2is8-zt8g), fiscal 2023 (July 1, 2022 to June 30, 2023): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/2is8-zt8g.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%202023%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": "072417697d031ace1a7037167b2e72993126d2c0d9eb0f7d4ccdccca68539577",
+    "terms": "No license is marked on this dataset (the State's other compensation datasets on data.vermont.gov carry the Open Data Commons Open Database License (ODbL) 1.0, and our derived database, data/payroll/50.json, is offered under it); attribution \"Department of Human Resources\". data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2024",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2020 - 2024 (dataset 2is8-zt8g), fiscal 2024 (July 1, 2023 to June 30, 2024): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/2is8-zt8g.csv?%24query=SELECT%20case%28multiple_record%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fiscal_year%2C%20name%2C%20multiple_record%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fiscal_year%20%3D%202024%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-15",
+    "sha256": "c7876e4c36d8e79fdedfce697664375405ad979934072eb398d333a7bb507205",
+    "terms": "No license is marked on this dataset (the State's other compensation datasets on data.vermont.gov carry the Open Data Commons Open Database License (ODbL) 1.0, and our derived database, data/payroll/50.json, is offered under it); attribution \"Department of Human Resources\". data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2025",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2025 - 2026 (dataset g7qe-dtz3), fiscal 2025 (July 1, 2024 to June 30, 2025): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/g7qe-dtz3.csv?%24query=SELECT%20case%28multiple%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fy%2C%20name%2C%20multiple%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fy%20%3D%20%272025%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "992408442a54122a6cd55fd41951fe0e8117dff9272d85d4876aa521ff9d1331",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-pay-fy2026",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2025 - 2026 (dataset g7qe-dtz3), fiscal 2026 (July 1, 2025 to June 30, 2026): agency, department, job title, job type, pay, overtime pay, other pay and total pay without names, with a person key computed on data.vermont.gov",
+    "url": "https://data.vermont.gov/resource/g7qe-dtz3.csv?%24query=SELECT%20case%28multiple%20IS%20NULL%2C%20%3Aid%2C%20true%2C%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20fy%2C%20name%2C%20multiple%29%29%20AS%20person%2C%20agency%2C%20department%2C%20job_title%20AS%20title%2C%20job_type%2C%20pay%2C%20overtime_pay%20AS%20overtime%2C%20other_pay%20AS%20other%2C%20total_pay%20AS%20total%20WHERE%20fy%20%3D%20%272026%27%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "a66014133fc44a11f05a6452706dfd9065ed218f76bbdc90ae10af6eed596537",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2015",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2015-2019 (dataset 69uf-6qeu), fiscal 2015: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple_record IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple_record IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fiscal_year = '2015')",
+    "url": "https://data.vermont.gov/resource/69uf-6qeu.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%20%272015%27",
+    "coversYear": 2015,
+    "retrieved": "2026-12-15",
+    "sha256": "089d29a3dfddfab5ae76b37a5c748c40de1639244541d25993d319a37acb7aa6",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2016",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2015-2019 (dataset 69uf-6qeu), fiscal 2016: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple_record IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple_record IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fiscal_year = '2016')",
+    "url": "https://data.vermont.gov/resource/69uf-6qeu.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%20%272016%27",
+    "coversYear": 2016,
+    "retrieved": "2026-12-15",
+    "sha256": "02dad397a2bb6ccd14500ad217fcb41cce34de9b16bd638139152f1a53306474",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2017",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2015-2019 (dataset 69uf-6qeu), fiscal 2017: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple_record IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple_record IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fiscal_year = '2017')",
+    "url": "https://data.vermont.gov/resource/69uf-6qeu.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%20%272017%27",
+    "coversYear": 2017,
+    "retrieved": "2026-12-15",
+    "sha256": "629915b51c908b537048266b983f4f11ec1142b66407c012a92b4cd11822dcfb",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2018",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2015-2019 (dataset 69uf-6qeu), fiscal 2018: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple_record IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple_record IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fiscal_year = '2018')",
+    "url": "https://data.vermont.gov/resource/69uf-6qeu.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%20%272018%27",
+    "coversYear": 2018,
+    "retrieved": "2026-12-15",
+    "sha256": "ae37f495c63ccb4919b0ab08278736ced482986a8465b2092ba3442819f7f3d7",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2019",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2015-2019 (dataset 69uf-6qeu), fiscal 2019: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple_record IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple_record IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fiscal_year = '2019')",
+    "url": "https://data.vermont.gov/resource/69uf-6qeu.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%20%272019%27",
+    "coversYear": 2019,
+    "retrieved": "2026-12-15",
+    "sha256": "a6e8bedd3ed16371aa1f3582813ff2a0b02eee7facd0ff74cd27364b392c264b",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2020",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2020 - 2024 (dataset 2is8-zt8g), fiscal 2020: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple_record IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple_record IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fiscal_year = 2020)",
+    "url": "https://data.vermont.gov/resource/2is8-zt8g.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%202020",
+    "coversYear": 2020,
+    "retrieved": "2026-12-15",
+    "sha256": "87899b931e48ad9fee01646a4818fb614723c1f65454af52ba7695f476fd87f9",
+    "terms": "No license is marked on this dataset (the State's other compensation datasets on data.vermont.gov carry the Open Data Commons Open Database License (ODbL) 1.0, and our derived database, data/payroll/50.json, is offered under it); attribution \"Department of Human Resources\". data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2021",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2020 - 2024 (dataset 2is8-zt8g), fiscal 2021: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple_record IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple_record IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fiscal_year = 2021)",
+    "url": "https://data.vermont.gov/resource/2is8-zt8g.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%202021",
+    "coversYear": 2021,
+    "retrieved": "2026-12-15",
+    "sha256": "ee7064192b0e85b5cb72ea68965f59c190328ec0cbac94a0a61d163d11307e91",
+    "terms": "No license is marked on this dataset (the State's other compensation datasets on data.vermont.gov carry the Open Data Commons Open Database License (ODbL) 1.0, and our derived database, data/payroll/50.json, is offered under it); attribution \"Department of Human Resources\". data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2022",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2020 - 2024 (dataset 2is8-zt8g), fiscal 2022: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple_record IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple_record IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fiscal_year = 2022)",
+    "url": "https://data.vermont.gov/resource/2is8-zt8g.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%202022",
+    "coversYear": 2022,
+    "retrieved": "2026-12-15",
+    "sha256": "0fd17f7c50ee0973a0471d404535811ef5a146a4ce0f8809c61018e2b8643f2e",
+    "terms": "No license is marked on this dataset (the State's other compensation datasets on data.vermont.gov carry the Open Data Commons Open Database License (ODbL) 1.0, and our derived database, data/payroll/50.json, is offered under it); attribution \"Department of Human Resources\". data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2023",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2020 - 2024 (dataset 2is8-zt8g), fiscal 2023: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple_record IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple_record IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fiscal_year = 2023)",
+    "url": "https://data.vermont.gov/resource/2is8-zt8g.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%202023",
+    "coversYear": 2023,
+    "retrieved": "2026-12-15",
+    "sha256": "7bf447895bab478f17695b5b428bb235b27c3cec3e565b623a04782e97bea8b9",
+    "terms": "No license is marked on this dataset (the State's other compensation datasets on data.vermont.gov carry the Open Data Commons Open Database License (ODbL) 1.0, and our derived database, data/payroll/50.json, is offered under it); attribution \"Department of Human Resources\". data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2024",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2020 - 2024 (dataset 2is8-zt8g), fiscal 2024: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple_record IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple_record IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fiscal_year = 2024)",
+    "url": "https://data.vermont.gov/resource/2is8-zt8g.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple_record%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple_record%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fiscal_year%20%3D%202024",
+    "coversYear": 2024,
+    "retrieved": "2026-12-15",
+    "sha256": "f23a268b5d501ba24f857063803692f9de5a5f95e993dd9ee6b3fc99c04a39db",
+    "terms": "No license is marked on this dataset (the State's other compensation datasets on data.vermont.gov carry the Open Data Commons Open Database License (ODbL) 1.0, and our derived database, data/payroll/50.json, is offered under it); attribution \"Department of Human Resources\". data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2025",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2025 - 2026 (dataset g7qe-dtz3), fiscal 2025: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fy = '2025')",
+    "url": "https://data.vermont.gov/resource/g7qe-dtz3.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fy%20%3D%20%272025%27",
+    "coversYear": 2025,
+    "retrieved": "2026-12-15",
+    "sha256": "73fb0152dc34ee9a2aa13e4c656e91ae6311939fb57107cdcc5765ec3c462d2c",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "payroll-vt-totals-fy2026",
+    "name": "Vermont Department of Human Resources, Total Compensation and Expenses (data.vermont.gov)",
+    "dataset": "Total Compensation and Expenses FY2025 - 2026 (dataset g7qe-dtz3), fiscal 2026: the portal's own count of records, sums of pay, and counts of unflagged records and of distinct names among flagged records (SoQL: SELECT count(*) AS rows, sum(pay) AS sum_pay, sum(overtime_pay) AS sum_overtime, sum(other_pay) AS sum_other, sum(total_pay) AS sum_total, sum(case(multiple IS NULL, 1, true, 0)) AS single, count(DISTINCT case(multiple IS NULL, NULL, true, name)) AS multinames, sum(case(abs(total_pay - pay - overtime_pay - other_pay) > 0.005, 1, true, 0)) AS unbalanced, sum(case(total_pay <= 0, 1, true, 0)) AS nonpositive WHERE fy = '2026')",
+    "url": "https://data.vermont.gov/resource/g7qe-dtz3.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28pay%29%20AS%20sum_pay%2C%20sum%28overtime_pay%29%20AS%20sum_overtime%2C%20sum%28other_pay%29%20AS%20sum_other%2C%20sum%28total_pay%29%20AS%20sum_total%2C%20sum%28case%28multiple%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20single%2C%20count%28DISTINCT%20case%28multiple%20IS%20NULL%2C%20NULL%2C%20true%2C%20name%29%29%20AS%20multinames%2C%20sum%28case%28abs%28total_pay%20-%20pay%20-%20overtime_pay%20-%20other_pay%29%20%3E%200.005%2C%201%2C%20true%2C%200%29%29%20AS%20unbalanced%2C%20sum%28case%28total_pay%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20nonpositive%20WHERE%20fy%20%3D%20%272026%27",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "1488dd7d82115d5668bb96d4e7ec893194116ea1293ae51e7678865301aca818",
+    "terms": "Open Data Commons Open Database License (ODbL) 1.0, as marked on data.vermont.gov, with the attribution \"Department of Human Resources\": contains information from the State of Vermont's open data portal, made available under the ODbL; our derived database (data/payroll/50.json) is also offered under the ODbL. data.vermont.gov has no portal terms of its own (class A in docs/data-terms.md). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  }
+]
