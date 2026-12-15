@@ -1,0 +1,52 @@
+[
+  {
+    "id": "payroll-il-agencies",
+    "name": "Illinois Department of Innovation and Technology, State Employee Pay",
+    "dataset": "State Employee Pay (dataset iu6r-a89d): rows, gross pay and pay rates by agency, summed on the portal, which the rows read equal agency by agency (SoQL: SELECT agency, count(*) AS n, sum(ytd_gross) AS gross, sum(period_pay_rate) AS rates GROUP BY agency ORDER BY agency LIMIT 1000)",
+    "url": "https://data.illinois.gov/resource/iu6r-a89d.json?%24query=SELECT%20agency%2C%20count%28*%29%20AS%20n%2C%20sum%28ytd_gross%29%20AS%20gross%2C%20sum%28period_pay_rate%29%20AS%20rates%20GROUP%20BY%20agency%20ORDER%20BY%20agency%20LIMIT%201000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "027a1eeab00865f7d93aebe31f541ce3fbd5edcf336c4459257eb777cd196ed1",
+    "terms": "No license is attached to the dataset (State Employee Pay, data.illinois.gov, attribution \"DoIT EAS\"); a public record of the State of Illinois published by the Department of Innovation and Technology. The portal states no terms of its own (class A in docs/data-terms.md). Its footer links the Socrata platform's terms (Tyler Technologies, class B), which were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal: the roster was read through the public SODA API without its names."
+  },
+  {
+    "id": "payroll-il-hires",
+    "name": "Illinois Department of Innovation and Technology, State Employee Pay hired after 1.1.2011",
+    "dataset": "State Employee Pay hired after 1.1.2011 (dataset 2ke2-x724): rows by year, counted on the portal; counts only (SoQL: SELECT year, count(*) AS n GROUP BY year ORDER BY year LIMIT 100)",
+    "url": "https://data.illinois.gov/resource/2ke2-x724.json?%24query=SELECT%20year%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20year%20ORDER%20BY%20year%20LIMIT%20100",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "4446b8b81d7f4633ad7b2e45a1862aca5d45232765787a3e538952e6620fb1cc",
+    "terms": "No license is attached to the dataset (State Employee Pay, data.illinois.gov, attribution \"DoIT EAS\"); a public record of the State of Illinois published by the Department of Innovation and Technology. The portal states no terms of its own (class A in docs/data-terms.md). Its footer links the Socrata platform's terms (Tyler Technologies, class B), which were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal: the roster was read through the public SODA API without its names."
+  },
+  {
+    "id": "payroll-il-repeats",
+    "name": "Illinois Department of Innovation and Technology, State Employee Pay",
+    "dataset": "State Employee Pay (dataset iu6r-a89d): rows that share a name, agency, division and title with another row, counted by agency on the portal; counts only (SoQL: SELECT employee_name, agency, agency_division, position_title, count(*) AS c GROUP BY employee_name, agency, agency_division, position_title HAVING count(*) > 1 |> SELECT agency, count(*) AS groups, sum(c) AS rows GROUP BY agency ORDER BY agency LIMIT 1000)",
+    "url": "https://data.illinois.gov/resource/iu6r-a89d.json?%24query=SELECT%20employee_name%2C%20agency%2C%20agency_division%2C%20position_title%2C%20count%28*%29%20AS%20c%20GROUP%20BY%20employee_name%2C%20agency%2C%20agency_division%2C%20position_title%20HAVING%20count%28*%29%20%3E%201%20%7C%3E%20SELECT%20agency%2C%20count%28*%29%20AS%20groups%2C%20sum%28c%29%20AS%20rows%20GROUP%20BY%20agency%20ORDER%20BY%20agency%20LIMIT%201000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "08d7fa2931670d0a4fddd265e8d9f58f8801b6c97590bbb34f98f9219f8daba7",
+    "terms": "No license is attached to the dataset (State Employee Pay, data.illinois.gov, attribution \"DoIT EAS\"); a public record of the State of Illinois published by the Department of Innovation and Technology. The portal states no terms of its own (class A in docs/data-terms.md). Its footer links the Socrata platform's terms (Tyler Technologies, class B), which were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal: the roster was read through the public SODA API without its names."
+  },
+  {
+    "id": "payroll-il-rows",
+    "name": "Illinois Department of Innovation and Technology, State Employee Pay",
+    "dataset": "State Employee Pay (dataset iu6r-a89d), the roster loaded December 13, 2026: agency, agency division, position title, period pay rate and year-to-date gross for every row, without names (SoQL: SELECT agency, agency_division AS division, position_title AS title, period_pay_rate AS rate, ytd_gross AS gross ORDER BY :id LIMIT 500000)",
+    "url": "https://data.illinois.gov/resource/iu6r-a89d.csv?%24query=SELECT%20agency%2C%20agency_division%20AS%20division%2C%20position_title%20AS%20title%2C%20period_pay_rate%20AS%20rate%2C%20ytd_gross%20AS%20gross%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "5130393e799ae5ca0551bdeabbb8d724568399a07cc7a3be51879c41b37ef819",
+    "terms": "No license is attached to the dataset (State Employee Pay, data.illinois.gov, attribution \"DoIT EAS\"); a public record of the State of Illinois published by the Department of Innovation and Technology. The portal states no terms of its own (class A in docs/data-terms.md). Its footer links the Socrata platform's terms (Tyler Technologies, class B), which were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal: the roster was read through the public SODA API without its names."
+  },
+  {
+    "id": "payroll-il-totals",
+    "name": "Illinois Department of Innovation and Technology, State Employee Pay",
+    "dataset": "State Employee Pay (dataset iu6r-a89d): the portal's own count of rows, sums of gross pay and pay rates, distinct names, agencies, divisions and titles (counts only) and the rows' load time (SoQL: SELECT count(*) AS rows, sum(ytd_gross) AS gross, sum(period_pay_rate) AS rates, count(DISTINCT employee_name) AS names, count(DISTINCT agency) AS agencies, count(DISTINCT agency_division) AS divisions, count(DISTINCT position_title) AS titles, sum(case(position_title IS NULL, 1, true, 0)) AS notitle, sum(case(ytd_gross <= 0, 1, true, 0)) AS unpaid, sum(case(ytd_gross % 100 = 0 AND period_pay_rate % 100 = 0, 1, true, 0)) AS hundreds, min(:created_at) AS created, max(:updated_at) AS updated)",
+    "url": "https://data.illinois.gov/resource/iu6r-a89d.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross%29%20AS%20gross%2C%20sum%28period_pay_rate%29%20AS%20rates%2C%20count%28DISTINCT%20employee_name%29%20AS%20names%2C%20count%28DISTINCT%20agency%29%20AS%20agencies%2C%20count%28DISTINCT%20agency_division%29%20AS%20divisions%2C%20count%28DISTINCT%20position_title%29%20AS%20titles%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20sum%28case%28ytd_gross%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20unpaid%2C%20sum%28case%28ytd_gross%20%25%20100%20%3D%200%20AND%20period_pay_rate%20%25%20100%20%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20hundreds%2C%20min%28%3Acreated_at%29%20AS%20created%2C%20max%28%3Aupdated_at%29%20AS%20updated",
+    "coversYear": 2026,
+    "retrieved": "2026-12-15",
+    "sha256": "242247e110ac8a6db99e6799e6e8fdcd91bc5beb6f30a38434194a80ae78b9cd",
+    "terms": "No license is attached to the dataset (State Employee Pay, data.illinois.gov, attribution \"DoIT EAS\"); a public record of the State of Illinois published by the Department of Innovation and Technology. The portal states no terms of its own (class A in docs/data-terms.md). Its footer links the Socrata platform's terms (Tyler Technologies, class B), which were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal: the roster was read through the public SODA API without its names."
+  }
+]

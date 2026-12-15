@@ -1,0 +1,45 @@
+{
+  "worker": "payroll-il",
+  "entries": [
+    {
+      "url": "https://data.illinois.gov/resource/2ke2-x724.json?%24query=SELECT%20year%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20year%20ORDER%20BY%20year%20LIMIT%20100",
+      "label": "State Employee Pay hired after 1.1.2011 (2ke2-x724): rows by year, counted on data.illinois.gov (SoQL; counts only)",
+      "path": "data/raw/payroll/il/hires-by-year.json",
+      "retrieved": "2026-12-15",
+      "sha256": "4446b8b81d7f4633ad7b2e45a1862aca5d45232765787a3e538952e6620fb1cc",
+      "bytes": 461
+    },
+    {
+      "url": "https://data.illinois.gov/resource/iu6r-a89d.csv?%24query=SELECT%20agency%2C%20agency_division%20AS%20division%2C%20position_title%20AS%20title%2C%20period_pay_rate%20AS%20rate%2C%20ytd_gross%20AS%20gross%20ORDER%20BY%20%3Aid%20LIMIT%20500000",
+      "label": "State Employee Pay (iu6r-a89d): every row without the name (SoQL)",
+      "path": "data/raw/payroll/il/rows.csv",
+      "retrieved": "2026-12-15",
+      "sha256": "5130393e799ae5ca0551bdeabbb8d724568399a07cc7a3be51879c41b37ef819",
+      "bytes": 9878530
+    },
+    {
+      "url": "https://data.illinois.gov/resource/iu6r-a89d.json?%24query=SELECT%20agency%2C%20count%28*%29%20AS%20n%2C%20sum%28ytd_gross%29%20AS%20gross%2C%20sum%28period_pay_rate%29%20AS%20rates%20GROUP%20BY%20agency%20ORDER%20BY%20agency%20LIMIT%201000",
+      "label": "State Employee Pay (iu6r-a89d): rows, gross and rates by agency, summed on data.illinois.gov (SoQL)",
+      "path": "data/raw/payroll/il/agencies.json",
+      "retrieved": "2026-12-15",
+      "sha256": "027a1eeab00865f7d93aebe31f541ce3fbd5edcf336c4459257eb777cd196ed1",
+      "bytes": 6517
+    },
+    {
+      "url": "https://data.illinois.gov/resource/iu6r-a89d.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28ytd_gross%29%20AS%20gross%2C%20sum%28period_pay_rate%29%20AS%20rates%2C%20count%28DISTINCT%20employee_name%29%20AS%20names%2C%20count%28DISTINCT%20agency%29%20AS%20agencies%2C%20count%28DISTINCT%20agency_division%29%20AS%20divisions%2C%20count%28DISTINCT%20position_title%29%20AS%20titles%2C%20sum%28case%28position_title%20IS%20NULL%2C%201%2C%20true%2C%200%29%29%20AS%20notitle%2C%20sum%28case%28ytd_gross%20%3C%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20unpaid%2C%20sum%28case%28ytd_gross%20%25%20100%20%3D%200%20AND%20period_pay_rate%20%25%20100%20%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20hundreds%2C%20min%28%3Acreated_at%29%20AS%20created%2C%20max%28%3Aupdated_at%29%20AS%20updated",
+      "label": "State Employee Pay (iu6r-a89d): rows, gross and rates summed, distinct names counted, and the rows' load time, on data.illinois.gov (SoQL)",
+      "path": "data/raw/payroll/il/totals.json",
+      "retrieved": "2026-12-15",
+      "sha256": "242247e110ac8a6db99e6799e6e8fdcd91bc5beb6f30a38434194a80ae78b9cd",
+      "bytes": 257
+    },
+    {
+      "url": "https://data.illinois.gov/resource/iu6r-a89d.json?%24query=SELECT%20employee_name%2C%20agency%2C%20agency_division%2C%20position_title%2C%20count%28*%29%20AS%20c%20GROUP%20BY%20employee_name%2C%20agency%2C%20agency_division%2C%20position_title%20HAVING%20count%28*%29%20%3E%201%20%7C%3E%20SELECT%20agency%2C%20count%28*%29%20AS%20groups%2C%20sum%28c%29%20AS%20rows%20GROUP%20BY%20agency%20ORDER%20BY%20agency%20LIMIT%201000",
+      "label": "State Employee Pay (iu6r-a89d): rows sharing a name, agency, division and title with another row, counted by agency on data.illinois.gov (SoQL; counts only)",
+      "path": "data/raw/payroll/il/repeats.json",
+      "retrieved": "2026-12-15",
+      "sha256": "08d7fa2931670d0a4fddd265e8d9f58f8801b6c97590bbb34f98f9219f8daba7",
+      "bytes": 296
+    }
+  ]
+}
