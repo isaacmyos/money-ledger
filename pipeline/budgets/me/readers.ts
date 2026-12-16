@@ -11,6 +11,7 @@
 //   Appropriations"): departments with their rows for each fiscal year, then the grand totals.
 // - readGfStatus: OFPR's "General Fund Status - Fund Balance Summary" (one page).
 // - readBillCover and readBillDisposition: the Legislature's printed bill and its bill page.
+import { collapse } from "../lib/normalize.ts";
 
 /** A printed figure: "$1,234", "(1,234)", "($1,234)", "-$1,234", "0", "1,433.000". */
 const FIGURE = /^\(?-?\$?\(?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?\)?$/;
@@ -28,8 +29,6 @@ export interface Cell {
   printed: string;
   value: number;
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 // ---------------------------------------------------------------------------------------------
 // Part A: department summaries

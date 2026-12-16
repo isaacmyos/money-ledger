@@ -15,6 +15,7 @@
 // and its figures must fall in distinct columns, left to right). Each reader stops on anything it
 // does not expect.
 import { figureValue } from "../lib/layout.ts";
+import { collapse } from "../lib/normalize.ts";
 
 /** A figure as the Fiscal Summary prints it: "1,234.5", "(12.3)", "-0.4" or a dash. */
 const FIGURE = /(?<=^|\s)(\(?-?\d{1,3}(?:,\d{3})*\.\d\)?|-{1,2})(?=\s|$)/g;
@@ -38,8 +39,6 @@ function tokensOf(line: string): Token[] {
     };
   });
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** A row's label as printed, without its row number, and the row number if it prints one. */
 function labelOf(line: string, firstFigure: number): { label: string; number: string | null } {

@@ -15,14 +15,13 @@
 //   votes, the Governor's signature, the effective date).
 import type { BudgetLine, BudgetTable, BudgetValue } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
+import { collapse } from "../lib/normalize.ts";
 
 /** pdftotext prints some books' spaces as control characters and their hyphens as "Ǧ" or "‐". */
 export function clean(text: string): string {
   // eslint-disable-next-line no-control-regex -- the books print spaces as control characters
   return text.replace(/[\x00-\x08\x0b\x0e-\x1f]/g, " ").replace(/[Ǧ‐]/g, "-");
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** A printed dollar figure: "$1,234", "1,234", "(1,234)", "($1,234)". */
 export function dollars(figure: string): number {

@@ -16,6 +16,7 @@
 // These readers only read and check what the pages print: every department's objects must add up to
 // the department's figure, every group to its units, and the units to the printed budget total. The
 // place file decides which book, which pages and which stage.
+import { collapse } from "../lib/normalize.ts";
 
 /**
  * A printed amount: "1,234", "(1,234)", "-1,234", "1,234.00", "(1,234.00)" or a dash; cents must be
@@ -62,8 +63,6 @@ function trailingAmount(
   if (DOTTED.test(word) && !dotted.includes(word)) throw new Error(`a figure printed "${word}"`);
   return { label: (m[1] ?? "").trim(), amount: printedAmount(word, dotted) };
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 // ---------------------------------------------------------------- receipts (budgeted revenue)
 

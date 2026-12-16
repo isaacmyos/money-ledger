@@ -10,13 +10,11 @@
 import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import type { TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
-import { normalizeLabel } from "../lib/normalize.ts";
+import { collapse, normalizeLabel } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
 
 /** A printed figure: "$1,234", "($1,234)", "2,898.0", or a dash. Same rule as lib/layout.ts. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—])$/;
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** A line split into its label and the figures at its right end. */
 export function splitRow(line: string): { label: string; figures: string[] } {

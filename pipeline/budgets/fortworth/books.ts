@@ -14,6 +14,7 @@
 // words may come before or after its figure line ("*City Manager's  56  63 ..." / "Office"); that
 // table is read with `known` labels: words are gathered until they spell a known label and its
 // figure line has been read, and anything that does not resolve stops the reading.
+import { collapse } from "../lib/normalize.ts";
 
 /** A printed figure: "1,234", "(1,234)", "-40.0%", "(0.4)", ".30", or a dash for none ("—%" in a percent column). */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—]%?)$/;
@@ -39,8 +40,6 @@ export interface ReadSpec {
   /** Read wrapped labels against this list (the Personnel Summary). */
   known?: readonly string[];
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** Split a line into its label and trailing figures; "$" and a lone "%" are not figures. */
 export function splitLine(text: string): { label: string; figures: string[] } {

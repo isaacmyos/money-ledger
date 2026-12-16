@@ -22,6 +22,7 @@
 import type { BudgetLine, BudgetTable, BudgetValue } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
+import { collapse } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
 
 /** A printed figure: "1,234", "(1,234)", "-1,234", "1,905.74", ".50", or a dash for none. */
@@ -49,8 +50,6 @@ export interface RowSpec {
   /** Lines to pass over. */
   skip?: RegExp;
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 function split(text: string): { label: string; figures: string[] } {
   const words = text.trim().split(/\s+/);

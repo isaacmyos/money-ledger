@@ -17,7 +17,7 @@
 // reader, because the shared checks take whole dollars only.
 import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
-import { tidyName } from "../lib/normalize.ts";
+import { collapse, tidyName } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
 
 export type WorksheetLayout = "munis" | "excel";
@@ -63,8 +63,6 @@ export function wholeDollars(token: string, where: string): number {
   const value = Number((whole ?? "").replace(/,/g, ""));
   return negative ? -value : value;
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 interface Row {
   page: number;

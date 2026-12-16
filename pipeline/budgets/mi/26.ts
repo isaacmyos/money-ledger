@@ -48,7 +48,7 @@ import type {
   BudgetValue,
 } from "../../../schema/budgets.ts";
 import { quotedEvent } from "../lib/build.ts";
-import { normalizeLabel, tidyName } from "../lib/normalize.ts";
+import { collapse, normalizeLabel, tidyName } from "../lib/normalize.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { cell, editionStage, folio, readRows, type SheetRow } from "./fiscal.ts";
 
@@ -355,8 +355,6 @@ function pageCite(
 ): { page: number; pageLabel: string } {
   return { page, pageLabel: folio(ctx.pageText(doc, page)) };
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** Throws unless the page prints `title` (case and spacing ignored). */
 function expectTitle(ctx: PlaceContext, doc: string, page: number, title: string): void {

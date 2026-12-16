@@ -20,6 +20,7 @@
 // every General Fund—State line for the biennium's two years anywhere in the bill belongs to a
 // section it read. Pages are PDF indexes (1-based); each page's footer prints the bill's own folio
 // ("p. 83").
+import { collapse } from "../lib/normalize.ts";
 
 /** One printed line of the bill, its line number removed and its spacing collapsed. */
 export interface BillLine {
@@ -57,8 +58,6 @@ export interface BillReading {
   /** Each page's printed folio ("83" for "p. 83"), or null where the page prints none. */
   folios: (string | null)[];
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** The bill's numbered lines (the margin numbers removed), page by page. */
 export function billLines(pages: string[]): BillLine[] {

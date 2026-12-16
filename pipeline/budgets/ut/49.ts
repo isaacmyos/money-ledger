@@ -35,6 +35,7 @@ import type {
   BudgetTotal,
 } from "../../../schema/budgets.ts";
 import { lineOf, quotedEvent, type TableMeta } from "../lib/build.ts";
+import { collapse } from "../lib/normalize.ts";
 import type { CycleDraft, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { DOCUMENTS } from "./documents.ts";
 import {
@@ -44,8 +45,6 @@ import {
   type ColumnTableSpec,
   type ReadRow,
 } from "./readers.ts";
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 // ---- shared table building ----
 

@@ -3,6 +3,9 @@
 // Normalizing only tidies spelling: case, "&", spacing. Renames that need judgment (an agency that
 // a book prints two ways) go in the place's alias table, never here.
 
+/** Runs of whitespace (spaces, tabs, line breaks) as one space, and no space at either end. */
+export const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
+
 const SMALL_WORDS = new Set(["a", "an", "and", "at", "by", "for", "in", "of", "on", "the", "to"]);
 
 /** Abbreviations that stay in capitals when an all-caps label is title-cased. */

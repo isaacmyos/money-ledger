@@ -50,7 +50,7 @@ import type {
   BudgetValue,
 } from "../../../schema/budgets.ts";
 import { quotedEvent } from "../lib/build.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { collapse, nameKey } from "../lib/normalize.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import {
   agencyFigure,
@@ -677,8 +677,6 @@ const VETOES_2027: Veto[] = [
     quote: "DP 2400 - Line Item Veto",
   },
 ];
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** Each veto package must be printed on its page, or the year blocks. */
 function vetoNote(ctx: PlaceContext, vetoes: Veto[]): string {

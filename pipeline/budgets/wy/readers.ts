@@ -5,8 +5,7 @@
 // bill's history of actions). Each reader works on pdftotext -layout text of one page and stops
 // on anything it does not expect.
 import { figureValue } from "../lib/layout.ts";
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
+import { collapse } from "../lib/normalize.ts";
 
 /** A "$1,234,567" figure, with an optional "*" footnote marker after it. */
 const MONEY = /\$\s?(\d{1,3}(?:,\d{3})+)\*?/g;

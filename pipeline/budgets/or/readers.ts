@@ -5,8 +5,7 @@
 // single printed rows whose figure is not the last on the line. Each reader works on
 // pdftotext -layout text of one page and stops on anything it does not expect.
 import { figureValue } from "../lib/layout.ts";
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
+import { collapse } from "../lib/normalize.ts";
 
 /** A printed figure token: "1,234", "$1,234", "(1,234)", "1,234.5", "50,488.02", or a dash. */
 const FIGURE_TOKEN = /^\$?(\(?\d[\d,]*(\.\d+)?\)?|[-–—])$/;

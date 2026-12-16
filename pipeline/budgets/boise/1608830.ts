@@ -50,7 +50,7 @@ import type {
 } from "../../../schema/budgets.ts";
 import { layoutTable, quotedEvent, type TableMeta } from "../lib/build.ts";
 import { figureValue, type LayoutTableSpec } from "../lib/layout.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { collapse, nameKey } from "../lib/normalize.ts";
 import type { CycleDraft, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { BOOKS, NEWS, bookFor, newsFor, type AdoptedBook } from "./documents.ts";
 
@@ -86,8 +86,6 @@ const BASIS = {
 // ------------------------------------------------------------------------------------------------
 // Edition, page labels and names
 // ------------------------------------------------------------------------------------------------
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /**
  * The book's edition, from its running footer: "FY 2027 Adopted BUdGet" (FY 2023 to FY 2027) or

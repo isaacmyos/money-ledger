@@ -32,6 +32,7 @@
 // workspace with an Akamai "Access Denied" (HTTP 403) even for robots.txt, so they were not used.
 import type { BudgetSnapshot, BudgetStage, BudgetTotal } from "../../../schema/budgets.ts";
 import { quotedEvent, totalOf, type TableMeta } from "../lib/build.ts";
+import { collapse } from "../lib/normalize.ts";
 import type { CycleDraft, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import {
   firstColumnHeader,
@@ -84,8 +85,6 @@ const BASIS = {
 } as const;
 
 const yy = (fiscalYear: number) => String(fiscalYear % 100).padStart(2, "0");
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** The page must print the table's title with the book's edition and year, and its unit. */
 function requireTitle(ctx: PlaceContext, b: BudgetBook, page: number, title: string): void {

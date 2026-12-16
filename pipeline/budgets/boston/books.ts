@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import type { BudgetCite, BudgetEvent, BudgetTable, BudgetValue } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
+import { collapse } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -192,8 +193,6 @@ export function summaryTable(ctx: PlaceContext, spec: SummaryTableSpec): BudgetT
     lines,
   };
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /**
  * An event whose quote is checked against the cited page, as the shared `quotedEvent` does, after

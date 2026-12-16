@@ -12,6 +12,7 @@
 // columns' names ("ACTUAL  ADOPTED  AMENDED  RECOMM."), the middle year spanning ADOPTED and
 // AMENDED. `columnLabels` joins them ("2025-26 ADOPTED"). Anything unexpected throws.
 import { figureValue } from "../lib/layout.ts";
+import { collapse } from "../lib/normalize.ts";
 
 export interface PageText {
   page: number;
@@ -34,8 +35,6 @@ const SHARE = /%$/;
 
 /** A page number printed alone in the footer: "4", "-4-", "- 10 -". */
 const FOLIO = /^-?\s*(\d{1,3})\s*-?$/;
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** The printed page number, from the page's last line; the PDF index where none is printed. */
 export function folio(text: string, page: number): string {

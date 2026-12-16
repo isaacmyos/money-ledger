@@ -51,7 +51,7 @@ import type {
   BudgetTotal,
 } from "../../../schema/budgets.ts";
 import { lineOf, quotedEvent, type TableMeta } from "../lib/build.ts";
-import { tidyName } from "../lib/normalize.ts";
+import { collapse, tidyName } from "../lib/normalize.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { readEbdTable, type EbdRow } from "./ebd.ts";
 import { readLsaSheet, type LsaRow } from "./lsa.ts";
@@ -481,8 +481,6 @@ function documentsOf(y: Year): DocumentSpec[] {
 }
 
 // ---- editions ----
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /**
  * A document's stage, from its own edition: the Executive Budget's cover is the Governor's

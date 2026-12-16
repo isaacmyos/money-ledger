@@ -10,8 +10,7 @@
 //   Status Summary.
 // Every figure is a two-year figure. Each reader stops on anything it does not expect.
 import { figureValue } from "../lib/layout.ts";
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
+import { collapse } from "../lib/normalize.ts";
 
 /** A figure as these books print it: "1,234,567", "$1,234,567", "(1,234)", "0" or a dash. */
 const FIGURE = /\(?\$?\d{1,3}(?:,\d{3})*\)?|(?<=\s\s)[-–](?=\s|$)/g;

@@ -38,6 +38,7 @@
 // (kslegislature.gov), whose robots.txt answers 404 (no rules).
 import type { BudgetEvent, BudgetSnapshot, BudgetTable } from "../../../schema/budgets.ts";
 import { quotedEvent, totalOf } from "../lib/build.ts";
+import { collapse } from "../lib/normalize.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { scheduleFigure, scheduleTable, type SchedulePage, type ScheduleSpec } from "./readers.ts";
 
@@ -759,8 +760,6 @@ function checkOverride(ctx: PlaceContext, s: BudgetSnapshot): void {
       `FY 2027: the Legislature's approved State General Fund budget (${line?.amount}) does not keep the overridden $24,688,536`,
     );
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 // ---------------------------------------------------------------------------------------------
 // Cycles

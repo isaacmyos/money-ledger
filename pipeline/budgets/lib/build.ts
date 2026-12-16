@@ -19,7 +19,7 @@ import {
   type LayoutRow,
   type LayoutTableSpec,
 } from "./layout.ts";
-import { normalizeLabel } from "./normalize.ts";
+import { collapse, normalizeLabel } from "./normalize.ts";
 import type { PlaceContext } from "./place.ts";
 
 export interface TableMeta {
@@ -199,8 +199,6 @@ export function totalOf(table: BudgetTable, basis: string): BudgetTotal {
     value: table.total,
   };
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** The last figure on the one line of a page that matches `row`. */
 export function printedFigure(

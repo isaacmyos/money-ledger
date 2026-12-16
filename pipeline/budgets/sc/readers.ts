@@ -8,6 +8,7 @@
 //
 // Every row the readers do not recognise stops the place; every table is checked against its own
 // printed total by the shared checks.
+import { collapse } from "../lib/normalize.ts";
 
 /** A printed whole-dollar figure: "7,899,647,846", "(824,641,979)". */
 const FIGURE_TOKEN = /\(?\d{1,3}(?:,\d{3})*\)?/g;
@@ -18,8 +19,6 @@ export function amountOf(figure: string): number {
   if (!/^\d+$/.test(digits)) throw new Error(`not a figure: "${figure}"`);
   return negative ? -Number(digits) : Number(digits);
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** One row of a recapitulation or statement, as printed. */
 export interface PrintedRow {

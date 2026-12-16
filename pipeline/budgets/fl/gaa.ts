@@ -19,7 +19,7 @@
 // stage aliases (lib/stage-aliases.ts) read.
 import type { BudgetCite, BudgetLine, BudgetStage, BudgetValue } from "../../../schema/budgets.ts";
 import { figureValue } from "../lib/layout.ts";
-import { normalizeLabel } from "../lib/normalize.ts";
+import { collapse, normalizeLabel } from "../lib/normalize.ts";
 import { aliasStage } from "../lib/stage-aliases.ts";
 
 /** Page text by 1-based PDF page index (pdftotext -layout). */
@@ -27,7 +27,6 @@ export type PageText = (page: number) => string;
 
 const FIGURE = /^\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?$/;
 const RULE = /^\s*_{10,}\s*$/;
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** The edition printed above the first rule of a page: "ENROLLED HB 5001E, ENGROSSED 1 2026 LEGISLATURE". */
 export function editionOf(text: string): string {

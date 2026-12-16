@@ -12,6 +12,7 @@
 // does not have the figures expected, when a printed subtotal does not equal its rows, or when a
 // label does not read as expected: anything unexpected stops the place.
 import { figureValue } from "../lib/layout.ts";
+import { collapse } from "../lib/normalize.ts";
 
 export interface PageText {
   page: number;
@@ -28,8 +29,6 @@ export interface Row {
   figures: string[];
   page: number;
 }
-
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** Split a line into its label and the figures printed at its right end. */
 function splitLine(text: string): { label: string; figures: string[] } {
