@@ -20,6 +20,7 @@ import {
   pagePlan,
 } from "../../site/pages/payroll.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
+import { gunzipSync, gzipSync } from "node:zlib";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -28,8 +29,22 @@ let pages: Map<string, string>;
 // collection (a recorded gap in data/gaps.json).
 let mke: Map<string, string>;
 let facts: Facts;
-/** Each payroll place's Workforce pages, by place id: [path, html]. */
-const workforce = new Map<string, (readonly [string, string])[]>();
+/**
+ * Each payroll place's Workforce pages, by place id, gzipped: held as text they were most of this
+ * file's memory (every payroll place's up to 200 pages). workforceOf gives back [path, html].
+ */
+const workforce = new Map<string, Buffer>();
+const workforceOf = (id: string): (readonly [string, string])[] => {
+  const zipped = workforce.get(id);
+  if (zipped === undefined) throw new Error(`No Workforce pages for ${id}`);
+  const parsed: unknown = JSON.parse(gunzipSync(zipped).toString("utf8"));
+  if (!Array.isArray(parsed)) throw new Error(`Workforce pages for ${id} are not a list`);
+  return parsed.map((e) => {
+    if (!Array.isArray(e) || typeof e[0] !== "string" || typeof e[1] !== "string")
+      throw new Error(`Workforce pages for ${id}: not [path, html]`);
+    return [e[0], e[1]] as const;
+  });
+};
 const file = JSON.parse(
   readFileSync(join(ROOT, "data", "payroll", "27.json"), "utf8"),
 ) as PayrollFile;
@@ -62,10 +77,8 @@ beforeAll(async () => {
     const base = `${f.place.slug}/workforce`;
     const all =
       id === "27" ? [...pages] : renderPlace(data, f).map((x) => [x.path, x.html] as const);
-    workforce.set(
-      id,
-      all.filter(([path]) => path === base || path.startsWith(`${base}/`)),
-    );
+    const own = all.filter(([path]) => path === base || path.startsWith(`${base}/`));
+    workforce.set(id, gzipSync(JSON.stringify(own), { level: 1 }));
   }
 }, 120_000);
 
@@ -167,7 +180,7 @@ describe("size budget", () => {
     expect(payroll.size).toBeGreaterThan(0);
     for (const id of payroll.keys()) {
       const f = data.places.find((x) => x.place.id === id)!;
-      const own = workforce.get(id)!;
+      const own = workforceOf(id);
       const bytes = own.reduce((s, [, html]) => s + Buffer.byteLength(html) + 2048, 0);
       expect(own.length, f.place.name).toBeLessThanOrEqual(PAYROLL_BUDGET.files);
       expect(bytes, f.place.name).toBeLessThanOrEqual(PAYROLL_BUDGET.bytes);
@@ -191,7 +204,7 @@ describe("fields a file doesn't publish", () => {
     const seen = new Set<string>();
     for (const [id, p] of payroll) {
       const f = data.places.find((x) => x.place.id === id)!;
-      const own = workforce.get(id)!;
+      const own = workforceOf(id);
       for (const [path, html] of own) {
         const t = text(html.slice(html.indexOf("<main"), html.indexOf("</main>")));
         // The payroll layer only: the Census comparison, the notes on what the files can't show
@@ -458,7 +471,8 @@ describe("fields a file doesn't publish", () => {
 
 describe("the payroll pages read once, link onward and don't repeat themselves", () => {
   it("never shows the same figure twice at the top of a tab", () => {
-    for (const [id, own] of workforce) {
+    for (const id of workforce.keys()) {
+      const own = workforceOf(id);
       const f = data.places.find((x) => x.place.id === id)!;
       const html = own.find(([path]) => path === `${f.place.slug}/workforce`)![1];
       // The key figures' labels, and the org card's: no label in both.
@@ -481,7 +495,7 @@ describe("the payroll pages read once, link onward and don't repeat themselves",
       /<a href="\/mn\/agencies\/payees\/\?agency=[^"]+#pe-all">Who it paid<\/a>/,
     );
     // A grouping isn't an agency and has no payments of its own.
-    for (const [path, html] of workforce.get("36")!)
+    for (const [path, html] of workforceOf("36"))
       if (path.includes("/agency/")) expect(html, path).not.toContain("Who it paid");
   });
 });
