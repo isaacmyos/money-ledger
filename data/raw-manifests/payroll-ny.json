@@ -1,0 +1,53 @@
+{
+  "worker": "payroll-ny",
+  "entries": [
+    {
+      "url": "https://data.ny.gov/api/views/metadata/v1/r7v3-sp8n",
+      "label": "SUNY Employees By Employment Status (r7v3-sp8n), dataset metadata (description, last update)",
+      "path": "data/raw/payroll/ny/suny-meta.json",
+      "retrieved": "2026-12-16",
+      "sha256": "8455cb6d8cd2e3cf1abcf4ab7dc15319cf50d41af51771c5542aff69de314ac5",
+      "bytes": 2288
+    },
+    {
+      "url": "https://data.ny.gov/api/views/metadata/v1/t3vp-5tka",
+      "label": "Title and Salary Listing (t3vp-5tka), dataset metadata (description, notes, posting frequency, last update)",
+      "path": "data/raw/payroll/ny/meta.json",
+      "retrieved": "2026-12-16",
+      "sha256": "2d574863c8368405f62a6a6087124cdb66c7e0d5b6015ab8ba16ba51001dbc6b",
+      "bytes": 2901
+    },
+    {
+      "url": "https://data.ny.gov/resource/r7v3-sp8n.json?%24query=SELECT%20year%2C%20sector%2C%20sum%28all_employees_total%29%20AS%20total%2C%20sum%28faculty_total%29%20AS%20faculty%2C%20sum%28professional_employees_non_faculty_total%29%20AS%20professional%2C%20sum%28other_employees_total%29%20AS%20other%20GROUP%20BY%20year%2C%20sector%20ORDER%20BY%20year%2C%20sector%20LIMIT%201000",
+      "label": "SUNY Employees By Employment Status (r7v3-sp8n), employees by fall and campus sector, summed on the server (SoQL GROUP BY)",
+      "path": "data/raw/payroll/ny/suny.json",
+      "retrieved": "2026-12-16",
+      "sha256": "9fa1454e9703702cec7d170edc5c1d1273af42c219175b1d33b53f910732eba1",
+      "bytes": 8710
+    },
+    {
+      "url": "https://data.ny.gov/resource/t3vp-5tka.json?%24query=SELECT%20agency_code%2C%20agency_description%2C%20count%28*%29%20AS%20titles%2C%20sum%28filled_positions%29%20AS%20n%20GROUP%20BY%20agency_code%2C%20agency_description%20ORDER%20BY%20agency_code%20LIMIT%201000",
+      "label": "Title and Salary Listing (t3vp-5tka), titles and filled positions by agency, summed on the server (SoQL GROUP BY)",
+      "path": "data/raw/payroll/ny/agencies.json",
+      "retrieved": "2026-12-16",
+      "sha256": "8cccbb2caed5ec0b23854de853ef18549aaa5cbb5fe445a8fbc8bcce3b7347d8",
+      "bytes": 12656
+    },
+    {
+      "url": "https://data.ny.gov/resource/t3vp-5tka.json?%24query=SELECT%20agency_code%2C%20agency_description%2C%20title_name%2C%20level_description%2C%20jurisdictional_classification_description%2C%20sum%28filled_positions%29%20AS%20n%20WHERE%20filled_positions%20%3E%200%20GROUP%20BY%20agency_code%2C%20agency_description%2C%20title_name%2C%20level_description%2C%20jurisdictional_classification_description%20ORDER%20BY%20agency_code%2C%20title_name%20LIMIT%2050000",
+      "label": "Title and Salary Listing (t3vp-5tka), filled positions by agency and title, summed on the server (SoQL GROUP BY)",
+      "path": "data/raw/payroll/ny/groups.json",
+      "retrieved": "2026-12-16",
+      "sha256": "ff09c5012f6378d9f3d57ec039d57cb5045a5fad2e7c4190978dcb437318f56f",
+      "bytes": 785513
+    },
+    {
+      "url": "https://data.ny.gov/resource/t3vp-5tka.json?%24query=SELECT%20count%28*%29%20AS%20titles%2C%20sum%28case%28filled_positions%20%3E%200%2C%201%2C%20true%2C%200%29%29%20AS%20filled_titles%2C%20sum%28filled_positions%29%20AS%20n%2C%20count%28distinct%20title_code%29%20AS%20codes%2C%20count%28distinct%20agency_code%29%20AS%20agencies",
+      "label": "Title and Salary Listing (t3vp-5tka), titles, titles with a filled position, filled positions and agency codes, summed on the server (SoQL)",
+      "path": "data/raw/payroll/ny/totals.json",
+      "retrieved": "2026-12-16",
+      "sha256": "45586dbfd2b2dad0cc7faaccb318191319d5936c6dc8eee9834c9230683723be",
+      "bytes": 88
+    }
+  ]
+}
