@@ -11,13 +11,13 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { dollars } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { BOS_CATEGORY_RULES } from "./categories.ts";
@@ -310,9 +310,7 @@ async function main(): Promise<void> {
   }
 
   await fetchAcfr(options);
-  const acfr = new Map<number, { amount: number; sourceId: string }>();
-  for (const [key, thousands] of Object.entries(BOS_ACFR.totalExpendituresThousands))
-    acfr.set(Number(key), { amount: thousands * 1000, sourceId: ACFR_SOURCE });
+  const acfr = acfrTotals(BOS_ACFR.totalExpendituresThousands, ACFR_SOURCE);
   sources.push(
     sourceFromManifest(options.manifest, acfrRelPath(), {
       id: ACFR_SOURCE,
@@ -330,20 +328,24 @@ async function main(): Promise<void> {
 
   const censusExplanation =
     "Expected gap: Census city-government general expenditure counts City payroll (including the Boston Public Schools), pension contributions, state assessments and most debt service, none of which is paid through the Checkbook Explorer; the checkbook holds what departments pay to vendors, grantees and people: contracts, supplies, health insurance premiums, grants and loans.";
-  const census = censusStateSpending(REPO_ROOT, BOS.placeId, "city_government");
   reconciliation.push(
-    ...ratioChecks("census_ratio", years, census, {
-      low: 0.15,
-      high: 0.45,
-      maxDrift: 0.1,
-      explanation: censusExplanation,
-    }),
-    ...ratioChecks("state_ledger_ratio", years, acfr, {
-      low: 0.15,
-      high: 0.45,
-      maxDrift: 0.1,
-      explanation:
-        "Expected gap: the audited governmental funds' expenditures include City payroll, retirement costs, state and district assessments and debt service, which are not paid through the Checkbook Explorer.",
+    ...cityRatioChecks(BOS.placeId, years, {
+      census: {
+        min: 0.15,
+        max: 0.45,
+        maxDrift: 0.1,
+        explanation: censusExplanation,
+      },
+      acfr: {
+        totals: acfr,
+        band: {
+          min: 0.15,
+          max: 0.45,
+          maxDrift: 0.1,
+          explanation:
+            "Expected gap: the audited governmental funds' expenditures include City payroll, retirement costs, state and district assessments and debt service, which are not paid through the Checkbook Explorer.",
+        },
+      },
     }),
   );
 

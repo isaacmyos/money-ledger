@@ -34,20 +34,14 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { cityRatioChecks } from "../lib/city-ratios.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { dollars } from "../lib/format.ts";
 import { parseCents, readableAgencyName } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  REPO_ROOT,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-} from "../lib/output.ts";
+import { printHeldForReview, runOptions, saveManifest, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { DET_CATEGORY_RULES } from "./categories.ts";
@@ -406,13 +400,13 @@ async function main(): Promise<void> {
     );
   }
 
-  const census = censusStateSpending(REPO_ROOT, DET.placeId, "city_government");
   reconciliation.push(
-    ...ratioChecks("census_ratio", years, census, {
-      low: CENSUS_BAND.min,
-      high: CENSUS_BAND.max,
-      maxDrift: 0.15,
-      explanation: CENSUS_JUSTIFICATION,
+    ...cityRatioChecks(DET.placeId, years, {
+      census: {
+        ...CENSUS_BAND,
+        maxDrift: 0.15,
+        explanation: CENSUS_JUSTIFICATION,
+      },
     }),
   );
 

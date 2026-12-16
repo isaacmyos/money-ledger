@@ -11,12 +11,12 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { cityRatioChecks } from "../lib/city-ratios.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { CHI_CATEGORY_RULES, DV, NOT_LISTED } from "./categories.ts";
@@ -332,24 +332,24 @@ async function main(): Promise<void> {
         ];
 
   reconciliation.push(
-    ...ratioChecks(
-      "census_ratio",
-      years,
-      censusStateSpending(REPO_ROOT, CHI.placeId, "city_government"),
-      {
-        low: 0.5,
-        high: 0.9,
+    ...cityRatioChecks(CHI.placeId, years, {
+      census: {
+        min: 0.5,
+        max: 0.9,
         maxDrift: 0.1,
         explanation:
           "Expected gap: Census general expenditure counts City payroll, which is paid outside the Payments dataset, and leaves out the water and sewer utilities, debt principal, the City's contributions to its own pension funds and payroll deductions forwarded to third parties, which the Payments dataset includes.",
       },
-    ),
-    ...ratioChecks("state_ledger_ratio", years, acfr, {
-      low: 0.65,
-      high: 1.0,
-      maxDrift: 0.1,
-      explanation:
-        "Expected gap: the audited governmental funds' expenditures include City payroll, which is paid outside the Payments dataset; the Payments dataset includes the airports, water and sewer enterprise funds (outside governmental funds) and payroll deductions forwarded to third parties.",
+      acfr: {
+        totals: acfr,
+        band: {
+          min: 0.65,
+          max: 1.0,
+          maxDrift: 0.1,
+          explanation:
+            "Expected gap: the audited governmental funds' expenditures include City payroll, which is paid outside the Payments dataset; the Payments dataset includes the airports, water and sewer enterprise funds (outside governmental funds) and payroll deductions forwarded to third parties.",
+        },
+      },
     }),
   );
 

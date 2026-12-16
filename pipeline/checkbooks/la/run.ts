@@ -13,19 +13,13 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { millions } from "../lib/format.ts";
 import { fiscalPeriodMonth, readableAgencyName } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  REPO_ROOT,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-} from "../lib/output.ts";
+import { printHeldForReview, runOptions, saveManifest, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { LA_CATEGORY_RULES } from "./categories.ts";
@@ -290,9 +284,7 @@ async function main(): Promise<void> {
 
   const acfrPath = await fetchAcfr(options);
   checkAcfr(acfrPath);
-  const acfr = new Map<number, { amount: number; sourceId: string }>();
-  for (const [key, thousands] of Object.entries(LA_ACFR.totalExpendituresThousands))
-    acfr.set(Number(key), { amount: thousands * 1000, sourceId: ACFR_SOURCE });
+  const acfr = acfrTotals(LA_ACFR.totalExpendituresThousands, ACFR_SOURCE);
   sources.push(
     sourceFromManifest(options.manifest, acfrRelPath(), {
       id: ACFR_SOURCE,
@@ -308,21 +300,23 @@ async function main(): Promise<void> {
     }),
   );
 
-  const census = censusStateSpending(REPO_ROOT, LA.placeId, "city_government");
   reconciliation.push(
-    ...ratioChecks("census_ratio", years, census, {
-      low: CENSUS_BAND.min,
-      high: CENSUS_BAND.max,
-      maxDrift: CENSUS_MAX_DRIFT,
-      explanation: CENSUS_JUSTIFICATION,
-      explainedYears: CENSUS_EXPLAINED,
-    }),
-    ...ratioChecks("state_ledger_ratio", years, acfr, {
-      low: ACFR_BAND.min,
-      high: ACFR_BAND.max,
-      maxDrift: ACFR_MAX_DRIFT,
-      explanation: ACFR_JUSTIFICATION,
-      explainedYears: ACFR_EXPLAINED,
+    ...cityRatioChecks(LA.placeId, years, {
+      census: {
+        ...CENSUS_BAND,
+        maxDrift: CENSUS_MAX_DRIFT,
+        explanation: CENSUS_JUSTIFICATION,
+        explainedYears: CENSUS_EXPLAINED,
+      },
+      acfr: {
+        totals: acfr,
+        band: {
+          ...ACFR_BAND,
+          maxDrift: ACFR_MAX_DRIFT,
+          explanation: ACFR_JUSTIFICATION,
+          explainedYears: ACFR_EXPLAINED,
+        },
+      },
     }),
   );
 

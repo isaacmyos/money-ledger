@@ -12,19 +12,13 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { dollars, millions } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  REPO_ROOT,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-} from "../lib/output.ts";
+import { printHeldForReview, runOptions, saveManifest, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { HOU_CATEGORY_RULES } from "./categories.ts";
@@ -378,9 +372,7 @@ async function main(): Promise<void> {
   }
 
   await fetchAcfr(options);
-  const acfr = new Map<number, { amount: number; sourceId: string }>();
-  for (const [key, thousands] of Object.entries(HOU_ACFR.totalExpendituresThousands))
-    acfr.set(Number(key), { amount: thousands * 1000, sourceId: ACFR_SOURCE });
+  const acfr = acfrTotals(HOU_ACFR.totalExpendituresThousands, ACFR_SOURCE);
   sources.push(
     sourceFromManifest(options.manifest, acfrRelPath(), {
       id: ACFR_SOURCE,
@@ -397,22 +389,25 @@ async function main(): Promise<void> {
   );
 
   const censusExplanation = CENSUS_JUSTIFICATION;
-  const census = censusStateSpending(REPO_ROOT, HOU.placeId, "city_government");
   reconciliation.push(
-    ...ratioChecks("census_ratio", years, census, {
-      low: CENSUS_BAND.min,
-      high: CENSUS_BAND.max,
-      maxDrift: 0.2,
-      explanation: censusExplanation,
-    }),
-    ...ratioChecks("state_ledger_ratio", years, acfr, {
-      low: 1.2,
-      high: 1.7,
-      maxDrift: 0.2,
-      explanation:
-        "Expected gap: the checkbook holds the water and sewer system's, the airports' and the convention facilities' payments (enterprise funds, outside the governmental funds), and their revenue-bond principal and interest; the governmental funds' expenditures hold City payroll, which is not in the checkbook.",
-      explainedYears: {
-        2018: "FY2018: the City issued $1,005 million of Pension Obligation Bonds on December 22, 2017, to fund part of the police and municipal pension systems' unfunded liability ($750 million and $250 million, FY2018 CAFR, notes on long-term debt and pensions); the governmental funds' FY2018 expenditures include the contribution (public safety $2,249 million against $1,502 million in FY2019, retiree benefits $167 million against $11 million), and the checkbook does not (its pension contributions stay at their usual $0.5 billion). Otherwise the gap is the usual one: enterprise-fund payments in the checkbook, payroll outside it.",
+    ...cityRatioChecks(HOU.placeId, years, {
+      census: {
+        ...CENSUS_BAND,
+        maxDrift: 0.2,
+        explanation: censusExplanation,
+      },
+      acfr: {
+        totals: acfr,
+        band: {
+          min: 1.2,
+          max: 1.7,
+          maxDrift: 0.2,
+          explanation:
+            "Expected gap: the checkbook holds the water and sewer system's, the airports' and the convention facilities' payments (enterprise funds, outside the governmental funds), and their revenue-bond principal and interest; the governmental funds' expenditures hold City payroll, which is not in the checkbook.",
+          explainedYears: {
+            2018: "FY2018: the City issued $1,005 million of Pension Obligation Bonds on December 22, 2017, to fund part of the police and municipal pension systems' unfunded liability ($750 million and $250 million, FY2018 CAFR, notes on long-term debt and pensions); the governmental funds' FY2018 expenditures include the contribution (public safety $2,249 million against $1,502 million in FY2019, retiree benefits $167 million against $11 million), and the checkbook does not (its pension contributions stay at their usual $0.5 billion). Otherwise the gap is the usual one: enterprise-fund payments in the checkbook, payroll outside it.",
+          },
+        },
       },
     }),
   );

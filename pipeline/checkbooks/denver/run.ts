@@ -29,20 +29,14 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { dollars } from "../lib/format.ts";
 import { parseCents, readableAgencyName } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  REPO_ROOT,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-} from "../lib/output.ts";
+import { printHeldForReview, runOptions, saveManifest, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { DEN_CATEGORY_RULES } from "./categories.ts";
@@ -365,9 +359,7 @@ async function main(): Promise<void> {
   }
 
   await fetchAcfr(options);
-  const acfr = new Map<number, { amount: number; sourceId: string }>();
-  for (const [key, thousands] of Object.entries(DEN_ACFR.totalExpendituresThousands))
-    acfr.set(Number(key), { amount: thousands * 1000, sourceId: ACFR_SOURCE });
+  const acfr = acfrTotals(DEN_ACFR.totalExpendituresThousands, ACFR_SOURCE);
   sources.push(
     sourceFromManifest(options.manifest, acfrRelPath(), {
       id: ACFR_SOURCE,
@@ -384,20 +376,23 @@ async function main(): Promise<void> {
     }),
   );
 
-  const census = censusStateSpending(REPO_ROOT, DEN.placeId, "city_government");
   reconciliation.push(
-    ...ratioChecks("census_ratio", years, census, {
-      low: CENSUS_BAND.min,
-      high: CENSUS_BAND.max,
-      maxDrift: 0.15,
-      explanation: CENSUS_JUSTIFICATION,
-    }),
-    ...ratioChecks("state_ledger_ratio", years, acfr, {
-      low: 0.8,
-      high: 1.2,
-      maxDrift: 0.15,
-      explanation:
-        "Expected gap: the governmental funds' expenditures hold City payroll and bond principal and interest, which are not in the checkbook; the checkbook holds the airport's and the wastewater utility's payments (enterprise funds, outside the governmental funds) and pension and health contributions withheld from pay and passed on. The two roughly offset.",
+    ...cityRatioChecks(DEN.placeId, years, {
+      census: {
+        ...CENSUS_BAND,
+        maxDrift: 0.15,
+        explanation: CENSUS_JUSTIFICATION,
+      },
+      acfr: {
+        totals: acfr,
+        band: {
+          min: 0.8,
+          max: 1.2,
+          maxDrift: 0.15,
+          explanation:
+            "Expected gap: the governmental funds' expenditures hold City payroll and bond principal and interest, which are not in the checkbook; the checkbook holds the airport's and the wastewater utility's payments (enterprise funds, outside the governmental funds) and pension and health contributions withheld from pay and passed on. The two roughly offset.",
+        },
+      },
     }),
   );
 

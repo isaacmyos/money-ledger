@@ -12,18 +12,12 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { millions } from "../lib/format.ts";
-import {
-  printHeldForReview,
-  REPO_ROOT,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-} from "../lib/output.ts";
+import { printHeldForReview, runOptions, saveManifest, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { SF_CATEGORY_RULES } from "./categories.ts";
@@ -244,9 +238,7 @@ async function main(): Promise<void> {
   }
 
   await fetchAcfr(options);
-  const acfr = new Map<number, { amount: number; sourceId: string }>();
-  for (const [key, thousands] of Object.entries(SF_ACFR.totalExpensesThousands))
-    acfr.set(Number(key), { amount: thousands * 1000, sourceId: ACFR_SOURCE });
+  const acfr = acfrTotals(SF_ACFR.totalExpensesThousands, ACFR_SOURCE);
   sources.push(
     sourceFromManifest(options.manifest, acfrRelPath(), {
       id: ACFR_SOURCE,
@@ -262,19 +254,21 @@ async function main(): Promise<void> {
     }),
   );
 
-  const census = censusStateSpending(REPO_ROOT, SF.placeId, "city_government");
   reconciliation.push(
-    ...ratioChecks("census_ratio", years, census, {
-      low: CENSUS_BAND.min,
-      high: CENSUS_BAND.max,
-      maxDrift: 0.15,
-      explanation: CENSUS_JUSTIFICATION,
-    }),
-    ...ratioChecks("state_ledger_ratio", years, acfr, {
-      low: ACFR_BAND.min,
-      high: ACFR_BAND.max,
-      maxDrift: 0.15,
-      explanation: ACFR_JUSTIFICATION,
+    ...cityRatioChecks(SF.placeId, years, {
+      census: {
+        ...CENSUS_BAND,
+        maxDrift: 0.15,
+        explanation: CENSUS_JUSTIFICATION,
+      },
+      acfr: {
+        totals: acfr,
+        band: {
+          ...ACFR_BAND,
+          maxDrift: 0.15,
+          explanation: ACFR_JUSTIFICATION,
+        },
+      },
     }),
   );
 
