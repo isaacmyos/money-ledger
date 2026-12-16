@@ -1,0 +1,29 @@
+# Weekly dependency updates, grouped so each week brings at most a few pull requests.
+# Actions are pinned to commit SHAs with the tag in a comment; Dependabot updates both.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "Dependencies"
+    groups:
+      # Minor and patch updates together; a major update (TypeScript 7, ESLint 11) gets its own PR.
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+    commit-message:
+      prefix: "CI"
+    groups:
+      github-actions:
+        patterns: ["*"]

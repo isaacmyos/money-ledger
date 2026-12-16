@@ -1,0 +1,22 @@
+name: Something on the site is broken
+description: A page, chart, table, search or Ask AI doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://everytaxdollar.vercel.app/compare/
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 140 on Windows, Safari on iPhone, a screen reader

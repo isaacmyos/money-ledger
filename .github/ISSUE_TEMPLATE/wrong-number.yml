@@ -1,0 +1,31 @@
+name: A number looks wrong
+description: A figure on the site doesn't match its source, or a source link is broken.
+labels: ["data"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page, and the tab if there is one.
+      placeholder: https://everytaxdollar.vercel.app/mn/
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What the page shows
+      description: The figure, its label and its year, as printed on the page.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: What the source says
+      description: The official document or dataset you compared it with (a link, and the table or page), and the figure it gives.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Fiscal-year differences, units (thousands or dollars), or what you think explains the gap.
