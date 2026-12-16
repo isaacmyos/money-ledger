@@ -13,6 +13,7 @@ import { TYPE_LETTER as ASK_LETTER, TYPE_WORDS as ASK_WORDS } from "../../site/a
 import { isError, runTool, type Facts, type ToolResult } from "../../site/ask/tools.ts";
 import { allowedFrom, checkNumbers } from "../../site/ask/verify.ts";
 import { loadSiteData } from "../../site/load.ts";
+import { LocalFiles } from "../../site/local-files.ts";
 import type { SiteData } from "../../site/pages/data.ts";
 import {
   LOCAL_PAGES,
@@ -178,6 +179,26 @@ describe("the Local tab", () => {
       const file = JSON.parse(files.get(`mn/local/data/y${y}.json`)!) as { i: number[] };
       expect(file.i.length).toBe(f.units.filter((u) => u.f.some((r) => r[0] === y)).length);
     }
+  });
+});
+
+describe("the local files, read on demand", () => {
+  it("reads a state when asked, keeps only the last two, and lists every state", () => {
+    const dir = join(ROOT, "data", "local");
+    const files = new LocalFiles(
+      new Map(["27", "48", "01"].map((id) => [id, join(dir, `${id}.json`)])),
+    );
+    expect(files.size).toBe(3);
+    expect(files.has("27") && !files.has("06")).toBe(true);
+    const mn = files.get("27")!;
+    expect(mn.name).toBe("Minnesota");
+    expect(files.get("27")).toBe(mn);
+    files.get("48");
+    files.get("01");
+    // Minnesota was let go, so this is a fresh read of the same file.
+    expect(files.get("27")).not.toBe(mn);
+    expect([...files.values()].map((f) => f.state)).toEqual(["MN", "TX", "AL"]);
+    expect(data.extras?.local).toBeInstanceOf(LocalFiles);
   });
 });
 

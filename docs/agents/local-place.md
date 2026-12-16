@@ -90,6 +90,7 @@ Each deploy stores a full copy of `dist/`. Per state, the layer under `/<st>/loc
 - Everything else is a row in the one table, served as `index.json` plus one `y<year>.json` per finance year (13 files), all years kept. The JSON is compact: columns, not objects; unit indices as gaps; each county name once; common words in names shortened (`local-names.ts`).
 - Minnesota: 55 files, 1.4 MB. Texas (5,594 governments): 55 files, 1.8 MB. A state over 2 MB needs a smaller plan from the lead, never a bigger budget.
 - Ask AI's file for a state (`dist/_ask/local/<fips>.json`) is outside this budget: about 0.6 MB for Minnesota, 1 MB for Texas.
+- In memory: the loader checks every state's file against the schema one at a time and lets it go; pages, the table's JSON and Ask AI read a state's file again when they need it, keeping the last two (`site/local-files.ts`). All the files together would hold about 200 MB.
 - `data/local/<fips>.json` (Minnesota: 2.9 MB) is never copied into `dist/`.
 
 ## What the site shows (no code per state)

@@ -32,7 +32,8 @@ import { validateGapsFile, type Gap } from "../schema/gaps.ts";
 import { validateCityPensionFile, validateStatePensionFile } from "../schema/pensions.ts";
 import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.ts";
 import { validatePayrollFile, type PayrollFile } from "../schema/payroll.ts";
-import { validateLocalFile, type LocalFile } from "../schema/local.ts";
+import { validateLocalFile } from "../schema/local.ts";
+import { LocalFiles } from "./local-files.ts";
 import type { ExtraData, PensionFile, PlaceBudgets } from "./pages/extras-data.ts";
 import type { PlaceFile, Source } from "../schema/types.ts";
 import type { SiteData } from "./pages/data.ts";
@@ -296,7 +297,17 @@ async function loadExtras(
   const ledgers = read<PayeeLedgerFile>(join("checkbooks", "payees"), validatePayeeLedger);
   ledgers.catch(() => undefined);
   // A state's local governments (data/local/<fips>.json), for its Local tab: read alongside too.
-  const locals = read<LocalFile>("local", validateLocalFile);
+  // Checked one at a time and then let go (site/local-files.ts reads each again when needed):
+  // together they would hold about 200 MB.
+  const locals = (async () => {
+    const dir = join(DATA, "local");
+    const paths = new Map<string, string>();
+    for (const name of await placeFiles(dir)) {
+      await readChecked(join(dir, name), `data/local/${name}`, validateLocalFile);
+      paths.set(name.replace(/\.json$/, ""), join(dir, name));
+    }
+    return new LocalFiles(paths);
+  })();
   locals.catch(() => undefined);
   const [checkbooks, workforce, payroll, pensions, budgetDirs, licenses] = await Promise.all([
     read<CheckbookFile>("checkbooks", validateCheckbookFile),
@@ -339,7 +350,7 @@ async function loadExtras(
     payees: new Map(payees),
     workforce: new Map(workforce),
     payroll: new Map(payroll),
-    local: new Map(local),
+    local,
     pensions: new Map(pensions),
     budgets: new Map(budgets.filter(([, b]) => b.cycles.length > 0)),
     transparency: new Set(),
