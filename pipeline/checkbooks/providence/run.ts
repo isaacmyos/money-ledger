@@ -177,7 +177,14 @@ function buildYear(d: ProvidenceYearData): Built {
       program: r.dept,
       payeeType: kindOf(r.payee),
     });
-    categories.push({ code, name, ...mapped, cents: r.cents });
+    categories.push({
+      code,
+      name,
+      ...mapped,
+      cents: r.cents,
+      payee: r.payee,
+      agency: r.service === "" ? NO_SERVICE : r.service,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

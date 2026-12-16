@@ -123,7 +123,14 @@ function buildYear(d: MesaYearData): Built {
       program: mesaCleanName(r.payee),
       payeeType: kindOf(r.payee),
     });
-    categories.push({ code: r.code, name: r.codeName, ...mapped, cents: r.cents });
+    categories.push({
+      code: r.code,
+      name: r.codeName,
+      ...mapped,
+      cents: r.cents,
+      payee: mesaCleanName(r.payee),
+      agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

@@ -240,7 +240,14 @@ function buildYear(files: DenYearFiles, sums: DenYearSums): Built {
       program: denCleanName(r.payee),
       payeeType: kindOf(r.payee),
     });
-    categories.push({ code: r.code, name: r.name, ...mapped, cents: r.cents });
+    categories.push({
+      code: r.code,
+      name: r.name,
+      ...mapped,
+      cents: r.cents,
+      payee: denCleanName(r.payee),
+      agency: r.dept,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

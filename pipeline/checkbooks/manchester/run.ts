@@ -196,7 +196,14 @@ export function buildYear(fy: number, list: ManList): Built {
       program: r.vendor,
       payeeType: kindOf(r.vendor),
     });
-    categories.push({ code: r.description, name: r.description, ...mapped, cents: r.cents });
+    categories.push({
+      code: r.description,
+      name: r.description,
+      ...mapped,
+      cents: r.cents,
+      payee: r.vendor,
+      agency: r.department,
+    });
     payeeCents.set(r.vendor, (payeeCents.get(r.vendor) ?? 0) + r.cents);
   }
   const unmapped = categories

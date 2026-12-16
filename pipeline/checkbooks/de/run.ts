@@ -107,6 +107,7 @@ function buildYear(d: DeYearData) {
           payeeType: "",
         }),
         cents: millsToCents(r.mills),
+        agency: r.department,
       })),
     ...d.grants.map((r) => ({
       code: r.category,
@@ -119,6 +120,8 @@ function buildYear(d: DeYearData) {
         payeeType: dePayeeType(r.vendor),
       }),
       cents: millsToCents(r.mills),
+      payee: r.vendor,
+      agency: r.department,
     })),
   ];
   const unmapped = categories

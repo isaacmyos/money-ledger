@@ -9,6 +9,8 @@ import type { Source } from "../../../schema/types.ts";
 import { validateSources } from "../../../schema/validate.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { readManifest, sortedManifest, type Manifest } from "../../lib/manifest.ts";
+import { validateCheckbookGrants } from "../../../schema/checkbook-grants.ts";
+import { buildGrantRowsFile, grantRowsText, takeGrantRows } from "./grant-rows.ts";
 import { buildLedgerFile, ledgerText, takeLedgerYears } from "./ledger.ts";
 import type { CacheOptions } from "./stream-download.ts";
 
@@ -83,8 +85,9 @@ export async function writeOutputs(
   await writeJsonIfChanged(join(REPO_ROOT, "data", "checkbooks", `${valid.placeId}.json`), valid);
   // The payee ledger beside it: every organization, from the years this run assembled.
   const ledger = buildLedgerFile(valid, takeLedgerYears(), ledgerOptions);
-  if (ledger !== null) {
-    const checked = validatePayeeLedger(ledger, `payee ledger ${st}`);
+  const checkedLedger = ledger === null ? null : validatePayeeLedger(ledger, `payee ledger ${st}`);
+  if (checkedLedger !== null) {
+    const checked = checkedLedger;
     const dir = join(REPO_ROOT, "data", "checkbooks", "payees");
     const path = join(dir, `${valid.placeId}.json`);
     const text = ledgerText(checked);
@@ -94,6 +97,19 @@ export async function writeOutputs(
     }
     console.log(
       `Payee ledger: ${checked.payees.length.toLocaleString("en-US")} payees, threshold $${checked.threshold.dollars.toLocaleString("en-US")}, ${checked.agencies.length} agencies × ${checked.agencyYears.length} years, ${(text.length / 1e6).toFixed(2)} MB`,
+    );
+  }
+  // Grant payments by code, agency and payee, named by the ledger just written.
+  const grants = buildGrantRowsFile(valid, checkedLedger, takeGrantRows());
+  if (grants !== null) {
+    const text = grantRowsText(validateCheckbookGrants(grants, `checkbook grants ${st}`));
+    const path = join(REPO_ROOT, "data", "checkbooks", "grants", `${valid.placeId}.json`);
+    if (!existsSync(path) || readFileSync(path, "utf8") !== text) {
+      mkdirSync(join(REPO_ROOT, "data", "checkbooks", "grants"), { recursive: true });
+      writeFileSync(path, text);
+    }
+    console.log(
+      `Grant rows: ${grants.years.length} years, ${grants.payees.length.toLocaleString("en-US")} named payees, ${(text.length / 1e6).toFixed(2)} MB`,
     );
   }
   await writeJsonIfChanged(join(REPO_ROOT, "data", "sources", `checkbooks-${st}.json`), sorted);

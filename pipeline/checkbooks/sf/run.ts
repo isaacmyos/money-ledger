@@ -112,7 +112,13 @@ function buildYear(d: SfYearData): Built {
       program: r.charNo,
       payeeType: payeeTypeOf(r.nonprofit) ? "organization" : "",
     });
-    categories.push({ code: r.objNo, name, ...mapped, cents: unitsToCents(r.units) });
+    categories.push({
+      code: r.objNo,
+      name,
+      ...mapped,
+      cents: unitsToCents(r.units),
+      agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
+    });
   }
   for (const r of d.grants) {
     const name = `City Grant Program: ${r.objName}`;
@@ -123,7 +129,14 @@ function buildYear(d: SfYearData): Built {
       program: r.payee,
       payeeType: kindOf(r.payee, r.nonprofit),
     });
-    categories.push({ code: r.objNo, name, ...mapped, cents: unitsToCents(r.units) });
+    categories.push({
+      code: r.objNo,
+      name,
+      ...mapped,
+      cents: unitsToCents(r.units),
+      payee: r.payee,
+      agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

@@ -174,7 +174,14 @@ function buildYear(y: PhxYearSums): Built {
       program: phxCleanName(r.payee),
       payeeType: kindOf(r.payee),
     });
-    categories.push({ code: r.item, name: r.item, ...m, cents: r.cents });
+    categories.push({
+      code: r.item,
+      name: r.item,
+      ...m,
+      cents: r.cents,
+      payee: phxCleanName(r.payee),
+      agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
+    });
   }
   if (mapped) {
     const unmapped = categories

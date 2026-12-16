@@ -13,6 +13,7 @@ import { apportion, centsToDollars } from "./apportion.ts";
 import { fiscalYearLabel, nameKey, slug } from "./normalize.ts";
 import type { PayeeTotals } from "./privacy.ts";
 import { collectLedgerYear, type LedgerYear } from "./ledger.ts";
+import { collectGrantRows } from "./grant-rows.ts";
 
 export interface AgencyInput {
   /** The state's own agency label. */
@@ -27,6 +28,10 @@ export interface CategoryInput {
   category: CheckbookCategory;
   rule: string;
   cents: number;
+  /** The row's payee and agency label, from a run that maps categories row by row: the rows
+   *  mapped to grants to organizations then feed data/checkbooks/grants/ (grant-rows.ts). */
+  payee?: string;
+  agency?: string;
 }
 
 export interface YearInput {
@@ -239,6 +244,26 @@ function ledgerYear(input: YearInput, year: CheckbookYear): LedgerYear | null {
   };
 }
 
+/** The year's grant rows by payee, when the run gave payees with its categories. */
+function collectGrants(input: YearInput): void {
+  if (!Array.isArray(input.categories)) return;
+  const all = input.categories as readonly CategoryInput[];
+  if (!all.some((c) => c.payee !== undefined)) return;
+  // A row without a payee (an account the source sums without payees) is counted as not named.
+  const grants = all.filter((c) => c.category === "grants_to_organizations");
+  collectGrantRows(
+    input.fiscalYear,
+    grants.map((c) => ({
+      code: c.code,
+      name: c.name,
+      rule: c.rule,
+      agency: input.agencyName(c.agency ?? "") || "Agency not recorded",
+      payee: c.payee ?? "",
+      cents: c.cents,
+    })),
+  );
+}
+
 export function assembleYear(input: YearInput): {
   year: CheckbookYear;
   redaction: CheckbookRedactionYear;
@@ -276,5 +301,6 @@ export function assembleYear(input: YearInput): {
   };
   const ledger = ledgerYear(input, year);
   if (ledger !== null) collectLedgerYear(ledger);
+  collectGrants(input);
   return { year, redaction };
 }

@@ -158,7 +158,14 @@ function buildYear(d: AustinYearData): Built {
       program: austinCleanName(r.payee),
       payeeType: kindOf(r.payee),
     });
-    categories.push({ code: r.code, name: r.codeName, ...mapped, cents: r.cents });
+    categories.push({
+      code: r.code,
+      name: r.codeName,
+      ...mapped,
+      cents: r.cents,
+      payee: austinCleanName(r.payee),
+      agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

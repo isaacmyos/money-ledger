@@ -159,7 +159,14 @@ function buildYear(
       program: chiCleanName(r.payee),
       payeeType: payeeKind(r.payee),
     });
-    categories.push({ code, name: codeName(code), ...mapped, cents: r.cents });
+    categories.push({
+      code,
+      name: codeName(code),
+      ...mapped,
+      cents: r.cents,
+      payee: chiCleanName(r.payee),
+      agency: dept.label,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

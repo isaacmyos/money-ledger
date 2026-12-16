@@ -325,7 +325,14 @@ export function buildYear(y: FtwYearSums): Built {
       program: r.payee,
       payeeType: kindOf(r.payee),
     });
-    categories.push({ code: r.code, name: r.name, ...mapped, cents: r.cents });
+    categories.push({
+      code: r.code,
+      name: r.name,
+      ...mapped,
+      cents: r.cents,
+      payee: r.payee,
+      agency: r.fund,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

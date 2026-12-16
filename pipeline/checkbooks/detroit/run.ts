@@ -274,7 +274,14 @@ function buildYear(fy: number, files: DetFiles, sums: DetYearSums): Built {
       program: detCleanName(r.payee),
       payeeType: kindOf(r.payee),
     });
-    categories.push({ code: r.code || "(no group)", name: r.name, ...mapped, cents: r.cents });
+    categories.push({
+      code: r.code || "(no group)",
+      name: r.name,
+      ...mapped,
+      cents: r.cents,
+      payee: detCleanName(r.payee),
+      agency: r.agency,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

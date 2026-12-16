@@ -171,6 +171,8 @@ function buildYear(y: YearFiles, codeNames: ReadonlyMap<string, string>): Built 
       name: `${agencyName(label)}, transaction code ${g.transactionCode}`,
       ...mapped,
       cents: g.cents,
+      payee: g.supplier,
+      agency: label,
     });
     payees.set(g.supplier, (payees.get(g.supplier) ?? 0) + g.cents);
     pairs.push({ name: g.supplier, cents: g.cents, agency: label });

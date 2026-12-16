@@ -297,7 +297,14 @@ function buildYear(fy: number, slices: SliceData[]): Built {
           program: kcCleanName(p.vendor),
           payeeType: kindOf(p.vendor),
         });
-        categories.push({ code: l.account, name: l.accountName, ...mapped, cents });
+        categories.push({
+          code: l.account,
+          name: l.accountName,
+          ...mapped,
+          cents,
+          payee: kcCleanName(p.vendor),
+          agency: l.deptName === "" ? NO_COST_CENTER : l.deptName,
+        });
       });
     }
   }

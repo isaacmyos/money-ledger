@@ -263,7 +263,14 @@ function buildYear(files: HouYearFiles, sums: HouYearSums): Built {
       program: houCleanName(r.payee),
       payeeType: kindOf(r.payee),
     });
-    categories.push({ code: r.code, name: r.name, ...mapped, cents: r.cents });
+    categories.push({
+      code: r.code,
+      name: r.name,
+      ...mapped,
+      cents: r.cents,
+      payee: r.payee,
+      agency: r.dept,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

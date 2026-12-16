@@ -143,7 +143,14 @@ export function buildYear(d: LaYearData): Built {
       program: r.account,
       payeeType: kindOf(r.payee),
     });
-    categories.push({ code, name, ...mapped, cents: r.cents });
+    categories.push({
+      code,
+      name,
+      ...mapped,
+      cents: r.cents,
+      payee: r.payee,
+      agency: r.dept,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

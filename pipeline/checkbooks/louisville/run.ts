@@ -319,7 +319,14 @@ export function buildYear(files: LouYearFiles, sums: LouYearSums): Built {
       program: `${r.budgetType}\t${louCleanName(r.payee)}`,
       payeeType: kindOf(r.payee),
     });
-    categories.push({ code: r.code, name: r.name, ...mapped, cents: r.cents });
+    categories.push({
+      code: r.code,
+      name: r.name,
+      ...mapped,
+      cents: r.cents,
+      payee: louCleanName(r.payee),
+      agency: r.agency,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

@@ -307,7 +307,14 @@ export function buildYear(y: BalYearSums, total: TableTotal): Built {
       program: `${r.code}\t${r.fund}\t${balCleanName(r.payee)}`,
       payeeType: kindOf(r.payee),
     });
-    categories.push({ code: r.code, name: r.name, ...mapped, cents: r.cents });
+    categories.push({
+      code: r.code,
+      name: r.name,
+      ...mapped,
+      cents: r.cents,
+      payee: balCleanName(r.payee),
+      agency: r.agency || NO_AGENCY,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

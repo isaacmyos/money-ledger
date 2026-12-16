@@ -165,7 +165,14 @@ function buildYear(d: DallasYearData): Built {
       program: r.group,
       payeeType: kindOf(r.payee, r.payeeCode),
     });
-    categories.push({ code, name: codeName, ...mapped, cents: r.cents });
+    categories.push({
+      code,
+      name: codeName,
+      ...mapped,
+      cents: r.cents,
+      payee: r.payee,
+      agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
+    });
   }
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)

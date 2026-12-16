@@ -100,7 +100,13 @@ function buildYear(d: VtYearData): {
           program: r.fundName,
           payeeType: "",
         });
-        return { code: r.account, name: r.accountName, ...mapped, cents: r.cents };
+        return {
+          code: r.account,
+          name: r.accountName,
+          ...mapped,
+          cents: r.cents,
+          agency: r.unitName,
+        };
       }),
     ...d.grants.map((r) => {
       const mapped = mapCategory(VT_CATEGORY_RULES, {
@@ -110,7 +116,14 @@ function buildYear(d: VtYearData): {
         program: r.fundName,
         payeeType: vtPayeeType(r.payee),
       });
-      return { code: r.account, name: r.accountName, ...mapped, cents: r.cents };
+      return {
+        code: r.account,
+        name: r.accountName,
+        ...mapped,
+        cents: r.cents,
+        payee: r.payee,
+        agency: r.unitName,
+      };
     }),
   ];
   const unmapped = categories
