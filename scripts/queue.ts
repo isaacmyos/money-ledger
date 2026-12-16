@@ -1,8 +1,15 @@
 // Regenerate docs/agents/queue.md from data/inventory/*.json and the data present.
 //
 //   npx tsx scripts/queue.ts
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { readJson } from "../pipeline/lib/read-json.ts";
+import {
+  inventoryFileSchema,
+  inventoryPlaceId,
+  type InventoryFile,
+  type InventoryItem,
+} from "../schema/inventory.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 
@@ -18,41 +25,20 @@ reason (robots.txt, terms, a bot block, no usable route, a declined build, or he
 
 `;
 
-/** One inventory item, as the inventory agents wrote it (values are loosely typed). */
-interface Item {
-  machine_readable?: unknown;
-  exists?: unknown;
-  blocked?: unknown;
-  reachable_from_workspace?: unknown;
-}
-
-interface Inventory {
-  placeId?: string;
-  name?: string;
-  items?: Record<string, Item | undefined>;
-}
-
-/** Whether an inventory value counts as set: true, a non-empty string, a non-zero number. */
-const isSet = (v: unknown): boolean =>
-  v !== undefined && v !== null && v !== false && v !== "" && v !== 0;
-
-function status(items: Record<string, Item | undefined>, key: string): string {
-  const x = items[key] ?? {};
-  const s = isSet(x.machine_readable)
-    ? "MR"
-    : x.exists === true || x.exists === "yes"
-      ? "pdf/web"
-      : "—";
+function status(x: InventoryItem): string {
+  // "partial" and "unknown" count as machine-readable here, as they always have in this table.
+  const mr = x.machine_readable;
+  const s = mr !== null && mr !== false ? "MR" : x.exists === "yes" ? "pdf/web" : "—";
   const reach = x.reachable_from_workspace;
-  const blocked = isSet(x.blocked) || !(reach === true || reach === undefined || reach === null);
+  const blocked = x.blocked === true || !(reach === true || reach === null);
   return s + (blocked ? " (blocked)" : "");
 }
 
-const inventory = new Map<string, Inventory>();
+const inventory = new Map<string, InventoryFile>();
 const dir = join(ROOT, "data", "inventory");
 for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
-  const d = JSON.parse(readFileSync(join(dir, file), "utf8")) as Inventory;
-  inventory.set(String(d.placeId || file.slice(0, -5)).padStart(2, "0"), d);
+  const d = readJson(join(dir, file), inventoryFileSchema);
+  inventory.set(inventoryPlaceId(d), d);
 }
 
 // States (two-digit FIPS) first, then cities, each in code order.
@@ -62,13 +48,13 @@ const ids = [...inventory.keys()].sort((a, b) =>
 let budgets = 0;
 let checkbooks = 0;
 const rows = ids.map((id) => {
-  const d = inventory.get(id) as Inventory;
-  const items = d.items ?? {};
+  const d = inventory.get(id) as InventoryFile;
+  const items = d.items;
   const budget = existsSync(join(ROOT, "data", "budgets", id)) ? "done" : "todo";
   const checkbook = existsSync(join(ROOT, "data", "checkbooks", `${id}.json`)) ? "done" : "todo";
   if (budget === "done") budgets++;
   if (checkbook === "done") checkbooks++;
-  return `| ${id} | ${d.name} | ${budget} | ${status(items, "budget_enacted")} | ${checkbook} | ${status(items, "checkbook")} |`;
+  return `| ${id} | ${d.name} | ${budget} | ${status(items.budget_enacted)} | ${checkbook} | ${status(items.checkbook)} |`;
 });
 
 const table =

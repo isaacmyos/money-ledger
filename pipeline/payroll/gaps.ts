@@ -15,18 +15,12 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import prettier from "prettier";
 import { validateGapsFile, type Gap, type GapReason } from "../../schema/gaps.ts";
+import { inventoryFileSchema } from "../../schema/inventory.ts";
+import { readJson } from "../lib/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const INVENTORY = join(ROOT, "data", "inventory");
 const GAPS = join(ROOT, "data", "gaps.json");
-
-interface PayrollItem {
-  exists?: string;
-  url?: string;
-  blocked?: boolean;
-  blockedReason?: string;
-  checked?: string;
-}
 
 type Hand = [reason: GapReason, text: string, links: [label: string, url: string][]];
 
@@ -437,13 +431,10 @@ export function payrollGaps(): Gap[] {
     .filter((n) => /^\d+\.json$/.test(n))
     .sort()) {
     const id = name.replace(/\.json$/, "");
-    const inv = JSON.parse(readFileSync(join(INVENTORY, name), "utf8")) as {
-      items: Record<string, PayrollItem | undefined>;
-    };
-    const item = inv.items["payroll"];
-    if (item?.blocked !== true) continue;
+    const item = readJson(join(INVENTORY, name), inventoryFileSchema).items.payroll;
+    if (item.blocked !== true) continue;
     if (existsSync(join(ROOT, "data", "payroll", `${id}.json`))) continue;
-    const checked = item.checked ?? "";
+    const checked = item.checked;
     const t = TEMPLATE[id];
     const hand = READER[id];
     if (t !== undefined && NOTHING_FOUND.test(item.blockedReason ?? "")) {
@@ -453,7 +444,7 @@ export function payrollGaps(): Gap[] {
         dataset: "payroll",
         reason: "not_published",
         text: templateText(t.name),
-        links: item.url === undefined ? [] : [{ label: t.label, url: item.url }],
+        links: item.url === null ? [] : [{ label: t.label, url: item.url }],
         checked,
       });
     } else if (hand !== undefined) {
@@ -506,29 +497,26 @@ export function payrollDrift(): string[] {
     .filter((n) => /^\d+\.json$/.test(n))
     .map((n) => n.replace(/\.json$/, ""));
   for (const id of ids) {
-    const inv = JSON.parse(readFileSync(join(INVENTORY, `${id}.json`), "utf8")) as {
-      items: Record<string, (PayrollItem & { verdict?: string }) | undefined>;
-    };
-    const item = inv.items["payroll"];
+    // The schema requires a payroll item, with its verdict and blocked flag.
+    const item = readJson(join(INVENTORY, `${id}.json`), inventoryFileSchema).items.payroll;
     const built = existsSync(join(ROOT, "data", "payroll", `${id}.json`));
     const gap = gaps.has(id);
     const verdict = triage.get(id);
-    if (item === undefined) problems.push(`${id}: no payroll item in data/inventory`);
     if (verdict === undefined) problems.push(`${id}: no row in docs/agents/payroll-triage.md`);
     if (built && gap) problems.push(`${id}: both a payroll file and a payroll gap`);
     if (!built && !gap) problems.push(`${id}: neither a payroll file nor a payroll gap`);
     if (built) {
-      if (item?.verdict !== "buildable" || item.blocked === true)
+      if (item.verdict !== "buildable" || item.blocked === true)
         problems.push(
-          `${id}: built, but the inventory reads ${item?.verdict}${item?.blocked === true ? ", blocked" : ""}`,
+          `${id}: built, but the inventory reads ${item.verdict}${item.blocked === true ? ", blocked" : ""}`,
         );
       if (verdict !== undefined && !/^yes\b/.test(verdict))
         problems.push(`${id}: built, but its triage row reads "${verdict}"`);
     }
     if (gap) {
-      if (item?.verdict !== "blocked" || item.blocked !== true)
+      if (item.verdict !== "blocked" || item.blocked !== true)
         problems.push(
-          `${id}: a gap, but the inventory reads ${item?.verdict}${item?.blocked === true ? ", blocked" : ""}`,
+          `${id}: a gap, but the inventory reads ${item.verdict}${item.blocked === true ? ", blocked" : ""}`,
         );
       if (verdict !== undefined && verdict !== "no")
         problems.push(`${id}: a gap, but its triage row reads "${verdict}"`);
