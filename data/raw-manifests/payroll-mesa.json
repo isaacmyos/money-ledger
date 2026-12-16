@@ -1,0 +1,61 @@
+{
+  "worker": "payroll-mesa",
+  "entries": [
+    {
+      "url": "https://data.mesaaz.gov/api/views/metadata/v1/6b4j-9t77",
+      "label": "Employee Turnover, dataset metadata (description, refresh frequency, last update)",
+      "path": "data/raw/payroll/mesa/turnover-meta.json",
+      "retrieved": "2026-12-16",
+      "sha256": "db8d9f72cd38286ae1c23e31534f4c14b403647331336090276729e19fa20048",
+      "bytes": 2128
+    },
+    {
+      "url": "https://data.mesaaz.gov/api/views/metadata/v1/tvk9-xjpp",
+      "label": "Employee Demographics: Job Title (Public), view metadata (description, license, last update)",
+      "path": "data/raw/payroll/mesa/meta.json",
+      "retrieved": "2026-12-16",
+      "sha256": "293e91c1ac411eb23059d88209312c10a11e9aa3f597c13a3b9072415d5f423b",
+      "bytes": 2164
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/49db-jtmk.json?%24query=SELECT%20count_control_id",
+      "label": "Current Employee Count, the City's own count of current employees (one number)",
+      "path": "data/raw/payroll/mesa/count.json",
+      "retrieved": "2026-12-16",
+      "sha256": "a79c210e74f51117e88547eaa0132b0b16509c373e314d1e13a598011f391223",
+      "bytes": 30
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/6b4j-9t77.json?%24query=SELECT%20month_end_date%2C%20city_employees%2C%20police_employees%2C%20fire_employees%20ORDER%20BY%20month_end_date%20LIMIT%201000",
+      "label": "Employee Turnover, monthly counts of City, police and fire employees",
+      "path": "data/raw/payroll/mesa/turnover.json",
+      "retrieved": "2026-12-16",
+      "sha256": "7b66307cbf50da061858920ea8f0be30acf5ed9a30772c0e96a6ef6345acaf55",
+      "bytes": 13448
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/tvk9-xjpp.json?%24query=SELECT%20count%28*%29%20AS%20n%2C%20count%28department%29%20AS%20with_department%2C%20count%28job_title%29%20AS%20with_title%2C%20count%28distinct%20department%29%20AS%20departments%2C%20count%28distinct%20job_title%29%20AS%20titles%2C%20count%28distinct%20municipality%29%20AS%20municipalities%2C%20max%28municipality%29%20AS%20place",
+      "label": "Employee Demographics: Job Title (Public), rows, filled cells, departments, job titles and municipalities, counted on the server",
+      "path": "data/raw/payroll/mesa/totals.json",
+      "retrieved": "2026-12-16",
+      "sha256": "ce89fcc85eea6467cf58efe4d4e6a99a7e3745651a425b2840cb550c473f6d95",
+      "bytes": 138
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/tvk9-xjpp.json?%24query=SELECT%20department%2C%20job_title%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20department%2C%20job_title%20ORDER%20BY%20department%2C%20job_title%20LIMIT%2050000",
+      "label": "Employee Demographics: Job Title (Public), employees by department and job title, counted on the server (SoQL GROUP BY)",
+      "path": "data/raw/payroll/mesa/groups.json",
+      "retrieved": "2026-12-16",
+      "sha256": "52a4f19e26f43d0b4c8783f87b7f3e3a041cd8abb25a7446284fc2632000c8d1",
+      "bytes": 94484
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/tvk9-xjpp.json?%24query=SELECT%20department%2C%20sworn%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20department%2C%20sworn%20ORDER%20BY%20department%2C%20sworn%20LIMIT%201000",
+      "label": "Employee Demographics: Job Title (Public), employees by department and sworn status, counted on the server (SoQL GROUP BY)",
+      "path": "data/raw/payroll/mesa/departments.json",
+      "retrieved": "2026-12-16",
+      "sha256": "2f3833f0d37e445865ca8f165fcdc90b68bc2ec76cd2ec1225e6ee2e8ba19224",
+      "bytes": 2195
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "payroll-mesa-count",
+    "name": "City of Mesa, Current Employee Count",
+    "dataset": "The City's own count of current employees (49db-jtmk), a view of the same employee list: one number",
+    "url": "https://data.mesaaz.gov/resource/49db-jtmk.json?%24query=SELECT%20count_control_id",
+    "coversYear": 2026,
+    "retrieved": "2026-12-16",
+    "sha256": "a79c210e74f51117e88547eaa0132b0b16509c373e314d1e13a598011f391223",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/), as data/checkbooks/LICENSES.md records for Mesa: the dataset's license is \"See Terms of Use\", and City of Mesa web content is under this license (non-commercial, share-alike). Attribution: City of Mesa open data portal (data.mesaaz.gov), Human Resources. The portal's license agreement (https://data.mesaaz.gov/stories/s/Terms-of-Use-page/2dcd-j2nx/, read December 16, 2026) says the user \"expressly accepts and agrees to the terms and conditions of this License by entering the City site and thereafter viewing, downloading or using any of the Data\", that the user \"will indemnify, defend at his/her sole cost and expense, and hold harmless the City\", that the City is to be listed as the source, and that Arizona law governs: class B in docs/data-terms.md, accepted by the site owner on December 15, 2026. This site publishes only counts by department and job title, counted on the City's server; the list has no names. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-mesa-departments",
+    "name": "City of Mesa, Employee Demographics: Job Title (Public)",
+    "dataset": "Employees by department and sworn status, counted on the City's server (SoQL GROUP BY), which the department and title counts equal department by department; a second query counts the rows, filled cells, departments and job titles (data/raw-manifests/payroll-mesa.json lists each query's address and SHA-256)",
+    "url": "https://data.mesaaz.gov/resource/tvk9-xjpp.json?%24query=SELECT%20department%2C%20sworn%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20department%2C%20sworn%20ORDER%20BY%20department%2C%20sworn%20LIMIT%201000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-16",
+    "sha256": "2f3833f0d37e445865ca8f165fcdc90b68bc2ec76cd2ec1225e6ee2e8ba19224",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/), as data/checkbooks/LICENSES.md records for Mesa: the dataset's license is \"See Terms of Use\", and City of Mesa web content is under this license (non-commercial, share-alike). Attribution: City of Mesa open data portal (data.mesaaz.gov), Human Resources. The portal's license agreement (https://data.mesaaz.gov/stories/s/Terms-of-Use-page/2dcd-j2nx/, read December 16, 2026) says the user \"expressly accepts and agrees to the terms and conditions of this License by entering the City site and thereafter viewing, downloading or using any of the Data\", that the user \"will indemnify, defend at his/her sole cost and expense, and hold harmless the City\", that the City is to be listed as the source, and that Arizona law governs: class B in docs/data-terms.md, accepted by the site owner on December 15, 2026. This site publishes only counts by department and job title, counted on the City's server; the list has no names. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-mesa-groups",
+    "name": "City of Mesa, Employee Demographics: Job Title (Public)",
+    "dataset": "Employees by department and job title, counted on the City's server (SoQL GROUP BY); the view has no names",
+    "url": "https://data.mesaaz.gov/resource/tvk9-xjpp.json?%24query=SELECT%20department%2C%20job_title%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20department%2C%20job_title%20ORDER%20BY%20department%2C%20job_title%20LIMIT%2050000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-16",
+    "sha256": "52a4f19e26f43d0b4c8783f87b7f3e3a041cd8abb25a7446284fc2632000c8d1",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/), as data/checkbooks/LICENSES.md records for Mesa: the dataset's license is \"See Terms of Use\", and City of Mesa web content is under this license (non-commercial, share-alike). Attribution: City of Mesa open data portal (data.mesaaz.gov), Human Resources. The portal's license agreement (https://data.mesaaz.gov/stories/s/Terms-of-Use-page/2dcd-j2nx/, read December 16, 2026) says the user \"expressly accepts and agrees to the terms and conditions of this License by entering the City site and thereafter viewing, downloading or using any of the Data\", that the user \"will indemnify, defend at his/her sole cost and expense, and hold harmless the City\", that the City is to be listed as the source, and that Arizona law governs: class B in docs/data-terms.md, accepted by the site owner on December 15, 2026. This site publishes only counts by department and job title, counted on the City's server; the list has no names. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-mesa-metadata",
+    "name": "City of Mesa, Employee Demographics: Job Title (Public)",
+    "dataset": "The view's metadata on data.mesaaz.gov (https://data.mesaaz.gov/d/tvk9-xjpp): its description, license, attribution and last update",
+    "url": "https://data.mesaaz.gov/api/views/metadata/v1/tvk9-xjpp",
+    "coversYear": 2026,
+    "retrieved": "2026-12-16",
+    "sha256": "293e91c1ac411eb23059d88209312c10a11e9aa3f597c13a3b9072415d5f423b",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/), as data/checkbooks/LICENSES.md records for Mesa: the dataset's license is \"See Terms of Use\", and City of Mesa web content is under this license (non-commercial, share-alike). Attribution: City of Mesa open data portal (data.mesaaz.gov), Human Resources. The portal's license agreement (https://data.mesaaz.gov/stories/s/Terms-of-Use-page/2dcd-j2nx/, read December 16, 2026) says the user \"expressly accepts and agrees to the terms and conditions of this License by entering the City site and thereafter viewing, downloading or using any of the Data\", that the user \"will indemnify, defend at his/her sole cost and expense, and hold harmless the City\", that the City is to be listed as the source, and that Arizona law governs: class B in docs/data-terms.md, accepted by the site owner on December 15, 2026. This site publishes only counts by department and job title, counted on the City's server; the list has no names. Nothing was clicked or submitted."
+  },
+  {
+    "id": "payroll-mesa-turnover",
+    "name": "City of Mesa, Employee Turnover",
+    "dataset": "The Human Resources Department's monthly counts of City, police and fire employees (6b4j-9t77), July 2017 on; no terminations, rates or personal fields are read",
+    "url": "https://data.mesaaz.gov/resource/6b4j-9t77.json?%24query=SELECT%20month_end_date%2C%20city_employees%2C%20police_employees%2C%20fire_employees%20ORDER%20BY%20month_end_date%20LIMIT%201000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-16",
+    "sha256": "7b66307cbf50da061858920ea8f0be30acf5ed9a30772c0e96a6ef6345acaf55",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/), as data/checkbooks/LICENSES.md records for Mesa: the dataset's license is \"See Terms of Use\", and City of Mesa web content is under this license (non-commercial, share-alike). Attribution: City of Mesa open data portal (data.mesaaz.gov), Human Resources. The portal's license agreement (https://data.mesaaz.gov/stories/s/Terms-of-Use-page/2dcd-j2nx/, read December 16, 2026) says the user \"expressly accepts and agrees to the terms and conditions of this License by entering the City site and thereafter viewing, downloading or using any of the Data\", that the user \"will indemnify, defend at his/her sole cost and expense, and hold harmless the City\", that the City is to be listed as the source, and that Arizona law governs: class B in docs/data-terms.md, accepted by the site owner on December 15, 2026. This site publishes only counts by department and job title, counted on the City's server; the list has no names. Nothing was clicked or submitted."
+  }
+]
