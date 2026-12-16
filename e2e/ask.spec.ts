@@ -5,6 +5,7 @@
 // inside, closes on Escape and gives focus back; it passes axe open and with an answer; and an
 // answer shows its sources as links to the site's pages.
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
+import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
@@ -42,8 +43,10 @@ test.beforeAll(async () => {
   throw new Error("the Ask build's server didn't start");
 });
 
-test.afterAll(() => {
+test.afterAll(async () => {
   server?.kill();
+  // The Ask build is about 550 MB; left behind, a few runs fill the disk.
+  await rm(dist, { recursive: true, force: true });
 });
 
 const ANSWER = {
