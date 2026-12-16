@@ -1,0 +1,1545 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2938000",
+  "name": "Kansas City MO",
+  "kind": "city",
+  "publisher": "Kansas City Human Resources Department",
+  "yearBasis": { "kind": "calendar" },
+  "bins": {
+    "salary": [
+      0, 10000, 20000, 30000, 40000, 50000, 60000, 70000, 80000, 90000, 100000, 110000, 120000,
+      130000, 140000, 150000, 160000, 170000, 180000, 190000, 200000, 210000, 220000, 230000,
+      240000, 250000
+    ],
+    "tenure": [0, 1, 5, 10, 15, 20, 25, 30]
+  },
+  "definitions": {
+    "headcount": "Employees are the City's own count of filled positions in each department on one day in June: June 7, 2021 and June 15, 2022. Each filled position counts once; the City's \"City of KCMO\" row, its own total, equals the departments added up. Seasonal employees aren't counted.",
+    "salary": "The file gives no pay rate or salary, so salaries aren't shown. Census's survey, below, gives the City's March payroll.",
+    "wages": "The file gives no wages: it counts filled positions only. Census's survey, below, gives the City's one-month March payroll.",
+    "tenure": "The file gives no hire date, so years of service aren't shown."
+  },
+  "coverage": {
+    "includes": [
+      "The City of Kansas City, Missouri's filled positions by department, in the Human Resources Department's words \"Count of KCMO employee filled positions over time, by department\": 20 departments, among them the Fire Department (KCFD), KC Water, Aviation, Public Works, Parks and Recreation and Health, the Mayor and Council, the Municipal Court and the City Manager's Office.",
+      "One count on one day in June of each year shown: June 7, 2021 and June 15, 2022, as the City dates them."
+    ],
+    "excludes": [
+      "Seasonal employees: the City's description says the count \"does not include seasonal employees\".",
+      "The Kansas City Police Department (KCPD): no police department is listed, and the City's companion count of employees by race and gender says it \"includes all departments except KCPD, but does include KCFD\". KCPD answers to the Board of Police Commissioners, not to a City department.",
+      "Pay of any kind: the file has no salaries, pay rates, wages, overtime or benefits.",
+      "Contractors, and governments apart from the City (Jackson, Clay and Platte counties, the school districts, the Kansas City Area Transportation Authority)."
+    ]
+  },
+  "gaps": [
+    {
+      "topic": "benefits",
+      "text": "The file has no pay at all, so neither wages nor benefits can be shown; Census's survey below gives the City's March payroll."
+    },
+    {
+      "topic": "hours",
+      "text": "The file doesn't give hours worked or a full- or part-time field."
+    },
+    {
+      "topic": "other",
+      "text": "The file is a count of filled positions by department and nothing else: no job titles, divisions, pay rate, salary, wages, overtime, hire date or appointment type, so job titles, salaries, pay, years of service and temporary appointments can't be shown."
+    }
+  ],
+  "suppression": {
+    "minimum": 3,
+    "note": "Departments and agencies with fewer than 3 people are never listed by name: they are counted together as \"Other\". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people."
+  },
+  "fields": {
+    "payRates": false,
+    "hireDates": false,
+    "schedule": { "kind": "none" },
+    "temporary": false,
+    "wages": false,
+    "payTypes": false,
+    "headcount": { "kind": "date" }
+  },
+  "labels": {
+    "job": { "one": "department", "many": "departments" },
+    "division": { "one": "division", "many": "divisions" }
+  },
+  "aspepBand": {
+    "min": 0.62,
+    "max": 0.78,
+    "justification": "Census files the Kansas City Police Department inside the City government (its police officers and other police employees are about 30 percent of Census's count), while the City's file leaves KCPD out: in the City's words its counts include \"all departments except KCPD\". Without Census's police lines the file's count is within 3 percent of Census's. Census also counts the City's few part-time employees in one March pay period; the file leaves seasonal employees out and is taken in June, three months later."
+  },
+  "years": [
+    {
+      "year": 2021,
+      "label": "calendar 2021",
+      "periodStart": "2021-01-01",
+      "periodEnd": "2021-12-31",
+      "headcountDate": "2021-06-07",
+      "headcount": 4241,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 4241 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "kcfd",
+          "name": "KCFD",
+          "n": 1259,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "kc-water",
+          "name": "KC Water",
+          "n": 825,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "aviation",
+          "name": "Aviation",
+          "n": 390,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "public-works",
+          "name": "Public Works",
+          "n": 380,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "parks-and-recreation",
+          "name": "Parks and Recreation",
+          "n": 289,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "n": 209,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "general-services",
+          "name": "General Services",
+          "n": 171,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "neighborhoods-and-community-services",
+          "name": "Neighborhoods & Community Services",
+          "n": 118,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "city-planning-and-development",
+          "name": "City Planning and Development",
+          "n": 116,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "municipal-court",
+          "name": "Municipal Court",
+          "n": 87,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 82,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        { "id": "law", "name": "Law", "n": 72, "wages": 0, "overtime": 0, "medianSalary": null },
+        {
+          "id": "city-manager-s-office",
+          "name": "City Manager's Office",
+          "n": 66,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "convention-and-entertainment-facilities",
+          "name": "Convention & Entertainment Facilities",
+          "n": 64,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "mayor-council",
+          "name": "Mayor/Council",
+          "n": 44,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 36,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "civil-rights-and-equal-opportunity",
+          "name": "Civil Rights and Equal Opportunity",
+          "n": 19,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "city-auditor",
+          "name": "City Auditor",
+          "n": 9,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "city-clerk",
+          "name": "City Clerk",
+          "n": 5,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-kansascity-counts",
+          "query": "KCMO Employee Count Over Time (data.kcmo.org dataset sa4n-bttq), SoQL: SELECT department, _2021_06_07t00_00_00_000 AS jun_2021, _2021_10_15t00_00_00_000 AS oct_2021, _3_21_2022 AS mar_2022, _6_15_2022 AS jun_2022, autumn_2024 AS autumn_2024 ORDER BY department LIMIT 1000; the jun_2021 column (_2021_06_07t00_00_00_000, the count of June 7, 2021) summed over the departments"
+        },
+        "wages": {
+          "sourceId": "payroll-kansascity-counts",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    },
+    {
+      "year": 2022,
+      "label": "calendar 2022",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "headcountDate": "2022-06-15",
+      "headcount": 4022,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 4022 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "kcfd",
+          "name": "KCFD",
+          "n": 1236,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "kc-water",
+          "name": "KC Water",
+          "n": 741,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "aviation",
+          "name": "Aviation",
+          "n": 368,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "public-works",
+          "name": "Public Works",
+          "n": 358,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "parks-and-recreation",
+          "name": "Parks and Recreation",
+          "n": 277,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "n": 195,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "general-services",
+          "name": "General Services",
+          "n": 161,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "city-planning-and-development",
+          "name": "City Planning and Development",
+          "n": 104,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "neighborhoods-and-community-services",
+          "name": "Neighborhoods & Community Services",
+          "n": 101,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 87,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        { "id": "law", "name": "Law", "n": 66, "wages": 0, "overtime": 0, "medianSalary": null },
+        {
+          "id": "municipal-court",
+          "name": "Municipal Court",
+          "n": 65,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "city-manager-s-office",
+          "name": "City Manager's Office",
+          "n": 58,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "convention-and-entertainment-facilities",
+          "name": "Convention & Entertainment Facilities",
+          "n": 58,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 46,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "mayor-council",
+          "name": "Mayor/Council",
+          "n": 43,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "housing",
+          "name": "Housing",
+          "n": 29,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "civil-rights-and-equal-opportunity",
+          "name": "Civil Rights and Equal Opportunity",
+          "n": 17,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "city-auditor",
+          "name": "City Auditor",
+          "n": 8,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "city-clerk",
+          "name": "City Clerk",
+          "n": 4,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-kansascity-counts",
+          "query": "KCMO Employee Count Over Time (data.kcmo.org dataset sa4n-bttq), SoQL: SELECT department, _2021_06_07t00_00_00_000 AS jun_2021, _2021_10_15t00_00_00_000 AS oct_2021, _3_21_2022 AS mar_2022, _6_15_2022 AS jun_2022, autumn_2024 AS autumn_2024 ORDER BY department LIMIT 1000; the jun_2022 column (_6_15_2022, the count of June 15, 2022) summed over the departments"
+        },
+        "wages": {
+          "sourceId": "payroll-kansascity-counts",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    }
+  ],
+  "latest": {
+    "year": 2022,
+    "place": {
+      "id": "all",
+      "name": "Kansas City MO",
+      "n": 4022,
+      "wages": 0,
+      "overtime": 0,
+      "salary": null,
+      "salaryHist": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+      "averageTenure": null,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 4022 },
+      "temporary": 0
+    },
+    "agencies": [
+      {
+        "id": "kcfd",
+        "name": "KCFD",
+        "n": 1236,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 1236 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "kcfd",
+            "name": "KCFD",
+            "n": 1236,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 1236 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "kc-water",
+        "name": "KC Water",
+        "n": 741,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 741 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "kc-water",
+            "name": "KC Water",
+            "n": 741,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 741 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "aviation",
+        "name": "Aviation",
+        "n": 368,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 368 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "aviation",
+            "name": "Aviation",
+            "n": 368,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 368 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "public-works",
+        "name": "Public Works",
+        "n": 358,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 358 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "public-works",
+            "name": "Public Works",
+            "n": 358,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 358 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "parks-and-recreation",
+        "name": "Parks and Recreation",
+        "n": 277,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 277 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "parks-and-recreation",
+            "name": "Parks and Recreation",
+            "n": 277,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 277 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "health",
+        "name": "Health",
+        "n": 195,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 195 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "health",
+            "name": "Health",
+            "n": 195,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 195 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "general-services",
+        "name": "General Services",
+        "n": 161,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 161 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "general-services",
+            "name": "General Services",
+            "n": 161,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 161 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "city-planning-and-development",
+        "name": "City Planning and Development",
+        "n": 104,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 104 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "city-planning-and-development",
+            "name": "City Planning and Development",
+            "n": 104,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 104 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "neighborhoods-and-community-services",
+        "name": "Neighborhoods & Community Services",
+        "n": 101,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 101 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "neighborhoods-and-community-services",
+            "name": "Neighborhoods & Community Services",
+            "n": 101,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 101 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "finance",
+        "name": "Finance",
+        "n": 87,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 87 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "finance",
+            "name": "Finance",
+            "n": 87,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 87 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "law",
+        "name": "Law",
+        "n": 66,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 66 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "law",
+            "name": "Law",
+            "n": 66,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 66 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "municipal-court",
+        "name": "Municipal Court",
+        "n": 65,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 65 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "municipal-court",
+            "name": "Municipal Court",
+            "n": 65,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 65 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "city-manager-s-office",
+        "name": "City Manager's Office",
+        "n": 58,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 58 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "city-manager-s-office",
+            "name": "City Manager's Office",
+            "n": 58,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 58 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "convention-and-entertainment-facilities",
+        "name": "Convention & Entertainment Facilities",
+        "n": 58,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 58 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "convention-and-entertainment-facilities",
+            "name": "Convention & Entertainment Facilities",
+            "n": 58,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 58 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "human-resources",
+        "name": "Human Resources",
+        "n": 46,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 46 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "human-resources",
+            "name": "Human Resources",
+            "n": 46,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 46 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "mayor-council",
+        "name": "Mayor/Council",
+        "n": 43,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 43 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "mayor-council",
+            "name": "Mayor/Council",
+            "n": 43,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 43 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "housing",
+        "name": "Housing",
+        "n": 29,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 29 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "housing",
+            "name": "Housing",
+            "n": 29,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 29 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "civil-rights-and-equal-opportunity",
+        "name": "Civil Rights and Equal Opportunity",
+        "n": 17,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 17 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "civil-rights-and-equal-opportunity",
+            "name": "Civil Rights and Equal Opportunity",
+            "n": 17,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 17 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "city-auditor",
+        "name": "City Auditor",
+        "n": 8,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 8 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "city-auditor",
+            "name": "City Auditor",
+            "n": 8,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 8 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      },
+      {
+        "id": "city-clerk",
+        "name": "City Clerk",
+        "n": 4,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 4 },
+        "temporary": 0,
+        "code": null,
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [
+          {
+            "id": "city-clerk",
+            "name": "City Clerk",
+            "n": 4,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 4 },
+            "temporary": 0
+          }
+        ],
+        "otherJobs": null
+      }
+    ],
+    "otherAgencies": null,
+    "jobs": [
+      {
+        "id": "kcfd",
+        "name": "KCFD",
+        "n": 1236,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 1236 },
+        "temporary": 0,
+        "agencies": [{ "id": "kcfd", "name": "KCFD", "n": 1236 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "kc-water",
+        "name": "KC Water",
+        "n": 741,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 741 },
+        "temporary": 0,
+        "agencies": [{ "id": "kc-water", "name": "KC Water", "n": 741 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "aviation",
+        "name": "Aviation",
+        "n": 368,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 368 },
+        "temporary": 0,
+        "agencies": [{ "id": "aviation", "name": "Aviation", "n": 368 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "public-works",
+        "name": "Public Works",
+        "n": 358,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 358 },
+        "temporary": 0,
+        "agencies": [{ "id": "public-works", "name": "Public Works", "n": 358 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "parks-and-recreation",
+        "name": "Parks and Recreation",
+        "n": 277,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 277 },
+        "temporary": 0,
+        "agencies": [{ "id": "parks-and-recreation", "name": "Parks and Recreation", "n": 277 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "health",
+        "name": "Health",
+        "n": 195,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 195 },
+        "temporary": 0,
+        "agencies": [{ "id": "health", "name": "Health", "n": 195 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "general-services",
+        "name": "General Services",
+        "n": 161,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 161 },
+        "temporary": 0,
+        "agencies": [{ "id": "general-services", "name": "General Services", "n": 161 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "city-planning-and-development",
+        "name": "City Planning and Development",
+        "n": 104,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 104 },
+        "temporary": 0,
+        "agencies": [
+          {
+            "id": "city-planning-and-development",
+            "name": "City Planning and Development",
+            "n": 104
+          }
+        ],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "neighborhoods-and-community-services",
+        "name": "Neighborhoods & Community Services",
+        "n": 101,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 101 },
+        "temporary": 0,
+        "agencies": [
+          {
+            "id": "neighborhoods-and-community-services",
+            "name": "Neighborhoods & Community Services",
+            "n": 101
+          }
+        ],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "finance",
+        "name": "Finance",
+        "n": 87,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 87 },
+        "temporary": 0,
+        "agencies": [{ "id": "finance", "name": "Finance", "n": 87 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "law",
+        "name": "Law",
+        "n": 66,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 66 },
+        "temporary": 0,
+        "agencies": [{ "id": "law", "name": "Law", "n": 66 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "municipal-court",
+        "name": "Municipal Court",
+        "n": 65,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 65 },
+        "temporary": 0,
+        "agencies": [{ "id": "municipal-court", "name": "Municipal Court", "n": 65 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "city-manager-s-office",
+        "name": "City Manager's Office",
+        "n": 58,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 58 },
+        "temporary": 0,
+        "agencies": [{ "id": "city-manager-s-office", "name": "City Manager's Office", "n": 58 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "convention-and-entertainment-facilities",
+        "name": "Convention & Entertainment Facilities",
+        "n": 58,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 58 },
+        "temporary": 0,
+        "agencies": [
+          {
+            "id": "convention-and-entertainment-facilities",
+            "name": "Convention & Entertainment Facilities",
+            "n": 58
+          }
+        ],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "human-resources",
+        "name": "Human Resources",
+        "n": 46,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 46 },
+        "temporary": 0,
+        "agencies": [{ "id": "human-resources", "name": "Human Resources", "n": 46 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "mayor-council",
+        "name": "Mayor/Council",
+        "n": 43,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 43 },
+        "temporary": 0,
+        "agencies": [{ "id": "mayor-council", "name": "Mayor/Council", "n": 43 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "housing",
+        "name": "Housing",
+        "n": 29,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 29 },
+        "temporary": 0,
+        "agencies": [{ "id": "housing", "name": "Housing", "n": 29 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "civil-rights-and-equal-opportunity",
+        "name": "Civil Rights and Equal Opportunity",
+        "n": 17,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 17 },
+        "temporary": 0,
+        "agencies": [
+          {
+            "id": "civil-rights-and-equal-opportunity",
+            "name": "Civil Rights and Equal Opportunity",
+            "n": 17
+          }
+        ],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "city-auditor",
+        "name": "City Auditor",
+        "n": 8,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 8 },
+        "temporary": 0,
+        "agencies": [{ "id": "city-auditor", "name": "City Auditor", "n": 8 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      },
+      {
+        "id": "city-clerk",
+        "name": "City Clerk",
+        "n": 4,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 4 },
+        "temporary": 0,
+        "agencies": [{ "id": "city-clerk", "name": "City Clerk", "n": 4 }],
+        "agencyCount": 1,
+        "otherAgencies": 0
+      }
+    ],
+    "otherJobs": null
+  },
+  "reconciliation": [
+    {
+      "check": "tree_sum",
+      "year": 2021,
+      "ours": 4241,
+      "theirs": 4241,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-kansascity-counts"
+    },
+    {
+      "check": "published_crosscheck",
+      "year": 2021,
+      "ours": 4241,
+      "theirs": 4241,
+      "ratio": null,
+      "status": "pass",
+      "note": "The City's own \"City of KCMO\" total for June 7, 2021, against the headcount: the same.",
+      "sourceId": "payroll-kansascity-counts"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2022,
+      "ours": 4022,
+      "theirs": 4022,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-kansascity-counts"
+    },
+    {
+      "check": "published_crosscheck",
+      "year": 2022,
+      "ours": 4022,
+      "theirs": 4022,
+      "ratio": null,
+      "status": "pass",
+      "note": "The City's own \"City of KCMO\" total for June 15, 2022, against the headcount: the same.",
+      "sourceId": "payroll-kansascity-counts"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2021,
+      "ours": 4241,
+      "theirs": 6141,
+      "ratio": 0.6906,
+      "status": "explained",
+      "note": "Ratio 0.69 (within the expected 0.62–0.78): 4,241 people on the payroll against Census's 6,141 city government employees in March 2021. Census files the Kansas City Police Department inside the City government (its police officers and other police employees are about 30 percent of Census's count), while the City's file leaves KCPD out: in the City's words its counts include \"all departments except KCPD\". Without Census's police lines the file's count is within 3 percent of Census's. Census also counts the City's few part-time employees in one March pay period; the file leaves seasonal employees out and is taken in June, three months later.",
+      "sourceId": "workforce-aspep-units-2021"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2022,
+      "ours": 4022,
+      "theirs": 5680,
+      "ratio": 0.7081,
+      "status": "explained",
+      "note": "Ratio 0.71 (within the expected 0.62–0.78): 4,022 people on the payroll against Census's 5,680 city government employees in March 2022. Census files the Kansas City Police Department inside the City government (its police officers and other police employees are about 30 percent of Census's count), while the City's file leaves KCPD out: in the City's words its counts include \"all departments except KCPD\". Without Census's police lines the file's count is within 3 percent of Census's. Census also counts the City's few part-time employees in one March pay period; the file leaves seasonal employees out and is taken in June, three months later.",
+      "sourceId": "workforce-aspep-units-2022"
+    }
+  ],
+  "notes": [
+    "The City's file is already a count: the Human Resources Department publishes the number of filled positions in each department on a few days since June 2021, with no names, job titles, pay, pay rates or hire dates. So this layer shows how many people the City employs and in which departments; it can't show their jobs or what they are paid. Census's survey below gives the City's March payroll. The file has no job level, so each department's positions are listed under the department itself.",
+    "Two of the City's counts fall in the same month a year apart, June 7, 2021 (4,241) and June 15, 2022 (4,022), and those are the two years shown. The file's other counts are held back, since a count in another month isn't comparable with June's: October 15, 2021 (4,061), March 21, 2022 (3,992), autumn 2024 (4,802). The City gives no day for the autumn 2024 count; it is 19.4 percent above June 2022's, against Census's count of the City government rising from 5,680 in March 2022 to 6,116 in March 2024 (4,488 without the police).",
+    "Against Census's city government count, the file holds 0.69 times as many employees in 2021 and 0.71 times as many employees in 2022. Census counts the Kansas City Police Department as part of the City government (1,805 police officers and other police employees in March 2021, 1,684 in March 2022), and the file leaves KCPD out; without the police, the file's count is 0.98 times Census's in 2021 and 1.01 times in 2022. Department by department in 2022: KCFD 1,236 against Census's 1,233 in fire protection; KC Water 741 against Census's 771 in water and sewerage; Aviation 368 against Census's 354 in air transportation; Parks and Recreation 277 against Census's 319 in parks and recreation; Health 195 against Census's 188 in health.",
+    "From June 2021 to June 2022 the count fell 5.2 percent, from 4,241 to 4,022; Census's count without the police fell 7.8 percent from March 2021 to March 2022, from 4,336 to 3,996. The Housing department has no count on June 7, 2021 and 26 on October 15, 2021, when Neighborhoods & Community Services fell from 118 to 81.",
+    "The largest departments on June 15, 2022: KCFD (1,236), KC Water (741), Aviation (368), Public Works (358), Parks and Recreation (277). Each year's count equals the City's own \"City of KCMO\" total row."
+  ]
+}

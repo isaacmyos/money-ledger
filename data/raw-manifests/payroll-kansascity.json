@@ -1,0 +1,21 @@
+{
+  "worker": "payroll-kansascity",
+  "entries": [
+    {
+      "url": "https://data.kcmo.org/api/views/sa4n-bttq/columns.json",
+      "label": "KCMO Employee Count Over Time: the dataset's columns and their descriptions (data.kcmo.org)",
+      "path": "data/raw/payroll/kansascity/columns.json",
+      "retrieved": "2026-12-16",
+      "sha256": "228bfe7134a6e3171a6733a8814f93d7875eea3bc3b8fa832ed1f82f3761c613",
+      "bytes": 8939
+    },
+    {
+      "url": "https://data.kcmo.org/resource/sa4n-bttq.csv?%24query=SELECT%20department%2C%20_2021_06_07t00_00_00_000%20AS%20jun_2021%2C%20_2021_10_15t00_00_00_000%20AS%20oct_2021%2C%20_3_21_2022%20AS%20mar_2022%2C%20_6_15_2022%20AS%20jun_2022%2C%20autumn_2024%20AS%20autumn_2024%20ORDER%20BY%20department%20LIMIT%201000",
+      "label": "KCMO Employee Count Over Time: filled positions by department on each count date (data.kcmo.org, SoQL)",
+      "path": "data/raw/payroll/kansascity/counts.csv",
+      "retrieved": "2026-12-16",
+      "sha256": "681c799af95dd05957bcb219fbe94b8912f7ce465ecf3dcbdf04427010e51d67",
+      "bytes": 1026
+    }
+  ]
+}
