@@ -13,6 +13,8 @@ import { readFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { z } from "zod";
+import { parseJson, readJson } from "../../pipeline/lib/read-json.ts";
 import { date } from "../ui/format.ts";
 import {
   answer,
@@ -21,9 +23,9 @@ import {
   type ModelResponse,
   type Usage,
 } from "./answer.ts";
-import type { AskData, AskIndexEntry, AskLink, AskPayees, AskPlace } from "./facts.ts";
+import type { AskData, AskIndexEntry, AskPayees, AskPlace } from "./facts.ts";
 import type { AskLocal } from "./local-facts.ts";
-import { METHODS_FILE, type MethodsGuide } from "./methods.ts";
+import { METHODS_FILE, methodsGuideSchema, type MethodsGuide } from "./methods.ts";
 import { storeFor, type Store } from "./store.ts";
 import type { Facts } from "./tools.ts";
 
@@ -291,16 +293,19 @@ function originOk(req: Req, c: Config): boolean {
   return host === (header(req, "x-forwarded-host") || header(req, "host"));
 }
 
+/** A request body is a JSON object; its fields are each checked where they are read. */
+const requestBody = z.record(z.string(), z.unknown());
+
 async function readBody(req: Req): Promise<Record<string, unknown>> {
   if (req.body !== undefined && req.body !== null && typeof req.body === "object")
-    return req.body as Record<string, unknown>;
-  if (typeof req.body === "string") return JSON.parse(req.body) as Record<string, unknown>;
+    return requestBody.parse(req.body);
+  if (typeof req.body === "string") return parseJson(req.body, requestBody, "request body");
   let raw = "";
   for await (const chunk of req) {
     raw += String(chunk);
     if (raw.length > 12000) throw Object.assign(new Error("too large"), { status: 413 });
   }
-  return raw === "" ? {} : (JSON.parse(raw) as Record<string, unknown>);
+  return raw === "" ? {} : parseJson(raw, requestBody, "request body");
 }
 
 const clientIp = (req: Req): string =>
@@ -337,12 +342,13 @@ function modelCaller(c: Config, fetchFn: typeof fetch): CallModel {
   };
 }
 
-export interface CachedAnswer {
-  text: string;
-  sources: AskLink[];
-  steps: string[];
-  check: string;
-}
+const cachedAnswer = z.object({
+  text: z.string(),
+  sources: z.array(z.object({ label: z.string(), href: z.string() })),
+  steps: z.array(z.string()),
+  check: z.string(),
+});
+export type CachedAnswer = z.infer<typeof cachedAnswer>;
 
 export interface Deps {
   env: Env;
@@ -426,7 +432,7 @@ export function makeHandler(deps: Deps): (req: Req, res: ServerResponse) => Prom
       const [dayUsd, monthUsd] = (
         await store.getMany([`ask:spend:d:${day}`, `ask:spend:m:${month}`])
       ).map((v) => Number(v ?? 0) / 1e6);
-      const cached = history.length > 0 ? null : await store.getJSON<CachedAnswer>(cacheKey);
+      const cached = history.length > 0 ? null : await store.getJSON(cacheKey, cachedAnswer);
       if (cached === null) {
         if ((dayUsd ?? 0) >= c.dailyUSD || (monthUsd ?? 0) >= c.monthlyUSD)
           return json(res, 429, {
@@ -566,7 +572,7 @@ let methodsCache: MethodsGuide | null | undefined;
 /** The build's methods.json, read once; null when it's missing, so the tool is left out. */
 function fileMethods(dir: string): MethodsGuide | null {
   try {
-    return JSON.parse(readFileSync(join(dir, METHODS_FILE), "utf8")) as MethodsGuide;
+    return readJson(join(dir, METHODS_FILE), methodsGuideSchema);
   } catch (e) {
     console.error("ask: methods text missing", e instanceof Error ? e.message : e);
     return null;

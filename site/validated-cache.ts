@@ -10,14 +10,14 @@ import { mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 
 import { readFile, stat } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { z } from "zod";
+import { parseJson, parseJsonText } from "../pipeline/lib/read-json.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = join(ROOT, "node_modules", ".cache", "every-tax-dollar", "validated.json");
 
-interface Record {
-  code: string;
-  files: { [path: string]: string };
-}
+const recordSchema = z.object({ code: z.string(), files: z.record(z.string(), z.string()) });
+type Record = z.infer<typeof recordSchema>;
 
 /** The validators' source: any change to a schema checks every file again. */
 function codeHash(): string {
@@ -43,7 +43,7 @@ function load(): Record {
   if (record !== null) return record;
   const code = codeHash();
   try {
-    const saved = JSON.parse(readFileSync(FILE, "utf8")) as Record;
+    const saved = parseJson(readFileSync(FILE, "utf8"), recordSchema, FILE);
     record = saved.code === code ? saved : { code, files: {} };
   } catch {
     record = { code, files: {} };
@@ -72,7 +72,7 @@ export async function readChecked<T>(
   validate: (json: unknown, label: string) => T,
 ): Promise<T> {
   const [text, s] = await Promise.all([readFile(path, "utf8"), stat(path)]);
-  const json: unknown = JSON.parse(text);
+  const json = parseJsonText(text, label);
   if (off) return validate(json, label);
   const r = load();
   const key = relative(ROOT, path);

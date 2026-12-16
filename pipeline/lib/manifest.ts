@@ -1,28 +1,31 @@
 // A raw-file manifest: one entry per downloaded file, so anyone can re-fetch it and check
 // that it is byte-for-byte the file the pipeline used.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
+import { z } from "zod";
+import { readJson } from "./read-json.ts";
 
-export interface RawFileEntry {
-  url: string;
-  label: string;
+/** One downloaded file. Keys in the order the files are written, so a reread rewrites nothing. */
+export const rawFileEntrySchema = z.strictObject({
+  url: z.string().min(1),
+  label: z.string(),
   /** Repo-relative path of the cached copy (under data/raw/, which is not committed). */
-  path: string;
-  retrieved: string; // ISO date
-  sha256: string;
-  bytes: number;
-}
+  path: z.string().min(1),
+  retrieved: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "an ISO date"),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/, "a sha256 in hex"),
+  bytes: z.number().int().nonnegative(),
+});
+export type RawFileEntry = z.infer<typeof rawFileEntrySchema>;
 
-export interface Manifest {
-  worker: string;
-  entries: RawFileEntry[];
-}
+export const manifestSchema = z.strictObject({
+  worker: z.string().min(1),
+  entries: z.array(rawFileEntrySchema),
+});
+export type Manifest = z.infer<typeof manifestSchema>;
 
 export function readManifest(path: string, worker: string): Manifest {
   if (!existsSync(path)) return { worker, entries: [] };
-  const parsed = JSON.parse(readFileSync(path, "utf8")) as Manifest;
-  if (parsed.worker !== worker || !Array.isArray(parsed.entries)) {
-    throw new Error(`${path} is not a ${worker} manifest`);
-  }
+  const parsed = readJson(path, manifestSchema);
+  if (parsed.worker !== worker) throw new Error(`${path} is not a ${worker} manifest`);
   return parsed;
 }
 

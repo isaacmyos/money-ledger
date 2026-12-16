@@ -36,6 +36,7 @@ import { validateLocalFile, type LocalFile } from "../schema/local.ts";
 import type { ExtraData, PensionFile, PlaceBudgets } from "./pages/extras-data.ts";
 import type { PlaceFile, Source } from "../schema/types.ts";
 import type { SiteData } from "./pages/data.ts";
+import { parseJsonText } from "../pipeline/lib/read-json.ts";
 import { readChecked, saveChecked } from "./validated-cache.ts";
 
 export const exists = (path: string): Promise<boolean> =>
@@ -44,8 +45,9 @@ export const exists = (path: string): Promise<boolean> =>
     () => false,
   );
 
+/** A data file's JSON, not yet checked: each caller passes it to its schema's validator. */
 async function readJson(path: string): Promise<unknown> {
-  return JSON.parse(await readFile(path, "utf8"));
+  return parseJsonText(await readFile(path, "utf8"), path);
 }
 
 async function loadPlaces(DATA: string): Promise<PlaceFile[]> {

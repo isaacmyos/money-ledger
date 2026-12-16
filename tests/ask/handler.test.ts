@@ -146,6 +146,9 @@ describe("/api/ask", () => {
     ).toBe(415);
     expect((await call({ fetchFn }, request({ q: "" }))).status).toBe(400);
     expect((await call({ fetchFn }, request({ q: "x".repeat(301) }))).status).toBe(400);
+    // A body that is JSON but not an object, or not JSON at all, is a bad request.
+    for (const body of ["null", "[1]", '"q"', "{"])
+      expect((await call({ fetchFn }, request(body))).status, body).toBe(400);
     expect(seen).toHaveLength(0);
   });
 

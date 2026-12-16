@@ -3,17 +3,32 @@
 // KV_REST_API_URL and _TOKEN that Vercel's Upstash integration adds); otherwise a map in memory,
 // which only local runs and tests may use (the handler refuses to answer without Redis unless
 // ASK_ALLOW_MEMORY=1).
+import type { z } from "zod";
+import { parseJson } from "../../pipeline/lib/read-json.ts";
 
 export interface Store {
   readonly redis: boolean;
   /** Adds n to a counter, giving it a lifetime on first use; returns the new value. */
   incr(key: string, n: number, ttlSec: number): Promise<number>;
   getMany(keys: readonly string[]): Promise<(string | null)[]>;
-  getJSON<T>(key: string): Promise<T | null>;
+  /** The value at `key` if it has `schema`'s shape; an entry from an older deploy is a miss. */
+  getJSON<S extends z.ZodType>(key: string, schema: S): Promise<z.output<S> | null>;
   setJSON(key: string, value: unknown, ttlSec: number): Promise<void>;
 }
 
 type Env = Record<string, string | undefined>;
+
+function cachedValue<S extends z.ZodType>(
+  text: string,
+  schema: S,
+  key: string,
+): z.output<S> | null {
+  try {
+    return parseJson(text, schema, key);
+  } catch {
+    return null;
+  }
+}
 
 export function redisConfig(env: Env): { url: string; token: string } | null {
   const url = env["UPSTASH_REDIS_REST_URL"] || env["KV_REST_API_URL"] || "";
@@ -49,14 +64,9 @@ function redisStore(url: string, token: string, fetchFn: typeof fetch): Store {
       return Number(v);
     },
     getMany,
-    getJSON: async <T>(key: string) => {
+    getJSON: async (key, schema) => {
       const [v] = await getMany([key]);
-      if (v == null) return null;
-      try {
-        return JSON.parse(v) as T;
-      } catch {
-        return null;
-      }
+      return v == null ? null : cachedValue(v, schema, key);
     },
     setJSON: async (key, value, ttl) => {
       await run([["SET", key, JSON.stringify(value), "EX", String(ttl)]]);
@@ -88,9 +98,9 @@ export function memoryStore(now: () => number = Date.now): Store {
       return v;
     },
     getMany: async (keys) => keys.map(get),
-    getJSON: async <T>(key: string) => {
+    getJSON: async (key, schema) => {
       const v = get(key);
-      return v === null ? null : (JSON.parse(v) as T);
+      return v === null ? null : cachedValue(v, schema, key);
     },
     setJSON: async (key, value, ttl) => {
       mem.set(key, { v: JSON.stringify(value), exp: now() + ttl * 1000 });

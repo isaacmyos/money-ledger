@@ -4,19 +4,22 @@
 // dist/_ask/methods.json (methods-text.ts); this file only reads and searches it, so the
 // function's bundle doesn't carry the page templates. Like every tool, it returns `summary`
 // sentences and `sources` (answer.ts), so the number check and the links work the same way.
+import { z } from "zod";
 import type { AskLink } from "./facts.ts";
 import type { ToolDef, ToolOutput } from "./tools.ts";
 
-export interface MethodsSection {
-  /** The page and anchor: "/methods/#basis", "/glossary/#general-spending". */
-  href: string;
-  title: string;
-  text: string;
-}
-
-export interface MethodsGuide {
-  sections: MethodsSection[];
-}
+export const methodsGuideSchema = z.object({
+  sections: z.array(
+    z.object({
+      /** The page and anchor: "/methods/#basis", "/glossary/#general-spending". */
+      href: z.string(),
+      title: z.string(),
+      text: z.string(),
+    }),
+  ),
+});
+export type MethodsGuide = z.infer<typeof methodsGuideSchema>;
+export type MethodsSection = MethodsGuide["sections"][number];
 
 export const METHODS_FILE = "methods.json";
 export const METHODS_TOOL_NAME = "site_methods";

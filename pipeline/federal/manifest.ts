@@ -1,17 +1,17 @@
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
+import { z } from "zod";
+import { readJson } from "../lib/read-json.ts";
+import { rawFileEntrySchema } from "../lib/manifest.ts";
 
-export interface ManifestEntry {
-  url: string;
-  label: string;
-  retrieved: string; // ISO date (UTC) the response with this fingerprint was first seen
-  sha256: string;
-  bytes: number;
-}
+/** A raw-file entry without a cached path: federal responses are fingerprinted, not kept. */
+const federalEntry = rawFileEntrySchema.omit({ path: true });
+/** `retrieved` is the ISO date (UTC) the response with this fingerprint was first seen. */
+export type ManifestEntry = z.infer<typeof federalEntry>;
 
 export function loadManifest(path: string): Map<string, ManifestEntry> {
   if (!existsSync(path)) return new Map();
-  const parsed = JSON.parse(readFileSync(path, "utf8")) as { entries: ManifestEntry[] };
+  const parsed = readJson(path, z.object({ entries: z.array(federalEntry) }));
   return new Map(parsed.entries.map((entry) => [entry.url, entry]));
 }
 

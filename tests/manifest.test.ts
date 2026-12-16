@@ -1,7 +1,15 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { type Manifest, type RawFileEntry, upsertEntry } from "../pipeline/lib/manifest.ts";
+import { z } from "zod";
+import { readJson } from "../pipeline/lib/read-json.ts";
+import {
+  type Manifest,
+  type RawFileEntry,
+  manifestSchema,
+  rawFileEntrySchema,
+  upsertEntry,
+} from "../pipeline/lib/manifest.ts";
 
 const entry = (url: string, path: string, sha256 = "a"): RawFileEntry => ({
   url,
@@ -38,10 +46,18 @@ describe("upsertEntry", () => {
 describe("committed raw-file manifests", () => {
   const dir = join(import.meta.dirname, "..", "data", "raw-manifests");
   it.each(readdirSync(dir).filter((f) => f.endsWith(".json")))(
-    "%s lists each cached path once",
+    "%s has the manifest shape and lists each cached path once",
     (file) => {
-      const m = JSON.parse(readFileSync(join(dir, file), "utf8")) as Partial<Manifest>;
-      const paths = (m.entries ?? []).map((e) => e.path).filter((p) => p !== undefined);
+      // federal.json fingerprints responses without keeping them, so its entries have no path.
+      const schema =
+        file === "federal.json"
+          ? z.strictObject({
+              worker: z.string(),
+              entries: z.array(rawFileEntrySchema.omit({ path: true })),
+            })
+          : manifestSchema;
+      const m = readJson(join(dir, file), schema);
+      const paths = m.entries.flatMap((e) => ("path" in e ? [e.path] : []));
       expect(paths.filter((p, i) => paths.indexOf(p) !== i)).toEqual([]);
     },
   );

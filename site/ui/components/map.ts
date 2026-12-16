@@ -4,25 +4,10 @@
 // needed (the site's Content-Security-Policy forbids them). "No data" is a hatch, never the lowest
 // color. The same values sit in a list one tap away, which is also the easiest way to use the map
 // on a phone, where the small Northeast states are tiny.
-import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { readJson } from "../../../pipeline/lib/read-json.ts";
+import { geoFileSchema, type GeoState } from "../../../schema/geo.ts";
 import { esc, heading, num, type HeadingLevel } from "../html.ts";
-
-interface GeoState {
-  fips: string;
-  name: string;
-  abbr: string;
-  d: string;
-  labelX: number;
-  labelY: number;
-  anchorX?: number;
-  anchorY?: number;
-}
-
-interface GeoFile {
-  /** x, y, width, height of the drawing. */
-  viewBox: [number, number, number, number];
-  states: GeoState[];
-}
 
 /** Ramp steps available in the design system: --map-1 (lowest) to --map-5. */
 export const MAP_MAX_BUCKETS = 5;
@@ -69,9 +54,10 @@ export interface UsMapProps {
   list?: boolean | undefined;
 }
 
-const geo = JSON.parse(
-  readFileSync(new URL("../../../data/geo/states.json", import.meta.url), "utf8"),
-) as GeoFile;
+const geo = readJson(
+  fileURLToPath(new URL("../../../data/geo/states.json", import.meta.url)),
+  geoFileSchema,
+);
 
 /** Plain code-unit order, so the result never depends on the machine's locale. */
 const byName = (a: GeoState, b: GeoState): number =>

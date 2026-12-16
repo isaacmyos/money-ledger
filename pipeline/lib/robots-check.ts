@@ -2,8 +2,10 @@
 // host's robots.txt once, and list the URLs it would refuse, and how many fall under the
 // documented-API allowlist (API_EXEMPTIONS in robots.ts). Downloads nothing else.
 // Usage: NODE_USE_ENV_PROXY=1 npx tsx pipeline/lib/robots-check.ts   (exits 1 when any is refused)
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
+import { z } from "zod";
+import { readJson } from "./read-json.ts";
 import { checkRobots } from "./robots.ts";
 
 const DIR = join(import.meta.dirname, "..", "..", "data", "raw-manifests");
@@ -12,8 +14,8 @@ const urls = new Map<string, string[]>();
 for (const f of readdirSync(DIR)
   .filter((n) => n.endsWith(".json"))
   .sort()) {
-  const m = JSON.parse(readFileSync(join(DIR, f), "utf8")) as { entries?: { url: string }[] };
-  for (const e of m.entries ?? []) urls.set(e.url, [...(urls.get(e.url) ?? []), f]);
+  const m = readJson(join(DIR, f), z.object({ entries: z.array(z.object({ url: z.string() })) }));
+  for (const e of m.entries) urls.set(e.url, [...(urls.get(e.url) ?? []), f]);
 }
 
 const refused: string[] = [];
