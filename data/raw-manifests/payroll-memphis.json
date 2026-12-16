@@ -1,0 +1,229 @@
+{
+  "worker": "payroll-memphis",
+  "entries": [
+    {
+      "url": "https://memegis.maps.arcgis.com/sharing/rest/content/items/5476005a4a0c482687826d2a4495be8e/data",
+      "label": "COM Employee Titles and Salaries, data dictionary (PDF item linked from the description)",
+      "path": "data/raw/payroll/memphis/dictionary.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "a8b1ad5a3eefa702315379e5731b17831242dc1faee146d69eedbb14c27a8a1c",
+      "bytes": 183428
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0?f=json",
+      "label": "COM Employee Titles and Salaries, the table's fields and last edit",
+      "path": "data/raw/payroll/memphis/layer.json",
+      "retrieved": "2026-12-16",
+      "sha256": "c349f96292ce17fed5b092d6df4baaafe6b32f70a10f3bff70ae0816649605ec",
+      "bytes": 7286
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=1%3D1&outFields=Person_Name&returnDistinctValues=true&returnCountOnly=true&f=json",
+      "label": "COM Employee Titles and Salaries, the number of distinct names (a count only; no name is returned)",
+      "path": "data/raw/payroll/memphis/names-count.json",
+      "retrieved": "2026-12-16",
+      "sha256": "f526b28298e215834ba0a623927b287b62698d9162fbb5905caa7f44e7f3dcd9",
+      "bytes": 16
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Annual_Salary%22%2C%22outStatisticFieldName%22%3A%22salaries%22%7D%5D&groupByFieldsForStatistics=Category&orderByFields=Category&f=json",
+      "label": "COM Employee Titles and Salaries, rows by category with annual salaries summed, counted on the server (outStatistics)",
+      "path": "data/raw/payroll/memphis/by-category.json",
+      "retrieved": "2026-12-16",
+      "sha256": "b4cce9caf47ab180af8f39b9d7f5715471d4dfa40a591d7ec836c312030a17e4",
+      "bytes": 672
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Annual_Salary%22%2C%22outStatisticFieldName%22%3A%22salaries%22%7D%5D&groupByFieldsForStatistics=Division_Name&orderByFields=Division_Name&f=json",
+      "label": "COM Employee Titles and Salaries, rows by division with annual salaries summed, counted on the server (outStatistics)",
+      "path": "data/raw/payroll/memphis/by-division.json",
+      "retrieved": "2026-12-16",
+      "sha256": "538783f9cb5add8405dfb4cca6b927d5536e1040b1199f072eba800f41284c0c",
+      "bytes": 2042
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Person_Name&having=COUNT%28ObjectId%29+%3E+1&returnCountOnly=true&f=json",
+      "label": "COM Employee Titles and Salaries, the number of names on more than one row (a count only)",
+      "path": "data/raw/payroll/memphis/repeated-names.json",
+      "retrieved": "2026-12-16",
+      "sha256": "373121a5cc7a344de1f468292ba11f13322dffadacf85b66549a65901f92ec93",
+      "bytes": 14
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Person_Name%2CDivision_Name%2CJob_Title&having=COUNT%28ObjectId%29+%3E+1&returnCountOnly=true&f=json",
+      "label": "COM Employee Titles and Salaries, the number of names on more than one row in the same division and job title (a count only)",
+      "path": "data/raw/payroll/memphis/repeated-names-same-job.json",
+      "retrieved": "2026-12-16",
+      "sha256": "7886222597aa503c7fcb97ba200bf66c918aaf8bb08b6c702386457d30bdf0d7",
+      "bytes": 13
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+      "label": "COM Employee Titles and Salaries, row count",
+      "path": "data/raw/payroll/memphis/count.json",
+      "retrieved": "2026-12-16",
+      "sha256": "ad3ff216df6ef577731fe8767aa953756ca373450a6272894ab0c1e8a50dc8bf",
+      "bytes": 14
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Category%3D%27Part-Time%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Person_Name&having=COUNT%28ObjectId%29+%3E+1&returnCountOnly=true&f=json",
+      "label": "COM Employee Titles and Salaries, the number of names on more than one Part-Time row (a count only)",
+      "path": "data/raw/payroll/memphis/repeated-names-part-time.json",
+      "retrieved": "2026-12-16",
+      "sha256": "d69644a1a9ecbdcfd8118e1e521938e57f852c506462b7e1f0da1e3df0bf0e9d",
+      "bytes": 13
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Category%3D%27Regular%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Person_Name&having=COUNT%28ObjectId%29+%3E+1&returnCountOnly=true&f=json",
+      "label": "COM Employee Titles and Salaries, the number of names on more than one Regular row (a count only)",
+      "path": "data/raw/payroll/memphis/repeated-names-regular.json",
+      "retrieved": "2026-12-16",
+      "sha256": "1c03eece93dc96316085eb0f9931454412eeff9533ea95f61b4c35f762e4d263",
+      "bytes": 14
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27City+Attorney%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, City Attorney rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/city-attorney.json",
+      "retrieved": "2026-12-16",
+      "sha256": "fa8ed27d03bf667adbbe1fa274a573636b438d37050cd37ac8220842050fac30",
+      "bytes": 7296
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27City+Court+Clerk%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, City Court Clerk rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/city-court-clerk.json",
+      "retrieved": "2026-12-16",
+      "sha256": "d2293317780cc86ba3248d5cf5411897a0ebd5d0f180fa4af35752b7bb863d1c",
+      "bytes": 2849
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27City+Engineering%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, City Engineering rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/city-engineering.json",
+      "retrieved": "2026-12-16",
+      "sha256": "3501754abb3d37d107b1de5194a54fb1546cdc8479b6eab5d38da786a2bcf1f7",
+      "bytes": 12908
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Executive%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Executive rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/executive.json",
+      "retrieved": "2026-12-16",
+      "sha256": "69123f11e30318a58e9baa63b0f1d05cddd250a63d3bbecd0198910813dab39d",
+      "bytes": 17731
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Finance+and+Administration%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Finance and Administration rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/finance-and-administration.json",
+      "retrieved": "2026-12-16",
+      "sha256": "a05b760de5786e4778a087a2c8ff5aaa274b5e8d8ad987c50b7eeb430f581219",
+      "bytes": 15235
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Fire+Services%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Fire Services rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/fire-services.json",
+      "retrieved": "2026-12-16",
+      "sha256": "b9b31c3689fc875a3e94f654d0b55fcbd063c35c2ca8c8c38c026058415d7254",
+      "bytes": 17114
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27General+Services%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, General Services rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/general-services.json",
+      "retrieved": "2026-12-16",
+      "sha256": "583786f76453d701f4a79a74b4d0e438a9fba0fd19991ca05428ccbdb8fa3401",
+      "bytes": 13623
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Housing+and+Community+Development%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Housing and Community Development rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/housing-and-community-development.json",
+      "retrieved": "2026-12-16",
+      "sha256": "ea5501bf5d696618e1b5e3182f61ba56c16cbeb36f15d46ef0d90d66cc92d17e",
+      "bytes": 10984
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Human+Resources%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Human Resources rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/human-resources.json",
+      "retrieved": "2026-12-16",
+      "sha256": "da455342e5e943bbd11fcad0df29b49731f3327846a34c6a7437d73e6f0fb711",
+      "bytes": 16077
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Information+Technology%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Information Technology rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/information-technology.json",
+      "retrieved": "2026-12-16",
+      "sha256": "5350560f1452fe4f06da0297bbae278b9a779192c4f4aff563b741da2a653430",
+      "bytes": 9885
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Judicial%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Judicial rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/judicial.json",
+      "retrieved": "2026-12-16",
+      "sha256": "f6d246a08c19d46699b25a5d23fa23b6d519c80efe21e2e5720ae93f9b2815bf",
+      "bytes": 1626
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Legislative%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Legislative rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/legislative.json",
+      "retrieved": "2026-12-16",
+      "sha256": "93dedcce93663c255ca3b4292edcc8dce72081d54d53307677d99ba811b464b5",
+      "bytes": 4172
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Library+Services%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Library Services rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/library-services.json",
+      "retrieved": "2026-12-16",
+      "sha256": "385aabff61a69aaabc2b4dd14127a47993473d7aafcb0b8d19adff66735992a9",
+      "bytes": 28452
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Memphis+Parks%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Memphis Parks rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/memphis-parks.json",
+      "retrieved": "2026-12-16",
+      "sha256": "71ea2a0feaa7d8761a57373811245a5633651ef21e5645d3cd029823820c6e30",
+      "bytes": 19641
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Police+Services%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Police Services rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/police-services.json",
+      "retrieved": "2026-12-16",
+      "sha256": "73685481df4c219a873c969cd44c0844fad7148534839c242af245e168ddc68c",
+      "bytes": 26689
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Public+Works%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Public Works rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/public-works.json",
+      "retrieved": "2026-12-16",
+      "sha256": "fd9decc9ebea13a9bf18ee9aef426fc4621b02c6ae3a6f69bc7e9a8621aeaaa8",
+      "bytes": 27635
+    },
+    {
+      "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27Solid+Waste%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+      "label": "COM Employee Titles and Salaries, Solid Waste rows counted by division, title, category, salary and rate (outStatistics; no names)",
+      "path": "data/raw/payroll/memphis/groups/solid-waste.json",
+      "retrieved": "2026-12-16",
+      "sha256": "edbb84f7561f15899149439fb4b6251bc051a9d4440cf5cf895ab782be167053",
+      "bytes": 7999
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/8407de8108474e1e987fc7c583fb1ad7?f=json",
+      "label": "COM Employee Titles and Salaries, ArcGIS item metadata (snippet, description, license)",
+      "path": "data/raw/payroll/memphis/item.json",
+      "retrieved": "2026-12-16",
+      "sha256": "e27a1c1e2b56a138931707f06d72b240982fb130bd1ce31acd2c4909b55e9822",
+      "bytes": 1647
+    }
+  ]
+}

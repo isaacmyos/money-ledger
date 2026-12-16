@@ -1,0 +1,42 @@
+[
+  {
+    "id": "payroll-memphis-counts",
+    "name": "City of Memphis, COM Employee Titles and Salaries",
+    "dataset": "The table's row count, its rows and summed salaries by division and by category, and the counts of distinct names and of names on two rows, counted on the City's server (counts only, no name returned; this is the count by division's address), which the grouped answers equal",
+    "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Annual_Salary%22%2C%22outStatisticFieldName%22%3A%22salaries%22%7D%5D&groupByFieldsForStatistics=Division_Name&orderByFields=Division_Name&f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-16",
+    "sha256": "538783f9cb5add8405dfb4cca6b927d5536e1040b1199f072eba800f41284c0c",
+    "terms": "Public record of the City of Memphis, published by its Office of Performance Management on data.memphistn.gov; no license is attached to the item, and no terms of use were found on data.memphistn.gov or memphistn.gov (docs/data-terms.md, class A). Nothing was clicked or submitted: the table was read through the City's public query API, counted on the server by every column but the names."
+  },
+  {
+    "id": "payroll-memphis-dictionary",
+    "name": "City of Memphis, COM Employee Titles and Salaries",
+    "dataset": "The City's data dictionary for the table (PDF, linked from the item's description): what each record and field is, where the data come from and how often they are updated",
+    "url": "https://memegis.maps.arcgis.com/sharing/rest/content/items/5476005a4a0c482687826d2a4495be8e/data",
+    "coversYear": 2025,
+    "retrieved": "2026-12-16",
+    "sha256": "a8b1ad5a3eefa702315379e5731b17831242dc1faee146d69eedbb14c27a8a1c",
+    "terms": "Public record of the City of Memphis, published by its Office of Performance Management on data.memphistn.gov; no license is attached to the item, and no terms of use were found on data.memphistn.gov or memphistn.gov (docs/data-terms.md, class A). Nothing was clicked or submitted: the table was read through the City's public query API, counted on the server by every column but the names."
+  },
+  {
+    "id": "payroll-memphis-groups",
+    "name": "City of Memphis, COM Employee Titles and Salaries",
+    "dataset": "Every row of the table counted on the City's server by Division_Name, Job_Title, Category, Annual_Salary, Hourly_or_Per_Event_Rate (outStatistics; no name requested or returned), one division at a time: 17 answers (this is the first one's address). data/raw-manifests/payroll-memphis.json lists each answer's SHA-256.",
+    "url": "https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/COM_Employee_Salaries/FeatureServer/0/query?where=Division_Name%3D%27City+Attorney%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&orderByFields=Division_Name%2CJob_Title%2CCategory%2CAnnual_Salary%2CHourly_or_Per_Event_Rate&f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-16",
+    "sha256": null,
+    "terms": "Public record of the City of Memphis, published by its Office of Performance Management on data.memphistn.gov; no license is attached to the item, and no terms of use were found on data.memphistn.gov or memphistn.gov (docs/data-terms.md, class A). Nothing was clicked or submitted: the table was read through the City's public query API, counted on the server by every column but the names."
+  },
+  {
+    "id": "payroll-memphis-item",
+    "name": "City of Memphis, COM Employee Titles and Salaries",
+    "dataset": "The dataset's ArcGIS item on data.memphistn.gov: its snippet (\"Data is as of January 2025\"), description and license (none)",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/8407de8108474e1e987fc7c583fb1ad7?f=json",
+    "coversYear": 2025,
+    "retrieved": "2026-12-16",
+    "sha256": "e27a1c1e2b56a138931707f06d72b240982fb130bd1ce31acd2c4909b55e9822",
+    "terms": "Public record of the City of Memphis, published by its Office of Performance Management on data.memphistn.gov; no license is attached to the item, and no terms of use were found on data.memphistn.gov or memphistn.gov (docs/data-terms.md, class A). Nothing was clicked or submitted: the table was read through the City's public query API, counted on the server by every column but the names."
+  }
+]
