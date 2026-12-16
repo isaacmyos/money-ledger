@@ -1,24 +1,19 @@
 // The redesign's tabs (docs/redesign-2026-12.md §4.1, step 6): every tab tabsFor() lists is a
 // page, no tab is empty, tabs without data are absent, and the household calculator adds up.
-import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { PlaceFile } from "../../schema/types.ts";
-import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
-import { deriveIndex } from "../../site/pages/index-data.ts";
-import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
 import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
+import { siteData, sitePages, type SitePages } from "./site-pages.ts";
 
-const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
-let pages: Map<string, string>;
+let pages: SitePages;
 
 beforeAll(async () => {
-  data = await loadSiteData(join(ROOT, "data"));
-  pages = new Map(
-    renderSite(data, deriveIndex(data.places)).map((p: RenderedPage) => [p.path, p.html]),
-  );
-}, 60_000);
+  data = await siteData();
+  // Every page, read from disk one at a time (site-pages.ts).
+  pages = await sitePages("site");
+}, 300_000);
 
 const placesOf = (kind?: string): PlaceFile[] =>
   data.places.filter(
@@ -85,7 +80,8 @@ describe("tabs", () => {
   });
 
   it("never say 'coming soon'", () => {
-    for (const [path, html] of pages) expect(html.toLowerCase(), path).not.toContain("coming soon");
+    for (const [path, html] of pages.entries())
+      expect(html.toLowerCase(), path).not.toContain("coming soon");
   });
 });
 

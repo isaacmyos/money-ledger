@@ -2,29 +2,24 @@
 // and Pensions & debt appear exactly where a file is, keep their dataset's own year labels, never
 // name an individual, never compare an incomplete checkbook year, never annualize March payroll,
 // carry a publisher's license, and make the Overview's cards and notes follow the data.
-import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { isBienniumOnly } from "../../schema/budgets.ts";
 import { INDIVIDUALS_LABEL } from "../../schema/checkbook.ts";
 import type { PlaceFile } from "../../schema/types.ts";
-import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
 import { extras } from "../../site/pages/extras-data.ts";
-import { deriveIndex } from "../../site/pages/index-data.ts";
-import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
 import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
+import { siteData, sitePages, type SitePages } from "./site-pages.ts";
 import { money } from "../../site/ui/format.ts";
 
-const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
-let pages: Map<string, string>;
+let pages: SitePages;
 
 beforeAll(async () => {
-  data = await loadSiteData(join(ROOT, "data"));
-  pages = new Map(
-    renderSite(data, deriveIndex(data.places)).map((p: RenderedPage) => [p.path, p.html]),
-  );
-}, 90_000);
+  data = await siteData();
+  // Every page, read from disk one at a time (site-pages.ts).
+  pages = await sitePages("site");
+}, 300_000);
 
 const places = (): PlaceFile[] => data.places.filter((f) => f.place.kind !== "federal");
 const text = (html: string): string =>

@@ -228,15 +228,14 @@ describe("each place's findings page", () => {
   });
 
   it('says "AI-written" nowhere, on any page', { timeout: 60_000 }, () => {
-    const pages = [
-      ...detail.values(),
-      renderFindingsNational(data, data.findings.summary!),
-      ...data.places.flatMap((p) => renderPlace(data, p).map((r) => r.html)),
-    ];
-    for (const html of pages) {
+    const check = (html: string): void => {
       expect(html).not.toMatch(/AI-written|written by an AI|AI model/i);
       expect(html).not.toContain("af-ai");
-    }
+    };
+    for (const html of detail.values()) check(html);
+    check(renderFindingsNational(data, data.findings.summary!));
+    // Every place's pages, a place at a time, so they are never all held at once.
+    for (const p of data.places) for (const r of renderPlace(data, p)) check(r.html);
     expect(JSON.stringify(GLOSSARY)).not.toMatch(/AI-written|written by an AI/i);
   });
 

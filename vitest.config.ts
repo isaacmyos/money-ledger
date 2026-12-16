@@ -1,5 +1,40 @@
 import { defineConfig } from "vitest/config";
 
+/**
+ * The tests that load all of data/ and read the whole rendered site. Each holds the site's data
+ * (about 650 MB once loaded) and reads its pages from disk one at a time (tests/site/site-pages.ts);
+ * the heap limit makes the worker collect as it goes, so one of these files peaks near 1.3 GB
+ * instead of growing to whatever the machine has free.
+ */
+const SITE = [
+  "tests/site/**/*.test.ts",
+  "tests/transparency/pages.test.ts",
+  "tests/ask/accuracy.test.ts",
+  "tests/ask/methods.test.ts",
+  "tests/ask/mount.test.ts",
+];
+
 export default defineConfig({
-  test: { include: ["tests/**/*.test.ts", "pipeline/**/*.test.ts", "site/**/*.test.ts"] },
+  test: {
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "unit",
+          include: ["tests/**/*.test.ts", "pipeline/**/*.test.ts", "site/**/*.test.ts"],
+          exclude: SITE,
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "site",
+          include: SITE,
+          execArgv: ["--max-old-space-size=1152"],
+          // A folder per run for the rendered pages, shared by the site tests (site-pages.ts).
+          globalSetup: ["tests/setup/site-pages-dir.ts"],
+        },
+      },
+    ],
+  },
 });

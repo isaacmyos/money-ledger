@@ -1,28 +1,32 @@
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
-import { deriveIndex } from "../../site/pages/index-data.ts";
-import { renderSite } from "../../site/pages/site.ts";
 import { LAUNCHED, SITE_URL } from "../../site/seo/config.ts";
-import { finishSite, type Finished } from "../../site/seo/index.ts";
+import { finishSite, prepareFinish, type Finisher } from "../../site/seo/index.ts";
+import { siteData, sitePages, type SitePages } from "./site-pages.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MAX_IMAGE_BYTES = 150 * 1024;
 let data: SiteData;
-let rendered: ReturnType<typeof renderSite>;
-let done: Finished;
+let pages: SitePages;
+let finisher: Finisher;
 
 beforeAll(async () => {
-  data = await loadSiteData(join(ROOT, "data"));
-  rendered = renderSite(data, deriveIndex(data.places));
-  done = await finishSite(rendered, data, join(ROOT, "site", "static"));
-}, 60_000);
+  data = await siteData();
+  // Every page, read from disk one at a time (site-pages.ts), and finished as the build does.
+  pages = await sitePages("site");
+  finisher = await prepareFinish(pages.paths, data, join(ROOT, "site", "static"));
+}, 300_000);
+
+/** Every page as the build writes it, one at a time: what finishSite's pages are. */
+function* finished(): Generator<{ path: string; html: string }> {
+  for (const p of pages) yield { path: p.path, html: finisher.head(p.path, p.html) };
+}
 
 const html = (path: string): string => {
-  const found = done.pages.find((p) => p.path === path);
+  const found = pages.get(path);
   if (found === undefined) throw new Error(`No page at /${path}/`);
-  return found.html;
+  return finisher.head(path, found);
 };
 const meta = (page: string, attr: "name" | "property", key: string): string | undefined =>
   new RegExp(`<meta ${attr}="${key}" content="([^"]*)">`).exec(page)?.[1];
@@ -53,7 +57,7 @@ describe("link-preview tags", () => {
   });
 
   it("gives every page exactly one icon link to the SVG, and the manifest", () => {
-    for (const p of done.pages) {
+    for (const p of finished()) {
       expect(p.html.match(/<link rel="icon" href="\/favicon\.svg"/g), p.path).toHaveLength(1);
       expect(p.html, p.path).toContain('<link rel="manifest" href="/manifest.webmanifest">');
     }
@@ -64,11 +68,11 @@ describe("link-preview tags", () => {
 
 describe("preview images", () => {
   const files = (): Map<string, Buffer | string> =>
-    new Map(done.files.map((f) => [f.path, f.body]));
+    new Map(finisher.files.map((f) => [f.path, f.body]));
 
   it("exist for every page's og:image, as PNGs under 150 KB", () => {
     const byPath = files();
-    for (const p of done.pages) {
+    for (const p of finished()) {
       const src = /property="og:image" content="[^"]*?\/(og\/[^"]+)"/.exec(p.html)?.[1];
       const body = src === undefined ? undefined : byPath.get(src);
       expect(Buffer.isBuffer(body), `/${p.path}/ -> ${src}`).toBe(true);
@@ -81,7 +85,7 @@ describe("preview images", () => {
   });
 
   it("has a card for the home, federal, transparency, every state and every city", () => {
-    const keys = new Set(done.files.map((f) => f.path));
+    const keys = new Set(finisher.files.map((f) => f.path));
     for (const key of ["home", "federal"]) expect(keys.has(`og/${key}.png`), key).toBe(true);
     for (const f of data.places)
       expect(keys.has(`og/${f.place.slug.replace(/\//g, "-")}.png`), f.place.slug).toBe(true);
@@ -124,7 +128,7 @@ describe("cities are named with their state", () => {
 
 describe("sitemap.xml and robots.txt", () => {
   const body = (name: string): string =>
-    String(done.files.find((f) => f.path === name)?.body ?? "");
+    String(finisher.files.find((f) => f.path === name)?.body ?? "");
 
   it("is well-formed and lists every page once, with the data date as lastmod", () => {
     const xml = body("sitemap.xml");
@@ -136,7 +140,7 @@ describe("sitemap.xml and robots.txt", () => {
     expect(entries.length).toBe((xml.match(/<url>/g) ?? []).length);
     const locs = entries.map((e) => e[1]);
     expect(new Set(locs).size).toBe(locs.length);
-    const expected = rendered.map((p) => `${SITE_URL}/${p.path === "" ? "" : `${p.path}/`}`);
+    const expected = pages.paths.map((p) => `${SITE_URL}/${p === "" ? "" : `${p}/`}`);
     expect([...locs].sort()).toEqual([...expected].sort());
     for (const e of entries) expect(e[2]).toBe(data.updated);
     expect(data.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -152,7 +156,10 @@ describe("sitemap.xml and robots.txt", () => {
 describe("the style guide (review M15)", () => {
   it("is never in the sitemap, and is never indexed", async () => {
     const extra = await finishSite(
-      [...rendered.slice(0, 1), { path: "styleguide", html: rendered[0]?.html ?? "" }],
+      [
+        { path: "", html: pages.html("") },
+        { path: "styleguide", html: pages.html("") },
+      ],
       data,
       join(ROOT, "site", "static"),
     );
@@ -166,7 +173,7 @@ describe("the style guide (review M15)", () => {
 
 describe("404 page and manifest", () => {
   it("is written as 404.html with a search form and popular places", () => {
-    const page = String(done.files.find((f) => f.path === "404.html")?.body);
+    const page = String(finisher.files.find((f) => f.path === "404.html")?.body);
     expect(page).toContain('action="/places/"');
     expect(page).toContain('href="/federal/"');
     expect(page).toContain('<meta name="robots" content="noindex, nofollow">');
@@ -175,9 +182,9 @@ describe("404 page and manifest", () => {
 
   it("has a manifest whose icons are all built", () => {
     const manifest = JSON.parse(
-      String(done.files.find((f) => f.path === "manifest.webmanifest")?.body),
+      String(finisher.files.find((f) => f.path === "manifest.webmanifest")?.body),
     ) as { icons: { src: string }[] };
-    const paths = new Set(done.files.map((f) => `/${f.path}`));
+    const paths = new Set(finisher.files.map((f) => `/${f.path}`));
     for (const i of manifest.icons)
       expect(paths.has(i.src) || i.src === "/favicon.svg", i.src).toBe(true);
   });

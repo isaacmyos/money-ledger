@@ -2,40 +2,40 @@
 // District (one government), consolidated city-counties and Commonwealths; the headline's two
 // largest categories against the "Of every $100" bar beside it; and one rounding for the bar and
 // the category list (QA states-a, states-b, states-c, cities-a and cities-b, December 2026).
-import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { REVENUE_SOURCES, SPENDING_FUNCTIONS } from "../../schema/types.ts";
-import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
-import { deriveIndex } from "../../site/pages/index-data.ts";
 import { revenueLabel, spendingLabel } from "../../site/pages/labels.ts";
 import { largest } from "../../site/pages/place.ts";
-import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
-import { loadTransparency, type WithTransparency } from "../../site/pages/transparency-data.ts";
-import { renderTransparency } from "../../site/pages/transparency.ts";
+import {
+  joinedPaths,
+  joinPlace,
+  siteDataWithTransparency,
+  sitePages,
+  type SitePages,
+} from "./site-pages.ts";
 import { plainWords } from "../../site/ui/words.ts";
 
-const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
-let pages: RenderedPage[];
+let pages: SitePages;
 let placePages: { path: string; html: string; kind: "state" | "city"; scope: string }[];
 
 beforeAll(async () => {
   // As the build renders: with the transparency data, so audit cards and evidence pages are in.
-  const base = await loadSiteData(join(ROOT, "data"));
-  const t = await loadTransparency(join(ROOT, "data"));
-  if (t === null) throw new Error("no transparency data");
-  const site: WithTransparency = { ...base, transparency: t };
-  data = site;
-  pages = [...renderSite(site, deriveIndex(site.places)), ...renderTransparency(site, t)];
+  // Every page is read from disk one at a time (site-pages.ts).
+  data = await siteDataWithTransparency();
+  pages = await sitePages("with-transparency");
   placePages = data.places
     .filter((f) => f.place.kind !== "federal")
     .flatMap((f) =>
       pages
-        .filter((p) => p.path === f.place.slug || p.path === `${f.place.slug}/state-and-local`)
+        .where((path) => path === f.place.slug || path === `${f.place.slug}/state-and-local`)
         .map((p) => ({
           path: p.path,
-          html: joinPlace(pages, p.path),
+          // Joined when a test reads it, so the joined pages are never all held at once.
+          get html(): string {
+            return joinPlace(pages, p.path);
+          },
           kind: f.place.kind as "state" | "city",
           scope:
             f.place.kind === "city"
@@ -45,47 +45,9 @@ beforeAll(async () => {
                 : "state",
         })),
     );
-  // The whole site (about 1,300 pages since the redesign's tabs) renders here: give it time
-  // on a busy runner.
-}, 60_000);
-
-/** The tabs of a place's pages, after its address (redesign §4.1). */
-const TAB_KEYS = [
-  "revenue",
-  "spending",
-  "agencies",
-  "workforce",
-  "debt",
-  "federal-money",
-  "audit-findings",
-  "transparency",
-  "cities",
-  "budget",
-  "sources",
-  // The federal government's own tabs.
-  "this-year",
-  "states",
-];
-
-/**
- * A place's pages in one scope, joined: the Overview and every tab. The redesign moved the
- * sections of the old single place page into tabs, so what a test read on /mn/ it now reads
- * across /mn/, /mn/spending/, /mn/debt/ and the rest.
- */
-function joinPlace(all: readonly { path: string; html: string }[], path: string): string {
-  const slug = path.replace(/\/state-and-local$/, "");
-  const scoped = new Set(["revenue", "spending", "workforce", "debt"]);
-  const mine = (p: { path: string }) =>
-    p.path === path ||
-    TAB_KEYS.some(
-      (k) =>
-        p.path === `${scoped.has(k) ? path : slug}/${k}` ||
-        (!scoped.has(k) && p.path === `${slug}/${k}`),
-    );
-  const found = all.filter(mine);
-  if (found.length === 0) throw new Error(`No pages for /${path}/`);
-  return found.map((p) => p.html).join("\n");
-}
+  // Which pages each place joins is found here, once, rather than in each test.
+  for (const p of placePages) joinedPaths(pages, p.path);
+}, 300_000);
 
 const words = (html: string): string =>
   html
@@ -142,7 +104,7 @@ function listRows(html: string): { label: string; percent: string }[] {
 describe("the District, consolidated governments and Commonwealths", () => {
   it("speaks of the District as one government, by its name in a sentence", () => {
     for (const path of ["dc", "dc/audit-findings", "dc/transparency"]) {
-      const html = pages.find((p) => p.path === path)?.html;
+      const html = pages.get(path);
       if (html === undefined) throw new Error(`no page at /${path}/`);
       const main = words(html.slice(html.indexOf("<main"), html.indexOf("</main>")));
       expect(main, path).not.toMatch(
@@ -164,7 +126,7 @@ describe("the District, consolidated governments and Commonwealths", () => {
 
   it("names consolidated city-counties by their government", () => {
     const headline = (path: string) =>
-      words(between(pages.find((p) => p.path === path)?.html ?? "", /<h1[^>]*>/, "</h1>")[0] ?? "");
+      words(between(pages.get(path) ?? "", /<h1[^>]*>/, "</h1>")[0] ?? "");
     expect(headline("co/denver")).toMatch(/^The City and County of Denver spent/);
     expect(headline("hi/honolulu")).toMatch(/^The City and County of Honolulu spent/);
     expect(headline("ca/san-francisco")).toMatch(/^The City and County of San Francisco spent/);
@@ -172,7 +134,7 @@ describe("the District, consolidated governments and Commonwealths", () => {
     expect(headline("ky/louisville")).toMatch(/^Louisville Metro Government spent/);
     expect(headline("tn/nashville")).toMatch(/^Nashville's metro government spent/);
     expect(headline("ny/new-york-city")).toMatch(/^New York City's government spent/);
-    const nashville = words(pages.find((p) => p.path === "tn/nashville")?.html ?? "");
+    const nashville = words(pages.get("tn/nashville") ?? "");
     expect(nashville).toContain("Nashville, Tennessee · Metro government");
     expect(nashville).not.toContain("city government's");
   });
@@ -200,80 +162,96 @@ describe("every place page's first screen", () => {
     expect(slugs.size).toBe(115);
   });
 
-  it("starts each headline with a capital and never capitalizes 'The' mid-sentence", () => {
-    for (const p of placePages) {
-      const h1 = words(between(p.html, /<h1[^>]*>/, "</h1>")[0] ?? "");
-      expect(h1, p.path).toMatch(/^[A-Z]/);
-      const main = words(p.html.slice(p.html.indexOf("<main"), p.html.indexOf("</main>")));
-      expect(main, p.path).not.toMatch(/[a-z,] The (District|City and County|Municipality)\b/);
-      expect(main, p.path).not.toMatch(/[^\s] {2}[^\s]/);
-    }
-  });
-
-  it("names the bar's two largest rows in the headline, with the preposition repeated around an 'and'", () => {
-    const phrases = (kind: "state" | "city") =>
-      new Map<string, string>([
-        ...SPENDING_FUNCTIONS.map(
-          (f) => [spendingLabel(f, kind).list, spendingLabel(f, kind).phrase] as const,
-        ),
-        ...REVENUE_SOURCES.map(
-          (s) => [revenueLabel(s, kind).list, revenueLabel(s, kind).phrase] as const,
-        ),
-      ]);
-    let checked = 0;
-    for (const p of placePages) {
-      // The lede closes the hero's sentence (redesign §5.1).
-      const lede = words(between(p.html, /<p class="hero-detail">/, "</p>")[0] ?? "");
-      // A hero with no lede (an estimate, a count known to be short) names no largest rows.
-      if (!/took in|spent/.test(lede)) continue;
-      const names = phrases(p.kind);
-      for (const [title, preposition] of [
-        [/^Of every \$100 (it|they) took in$/, "from"],
-        [/^Of every \$100 (it|they) spent$/, "on"],
-      ] as const) {
-        const rows = barRows(p.html, title).filter((r) => r.label !== "Everything else");
-        const [a, b] = rows.map((r) => names.get(r.label));
-        if (a === undefined || b === undefined) continue;
-        // The same rule the page uses, by the bar's own rows: "from A and from B and C" is
-        // never written as "from A and B and C".
-        const expected = largest(0, [a, b], preposition).replace(/^, the most /, "");
-        expect(lede.replace(/ mostly /g, " the most "), p.path).toContain(expected);
-        checked += 1;
+  // Reads every place's joined pages from disk: give it time on a busy runner.
+  it(
+    "starts each headline with a capital and never capitalizes 'The' mid-sentence",
+    { timeout: 120_000 },
+    () => {
+      for (const p of placePages) {
+        const h1 = words(between(p.html, /<h1[^>]*>/, "</h1>")[0] ?? "");
+        expect(h1, p.path).toMatch(/^[A-Z]/);
+        const main = words(p.html.slice(p.html.indexOf("<main"), p.html.indexOf("</main>")));
+        expect(main, p.path).not.toMatch(/[a-z,] The (District|City and County|Municipality)\b/);
+        expect(main, p.path).not.toMatch(/[^\s] {2}[^\s]/);
       }
-    }
-    expect(checked).toBeGreaterThan(200);
-  });
+    },
+  );
 
-  it("uses one rounding for the bar and the list: the same whole share, summing to 100", () => {
-    let compared = 0;
-    for (const p of placePages) {
-      for (const [bar, list] of [
-        [/^Of every \$100 (it|they) took in/, "revenue"],
-        [/^Of every \$100 (it|they) spent/, "spending"],
-      ] as const) {
-        const rows = barRows(p.html, bar);
-        if (rows.length === 0) continue;
-        expect(
-          rows.reduce((sum, r) => sum + r.dollars, 0),
-          p.path,
-        ).toBe(100);
-        expect(
-          rows.every((r) => r.dollars >= 1),
-          `${p.path}: a row under $1`,
-        ).toBe(true);
-        // The revenue rows give each source's whole share, from the bar's one rounding.
-        if (list !== "revenue") continue;
-        const shares = new Map(listRows(p.html).map((r) => [r.label, r.percent]));
-        for (const r of rows.filter((x) => x.label !== "Everything else")) {
-          expect(shares.get(r.label), `${p.path}: ${r.label}`).toBe(`${r.dollars}%`);
-          compared += 1;
+  // Reads every place's joined pages from disk: give it time on a busy runner.
+  it(
+    "names the bar's two largest rows in the headline, with the preposition repeated around an 'and'",
+    { timeout: 120_000 },
+    () => {
+      const phrases = (kind: "state" | "city") =>
+        new Map<string, string>([
+          ...SPENDING_FUNCTIONS.map(
+            (f) => [spendingLabel(f, kind).list, spendingLabel(f, kind).phrase] as const,
+          ),
+          ...REVENUE_SOURCES.map(
+            (s) => [revenueLabel(s, kind).list, revenueLabel(s, kind).phrase] as const,
+          ),
+        ]);
+      let checked = 0;
+      for (const p of placePages) {
+        // The lede closes the hero's sentence (redesign §5.1).
+        const lede = words(between(p.html, /<p class="hero-detail">/, "</p>")[0] ?? "");
+        // A hero with no lede (an estimate, a count known to be short) names no largest rows.
+        if (!/took in|spent/.test(lede)) continue;
+        const names = phrases(p.kind);
+        for (const [title, preposition] of [
+          [/^Of every \$100 (it|they) took in$/, "from"],
+          [/^Of every \$100 (it|they) spent$/, "on"],
+        ] as const) {
+          const rows = barRows(p.html, title).filter((r) => r.label !== "Everything else");
+          const [a, b] = rows.map((r) => names.get(r.label));
+          if (a === undefined || b === undefined) continue;
+          // The same rule the page uses, by the bar's own rows: "from A and from B and C" is
+          // never written as "from A and B and C".
+          const expected = largest(0, [a, b], preposition).replace(/^, the most /, "");
+          expect(lede.replace(/ mostly /g, " the most "), p.path).toContain(expected);
+          checked += 1;
         }
       }
-    }
-    expect(compared).toBeGreaterThan(700);
-  });
+      expect(checked).toBeGreaterThan(200);
+    },
+  );
 
-  it("says the first screen's change is per resident", () => {
+  // Reads every place's joined pages from disk: give it time on a busy runner.
+  it(
+    "uses one rounding for the bar and the list: the same whole share, summing to 100",
+    { timeout: 120_000 },
+    () => {
+      let compared = 0;
+      for (const p of placePages) {
+        for (const [bar, list] of [
+          [/^Of every \$100 (it|they) took in/, "revenue"],
+          [/^Of every \$100 (it|they) spent/, "spending"],
+        ] as const) {
+          const rows = barRows(p.html, bar);
+          if (rows.length === 0) continue;
+          expect(
+            rows.reduce((sum, r) => sum + r.dollars, 0),
+            p.path,
+          ).toBe(100);
+          expect(
+            rows.every((r) => r.dollars >= 1),
+            `${p.path}: a row under $1`,
+          ).toBe(true);
+          // The revenue rows give each source's whole share, from the bar's one rounding.
+          if (list !== "revenue") continue;
+          const shares = new Map(listRows(p.html).map((r) => [r.label, r.percent]));
+          for (const r of rows.filter((x) => x.label !== "Everything else")) {
+            expect(shares.get(r.label), `${p.path}: ${r.label}`).toBe(`${r.dollars}%`);
+            compared += 1;
+          }
+        }
+      }
+      expect(compared).toBeGreaterThan(700);
+    },
+  );
+
+  // Reads every place's joined pages from disk: give it time on a busy runner.
+  it("says the first screen's change is per resident", { timeout: 120_000 }, () => {
     for (const p of placePages) {
       // The hero's sentence: "That's $X per resident, 4.3% more than fiscal 2023 …".
       const detail = words(between(p.html, /<p class="hero-detail">/, "</p>")[0] ?? "");
@@ -289,7 +267,7 @@ describe("transparency evidence", () => {
   it("never says we haven't checked under our own check of the state's pages (QA states-c 4)", () => {
     let own = 0;
     // The evidence pages are each state's Transparency tab now (redesign D4).
-    for (const p of pages.filter((x) => /^[a-z]{2}\/transparency$/.test(x.path))) {
+    for (const p of pages.where((path) => /^[a-z]{2}\/transparency$/.test(path))) {
       for (const item of p.html.split('<li class="tr-item').slice(1)) {
         if (!item.includes("tr-own-check")) continue;
         own += 1;
@@ -301,7 +279,7 @@ describe("transparency evidence", () => {
   });
 
   it("counts a No as an answer, never as a gap (QA states-b P2, states-c 3)", () => {
-    for (const p of pages.filter((x) => /^transparency\/[a-z]{2}$/.test(x.path))) {
+    for (const p of pages.where((path) => /^transparency\/[a-z]{2}$/.test(path))) {
       const lede = words(between(p.html, /<p class="intro-lede">/, "</p>")[0] ?? "");
       expect(lede, p.path).toMatch(
         /We could check (all 16|\d+ of the 16) criteria; (none of the answers is no|1 of the answers is no|\d+ of the answers are no)\./,

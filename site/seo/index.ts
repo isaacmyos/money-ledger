@@ -16,15 +16,39 @@ export interface Finished {
   images: { rendered: number; cached: number; ms: number };
 }
 
+/** The finishing pass for a set of pages: their head tags one page at a time, and the files. */
+export interface Finisher {
+  /** A page with its link-preview tags; throws for a path the finisher wasn't prepared with. */
+  head(path: string, html: string): string;
+  files: OutFile[];
+  /** Preview images drawn and read from the cache, and the time they took. */
+  images: { rendered: number; cached: number; ms: number };
+}
+
 export async function finishSite(
   rendered: readonly RenderedPage[],
   data: SiteData,
   staticDir: string,
 ): Promise<Finished> {
-  const cards = cardsFor(
-    data,
+  const finisher = await prepareFinish(
     rendered.map((p) => p.path),
+    data,
+    staticDir,
   );
+  const pages = rendered.map((p) => ({ path: p.path, html: finisher.head(p.path, p.html) }));
+  return { pages, files: finisher.files, images: finisher.images };
+}
+
+/**
+ * Everything finishSite does but adding the tags to each page, from the pages' paths alone, so a
+ * caller can finish pages one at a time (tests/site/seo.test.ts reads them from disk).
+ */
+export async function prepareFinish(
+  paths: readonly string[],
+  data: SiteData,
+  staticDir: string,
+): Promise<Finisher> {
+  const cards = cardsFor(data, paths);
   const images = new Map<string, Buffer>();
   const tally = { rendered: 0, cached: 0, ms: 0 };
   const started = performance.now();
@@ -46,10 +70,6 @@ export async function finishSite(
       imageAlt: `${found.card.title}${figure}. ${found.card.caption}`,
     });
   };
-  const pages = rendered.map((p) => ({
-    path: p.path,
-    html: headed(p.path, p.html, cards.get(p.path)),
-  }));
   const files: OutFile[] = [
     ...[...images].map(([key, png]) => ({ path: `og/${key}.png`, body: png })),
     // Vercel serves /404.html for any address that isn't a page; it isn't a page of the sitemap.
@@ -58,12 +78,16 @@ export async function finishSite(
     {
       path: "sitemap.xml",
       body: sitemapXml(
-        rendered.map((p) => p.path).filter((path) => !UNLISTED_PATHS.has(path)),
+        paths.filter((path) => !UNLISTED_PATHS.has(path)),
         data.updated,
       ),
     },
     { path: "robots.txt", body: robotsTxt() },
     { path: "manifest.webmanifest", body: manifestJson() },
   ];
-  return { pages, files, images: tally };
+  return {
+    head: (path, html) => headed(path, html, cards.get(path)),
+    files,
+    images: tally,
+  };
 }

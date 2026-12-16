@@ -8,28 +8,25 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { payrollDrift, payrollGaps } from "../../pipeline/payroll/gaps.ts";
 import { INTERNAL_WORDS, validateGapsFile, type GapsFile } from "../../schema/gaps.ts";
 import type { PlaceFile } from "../../schema/types.ts";
-import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
 import { extras, payrollScope } from "../../site/pages/extras-data.ts";
 import { payrollGapNote } from "../../site/pages/payroll.ts";
 import type { Context } from "../../site/pages/place.ts";
-import { deriveIndex } from "../../site/pages/index-data.ts";
-import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
 import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
+import { siteData, sitePages, type SitePages } from "./site-pages.ts";
 import { sitemapXml } from "../../site/seo/files.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
-let pages: Map<string, string>;
+let pages: SitePages;
 let gaps: GapsFile;
 
 beforeAll(async () => {
-  data = await loadSiteData(join(ROOT, "data"));
-  pages = new Map(
-    renderSite(data, deriveIndex(data.places)).map((p: RenderedPage) => [p.path, p.html]),
-  );
+  data = await siteData();
+  // Every page, read from disk one at a time (site-pages.ts).
+  pages = await sitePages("site");
   gaps = validateGapsFile(JSON.parse(readFileSync(join(ROOT, "data", "gaps.json"), "utf8")));
-}, 90_000);
+}, 300_000);
 
 const places = (): PlaceFile[] => data.places.filter((f) => f.place.kind !== "federal");
 
@@ -137,7 +134,7 @@ describe("Budget and Agencies & payees on every place", () => {
   });
 
   it("are in the sitemap", () => {
-    const xml = sitemapXml([...pages.keys()], data.updated);
+    const xml = sitemapXml([...pages.paths], data.updated);
     expect(xml).toContain("/tx/agencies/</loc>");
     expect(xml).toContain("/ak/budget/</loc>");
   });

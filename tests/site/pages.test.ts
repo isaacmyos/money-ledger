@@ -1,34 +1,31 @@
-import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Amount, FinanceRecord, PlaceFile } from "../../schema/types.ts";
 import { SPENDING_FUNCTIONS, REVENUE_SOURCES } from "../../schema/types.ts";
 import { validateIndex } from "../../schema/validate.ts";
-import { loadSiteData } from "../../site/load.ts";
 import { buckets } from "../../site/pages/buckets.ts";
 import type { CompareData, CompareYear } from "../../site/pages/compare-data.ts";
 import { parsePick, renderComparison } from "../../site/pages/compare-view.ts";
 import { resolveReceipt, type SiteData } from "../../site/pages/data.ts";
 import { deriveIndex } from "../../site/pages/index-data.ts";
 import { renderPlace, renderScope, scopesOf } from "../../site/pages/place.ts";
-import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
 import { money } from "../../site/ui/format.ts";
 import { esc } from "../../site/ui/html.ts";
 import { withPopovers } from "./popovers.ts";
+import { firstPage, joinPlace, siteData, sitePages, type SitePages } from "./site-pages.ts";
 
-const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
-let pages: RenderedPage[];
+let pages: SitePages;
 
 beforeAll(async () => {
-  data = await loadSiteData(join(ROOT, "data"));
-  pages = renderSite(data, deriveIndex(data.places));
-  // The whole site (about 1,300 pages since the redesign's tabs) renders here: give it time
-  // on a busy runner.
-}, 60_000);
+  data = await siteData();
+  // Every page of the site, read from disk one at a time (site-pages.ts). The first test file of
+  // a run writes them: give it time on a busy runner.
+  pages = await sitePages("site");
+}, 300_000);
 
 /** A page by its address; for a place (or a place's state-and-local scope), all its tabs joined. */
 const page = (path: string): string => {
-  const found = pages.find((p) => p.path === path);
+  const found = pages.get(path);
   if (found === undefined) throw new Error(`No page at /${path}/`);
   const isPlace =
     path === "federal" ||
@@ -37,46 +34,8 @@ const page = (path: string): string => {
         f.place.kind !== "federal" &&
         (f.place.slug === path || `${f.place.slug}/state-and-local` === path),
     );
-  return isPlace ? joinPlace(pages, path) : found.html;
+  return isPlace ? joinPlace(pages, path) : found;
 };
-
-/** The tabs of a place's pages, after its address (redesign §4.1). */
-const TAB_KEYS = [
-  "revenue",
-  "spending",
-  "agencies",
-  "workforce",
-  "debt",
-  "federal-money",
-  "audit-findings",
-  "transparency",
-  "cities",
-  "budget",
-  "sources",
-  // The federal government's own tabs.
-  "this-year",
-  "states",
-];
-
-/**
- * A place's pages in one scope, joined: the Overview and every tab. The redesign moved the
- * sections of the old single place page into tabs, so what a test read on /mn/ it now reads
- * across /mn/, /mn/spending/, /mn/debt/ and the rest.
- */
-function joinPlace(all: readonly { path: string; html: string }[], path: string): string {
-  const slug = path.replace(/\/state-and-local$/, "");
-  const scoped = new Set(["revenue", "spending", "workforce", "debt"]);
-  const mine = (p: { path: string }) =>
-    p.path === path ||
-    TAB_KEYS.some(
-      (k) =>
-        p.path === `${scoped.has(k) ? path : slug}/${k}` ||
-        (!scoped.has(k) && p.path === `${slug}/${k}`),
-    );
-  const found = all.filter(mine);
-  if (found.length === 0) throw new Error(`No pages for /${path}/`);
-  return found.map((p) => p.html).join("\n");
-}
 
 const place = (path: string): string => joinPlace(pages, path);
 
@@ -103,7 +62,7 @@ describe("every page", () => {
   });
 
   it("has a page for every state, scope, city and the main sections", () => {
-    const paths = new Set(pages.map((p) => p.path));
+    const paths = new Set(pages.paths);
     for (const f of data.places.filter((p) => p.place.kind !== "federal"))
       expect(paths.has(f.place.slug), f.place.slug).toBe(true);
     for (const path of ["", "places", "federal", "compare", "methods", "corrections", "glossary"])
@@ -698,7 +657,7 @@ describe("review round 2, minor items", () => {
 
   it("gives each compare scope its own tab title (M2)", () => {
     const titles = pages
-      .filter((p) => p.path.startsWith("compare/"))
+      .where((path) => path.startsWith("compare/"))
       .map((p) => /<title>([^<]*)<\/title>/.exec(p.html)?.[1] ?? "");
     expect(new Set(titles).size).toBe(titles.length);
   });
@@ -748,7 +707,8 @@ describe("review round 2, minor items", () => {
     expect(page("data")).toContain(
       'href="https://github.com/isaacmyos/money-ledger/tree/main/data"',
     );
-    const findings = pages.find(
+    const findings = firstPage(
+      pages,
       (p) => p.path.endsWith("audit-findings") && p.html.includes(">Material weakness<"),
     );
     expect(findings?.html).toContain(

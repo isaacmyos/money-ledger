@@ -4,8 +4,8 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
-import { deriveIndex } from "../../site/pages/index-data.ts";
-import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
+import type { RenderedPage } from "../../site/pages/site.ts";
+import { renderPlace } from "../../site/pages/place.ts";
 import {
   loadTransparency,
   type TransparencyData,
@@ -39,7 +39,14 @@ function render(publish: boolean): Rendered {
   const data: WithTransparency = { ...base, transparency: tt };
   const out = {
     pages: new Map(renderTransparency(data, tt).map((p: RenderedPage) => [p.path, p.html])),
-    site: new Map(renderSite(data, deriveIndex(data.places)).map((p) => [p.path, p.html])),
+    // The site's pages these tests read: Minnesota's and Minneapolis's, each with all its tabs,
+    // exactly as renderSite renders them (it renders each place with renderPlace).
+    site: new Map(
+      data.places
+        .filter((f) => f.place.slug === "mn" || f.place.slug === "mn/minneapolis")
+        .flatMap((f) => renderPlace(data, f))
+        .map((p) => [p.path, p.html]),
+    ),
   };
   rendered.set(publish, out);
   return out;

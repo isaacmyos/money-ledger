@@ -17,15 +17,28 @@ import { searchIndex } from "./search-data.ts";
 export type { RenderedPage };
 
 export function renderSite(data: SiteData, index: readonly IndexEntry[]): RenderedPage[] {
+  return sitePageGroups(data, index).flatMap((group) => group());
+}
+
+/**
+ * The site's pages in groups, each rendered when called: the home page, each place with all its
+ * tabs, the federal pages and so on, in renderSite's order. Rendering a group at a time lets a
+ * caller write pages out without holding all of them (tests/site/site-pages.ts).
+ */
+export function sitePageGroups(
+  data: SiteData,
+  index: readonly IndexEntry[],
+): (() => RenderedPage[])[] {
   return [
-    { path: "", html: renderHome(data, index) },
-    { path: "places", html: renderPlaces(data) },
-    ...data.places.filter((f) => f.place.kind !== "federal").flatMap((f) => renderPlace(data, f)),
-    ...(data.federal.summary === null ? [] : renderFederalPages(data)),
-    ...renderCompare(data),
-    ...findingsPages(data),
-    ...findingsNationalPage(data),
-    ...renderInfoPages(data),
+    () => [
+      { path: "", html: renderHome(data, index) },
+      { path: "places", html: renderPlaces(data) },
+    ],
+    ...data.places.filter((f) => f.place.kind !== "federal").map((f) => () => renderPlace(data, f)),
+    () => (data.federal.summary === null ? [] : renderFederalPages(data)),
+    () => renderCompare(data),
+    () => [...findingsPages(data), ...findingsNationalPage(data)],
+    () => renderInfoPages(data),
   ];
 }
 
