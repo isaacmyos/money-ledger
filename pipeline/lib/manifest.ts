@@ -26,6 +26,15 @@ export function readManifest(path: string, worker: string): Manifest {
   return parsed;
 }
 
+/**
+ * Records `entry`, replacing any entry for the same URL or the same cached path. A path holds one
+ * file, and pipelines name sources after it, so a second entry for it would be a duplicate source.
+ */
+export function upsertEntry(manifest: Manifest, entry: RawFileEntry): void {
+  const others = manifest.entries.filter((e) => e.url !== entry.url && e.path !== entry.path);
+  manifest.entries.splice(0, manifest.entries.length, ...others, entry);
+}
+
 /** Entries sorted by URL so the file only changes when a source changes. */
 export function sortedManifest(manifest: Manifest): Manifest {
   const entries = [...manifest.entries].sort((a, b) => a.url.localeCompare(b.url));

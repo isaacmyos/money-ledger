@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { sha256Hex } from "../lib/hash.ts";
 import { formatJson } from "../lib/json.ts";
-import { type Manifest, readManifest, sortedManifest } from "../lib/manifest.ts";
+import { type Manifest, readManifest, sortedManifest, upsertEntry } from "../lib/manifest.ts";
 import { robotsFetch } from "../lib/robots.ts";
 import { facApiKey, requestHeaders } from "../lib/useragent.ts";
 
@@ -87,12 +87,15 @@ export async function cachedGet<T>(
   const rows = JSON.parse(body.toString("utf8")) as T[];
   mkdirSync(dirname(abs), { recursive: true });
   writeFileSync(abs, body);
-  manifest.entries.push({
+  // Replace, never add: a fresh checkout has the manifest but not data/raw/, so every URL in it is
+  // fetched again, and a second entry for the same file would be a duplicate source id.
+  const sha256 = sha256Hex(body);
+  upsertEntry(manifest, {
     url,
     label,
     path: relPath,
-    retrieved: new Date().toISOString().slice(0, 10),
-    sha256: sha256Hex(body),
+    retrieved: known?.sha256 === sha256 ? known.retrieved : new Date().toISOString().slice(0, 10),
+    sha256,
     bytes: body.length,
   });
   await saveManifest(manifest);
