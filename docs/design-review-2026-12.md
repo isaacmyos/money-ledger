@@ -1,5 +1,7 @@
 # Design review, December 2026
 
+> **History.** A record of the December 2026 design review. Its fixes are in the code, and the file is not updated. For the design system as it is now, read `site/ui/styleguide.ts` (built to `/styleguide/`); later reviews are `docs/ux-review-2.md` and `docs/code-review.md`.
+
 A critique-and-fix pass over the main pages, phone first. Three rounds of screenshots, critique and fixes, each fix inside the design system (`site/ui`), with tests. Before/after pairs are in [`images/review/`](images/review/). "Before" is the site at `79cdb5c` (the commit this review started from), built from a separate worktree; "after" is the commit named in each row.
 
 ## How it was done

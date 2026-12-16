@@ -23,10 +23,10 @@ official sources -> pipeline/<source>/ -> data/ (validated JSON) -> site/build.t
 | Add a place's checkbook (payments ledger) | `docs/checkbooks-adding-a-state.md`, `docs/checkbooks-method.md` | `pipeline/checkbooks/lib/`, one finished place such as `pipeline/checkbooks/houston/` |
 | Add a place's payroll | `docs/agents/payroll-place.md`, `docs/workforce-method.md` | `pipeline/payroll/lib/`, `pipeline/payroll/mn/` |
 | Refresh the data for a new year | `docs/REFRESH.md` | `docs/operations.md` (the scheduled refresh) |
-| Change a page or the design system | `site/ui/styleguide.ts` (built to `/styleguide/`), `docs/redesign-2026-12.md` | `site/pages/`, `site/ui/components/` |
+| Change a page or the design system | `site/ui/styleguide.ts` (built to `/styleguide/`); `docs/redesign-2026-12.md` for the history of its decisions | `site/pages/`, `site/ui/components/` |
 | Change Ask AI | `docs/operations.md`, "Ask AI" | `site/ask/` (handler, tools, number check) and `api/ask.js` |
-| Know why a figure looks odd | `docs/data-anomalies.md`, the `docs/*-method.md` for its dataset | the record's `notes` in `data/` |
-| Know what is still open | `docs/*-requests.md`, `docs/agents/queue.md` | `docs/code-review.md` (code-quality backlog) |
+| Know why a figure looks odd | `docs/data-anomalies.md` (open cases; explained ones in `docs/archive/`), the `docs/*-method.md` for its dataset | the record's `notes` in `data/` |
+| Know what is still open | the "Open items" index at the top of each `docs/*-requests.md` (answered entries are in `docs/archive/`), `docs/agents/queue.md` | `docs/code-review.md` (code-quality backlog) |
 
 ## Pipelines
 
@@ -63,7 +63,7 @@ Each state's and city's own publications differ in format, so these pipelines ha
 
 Run by hand with `npx tsx`:
 
-- `pipeline/census/anomalies-run.ts`: the anomaly scan behind `docs/data-anomalies.md` and `tests/anomalies/allowlist.json`.
+- `pipeline/census/anomalies-run.ts`: the anomaly scan behind `docs/data-anomalies.md` (open cases), `docs/archive/data-anomalies-2026.md` (explained cases) and `tests/anomalies/allowlist.json`.
 - `pipeline/flows/spotcheck.ts` and `crosscheck.ts`: `docs/flows-spotchecks.md` and `docs/flows-census-crosscheck.md`.
 - `pipeline/findings/spotcheck.ts`, `verify.ts`, `batches.ts` and `resummarize.ts`: the findings checks and summaries.
 - `pipeline/transparency/volcker.ts` (criteria 13-16, one-off) and `normalize.ts`. The other transparency evidence in `data/transparency/<fips>.json` was gathered by browser agents and is edited by hand, with a change log (`pipeline/transparency/changelog.ts`).

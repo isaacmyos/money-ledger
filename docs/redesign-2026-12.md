@@ -1,5 +1,7 @@
 # Redesign, December 2026: the Minnesota and Minneapolis look, at national depth
 
+> **History.** This is the spec the December 2026 redesign was built from; the redesign is done and this file is kept as the record of its decisions, not updated. For the design system as it is now, read `site/ui/styleguide.ts` (built to `/styleguide/`) and `site/ui/`; later reviews are `docs/ux-review-2.md` and `docs/code-review.md`.
+
 A buildable spec for giving Every Tax Dollar the same look, feel and depth as Minnesota Money Ledger (MN) and Minneapolis Money Ledger (Mpls), without losing what the national site does better: receipts, audit findings, transparency evidence, compare, the map, inflation handling, accessibility and accuracy.
 
 Spec only. Nothing in `site/` changes with this document. Side-by-side screenshots are in [`images/redesign/`](images/redesign/) (index at the end).

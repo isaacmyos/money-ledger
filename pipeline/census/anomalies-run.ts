@@ -1,14 +1,16 @@
 // Anomaly scan report.
 //
-//   npx tsx pipeline/census/anomalies-run.ts             rewrite docs/data-anomalies.md from the
-//                                                        place files and the committed allowlist
+//   npx tsx pipeline/census/anomalies-run.ts             rewrite docs/data-anomalies.md (open cases)
+//                                                        and docs/archive/data-anomalies-2026.md
+//                                                        (explained cases) from the place files and
+//                                                        the committed allowlist
 //   npx tsx pipeline/census/anomalies-run.ts --classify  also redraft tests/anomalies/allowlist.json
 //                                                        from the raw item codes (needs data/raw)
 //
 // --classify files each scan result under a checked finding (anomaly-findings.ts) or a rule
 // (anomaly-causes.ts). Run it after a data refresh only when every new case has been looked at:
 // the test exists so that a new jump can't slip onto the site unexplained.
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { PlaceFile } from "../../schema/types.ts";
@@ -43,6 +45,9 @@ import { FINDINGS, findingFor } from "./anomaly-findings.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const DOC_PATH = "docs/data-anomalies.md";
+const ARCHIVE_PATH = "docs/archive/data-anomalies-2026.md";
+const ARCHIVE_REL = "archive/data-anomalies-2026.md";
+const OPEN_ITEMS = "## Open items";
 const log = (line: string) => console.log(`[anomalies] ${line}`);
 
 const ABOUT =
@@ -154,48 +159,32 @@ const fieldLabel = (f: string) =>
 const placeLabel = (a: Anomaly) =>
   a.placeKind === "city" ? `${a.placeName}, ${a.state}` : a.placeName;
 
-function renderDoc(anomalies: readonly Anomaly[], list: Allowlist, intro: string): string {
+/** A case is open while its group's cause is "unexplained", or while it is in no group at all. */
+function isOpen(index: ReturnType<typeof allowlistIndex>, a: Anomaly): boolean {
+  const g = index.get(anomalyKey(a));
+  return g === undefined || g.cause === "unexplained";
+}
+
+/** The case tables, with each case's rank among all cases of its kind. */
+function caseTables(
+  lines: string[],
+  anomalies: readonly Anomaly[],
+  list: Allowlist,
+  keep: (a: Anomaly) => boolean,
+  titles: { swings: string; ratios: string },
+): void {
   const index = allowlistIndex(list);
-  const cell = (s: string) => s.replace(/\|/g, "\\|");
   const swings = anomalies.filter((a) => a.kind === "change");
   const ratios = anomalies.filter((a) => a.kind === "ratio");
-  const causeCount = new Map<string, number>();
-  for (const a of anomalies) {
-    const g = index.get(anomalyKey(a));
-    // Rule-assigned causes are likely, not confirmed; the table says so (review round 2, R2-M4).
-    const how = g?.checked
-      ? " (checked)"
-      : g?.cause === "unexplained"
-        ? " (flagged; not checked)"
-        : " (likely; assigned by rule, not checked)";
-    const k = g ? `${g.cause}${how}` : "NOT IN ALLOWLIST";
-    causeCount.set(k, (causeCount.get(k) ?? 0) + 1);
-  }
-  const lines: string[] = [intro.trimEnd(), ""];
-  lines.push("## Counts", "");
-  lines.push(
-    `${anomalies.length} cases: ${swings.length} year-over-year swings and ${ratios.length} revenue/spending ratios outside ${THRESHOLDS.ratio.low}-${THRESHOLDS.ratio.high}.`,
-    "",
-    "| Cause | Cases |",
-    "| --- | ---: |",
-  );
-  for (const [k, n] of [...causeCount].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])))
-    lines.push(`| ${k} | ${n} |`);
-  lines.push("", "Causes:", "");
-  for (const [k, v] of Object.entries(CAUSES)) lines.push(`- \`${k}\`: ${v}`);
-  lines.push("", "## Groups", "");
-  lines.push("| Group | Cause | Checked | Cases | Reason |", "| --- | --- | --- | ---: | --- |");
-  for (const g of list.groups)
-    lines.push(
-      `| \`${g.id}\` | ${g.cause} | ${g.checked ? "yes" : "rule"} | ${Object.keys(g.cases).length} | ${cell(g.reason)} |`,
-    );
   const table = (rows: readonly Anomaly[], title: string) => {
-    lines.push("", `## ${title}`, "");
+    const kept = rows.filter(keep);
+    lines.push("", `## ${title} (${kept.length})`, "");
     lines.push(
       "| # | Place | Scope | FY | Field | Before | After | Change | Group | Items that moved |",
       "| ---: | --- | --- | ---: | --- | ---: | ---: | ---: | --- | --- |",
     );
     rows.forEach((a, i) => {
+      if (!keep(a)) return;
       const g = index.get(anomalyKey(a));
       const ev = g?.cases[anomalyKey(a)] ?? "";
       if (a.kind === "change") {
@@ -213,21 +202,121 @@ function renderDoc(anomalies: readonly Anomaly[], list: Allowlist, intro: string
       }
     });
   };
-  table(swings, `All year-over-year swings, largest first (${swings.length})`);
-  table(
-    ratios,
-    `All revenue/spending ratios outside ${THRESHOLDS.ratio.low}-${THRESHOLDS.ratio.high}, largest gap first (${ratios.length})`,
+  table(swings, titles.swings);
+  table(ratios, titles.ratios);
+}
+
+const cell = (s: string) => s.replace(/\|/g, "\\|");
+const ratioRange = `${THRESHOLDS.ratio.low}-${THRESHOLDS.ratio.high}`;
+
+/** The generated index at the top of the doc: the groups whose cases are still open. */
+function openItems(anomalies: readonly Anomaly[], list: Allowlist): string[] {
+  const index = allowlistIndex(list);
+  const open = anomalies.filter((a) => isOpen(index, a));
+  const byGroup = new Map<string, number>();
+  for (const a of open) {
+    const id = index.get(anomalyKey(a))?.id ?? "NOT IN ALLOWLIST";
+    byGroup.set(id, (byGroup.get(id) ?? 0) + 1);
+  }
+  const lines = [
+    OPEN_ITEMS,
+    "",
+    `Generated. ${open.length} of the ${anomalies.length} cases are open: their cause is \`unexplained\` (the items that moved are listed, but no audited report or Census note has been checked), or they are in no group. They are in the tables at the end of this file, by group:`,
+    "",
+    "| Group | Checked | Open cases |",
+    "| --- | --- | ---: |",
+  ];
+  for (const [id, n] of [...byGroup].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))) {
+    const g = list.groups.find((x) => x.id === id);
+    lines.push(`| ${g ? `\`${id}\`` : `**${id}**`} | ${g?.checked ? "yes" : "rule"} | ${n} |`);
+  }
+  lines.push(
+    "",
+    `The ${anomalies.length - open.length} explained cases, checked case by case or given a likely cause by rule, are listed in [${ARCHIVE_REL}](${ARCHIVE_REL}).`,
+    "",
   );
+  return lines;
+}
+
+function renderDoc(anomalies: readonly Anomaly[], list: Allowlist, intro: string): string {
+  const index = allowlistIndex(list);
+  const swings = anomalies.filter((a) => a.kind === "change");
+  const ratios = anomalies.filter((a) => a.kind === "ratio");
+  const causeCount = new Map<string, number>();
+  for (const a of anomalies) {
+    const g = index.get(anomalyKey(a));
+    // Rule-assigned causes are likely, not confirmed; the table says so (review round 2, R2-M4).
+    const how = g?.checked
+      ? " (checked)"
+      : g?.cause === "unexplained"
+        ? " (flagged; not checked)"
+        : " (likely; assigned by rule, not checked)";
+    const k = g ? `${g.cause}${how}` : "NOT IN ALLOWLIST";
+    causeCount.set(k, (causeCount.get(k) ?? 0) + 1);
+  }
+  // The open items go after the title and the first paragraph, above the first hand-written section.
+  const firstSection = intro.indexOf("\n## ");
+  const head = firstSection === -1 ? intro.trimEnd() : intro.slice(0, firstSection).trimEnd();
+  const rest = firstSection === -1 ? "" : intro.slice(firstSection + 1).trimEnd();
+  const lines: string[] = [head, "", ...openItems(anomalies, list), rest, ""];
+  lines.push("## Counts", "");
+  lines.push(
+    `${anomalies.length} cases: ${swings.length} year-over-year swings and ${ratios.length} revenue/spending ratios outside ${ratioRange}.`,
+    "",
+    "| Cause | Cases |",
+    "| --- | ---: |",
+  );
+  for (const [k, n] of [...causeCount].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])))
+    lines.push(`| ${k} | ${n} |`);
+  lines.push("", "Causes:", "");
+  for (const [k, v] of Object.entries(CAUSES)) lines.push(`- \`${k}\`: ${v}`);
+  lines.push("", "## Groups", "");
+  lines.push("| Group | Cause | Checked | Cases | Reason |", "| --- | --- | --- | ---: | --- |");
+  for (const g of list.groups)
+    lines.push(
+      `| \`${g.id}\` | ${g.cause} | ${g.checked ? "yes" : "rule"} | ${Object.keys(g.cases).length} | ${cell(g.reason)} |`,
+    );
+  caseTables(lines, anomalies, list, (a) => isOpen(index, a), {
+    swings: "Open year-over-year swings, largest first",
+    ratios: `Open revenue/spending ratios outside ${ratioRange}, largest gap first`,
+  });
   return `${lines.join("\n")}\n`;
 }
 
-/** The hand-written part of the doc: everything above the generated "## Counts". */
+/** The explained cases, kept out of the main doc so it stays readable (code review, "Docs"). */
+function renderArchive(anomalies: readonly Anomaly[], list: Allowlist): string {
+  const index = allowlistIndex(list);
+  const lines = [
+    "# Data anomalies: explained cases (2026)",
+    "",
+    `Generated by \`pipeline/census/anomalies-run.ts\` with [../data-anomalies.md](../data-anomalies.md), which explains the scan, the causes and the groups, and lists the open cases. These are the cases with a cause: checked case by case (group marked "yes") or given a likely cause by a rule over Census's item codes. Each row keeps its rank among all cases of its kind, largest first.`,
+  ];
+  caseTables(lines, anomalies, list, (a) => !isOpen(index, a), {
+    swings: "Explained year-over-year swings, largest first",
+    ratios: `Explained revenue/spending ratios outside ${ratioRange}, largest gap first`,
+  });
+  return `${lines.join("\n")}\n`;
+}
+
+/** The hand-written part of the doc: everything above "## Counts", less the generated open items. */
 function docIntro(): string {
   const path = join(REPO, DOC_PATH);
   if (!existsSync(path)) return "# Data anomalies\n";
-  const text = readFileSync(path, "utf8");
+  let text = readFileSync(path, "utf8");
   const at = text.indexOf("\n## Counts\n");
-  return at === -1 ? text : text.slice(0, at + 1);
+  if (at !== -1) text = text.slice(0, at + 1);
+  const open = text.indexOf(`\n${OPEN_ITEMS}\n`);
+  if (open === -1) return text;
+  const next = text.indexOf("\n## ", open + 1);
+  return text.slice(0, open + 1) + (next === -1 ? "" : text.slice(next + 1));
+}
+
+function writeIfChanged(rel: string, text: string): void {
+  const path = join(REPO, rel);
+  if (existsSync(path) && readFileSync(path, "utf8") === text) return;
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, text);
+  log(`wrote ${rel}`);
 }
 
 async function main() {
@@ -241,12 +330,8 @@ async function main() {
   } else {
     list = parseAllowlist(JSON.parse(readFileSync(join(REPO, ALLOWLIST_PATH), "utf8")));
   }
-  const doc = renderDoc(anomalies, list, docIntro());
-  const path = join(REPO, DOC_PATH);
-  if (!existsSync(path) || readFileSync(path, "utf8") !== doc) {
-    writeFileSync(path, doc);
-    log(`wrote ${DOC_PATH}`);
-  }
+  writeIfChanged(DOC_PATH, renderDoc(anomalies, list, docIntro()));
+  writeIfChanged(ARCHIVE_PATH, renderArchive(anomalies, list));
   const index = allowlistIndex(list);
   const missing = anomalies.filter((a) => !index.has(anomalyKey(a)));
   if (missing.length > 0) log(`${missing.length} cases are not in the allowlist`);
