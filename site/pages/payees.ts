@@ -13,6 +13,7 @@ import { INDIVIDUALS_LABEL, type CheckbookFile } from "../../schema/checkbook.ts
 import type { Amount } from "../../schema/types.ts";
 import { slug } from "../../pipeline/checkbooks/lib/normalize.ts";
 import { barRows, card, kpis, note, pageHead, stack, type BarRow } from "../ui/components/kit.ts";
+import { searchField } from "../ui/components/layout.ts";
 import { count, money, percent, show, wholeChange } from "../ui/format.ts";
 import { esc as escape } from "../ui/html.ts";
 import type { SiteData } from "./data.ts";
@@ -117,6 +118,38 @@ export function payeeLinks(c: Context): PayeeLinks | null {
     },
     agency: (id) => (l.agencies.some((a) => a.id === id) ? agencyFilterHref(c, id) : null),
   };
+}
+
+/**
+ * An agency's name as two publications both spell it, near enough: "Human Services Dept",
+ * "HUMAN SERVICES, DEPARTMENT OF" and "Department of Human Services" are one key. Only case,
+ * punctuation, "&", "department", "of" and "the" are set aside; nothing is guessed.
+ */
+export const agencyKey = (name: string): string =>
+  name
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .split(/\s+/)
+    .filter((w) => w !== "" && !["department", "dept", "of", "the", "and"].includes(w))
+    .join(" ");
+
+/**
+ * The Payees tab's table filtered to what one agency paid, for an agency another dataset names
+ * (the Workforce tab's): only when exactly one of the ledger's agencies has the same key, so a
+ * near miss links nowhere rather than to the wrong agency.
+ */
+export function agencyPaymentsHref(c: Context, name: string): string | null {
+  const l = payeeLedger(c.data, c.file.place.id);
+  const key = agencyKey(name);
+  if (
+    l === null ||
+    key.length < 4 ||
+    extraData(c.data).checkbooks.get(c.file.place.id) === undefined
+  )
+    return null;
+  const hits = l.agencies.filter((a) => agencyKey(a.name) === key);
+  return hits.length === 1 ? agencyFilterHref(c, hits[0]!.id) : null;
 }
 
 // ---------- Shared parts ----------
@@ -248,18 +281,22 @@ function tablePage(c: Context, cb: CheckbookFile, l: PayeeLedgerFile): PayeePage
         ? fy(l.agencyYears[0]!)
         : `${fy(l.agencyYears[0]!)} to ${fy(l.agencyYears.at(-1)!)}`;
   const span = `${fy(l.years[0]!.fiscalYear)} to ${fy(l.years.at(-1)!.fiscalYear)}`;
-  const form = `<form class="find" role="search" action="${esc(payeesHref(c))}" method="get">
-<label class="find-label" for="pe-q">Find a payee</label>
-<div class="find-row"><input class="find-input" id="pe-q" name="q" type="search" placeholder="Health plan, county, university…" autocomplete="off" enterkeyhint="search"><button class="find-go" type="submit">Go</button></div>
-<div class="pe-filters js-only">
+  const filters = `<div class="pe-filters js-only">
 <label class="pe-filter"><span>Year</span><select id="pe-year" name="year">${yearOptions}</select></label>
 ${
   l.agencies.length === 0
     ? ""
     : `<label class="pe-filter"><span>Paid by</span><select id="pe-agency" name="agency"><option value="">Every ${esc(agencyWord)}</option>${agencyOptions}</select></label>`
 }
-</div>
-</form>`;
+</div>`;
+  const form = searchField({
+    id: "pe-q",
+    label: "Find a payee",
+    placeholder: "Health plan, county, university…",
+    action: payeesHref(c),
+    extra: filters,
+    className: "pe-find",
+  });
   const heads = ["Payee", "Paid", "Change", "All years"];
   const sort = `<div class="pe-sort js-only" role="group" aria-label="Sort by"><span class="pe-sort-label" aria-hidden="true">Sort by</span>${[
     "Name",

@@ -99,6 +99,10 @@ export interface SearchFieldProps {
   /** Id of a linkList this field filters as the reader types (with JavaScript). */
   filters?: string | undefined;
   value?: string | undefined;
+  /** Trusted HTML inside the form after the field: filters that go with it (the payee table's). */
+  extra?: string | undefined;
+  /** Extra class on the form. */
+  className?: string | undefined;
 }
 
 export function searchField(p: SearchFieldProps): string {
@@ -110,10 +114,10 @@ export function searchField(p: SearchFieldProps): string {
   const list = p.suggestions === undefined ? "" : ` list="${esc(listId)}"`;
   const filters = p.filters === undefined ? "" : ` data-filter="${esc(p.filters)}"`;
   const value = p.value === undefined ? "" : ` value="${esc(p.value)}"`;
-  return `<form class="find" role="search" action="${esc(p.action)}" method="get">
+  return `<form class="${p.className === undefined ? "find" : `find ${esc(p.className)}`}" role="search" action="${esc(p.action)}" method="get">
 <label class="find-label" for="${esc(p.id)}">${esc(p.label)}</label>
 <div class="find-row">${icon("search", "icon find-icon")}<input class="find-input" id="${esc(p.id)}" name="q" type="search" placeholder="${esc(p.placeholder)}" autocomplete="off" enterkeyhint="search"${list}${filters}${value}><button class="find-go" type="submit">Go</button></div>
-${datalist}
+${datalist}${p.extra ?? ""}
 </form>`;
 }
 
