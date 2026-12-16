@@ -90,6 +90,23 @@ describe("with a key", () => {
     expect(askWhere({ current: "places" }, false)).toBe("national");
     expect(askWhere({}, false)).toBe("national");
     expect(askWhere({ ask: "home" }, false)).toBe("home");
+    expect(askWhere({ ask: "workforce" }, true)).toBe("workforce");
+  });
+
+  it("suggests questions about the tab being read, and asks no question twice", () => {
+    process.env[KEY] = "test";
+    const tab = page({
+      title: "T",
+      description: "D",
+      body: "",
+      tabs: "<nav>t</nav>",
+      ask: "workforce",
+    });
+    for (const q of SUGGESTIONS.workforce) expect(tab).toContain(q);
+    for (const q of SUGGESTIONS.place) expect(tab).not.toContain(q);
+    // Payee questions only where the place has payees (place-tabs.ts picks "payees" then).
+    expect(SUGGESTIONS.place.some((q) => /payee/i.test(q))).toBe(false);
+    expect(SUGGESTIONS.payees.every((q) => /payee|paid/i.test(q))).toBe(true);
   });
 });
 

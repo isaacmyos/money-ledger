@@ -26,10 +26,12 @@ export function askEnabled(env: Env = process.env): boolean {
 
 /**
  * The kind of page, for the questions the drawer suggests: the home page, a place's pages (with
- * its tab bar), the compare pages, the transparency pages, the About family (About, How we count,
- * Glossary, Corrections), and any other page with no place of its own.
+ * its tab bar; its Workforce tab and pages, and its Payees tab and pages where it has a checkbook,
+ * have their own), the compare pages, the transparency pages, the About family (About, How we
+ * count, Glossary, Corrections), and any other page with no place of its own.
  */
-export type AskWhere = "home" | "place" | "compare" | "transparency" | "about" | "national";
+export type AskWhere =
+  "home" | "place" | "workforce" | "payees" | "compare" | "transparency" | "about" | "national";
 
 export interface AskParts {
   /** Trusted HTML for <head>: the stylesheet and the deferred script. */
@@ -57,8 +59,19 @@ export const SUGGESTIONS: Record<AskWhere, readonly string[]> = {
   ],
   place: [
     "How has spending here changed, after inflation?",
-    "Who were the largest payees here?",
+    "What does this government spend the most on?",
     "How much federal money came here?",
+  ],
+  // Questions get_workforce answers from a payroll file or, without one, from Census's survey.
+  workforce: [
+    "How many people work for this government, and how has that changed?",
+    "Where do most of its employees work?",
+    "How does its workforce compare with similar places?",
+  ],
+  payees: [
+    "Who were the largest payees here?",
+    "Which agency or department paid the most?",
+    "How much went to the 10 largest payees?",
   ],
   compare: [
     "Which states spent the most per resident on K–12 schools?",
@@ -90,7 +103,7 @@ function body(where: AskWhere): string {
     )
     .join("");
   return `<div class="ask" data-ask>
-<div class="ask-log" role="log" aria-live="polite" aria-label="Questions and answers"></div>
+<div class="ask-log" role="log" aria-live="polite" aria-label="Questions and answers" tabindex="-1"></div>
 <div class="ask-hello">
 <p>Ask about the figures on this site. Code looks up and computes every number, and checks the answer before it's shown.</p>
 <p class="ask-try" id="ask-try">Try asking</p>
@@ -99,7 +112,7 @@ function body(where: AskWhere): string {
 <p class="ask-nojs">Ask AI needs JavaScript. Every figure it uses is on the site's pages: start from <a href="/places/">Places</a>.</p>
 <form class="ask-form js-only" novalidate>
 <label class="sr" for="ask-q">Your question</label>
-<textarea id="ask-q" name="q" rows="2" maxlength="300" placeholder="Ask about spending, budgets, payees…" autofocus></textarea>
+<textarea id="ask-q" name="q" rows="2" maxlength="300" placeholder="Ask about spending, budgets, payees…"></textarea>
 <button class="ask-send" type="submit">Ask</button>
 </form>
 <p class="ask-fine">Nonpartisan, and only from this site's data. Check the linked pages for anything important.</p>

@@ -130,6 +130,14 @@ function frame(c: Context, key: TabKey, title: string, description: string, body
     current: "places",
     stamp: dataStamp({ through: c.fy, updated: c.data.updated, href: "/corrections/" }),
     tabs: placeTabs(c.data, c.file, c.scope, key),
+    // Ask AI suggests questions about the tab being read: its workforce, or its payees where the
+    // place has a checkbook (a tab that says why there is none keeps the place's questions).
+    ask:
+      key === "workforce"
+        ? "workforce"
+        : key === "agencies" && extras(c.data, c.file).checkbook !== null
+          ? "payees"
+          : undefined,
   });
 }
 

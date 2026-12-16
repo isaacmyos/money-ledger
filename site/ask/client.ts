@@ -11,6 +11,7 @@ interface Source {
 }
 
 interface AnswerEvent {
+  code?: string;
   text?: string;
   sources?: Source[];
   check?: string;
@@ -89,6 +90,9 @@ function init(): void {
 
   const past: { q: string; a: string }[] = [];
   let busy = false;
+  // A mouse or trackpad: the question box takes focus. On a touch screen that would raise the
+  // keyboard over the suggestions, so focus stays where the drawer put it.
+  const fine = matchMedia("(pointer: fine)").matches;
 
   const scroll = () => {
     log.scrollTop = log.scrollHeight;
@@ -100,7 +104,8 @@ function init(): void {
     busy = true;
     send.disabled = true;
     hello.hidden = true;
-    log.append(el("p", "ask-q", q));
+    const asked = el("p", "ask-q", q);
+    log.append(asked);
     const box = el("div", "ask-a");
     box.setAttribute("aria-busy", "true");
     const steps = el("ul", "ask-steps");
@@ -110,9 +115,21 @@ function init(): void {
     log.append(box);
     scroll();
 
-    const fail = (message: string) => {
+    // A failure that asking again may fix (the connection, a busy or failing server) offers to;
+    // a limit or a refused question doesn't.
+    const fail = (message: string, retry = false) => {
       wait.remove();
       box.append(el("p", "ask-err", message));
+      if (!retry) return;
+      const again = el("button", "ask-retry", "Try again");
+      again.type = "button";
+      again.addEventListener("click", () => {
+        if (busy) return;
+        asked.remove();
+        box.remove();
+        void ask(q);
+      });
+      box.append(again);
     };
     let answered = "";
     try {
@@ -129,7 +146,10 @@ function init(): void {
         } catch {
           // Not JSON: the general message below.
         }
-        fail(d.error ?? "Something went wrong getting an answer. Try again.");
+        fail(
+          d.error ?? "Something went wrong getting an answer.",
+          r.status >= 500 && d.code !== "off" && d.code !== "no_data",
+        );
       } else {
         const reader = r.body.getReader();
         const decoder = new TextDecoder();
@@ -181,7 +201,7 @@ function init(): void {
               ),
             );
             scroll();
-          } else if (event === "error") fail(d.error ?? "Something went wrong. Try again.");
+          } else if (event === "error") fail(d.error ?? "Something went wrong.", true);
         };
         for (;;) {
           const { done, value } = await reader.read();
@@ -195,10 +215,10 @@ function init(): void {
         }
         if (buffer.trim() !== "") handle(buffer);
         if (answered === "" && box.querySelector(".ask-err") === null)
-          fail("Something went wrong getting an answer. Try again.");
+          fail("Something went wrong getting an answer.", true);
       }
     } catch {
-      fail("Couldn't reach Ask AI. Check your connection and try again.");
+      fail("Couldn't reach Ask AI. Check your connection.", true);
     }
     if (answered !== "") past.push({ q, a: answered });
     if (past.length > MAX_HISTORY) past.shift();
@@ -222,7 +242,11 @@ function init(): void {
   });
   dialog.addEventListener("click", (e) => {
     const chip = (e.target as Element).closest<HTMLElement>("[data-ask-q]");
-    if (chip !== null) void ask(chip.dataset["askQ"] ?? "");
+    if (chip === null) return;
+    // The suggestions hide once a question is asked: focus moves on rather than falling to the
+    // page behind (the question box, or the conversation on a touch screen).
+    void ask(chip.dataset["askQ"] ?? "");
+    (fine ? input : log).focus({ preventScroll: true });
   });
   // Focus trap: the modal keeps the page behind it inert, and Tab wraps around inside the drawer
   // rather than leaving for the browser's own controls.
@@ -244,12 +268,11 @@ function init(): void {
       first.focus();
     }
   });
-  // Opening the drawer puts the cursor in the question box (showModal honors autofocus; this
-  // covers browsers that don't).
+  // Opening the drawer puts the cursor in the question box, with a mouse or trackpad.
   document.addEventListener("click", (e) => {
     if ((e.target as Element).closest('[data-drawer="ask-ai"]') !== null)
       requestAnimationFrame(() => {
-        if ((dialog as HTMLDialogElement).open) input.focus();
+        if (fine && (dialog as HTMLDialogElement).open) input.focus();
       });
   });
 }

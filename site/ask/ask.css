@@ -162,7 +162,8 @@
   color: var(--accent-text);
 }
 
-.ask-steps {
+/* Two classes, so the answer's own list indent (.ask-a ul) doesn't push the steps in. */
+.ask-a .ask-steps {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -190,6 +191,24 @@
   border-radius: var(--radius-12);
   background: var(--attention-wash);
   color: var(--ink);
+}
+
+.ask-retry {
+  min-height: var(--tap);
+  margin-top: var(--space-8);
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.ask-retry:hover {
+  background: var(--chip);
 }
 
 .ask-src {
