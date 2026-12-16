@@ -5,9 +5,8 @@
 // time. An answer that may be cut short (as many groups as the service's maxRecordCount, or
 // exceededTransferLimit) is asked again in two halves of its span of hire dates, until every
 // answer is whole. Two seconds between requests.
-import { readFileSync } from "node:fs";
 import type { RawFileEntry } from "../../lib/manifest.ts";
-import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
+import { type PayrollFetchOptions, cachePayrollFileWithRetry as cache } from "../lib/fetch.ts";
 import { slugify } from "../lib/aggregate.ts";
 import {
   agencyTableUrl,
@@ -19,6 +18,7 @@ import {
   layerUrl,
   type Span,
 } from "./config.ts";
+import { arcgisCount, arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
 
 export type Cached = { path: string; entry: RawFileEntry };
 
@@ -37,27 +37,12 @@ export interface DcRaw {
   splits: number;
 }
 
-interface ArcgisAnswer {
-  error?: unknown;
-  features?: { attributes: Record<string, unknown> }[];
-  exceededTransferLimit?: boolean;
-}
-
-export function readAnswer(
-  path: string,
-): ArcgisAnswer & { features: { attributes: Record<string, unknown> }[] } {
-  const d = JSON.parse(readFileSync(path, "utf8")) as ArcgisAnswer;
-  if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
-  if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
-  return d as ArcgisAnswer & { features: { attributes: Record<string, unknown> }[] };
-}
+/** An answer with its rows; an error answer, or one without rows, stops the run. */
+export const readAnswer = (path: string) => readArcgis(path, arcgisRowsAnswer);
 
 /** The count a returnCountOnly query reports. */
 export function readCount(path: string): number {
-  const d = JSON.parse(readFileSync(path, "utf8")) as { count?: number; error?: unknown };
-  if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
-  if (typeof d.count !== "number") throw new Error(`${path}: no count`);
-  return d.count;
+  return readArcgis(path, arcgisCount).count;
 }
 
 /** Rows by one column, as the server counts them. The service writes the count as N. */
@@ -85,25 +70,6 @@ export function midpoint(s: Span): string {
   const b = Date.parse(`${s.to}T00:00:00Z`);
   const mid = a + Math.floor((b - a) / DAY / 2) * DAY;
   return new Date(mid).toISOString().slice(0, 10);
-}
-
-/** cachePayrollFile, tried again after a minute when the server answers with a gateway error. */
-async function cache(
-  o: PayrollFetchOptions,
-  url: string,
-  relPath: string,
-  label: string,
-): Promise<Cached> {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return await cachePayrollFile(o, url, relPath, label);
-    } catch (error) {
-      const gateway = error instanceof Error && /^HTTP 50[234] /.test(error.message);
-      if (!gateway || attempt === 3 || o.offline) throw error;
-      o.log(`${(error as Error).message.slice(0, 12)}; trying again in a minute`);
-      await new Promise((r) => setTimeout(r, 60_000));
-    }
-  }
 }
 
 const NAME = "DC Public Employee Salary";

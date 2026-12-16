@@ -44,6 +44,7 @@
 // on the portal), fiscal.wa.gov class A (LEAP's disclaimer, no user obligations). The Socrata
 // platform's own terms (Tyler Technologies, class B (platform)) were accepted by the site owner on
 // December 15, 2026, with every class-B term.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 
 export const WA = {
   code: "wa",
@@ -87,7 +88,7 @@ export const WA_YEARS: readonly number[] = Array.from(
 export const WA_HELD_BACK = { year: 2010, agency: "376" } as const;
 
 const resource = (format: "csv" | "json", query: string) =>
-  `${WA.host}/resource/${WA.dataset}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(WA.host, WA.dataset, format, query);
 
 /** The columns the rows file holds (read.ts finds them by name and refuses any other). */
 export const ROW_COLUMNS = [

@@ -41,6 +41,7 @@
 // Terms (docs/data-terms.md, "New York State (data.ny.gov, OPEN-NY)", class B): OPEN-NY's Terms of
 // Use bind by use, with an indemnity and venue in Albany County; the site owner accepted every
 // class-B host's terms on December 15, 2026.
+import { sodaQueryUrl, sodaMetaUrl } from "../../lib/soda.ts";
 
 export const NY = {
   code: "ny",
@@ -62,11 +63,10 @@ export const NY = {
   sunySourceId: "payroll-ny-suny",
 } as const;
 
-const resource = (dataset: string, query: string) =>
-  `${NY.host}/resource/${dataset}.json?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+const resource = (dataset: string, query: string) => sodaQueryUrl(NY.host, dataset, "json", query);
 
 /** The dataset's metadata (description, posting frequency, last update); no column contents. */
-export const metaUrl = (dataset: string) => `${NY.host}/api/views/metadata/v1/${dataset}`;
+export const metaUrl = (dataset: string) => sodaMetaUrl(NY.host, dataset);
 
 /**
  * Filled positions by agency and title, summed on the server, with the title's job level and

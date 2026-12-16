@@ -15,6 +15,7 @@
 //
 // Every query here is a SoQL aggregation: the rows come back grouped (agency, classification,
 // schedule, service type and salary, with a count), so no row-level file is downloaded at all.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 
 export const OR = {
   code: "or",
@@ -91,8 +92,7 @@ export const OR_SAME_DAY = "Hire Date and Term Date on Same Day";
 /** Unpaid volunteers in the Governor's office (salary 0): not employees, left out. */
 export const OR_VOLUNTEER = "VOLUNTEER";
 
-const resource = (dataset: string, query: string) =>
-  `${OR.host}/resource/${dataset}.json?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+const resource = (dataset: string, query: string) => sodaQueryUrl(OR.host, dataset, "json", query);
 
 const yearList = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, i) => `'${from + i}'`).join(", ");

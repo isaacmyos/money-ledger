@@ -3,10 +3,10 @@
 // (lib/types.ts), and the server's totals. Fields are found by name; a missing field, a name
 // field, a non-numeric amount or an unmapped earning code stops the run. The employee identifier
 // stays in memory.
-import { readFileSync } from "node:fs";
 import { earningsFromPayLines } from "../lib/aggregate.ts";
 import type { EarningsRow, PayKind, PayLine, PositionRow } from "../lib/types.ts";
 import { GROUP_FIELDS, SAC, sacPayKind } from "./config.ts";
+import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
 
 /** One group of the file: a person's pay under one department, division, title and code. */
 export interface SacGroup {
@@ -39,13 +39,7 @@ const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
 /** One cached page to groups, and whether more pages follow. */
 export function readPage(path: string): { groups: SacGroup[]; more: boolean } {
-  const d = JSON.parse(readFileSync(path, "utf8")) as {
-    error?: unknown;
-    exceededTransferLimit?: boolean;
-    features?: { attributes: Record<string, unknown> }[];
-  };
-  if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
-  if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
+  const d = readArcgis(path, arcgisRowsAnswer);
   const groups: SacGroup[] = [];
   for (const [i, f] of d.features.entries()) {
     const a = f.attributes;
@@ -205,13 +199,7 @@ export function toShared(groups: readonly SacGroup[]): SacYear {
 type Features = { attributes: Record<string, unknown> }[];
 
 function features(path: string): Features {
-  const d = JSON.parse(readFileSync(path, "utf8")) as {
-    error?: unknown;
-    exceededTransferLimit?: boolean;
-    features?: Features;
-  };
-  if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
-  if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
+  const d = readArcgis(path, arcgisRowsAnswer);
   if (d.exceededTransferLimit === true) throw new Error(`${path}: cut off by the server`);
   return d.features;
 }

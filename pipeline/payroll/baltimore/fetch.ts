@@ -3,7 +3,6 @@
 // the service's own counts and gross-pay sums by year (all rows, and the June 30 roster), a count
 // of distinct name and hire-date pairs a year (a count only), the youth-program rows by year, and
 // the layer's and item's metadata. No query returns a name.
-import { readFileSync } from "node:fs";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import {
@@ -16,6 +15,7 @@ import {
   totalsUrl,
   youthUrl,
 } from "./config.ts";
+import { arcgisAnswer, readArcgis } from "../../lib/arcgis.ts";
 
 type Cached = { path: string; entry: RawFileEntry };
 
@@ -32,20 +32,13 @@ const DIR = "data/raw/payroll/baltimore";
 const pad = (n: number) => String(n).padStart(2, "0");
 export const pagePath = (year: number, page: number) => `${DIR}/fy${year}-p${pad(page)}.json`;
 
-/** Stop on an ArcGIS error answer (they come back as HTTP 200 with an "error" member). */
-export function readArcgis(path: string): Record<string, unknown> {
-  const json = JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>;
-  if (json.error !== undefined) throw new Error(`${path}: ${JSON.stringify(json.error)}`);
-  return json;
-}
-
 const NAME = "Baltimore City Employee Salaries";
 
 export async function fetchBaltimore(o: PayrollFetchOptions): Promise<BalRaw> {
   const opts = { ...o, pauseMs: BAL.pauseMs };
   const get = async (url: string, rel: string, label: string) => {
     const c = await cachePayrollFile(opts, url, rel, label);
-    readArcgis(c.path);
+    readArcgis(c.path, arcgisAnswer);
     return c;
   };
   const layer = await get(
@@ -84,7 +77,7 @@ export async function fetchBaltimore(o: PayrollFetchOptions): Promise<BalRaw> {
         `${NAME}, fiscal ${year}, employees counted by agency, job title, hire date, annual salary and gross pay, page ${page + 1} (statistics query, no names)`,
       );
       pages.push(c);
-      if (readArcgis(c.path).exceededTransferLimit !== true) break;
+      if (readArcgis(c.path, arcgisAnswer).exceededTransferLimit !== true) break;
     }
     const distinct = await get(
       distinctUrl(year),

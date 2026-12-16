@@ -1,6 +1,7 @@
 // Put a place's years together into the file schema/payroll.ts describes, check it, and write
 // data/payroll/<placeId>.json and data/sources/payroll-<code>.json. Nothing is written unless the
 // file validates, so a failed check never lands in data/.
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   DEFAULT_LABELS,
@@ -20,6 +21,7 @@ import {
 import type { Source } from "../../../schema/types.ts";
 import { validateSources } from "../../../schema/validate.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
+import { parseJsonText } from "../../lib/read-json.ts";
 import { uniqueIds, type YearResult } from "./aggregate.ts";
 import type { YearBasis } from "./types.ts";
 
@@ -225,4 +227,25 @@ export async function writePayroll(
   );
   await writeJsonIfChanged(join(repoRoot, "data", "payroll", `${valid.placeId}.json`), valid);
   await writeJsonIfChanged(join(repoRoot, "data", "sources", `payroll-${code}.json`), sorted);
+}
+
+/** The sources a place wrote last time (data/sources/payroll-<code>.json), checked; [] at first. */
+export function knownSources(repoRoot: string, code: string): Source[] {
+  const path = join(repoRoot, "data", "sources", `payroll-${code}.json`);
+  if (!existsSync(path)) return [];
+  return validateSources(parseJsonText(readFileSync(path, "utf8"), path), path);
+}
+
+/**
+ * The page source (`sources[0]`) keeps its first retrieval date: a rerun puts back the one written
+ * last time, so it doesn't rewrite the file.
+ */
+export function keepPageSource(
+  repoRoot: string,
+  code: string,
+  pageSourceId: string,
+  sources: Source[],
+): void {
+  const page = knownSources(repoRoot, code).find((s) => s.id === pageSourceId);
+  if (page !== undefined) sources[0] = page;
 }

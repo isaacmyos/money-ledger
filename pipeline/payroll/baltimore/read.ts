@@ -4,10 +4,10 @@
 // page, group and a counter: the file has one row per person in a year (run.ts checks the
 // service's count of distinct name and hire-date pairs against the rows), and the key stays in
 // memory. A missing column, a name column or an unknown field stops the run.
-import { readFileSync } from "node:fs";
 import type { EarningsRow, PositionRow, Schedule } from "../lib/types.ts";
 import { BAL_COLUMNS, HOURLY_BELOW, ROW_FIELDS } from "./config.ts";
-import { readArcgis } from "./fetch.ts";
+import { arcgisAnswer, arcgisCount, arcgisLayer, readArcgis } from "../../lib/arcgis.ts";
+import { readJson } from "../../lib/read-json.ts";
 
 /** One group of the statistics answer. */
 export interface BalGroup {
@@ -24,7 +24,7 @@ const clean = (s: string | null | undefined) => (s ?? "").trim().replace(/\s+/g,
 
 /** The layer's columns (layer.json) hold every column the adapter reads. */
 export function checkColumns(layerPath: string): void {
-  const layer = JSON.parse(readFileSync(layerPath, "utf8")) as { fields?: { name: string }[] };
+  const layer = readJson(layerPath, arcgisLayer);
   const names = new Set((layer.fields ?? []).map((f) => f.name));
   for (const c of BAL_COLUMNS)
     if (!names.has(c)) throw new Error(`The salary table has no ${c} column`);
@@ -35,7 +35,7 @@ export function readGroups(paths: readonly string[], year: number): BalGroup[] {
   const out: BalGroup[] = [];
   const allowed = new Set<string>(["people", ...ROW_FIELDS]);
   for (const path of paths) {
-    const json = readArcgis(path) as { features?: { attributes: Record<string, unknown> }[] };
+    const json = readArcgis(path, arcgisAnswer);
     for (const f of json.features ?? []) {
       for (const k of Object.keys(f.attributes)) {
         if (!allowed.has(k)) throw new Error(`FY${year} ${path}: unexpected field ${k}`);
@@ -211,7 +211,7 @@ export function readBalYear(
 export function readTotals(
   path: string,
 ): Map<number, { rows: number; grossCents: number; withGross: number; withHire: number }> {
-  const json = readArcgis(path) as { features?: { attributes: Record<string, unknown> }[] };
+  const json = readArcgis(path, arcgisAnswer);
   const out = new Map<
     number,
     { rows: number; grossCents: number; withGross: number; withHire: number }
@@ -233,14 +233,12 @@ export function readTotals(
 
 /** A count-only answer ({"count": n}). */
 export function readCount(path: string): number {
-  const n = (readArcgis(path) as { count?: unknown }).count;
-  if (typeof n !== "number") throw new Error(`${path}: no count`);
-  return n;
+  return readArcgis(path, arcgisCount).count;
 }
 
 /** Rows by fiscal year from a one-statistic answer (youth.json). */
 export function readYearCounts(path: string): Map<number, number> {
-  const json = readArcgis(path) as { features?: { attributes: Record<string, unknown> }[] };
+  const json = readArcgis(path, arcgisAnswer);
   return new Map(
     (json.features ?? []).map((f) => [
       Number(String(f.attributes.FiscalYear).slice(2)),

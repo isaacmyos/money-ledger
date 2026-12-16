@@ -24,6 +24,9 @@ import {
 } from "./config.ts";
 import { fetchVirginiaBeach, readCount } from "./fetch.ts";
 import { readVbPages, vbPositions, type VbRow } from "./read.ts";
+import { z } from "zod";
+import { arcgisLayer, readArcgisRows } from "../../lib/arcgis.ts";
+import { readJson } from "../../lib/read-json.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const titleCase = (s: string) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
@@ -52,9 +55,7 @@ const words = (iso: string) => {
 
 /** The day the table's data were last edited (the layer's editingInfo), as an ISO date in UTC. */
 export function lastEditDate(path: string): string {
-  const d = JSON.parse(readFileSync(path, "utf8")) as {
-    editingInfo?: { dataLastEditDate?: number; lastEditDate?: number };
-  };
+  const d = readJson(path, arcgisLayer);
   const t = d.editingInfo?.dataLastEditDate ?? d.editingInfo?.lastEditDate;
   if (typeof t !== "number") throw new Error(`${path}: no last edit date`);
   return new Date(t).toISOString().slice(0, 10);
@@ -62,12 +63,8 @@ export function lastEditDate(path: string): string {
 
 /** Rows by department as the server counts them (departments.json). */
 export function serverDepartments(path: string): Map<string, number> {
-  const d = JSON.parse(readFileSync(path, "utf8")) as {
-    error?: unknown;
-    features?: { attributes: { Department: string; n: number } }[];
-  };
-  if (d.error !== undefined || !Array.isArray(d.features)) throw new Error(`${path}: no counts`);
-  return new Map(d.features.map((x) => [x.attributes.Department.trim(), x.attributes.n]));
+  const rows = readArcgisRows(path, z.object({ Department: z.string(), n: z.number() }));
+  return new Map(rows.map((x) => [x.Department.trim(), x.n]));
 }
 
 /** Census's city-government employees in elementary and secondary education, by year. */

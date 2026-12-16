@@ -26,6 +26,8 @@ import {
 } from "./config.ts";
 import { fetchMemphis, readCount, readCountsBy } from "./fetch.ts";
 import { memPositions, readMemGroups, type MemGroup } from "./read.ts";
+import { arcgisItem, arcgisLayer } from "../../lib/arcgis.ts";
+import { readJson } from "../../lib/read-json.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const usd = (n: number) =>
@@ -54,10 +56,7 @@ const words = (iso: string) => {
 
 /** The day the table's data were last edited (the layer's dataLastEditDate), as an ISO date in UTC. */
 export function dataEditDate(path: string): string {
-  const d = JSON.parse(readFileSync(path, "utf8")) as {
-    editingInfo?: { dataLastEditDate?: number };
-  };
-  const t = d.editingInfo?.dataLastEditDate;
+  const t = readJson(path, arcgisLayer).editingInfo?.dataLastEditDate;
   if (typeof t !== "number") throw new Error(`${path}: no data edit date`);
   return new Date(t).toISOString().slice(0, 10);
 }
@@ -135,10 +134,7 @@ async function main(): Promise<void> {
   writeManifest(o, MEM.code);
 
   // The City's own words for the table still say what config.ts quotes.
-  const item = JSON.parse(readFileSync(raw.item.path, "utf8")) as {
-    snippet?: string;
-    licenseInfo?: string | null;
-  };
+  const item = readJson(raw.item.path, arcgisItem);
   if (!(item.snippet ?? "").includes(MEM_ROSTER.asOf))
     throw new Error(`The item no longer says "${MEM_ROSTER.asOf}": ${item.snippet}`);
   if ((item.licenseInfo ?? "").trim() !== "")

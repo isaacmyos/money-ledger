@@ -29,6 +29,7 @@
 // onward, and calendar 2014 lacks the January 10, 2014 biweekly payroll (136 rows that day against
 // about 65,000 on other paydays, checked December 15, 2026). Calendar 2015 to 2025 each hold every
 // biweekly payday (26, and 27 in 2020); calendar 2026 runs only to the latest pay period.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 export const CT = {
   code: "ct",
   placeId: "09",
@@ -48,7 +49,7 @@ export const CT = {
 } as const;
 
 const resource = (format: "csv" | "json", query: string) =>
-  `${CT.host}/resource/${CT.dataset}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(CT.host, CT.dataset, format, query);
 
 /**
  * Each employment record's pay for one calendar year, summed on the portal, with the person key:

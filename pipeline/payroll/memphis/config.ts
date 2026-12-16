@@ -35,6 +35,7 @@
 //
 // Terms (docs/data-terms.md, "Memphis", class A): no license on the item and no terms found on
 // data.memphistn.gov or memphistn.gov.
+import { arcgisQueryUrl } from "../../lib/arcgis.ts";
 
 export const MEM = {
   code: "memphis",
@@ -60,8 +61,7 @@ export const MEM = {
   countsSourceId: "payroll-memphis-counts",
 } as const;
 
-const query = (params: Record<string, string>) =>
-  `${MEM.layer}/query?${new URLSearchParams({ ...params, f: "json" }).toString()}`;
+const query = (params: Record<string, string>) => arcgisQueryUrl(MEM.layer, params);
 
 /** Every column but the name (and the row number). */
 export const GROUP_FIELDS = [

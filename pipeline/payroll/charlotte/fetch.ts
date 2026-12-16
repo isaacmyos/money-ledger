@@ -7,7 +7,7 @@
 // exceededTransferLimit) is asked again in two halves of its span of annual rates, until every
 // answer is whole. Two seconds between requests; an answer that is the server's "Error performing
 // query operation" is dropped and asked again after twenty seconds.
-import { existsSync, readFileSync, unlinkSync } from "node:fs";
+import { existsSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { slugify } from "../lib/aggregate.ts";
@@ -25,6 +25,8 @@ import {
   underUrl,
   type Span,
 } from "./config.ts";
+import { arcgisAnswer, type ArcgisAnswer } from "../../lib/arcgis.ts";
+import { readJson } from "../../lib/read-json.ts";
 
 export type Cached = { path: string; entry: RawFileEntry };
 
@@ -43,20 +45,12 @@ export interface CltRaw {
 }
 
 type Attrs = Record<string, unknown>;
-interface ArcgisAnswer {
-  error?: unknown;
-  fields?: { name: string }[];
-  features?: { attributes: Attrs }[];
-  exceededTransferLimit?: boolean;
-  count?: number;
-}
 
-function readJson(path: string): ArcgisAnswer {
-  return JSON.parse(readFileSync(path, "utf8")) as ArcgisAnswer;
-}
+/** Any answer, error or not: the error member is checked where it is read. */
+const readAnswerFile = (path: string): ArcgisAnswer => readJson(path, arcgisAnswer);
 
 export function readAnswer(path: string): { fields: string[]; features: Attrs[]; cut: boolean } {
-  const d = readJson(path);
+  const d = readAnswerFile(path);
   if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
   if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
   return {
@@ -68,7 +62,7 @@ export function readAnswer(path: string): { fields: string[]; features: Attrs[];
 
 /** The count a returnCountOnly query reports. */
 export function readCount(path: string): number {
-  const d = readJson(path);
+  const d = readAnswerFile(path);
   if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
   if (typeof d.count !== "number") throw new Error(`${path}: no count`);
   return d.count;
@@ -103,8 +97,8 @@ async function cache(
     let problem = "";
     try {
       got = await cachePayrollFile(o, url, relPath, label);
-      if (json && readJson(got.path).error !== undefined)
-        problem = `server error ${JSON.stringify(readJson(got.path).error).slice(0, 80)}`;
+      if (json && readAnswerFile(got.path).error !== undefined)
+        problem = `server error ${JSON.stringify(readAnswerFile(got.path).error).slice(0, 80)}`;
     } catch (error) {
       const gateway = error instanceof Error && /^HTTP 50[234] /.test(error.message);
       if (!gateway || o.offline) throw error;

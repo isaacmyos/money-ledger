@@ -2,13 +2,13 @@
 // Reads the Office of Administration's State Employee Pay datasets (config.ts) for calendar 2007 to
 // 2025 and writes data/payroll/29.json and data/sources/payroll-mo.json. --offline builds from the
 // cached files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { validateWorkforceFile } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
@@ -273,13 +273,7 @@ async function main(): Promise<void> {
       terms: MO_TERMS,
     })),
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${MO.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === MO.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, MO.code, MO.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);

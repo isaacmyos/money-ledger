@@ -36,6 +36,7 @@
 // Commons Attribution 4.0 International, credit "Department of Human Resources" (the item's
 // accessInformation); dc.gov's terms for District data bind by use but ask only lawful use, with no
 // indemnity, venue or law clause.
+import { arcgisQueryUrl } from "../../lib/arcgis.ts";
 
 export const DC = {
   code: "dc",
@@ -66,8 +67,7 @@ export const DC = {
   agenciesSourceId: "payroll-dc-agencies",
 } as const;
 
-const query = (layer: string, params: Record<string, string>) =>
-  `${layer}/query?${new URLSearchParams({ ...params, f: "json" }).toString()}`;
+const query = (layer: string, params: Record<string, string>) => arcgisQueryUrl(layer, params);
 
 /** Every column but the names (and the row number). */
 export const GROUP_FIELDS = [

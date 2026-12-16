@@ -5,10 +5,11 @@
 // the row and a running number, which stays in memory. Columns are found by header name; a missing
 // or extra column, a count that isn't a whole number above zero, or an empty department or title
 // stops the run.
-import { createReadStream, readFileSync } from "node:fs";
+import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { ROW_COLUMNS } from "./config.ts";
+import { readSodaRows } from "../../lib/soda.ts";
 
 /** One row of the counts file, as read. */
 export interface AusCount {
@@ -80,7 +81,7 @@ export async function readAusCounts(path: string): Promise<AusCount[]> {
 }
 
 export function readAusTotals(path: string): Map<number, AusTotals> {
-  const raw = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const raw = readSodaRows(path);
   const out = new Map<number, AusTotals>();
   for (const r of raw) {
     const num = (k: string) => {

@@ -39,6 +39,7 @@
 // (the open data site, opendata.lasvegasnevada.gov, doesn't answer, and lasvegasnevada.gov links no
 // terms), so no terms were read beyond the item's and none were accepted; the owner's acceptance
 // of December 15, 2026 covers class-B hosts and doesn't apply here.
+import { arcgisQueryUrl } from "../../lib/arcgis.ts";
 export const LV = {
   code: "lasvegas",
   placeId: "3240000",
@@ -99,7 +100,7 @@ export const SUM_FIELDS = [
 ] as const;
 
 const query = (op: "query" | "queryAnalytic", params: Record<string, string>) =>
-  `${LV.layer}/${op}?${new URLSearchParams({ ...params, f: "json" }).toString()}`;
+  arcgisQueryUrl(LV.layer, params, op);
 
 /**
  * The person key: the lowest ObjectId among the rows of one year that carry the same name, and how

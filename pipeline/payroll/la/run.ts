@@ -2,11 +2,10 @@
 // Reads the City Controller's City Employee Payroll (config.ts) for pay years 2017 to the latest
 // year published here and writes data/payroll/0644000.json and data/sources/payroll-la.json.
 // --offline builds from the cached files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
@@ -31,6 +30,7 @@ import {
 } from "./config.ts";
 import { fetchLa } from "./fetch.ts";
 import { followingOf, laYearRows, readLaDepartments, readLaFile, type LaYearFile } from "./read.ts";
+import { readSodaRows } from "../../lib/soda.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 
@@ -39,7 +39,7 @@ export const soqlCents = (s: string | undefined): number => Math.round(Number(s 
 
 /** The portal's own sums by pay year (totals.json), in cents. */
 export function readLaTotals(path: string): Map<number, { rows: number; cents: number }> {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const rows = readSodaRows(path);
   return new Map(
     rows.map((r) => [Number(r.pay_year), { rows: Number(r.rows), cents: soqlCents(r.total) }]),
   );
@@ -49,7 +49,7 @@ export function readLaTotals(path: string): Map<number, { rows: number; cents: n
 export function readLaByDepartment(
   path: string,
 ): { year: number; code: string; rows: number; regular: number; naRows: number }[] {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const rows = readSodaRows(path);
   return rows.map((r) => ({
     year: Number(r.pay_year),
     code: String(r.fms_dept ?? ""),
@@ -260,13 +260,7 @@ async function main(): Promise<void> {
       terms: LA_TERMS,
     })),
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${LA.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === LA.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, LA.code, LA.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);

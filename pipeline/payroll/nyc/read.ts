@@ -3,7 +3,6 @@
 // pay basis or status, or an agency with no payroll number stops the run. The file has no names in
 // it to read: the person key is the opaque row identifier the portal computed (config.ts).
 import { createReadStream } from "node:fs";
-import { readFileSync } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import {
@@ -13,6 +12,8 @@ import {
   NYC_START_YEARS,
   NYC_STATUSES,
 } from "./config.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 const COLUMNS = [
   "person",
@@ -37,11 +38,16 @@ export interface NycAgencies {
 }
 
 export function readNycAgencies(path: string): NycAgencies {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as {
-    payroll_number?: string;
-    agency_name?: string;
-    last_year: string;
-  }[];
+  const rows = readJson(
+    path,
+    z.array(
+      z.object({
+        payroll_number: z.string().optional(),
+        agency_name: z.string().optional(),
+        last_year: z.string(),
+      }),
+    ),
+  );
   const nameOf = new Map<string, string>();
   const latest = new Map<string, number>();
   const codeOf = new Map<string, string>(Object.entries(NYC_AGENCY_ALIASES));

@@ -3,10 +3,10 @@
 // last edit), the table's row count, the count of distinct position numbers, the rows counted by
 // department on the server, and every 1,000-row page of the table without Position_ID. Two seconds
 // between requests.
-import { readFileSync } from "node:fs";
 import type { RawFileEntry } from "../../lib/manifest.ts";
-import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
+import { type PayrollFetchOptions, cachePayrollFileWithRetry as cache } from "../lib/fetch.ts";
 import { countUrl, departmentsUrl, layerUrl, positionsUrl, rowsUrl, VB } from "./config.ts";
+import { arcgisCount, readArcgis } from "../../lib/arcgis.ts";
 
 export type Cached = { path: string; entry: RawFileEntry };
 
@@ -23,29 +23,7 @@ export const pagePath = (page: number) => `${VB.rawDir}/rows-${String(page).padS
 
 /** The count a returnCountOnly query reports. */
 export function readCount(path: string): number {
-  const d = JSON.parse(readFileSync(path, "utf8")) as { count?: number; error?: unknown };
-  if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
-  if (typeof d.count !== "number") throw new Error(`${path}: no count`);
-  return d.count;
-}
-
-/** cachePayrollFile, tried again after a minute when the server answers with a gateway error. */
-async function cache(
-  o: PayrollFetchOptions,
-  url: string,
-  relPath: string,
-  label: string,
-): Promise<Cached> {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return await cachePayrollFile(o, url, relPath, label);
-    } catch (error) {
-      const gateway = error instanceof Error && /^HTTP 50[234] /.test(error.message);
-      if (!gateway || attempt === 3 || o.offline) throw error;
-      o.log(`${(error as Error).message.slice(0, 12)}; trying again in a minute`);
-      await new Promise((r) => setTimeout(r, 60_000));
-    }
-  }
+  return readArcgis(path, arcgisCount).count;
 }
 
 export async function fetchVirginiaBeach(o: PayrollFetchOptions): Promise<VbRaw> {

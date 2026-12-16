@@ -5,10 +5,12 @@
 // number, which stays in memory. Columns are found by header name; a missing or extra column, a
 // count that isn't a whole number, a repeated or empty department, or a missing total row stops
 // the run. An empty cell is no count (Housing on June 7, 2021, before it was listed).
-import { createReadStream, readFileSync } from "node:fs";
+import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { KC_COUNTS, ROW_COLUMNS, TOTAL_ROW, type KcColumn } from "./config.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 /** One department's counts: null where the cell is empty. */
 export interface KcDepartment {
@@ -72,10 +74,10 @@ export async function readKcCounts(path: string): Promise<KcTable> {
 
 /** The column descriptions (columns.json): field name to description. */
 export function readKcColumns(path: string): Map<string, string> {
-  const raw = JSON.parse(readFileSync(path, "utf8")) as {
-    fieldName: string;
-    description?: string;
-  }[];
+  const raw = readJson(
+    path,
+    z.array(z.object({ fieldName: z.string(), description: z.string().optional() })),
+  );
   return new Map(raw.map((c) => [c.fieldName, (c.description ?? "").trim()]));
 }
 

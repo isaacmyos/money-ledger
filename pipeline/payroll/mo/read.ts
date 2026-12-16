@@ -3,10 +3,11 @@
 // that isn't a number or a row with no person key stops the run. The file has no names in it to
 // read: the person key is the opaque row identifier the portal computed (config.ts), which stays in
 // memory.
-import { createReadStream, readFileSync } from "node:fs";
+import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { EMERGENCY_TITLE, NO_AGENCY, NO_TITLE, ROW_COLUMNS } from "./config.ts";
+import { readSodaRows } from "../../lib/soda.ts";
 
 /** One row of the file, as read. Pay in cents. */
 export interface MoRow {
@@ -98,7 +99,7 @@ export interface MoTotals {
 }
 
 export function readMoTotals(path: string, year: number): MoTotals {
-  const json = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const json = readSodaRows(path);
   if (!Array.isArray(json) || json.length !== 1)
     throw new Error(`${year}: totals answer not one row`);
   const r = json[0]!;

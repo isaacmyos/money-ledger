@@ -4,6 +4,7 @@ import { parseCents } from "../../checkbooks/lib/normalize.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { OK_CATEGORIES, okPayKind } from "./config.ts";
 import { PERSON_COLUMNS, records } from "./fetch.ts";
+import { z } from "zod";
 
 /** The agency number as five digits: the files write "01000", "1000" or "\"01000\"". */
 export function agencyCode(raw: string | null): string {
@@ -22,7 +23,10 @@ export interface MonthRow {
   cents: number;
 }
 export async function readMonths(path: string): Promise<MonthRow[]> {
-  const rs = await records<{ t: number; r: string; n: number; s: string | null }>(path);
+  const rs = await records(
+    path,
+    z.object({ t: z.number(), r: z.string(), n: z.number(), s: z.string().nullable() }),
+  );
   return rs.map((r) => ({ table: r.t, report: r.r, lines: r.n, cents: cents(r.s) }));
 }
 
@@ -37,15 +41,18 @@ export interface PanelRow {
   cents: number;
 }
 export async function readPanel(path: string): Promise<PanelRow[]> {
-  const rs = await records<{
-    mo: number;
-    a: string | null;
-    ac: string | null;
-    n: number;
-    s: string | null;
-    an: string | null;
-    ad: string | null;
-  }>(path);
+  const rs = await records(
+    path,
+    z.object({
+      mo: z.number(),
+      a: z.string().nullable(),
+      ac: z.string().nullable(),
+      n: z.number(),
+      s: z.string().nullable(),
+      an: z.string().nullable(),
+      ad: z.string().nullable(),
+    }),
+  );
   return rs.map((r) => {
     if (r.mo < 0 || r.mo > 11) throw new Error(`${path}: a line outside the year's months`);
     return {
@@ -64,7 +71,10 @@ export async function readPanel(path: string): Promise<PanelRow[]> {
 export async function readPeople(
   path: string,
 ): Promise<{ month: number; agency: string; people: number }[]> {
-  const rs = await records<{ mo: number; a: string | null; n: number }>(path);
+  const rs = await records(
+    path,
+    z.object({ mo: z.number(), a: z.string().nullable(), n: z.number() }),
+  );
   return rs.map((r) => ({ month: r.mo, agency: agencyCode(r.a), people: r.n }));
 }
 
@@ -103,7 +113,7 @@ export async function readPersons(paths: readonly string[]): Promise<PersonRow[]
   const out: PersonRow[] = [];
   const seen = new Set<string>();
   for (const p of paths)
-    for (const r of await records<{ v: string }>(p)) {
+    for (const r of await records(p, z.object({ v: z.string() }))) {
       const row = parsePersonRow(r.v);
       const id = `${row.key}|${row.agency}`;
       // Pages are ordered by key and agency; a repeat means a page boundary moved.

@@ -37,6 +37,7 @@
 // binds by "viewing, downloading or using any of the Data" and has an indemnity, a duty to defend
 // and Arizona law; the owner accepted every class-B host's terms on December 15, 2026. The City's
 // web content is under CC BY-NC-SA 3.0 US (data/checkbooks/LICENSES.md, Mesa), recorded too.
+import { sodaQueryUrl, sodaMetaUrl } from "../../lib/soda.ts";
 
 export const MESA = {
   code: "mesa",
@@ -60,10 +61,10 @@ export const MESA = {
 } as const;
 
 const resource = (dataset: string, query: string) =>
-  `${MESA.host}/resource/${dataset}.json?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(MESA.host, dataset, "json", query);
 
 /** A dataset's metadata (license, last update); no column contents. */
-export const metaUrl = (dataset: string) => `${MESA.host}/api/views/metadata/v1/${dataset}`;
+export const metaUrl = (dataset: string) => sodaMetaUrl(MESA.host, dataset);
 
 /** Employees by department and job title, counted on the server. */
 export const groupsQuery =

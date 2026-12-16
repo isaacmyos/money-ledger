@@ -49,6 +49,9 @@ import {
   type BookSummary,
   type MdRow,
 } from "./read.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
+import { sodaMeta } from "../../lib/soda.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -56,14 +59,6 @@ const f2 = (n: number) =>
   n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
 const r2 = (n: number) => Math.round(n * 100) / 100;
-
-interface SodaMeta {
-  name: string;
-  description: string;
-  license: string | null;
-  attribution: string;
-  dataUpdatedAt: string;
-}
 
 const MONTHS = [
   "January",
@@ -126,7 +121,7 @@ async function main(): Promise<void> {
   writeManifest(o, MD.code);
 
   // ---- The dataset's own description, which the definitions quote ----
-  const meta = JSON.parse(readFileSync(raw.meta.path, "utf8")) as SodaMeta;
+  const meta = readJson(raw.meta.path, sodaMeta);
   if (meta.name !== "State of Maryland Full Time Equivalents") throw new Error("renamed dataset");
   if (meta.license !== "Public Domain") throw new Error(`the license is now "${meta.license}"`);
   // The portal has answered with both spellings ("Budget and Management", "Budget Management").
@@ -144,12 +139,17 @@ async function main(): Promise<void> {
   const years = [...new Set(rows.map((r) => r.year))].sort();
   if (JSON.stringify(years) !== JSON.stringify(MD_FILE_YEARS))
     throw new Error(`the file's years are now ${years.join(", ")}`);
-  const server = JSON.parse(readFileSync(raw.totals.path, "utf8")) as {
-    fiscal_year: string;
-    programs: string;
-    codes: string;
-    fte: string;
-  }[];
+  const server = readJson(
+    raw.totals.path,
+    z.array(
+      z.object({
+        fiscal_year: z.string(),
+        programs: z.string(),
+        codes: z.string(),
+        fte: z.string(),
+      }),
+    ),
+  );
   for (const s of server) {
     const y = Number(s.fiscal_year);
     const mine = rows.filter((r) => r.year === y);

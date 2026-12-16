@@ -3,10 +3,11 @@
 // extra column, an amount that isn't a whole number of cents or a row with no agency stops the run.
 // The file has no names in it to read, and no employee ID: each row is one employee, keyed in
 // memory by its place in the file.
-import { createReadStream, readFileSync } from "node:fs";
+import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { NO_TITLE, ROW_COLUMNS } from "./config.ts";
+import { readSodaRows } from "../../lib/soda.ts";
 
 /** One row of the roster, as read. Amounts in cents. */
 export interface IlRow {
@@ -89,7 +90,7 @@ export interface IlTotals {
 }
 
 const one = (path: string): Record<string, string> => {
-  const json = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const json = readSodaRows(path);
   if (!Array.isArray(json) || json.length !== 1) throw new Error(`${path}: not one row`);
   return json[0]!;
 };
@@ -128,7 +129,7 @@ export function readIlTotals(path: string): IlTotals {
 export function readIlAgencies(
   path: string,
 ): Map<string, { n: number; grossCents: number; ratesCents: number }> {
-  const json = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const json = readSodaRows(path);
   if (!Array.isArray(json) || json.length === 0) throw new Error(`${path}: no agencies`);
   return new Map(
     json.map((r) => [
@@ -144,7 +145,7 @@ export function readIlAgencies(
 
 /** Rows that share a name, agency, division and title with another row, by agency (repeats.json). */
 export function readIlRepeats(path: string): Map<string, { groups: number; rows: number }> {
-  const json = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const json = readSodaRows(path);
   if (!Array.isArray(json)) throw new Error(`${path}: not a list`);
   return new Map(
     json.map((r) => [
@@ -156,7 +157,7 @@ export function readIlRepeats(path: string): Map<string, { groups: number; rows:
 
 /** The post-2011 hires dataset's rows by year (hires-by-year.json). */
 export function readIlHires(path: string): Map<number, number> {
-  const json = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const json = readSodaRows(path);
   if (!Array.isArray(json) || json.length === 0) throw new Error(`${path}: no years`);
   return new Map(json.map((r) => [count(r, "year", "hires"), count(r, "n", "hires")]));
 }

@@ -4,9 +4,9 @@
 // memory, never written). The table has no names here and no employee key. A missing column, a
 // blank agency, title or appointment, a hire date that isn't YYYY-MM-DD, a rate that isn't a plain
 // amount or an appointment type outside DC_APPOINTMENTS stops the run.
-import { readFileSync } from "node:fs";
 import type { PositionRow } from "../lib/types.ts";
 import { GROUP_FIELDS } from "./config.ts";
+import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
 
 /** One group of identical rows (no names). */
 export interface DcGroup {
@@ -81,13 +81,7 @@ const text = (s: unknown) => (typeof s === "string" ? s.trim().replace(/\s+/g, "
 export function readDcGroups(paths: readonly string[]): DcGroup[] {
   const out: DcGroup[] = [];
   for (const path of paths) {
-    const d = JSON.parse(readFileSync(path, "utf8")) as {
-      error?: unknown;
-      fields?: { name: string }[];
-      features?: { attributes: Record<string, unknown> }[];
-    };
-    if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
-    if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
+    const d = readArcgis(path, arcgisRowsAnswer);
     const names = new Set((d.fields ?? []).map((f) => f.name.toUpperCase()));
     // An empty answer has no fields to check.
     if (d.features.length > 0)

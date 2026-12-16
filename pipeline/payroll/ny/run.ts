@@ -24,6 +24,9 @@ import {
 } from "./config.ts";
 import { fetchNewYork, readSoda } from "./fetch.ts";
 import { agencyName, count, nyPositions, readGroups, text } from "./read.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
+import { sodaMeta } from "../../lib/soda.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
@@ -47,25 +50,23 @@ const words = (iso: string) => {
   return `${MONTHS[m! - 1]} ${d}, ${y}`;
 };
 
-interface SodaMeta {
-  id: string;
-  name: string;
-  description: string;
-  license: string | null;
-  attribution: string;
-  dataUpdatedAt: string;
-  customFields?: {
-    "Dataset Summary"?: { "Posting Frequency"?: string; "Time Period"?: string };
-    Notes?: { Notes?: string };
-  };
-}
+const metaSchema = sodaMeta.extend({
+  license: z.string().nullable(),
+  customFields: z
+    .object({
+      "Dataset Summary": z
+        .object({
+          "Posting Frequency": z.string().optional(),
+          "Time Period": z.string().optional(),
+        })
+        .optional(),
+      Notes: z.object({ Notes: z.string().optional() }).optional(),
+    })
+    .optional(),
+});
+type SodaMeta = z.infer<typeof metaSchema>;
 
-export function readMeta(path: string): SodaMeta {
-  const d = JSON.parse(readFileSync(path, "utf8")) as SodaMeta;
-  if (typeof d.dataUpdatedAt !== "string" || !/^\d{4}-\d{2}-\d{2}T/.test(d.dataUpdatedAt))
-    throw new Error(`${path}: no dataUpdatedAt`);
-  return d;
-}
+export const readMeta = (path: string): SodaMeta => readJson(path, metaSchema);
 
 /** Census's March record for the state government, for its functions. */
 function censusRecord(repoRoot: string, year: number): WorkforceRecord {

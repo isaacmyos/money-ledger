@@ -4,9 +4,10 @@
 // positions, each its own person (the file has no employee ID and no names). The person keys are
 // made here from the year and a counter, kept in memory and never written. A missing column, an
 // unknown schedule or a row with no agency stops the run.
-import { readFileSync } from "node:fs";
 import type { PositionRow } from "../lib/types.ts";
 import { OR_SAME_DAY, OR_SCHEDULE, OR_SHARED_AGENCY, OR_VOLUNTEER } from "./config.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 export interface OrYearRows {
   positions: PositionRow[];
@@ -26,7 +27,9 @@ export interface OrYearRows {
   temporaryService: number;
 }
 
-type Group = Record<string, string | undefined>;
+/** SODA rows: every value a string, a null column left out. */
+const groups = z.array(z.record(z.string(), z.string().optional()));
+type Group = z.infer<typeof groups>[number];
 
 const cents = (s: string | undefined, where: string): number => {
   if (s === undefined || s.trim() === "") return 0;
@@ -37,12 +40,12 @@ const cents = (s: string | undefined, where: string): number => {
 };
 
 function readGroups(path: string, columns: readonly string[], what: string): Group[] {
-  const groups = JSON.parse(readFileSync(path, "utf8")) as Group[];
-  if (!Array.isArray(groups) || groups.length === 0) throw new Error(`${what}: no rows`);
+  const rows = readJson(path, groups);
+  if (rows.length === 0) throw new Error(`${what}: no rows`);
   // SODA leaves a null column out of a row, so check the columns across the whole file.
   for (const c of columns)
-    if (!groups.some((g) => g[c] !== undefined)) throw new Error(`${what}: no ${c} column`);
-  return groups;
+    if (!rows.some((g) => g[c] !== undefined)) throw new Error(`${what}: no ${c} column`);
+  return rows;
 }
 
 function emptyYear(): OrYearRows {
@@ -171,7 +174,7 @@ export function readOrLottery(path: string): Group[] {
 
 /** The portal's own sums by year (totals.json, lottery-totals.json): rows and salary cents. */
 export function readOrTotals(path: string): Map<number, { rows: number; cents: number }> {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as Group[];
+  const rows = readJson(path, groups);
   return new Map(
     rows.map((r) => [
       Number(r.fiscal_year),
@@ -183,7 +186,7 @@ export function readOrTotals(path: string): Map<number, { rows: number; cents: n
 /** Rows by year and agency number (agencies.json). */
 export function readOrAgencyRows(path: string): Map<number, Map<string, number>> {
   const out = new Map<number, Map<string, number>>();
-  for (const r of JSON.parse(readFileSync(path, "utf8")) as Group[]) {
+  for (const r of readJson(path, groups)) {
     const fy = Number(r.fiscal_year);
     const m = out.get(fy) ?? new Map<string, number>();
     m.set(r.agency ?? "", Number(r.rows));
@@ -195,7 +198,7 @@ export function readOrAgencyRows(path: string): Map<number, Map<string, number>>
 /** Rows by year and classification for the offices in OR_OFFICES (offices.json). */
 export function readOrOffices(path: string): Map<number, Map<string, number>> {
   const out = new Map<number, Map<string, number>>();
-  for (const r of JSON.parse(readFileSync(path, "utf8")) as Group[]) {
+  for (const r of readJson(path, groups)) {
     const fy = Number(r.fiscal_year);
     const m = out.get(fy) ?? new Map<string, number>();
     m.set(r.classification ?? "", Number(r.rows));

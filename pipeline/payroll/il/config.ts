@@ -41,6 +41,7 @@
 // docs/data-terms.md, "Illinois open data"); the portal's footer links the Socrata platform's
 // terms (Tyler Technologies, class B (platform)), which the site owner accepted on December 15,
 // 2026 with every class-B term.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 
 export const IL = {
   code: "il",
@@ -62,7 +63,7 @@ export const IL = {
 } as const;
 
 const resource = (id: string, format: "csv" | "json", query: string) =>
-  `${IL.host}/resource/${id}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(IL.host, id, format, query);
 
 /** The columns the rows file holds (read.ts finds them by name and refuses any other). */
 export const ROW_COLUMNS = ["agency", "division", "title", "rate", "gross"] as const;

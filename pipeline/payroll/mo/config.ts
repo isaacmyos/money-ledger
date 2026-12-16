@@ -31,6 +31,7 @@
 // to show a set disclaimer, and lets the State require a use to stop; no indemnity, venue or law
 // clause (class A in docs/data-terms.md). The Socrata platform's own terms (Tyler Technologies,
 // class B (platform)) were accepted by the site owner on December 15, 2026, with every class-B term.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 
 export const MO = {
   code: "mo",
@@ -83,7 +84,7 @@ export const MO_YEARS: readonly number[] = Array.from(
 );
 
 const resource = (y: number, format: "csv" | "json", query: string) =>
-  `${MO.host}/resource/${datasetOf(y)}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(MO.host, datasetOf(y), format, query);
 
 /** Rows whose name the State withholds ("PROTECTED (PUBLIC SAFETY)," and without the comma). */
 const PROTECTED = "starts_with(employee_name, 'PROTECTED (PUBLIC SAFETY)')";

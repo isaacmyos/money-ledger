@@ -28,6 +28,7 @@
 // Terms: docs/data-terms.md classes Open Baltimore and the City's feature services as A: "No license
 // on the items; no terms found (privacy policy only)". The item's licenseInfo and accessInformation
 // are empty. The owner's acceptance of class-B terms on December 15, 2026 doesn't apply here.
+import { arcgisQueryUrl } from "../../lib/arcgis.ts";
 export const BAL = {
   code: "baltimore",
   placeId: "2404000",
@@ -90,8 +91,7 @@ export const ROSTER_WHERE =
 /** Below this, AnnualSalary holds an hourly rate (the most is $150; yearly amounts start at $377). */
 export const HOURLY_BELOW = 200;
 
-const query = (params: Record<string, string>) =>
-  `${BAL.layer}/query?${new URLSearchParams({ ...params, f: "json" }).toString()}`;
+const query = (params: Record<string, string>) => arcgisQueryUrl(BAL.layer, params);
 
 export const ROW_FIELDS = [
   "AgencyID",

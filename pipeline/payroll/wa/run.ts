@@ -3,13 +3,13 @@
 // 2013", config.ts) and writes data/payroll/53.json and data/sources/payroll-wa.json for calendar
 // 2011 to 2013 (2010 held back: `WA_HELD_BACK`). --offline builds from the cached files only and
 // rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { validateWorkforceFile } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
@@ -313,13 +313,7 @@ async function main(): Promise<void> {
       terms: WA_TERMS,
     },
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${WA.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === WA.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, WA.code, WA.pageSourceId, sources);
 
   for (const r of payroll.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);

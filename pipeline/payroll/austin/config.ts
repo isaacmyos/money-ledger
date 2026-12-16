@@ -45,6 +45,7 @@
 // No indemnity, venue or law clause (class A in docs/data-terms.md). The Socrata platform's own
 // terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with
 // every class-B term.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 
 export const AUS = {
   code: "austin",
@@ -73,7 +74,7 @@ export const AUS_YEARS: readonly number[] = Array.from(
 );
 
 const resource = (format: "csv" | "json", query: string) =>
-  `${AUS.host}/resource/${AUS.dataset}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(AUS.host, AUS.dataset, format, query);
 
 /** The columns the counts file holds (read.ts finds them by name and refuses any other). */
 export const ROW_COLUMNS = ["year", "department", "title", "level", "class", "n", "rows"] as const;

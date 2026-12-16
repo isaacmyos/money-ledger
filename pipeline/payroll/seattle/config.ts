@@ -31,6 +31,7 @@
 // Terms (docs/data-terms.md, "Seattle", class A): the portal's Terms of Use bind by use and bar
 // commercial use of data that is, or can be configured as, a list of individuals; they disclaim
 // warranties and ask no indemnity, venue or attribution. This site publishes aggregates only.
+import { sodaQueryUrl, sodaMetaUrl } from "../../lib/soda.ts";
 
 export const SEA = {
   code: "seattle",
@@ -52,11 +53,10 @@ export const SEA = {
   demographicsSourceId: "payroll-seattle-demographics",
 } as const;
 
-const resource = (dataset: string, query: string) =>
-  `${SEA.host}/resource/${dataset}.json?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+const resource = (dataset: string, query: string) => sodaQueryUrl(SEA.host, dataset, "json", query);
 
 /** The dataset's metadata (license, refresh frequency, last update); no column contents. */
-export const metaUrl = (dataset: string) => `${SEA.host}/api/views/metadata/v1/${dataset}`;
+export const metaUrl = (dataset: string) => sodaMetaUrl(SEA.host, dataset);
 
 /** Employees by department and job title, counted on the server. */
 export const groupsQuery =

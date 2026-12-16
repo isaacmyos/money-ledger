@@ -35,6 +35,7 @@
 // Terms (docs/data-terms.md, "Charlotte", class A): the item's license is Creative Commons
 // Attribution-NonCommercial-ShareAlike 4.0 International; the City's Open Data Policy item is a
 // plain disclaimer, with no indemnity, venue or law clause.
+import { arcgisQueryUrl } from "../../lib/arcgis.ts";
 
 export const CLT = {
   code: "charlotte",
@@ -72,8 +73,7 @@ export const CLT_HELD_BACK: Readonly<Record<number, string>> = {
   2025: "2025 is held back: the Finance Department (98 employees in 2024's count and 101 in 2026's) is missing from every 2025 snapshot and the first of 2026, though the City's budget funds it all year, so 2025's count is short a department.",
 };
 
-const query = (layer: string, params: Record<string, string>) =>
-  `${layer}/query?${new URLSearchParams({ ...params, f: "json" }).toString()}`;
+const query = (layer: string, params: Record<string, string>) => arcgisQueryUrl(layer, params);
 
 /** Every column but the name (and the year and quarter, fixed in the query). */
 export const GROUP_FIELDS = [

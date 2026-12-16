@@ -3,20 +3,27 @@
 // type or job status, a row with no record number or department, or a total that isn't the sum of
 // its parts stops the run. The file has no names in it to read: the person key is RECORD_NBR,
 // which stays in memory.
-import { createReadStream, readFileSync } from "node:fs";
+import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { LA_COLUMNS, LA_EMPLOYMENT_TYPES } from "./config.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 const STATUSES = new Set(["ACTIVE", "NOT_ACTIVE", "INACTIVE"]);
 
 /** Department numbers to the title the file gives them in the latest year that names them. */
 export function readLaDepartments(path: string): Map<string, string> {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as {
-    fms_dept?: string;
-    fms_department_title?: string;
-    last_year: string;
-  }[];
+  const rows = readJson(
+    path,
+    z.array(
+      z.object({
+        fms_dept: z.string().optional(),
+        fms_department_title: z.string().optional(),
+        last_year: z.string(),
+      }),
+    ),
+  );
   const nameOf = new Map<string, string>();
   const latest = new Map<string, number>();
   for (const r of rows) {

@@ -14,6 +14,7 @@
 // dataset has no license (its license field is empty). The Comptroller's CTHRU page
 // (macomptroller.org/cthru, robots.txt: "*" disallows only WordPress system paths) and its CTHRU
 // Glossary (macomptroller.org/cthru-glossary) are the publisher's own descriptions quoted below.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 export const MA = {
   code: "ma",
   placeId: "25",
@@ -46,7 +47,7 @@ export const MA_YEARS: readonly number[] = Array.from(
 ).filter((y) => !MA.heldBack.includes(y));
 
 const resource = (format: "csv" | "json", query: string) =>
-  `${MA.host}/resource/${MA.dataset}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(MA.host, MA.dataset, format, query);
 
 /** A date column as yyyymmdd, so the file holds a plain number. */
 const ymd = (c: string) =>

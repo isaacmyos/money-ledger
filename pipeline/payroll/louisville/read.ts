@@ -2,9 +2,9 @@
 // server) into rows by calendar year, and those into the shared row shapes (lib/types.ts). Fields
 // are found by name; a missing field, a name field, a non-numeric amount or an unknown department
 // stops the run. The person key stays in memory.
-import { readFileSync } from "node:fs";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { LOU_AGENCIES, NO_DEPARTMENT, ROW_FIELDS } from "./config.ts";
+import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
 
 /** One row of the file: a person's pay in one department and job title in one calendar year. */
 export interface LouRow {
@@ -42,12 +42,7 @@ const amount = (v: unknown, where: string): number => {
 
 /** The ObjectIds of rows whose name is blank (blank-names.json). */
 export function readBlankNames(path: string): Set<number> {
-  const d = JSON.parse(readFileSync(path, "utf8")) as {
-    error?: unknown;
-    features?: { attributes: Record<string, unknown> }[];
-  };
-  if (d.error !== undefined || !Array.isArray(d.features))
-    throw new Error(`${path}: ${JSON.stringify(d.error ?? "no features")}`);
+  const d = readArcgis(path, arcgisRowsAnswer);
   return new Set(
     d.features.map(({ attributes: a }) => {
       if (typeof a.ObjectId !== "number") throw new Error(`${path}: no ObjectId`);
@@ -61,13 +56,7 @@ export function readPage(
   path: string,
   blank: ReadonlySet<number> = new Set(),
 ): { rows: LouRow[]; more: boolean } {
-  const d = JSON.parse(readFileSync(path, "utf8")) as {
-    error?: unknown;
-    exceededTransferLimit?: boolean;
-    features?: { attributes: Record<string, unknown> }[];
-  };
-  if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
-  if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
+  const d = readArcgis(path, arcgisRowsAnswer);
   const rows: LouRow[] = [];
   for (const [i, f] of d.features.entries()) {
     const a = f.attributes;

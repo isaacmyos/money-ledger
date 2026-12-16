@@ -2,10 +2,10 @@
 // layer's metadata, the table's row count, every 2,000-row page of rows without names
 // (queryAnalytic, with the person key computed on the server), the server's sums by year, and each
 // year's count of distinct names (a count only). Three seconds between requests.
-import { readFileSync } from "node:fs";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { countUrl, layerUrl, LV, LV_YEARS, peopleUrl, rowsUrl, totalsUrl } from "./config.ts";
+import { arcgisAnswer, arcgisCount, readArcgis } from "../../lib/arcgis.ts";
 
 type Cached = { path: string; entry: RawFileEntry };
 
@@ -20,18 +20,9 @@ export interface LvRaw {
 
 export const pagePath = (page: number) => `${LV.rawDir}/rows-${String(page).padStart(3, "0")}.json`;
 
-/** An ArcGIS answer, stopping on an error (they come back as HTTP 200 with an "error" member). */
-export function readArcgis(path: string): Record<string, unknown> {
-  const json = JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>;
-  if (json.error !== undefined) throw new Error(`${path}: ${JSON.stringify(json.error)}`);
-  return json;
-}
-
 /** The row count the server reports (count.json and the people-*.json files). */
 export function readCount(path: string): number {
-  const d = readArcgis(path) as { count?: number };
-  if (typeof d.count !== "number") throw new Error(`${path}: no count`);
-  return d.count;
+  return readArcgis(path, arcgisCount).count;
 }
 
 /** cachePayrollFile, tried again after a minute when the server answers with a gateway error. */
@@ -44,7 +35,7 @@ async function cacheWithRetry(
   for (let attempt = 1; ; attempt++) {
     try {
       const c = await cachePayrollFile(o, url, relPath, label);
-      if (relPath.endsWith(".json")) readArcgis(c.path);
+      if (relPath.endsWith(".json")) readArcgis(c.path, arcgisAnswer);
       return c;
     } catch (error) {
       const gateway = error instanceof Error && /^HTTP 50[234] /.test(error.message);

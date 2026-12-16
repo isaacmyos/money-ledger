@@ -3,10 +3,10 @@
 // rows without names (queryAnalytic, with the person key computed on the server), the server's
 // sums by fiscal year, and each year's count of distinct names.
 // Three seconds between requests.
-import { readFileSync } from "node:fs";
 import type { RawFileEntry } from "../../lib/manifest.ts";
-import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
+import { cachePayrollFileWithRetry, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { countUrl, NSH, NSH_ALL_YEARS, peopleUrl, rowsUrl, totalsUrl } from "./config.ts";
+import { arcgisCount, readArcgis } from "../../lib/arcgis.ts";
 
 type Cached = { path: string; entry: RawFileEntry };
 
@@ -24,36 +24,12 @@ export const pagePath = (page: number) =>
 
 /** The row count the server reports (count.json). */
 export function readCount(path: string): number {
-  const d = JSON.parse(readFileSync(path, "utf8")) as { count?: number };
-  if (typeof d.count !== "number") throw new Error(`${path}: no count`);
-  return d.count;
-}
-
-/**
- * cachePayrollFile, tried again after a minute when the server answers with a gateway error (the
- * window queries are slow, and ArcGIS Online sometimes gives up on one).
- */
-async function cacheWithRetry(
-  o: PayrollFetchOptions,
-  url: string,
-  relPath: string,
-  label: string,
-): Promise<Cached> {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return await cachePayrollFile(o, url, relPath, label);
-    } catch (error) {
-      const gateway = error instanceof Error && /^HTTP 50[234] /.test(error.message);
-      if (!gateway || attempt === 3 || o.offline) throw error;
-      o.log(`${(error as Error).message.slice(0, 12)}; trying again in a minute`);
-      await new Promise((r) => setTimeout(r, 60_000));
-    }
-  }
+  return readArcgis(path, arcgisCount).count;
 }
 
 export async function fetchNashville(o: PayrollFetchOptions): Promise<NshRaw> {
   const opts = { ...o, pauseMs: NSH.pauseMs };
-  const cachePayrollFile = cacheWithRetry;
+  const cachePayrollFile = cachePayrollFileWithRetry;
   const NAME = "Metro Government Employee Earnings";
   const item = await cachePayrollFile(
     opts,

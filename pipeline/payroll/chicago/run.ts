@@ -2,7 +2,6 @@
 // Reads the City's Employee Payroll Data (FMPS Payroll Costing) (config.ts) for payroll years 2023
 // to 2025 and writes data/payroll/1714000.json and data/sources/payroll-chicago.json. --offline
 // builds from the cached files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import {
@@ -11,7 +10,7 @@ import {
   yearPeriod,
   type YearResult,
 } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
@@ -301,13 +300,7 @@ async function main(): Promise<void> {
       terms: CHI_TERMS,
     })),
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${CHI.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === CHI.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, CHI.code, CHI.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);

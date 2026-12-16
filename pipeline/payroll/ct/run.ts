@@ -2,12 +2,12 @@
 // Reads the Comptroller's State Employee Payroll Data (data.ct.gov 9m78-yc88, config.ts) for
 // calendar 2015 to 2025 and writes data/payroll/09.json and data/sources/payroll-ct.json. --offline
 // builds from the cached files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { validateWorkforceFile } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
@@ -32,6 +32,7 @@ import {
 } from "./config.ts";
 import { fetchCt } from "./fetch.ts";
 import { readCtAgencyNames, readCtDecember, readCtPay, toCents } from "./read.ts";
+import { readSodaRows } from "../../lib/soda.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME =
@@ -51,7 +52,7 @@ export interface CtTotals {
 
 /** The portal's own sums by calendar year (totals.json), in cents. */
 export function readCtTotals(path: string): Map<number, CtTotals> {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const rows = readSodaRows(path);
   return new Map(
     rows.map((r) => {
       const where = `CT totals ${r.calendar_year}`;
@@ -268,13 +269,7 @@ async function main(): Promise<void> {
       },
     ]),
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${CT.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === CT.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, CT.code, CT.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${usd(r.ours)} / ${usd(r.theirs)})`);

@@ -3,7 +3,6 @@
 // isn't a number, a department that is neither the City's nor the schools' (config.ts
 // `departmentSide`) or a row with no person key stops the run. The file has no names in it to read:
 // the person key is a datastore row number computed on the portal, which stays in memory.
-import { readFileSync } from "node:fs";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import {
   BOS_PAY_KINDS,
@@ -13,6 +12,8 @@ import {
   ROW_COLUMNS,
   type PayColumn,
 } from "./config.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 /** One row of the file, as read. Pay in cents. */
 export interface BosRow {
@@ -44,7 +45,17 @@ export interface BosYearFile {
   unnamed: number;
 }
 
-type Cell = string | number | boolean | null | undefined;
+const cell = z.union([z.string(), z.number(), z.boolean(), z.null()]).optional();
+type Cell = z.infer<typeof cell>;
+const ckanAnswer = z.object({
+  success: z.boolean(),
+  result: z
+    .object({
+      fields: z.array(z.object({ id: z.string() })),
+      records: z.array(z.record(z.string(), cell)),
+    })
+    .optional(),
+});
 
 /**
  * An amount as the file writes it, to cents: "$33065.38" (2011 to 2014), "194,382.02", "  -   "
@@ -74,10 +85,7 @@ const text = (v: Cell) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim()
 export const NO_TITLE = "Title not given";
 
 export function readBosFile(path: string, year: number): BosYearFile {
-  const json = JSON.parse(readFileSync(path, "utf8")) as {
-    success: boolean;
-    result?: { fields: { id: string }[]; records: Record<string, Cell>[] };
-  };
+  const json = readJson(path, ckanAnswer);
   if (!json.success || json.result === undefined) throw new Error(`${year}: the query failed`);
   const fields = json.result.fields.map((f) => f.id);
   for (const c of ROW_COLUMNS)

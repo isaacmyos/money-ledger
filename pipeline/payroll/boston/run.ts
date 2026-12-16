@@ -2,11 +2,10 @@
 // Reads the City of Boston's Employee Earnings Report (config.ts) for calendar 2011 to 2025 and
 // writes data/payroll/2507000.json and data/sources/payroll-boston.json. --offline builds from the
 // cached files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
@@ -34,6 +33,8 @@ import {
 } from "./config.ts";
 import { fetchBoston } from "./fetch.ts";
 import { bosYearRows, readBosFile, type BosYearFile, type BosYearRows } from "./read.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 
@@ -41,10 +42,17 @@ const BASIS: YearBasis = { kind: "calendar" };
 export function readBosTotals(
   path: string,
 ): Map<number, { rows: number; named: number; names: number }> {
-  const json = JSON.parse(readFileSync(path, "utf8")) as {
-    success: boolean;
-    result: { records: { year: number; rows: number; named: number; names: number }[] };
-  };
+  const json = readJson(
+    path,
+    z.object({
+      success: z.boolean(),
+      result: z.object({
+        records: z.array(
+          z.object({ year: z.number(), rows: z.number(), named: z.number(), names: z.number() }),
+        ),
+      }),
+    }),
+  );
   if (!json.success) throw new Error("The totals query failed");
   return new Map(
     json.result.records.map((r) => [
@@ -262,13 +270,7 @@ async function main(): Promise<void> {
       terms: BOS_TERMS,
     })),
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${BOS.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === BOS.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, BOS.code, BOS.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);

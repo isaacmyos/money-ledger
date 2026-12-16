@@ -42,6 +42,8 @@ import {
   toShared,
   type SacYear,
 } from "./read.ts";
+import { arcgisLayer } from "../../lib/arcgis.ts";
+import { readJson } from "../../lib/read-json.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Sacramento, HR Payroll Dataset";
@@ -314,9 +316,7 @@ async function main(): Promise<void> {
     .filter((c) => c.year === ly && c.code === "CTA")
     .reduce((t, c) => t + c.cents, 0);
   const pensionPeople = depts.find((d) => d.year === ly && d.department === SAC.pensionDepartment)!;
-  const layer = JSON.parse(readFileSync(raw.layer.path, "utf8")) as {
-    editingInfo?: { dataLastEditDate?: number };
-  };
+  const layer = readJson(raw.layer.path, arcgisLayer);
   const lastEdit = layer.editingInfo?.dataLastEditDate;
   if (lastEdit === undefined) throw new Error("The layer gives no last edit date");
   // Each person has one department, division and title on every line of every year (the

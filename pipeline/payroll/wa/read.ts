@@ -3,10 +3,13 @@
 // column, an amount that isn't a number or a row with no person key stops the run. The file has no
 // names in it to read: the person key is the opaque row identifier the portal computed
 // (config.ts), which stays in memory.
-import { createReadStream, readFileSync } from "node:fs";
+import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { ROW_COLUMNS, WA } from "./config.ts";
+import { readSodaRows } from "../../lib/soda.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 /** One row of the file, as read: one person's earnings in one agency and title. Pay in cents. */
 export interface WaRow {
@@ -85,7 +88,7 @@ export interface WaTotals {
 }
 
 export function readWaTotals(path: string): WaTotals {
-  const json = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const json = readSodaRows(path);
   if (!Array.isArray(json) || json.length !== 1) throw new Error("totals answer not one row");
   const r = json[0]!;
   const num = (k: string) => {
@@ -124,14 +127,23 @@ export interface WaMetadata {
 }
 
 export function readWaMetadata(path: string): WaMetadata {
-  const m = JSON.parse(readFileSync(path, "utf8")) as {
-    name?: string;
-    license?: { name?: string };
-    attribution?: string;
-    rowsUpdatedAt?: number;
-    columns?: { fieldName: string }[];
-    metadata?: { custom_fields?: { Notes?: Record<string, string> } };
-  };
+  const m = readJson(
+    path,
+    z.object({
+      name: z.string().optional(),
+      license: z.object({ name: z.string().optional() }).optional(),
+      attribution: z.string().optional(),
+      rowsUpdatedAt: z.number().optional(),
+      columns: z.array(z.object({ fieldName: z.string() })).optional(),
+      metadata: z
+        .object({
+          custom_fields: z
+            .object({ Notes: z.record(z.string(), z.string()).optional() })
+            .optional(),
+        })
+        .optional(),
+    }),
+  );
   return {
     name: m.name ?? "",
     license: m.license?.name ?? "",

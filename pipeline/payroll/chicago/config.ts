@@ -27,6 +27,7 @@
 // The full-time and part-time split comes from a second dataset of the same portal, "Current
 // Employee Names, Salaries, and Position Titles" (xzkq-xp2w, Department of Human Resources), read
 // only as counts by job title and schedule (`rosterQuery`); no name or row of it is requested.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 export const CHI = {
   code: "chicago",
   placeId: "1714000",
@@ -58,7 +59,7 @@ export const CHI_YEARS: readonly number[] = Array.from(
 );
 
 const resource = (dataset: string, format: "csv" | "json", query: string) =>
-  `${CHI.host}/resource/${dataset}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(CHI.host, dataset, format, query);
 
 /**
  * One payroll year's pay, summed on the portal by employee dataset ID, department code, title code

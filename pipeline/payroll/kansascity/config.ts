@@ -39,6 +39,7 @@
 // derivative application to show a set disclaimer (quoted in KC_TERMS). Class B in
 // docs/data-terms.md; the site owner accepted every class-B host's terms on December 15, 2026, and
 // the Socrata platform's (Tyler Technologies) with them.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 
 export const KC = {
   code: "kansascity",
@@ -97,7 +98,7 @@ export const KC_YEARS: readonly number[] = KC_COUNTS.flatMap((c) =>
 export const ROW_COLUMNS = ["department", ...KC_COUNTS.map((c) => c.as)] as const;
 
 const resource = (format: "csv" | "json", query: string) =>
-  `${KC.host}/resource/${KC.dataset}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(KC.host, KC.dataset, format, query);
 
 /** The whole table (it is already a count by department), ordered, so a rerun gets the same bytes. */
 export const countsQuery = `SELECT department, ${KC_COUNTS.map((c) => `${c.column} AS ${c.as}`).join(", ")} ORDER BY department LIMIT 1000`;

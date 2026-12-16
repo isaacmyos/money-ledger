@@ -4,10 +4,13 @@
 // name; a missing column, a name column, a blank amount, an unknown department or title code stops
 // the run, and an unmapped pay element stops it in earningsFromPayLines. The person key is the
 // City's employee dataset ID, which stays in memory.
-import { createReadStream, readFileSync } from "node:fs";
+import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PayLine, PositionRow, Schedule } from "../lib/types.ts";
 import { chiPayKind } from "./config.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
+import { readSodaRows, soqlCents } from "../../lib/soda.ts";
 
 const COLUMNS = [
   "employee_dataset_id",
@@ -35,7 +38,7 @@ export function readCodeNames(
   codeKey: "department_code" | "title_code",
   nameKey: "department" | "title",
 ): Map<string, string> {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as Record<string, string | undefined>[];
+  const rows: Record<string, string | undefined>[] = readSodaRows(path);
   const best = new Map<string, { name: string; year: number; rows: number }>();
   for (const r of rows) {
     const code = r[codeKey]?.trim();
@@ -61,11 +64,16 @@ export interface RosterSchedules {
 
 /** The current roster's people by job title and schedule (roster-schedules.json). */
 export function readRosterSchedules(path: string): RosterSchedules {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as {
-    job_titles?: string;
-    full_or_part_time?: string;
-    people: string;
-  }[];
+  const rows = readJson(
+    path,
+    z.array(
+      z.object({
+        job_titles: z.string().optional(),
+        full_or_part_time: z.string().optional(),
+        people: z.string(),
+      }),
+    ),
+  );
   const out: RosterSchedules = { byTitle: new Map(), full: 0, part: 0 };
   for (const r of rows) {
     const title = (r.job_titles ?? "").trim().replace(/\s+/g, " ").toUpperCase();
@@ -208,21 +216,14 @@ export async function readChiYear(
 export function readChiTotals(
   path: string,
 ): Map<number, { rows: number; lastPeriod: number; cents: Map<string, number> }> {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
-  const cents = (s: string | undefined) => {
-    const t = (s ?? "0").trim();
-    const neg = t.startsWith("-");
-    const [whole = "0", frac = ""] = t.replace(/^-/, "").split(".");
-    const v = Number(whole) * 100 + Number((frac + "00").slice(0, 2));
-    return neg ? -v : v;
-  };
+  const rows = readSodaRows(path);
   const out = new Map<number, { rows: number; lastPeriod: number; cents: Map<string, number> }>();
   for (const r of rows) {
     const y = Number(r.payroll_year);
     const e = out.get(y) ?? { rows: 0, lastPeriod: 0, cents: new Map<string, number>() };
     e.rows += Number(r.rows);
     e.lastPeriod = Math.max(e.lastPeriod, Number(r.last_period));
-    e.cents.set(r.pay_element!, (e.cents.get(r.pay_element!) ?? 0) + cents(r.paid));
+    e.cents.set(r.pay_element!, (e.cents.get(r.pay_element!) ?? 0) + soqlCents(r.paid));
     out.set(y, e);
   }
   return out;

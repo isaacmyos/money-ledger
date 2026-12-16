@@ -29,6 +29,7 @@
 // service), class B in docs/data-terms.md (Tennessee law, exclusive venue in the Davidson County
 // courts, a time limit on claims); the site's owner accepted the class-B terms on December 15,
 // 2026.
+import { arcgisQueryUrl } from "../../lib/arcgis.ts";
 export const NSH = {
   code: "nashville",
   placeId: "4752004",
@@ -88,7 +89,7 @@ export const SUM_FIELDS = [
 ] as const;
 
 const query = (op: "query" | "queryAnalytic", params: Record<string, string>) =>
-  `${NSH.layer}/${op}?${new URLSearchParams({ ...params, f: "json" }).toString()}`;
+  arcgisQueryUrl(NSH.layer, params, op);
 
 /** The person key: the lowest OBJECTID among the rows that carry the same name, in any year. */
 export const PERSON_KEY_ANALYTIC = JSON.stringify([

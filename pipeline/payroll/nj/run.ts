@@ -2,12 +2,12 @@
 // Reads YourMoney Agency Payroll (data.nj.gov iqwc-r2w7, config.ts) for calendar 2010 to 2025 and
 // writes data/payroll/34.json and data/sources/payroll-nj.json. --offline builds from the cached
 // files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { validateWorkforceFile } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
@@ -231,13 +231,7 @@ async function main(): Promise<void> {
           ]),
     ]),
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const knownPath = `${o.repoRoot}/data/sources/payroll-nj.json`;
-  const known = existsSync(knownPath)
-    ? (JSON.parse(readFileSync(knownPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === NJ.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, "nj", NJ.pageSourceId, sources);
 
   await writePayroll(o.repoRoot, NJ.code, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail").length;

@@ -2,11 +2,10 @@
 // Reads the Controller's Employee Compensation (config.ts) for calendar 2017 to 2025 and writes
 // data/payroll/0667000.json and data/sources/payroll-sf.json. --offline builds from the cached
 // files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
@@ -29,21 +28,15 @@ import {
 } from "./config.ts";
 import { fetchSf } from "./fetch.ts";
 import { departmentNames, NO_FAMILY, readSfFile, sfYearRows, type SfYearFile } from "./read.ts";
+import { readSodaRows, soqlCents } from "../../lib/soda.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
-
-/** A SoQL sum as the portal writes it ("5397507982.01") to cents, without floating-point drift. */
-export const soqlCents = (s: string | undefined): number => {
-  const [whole = "0", frac = ""] = (s ?? "0").split(".");
-  const sign = whole.startsWith("-") ? -1 : 1;
-  return sign * (Math.abs(Number(whole)) * 100 + Number((frac + "00").slice(0, 2)));
-};
 
 /** The portal's own sums by calendar year (totals.json), in cents. */
 export function readSfTotals(
   path: string,
 ): Map<number, { rows: number; cents: number; parts: number }> {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const rows = readSodaRows(path);
   return new Map(
     rows.map((r) => [
       Number(r.year),
@@ -246,13 +239,7 @@ async function main(): Promise<void> {
       terms: SF_TERMS,
     })),
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${SF.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === SF.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, SF.code, SF.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);

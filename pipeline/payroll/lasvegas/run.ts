@@ -32,8 +32,9 @@ import {
   SUM_FIELDS,
   totalsStatistics,
 } from "./config.ts";
-import { fetchLasVegas, readArcgis, readCount } from "./fetch.ts";
+import { fetchLasVegas, readCount } from "./fetch.ts";
 import { readAllRows, toShared, yearOf, type LvRow } from "./read.ts";
+import { arcgisNumberRows, readArcgis } from "../../lib/arcgis.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Las Vegas, Employee Compensation";
@@ -45,8 +46,7 @@ type ServerTotals = Map<number | null, { rows: number; firstId: number; lastId: 
 
 /** The server's sums by Year_Ending (totals.json); the placeholder's date gives the key null. */
 export function readTotals(path: string): ServerTotals {
-  const d = readArcgis(path) as { features?: { attributes: Record<string, number | null> }[] };
-  if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
+  const d = readArcgis(path, arcgisNumberRows);
   const out: ServerTotals = new Map();
   for (const { attributes: a } of d.features) {
     const y = yearOf(a.Year_Ending, path);

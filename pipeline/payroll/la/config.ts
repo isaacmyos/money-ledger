@@ -35,6 +35,7 @@
 // endpoint) and /api/views/ are not disallowed. The data sits behind no form, login, terms or
 // banner. The portal's footer links the City's site disclaimer (disclaimer.lacity.gov), a warranty
 // and liability disclaimer that asks nothing of the user.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 export const LA = {
   code: "la",
   placeId: "0644000",
@@ -70,7 +71,7 @@ export const LA_EMPLOYMENT_TYPES: Record<string, "full_time" | "part_time" | "ot
 };
 
 const resource = (format: "csv" | "json", query: string) =>
-  `${LA.host}/resource/${LA.dataset}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(LA.host, LA.dataset, format, query);
 
 /** The columns read from each year's rows: never a name, gender or ethnicity column. */
 export const LA_COLUMNS = [

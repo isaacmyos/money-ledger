@@ -2,9 +2,9 @@
 // server) into rows by fiscal year, and those into the shared row shapes (lib/types.ts). Fields are
 // found by name; a missing field, a name field, a non-numeric amount or an unknown business-unit
 // prefix stops the run. The person key stays in memory.
-import { readFileSync } from "node:fs";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { NSH_AGENCIES, ROW_FIELDS } from "./config.ts";
+import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
 
 /** One row of the file: a person's pay in one business unit and job class in one fiscal year. */
 export interface NshRow {
@@ -57,13 +57,7 @@ export function parseBonus(v: unknown, where = "Bonuses"): number {
 
 /** One cached page (rows-NNN.json) to rows. */
 export function readPage(path: string): { rows: NshRow[]; more: boolean } {
-  const d = JSON.parse(readFileSync(path, "utf8")) as {
-    error?: unknown;
-    exceededTransferLimit?: boolean;
-    features?: { attributes: Record<string, unknown> }[];
-  };
-  if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
-  if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
+  const d = readArcgis(path, arcgisRowsAnswer);
   const rows: NshRow[] = [];
   for (const [i, f] of d.features.entries()) {
     const a = f.attributes;

@@ -5,7 +5,7 @@
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
@@ -179,17 +179,7 @@ async function main(): Promise<void> {
       terms: "Public data (Minnesota Government Data Practices Act, Minnesota Statutes 13.43)",
     })),
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const known = (await import("node:fs")).existsSync(`${o.repoRoot}/data/sources/payroll-mn.json`)
-    ? (JSON.parse(
-        (await import("node:fs")).readFileSync(
-          `${o.repoRoot}/data/sources/payroll-mn.json`,
-          "utf8",
-        ),
-      ) as Source[])
-    : [];
-  const page = known.find((s) => s.id === MN.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, MN.code, MN.pageSourceId, sources);
 
   await writePayroll(o.repoRoot, MN.code, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail").length;

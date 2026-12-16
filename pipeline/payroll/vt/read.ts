@@ -3,10 +3,11 @@
 // isn't a number, a job type or agency field we don't know, or a row with no person key stops the
 // run. The file has no names in it to read: the person key is the opaque row identifier the portal
 // computed (config.ts), which stays in memory.
-import { createReadStream, readFileSync } from "node:fs";
+import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow, Schedule } from "../lib/types.ts";
 import { isTemporaryType, ROW_COLUMNS, VT_OTHER_TYPES, VT_PERMANENT, vtOrg } from "./config.ts";
+import { readSodaRows } from "../../lib/soda.ts";
 
 /** One row of the file, as read. Amounts in cents. */
 export interface VtRow {
@@ -124,7 +125,7 @@ export interface VtTotals {
 }
 
 export function readVtTotals(path: string, year: number): VtTotals {
-  const json = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
+  const json = readSodaRows(path);
   if (!Array.isArray(json) || json.length !== 1)
     throw new Error(`fiscal ${year}: totals answer not one row`);
   const r = json[0]!;

@@ -3,13 +3,13 @@
 // 2010 to 2024 and writes data/payroll/4805000.json and data/sources/payroll-austin.json. The file
 // counts employees only: no pay, rate, hire date, schedule or appointment type, all declared absent.
 // --offline builds from the cached files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { validateWorkforceFile } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import { aspepChecks, aspepFigures, publishedCheck, treeSumCheck } from "../lib/reconcile.ts";
 import type { YearBasis } from "../lib/types.ts";
@@ -271,13 +271,7 @@ async function main(): Promise<void> {
       terms: AUS_TERMS,
     },
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${AUS.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === AUS.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, AUS.code, AUS.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);

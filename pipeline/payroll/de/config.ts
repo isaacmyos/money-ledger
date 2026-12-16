@@ -42,6 +42,7 @@
 // State shall assume no liability for" errors or use; they ask nothing of the user. The Socrata
 // platform's own terms (Tyler Technologies) are listed once in docs/data-terms.md as "B (platform)";
 // the owner accepted every class-B host's terms on December 15, 2026.
+import { sodaQueryUrl, sodaMetaUrl } from "../../lib/soda.ts";
 
 export const DE = {
   code: "de",
@@ -82,7 +83,7 @@ export const ROW_COLUMNS = [
 export const FUNDS = ["GF", "ASF", "NSF", "TFO", "TFC"] as const;
 
 const resource = (format: "csv" | "json", query: string) =>
-  `${DE.host}/resource/${DE.dataset}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(DE.host, DE.dataset, format, query);
 
 /** Every position row (no dollars), ordered so a rerun gets the same bytes. */
 export const rowsQuery = `SELECT ${ROW_COLUMNS.join(", ")} WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000`;
@@ -102,7 +103,7 @@ export const higherEdQuery =
   "SELECT apu, budgettype, sum(amount) AS amount WHERE starts_with(deptid, '90') AND fiscalyear = 2025 GROUP BY apu, budgettype ORDER BY apu, budgettype";
 export const higherEdUrl = resource("json", higherEdQuery);
 
-export const metaUrl = `${DE.host}/api/views/metadata/v1/${DE.dataset}`;
+export const metaUrl = sodaMetaUrl(DE.host, DE.dataset);
 
 /**
  * The operating budget acts as enacted (Laws of Delaware), whose Section 1 prints each department's

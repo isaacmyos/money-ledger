@@ -47,6 +47,7 @@
 // Terms: data.vermont.gov is class A in docs/data-terms.md (the ODbL, no portal terms). The Socrata
 // platform's own terms (Tyler Technologies, class B (platform)) were accepted by the site owner on
 // December 15, 2026, with every class-B term.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 
 export const VT = {
   code: "vt",
@@ -123,7 +124,7 @@ export const VT_HELD_BACK = {
 } as const;
 
 const resource = (y: number, format: "csv" | "json", query: string) =>
-  `${VT.host}/resource/${datasetOf(y).id}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(VT.host, datasetOf(y).id, format, query);
 
 const yearIs = (y: number) => {
   const d = datasetOf(y);

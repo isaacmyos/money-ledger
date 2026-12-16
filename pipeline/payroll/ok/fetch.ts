@@ -30,6 +30,8 @@ import {
   type OkTable,
   type OkYear,
 } from "./config.ts";
+import { z } from "zod";
+import { readCkanRecords } from "../../lib/ckan.ts";
 
 export const SALT_PLACEHOLDER = "SALT";
 
@@ -177,17 +179,9 @@ export interface OkRawYear {
   persons: { entry: RawFileEntry; path: string }[];
 }
 
-/** Records in a cached DataStore answer; a truncated or failed answer stops the run. */
-export async function records<T>(path: string): Promise<T[]> {
-  const { readFile } = await import("node:fs/promises");
-  const body = JSON.parse(await readFile(path, "utf8")) as {
-    success?: boolean;
-    result?: { records?: T[]; records_truncated?: boolean };
-  };
-  if (body.success !== true || !Array.isArray(body.result?.records))
-    throw new Error(`${path}: not a successful DataStore answer`);
-  if (body.result.records_truncated === true) throw new Error(`${path}: the answer was cut short`);
-  return body.result.records;
+/** Records in a cached DataStore answer, checked; a truncated or failed answer stops the run. */
+export function records<R extends z.ZodType>(path: string, record: R): Promise<z.output<R>[]> {
+  return Promise.resolve(readCkanRecords(path, record));
 }
 
 /**
@@ -220,7 +214,7 @@ async function cachePersons(
     if (entry === undefined || !existsSync(path)) break;
     if ((await sha256OfFile(path)).sha256 !== entry.sha256) break;
     cached.push({ entry: { ...entry, label: label(page), path: personPath(y.fy, page) }, path });
-    if ((await records(path)).length < OK.pageRows) {
+    if ((await records(path, z.unknown())).length < OK.pageRows) {
       const extra = o.manifest.entries.find((e) => e.url === masked(page + 1));
       if (extra === undefined) return cached;
       break;
@@ -250,7 +244,7 @@ async function cachePersons(
     };
     o.manifest.entries.splice(i, 1, entry);
     out.push({ entry, path: got.path });
-    const n = (await records(got.path)).length;
+    const n = (await records(got.path, z.unknown())).length;
     if (n < OK.pageRows) break;
     if (page > 20) throw new Error(`Fiscal ${y.fy}: more person-list pages than expected`);
   }

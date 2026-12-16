@@ -31,18 +31,39 @@ export function parseJsonText(text: string, where: string): unknown {
   }
 }
 
+/** Checks a value already parsed against `schema`; errors name `where` and each zod issue. */
+export function checkJson<S extends z.ZodType>(
+  value: unknown,
+  schema: S,
+  where: string,
+): z.output<S> {
+  const result = schema.safeParse(value);
+  if (!result.success) throw new JsonShapeError(where, result.error);
+  return result.data;
+}
+
 /** Parses JSON text and checks it against `schema`; errors name `where` and each zod issue. */
 export function parseJson<S extends z.ZodType>(
   text: string,
   schema: S,
   where: string,
 ): z.output<S> {
-  const result = schema.safeParse(parseJsonText(text, where));
-  if (!result.success) throw new JsonShapeError(where, result.error);
-  return result.data;
+  return checkJson(parseJsonText(text, where), schema, where);
 }
 
 /** Reads a JSON file and checks it against `schema`; errors name the file and each zod issue. */
 export function readJson<S extends z.ZodType>(path: string, schema: S): z.output<S> {
   return parseJson(readFileSync(path, "utf8"), schema, path);
+}
+
+/**
+ * readJson for a file that is read, changed and written back: it returns the file's own value, not
+ * zod's copy (which puts the schema's keys first and drops keys it doesn't name), so a rewrite keeps
+ * the file's key order and its other keys. Only for schemas without transforms or defaults, whose
+ * output is the input.
+ */
+export function readJsonKeepingKeys<S extends z.ZodType>(path: string, schema: S): z.output<S> {
+  const value = parseJsonText(readFileSync(path, "utf8"), path);
+  checkJson(value, schema, path);
+  return value as z.output<S>;
 }

@@ -34,6 +34,7 @@
 // of the Terms of Use of LouisvilleKY.gov", which answer with a Cloudflare challenge and couldn't be
 // read; and re-publishers "must explicitly identify the source, version, and modifications made to a
 // dataset", which the sources file does. Nothing was accepted or clicked.
+import { arcgisQueryUrl } from "../../lib/arcgis.ts";
 export const LOU = {
   code: "louisville",
   placeId: "2148003",
@@ -92,7 +93,7 @@ export const SUM_FIELDS = [
 ] as const;
 
 const query = (op: "query" | "queryAnalytic", params: Record<string, string>) =>
-  `${LOU.layer}/${op}?${new URLSearchParams({ ...params, f: "json" }).toString()}`;
+  arcgisQueryUrl(LOU.layer, params, op);
 
 /** The person key: the lowest ObjectId among the rows that carry the same name, in any year. */
 export const PERSON_KEY_ANALYTIC = JSON.stringify([

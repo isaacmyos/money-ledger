@@ -5,9 +5,9 @@
 // column, a name column, a blank division or title, a category outside MEM_CATEGORIES, a regular
 // row without an annual salary or with a rate, or a part-time row with a salary or without a rate
 // stops the run.
-import { readFileSync } from "node:fs";
 import type { PositionRow } from "../lib/types.ts";
 import { GROUP_FIELDS, MEM_CATEGORIES } from "./config.ts";
+import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
 
 /** One group of identical rows (no names). */
 export interface MemGroup {
@@ -38,13 +38,7 @@ export function isCategory(s: string): s is MemGroup["category"] {
 export function readMemGroups(paths: readonly string[]): MemGroup[] {
   const out: MemGroup[] = [];
   for (const path of paths) {
-    const d = JSON.parse(readFileSync(path, "utf8")) as {
-      error?: unknown;
-      fields?: { name: string }[];
-      features?: { attributes: Record<string, unknown> }[];
-    };
-    if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
-    if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
+    const d = readArcgis(path, arcgisRowsAnswer);
     const names = new Set((d.fields ?? []).map((f) => f.name));
     for (const c of GROUP_FIELDS) if (!names.has(c)) throw new Error(`${path}: no ${c} column`);
     if (names.has("Person_Name")) throw new Error(`${path}: Person_Name must not be fetched`);

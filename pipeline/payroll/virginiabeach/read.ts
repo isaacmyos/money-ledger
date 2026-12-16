@@ -3,9 +3,9 @@
 // row is its own person, keyed by its place in the table (kept in memory, never written). A missing
 // column, a blank department, title or hire date, a date that isn't M/D/YYYY or a Base Pay that is
 // neither an hourly rate nor a biweekly one stops the run.
-import { readFileSync } from "node:fs";
 import type { PositionRow } from "../lib/types.ts";
 import { ROW_FIELDS, VB_PAY_FORMS } from "./config.ts";
+import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
 
 /** One row of the table as read (Position_ID is never fetched). */
 export interface VbRow {
@@ -60,13 +60,7 @@ const text = (s: unknown) => (typeof s === "string" ? s.trim().replace(/\s+/g, "
 export function readVbPages(paths: readonly string[]): VbRow[] {
   const out: VbRow[] = [];
   paths.forEach((path, p) => {
-    const d = JSON.parse(readFileSync(path, "utf8")) as {
-      error?: unknown;
-      fields?: { name: string }[];
-      features?: { attributes: Record<string, unknown> }[];
-    };
-    if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
-    if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
+    const d = readArcgis(path, arcgisRowsAnswer);
     const names = new Set((d.fields ?? []).map((f) => f.name));
     for (const c of ROW_FIELDS) if (!names.has(c)) throw new Error(`${path}: no ${c} column`);
     if (names.has("Position_ID")) throw new Error(`${path}: Position_ID must not be fetched`);

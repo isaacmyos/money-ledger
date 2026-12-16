@@ -11,6 +11,7 @@
 // (/resource/k397-673e) answers directly: no login, form, banner or terms to click. The dataset has
 // no license (its license field is empty). The portal's Terms of Use page (www.nyc.gov/opendata)
 // answered with an Akamai 403, so the terms could not be read; see docs/payroll-requests.md.
+import { sodaQueryUrl } from "../../lib/soda.ts";
 export const NYC = {
   code: "nyc",
   placeId: "3651000",
@@ -68,7 +69,7 @@ export const NYC_AGENCY_ALIASES: Readonly<Record<string, string>> = {
 export const NYC_START_YEARS = { min: 1930 } as const;
 
 const resource = (format: "csv" | "json", query: string) =>
-  `${NYC.host}/resource/${NYC.dataset}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(NYC.host, NYC.dataset, format, query);
 
 /** A row whose name is missing or redacted ("XXX", NOTE 2 of the dataset) is its own person. */
 const REDACTED =

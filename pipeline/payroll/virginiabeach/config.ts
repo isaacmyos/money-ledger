@@ -33,6 +33,7 @@
 // are used at one's own risk, and require applications using the data to show a set disclaimer.
 // These terms bind by use; there is no click gate. The site's owner accepted the City's open-data
 // terms on December 14, 2026.
+import { arcgisQueryUrl } from "../../lib/arcgis.ts";
 
 export const VB = {
   code: "virginiabeach",
@@ -56,8 +57,7 @@ export const VB = {
   departmentsSourceId: "payroll-virginiabeach-departments",
 } as const;
 
-const query = (params: Record<string, string>) =>
-  `${VB.layer}/query?${new URLSearchParams({ ...params, f: "json" }).toString()}`;
+const query = (params: Record<string, string>) => arcgisQueryUrl(VB.layer, params);
 
 /** Every column but Position_ID (and the row number). */
 export const ROW_FIELDS = [

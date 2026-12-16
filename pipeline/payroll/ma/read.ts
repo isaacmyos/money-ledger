@@ -2,10 +2,13 @@
 // shared row shapes (lib/types.ts). Columns are found by header name; a missing column, an unknown
 // position type, a blank pay cell or an unknown department code stops the run. The file has no
 // names in it to read: the person key is CTHRU's trans_no, which stays in memory.
-import { createReadStream, readFileSync } from "node:fs";
+import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { MA_POSITION_TYPES } from "./config.ts";
+import { readSodaRows, soqlCents } from "../../lib/soda.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 const COLUMNS = [
   "trans_no",
@@ -39,11 +42,16 @@ export function splitDepartment(s: string): { name: string; code: string | null 
  * names ("-9") are skipped.
  */
 export function readMaDepartments(path: string): Map<string, string> {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as {
-    department_code?: string;
-    department_division?: string;
-    last_year: string;
-  }[];
+  const rows = readJson(
+    path,
+    z.array(
+      z.object({
+        department_code: z.string().optional(),
+        department_division: z.string().optional(),
+        last_year: z.string(),
+      }),
+    ),
+  );
   const nameOf = new Map<string, string>();
   const latest = new Map<string, number>();
   for (const r of rows) {
@@ -212,12 +220,7 @@ export function readMaTotals(path: string): Map<
     };
   }
 > {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
-  const cents = (s: string | undefined) => {
-    const [whole = "0", frac = ""] = (s ?? "0").split(".");
-    const sign = whole.startsWith("-") ? -1 : 1;
-    return sign * (Math.abs(Number(whole)) * 100 + Number((frac + "00").slice(0, 2)));
-  };
+  const rows = readSodaRows(path);
   return new Map(
     rows.map((r) => [
       Number(r.year),
@@ -225,13 +228,13 @@ export function readMaTotals(path: string): Map<
         rows: Number(r.rows),
         employees: Number(r.employees),
         cents: {
-          base: cents(r.base),
-          overtime: cents(r.overtime),
-          buyout: cents(r.buyout),
-          other: cents(r.other),
-          shift: cents(r.shift),
-          stipends: cents(r.stipends),
-          total: cents(r.total),
+          base: soqlCents(r.base),
+          overtime: soqlCents(r.overtime),
+          buyout: soqlCents(r.buyout),
+          other: soqlCents(r.other),
+          shift: soqlCents(r.shift),
+          stipends: soqlCents(r.stipends),
+          total: soqlCents(r.total),
         },
       },
     ]),

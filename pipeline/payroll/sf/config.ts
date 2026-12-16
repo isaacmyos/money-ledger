@@ -39,6 +39,7 @@
 // "Downloading or using any of the Data" and include an indemnity, a duty to defend and a venue
 // clause. The site's owner accepted them on December 15, 2026 (docs/data-terms.md, and the lead's
 // ruling on request 12 in docs/payroll-requests.md).
+import { sodaQueryUrl } from "../../lib/soda.ts";
 export const SF = {
   code: "sf",
   placeId: "0667000",
@@ -100,7 +101,7 @@ export const SF_COLUMNS = [
 ] as const;
 
 const resource = (format: "csv" | "json", query: string) =>
-  `${SF.host}/resource/${SF.dataset}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(SF.host, SF.dataset, format, query);
 
 const paidIn = (y: number) => `case(year = '${y}' AND salaries > 0, 1, true, 0)`;
 

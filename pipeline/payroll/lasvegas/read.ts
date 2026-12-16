@@ -3,9 +3,9 @@
 // by name; a missing field, a name field, a non-numeric amount, a Year_Ending that isn't December
 // 31 (but for the one placeholder row) or an unknown organization code stops the run. The person
 // key stays in memory.
-import { readFileSync } from "node:fs";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { HOURLY_WORK_GROUP, LV_AGENCIES, ROW_FIELDS } from "./config.ts";
+import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
 
 /** One row of the file: a person's pay in one organization and job in one calendar year. */
 export interface LvRow {
@@ -55,13 +55,7 @@ export function yearOf(ms: unknown, where: string): number | null {
 
 /** One cached page (rows-NNN.json) to rows. */
 export function readPage(path: string): { rows: LvRow[]; more: boolean } {
-  const d = JSON.parse(readFileSync(path, "utf8")) as {
-    error?: unknown;
-    exceededTransferLimit?: boolean;
-    features?: { attributes: Record<string, unknown> }[];
-  };
-  if (d.error !== undefined) throw new Error(`${path}: ${JSON.stringify(d.error)}`);
-  if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
+  const d = readArcgis(path, arcgisRowsAnswer);
   const rows: LvRow[] = [];
   for (const [i, f] of d.features.entries()) {
     const a = f.attributes;

@@ -5,7 +5,7 @@
 // 1.5 seconds between requests (robots.txt: Crawl-delay 1).
 import { readFileSync } from "node:fs";
 import type { RawFileEntry } from "../../lib/manifest.ts";
-import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
+import { type PayrollFetchOptions, cachePayrollFileWithRetry as cache } from "../lib/fetch.ts";
 import {
   countUrl,
   departmentsUrl,
@@ -34,25 +34,6 @@ export function readSoda(path: string): Record<string, string>[] {
   if (!Array.isArray(d))
     throw new Error(`${path}: not a SODA answer: ${JSON.stringify(d).slice(0, 200)}`);
   return d as Record<string, string>[];
-}
-
-/** cachePayrollFile, tried again after a minute when the server answers with a gateway error. */
-async function cache(
-  o: PayrollFetchOptions,
-  url: string,
-  relPath: string,
-  label: string,
-): Promise<Cached> {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return await cachePayrollFile(o, url, relPath, label);
-    } catch (error) {
-      const gateway = error instanceof Error && /^HTTP 50[234] /.test(error.message);
-      if (!gateway || attempt === 3 || o.offline) throw error;
-      o.log(`${(error as Error).message.slice(0, 12)}; trying again in a minute`);
-      await new Promise((r) => setTimeout(r, 60_000));
-    }
-  }
 }
 
 export async function fetchMesa(o: PayrollFetchOptions): Promise<MesaRaw> {

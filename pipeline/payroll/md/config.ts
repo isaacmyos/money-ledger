@@ -46,6 +46,7 @@
 // footing of Maryland's published checkbook from the same portal and of docs/payroll-requests.md
 // requests 3 and 13 (New York City, Houston). dbm.maryland.gov is class A (disclaimers and privacy
 // notices only).
+import { sodaQueryUrl, sodaMetaUrl } from "../../lib/soda.ts";
 
 export const MD = {
   code: "md",
@@ -85,7 +86,7 @@ export const ROW_COLUMNS = [
 ] as const;
 
 const resource = (format: "csv" | "json", query: string) =>
-  `${MD.host}/resource/${MD.dataset}.${format}?${new URLSearchParams({ $query: query }).toString().replace(/\+/g, "%20")}`;
+  sodaQueryUrl(MD.host, MD.dataset, format, query);
 
 /** Every row (the file is already a count by budget program), ordered so a rerun gets the same bytes. */
 export const rowsQuery = `SELECT ${ROW_COLUMNS.join(", ")} ORDER BY fiscal_year, organization_code LIMIT 50000`;
@@ -96,7 +97,7 @@ export const totalsQuery =
   "SELECT fiscal_year, count(*) AS programs, count(distinct organization_code) AS codes, sum(count) AS fte GROUP BY fiscal_year ORDER BY fiscal_year";
 export const totalsUrl = resource("json", totalsQuery);
 
-export const metaUrl = `${MD.host}/api/views/metadata/v1/${MD.dataset}`;
+export const metaUrl = sodaMetaUrl(MD.host, MD.dataset);
 
 /**
  * The Department's "Maryland State Budget Highlights", one a year, each with Appendix II's

@@ -5,13 +5,13 @@
 // pay, rate, hire date, schedule or appointment type, all declared absent. The other counts in the
 // file (October 15, 2021, March 21, 2022 and autumn 2024) are held back with a note.
 // --offline builds from the cached files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { validateWorkforceFile } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, knownSources, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import { aspepChecks, aspepFigures, publishedCheck, treeSumCheck } from "../lib/reconcile.ts";
 import type { YearBasis } from "../lib/types.ts";
@@ -260,10 +260,7 @@ async function main(): Promise<void> {
     },
   ];
   // The page sources keep their first retrieval date: reruns don't rewrite them.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${KC.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
+  const known = knownSources(o.repoRoot, KC.code);
   for (const [i, s] of sources.entries()) {
     const k = known.find((x) => x.id === s.id);
     if (k !== undefined && s.sha256 === null) sources[i] = { ...s, retrieved: k.retrieved };

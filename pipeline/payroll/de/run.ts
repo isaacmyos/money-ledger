@@ -50,6 +50,9 @@ import {
   totalOf,
   type DeRow,
 } from "./read.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
+import { sodaMeta } from "../../lib/soda.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -59,14 +62,6 @@ const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
 const r2 = (n: number) => Math.round(n * 100) / 100;
 /** Thousands of dollars to words: 146294.6 to "$146.3 million". */
 const millions = (thousands: number) => `$${(thousands / 1000).toFixed(1)} million`;
-
-interface SodaMeta {
-  name: string;
-  description: string;
-  license?: string | null;
-  attribution: string;
-  dataUpdatedAt: string;
-}
 
 const MONTHS = [
   "January",
@@ -124,7 +119,7 @@ async function main(): Promise<void> {
   writeManifest(o, DE.code);
 
   // ---- The dataset's own description, which the definitions quote ----
-  const meta = JSON.parse(readFileSync(raw.meta.path, "utf8")) as SodaMeta;
+  const meta = readJson(raw.meta.path, sodaMeta);
   if (meta.name !== "Annual Appropriated Expense and Positions Budgets")
     throw new Error("renamed dataset");
   if ((meta.license ?? null) !== null)
@@ -145,11 +140,10 @@ async function main(): Promise<void> {
   const years = [...new Set(rows.map((r) => r.year))].sort();
   if (JSON.stringify(years) !== JSON.stringify(DE_FILE_YEARS))
     throw new Error(`the file's years are now ${years.join(", ")}`);
-  const server = JSON.parse(readFileSync(raw.totals.path, "utf8")) as {
-    fiscalyear: string;
-    lines: string;
-    fte: string;
-  }[];
+  const server = readJson(
+    raw.totals.path,
+    z.array(z.object({ fiscalyear: z.string(), lines: z.string(), fte: z.string() })),
+  );
   if (server.length !== years.length) throw new Error("the server's years differ from the rows'");
   for (const s of server) {
     const y = Number(s.fiscalyear);
@@ -309,11 +303,10 @@ async function main(): Promise<void> {
     total(y) - sumWhere(state, y, (x) => deptCode(x) === HIGHER_ED.code);
   const censusOutside = (y: number) =>
     aspep.get(y)!.employees - censusHigherEd(census.get(y)!).people;
-  const higherEd = JSON.parse(readFileSync(raw.higherEd.path, "utf8")) as {
-    apu: string;
-    budgettype: string;
-    amount: string;
-  }[];
+  const higherEd = readJson(
+    raw.higherEd.path,
+    z.array(z.object({ apu: z.string(), budgettype: z.string(), amount: z.string() })),
+  );
   const he = (apu: string, type: string) =>
     Number(higherEd.find((x) => x.apu === apu && x.budgettype === type)?.amount ?? NaN);
   const ud = he("University of Delaware", "EXP");

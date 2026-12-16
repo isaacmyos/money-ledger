@@ -3,7 +3,6 @@
 // to 2023 and writes data/payroll/4835000.json and data/sources/payroll-houston.json. 2024 and 2025
 // are read to measure why they are held back (the notes).
 // --offline builds from the cached files only and rewrites nothing when nothing changed.
-import { readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
@@ -30,6 +29,8 @@ import {
 } from "./config.ts";
 import { fetchHouston, totalSql } from "./fetch.ts";
 import { SEASONAL_GRADE, houstonYearRows, readHoustonFile, type HouYearFile } from "./read.ts";
+import { z } from "zod";
+import { readCkanRecords } from "../../lib/ckan.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Houston, Payroll";
@@ -42,12 +43,8 @@ export function readPortalTotal(path: string): {
   overtime: number;
   other: number;
 } {
-  const json = JSON.parse(readFileSync(path, "utf8")) as {
-    success: boolean;
-    result?: { records: Record<string, string | number>[] };
-  };
-  const r = json.result?.records[0];
-  if (!json.success || r === undefined) throw new Error(`${path}: the portal's query failed`);
+  const r = readCkanRecords(path, z.record(z.string(), z.union([z.string(), z.number()])))[0];
+  if (r === undefined) throw new Error(`${path}: the portal's query failed`);
   const c = (k: string) => Math.round(Number(r[k]) * 100);
   return {
     rows: Number(r.rows),

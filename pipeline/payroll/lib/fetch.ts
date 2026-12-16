@@ -113,6 +113,28 @@ export async function cachePayrollFile(
   return { entry, path };
 }
 
+/**
+ * cachePayrollFile, tried again after a minute when the server answers with a gateway error (502,
+ * 503 or 504), three tries in all: ArcGIS Online and Socrata sometimes give up on a slow query.
+ */
+export async function cachePayrollFileWithRetry(
+  o: PayrollFetchOptions,
+  url: string,
+  relPath: string,
+  label: string,
+): Promise<{ entry: RawFileEntry; path: string }> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await cachePayrollFile(o, url, relPath, label);
+    } catch (error) {
+      const gateway = error instanceof Error && /^HTTP 50[234] /.test(error.message);
+      if (!gateway || attempt === 3 || o.offline) throw error;
+      o.log(`${(error as Error).message.slice(0, 12)}; trying again in a minute`);
+      await new Promise((r) => setTimeout(r, 60_000));
+    }
+  }
+}
+
 async function streamDownload(
   o: PayrollFetchOptions,
   url: string,

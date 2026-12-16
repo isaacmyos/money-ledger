@@ -35,6 +35,7 @@ import {
 } from "./config.ts";
 import { fetchLouisville, readCount } from "./fetch.ts";
 import { readAllRows, readBlankNames, toShared, unlabeled, type LouRow } from "./read.ts";
+import { arcgisNumberRows, readArcgis } from "../../lib/arcgis.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME =
@@ -48,10 +49,7 @@ type ServerTotals = Map<number, { rows: number } & Record<(typeof SUM_FIELDS)[nu
 
 /** The server's sums by calendar year (totals.json). */
 export function readTotals(path: string): ServerTotals {
-  const d = JSON.parse(readFileSync(path, "utf8")) as {
-    features?: { attributes: Record<string, number | null> }[];
-  };
-  if (!Array.isArray(d.features)) throw new Error(`${path}: no features`);
+  const d = readArcgis(path, arcgisNumberRows);
   const out: ServerTotals = new Map();
   for (const { attributes: a } of d.features) {
     const y = a.CalYear;

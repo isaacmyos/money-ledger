@@ -2,11 +2,10 @@
 // Reads DAS's Salaries of State Agencies and the Lottery's salaries (config.ts) for fiscal 2022 to
 // the latest year and writes data/payroll/41.json and data/sources/payroll-or.json. --offline
 // builds from the cached files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import { aspepChecks, aspepFigures, treeSumCheck, type AspepYear } from "../lib/reconcile.ts";
 import type { YearBasis } from "../lib/types.ts";
@@ -254,13 +253,7 @@ async function main(): Promise<void> {
       terms: OR_TERMS,
     })),
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${OR.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === OR.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, OR.code, OR.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${num(r.ours)} / ${num(r.theirs)})`);

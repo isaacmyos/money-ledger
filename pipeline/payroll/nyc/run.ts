@@ -2,11 +2,10 @@
 // Reads OPA's Citywide Payroll Data (config.ts) for fiscal 2014 to the latest year and writes
 // data/payroll/3651000.json and data/sources/payroll-nyc.json. --offline builds from the cached
 // files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
@@ -30,23 +29,19 @@ import {
 } from "./config.ts";
 import { fetchNyc } from "./fetch.ts";
 import { readNycAgencies, readNycYear, type NycYearRows } from "./read.ts";
+import { readSodaRows, soqlCents } from "../../lib/soda.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 
 /** The portal's own sums by year (totals.json), in cents. */
 export function readNycTotals(path: string): Map<number, { rows: number; cents: number }> {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>[];
-  const cents = (s: string | undefined) => {
-    const [whole = "0", frac = ""] = (s ?? "0").split(".");
-    const sign = whole.startsWith("-") ? -1 : 1;
-    return sign * (Math.abs(Number(whole)) * 100 + Number((frac + "00").slice(0, 2)));
-  };
+  const rows = readSodaRows(path);
   return new Map(
     rows.map((r) => [
       Number(r.fiscal_year),
       {
         rows: Number(r.rows),
-        cents: cents(r.regular) + cents(r.overtime) + cents(r.other),
+        cents: soqlCents(r.regular) + soqlCents(r.overtime) + soqlCents(r.other),
       },
     ]),
   );
@@ -206,13 +201,7 @@ async function main(): Promise<void> {
       terms: NYC_TERMS,
     })),
   ];
-  // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${NYC.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === NYC.pageSourceId);
-  if (page !== undefined) sources[0] = page;
+  keepPageSource(o.repoRoot, NYC.code, NYC.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${usd(r.ours)} / ${usd(r.theirs)})`);

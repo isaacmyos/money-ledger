@@ -2,11 +2,10 @@
 // Reads the City's Employee Earnings (config.ts) for calendar 2020 to 2025 (2023 held back) and
 // writes data/payroll/4260000.json and data/sources/payroll-philadelphia.json. --offline builds
 // from the cached files only and rewrites nothing when nothing changed.
-import { existsSync, readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
+import { assemblePayroll, knownSources, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
@@ -246,11 +245,7 @@ async function main(): Promise<void> {
     })),
   ];
   // The page source keeps its first retrieval date: reruns don't rewrite it.
-  const sourcesPath = `${o.repoRoot}/data/sources/payroll-${PHL.code}.json`;
-  const known = existsSync(sourcesPath)
-    ? (JSON.parse(readFileSync(sourcesPath, "utf8")) as Source[])
-    : [];
-  const page = known.find((s) => s.id === PHL.pageSourceId);
+  const page = knownSources(o.repoRoot, PHL.code).find((s) => s.id === PHL.pageSourceId);
   if (page !== undefined) sources[0] = { ...sources[0]!, retrieved: page.retrieved };
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))

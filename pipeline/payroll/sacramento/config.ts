@@ -37,6 +37,7 @@
 // Sacramento County. The site's owner accepted those terms on December 14, 2026
 // (data/checkbooks/LICENSES.md, "Note on Sacramento's terms").
 import type { PayKind } from "../lib/types.ts";
+import { arcgisQueryUrl } from "../../lib/arcgis.ts";
 
 export const SAC = {
   code: "sacramento",
@@ -84,8 +85,7 @@ export const SAC_MARCH_PERIOD: ReadonlyMap<number, string> = new Map([
   [2023, "2023-03-24"],
 ]);
 
-const query = (params: Record<string, string>) =>
-  `${SAC.layer}/query?${new URLSearchParams({ ...params, f: "json" }).toString()}`;
+const query = (params: Record<string, string>) => arcgisQueryUrl(SAC.layer, params);
 
 /** The amount as a number: the table stores it as text. */
 export const AMOUNT = "CAST(Amount AS FLOAT)";
