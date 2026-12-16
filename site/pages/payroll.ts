@@ -156,7 +156,7 @@ const unstated = (p: PayrollFile) =>
 /** The District of Columbia: one government, neither a state nor a city ("the District"). */
 const district = (p: PayrollFile) => p.kind === "state" && /^District\b/.test(p.name);
 /** What the headcount counts: ["employee", "employees"], or New York's filled positions. */
-const unitOf = (p: PayrollFile): [string, string] =>
+export const unitOf = (p: PayrollFile): [string, string] =>
   p.labels.headcount === undefined
     ? ["employee", "employees"]
     : [p.labels.headcount.one, p.labels.headcount.many];
@@ -165,7 +165,7 @@ const Units = (p: PayrollFile) => capitalFirst(unitOf(p)[1]);
 /** A table's count column: "People", or the file's own unit. */
 const headWord = (p: PayrollFile) => (p.labels.headcount === undefined ? "People" : Units(p));
 /** The publisher's own groupings among the agencies (New York's "Multiple Agencies"). */
-const groupingOf = (p: PayrollFile, id: string) =>
+export const groupingOf = (p: PayrollFile, id: string) =>
   (p.groupings ?? []).find((g) => g.agency === id) ?? null;
 /** The agencies that are agencies, without the publisher's groupings. */
 const realAgencies = (p: PayrollFile) =>
@@ -346,7 +346,7 @@ const wagesHead = (p: PayrollFile) => (toDate(p) ? "Pay so far" : "Wages");
 /** What the file is, in the stamp: a payroll, or a headcount when it has no pay at all. */
 const stampWord = (p: PayrollFile) => (payless(p) ? "Headcount" : "Payroll");
 /** Whether the file has a job level (Kansas City's count by department has none). */
-const hasJobs = (p: PayrollFile) => p.fields.jobs !== false;
+export const hasJobs = (p: PayrollFile) => p.fields.jobs !== false;
 /**
  * A one-day count on a day the publisher names that isn't the year's last (Kansas City's June
  * counts): the pages name each year's own day, never "the last day of the year".
@@ -391,11 +391,16 @@ export function missingFields(p: PayrollFile): {
 export function payrollBase(c: Pick<Context, "file" | "scope">): string {
   return `/${scopeBase(c.file, c.scope)}/workforce`;
 }
-const agencyHref = (c: Context, a: { id: string }) => `${payrollBase(c)}/agency/${a.id}/`;
-const divisionHref = (c: Context, a: { id: string }, d: { id: string }) =>
-  `${payrollBase(c)}/agency/${a.id}/${d.id}/`;
-const jobHref = (c: Context, j: { id: string }) => `${payrollBase(c)}/job/${j.id}/`;
-const jobsHref = (c: Context) => `${payrollBase(c)}/jobs/`;
+export const agencyHref = (c: Pick<Context, "file" | "scope">, a: { id: string }) =>
+  `${payrollBase(c)}/agency/${a.id}/`;
+export const divisionHref = (
+  c: Pick<Context, "file" | "scope">,
+  a: { id: string },
+  d: { id: string },
+) => `${payrollBase(c)}/agency/${a.id}/${d.id}/`;
+export const jobHref = (c: Pick<Context, "file" | "scope">, j: { id: string }) =>
+  `${payrollBase(c)}/job/${j.id}/`;
+export const jobsHref = (c: Pick<Context, "file" | "scope">) => `${payrollBase(c)}/jobs/`;
 /** A title's page, or its row in the list of every title when it has none. */
 const jobLink = (c: Context, p: PayrollFile, j: { id: string; name: string }) =>
   pagePlan(p).jobs.has(j.id) ? jobHref(c, j) : `${jobsHref(c)}?q=${encodeURIComponent(j.name)}`;

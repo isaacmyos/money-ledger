@@ -93,10 +93,10 @@ export function payeePlan(l: PayeeLedgerFile): PayeePlan {
 const tabBase = (c: Pick<Context, "file">) => `/${c.file.place.slug}/agencies`;
 export const payeesHref = (c: Pick<Context, "file">) => `${tabBase(c)}/payees/`;
 const dataBase = (c: Pick<Context, "file">) => `${tabBase(c)}/payees/data/`;
-const payeePageHref = (c: Pick<Context, "file">, s: string) => `${tabBase(c)}/payee/${s}/`;
+export const payeePageHref = (c: Pick<Context, "file">, s: string) => `${tabBase(c)}/payee/${s}/`;
 const findHref = (c: Pick<Context, "file">, q: string) =>
   `${payeesHref(c)}?q=${encodeURIComponent(q)}`;
-const agencyFilterHref = (c: Pick<Context, "file">, id: string) =>
+export const agencyFilterHref = (c: Pick<Context, "file">, id: string) =>
   `${payeesHref(c)}?agency=${encodeURIComponent(id)}#pe-all`;
 
 /**

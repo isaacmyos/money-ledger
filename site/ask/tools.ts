@@ -513,12 +513,14 @@ export function getCheckbook(facts: Facts, input: Record<string, unknown>): Tool
   const share = (n: number) => (y.total > 0 ? round1((n / y.total) * 100) : null);
   const top10 =
     y.payees === null ? null : y.payees.rows.slice(0, 10).reduce((s, r) => s + r.amount, 0);
+  // The payers in the place's own word, as the pages have them: Kansas City's are cost centers.
+  const { one, many, why } = place.checkbook.payers;
   const summary = [
-    `${place.name}'s checkbook, ${y.label}: ${dollars(y.total)} paid${y.complete ? "" : " so far (the year is still in progress)"}, by ${y.agencyCount} agencies.`,
+    `${place.name}'s checkbook, ${y.label}: ${dollars(y.total)} paid${y.complete ? "" : " so far (the year is still in progress)"}, by ${y.agencyCount} ${many}.`,
   ];
   const a0 = y.agencies[0];
   if (a0 !== undefined)
-    summary.push(`The agency that paid the most was ${a0.name}: ${dollars(a0.amount)}.`);
+    summary.push(`The ${one} that paid the most was ${a0.name}: ${dollars(a0.amount)}.`);
   const p0 = y.payees?.rows[0];
   if (p0 !== undefined) summary.push(`The largest payee was ${p0.name}: ${dollars(p0.amount)}.`);
   if (top10 !== null && share(top10) !== null)
@@ -533,6 +535,8 @@ export function getCheckbook(facts: Facts, input: Record<string, unknown>): Tool
     unit: "dollars",
     total_paid: y.total,
     payment_count: y.paymentCount,
+    payers_are: many,
+    ...(why === null ? {} : { payers_note: why }),
     agency_count: y.agencyCount,
     largest_agencies: y.agencies
       .slice(0, 10)
@@ -648,9 +652,10 @@ export function agencyPayees(facts: Facts, input: Record<string, unknown>): Tool
   const got = ledgerOf(facts, input);
   if (!got.ok) return got.out;
   const { place, l } = got;
+  const { one, many, why } = place.checkbook!.payers;
   if (l.agencies.length === 0 || l.agencyYear === null)
     return {
-      error: `${place.name}'s checkbook doesn't say which agency paid each payee in a form this site reads.`,
+      error: `${place.name}'s checkbook doesn't say which ${one} paid each payee in a form this site reads.`,
     };
   const want = tokens(str(input["agency"], 80));
   const scored = l.agencies
@@ -664,7 +669,8 @@ export function agencyPayees(facts: Facts, input: Record<string, unknown>): Tool
   const a = scored[0]?.a;
   if (a === undefined)
     return {
-      error: `No agency of ${place.name} matches "${str(input["agency"], 60)}".`,
+      error: `No ${one} of ${place.name} matches "${str(input["agency"], 60)}".`,
+      payers_are: many,
       agencies: l.agencies.slice(0, 40).map((x) => x[0]),
     };
   const [name, href, total, listed, individuals, top] = a;
@@ -684,6 +690,8 @@ export function agencyPayees(facts: Facts, input: Record<string, unknown>): Tool
   return {
     place: place.name,
     agency: name,
+    payer_is_a: one,
+    ...(why === null ? {} : { payers_note: why }),
     fiscal_year: l.agencyYear,
     unit: "dollars",
     total_paid: total,
@@ -1420,7 +1428,7 @@ export const TOOL_DEFS: readonly ToolDef[] = [
   {
     name: "get_checkbook",
     description:
-      "A state's or city's checkbook (payment records) for one fiscal year: total paid, the agencies that paid the most, what was bought, and the organizations paid the most. People are never named. Says why when the site has no checkbook.",
+      "A state's or city's checkbook (payment records) for one fiscal year: total paid, the agencies (or departments, or the unit the place's file names instead, given as payers_are) that paid the most, what was bought, and the organizations paid the most. People are never named. Says why when the site has no checkbook.",
     input_schema: {
       type: "object",
       properties: { place, fiscal_year: { type: "integer" }, payees_limit: { type: "integer" } },
@@ -1447,7 +1455,7 @@ export const TOOL_DEFS: readonly ToolDef[] = [
   {
     name: "agency_payees",
     description:
-      "Who one agency or department of a state or city paid, from its checkbook: the largest payees with amounts and shares, and the agency's total. Give the agency as named on the site (get_checkbook lists the largest).",
+      "Who one agency, department or cost center of a state or city paid, from its checkbook: the largest payees with amounts and shares, and its total. Give it as named on the site (get_checkbook lists the largest, and says what the place's payers are called in payers_are).",
     input_schema: {
       type: "object",
       properties: { place, agency: { type: "string" }, limit: { type: "integer" } },

@@ -1,23 +1,25 @@
 // /data/search.json: what the header's instant search reads on first focus. One row per place
 // (name, a short line saying what it is, its headline figure with its year, and its address) plus
-// the national pages. Rows are arrays to keep the file small; interactions.ts reads them as
-// [name, sub, value, href].
+// the national pages. Rows are arrays to keep the file small; the header's search reads them as
+// [name, sub, value, href], with "s" after a national page (site/ui/search-rank.ts). A place's
+// pages add the place's own index (place-search.ts).
 import { money } from "../ui/format.ts";
+import type { SiteEntry } from "../ui/search-rank.ts";
 import { cities, federalFile, states, type SiteData } from "./data.ts";
 import { headline, scopesOf } from "./place.ts";
 
-export type SearchEntry = [name: string, sub: string, value: string, href: string];
+export type SearchEntry = SiteEntry;
 
 const NATIONAL: SearchEntry[] = [
-  ["Every state and city", "All places", "", "/places/"],
-  ["Compare states", "Side by side, per resident", "", "/compare/"],
-  ["Transparency", "What each state publishes", "", "/transparency/"],
-  ["What auditors found", "Single audits, every state and city", "", "/audit-findings/"],
-  ["How we count", "Methods", "", "/methods/"],
-  ["Glossary", "Words used on this site", "", "/glossary/"],
-  ["Corrections", "What we fixed", "", "/corrections/"],
-  ["Data downloads", "Every figure as JSON", "", "/data/"],
-  ["About", "Who makes this and why", "", "/about/"],
+  ["Every state and city", "All places", "", "/places/", "s"],
+  ["Compare states", "Side by side, per resident", "", "/compare/", "s"],
+  ["Transparency", "What each state publishes", "", "/transparency/", "s"],
+  ["What auditors found", "Single audits, every state and city", "", "/audit-findings/", "s"],
+  ["How we count", "Methods", "", "/methods/", "s"],
+  ["Glossary", "Words used on this site", "", "/glossary/", "s"],
+  ["Corrections", "What we fixed", "", "/corrections/", "s"],
+  ["Data downloads", "Every figure as JSON", "", "/data/", "s"],
+  ["About", "Who makes this and why", "", "/about/", "s"],
 ];
 
 export function searchIndex(data: SiteData): SearchEntry[] {

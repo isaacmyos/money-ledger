@@ -9,12 +9,14 @@ export interface TabLink {
   current: boolean;
 }
 
-export function tabBar(label: string, tabs: readonly TabLink[]): string {
+/** `searchIndex`: the place's own search index, which the header's search adds on its pages. */
+export function tabBar(label: string, tabs: readonly TabLink[], searchIndex?: string): string {
   const items = tabs
     .map(
       (t) =>
         `<li><a href="${esc(t.href)}"${t.current ? ' aria-current="page"' : ""}>${esc(t.label)}</a></li>`,
     )
     .join("");
-  return `<nav class="tabs" aria-label="${esc(label)}"><div class="wrap"><ul class="tabs-list">${items}</ul></div></nav>`;
+  const index = searchIndex === undefined ? "" : ` data-search-index="${esc(searchIndex)}"`;
+  return `<nav class="tabs" aria-label="${esc(label)}"${index}><div class="wrap"><ul class="tabs-list">${items}</ul></div></nav>`;
 }

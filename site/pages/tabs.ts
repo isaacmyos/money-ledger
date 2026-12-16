@@ -11,6 +11,7 @@ import type { PlaceFile, Scope } from "../../schema/types.ts";
 import { tabBar } from "../ui/components/tabs.ts";
 import { cities, hasFigures, series, type SiteData } from "./data.ts";
 import { findingsPath } from "./findings-words.ts";
+import { placeSearchPath } from "./place-search-path.ts";
 import { extraData, extras } from "./extras-data.ts";
 
 export type TabKey =
@@ -165,5 +166,6 @@ export function placeTabs(data: SiteData, file: PlaceFile, scope: Scope, current
   return tabBar(
     `${file.place.name}: sections`,
     tabs.map((t) => ({ label: t.label, href: `/${t.path}/`, current: t.key === current })),
+    placeSearchPath(file.place.id),
   );
 }

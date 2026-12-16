@@ -8,7 +8,8 @@
 // needs them (PART_SHEETS in components/frame.ts); go-deeper.css joins the transparency and
 // findings pages' own stylesheets, and styleguide.css the style guide's, which has every part.
 import { readFileSync } from "node:fs";
-import { transformSync } from "esbuild";
+import { fileURLToPath } from "node:url";
+import { buildSync } from "esbuild";
 import { fontFaces } from "./fonts.ts";
 
 const read = (name: string): string => readFileSync(new URL(name, import.meta.url), "utf8");
@@ -39,12 +40,16 @@ export function styleguideCss(): string {
   ].join("\n");
 }
 
-/** interactions.ts, with types removed and minified. */
+/** interactions.ts with the helpers it imports, types removed and minified, as one file. */
 export function uiJs(): string {
-  return transformSync(read("./interactions.ts"), {
-    loader: "ts",
+  const out = buildSync({
+    entryPoints: [fileURLToPath(new URL("./interactions.ts", import.meta.url))],
+    bundle: true,
+    write: false,
     minify: true,
     target: "es2022",
     format: "iife",
-  }).code;
+    logLevel: "silent",
+  });
+  return out.outputFiles[0]?.text ?? "";
 }

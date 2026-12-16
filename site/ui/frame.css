@@ -261,15 +261,17 @@ html:has(.tabs) {
   display: none;
 }
 
+/* Dense, as MN's: two short lines with little padding, still a full tap target. */
 .result {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: var(--space-12);
   min-height: var(--tap);
-  padding: 8px 12px;
-  border-radius: 12px;
+  padding: 4px 12px;
+  border-radius: 10px;
   color: var(--ink);
+  line-height: 1.3;
   text-decoration: none;
 }
 
@@ -300,6 +302,20 @@ html:has(.tabs) {
 
 .result--all .result-name {
   color: var(--accent-text);
+}
+
+/* A group's name over its results: Places, Agencies, Payees, Jobs, Local governments, Pages. */
+.result-group {
+  display: block;
+  padding: 8px 12px 2px;
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+
+.results [role="group"] + [role="group"] {
+  margin-top: 2px;
+  border-top: 1px solid var(--line);
 }
 
 /* Icon buttons: share. */

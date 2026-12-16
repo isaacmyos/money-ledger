@@ -8,6 +8,7 @@ import { exists, loadSiteData } from "./load.ts";
 import { buildInfo, inputsVerdict, provenance } from "./provenance.ts";
 import { deriveIndex } from "./pages/index-data.ts";
 import { extraFiles, renderSite, type RenderedPage } from "./pages/site.ts";
+import { placeSearchProblems } from "./pages/place-search.ts";
 import { cssPart, styleguideCss, UI_CSS_BUDGET, uiCss, uiJs } from "./ui/assets.ts";
 import { PART_SHEETS, STYLEGUIDE_CSS_PATH } from "./ui/components/frame.ts";
 import { renderStyleguide } from "./ui/styleguide.ts";
@@ -195,6 +196,10 @@ async function build(): Promise<void> {
     if (seen.has(p.path)) throw new Error(`Two pages share the path "/${p.path}/"`);
     seen.add(p.path);
   }
+  // Every row of a place's search index leads to a page this build writes.
+  const unlinked = placeSearchProblems(data, seen);
+  if (unlinked.length > 0)
+    throw new Error(`Search rows that lead nowhere:\n  ${unlinked.slice(0, 20).join("\n  ")}`);
   // Link previews, sitemap, robots.txt, manifest, icons and the 404 page.
   const finished = await finishSite(rendered, data, STATIC);
   const pages = await Promise.all(finished.pages.map(writePage));

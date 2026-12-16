@@ -134,7 +134,7 @@ const dataBase = (c: Pick<Context, "file">) => `/${c.file.place.slug}/local/data
 
 const k = (thousands: number): Amount => ({ kind: "value", amount: thousands * 1000 });
 const v = (n: number): Amount => ({ kind: "value", amount: n });
-const typeWord = (t: LocalType) => TYPE_WORDS[t].one.replace(/^./, (c) => c.toUpperCase());
+export const typeWord = (t: LocalType) => TYPE_WORDS[t].one.replace(/^./, (c) => c.toUpperCase());
 const typeMany = (t: LocalType) => TYPE_WORDS[t].many.replace(/^./, (c) => c.toUpperCase());
 const perWord = (t: LocalType) => (t === "school_district" ? "student" : "resident");
 

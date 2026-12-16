@@ -56,7 +56,7 @@ Its depth stops where the original's best material starts:
 - the Legislative Auditor's reports;
 - Closer look;
 - Local: 858 cities, 86 counties, 328 school districts and the townships;
-- search across all of them.
+- search across all of them (now built on a place's pages: gap 7, section 13).
 
 Two kinds of gap need different fixes:
 
@@ -436,10 +436,18 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
 - 381 job titles;
 - and "search every payee for X", which opens the full payee file.
 
-**Every Tax Dollar:** search over 125 entries: places only (`dist/data/search.json`).
+**Every Tax Dollar** (gap 7, built December 16, 2026): on national pages, the places and the national pages (`dist/data/search.json`, 9 KB). On a place's pages, also that place's own index, `dist/data/search/<id>.json` (`site/pages/place-search.ts`), fetched the first time search has focus. Results come in groups, best match first (`site/ui/search-rank.ts`):
 
-- **What's missing:** agencies, payees, job titles, programs and local governments.
-- **Coverage:** all places, places only.
+- **Agencies:** the checkbook's payers in the latest complete year, in the place's own word (Kansas City's "cost centers"), linked to who each paid; the payroll file's agencies or departments and the divisions with a page.
+- **Payees:** the 300 largest organizations in the payee ledger, with their page (the top 25) or their row in the table of every payee; a "Search every payee in <place>" row searches the whole table for any other name. Organizations only, as on the tab.
+- **Jobs:** every job title in the payroll file, with its page or its row in the list of every title. Titles only, never a person.
+- **Local governments:** every government in a state's Local tab, with its page or its row in the table (Texas: 5,659).
+- **Pages:** the place's tabs, and the tables of every payee and every job title.
+
+Every row leads to a page the build writes: the build fails on any that doesn't (`placeSearchProblems`). Sizes: the largest index is New York's, 61 KB gzipped (413 KB raw); Minnesota's 54 KB, Kansas City's 26 KB, New York City's 14 KB; 115 files, 8.5 MB in `dist/` before compression. `ui.js` grew from 13.6 KB to 16.3 KB.
+
+- **What's still missing:** programs, reports and grants (none are on the site yet), and budget departments (the Budget tab has no page per department).
+- **Coverage:** every state and city; what each index holds follows the place's files.
 
 ### 14. Ask the ledger (button and drawer)
 
@@ -459,7 +467,8 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
 
 - **Status:** built with the same safeguards, minus Turnstile. It's hidden unless the build has `ANTHROPIC_API_KEY`, so `dist/` shows no Ask button.
 - **What's ahead:** `compare_places`, `rank_places` and `why_missing` across 116 places, with numbers checked by code.
-- **What's missing:** searching every payee, an agency's payees, local governments, audit reports and grants, and charts in answers.
+- **Since built:** `search_payees` (every payee), `agency_payees` (who an agency paid) and `get_local` (a state's local governments). `get_checkbook` and `agency_payees` say what the place's payers are called (`payers_are`, `payer_is_a`): a state's agencies, a city's departments, or the file's own unit, so Ask calls Kansas City's cost centers cost centers, as the pages do (December 16, 2026).
+- **What's missing:** audit reports and grants, and charts in answers.
 - **Coverage:** all places, once switched on.
 
 ### 15. Feedback, share, theme, download
@@ -502,7 +511,7 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
 | Workforce drill-down | `/mn/workforce/**` | Match or ahead; county and union missing | Payroll file MN only; Census all |
 | Local: cities, counties, schools, towns | `/mn/cities/` (Minneapolis only) | Missing | 64 cities nationally |
 | Federal grants trend and fund share | `/mn/federal-money/` (FFY2025 by program; every year FFY2019–2025, FFY2026 marked as still reported) | Ahead on programs and the trend; fund share missing | All |
-| Search | places only | Shallower | All |
+| Search | places, and on a place's pages its agencies, payees, job titles, local governments and tabs | Match, except reports, programs and grants | All |
 | Ask | built, off without a key | Shallower toolset | All |
 | Feedback form | GitHub link | Missing | All |
 | Sources and gaps | `/mn/sources/` and more | Ahead (receipts); gaps list narrower | All |
@@ -526,7 +535,7 @@ Ranked by what a resident, reporter or skeptic loses today, weighted by how many
 | 4 | **Per-agency pages** joining payments, payees, budget, staff and audits | **(some)** Wherever two or more of checkbook (41), budget (100) and payroll (1 now, 29 buildable) exist | Covered by those items; needs an agency name crosswalk per place | **M** | **Yes:** a shared `data/agencies/<id>.json` crosswalk and one page template |
 | 5 | **Fiscal condition:** General Fund balance and forecast, reserve against target, balance sheet, net position, budget against actual | **(all)** ACFRs (states 49 "yes" and cities 36 in inventory; URLs in transparency criterion 8). **(all states)** NASBO Fiscal Survey (General Fund balances, rainy-day funds): **held**, its terms bind by use and allow personal use only. Pew's rainy-day data: **held**, bot challenge. Census cash and security holdings: not fund balances. **(some)** Revenue forecasts and reserve reports (PDF) | `acfr` yes. **Triaged December 16, 2026** (`docs/fiscal-method.md`): no usable national source; reasons in `data/gaps.json` (`fiscal`, 51 entries) | **L** (ACFR extraction), **S–M** (NASBO, only with its written permission) | **Yes:** the planned annual-report extraction (PROJECT.md), with arithmetic checks |
 | 6 | **Audit depth:** state-auditor reports, and findings among the state's subrecipients | **(all)** The FAC's pass-through fields let every place's subrecipient findings come from the existing findings pipeline. **(all states, varied formats)** Legislative or state auditor report lists | FAC needs no triage. Auditor sites appear only under `other_notable`: **needs triage** | **M** (subrecipients), **L** (report indexes) | **Yes** for subrecipients. A light shared "report index" schema for auditor reports |
-| 7 | **Search across everything** (agencies, payees, jobs, programs, local governments, reports) | **(all)** It's built from the place's own data | n/a | **M** | **Yes:** a build-time per-place search index, lazy-loaded |
+| 7 | **Search across everything** (agencies, payees, jobs, programs, local governments, reports). **Built December 16, 2026** for agencies, payees, jobs, local governments and tabs (section 13); programs and reports follow their data | **(all)** It's built from the place's own data | n/a | **M** | **Yes:** a build-time per-place search index, lazy-loaded |
 | 8 | **Closer look:** official findings for subrecipients plus statistical patterns | **(all)** FAC. **(some)** Multi-year payees from gap 1. **(all)** IRS 990 (ProPublica or IRS bulk). **(some)** Secretary of State records | Not an inventory item | **L**, plus review time per place | **Partly:** shared screens and unnamed aggregates. Named flags stay case by case and are held for the owner (ops/RULES.md) |
 | 9 | **Budget execution and programs:** spent so far, budget by program | **(MN)** Open Checkbook Budgets. **(some)** Budget portals with actuals (machine-readable `budget_enacted`: 14 states and 20 cities). **(all)** ACFR budget-to-actual schedules (General Fund) | `budget_enacted` and `acfr` | **M** | **Yes:** extend `schema/budgets.ts` with actuals and programs |
 | 10 | **Federal trend and fund share:** FFY2019–2026 trend; the share of state payments from federal funds | **(all)** USAspending for prior years. **(some)** Fund codes in checkbooks | n/a | **Trend built** December 16, 2026 (all 115 places, `data/flows/trend.json`); **M** (fund share) | Trend: `pipeline/flows/trend.ts`. Fund share: checkbook v2 |
@@ -651,7 +660,7 @@ The principle: build the shared framework once, pilot it on Minnesota (where the
    - Pilot Minnesota first: the original's hand-copied FY2025 ACFR figures are the check.
    - Then Connecticut and one city.
    - NASBO was triaged and held (December 16, 2026, `docs/fiscal-method.md`): the owner can ask NASBO for written permission, which would make the state balances an S–M job.
-4. **Search** (gap 7) and **Ask toolset** (gap 17), once the new files exist.
+4. **Search** (gap 7, built December 16, 2026 over the files that exist; programs and reports join as their files land) and **Ask toolset** (gap 17).
 5. **Closer look nationally** (gap 8): unnamed aggregate patterns and subrecipient findings first. Named flags only with the owner's approval, place by place.
 6. **Budget execution** (gap 9), **contracts** (11), **tax breaks** (12), **capital** (13): per-place depth, queued like budgets.
 

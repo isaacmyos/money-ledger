@@ -55,7 +55,8 @@ const MARKERS = new RegExp(
   "g",
 );
 export const UI_JS_PATH = "/ui.js";
-/** The search index the header's results read on first focus (site/pages/search-data.ts). */
+/** The search index the header's results read on first focus (site/pages/search-data.ts); a
+ *  place's pages add the place's own, named by its tab bar (site/pages/place-search.ts). */
 export const SEARCH_JSON_PATH = "/data/search.json";
 
 export type NavKey = "places" | "compare" | "federal" | "transparency" | "about";
@@ -117,10 +118,11 @@ export function siteHeader({ current, ask = "" }: HeaderProps = {}): string {
 <nav class="site-nav" aria-label="Main"><ul>${items}</ul></nav>
 ${menu}<div class="tools">
 <form class="search" role="search" action="/places/" method="get">
-<label class="sr" for="site-search">Search states and cities</label>
+<label class="sr" for="site-search">Search the site</label>
 ${icon("search", "icon search-icon")}
 <input id="site-search" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-results" data-index="${SEARCH_JSON_PATH}">
-<div class="results" id="site-results" role="listbox" aria-label="Places" hidden></div>
+<div class="results" id="site-results" role="listbox" aria-label="Search results" hidden></div>
+<p class="sr" id="site-results-count" role="status"></p>
 </form>
 ${ask}<button class="ibtn share js-only" type="button" aria-label="Share this page">${icon("share")}</button>
 <div class="theme js-only" role="group" aria-label="Color theme">${theme}</div>

@@ -2,7 +2,18 @@
 // drawers, the chart/table toggle, the chart readout and filtering a list of places as the reader
 // types. Everything it enhances already works or reads correctly without it.
 // Loaded in <head> without defer so the saved theme applies before first paint (no flash);
-// the rest waits for the DOM. No imports, so the build can ship it as one small file.
+// the rest waits for the DOM. It imports only DOM-free helpers (search-rank.ts), which the build
+// bundles in, so it ships as one small file.
+import {
+  countWords,
+  findHref,
+  fromPlace,
+  fromSite,
+  rank,
+  type PlaceIndex,
+  type Row,
+  type SiteEntry,
+} from "./search-rank.ts";
 
 const THEME_KEY = "ml-theme";
 type Theme = "auto" | "light" | "dark";
@@ -83,18 +94,30 @@ function initShare(): void {
     });
 }
 
-// The header search: a combobox over /data/search.json, fetched on first focus. Every word typed
-// must match; names that start with the query come first. Without JavaScript the form submits
-// to /places/?q=.
-type Entry = [name: string, sub: string, value: string, href: string];
-
+// The header search: a combobox over /data/search.json (places and the national pages), and on a
+// place's pages over that place's own index too (its agencies, payees, job titles, local
+// governments and tabs), named by its tab bar's data-search-index. Both are fetched the first
+// time search has focus. Results come in groups (search-rank.ts); every word typed must match,
+// and exact and leading matches come first. Without JavaScript the form submits to /places/?q=.
 function initSearch(input: HTMLInputElement): void {
   const box = document.getElementById(input.getAttribute("aria-controls") ?? "");
   if (box === null) return;
-  let index: Entry[] | null = null;
+  const status = document.getElementById(`${box.id}-count`);
+  const placeUrl =
+    document.querySelector<HTMLElement>("[data-search-index]")?.dataset["searchIndex"];
+  let site: Row[] = [];
+  let place: PlaceIndex | null = null;
+  let placeRows: Row[] = [];
   let asked = false;
   let rows: HTMLAnchorElement[] = [];
   let active = -1;
+  let said = 0;
+  const say = (text: string) => {
+    if (status === null) return;
+    clearTimeout(said);
+    // Once typing pauses, so a screen reader isn't read a count per key.
+    said = window.setTimeout(() => (status.textContent = text), 500);
+  };
   const close = () => {
     box.hidden = true;
     input.setAttribute("aria-expanded", "false");
@@ -107,48 +130,69 @@ function initSearch(input: HTMLInputElement): void {
     el.textContent = text;
     return el;
   };
-  const option = (href: string, i: number, parts: HTMLElement[], cls = "result") => {
+  const option = (href: string, parts: HTMLElement[], cls = "result") => {
     const a = document.createElement("a");
     a.className = cls;
     a.href = href;
-    a.id = `r-${i}`;
+    a.id = `r-${rows.length}`;
     a.setAttribute("role", "option");
     a.setAttribute("aria-selected", "false");
     a.tabIndex = -1;
     a.append(...parts);
+    rows.push(a);
     return a;
   };
+  const group = (label: string, head: string | null, options: HTMLElement[]) => {
+    const g = document.createElement("div");
+    g.setAttribute("role", "group");
+    g.setAttribute("aria-label", label);
+    if (head !== null) {
+      const h = span("result-group", head);
+      h.setAttribute("aria-hidden", "true");
+      g.append(h);
+    }
+    g.append(...options);
+    return g;
+  };
   const render = () => {
-    const q = input.value.trim().toLowerCase();
-    if (q === "" || index === null) return close();
-    const words = q.split(/\s+/);
-    const starts = (e: Entry) => (e[0].toLowerCase().startsWith(q) ? 0 : 1);
-    const hits = index
-      .filter((e) => {
-        const hay = `${e[0]} ${e[1]}`.toLowerCase();
-        return words.every((w) => hay.includes(w));
-      })
-      .sort((a, b) => starts(a) - starts(b))
-      .slice(0, 10);
-    rows = hits.map((e, i) =>
-      option(e[3], i, [
-        span("result-name", e[0]),
-        span("result-sub", e[1]),
-        span("result-val", e[2]),
-      ]),
-    );
-    rows.push(
-      option(
-        `/places/?q=${encodeURIComponent(input.value.trim())}`,
-        rows.length,
-        [span("result-name", `Search all places for \u201c${input.value.trim()}\u201d`)],
-        "result result--all",
+    const typed = input.value.trim();
+    if (typed === "" || (site.length === 0 && placeRows.length === 0)) return close();
+    rows = [];
+    const groups = rank([...site, ...placeRows], typed, place === null ? 10 : 5, place?.labels);
+    const parts = groups.map((g) =>
+      group(
+        g.label,
+        g.total > g.rows.length ? `${g.label} \u00b7 ${g.rows.length} of ${g.total}` : g.label,
+        g.rows.map((r) =>
+          option(r.href, [
+            span("result-name", r.name),
+            span("result-sub", r.sub),
+            ...(r.value === "" ? [] : [span("result-val", r.value)]),
+          ]),
+        ),
       ),
     );
-    box.replaceChildren(...rows);
+    const more = [
+      ...(place?.find.p === undefined
+        ? []
+        : [
+            option(
+              findHref(place.find.p, typed),
+              [span("result-name", `Search every payee in ${place.name} for \u201c${typed}\u201d`)],
+              "result result--all",
+            ),
+          ]),
+      option(
+        `/places/?q=${encodeURIComponent(typed)}`,
+        [span("result-name", `Search all places for \u201c${typed}\u201d`)],
+        "result result--all",
+      ),
+    ];
+    box.replaceChildren(...parts, group("More searches", null, more));
     box.hidden = false;
     input.setAttribute("aria-expanded", "true");
     setActive(-1);
+    say(countWords(groups));
   };
   const setActive = (i: number) => {
     rows.forEach((r, n) => {
@@ -163,17 +207,24 @@ function initSearch(input: HTMLInputElement): void {
       row.scrollIntoView({ block: "nearest" });
     }
   };
-  input.addEventListener("focus", () => {
-    if (asked) return render();
-    asked = true;
-    fetch(input.dataset["index"] ?? "")
-      .then((r) => r.json() as Promise<Entry[]>)
+  const load = <T>(url: string, use: (data: T) => void) =>
+    fetch(url)
+      .then((r) => r.json() as Promise<T>)
       .then((data) => {
-        index = data;
+        use(data);
         if (document.activeElement === input) render();
       })
       .catch(() => {
-        // Without the index the form still submits to /places/.
+        // Without an index the form still submits to /places/.
+      });
+  input.addEventListener("focus", () => {
+    if (asked) return render();
+    asked = true;
+    void load<SiteEntry[]>(input.dataset["index"] ?? "", (data) => (site = data.map(fromSite)));
+    if (placeUrl !== undefined)
+      void load<PlaceIndex>(placeUrl, (data) => {
+        place = data;
+        placeRows = fromPlace(data);
       });
   });
   input.addEventListener("input", render);

@@ -13,6 +13,7 @@ import { renderPlaces } from "./places.ts";
 import { localDataFiles } from "./local.ts";
 import { payeeDataFiles } from "./payees.ts";
 import { searchIndex } from "./search-data.ts";
+import { placeSearchFiles } from "./place-search.ts";
 
 export type { RenderedPage };
 
@@ -47,6 +48,8 @@ export function extraFiles(data: SiteData): { path: string; body: string }[] {
   return [
     { path: "compare/data.json", body: JSON.stringify(compareData(data)) },
     { path: "data/search.json", body: JSON.stringify(searchIndex(data)) },
+    // Each state's and city's own search index, read by the header's search on its pages.
+    ...placeSearchFiles(data),
     // Each place's own file, linked from its Sources tab ("Download this place's data").
     ...data.places.map((f) => ({
       path: `data/places/${f.place.id}.json`,

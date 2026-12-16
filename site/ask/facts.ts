@@ -9,6 +9,7 @@ import { CHECKBOOK_CATEGORY_LABELS, INDIVIDUALS_LABEL } from "../../schema/check
 import { GAP_REASON_LABELS } from "../../schema/gaps.ts";
 import { MEASURE_LABELS, type BudgetCycleFile } from "../../schema/budgets.ts";
 import type { SiteData } from "../pages/data.ts";
+import { agencyWords } from "../pages/agency-words.ts";
 import { extras, payrollScope } from "../pages/extras-data.ts";
 import { pagePlan } from "../pages/payroll.ts";
 import { payeeLedger, payeePlan, payeesHref } from "../pages/payees.ts";
@@ -248,7 +249,14 @@ export interface AskPlace extends AskIndexEntry {
   /** Fiscal year -> factor that puts that year's dollars in the latest price year's dollars. */
   prices: Record<string, number> | null;
   budget: { href: string; cycles: AskBudgetCycle[] } | null;
-  checkbook: { href: string; basis: string; years: AskCheckbookYear[] } | null;
+  checkbook: {
+    href: string;
+    basis: string;
+    /** What the checkbook's payers are called: agencies, departments, or the file's own unit
+     *  (Kansas City's cost centers, `agencyUnit`), and why, as the pages say it. */
+    payers: { one: string; many: string; why: string | null };
+    years: AskCheckbookYear[];
+  } | null;
   federalMoney: ({ href: string } & AskFederalMoney) | null;
   /** The place's own payroll file, when the site has one (absent in older data). */
   payroll?: AskPayroll | null;
@@ -497,10 +505,12 @@ function budgetOf(cycles: readonly BudgetCycleFile[]): AskBudgetCycle[] {
   });
 }
 
+type AskPayers = NonNullable<AskPlace["checkbook"]>["payers"];
+
 function checkbookOf(
   data: SiteData,
   file: PlaceFile,
-): { basis: string; years: AskCheckbookYear[] } | null {
+): { basis: string; payers: AskPayers; years: AskCheckbookYear[] } | null {
   const book = extras(data, file).checkbook;
   if (book === null) return null;
   const isCity = file.place.kind === "city";
@@ -508,8 +518,10 @@ function checkbookOf(
     isCity
       ? CHECKBOOK_CATEGORY_LABELS[k].replace(/\bstate\b/g, "city")
       : CHECKBOOK_CATEGORY_LABELS[k];
+  const words = agencyWords(book, isCity);
   return {
     basis: book.basis,
+    payers: { one: words.one, many: words.many, why: words.why },
     years: book.years.map((y) => ({
       fiscalYear: y.fiscalYear,
       label: y.label,
