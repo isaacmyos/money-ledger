@@ -461,7 +461,7 @@ describe("fields a file doesn't publish", () => {
       }
       if (missing)
         expect(tab, p.name).toMatch(
-          /(payroll )?file publishes (no |salaries but no |pay rates but no |gross pay only, with no )/,
+          /(payroll )?file (from [^.<]+ )?publishes (no |salaries but no |pay rates but no |gross pay only, with no )/,
         );
       seen.add(p.name);
     }

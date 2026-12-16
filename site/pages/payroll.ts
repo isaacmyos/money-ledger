@@ -46,6 +46,7 @@ import { extraData } from "./extras-data.ts";
 import { gapFor, seeIt, WHY_TITLE } from "./gap-tabs.ts";
 import { capitalFirst, inSentence, possessiveName } from "./names.ts";
 import { trendPair } from "./inflation.ts";
+import { publisherInSentence } from "./publisher.ts";
 import type { Context } from "./place.ts";
 import { agencyPaymentsHref } from "./payees.ts";
 import { chips, sourceChip, sourceRows } from "./receipts.ts";
@@ -184,13 +185,8 @@ const snapWords = (p: PayrollFile, y: PayrollYear) =>
 /** Who publishes the count, in a sentence: "the City", "the State", "the District". */
 const govWho = (p: PayrollFile) =>
   p.kind === "city" ? "the City" : district(p) ? "the District" : "the State";
-/** Whose payroll file: "Minnesota Management and Budget's", "DC Department of Human Resources'". */
-const publisherOf = (p: PayrollFile) =>
-  /\b(resources|services|affairs|works|operations|finances|accounts|utilities|schools|records)$/i.test(
-    p.publisher,
-  )
-    ? `${p.publisher}'`
-    : `${p.publisher}'s`;
+/** Who published the file, in a sentence: "the Seattle Department of Human Resources". */
+const publisherOf = (p: PayrollFile) => publisherInSentence(p.publisher);
 /** "How Minnesota compares with other states", "How the District of Columbia compares with the states". */
 const compareHead = (p: PayrollFile, name: string) =>
   district(p)
@@ -596,12 +592,12 @@ function missingLine(p: PayrollFile, defsHref: string, short = false): string {
         ? `gross pay only, with ${nos}`
         : nos;
   if (short)
-    return `<p class="cap pr-missing">${esc(publisherOf(p))} ${payless(p) ? "file" : "payroll file"} publishes ${esc(lead)}.${esc(dayShort)} <a href="${esc(defsHref)}">How we count</a></p>`;
+    return `<p class="cap pr-missing">The ${payless(p) ? "file" : "payroll file"} from ${esc(publisherOf(p))} publishes ${esc(lead)}.${esc(dayShort)} <a href="${esc(defsHref)}">How we count</a></p>`;
   const what = `${lead}, so there are no ${list(
     gone.map((g) => g[1]!),
     "or",
   )} here${m.rates && !m.wages ? (toDate(p) ? `: pay figures are pay ${paidWhen(p, p.years.at(-1)!)}` : ": pay figures are the wages paid in the year") : ""}`;
-  return `<p class="cap pr-missing">${esc(publisherOf(p))} ${payless(p) ? "file" : "payroll file"} publishes ${esc(what)}.${esc(day)} <a href="${esc(defsHref)}">How we count</a></p>`;
+  return `<p class="cap pr-missing">The ${payless(p) ? "file" : "payroll file"} from ${esc(publisherOf(p))} publishes ${esc(what)}.${esc(day)} <a href="${esc(defsHref)}">How we count</a></p>`;
 }
 
 function orgCard(p: OrgCardProps): string {
@@ -1535,7 +1531,7 @@ export function payrollTab(c: Context, p: PayrollFile, census: string): string {
   return `<div class="pr">${pageHead({
     above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>${esc(stampWord(p))}, ${esc(roster(p) === null ? y.label : rosterWords(p, y))}</span></p>`,
     title: "Workforce",
-    sub: `${p.labels.headcount === undefined ? `Who works for ${esc(c.who)}` : `${esc(Units(p))} in ${esc(c.who)}`}${payless(p) ? "" : " and what they're paid"}, from ${esc(publisherOf(p))} ${payless(p) ? "files" : "payroll files"}. ${esc(p.definitions.headcount.split(". ")[0] ?? "")}.`,
+    sub: `${p.labels.headcount === undefined ? `Who works for ${esc(c.who)}` : `${esc(Units(p))} in ${esc(c.who)}`}${payless(p) ? "" : " and what they're paid"}, from ${payless(p) ? "files" : "payroll files"} published by ${esc(publisherOf(p))}. ${esc(p.definitions.headcount.split(". ")[0] ?? "")}.`,
   })}${stack(
     keyFigures(c, p),
     // A text-only card beside the one trend chart (Maryland's, Texas's, Kansas City's counts).
@@ -1687,7 +1683,7 @@ function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
     { label: a.name },
   ])}${pageHead({
     title: a.name,
-    sub: `${esc(count(a.n))} ${p.fields.headcount.kind === "year" ? "people" : unitOf(p)[1]} ${esc(when(p, y))}, from ${esc(publisherOf(p))} ${payless(p) ? "file" : "payroll file"}${roster(p) === null ? ` for ${esc(y.label)}` : ""}.${groupingOf(p, a.id) === null ? "" : ` Not an agency: ${esc(groupingOf(p, a.id)!.note)}`}${((href) => (href === null ? "" : ` <a href="${esc(href)}">Who it paid</a>, from the checkbook on the Payees tab.`))(groupingOf(p, a.id) === null ? agencyPaymentsHref(c, a.name) : null)}`,
+    sub: `${esc(count(a.n))} ${p.fields.headcount.kind === "year" ? "people" : unitOf(p)[1]} ${esc(when(p, y))}, from the ${payless(p) ? "file" : "payroll file"}${roster(p) === null ? ` for ${esc(y.label)}` : ""} published by ${esc(publisherOf(p))}.${groupingOf(p, a.id) === null ? "" : ` Not an agency: ${esc(groupingOf(p, a.id)!.note)}`}${((href) => (href === null ? "" : ` <a href="${esc(href)}">Who it paid</a>, from the checkbook on the Payees tab.`))(groupingOf(p, a.id) === null ? agencyPaymentsHref(c, a.name) : null)}`,
   })}${((org, notes) =>
     stack(
       // No job level and no charts: the card and the notes beside the years (or divisions),
@@ -1716,7 +1712,7 @@ function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
   return {
     path: `${base.slice(1)}/agency/${a.id}`,
     title: `${a.name} · Workforce`,
-    description: `${a.name}: ${nOf(a.n, ...unitOf(p))}${hasJobs(p) ? `${payless(p) ? " and their" : ", their pay and"} ${jobsWord(p)}` : payless(p) ? "" : " and their pay"}, from ${publisherOf(p)} payroll file.`,
+    description: `${a.name}: ${nOf(a.n, ...unitOf(p))}${hasJobs(p) ? `${payless(p) ? " and their" : ", their pay and"} ${jobsWord(p)}` : payless(p) ? "" : " and their pay"}, from the payroll file published by ${publisherOf(p)}.`,
     body,
   };
 }
