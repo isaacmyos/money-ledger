@@ -11,6 +11,9 @@
 // - Illinois, townships' debt: $74.4 million in the unit file, $76.2 million published.
 // - Pennsylvania, townships' general revenue and spending: 99.7% and 99.65% of the published totals.
 // - California, cities' general revenue: 99.72% of the published total.
+// - New Jersey, employees: the 2022 ASPEP unit file has 384,085 local government employees and
+//   157,454 for the state government; Census's published tables (GS00EMP01 and GS00EMP02, on the
+//   Workforce tab) have 397,170 and 144,369, the same people counted at a different level.
 // - Iowa, cities' general revenue: 99.2%; the unit file has its cities' special assessments
 //   (U20) at -$15.4 million, the published total at $36.6 million.
 //
@@ -26,11 +29,12 @@ const ROOT = join(import.meta.dirname, "..", "..");
 const GAPS = join(ROOT, "data", "gaps.json");
 const CHECKED = "2026-12-16";
 
-/** States held back, with the kind of government whose figures don't match. */
+/** States held back, with what doesn't match: a kind of government, or the employee count. */
 export const HELD: Record<string, string> = {
   "06": "cities",
   "17": "townships",
   "19": "cities",
+  "34": "employee count",
   "42": "townships",
 };
 

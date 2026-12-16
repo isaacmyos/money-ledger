@@ -52,8 +52,8 @@ The run, per state:
 1. Reads every finance year's directory, newest first, so each government's name and county are the latest Census gives. Governments are keyed by the 12-digit ID (2017 on).
 2. Builds the crosswalk from 14-digit IDs (ASPEP 2021–2025 carry both), then maps 2012–2016 governments by it, then by a unique match of kind, county and name. A government that both miss keeps its 14-digit ID: it was dissolved or merged before 2017. Two governments of one year never merge into one.
 3. Turns each government's items into a finance row: the site's revenue sources and spending functions inside Census general revenue and spending (`rows.ts`). **Every general item must land in exactly one field, or the run stops and names the code.** Debt is Census's debt outstanding (44T, 49U, 64V). The row also keeps what came from and went to other local governments (D items; M and Q items) and the share of dollars Census estimated (flag I).
-4. Adds ASPEP's total line per government and year (full-time, part-time, March payroll). Lines with a supplement or sub code (agencies of a government) are added to their parent.
-5. Adds F-33 rows to school districts, newest year first: from 2022 by state and 6-digit ID, before that by the 14-digit ID, then by NCES ID. School systems that are part of a county, city or township (F-33 unit type 1–3) aren't listed separately; their finances are in the parent's, and a note says how many.
+4. Adds ASPEP's total line per government and year (full-time, part-time, March payroll). Lines with a supplement or sub code (agencies of a government) are added to their parent. A government with employees but no finances in these files (New Hampshire's school administrative units) is listed under its 14-digit ID with employees only: Census's employment totals count it.
+5. Adds F-33 rows to school districts, newest year first: from 2022 by state and 6-digit ID, before that by the 14-digit ID, then by NCES ID. School systems that are part of a county, city or township (F-33 unit type 1–3) aren't listed separately; their finances are in the parent's, and a note says how many. So are F-33 systems the finance files fold into another district (Montana's elementary and high school districts under one board), with a note giving the count.
 6. Links the site's own cities (`data/cities.json`, `financeUnit.censusId`) and special districts' functions.
 7. Sums the totals by kind and year, runs the checks, writes `data/local/<fips>.json` only if it validates, and writes `data/sources/local.json` and the manifest.
 
@@ -71,12 +71,13 @@ The run prints each check. A state with a failed check is held back: its file is
 
 A failure means a mapping gap, a duplicated or lost government, a parse slip, or Census's own revision of the unit file: find which. Never widen the tolerance to pass a state; the state stays out and the lead decides.
 
-Held back so far (December 16, 2026), all from Census revising its 2022 unit file (item file of July 15, 2026; zip posted August 4, 2026) after it made the 2022 state-by-level file. Census's newest published local totals, GS00LOCALFIN (posted September 24, 2026), carry the same unrevised figures, so no published release matches the revised file:
+Held back so far (December 16, 2026). The finance cases come from Census revising its 2022 unit file (item file of July 15, 2026; zip posted August 4, 2026) after it made the 2022 state-by-level file. Census's newest published local totals, GS00LOCALFIN (posted September 24, 2026), carry the same unrevised figures, so no published release matches the revised file:
 
 - **Illinois:** townships' debt, 2022: $74.4 million in the unit file against $76.2 million published (long-term debt, item 49U), 97.7%.
 - **Pennsylvania:** townships' revenue and spending, 2022: 99.7% and 99.65% (items E29, E89, U99 and others revised).
 - **California:** cities' revenue, 2022: 99.72%.
 - **Iowa:** cities' revenue, 2022: 99.2% (special assessments, item U20, are -$15.4 million in the unit file and $36.6 million published).
+- **New Jersey:** employees, 2022: the ASPEP unit file has 384,085 local and 157,454 state government employees; Census's published tables have 397,170 and 144,369 (96.7% for local).
 
 A held state gets a reader's reason through the gaps mechanism: add it to `HELD` in `pipeline/local/gaps.ts` and run `npx tsx pipeline/local/gaps.ts`, which writes its `local` entry in `data/gaps.json` (reason `not_reconciled`). Its Local tab then says why, links Census's finance page, and points to the state-and-local totals and the Cities page; Ask AI's `get_local` gives the same reason. When Census publishes totals that match, rerun the state, remove it from `HELD`, and rerun the gaps writer.
 

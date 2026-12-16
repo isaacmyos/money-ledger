@@ -311,7 +311,26 @@ async function main(): Promise<void> {
         (u.newId !== null ? xw.fromSix(u.fipsState, oldId[2]!, u.newId) : undefined) ??
         resolveOld(parentOld, u.fipsState, dir.get(parentOld)?.name ?? u.name, u.countyName);
       const people = total.fullTimeEmployees + total.partTimeEmployees;
-      const d = id === undefined ? undefined : drafts.get(id);
+      let d = id === undefined ? undefined : drafts.get(id);
+      // A government with employees and no finances of its own in these files (New Hampshire's
+      // school administrative units, which share a superintendent among districts) is still a
+      // local government in Census's employment totals: it is listed, under its 14-digit ID.
+      const type = TYPE_OF_DIGIT.get(oldId[2]!);
+      if (d === undefined && type !== undefined) {
+        d = drafts.get(parentOld) ?? {
+          id: parentOld,
+          state: u.fipsState,
+          name: displayName(dir.get(parentOld)?.name ?? u.name),
+          type,
+          county: u.countyName,
+          fyEnd: null,
+          seen: year,
+          f: [],
+          e: [],
+          s: [],
+        };
+        drafts.set(parentOld, d);
+      }
       if (d === undefined) {
         const k = `${u.fipsState} ${year}`;
         unmatchedEmployees.set(k, (unmatchedEmployees.get(k) ?? 0) + people);
@@ -495,6 +514,11 @@ async function main(): Promise<void> {
     const schoolYears = SCHOOL_YEARS.filter((y) => units.some((u) => u.s.some((r) => r[0] === y)));
     const deps = dependent.get(s.fips)?.size ?? 0;
     const lost = [...unmatchedEmployees].filter(([k]) => k.startsWith(`${s.fips} `));
+    const folded = new Set(
+      unmatchedSchools
+        .filter((x) => x.startsWith(`${s.fips} `))
+        .map((x) => x.replace(/ \(\d{4}\)$/, "")),
+    ).size;
     const notes = [
       `Census lists every local government in its Census of Governments years (${listWords(censusYears.map(String))}). The years between list a sample: every school district, and the larger counties, cities, townships and special districts.`,
       "Revenue and spending are Census's general revenue and spending, in the site's categories. Utilities, liquor stores and pension funds run by a local government are outside them, as on the site's city pages.",
@@ -502,6 +526,11 @@ async function main(): Promise<void> {
       ...(deps > 0
         ? [
             `${deps} school system${deps === 1 ? " is" : "s are"} part of a county, city or township government; ${deps === 1 ? "its" : "their"} finances are in that government's.`,
+          ]
+        : []),
+      ...(folded > 0
+        ? [
+            `Census's school finance survey lists ${folded.toLocaleString("en-US")} school system${folded === 1 ? "" : "s"} that its government finance files count as part of another district or government (an elementary and a high school district under one board, a vocational center run by its member districts); ${folded === 1 ? "it isn't" : "they aren't"} listed separately.`,
           ]
         : []),
       ...(lost.length > 0
