@@ -1,6 +1,27 @@
+# Dependencies and build output
 node_modules/
 dist/
+
+# Test output
 playwright-report/
 test-results/
+coverage/
+
+# Raw downloads: only their sha256 manifests (data/raw-manifests/) are committed
 data/raw/
+*.partial
+
+# Python helpers the budget pipelines call (python3 -I, pdfplumber)
+__pycache__/
+*.pyc
+
+# Local settings and secrets: keys live in Vercel and GitHub secrets, never in the repo
+.env
+.env.*
+.vercel/
+
+# Editors and OS
 .DS_Store
+.idea/
+.vscode/
+*.swp
