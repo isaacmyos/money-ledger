@@ -436,7 +436,7 @@ function tableCard(c: Context, f: LocalFile, plan: LocalPlan): string {
     title: "Every local government",
     cap: `${esc(surveyNote(lead))} Per resident divides by the residents Census lists for each county, city and township, and by students for school districts; special districts have neither. Employees are full- and part-time, in March.`,
     control: per,
-    body: `<div id="lg-app" data-base="${esc(dataBase(c))}">${form}${sort}${table}</div>`,
+    body: `<div class="lg" id="lg-app" data-base="${esc(dataBase(c))}">${form}${sort}${table}</div>`,
     foot: sourceChips(c, lead, [`workforce-aspep-units-${lead}`]),
   });
 }

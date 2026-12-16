@@ -1,0 +1,9 @@
+/* The Local tab's table of every local government (site/pages/local.ts). It shares the payee
+   ledger's find, filters and table (payees.css, class="pe"); this part sheet (PART_SHEETS in
+   components/frame.ts), linked only where class="lg" is, holds what differs. */
+
+/* The sort buttons are the table's main control on the tab itself: full 44px targets. */
+.lg .pe-sort button {
+  min-height: 44px;
+  padding: 4px 14px;
+}

@@ -44,6 +44,8 @@ export const PART_SHEETS = [
   { href: "/payroll.css", part: "payroll", markers: ['class="pr"'] },
   // The Payees tab's table of every payee, and its payee pages (pages/payees.ts).
   { href: "/payees.css", part: "payees", markers: ['class="pe"'] },
+  // The Local tab's table of every local government (pages/local.ts), on top of payees.css.
+  { href: "/local.css", part: "local", markers: ['class="lg"'] },
 ] as const;
 
 const MARKERS = new RegExp(
