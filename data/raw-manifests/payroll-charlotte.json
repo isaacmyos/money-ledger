@@ -1,0 +1,1421 @@
+{
+  "worker": "payroll-charlotte",
+  "entries": [
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1?f=json",
+      "label": "City of Charlotte Salary Data, the table's fields",
+      "path": "data/raw/payroll/charlotte/layer.json",
+      "retrieved": "2026-12-16",
+      "sha256": "a991da506cb1737b3c2fd5572bd7917820a3d8dd1655c2aaaafe1989954314ea",
+      "bytes": 2517
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Year%2CQuarter&f=json",
+      "label": "City of Charlotte Salary Data, rows by year and quarter, counted on the server (outStatistics)",
+      "path": "data/raw/payroll/charlotte/by-quarter.json",
+      "retrieved": "2026-12-16",
+      "sha256": "559a8fbf8cd3b8f07cf0caf46ed95487f864a64afffceb33ade0d6b672a00e5d",
+      "bytes": 1689
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Year%2CQuarter%2CUnit&f=json",
+      "label": "City of Charlotte Salary Data, rows by year, quarter and department, counted on the server (outStatistics)",
+      "path": "data/raw/payroll/charlotte/by-unit.json",
+      "retrieved": "2026-12-16",
+      "sha256": "44f8c0adb886084c8baf2891cefecd84cce4c7ede4c2006cd676c03cd82cb0b7",
+      "bytes": 39881
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4&outFields=Name&returnDistinctValues=true&returnCountOnly=true&returnGeometry=false&f=json",
+      "label": "City of Charlotte Salary Data, how many different names the 2020 fourth-quarter snapshot holds (returnCountOnly: a number, no name)",
+      "path": "data/raw/payroll/charlotte/names-2020.json",
+      "retrieved": "2026-12-16",
+      "sha256": "82f1c602a5de07d81bc8d56b21186b0b6ef9fbd56a30d28a2a632e7238f13a02",
+      "bytes": 14
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27ATTOR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, ATTOR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/attor.json",
+      "retrieved": "2026-12-16",
+      "sha256": "3b3075fff4a1a46151161b0ed8ba03bcae9efb5ed1bf5a45510913e0494d70e7",
+      "bytes": 6262
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27AVIA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, AVIA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/avia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "f3f1e26f17f0dc031ed8355e20cc3b823783315ad0d4c3f3f6be3f928dc7f7c2",
+      "bytes": 93857
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27CATS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, CATS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/cats.json",
+      "retrieved": "2026-12-16",
+      "sha256": "54b883f70725fb2eb65fc0e320f38d334ded56ad8e1b3452073572aaf1dd6b65",
+      "bytes": 70267
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27CC%26M%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, CC&M rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/cc-and-m.json",
+      "retrieved": "2026-12-16",
+      "sha256": "d858ef69a0a5cc181dbece64899fc084aa66d05a53c81669e0e446d754d4790a",
+      "bytes": 6683
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27CDOT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, CDOT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/cdot.json",
+      "retrieved": "2026-12-16",
+      "sha256": "d64ab83016fb5a8fd83b7b1d9e2cd17c082d32a162474570c42d447637f70351",
+      "bytes": 64101
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27CLERK%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, CLERK rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/clerk.json",
+      "retrieved": "2026-12-16",
+      "sha256": "d4dc3345536103d69a2887e1843e9622c43d9d57756ed4d5cb7aa159ba446d94",
+      "bytes": 2223
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27CLTWT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, CLTWT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/cltwt.json",
+      "retrieved": "2026-12-16",
+      "sha256": "e269adfb35214b3abfa7d6c33819cd26e94ad38797c360896901f4e857658447",
+      "bytes": 158932
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27CRC%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, CRC rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/crc.json",
+      "retrieved": "2026-12-16",
+      "sha256": "21e207cb0f4305954951f088e12ada7b3d37dad70a8e32bc7d6fd72149246ed5",
+      "bytes": 3506
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27CTMGR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, CTMGR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/ctmgr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "42b746a118527ff7c315d86525400cbd98cb6618c544a86037de2063ee2b4ce9",
+      "bytes": 2527
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27ED%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, ED rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/ed.json",
+      "retrieved": "2026-12-16",
+      "sha256": "91cd925b79b65b890631a216729a1599bc95b1f29595865d7cf70f3e1db0f607",
+      "bytes": 3415
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27FIN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, FIN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/fin.json",
+      "retrieved": "2026-12-16",
+      "sha256": "9b5bf06ce42a2becfebca8d2ebaec3986ae3238481a2a07f72aea56fe571a97d",
+      "bytes": 17457
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27FIRE%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, FIRE rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/fire.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0992d4aaf3831f18e7aac72db5b7758c28cc0f1811cf441007692fc76fec83da",
+      "bytes": 139739
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27FRRET%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, FRRET rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/frret.json",
+      "retrieved": "2026-12-16",
+      "sha256": "17a00343d3ea83cf118162a206b0ebb6043e54313935ea5f6a065620e19c0af3",
+      "bytes": 1692
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27GS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, GS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/gs.json",
+      "retrieved": "2026-12-16",
+      "sha256": "ff154ac823f48283605a8f78bc01209c25b97ff84280a33088fe3f14dd311633",
+      "bytes": 101450
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27H%26NS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, H&NS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/h-and-ns.json",
+      "retrieved": "2026-12-16",
+      "sha256": "6dc8aca748de46887e1f74d80d2c67df54c10a431503a5aa28e266846d83923e",
+      "bytes": 33075
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27HR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, HR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/hr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "29d685bae90c7e8617804c7581ef636c2433c955a1dbffbd2eab102d88113c54",
+      "bytes": 10589
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27I%26T%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, I&T rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/i-and-t.json",
+      "retrieved": "2026-12-16",
+      "sha256": "369e522cf5137be96eb081145e756587e1a87df4034fee3f43dda5152391d0f2",
+      "bytes": 34730
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27IA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, IA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/ia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "f8e9c3c68212e669443efe0206e93538a73dfc111cd9b07a5ecfd26de2314058",
+      "bytes": 2246
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27M%26CC%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, M&CC rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/m-and-cc.json",
+      "retrieved": "2026-12-16",
+      "sha256": "9a64923e16030a1af600d107e186f246e1ddf6fbbd31b60a0f6a3d0f21eb7a0b",
+      "bytes": 1076
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27PLAN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, PLAN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/plan.json",
+      "retrieved": "2026-12-16",
+      "sha256": "78635981b7ba7c7e7938ea41a6777b40357bcd600988333034c74b1765353e93",
+      "bytes": 17552
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27POL%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, POL rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/pol.json",
+      "retrieved": "2026-12-16",
+      "sha256": "6a89debeb0b9ab580758856c8822ac51e4bf8ebbd3892d467efdb981a9a1b10e",
+      "bytes": 215159
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27S%26B%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, S&B rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/s-and-b.json",
+      "retrieved": "2026-12-16",
+      "sha256": "97f9a5236abbb90ff520356dc88e1e1eb5f934c3510789affd9a3eee51fc8baf",
+      "bytes": 3339
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2020+AND+Quarter%3D4+AND+Unit%3D%27SW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2020 fourth quarter, SW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2020/sw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "2143e57d69b8583e2cdd7aa181a4a782b1d3dbb8ceb2859788f16f8a9d961af8",
+      "bytes": 48495
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4&outFields=Name&returnDistinctValues=true&returnCountOnly=true&returnGeometry=false&f=json",
+      "label": "City of Charlotte Salary Data, how many different names the 2021 fourth-quarter snapshot holds (returnCountOnly: a number, no name)",
+      "path": "data/raw/payroll/charlotte/names-2021.json",
+      "retrieved": "2026-12-16",
+      "sha256": "392b98daa1a4d8db9bcfb720a2174a5364cbcef2657c0c28a5c57fa2ce289c57",
+      "bytes": 14
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27ATTOR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, ATTOR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/attor.json",
+      "retrieved": "2026-12-16",
+      "sha256": "325726a7d88c40b42cd10b7fb522af8c54dd5edf980e1506d72a12b16a6813a4",
+      "bytes": 6792
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27AVIA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, AVIA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/avia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "9f7d21798af9dbb28d4568e992efa7a308ab3017e85d4641d469d2d81e3e6389",
+      "bytes": 95698
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27CATS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, CATS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/cats.json",
+      "retrieved": "2026-12-16",
+      "sha256": "f18bc240e43a9a9e9d487a6164751cf7d82a82c7d4411100aae2ec9a1fbf8857",
+      "bytes": 67043
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27CC%26M%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, CC&M rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/cc-and-m.json",
+      "retrieved": "2026-12-16",
+      "sha256": "8eb225190be6befcbe4b2cc63facb2926049f5e9c1629c444ef92d6e2828a624",
+      "bytes": 6840
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27CDOT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, CDOT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/cdot.json",
+      "retrieved": "2026-12-16",
+      "sha256": "b607603a1680a17b047a598136d2e897e3d2fefd3961da295a744071f876fa0c",
+      "bytes": 57611
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27CLERK%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, CLERK rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/clerk.json",
+      "retrieved": "2026-12-16",
+      "sha256": "231848576ccd109073a5bc06eec867b75c8a3f8b5d6d9b6b6203613b825c0773",
+      "bytes": 2063
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27CLTWT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, CLTWT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/cltwt.json",
+      "retrieved": "2026-12-16",
+      "sha256": "a864b2411d90776913668b21ec6b2e65b1364d0a8213159350a1bcd8162ddeeb",
+      "bytes": 151441
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27CRC%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, CRC rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/crc.json",
+      "retrieved": "2026-12-16",
+      "sha256": "5a619ccba2b0deaeab69da6480fc6629b8aa7767012f3e06dc4717b7a5e129f6",
+      "bytes": 3670
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27CTMGR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, CTMGR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/ctmgr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "8cf97f1cf407f1886cc61aac3d490c78ee8c312f4ea101a6bc50dbc86e40dd0a",
+      "bytes": 2531
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27ED%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, ED rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/ed.json",
+      "retrieved": "2026-12-16",
+      "sha256": "953c593e156b0423007d56ba2ecfcdf981e5d684f55e61a3596f51a1c97fa26c",
+      "bytes": 3399
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27FIN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, FIN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/fin.json",
+      "retrieved": "2026-12-16",
+      "sha256": "73145df17928c52655850591e2112abd243ccd3e75721ce42f9233fe290c0d5f",
+      "bytes": 17133
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27FIRE%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, FIRE rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/fire.json",
+      "retrieved": "2026-12-16",
+      "sha256": "4c6d0ef9d9cb2a4ca10af958ce13d9555b0bca6696d2878f871b377feb5a5367",
+      "bytes": 134780
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27GS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, GS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/gs.json",
+      "retrieved": "2026-12-16",
+      "sha256": "52a77618f552b07eec46ea34207c6e2edbb704ed2832f0c0d93676418294160e",
+      "bytes": 69310
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27H%26NS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, H&NS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/h-and-ns.json",
+      "retrieved": "2026-12-16",
+      "sha256": "3515b5c08783b435e63e5c54198490e2889b87a04ba6b55d4eb4374159507088",
+      "bytes": 32568
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27HR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, HR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/hr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "fcf022fe0ae6793ccc46a43c747bd71153ff3ce4ed569aeadd61fd9270c15c3b",
+      "bytes": 9908
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27I%26T%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, I&T rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/i-and-t.json",
+      "retrieved": "2026-12-16",
+      "sha256": "7b13bd3e877be22516dfb5a5184d8564d796545bd97b8916666680f3c02dd9c4",
+      "bytes": 35701
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27IA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, IA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/ia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "2519e2fe2c297de73172796aabf40bc036c0aeb33e10e847459174d1713270d5",
+      "bytes": 2253
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27PLAN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, PLAN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/plan.json",
+      "retrieved": "2026-12-16",
+      "sha256": "580b83d651f503445ac87eae13b62170beb2407107fb2d5b1ad22663aa1d3a74",
+      "bytes": 18345
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27POL%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, POL rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/pol.json",
+      "retrieved": "2026-12-16",
+      "sha256": "4e3f227892142d24af87e65a6cba8f5747b6aba1ff960afcdaeaf9c800182fb3",
+      "bytes": 221304
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27S%26B%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, S&B rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/s-and-b.json",
+      "retrieved": "2026-12-16",
+      "sha256": "a113f6362f42de513f7c764db7ea3983238c07c3bb26c88b4b98bbf38931f1ac",
+      "bytes": 3163
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27STW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, STW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/stw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "7815e66aeb7d23666c733dd6995d567790bd32af95dadf2b044dd7033fdc8ec1",
+      "bytes": 31673
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2021+AND+Quarter%3D4+AND+Unit%3D%27SW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2021 fourth quarter, SW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2021/sw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "69239f4113cdd28465d311114871242d521439f2feff4572211b27c29a4c4a1b",
+      "bytes": 46561
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4&outFields=Name&returnDistinctValues=true&returnCountOnly=true&returnGeometry=false&f=json",
+      "label": "City of Charlotte Salary Data, how many different names the 2022 fourth-quarter snapshot holds (returnCountOnly: a number, no name)",
+      "path": "data/raw/payroll/charlotte/names-2022.json",
+      "retrieved": "2026-12-16",
+      "sha256": "94fabc5ee7b2d4b06bc7c143a7a3018aee440097348b492f191a1fa455a6ad14",
+      "bytes": 14
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27ATTOR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, ATTOR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/attor.json",
+      "retrieved": "2026-12-16",
+      "sha256": "35bf01a413010c8c07c841060acd9c88e122a339771040e6b2db685f43f6cab2",
+      "bytes": 6807
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27AVIA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, AVIA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/avia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "84dcacbe0cbbd34d822c19ee5ac4e9cbb076e3f9519ab1905e71b6b7f2849adc",
+      "bytes": 102921
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27CATS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, CATS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/cats.json",
+      "retrieved": "2026-12-16",
+      "sha256": "8ee5255949986013eb7f1ef6ae580d92f42d54ca7f51e864e7ad143f0c75c248",
+      "bytes": 70186
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27CC%26M%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, CC&M rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/cc-and-m.json",
+      "retrieved": "2026-12-16",
+      "sha256": "8b1457a5a4f99e010179bfbe99d28a2bef6d97be5f272a28dc61c67deb714831",
+      "bytes": 6472
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27CDOT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, CDOT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/cdot.json",
+      "retrieved": "2026-12-16",
+      "sha256": "5b8035d0e573936bac5b006a87e9057c268e00b672e1874011c8ff9e16b2f34e",
+      "bytes": 53110
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27CLERK%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, CLERK rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/clerk.json",
+      "retrieved": "2026-12-16",
+      "sha256": "e72bcbae29a09cb22c9dfc75b8872d6fe48b6525cebe4f9791a6b60a2b178813",
+      "bytes": 1899
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27CLTWT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, CLTWT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/cltwt.json",
+      "retrieved": "2026-12-16",
+      "sha256": "4a164809297b54d7ecdbd7cfc7cd79517cdcf08a742a72efae4b0bd1896080cd",
+      "bytes": 148991
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27CRC%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, CRC rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/crc.json",
+      "retrieved": "2026-12-16",
+      "sha256": "44dcb56f5cdfee381460c90d488357669bc96d46757b495db0e7f9fee354a0e4",
+      "bytes": 4232
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27CTMGR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, CTMGR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/ctmgr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "dfbfabd4f60f831b96d0a465f5a39b9c0bc8a15a55fe52eb5a5ef7e9c292455f",
+      "bytes": 2526
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27ED%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, ED rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/ed.json",
+      "retrieved": "2026-12-16",
+      "sha256": "3bbcb01814fd2920e02d22f81400dfa0aa910a5fd05b1c196901c9a23fd63be6",
+      "bytes": 3578
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27FIN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, FIN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/fin.json",
+      "retrieved": "2026-12-16",
+      "sha256": "3f32485ed783a054495572f370e873fbf26acd65f07d56ecdb4c9531a0459dde",
+      "bytes": 16390
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27FIRE%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, FIRE rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/fire.json",
+      "retrieved": "2026-12-16",
+      "sha256": "5719da5fa0ea1d5bdc41e3bc3139c4e3e63fafba4d1e83f28b8d61b336236e59",
+      "bytes": 126848
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27GS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, GS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/gs.json",
+      "retrieved": "2026-12-16",
+      "sha256": "b66e38b9290a0164e24671f49f9cf7d694be3dbaa46a05adc4f94e468bb5779f",
+      "bytes": 65790
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27H%26NS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, H&NS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/h-and-ns.json",
+      "retrieved": "2026-12-16",
+      "sha256": "93ad81cfd943bbf42d112c0f2e2d42eea6204ea8c1243fa048d7e3f900e5d0f5",
+      "bytes": 32549
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27HR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, HR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/hr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "878de939d836ab87f8135525d9947f9f82b077f68388f0897385c2ae226691b7",
+      "bytes": 8768
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27I%26T%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, I&T rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/i-and-t.json",
+      "retrieved": "2026-12-16",
+      "sha256": "28aa0ea8c7cb84ba216dd20dd7c7a5c5d2289e3d7f00e79f70c8a5c0f68672db",
+      "bytes": 36090
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27IA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, IA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/ia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "9ac10e0bcf58a3b2cb5a28571004dbee8645cc37ef8af77f9b492efe30b42000",
+      "bytes": 2082
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27PLAN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, PLAN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/plan.json",
+      "retrieved": "2026-12-16",
+      "sha256": "81fa1faf1077fa326fb2d4bb696a92e2bc24da433fcdc1202ea4f87ba7696d14",
+      "bytes": 18631
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27POL%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, POL rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/pol.json",
+      "retrieved": "2026-12-16",
+      "sha256": "5a95faefcba16b0d49ceaa0417c1d68983f5957c40177cd8017abe04f16f2200",
+      "bytes": 205466
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27S%26B%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, S&B rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/s-and-b.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0653e006727ecd3ea17ce81aafb1e5c38baa6a1f4e9e7042d8e973d9e9f812be",
+      "bytes": 2979
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27STW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, STW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/stw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "b16d072db4574f8b4afd6aa42b2cb5917b5e89076b84fbc5dfca4657832f0d25",
+      "bytes": 31067
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2022+AND+Quarter%3D4+AND+Unit%3D%27SW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2022 fourth quarter, SW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2022/sw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "ee6d6e2efcbd5f1fc85138d92852ee4cb6da64b0eb58a3b6aee09090d9eb2731",
+      "bytes": 37309
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4&outFields=Name&returnDistinctValues=true&returnCountOnly=true&returnGeometry=false&f=json",
+      "label": "City of Charlotte Salary Data, how many different names the 2023 fourth-quarter snapshot holds (returnCountOnly: a number, no name)",
+      "path": "data/raw/payroll/charlotte/names-2023.json",
+      "retrieved": "2026-12-16",
+      "sha256": "e77db92a0b3473df1a7240d9cc155567d4c4a7fa73cb9ddcd3fdaff1f092af03",
+      "bytes": 14
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27ATTOR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, ATTOR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/attor.json",
+      "retrieved": "2026-12-16",
+      "sha256": "3bab16c30286e1541cbcf8ec9f10933f5bebc9b6f09af85869843df646617443",
+      "bytes": 7676
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27AVIA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, AVIA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/avia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "70cbc02da5a6bd3406ad768bc9176b04c0e6fc69bf6bfb917fb76ee50bbc2041",
+      "bytes": 118465
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27CATS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, CATS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/cats.json",
+      "retrieved": "2026-12-16",
+      "sha256": "d3ea5198deb1027edb1cb575e456ab44091aa3d38769161fde0771221276abce",
+      "bytes": 71201
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27CBI%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, CBI rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/cbi.json",
+      "retrieved": "2026-12-16",
+      "sha256": "76a7de4c28295c364c72039d50208078be8bd968792e0991f020b8e368495704",
+      "bytes": 2421
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27CC%26M%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, CC&M rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/cc-and-m.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0647033da14c8121007913001ec373911bc48279d551b33595ecfeb1d92debe9",
+      "bytes": 6996
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27CDOT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, CDOT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/cdot.json",
+      "retrieved": "2026-12-16",
+      "sha256": "788c49fd83a7a92520f837112b85661eca585687a8c4761e3bc9b8da1ff3e265",
+      "bytes": 53124
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27CLERK%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, CLERK rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/clerk.json",
+      "retrieved": "2026-12-16",
+      "sha256": "8a6596f64be4f472d7f0d4618b2a188d634dbe40747e6da0e3cb603b2af5d2a1",
+      "bytes": 2568
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27CLTWT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, CLTWT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/cltwt.json",
+      "retrieved": "2026-12-16",
+      "sha256": "7163490c296b9df6c8635760873634f541588383b0d1e3e7b1c319b756443616",
+      "bytes": 154084
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27CRC%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, CRC rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/crc.json",
+      "retrieved": "2026-12-16",
+      "sha256": "4d5b1b1ff3bcdf0057e077498a204afdf9a3134b1f77795c83672f3caa824f67",
+      "bytes": 4430
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27CTMGR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, CTMGR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/ctmgr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "9770b6c024f71c2a06fd05fbd989146b9be6e1aad649a551ef2e94a92bffe604",
+      "bytes": 2525
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27ED%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, ED rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/ed.json",
+      "retrieved": "2026-12-16",
+      "sha256": "88c68aed5b602e9ac61dd9dcd8c9aaae14415a725c25ebd39121493cc3aca119",
+      "bytes": 3596
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27FIN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, FIN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/fin.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0dcac90dd4d81b9c9c8cd1a6c657512dcf998088b07d7be2d4e3cecad6f394d4",
+      "bytes": 14909
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27FIRE%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, FIRE rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/fire.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0c13f14cdf843ac827e8cf7e63d0f89d6ba499995c27b1f11516c42c640d57b8",
+      "bytes": 131247
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27GS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, GS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/gs.json",
+      "retrieved": "2026-12-16",
+      "sha256": "2371e41caa638d94eb016c8190dbb83cb32615fddbaf388979a0fb3eaf3d615b",
+      "bytes": 69257
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27H%26NS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, H&NS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/h-and-ns.json",
+      "retrieved": "2026-12-16",
+      "sha256": "cbe3049c6f3ccc86072bb27e788a4f87653abb1b005285a23429c55788f6df92",
+      "bytes": 32846
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27HR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, HR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/hr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "7e54f3d682317288b08cb39deefba11e5ed194aa6af48a05b5fbcd4670e18a99",
+      "bytes": 10998
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27I%26T%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, I&T rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/i-and-t.json",
+      "retrieved": "2026-12-16",
+      "sha256": "bb5692e27f6d82922e804234c6414518ff172e63ad8f5ac49e1cd6dcad951c75",
+      "bytes": 36627
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27IA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, IA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/ia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "36d4be913286f5f9f0c1e183c29b8f2f6c8a87c7d8610b67dac6da8b65f503e6",
+      "bytes": 2087
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27PLAN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, PLAN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/plan.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0142d24dbe10384d6bb3eecec6c005b0761a7a587b51dfb29897fffd977e5a10",
+      "bytes": 20995
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27POL%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, POL rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/pol.json",
+      "retrieved": "2026-12-16",
+      "sha256": "6f76b7dabd569e079625d9d2154b7eccef033b9bee732db706923291be6abfbf",
+      "bytes": 221124
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27S%26B%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, S&B rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/s-and-b.json",
+      "retrieved": "2026-12-16",
+      "sha256": "be189f235cfac4e1bccbbdafb99b9a003e988d98344429179d1b455c275ab726",
+      "bytes": 3338
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27STW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, STW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/stw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "24020f9fb423ff734da3646fe74ca14d805ebc0736a828679dcab7b9a7c49d41",
+      "bytes": 34441
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2023+AND+Quarter%3D4+AND+Unit%3D%27SW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2023 fourth quarter, SW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2023/sw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "ed120530b8477e3799ab7e3359968314dd84f671a9be7a57ab2326bc3a833f8a",
+      "bytes": 30884
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4&outFields=Name&returnDistinctValues=true&returnCountOnly=true&returnGeometry=false&f=json",
+      "label": "City of Charlotte Salary Data, how many different names the 2024 fourth-quarter snapshot holds (returnCountOnly: a number, no name)",
+      "path": "data/raw/payroll/charlotte/names-2024.json",
+      "retrieved": "2026-12-16",
+      "sha256": "357b2f31488a57f903303d569bc6f3fc5980802579951ab6d103f839b375f546",
+      "bytes": 14
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27ATTOR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, ATTOR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/attor.json",
+      "retrieved": "2026-12-16",
+      "sha256": "916d6010bdcb8085c56d3b22c1555a1678de0369eece21a3f66fe2e9a56b0f5c",
+      "bytes": 7939
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27AVIA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, AVIA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/avia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0e35e96619722a59f65907ef22583b56a3e6b4b116b091ce6793d83591d6f3f9",
+      "bytes": 127500
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27CATS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, CATS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/cats.json",
+      "retrieved": "2026-12-16",
+      "sha256": "42e18f98c42865c7ce404bd727cba8f12fe5cbc6df731cede7a8652ad843079e",
+      "bytes": 74932
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27CBI%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, CBI rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/cbi.json",
+      "retrieved": "2026-12-16",
+      "sha256": "d3ac865a214d58b0610f84975d2ef37e8d6bd13c201eb92763ee767c0c49d3c0",
+      "bytes": 2227
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27CC%26M%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, CC&M rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/cc-and-m.json",
+      "retrieved": "2026-12-16",
+      "sha256": "3b0296feb19addb6a08f298b25008edabe40c6e839eee1c2a859d35f0adbc668",
+      "bytes": 7162
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27CDOT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, CDOT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/cdot.json",
+      "retrieved": "2026-12-16",
+      "sha256": "d7d64213b8b8f93ca8795793e39d1f87378c7d9c93e5ecec393715c737662b95",
+      "bytes": 51526
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27CLERK%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, CLERK rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/clerk.json",
+      "retrieved": "2026-12-16",
+      "sha256": "161b2281bd71bf21e22fa4731adc50cc6697ca2a72447ec8d38b2f31a724a887",
+      "bytes": 2397
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27CLTWT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, CLTWT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/cltwt.json",
+      "retrieved": "2026-12-16",
+      "sha256": "5247172e2f73bf2f66ecbcb7dc7bb5138c76381ce39ef5d06260856a461d2857",
+      "bytes": 153468
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27CRC%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, CRC rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/crc.json",
+      "retrieved": "2026-12-16",
+      "sha256": "b93ced27444b37d9c8d08c5a14bc0d37781d3e41c0f8d601c1e98fdcd9b4660e",
+      "bytes": 4590
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27CTMGR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, CTMGR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/ctmgr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "3e8a289a5adce1615700f3caaa6266c78a7b311fc0c9bb82d4b585a55261c2b7",
+      "bytes": 2347
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27ED%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, ED rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/ed.json",
+      "retrieved": "2026-12-16",
+      "sha256": "4cef9bf3e137cb31236fa1f7a9f8c1263b46f44a19f0bf7bf70f4890fb07a621",
+      "bytes": 3572
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27FIN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, FIN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/fin.json",
+      "retrieved": "2026-12-16",
+      "sha256": "ca40582621d743230f977dd0d4798d0bbfc9e698d3c47b93d23aaff8e69728b7",
+      "bytes": 15660
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27FIRE%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, FIRE rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/fire.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0d5ecf97e6d5f6fb7a076371b96a4e8f563600358e2d88d2907d5968fe0a88ba",
+      "bytes": 132304
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27GS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, GS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/gs.json",
+      "retrieved": "2026-12-16",
+      "sha256": "05ba8aec08c13605d509013b4ed70494ca4800a52e71b38ed8bb65b348de3daa",
+      "bytes": 68344
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27H%26NS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, H&NS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/h-and-ns.json",
+      "retrieved": "2026-12-16",
+      "sha256": "c9f62583eca2fc330bba0e1239ca9edbf554600b4376affaa681a17278b24b67",
+      "bytes": 31447
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27HR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, HR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/hr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "7493ce0b2e884aa4c1d86a2874e5a0df2713c895262cf8a5426c670b33b9409b",
+      "bytes": 10294
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27I%26T%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, I&T rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/i-and-t.json",
+      "retrieved": "2026-12-16",
+      "sha256": "ed34c032f9b93e32aba605e711f7024c7bb4ac4853b039925332b7b7332f0b27",
+      "bytes": 37590
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27IA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, IA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/ia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "75d5a2a95f66024643671fb8999b5d6334735c789a18883bbfb4efe9daaf1a0e",
+      "bytes": 2258
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27PLAN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, PLAN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/plan.json",
+      "retrieved": "2026-12-16",
+      "sha256": "2ab6e1df5ae7aea7fa675b78dba149508a30a81899e5c6f061629f0b77920b03",
+      "bytes": 22525
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27POL%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, POL rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/pol.json",
+      "retrieved": "2026-12-16",
+      "sha256": "dd85043e660b49bba737bc3924f66fcd6e14a6af81bdf4ecef02289a0d1a310f",
+      "bytes": 216015
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27S%26B%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, S&B rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/s-and-b.json",
+      "retrieved": "2026-12-16",
+      "sha256": "c5724369ebcb4fd9b574c4e3163ab397a6d119320a4342bf9ee853fdf68940b9",
+      "bytes": 3340
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27SI%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, SI rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/si.json",
+      "retrieved": "2026-12-16",
+      "sha256": "3698f60d0b6338118cccf3a4ff9fb9260e2d8502ad1dee04dfc00680d68ea105",
+      "bytes": 2508
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27STW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, STW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/stw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "684cf69569ae4f4e5ba8fc7689b053116b0a85a5bab4ac264a7c20fb3721e4c4",
+      "bytes": 34924
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2024+AND+Quarter%3D4+AND+Unit%3D%27SW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2024 fourth quarter, SW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2024/sw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "96835314c47601c4bc8d7730029d78521adb28d75845aad0c421e3b29bb4a998",
+      "bytes": 29327
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4&outFields=Name&returnDistinctValues=true&returnCountOnly=true&returnGeometry=false&f=json",
+      "label": "City of Charlotte Salary Data, how many different names the 2025 fourth-quarter snapshot holds (returnCountOnly: a number, no name)",
+      "path": "data/raw/payroll/charlotte/names-2025.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0dce588f39048230b8964f83bba731230a163e1803089307c2073d6dee3596fe",
+      "bytes": 14
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27ATTOR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, ATTOR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/attor.json",
+      "retrieved": "2026-12-16",
+      "sha256": "dc66880c897dd7abdec13221fa42fabe5d2dbf783247a52418316963927a76ad",
+      "bytes": 7222
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27AVIA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, AVIA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/avia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "b1a59e9f9d3296549a28a12b4cb087311dc92ec4a1fcba1e3d98b475822d6827",
+      "bytes": 129289
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27CATS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, CATS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/cats.json",
+      "retrieved": "2026-12-16",
+      "sha256": "9d249e39b20a12592eef87ae358ebdd601fe6d27b3b567ad3e4779d396c22120",
+      "bytes": 79851
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27CC%26M%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, CC&M rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/cc-and-m.json",
+      "retrieved": "2026-12-16",
+      "sha256": "242edbefbe4da086f36e87d049c34702e94c160c9f209c38864e2528f6e7c017",
+      "bytes": 5600
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27CDOT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, CDOT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/cdot.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0672c2f8f41ebb221d33ff67eb20c32381602d9175134092f885f8704a015407",
+      "bytes": 50976
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27CLERK%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, CLERK rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/clerk.json",
+      "retrieved": "2026-12-16",
+      "sha256": "7a08e75f85a79a2b62ef861c4c8655f6391f353e4c4927ff32a3eef524feb286",
+      "bytes": 2413
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27CLTWT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, CLTWT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/cltwt.json",
+      "retrieved": "2026-12-16",
+      "sha256": "d0e598c79528d1c9fdaa846d05f3d2d3ff6427f0c9a78e4710a4524b6d069eb9",
+      "bytes": 144578
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27CONPR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, CONPR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/conpr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "3847cdd589acb0d7aaed26de6563f7f8e97bc8b214d4cc46a7dbada3d19d543a",
+      "bytes": 11508
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27CRC%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, CRC rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/crc.json",
+      "retrieved": "2026-12-16",
+      "sha256": "c10b69a545ae06c078c03284d7106efb77e83520beabb03d64eecbfb4e2c3fa0",
+      "bytes": 3916
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27CTMGR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, CTMGR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/ctmgr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "e0db958da3b47e71297cc7a2f85ba842766e22458a7741bc446b4348a8075e3d",
+      "bytes": 3127
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27ED%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, ED rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/ed.json",
+      "retrieved": "2026-12-16",
+      "sha256": "6ef6d0c114c1344f06f6e8b29815d4069fc710ec7a5f7b1fbf84d2cb6909f4e1",
+      "bytes": 3963
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27FIRE%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, FIRE rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/fire.json",
+      "retrieved": "2026-12-16",
+      "sha256": "90c18c84f5efad9e3c26d59bc8cf5a73a6b7a2fa04d195c764ef61d604b61940",
+      "bytes": 38253
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27GS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, GS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/gs.json",
+      "retrieved": "2026-12-16",
+      "sha256": "bce2d2c1910977dc6f5844dacf4af3f07908352df677e519b3bb03b27581be69",
+      "bytes": 72800
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27H%26NS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, H&NS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/h-and-ns.json",
+      "retrieved": "2026-12-16",
+      "sha256": "a0a41af7d2fc856c801e70a2a3dee70ceb2f0f7f50d81aad35c726174f259eb8",
+      "bytes": 30611
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27HR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, HR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/hr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "b762fa1c7690a53c6e564a1e17ae5f9e5e3a3d5069c10934f5680fb9f3db319b",
+      "bytes": 12049
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27I%26T%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, I&T rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/i-and-t.json",
+      "retrieved": "2026-12-16",
+      "sha256": "85d0479b5e7714f84a99ba3394d904d9c3985cf3da609c4c8e67de1bb80307b5",
+      "bytes": 37626
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27IA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, IA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/ia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "6e88a88856d3b2122dd1f1e88ea7c7b10da41953e7d9ba5582348266feb0be47",
+      "bytes": 2260
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27PLAN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, PLAN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/plan.json",
+      "retrieved": "2026-12-16",
+      "sha256": "bb70b04120fbb2ea81a2d92e72f0ec64f81f7fcc99c71b858eabcb256af68aa0",
+      "bytes": 24126
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27POL%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, POL rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/pol.json",
+      "retrieved": "2026-12-16",
+      "sha256": "ed023cfeb4bb1edec1914400e0a8bcba4853775aaf1ca28afac618bb44d20b87",
+      "bytes": 114384
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27S%26B%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, S&B rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/s-and-b.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0144d520b1f9d0fa8615857c29e2ef81f8f7029f7b98bce8df7431251549c95b",
+      "bytes": 3020
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27SI%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, SI rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/si.json",
+      "retrieved": "2026-12-16",
+      "sha256": "3e56f0cfc2b3154d988661c9a8c591de981b4a6e927a1b1d44e9995bd4ced6f1",
+      "bytes": 5127
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27STW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, STW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/stw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "f662e3a07515fa43578302f22d5d5e05c1d99bf5ad93e83a30614d44abf10b0a",
+      "bytes": 36942
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2025+AND+Quarter%3D4+AND+Unit%3D%27SW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2025 fourth quarter, SW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2025/sw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "03690efcb7d4b50f9a10b37bac66b1fb71284119b198255deb78d96b06e6e9a3",
+      "bytes": 26534
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4&outFields=Name&returnDistinctValues=true&returnCountOnly=true&returnGeometry=false&f=json",
+      "label": "City of Charlotte Salary Data, how many different names the 2026 fourth-quarter snapshot holds (returnCountOnly: a number, no name)",
+      "path": "data/raw/payroll/charlotte/names-2026.json",
+      "retrieved": "2026-12-16",
+      "sha256": "7978cca4ec6d9e535f0585b2307d6e6da47b2f3f8f9f4b2646868ef7e05c142b",
+      "bytes": 14
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27ATTOR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, ATTOR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/attor.json",
+      "retrieved": "2026-12-16",
+      "sha256": "8ceeb7c28fbad462c5a7d85d9cf88ff683394dfc11177613dcb6487bb038c55a",
+      "bytes": 7394
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27AVIA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, AVIA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/avia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "cc980e0391346e9304b91ad05fceda1dd796625c5d476471c80f51569a657e0c",
+      "bytes": 135538
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27CATS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, CATS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/cats.json",
+      "retrieved": "2026-12-16",
+      "sha256": "75321f72d834cbb26ca6e4f0a39583a56c76e27f049d093bafacf5985040c150",
+      "bytes": 90044
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27CC%26M%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, CC&M rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/cc-and-m.json",
+      "retrieved": "2026-12-16",
+      "sha256": "6a3d131ce6ae1ee0f16daadcab876d6babab926044722461c48afe385a4c3c65",
+      "bytes": 5986
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27CDOT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, CDOT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/cdot.json",
+      "retrieved": "2026-12-16",
+      "sha256": "deb521950e21781dd6de749cf8d802f964679d184f0d03a76b6af843efa070a4",
+      "bytes": 71510
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27CLERK%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, CLERK rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/clerk.json",
+      "retrieved": "2026-12-16",
+      "sha256": "fa66ce05308ad94aa63293dba445010194e38f48441bbb54114e53dcdf4e7c8b",
+      "bytes": 2414
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27CLTWT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, CLTWT rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/cltwt.json",
+      "retrieved": "2026-12-16",
+      "sha256": "51551c06b428b968c0cd660c7d3cc0f648d80580faa6c7a5f781e3dacf0139db",
+      "bytes": 152825
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27CONPR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, CONPR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/conpr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "8bd6b1f76f812e131c7e6392b1cb80435425e954ca07c10871d59d62b56d5eb4",
+      "bytes": 9959
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27CRC%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, CRC rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/crc.json",
+      "retrieved": "2026-12-16",
+      "sha256": "ee6df09ca7575e986b7fdcb0453c585a4e1f7bbfc18dfd4dc6ac498bdc755d47",
+      "bytes": 3926
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27CTMGR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, CTMGR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/ctmgr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "7681e4aec13108a8c2656afd293235ccec16dbc77db2dd01aca78b032a531018",
+      "bytes": 2584
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27ED%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, ED rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/ed.json",
+      "retrieved": "2026-12-16",
+      "sha256": "4ab99fc9573646b9454b100a2ec8957a2780065754c532cd70bd2fa52755391a",
+      "bytes": 3962
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27FIN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, FIN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/fin.json",
+      "retrieved": "2026-12-16",
+      "sha256": "561b4b6b9a377b5e639ef74bb6260b23c9875968ed02dffe8cc90d8ac74707e6",
+      "bytes": 17033
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27FIRE%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, FIRE rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/fire.json",
+      "retrieved": "2026-12-16",
+      "sha256": "fac6d4510660819360010c8881414fa054dfa09a08f2a63078f9e30ab001baa1",
+      "bytes": 39315
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27GS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, GS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/gs.json",
+      "retrieved": "2026-12-16",
+      "sha256": "b95bfc44322b1de0649466552a32a53780d1cc4a832f93be83fee89c0606cbc2",
+      "bytes": 56376
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27H%26NS%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, H&NS rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/h-and-ns.json",
+      "retrieved": "2026-12-16",
+      "sha256": "f7d00122e7f3fe4d89bfc56d767789c72b358cda6ec7c937b78497f547f1ee4f",
+      "bytes": 31164
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27HR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, HR rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/hr.json",
+      "retrieved": "2026-12-16",
+      "sha256": "1729cebf84271a7e85f7887e7cc7ce95a208328343e4571d47ab25f6d88b915a",
+      "bytes": 11847
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27I%26T%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, I&T rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/i-and-t.json",
+      "retrieved": "2026-12-16",
+      "sha256": "e9c92d904d19c334d2df898ec0bb67f707c08b57789aa6bd6ea25de8124f4756",
+      "bytes": 36784
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27IA%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, IA rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/ia.json",
+      "retrieved": "2026-12-16",
+      "sha256": "650a73871752e149dd0c36b39551db4056aa2d15689d9859d582ad6ef907a10b",
+      "bytes": 2261
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27M%26CC%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, M&CC rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/m-and-cc.json",
+      "retrieved": "2026-12-16",
+      "sha256": "bf1468f6a4824e07ffba69df8232cabb35e53e36e38951da2af08dc23f1de915",
+      "bytes": 3119
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27PLAN%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, PLAN rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/plan.json",
+      "retrieved": "2026-12-16",
+      "sha256": "2114e08dda50a0b363c04b66371ac89b9a47d7a0784006124347ee0710718375",
+      "bytes": 24142
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27POL%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, POL rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/pol.json",
+      "retrieved": "2026-12-16",
+      "sha256": "30019fd78cb8bd7dbf80689f09d3b90395df13ceb244e47bcf20009e9c39a4b6",
+      "bytes": 113710
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27S%26B%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, S&B rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/s-and-b.json",
+      "retrieved": "2026-12-16",
+      "sha256": "437f9a495980f0d19dbbe70f5aeac9ee0c530c36efbacadedc62844df2934151",
+      "bytes": 3212
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27SI%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, SI rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/si.json",
+      "retrieved": "2026-12-16",
+      "sha256": "e508ec27ce6970a70f7e5b07d86d0582b9eadc1e72ceace3667ea4c052107239",
+      "bytes": 5303
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27STW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, STW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/stw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "cae82c0a25d2b27bf78cf6444365c56ae95601375a83b5b6e5f161ffaa9191b3",
+      "bytes": 40612
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27SW%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
+      "label": "City of Charlotte Salary Data, 2026 fourth quarter, SW rows counted by every column but the name (outStatistics)",
+      "path": "data/raw/payroll/charlotte/groups/2026/sw.json",
+      "retrieved": "2026-12-16",
+      "sha256": "33813e2635713c05336d1dbd6ff41bc0c5ea0f0c8a385f08ec7994f55e605480",
+      "bytes": 28066
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3E%3D2024+AND+Full_or_Part_Time%3D%27F%27+AND+Regular_or_Temp%3D%27R%27+AND+Annual_Rt%3E0+AND+Annual_Rt%3C47840&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Year%2CQuarter&f=json",
+      "label": "City of Charlotte Salary Data, full-time regular rows with an annual rate under $47,840, by year and quarter from 2024 (outStatistics)",
+      "path": "data/raw/payroll/charlotte/under-47840.json",
+      "retrieved": "2026-12-16",
+      "sha256": "6f0f5eab5eb698bdd64bbe668f6107d8e3bad2334024926c43f5c3722dbe2990",
+      "bytes": 434
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3E%3D2024+AND+Full_or_Part_Time%3D%27F%27+AND+Regular_or_Temp%3D%27R%27+AND+Annual_Rt%3E0+AND+Annual_Rt%3C49920&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Year%2CQuarter&f=json",
+      "label": "City of Charlotte Salary Data, full-time regular rows with an annual rate under $49,920, by year and quarter from 2024 (outStatistics)",
+      "path": "data/raw/payroll/charlotte/under-49920.json",
+      "retrieved": "2026-12-16",
+      "sha256": "0357a8a790f66ed1bb6232d961e6cf1baea51b50d9b140656af3e73f36fba426",
+      "bytes": 870
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3E%3D2024+AND+Full_or_Part_Time%3D%27F%27+AND+Regular_or_Temp%3D%27R%27+AND+Annual_Rt%3E0+AND+Annual_Rt%3C52000&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Year%2CQuarter&f=json",
+      "label": "City of Charlotte Salary Data, full-time regular rows with an annual rate under $52,000, by year and quarter from 2024 (outStatistics)",
+      "path": "data/raw/payroll/charlotte/under-52000.json",
+      "retrieved": "2026-12-16",
+      "sha256": "a9ca9addbe00a241900ac5bb0b5eb5db3fb33860aed6056ba68f74a5ed49c449",
+      "bytes": 875
+    },
+    {
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/info/itemInfo?f=json",
+      "label": "City of Charlotte Salary Data, the map service's item information (its credit)",
+      "path": "data/raw/payroll/charlotte/service-info.json",
+      "retrieved": "2026-12-16",
+      "sha256": "38ffe7892ac3655cb1234b1d7c431596bb66204d2cb30adf28c3ffa6d2896bc9",
+      "bytes": 842
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/2eaeb9bbc40c4bc6816170ba08e71021?f=json",
+      "label": "City of Charlotte Employee Salaries, ArcGIS item metadata (description, license)",
+      "path": "data/raw/payroll/charlotte/item.json",
+      "retrieved": "2026-12-16",
+      "sha256": "776dfb221a7ea84d038bf86eb6e85ef3595ff098aee1df51cf037639e17d4eea",
+      "bytes": 1589
+    }
+  ]
+}
