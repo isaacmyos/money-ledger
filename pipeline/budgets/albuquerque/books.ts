@@ -151,19 +151,6 @@ export function pageLabelOf(ctx: PlaceContext, doc: string, page: number): strin
   return folio ? `printed page ${folio}` : `PDF page ${page} (no printed page number)`;
 }
 
-/** The text between the table's title and its first row, whitespace collapsed. */
-export function headerText(pageText: string, title: RegExp, start: RegExp): string {
-  const lines = pageText.split("\n");
-  const from = lines.findIndex((l) => title.test(l));
-  const to = lines.findIndex((l, i) => i > from && start.test(l));
-  if (from < 0 || to < 0) throw new Error(`table title ${title} or header ${start} not found`);
-  return lines
-    .slice(from, to + 1)
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function amountOf(cell: string | null, scale: number): number | null {
   if (cell === null) return null;
   const value = figureValue(cell);

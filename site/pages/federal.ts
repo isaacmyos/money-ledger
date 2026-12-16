@@ -729,8 +729,3 @@ export function renderFederalPages(data: SiteData): { path: string; html: string
     }),
   }));
 }
-
-/** The federal Overview alone (kept for callers that render one page). */
-export function renderFederal(data: SiteData): string {
-  return renderFederalPages(data)[0]?.html ?? "";
-}

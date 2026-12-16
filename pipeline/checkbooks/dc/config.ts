@@ -165,6 +165,3 @@ export const DC_PRIVACY: PrivacyConfig = {
 
 /** Readable names for the District's agency labels, where the shared rules would read them wrongly. */
 export const DC_AGENCY_NAMES: Readonly<Record<string, string>> = {};
-
-/** Acronyms kept in capitals in agency names. */
-export const DC_ACRONYMS: ReadonlySet<string> = new Set(["DC"]);

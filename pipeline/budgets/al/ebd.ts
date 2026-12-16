@@ -70,16 +70,6 @@ export function ebdLayout(
   return { lines, start, edges };
 }
 
-/** The header words above the table whose centers lie between x `left` and `right`, joined. */
-export function headerWords(lines: WordLine[], start: number, left: number, right: number): string {
-  return lines
-    .slice(0, start + 1)
-    .flatMap((l) => l.words)
-    .filter((w) => (w.x0 + w.x1) / 2 > left && (w.x0 + w.x1) / 2 <= right)
-    .map((w) => w.text)
-    .join(" ");
-}
-
 /** Read a table over its pages, up to its end row. */
 export function readEbdTable(
   pageWords: (page: number) => Word[],

@@ -5,7 +5,6 @@
 // governmental-funds totals is cached the same way. Everything is cached under
 // data/raw/checkbooks/4819000/ and streamed back, so --offline reproduces a run. Every request is
 // spaced by more than the portal's robots.txt crawl delay (one second).
-import { join } from "node:path";
 import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
@@ -186,6 +185,3 @@ export function politeFetch(delayMs: number, inner: typeof fetch = fetch): typeo
     return inner(input, init);
   };
 }
-
-/** Joins a cached path to the repository root. */
-export const absolute = (options: CacheOptions, rel: string) => join(options.repoRoot, rel);
