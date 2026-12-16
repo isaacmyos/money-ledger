@@ -155,7 +155,7 @@ export const NY_GAPS = [
 
 /** Plain definitions; `updated` is the listing's last update in words. */
 export const nyDefinitions = (updated: string) => ({
-  headcount: `Employees are the filled positions in the Department of Civil Service's Title and Salary Listing as last updated on ${updated}, summed over every title: "Number of positions filled when report was run". Full-time, part-time and seasonal positions all count. The listing counts positions, not people, so someone holding two positions would count twice. A title used by more than one agency is counted once, under "Multiple Agencies", since the listing doesn't split it by agency.`,
+  headcount: `Filled positions are those in the Department of Civil Service's Title and Salary Listing as last updated on ${updated}, summed over every title: "Number of positions filled when report was run". Full-time, part-time and seasonal positions all count. The listing counts positions, not people, so someone holding two positions would count twice. A title used by more than one agency is counted once, under "Multiple Agencies", since the listing doesn't split it by agency.`,
   salary:
     "The listing gives each title a two-character salary grade, not a salary: no pay rate is published for any position, so no salary figure is shown.",
   wages:

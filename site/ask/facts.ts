@@ -152,6 +152,8 @@ export interface AskPayroll {
     payThrough?: string;
     /** false: the file has no job level (no job titles at all). */
     jobs?: boolean;
+    /** What the headcount counts, when not employees: "filled positions". */
+    unit?: string;
     /**
      * How the count is dated: one stated day, a day the publisher doesn't give (never quote the
      * internal date), or the publisher's current roster ("stated" its own update, "read" the day
@@ -593,6 +595,7 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
       headcountDuringYear: p.fields.headcount.kind === "year",
       rates: p.fields.payRates || p.fields.ratesWithoutSchedule === true,
       jobs: p.fields.jobs !== false,
+      ...(p.labels.headcount === undefined ? {} : { unit: p.labels.headcount.many }),
       ...(p.fields.payToDate === true
         ? { payThrough: plain(date(p.years.at(-1)!.headcountDate)) }
         : {}),
@@ -607,6 +610,7 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
                 biweekly: "every two weeks",
                 monthly: "each month",
                 quarterly: "each quarter",
+                semiannual: "twice a year",
                 annual: "each year",
                 irregular: "from time to time",
               }[p.fields.headcount.cadence],

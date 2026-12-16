@@ -799,6 +799,8 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
   const limit = clampInt(input["limit"], 1, 25, 10);
   const pub = p.published ?? { wages: true, payTypes: true, headcountDuringYear: false };
   const day = pub.day ?? { kind: "stated" };
+  // What the count counts: employees, or a listing's filled positions.
+  const unit = pub.unit ?? "employees";
   // A roster's pay to date is never a whole year's pay.
   const paid =
     pub.payThrough === undefined
@@ -807,12 +809,12 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
   const who = pub.headcountDuringYear
     ? `${countText(y.headcount)} people held a position during the year`
     : day.kind === "roster"
-      ? `${countText(y.headcount)} employees on the roster ${day.asOf !== undefined ? `as of ${day.asOf} (published ${y.headcountDate})` : `${day.updated === "read" ? "as read on" : "last updated"} ${y.headcountDate}`}, which the publisher replaces ${day.cadence}`
+      ? `${countText(y.headcount)} ${unit} on the roster ${day.asOf !== undefined ? `as of ${day.asOf} (published ${y.headcountDate})` : `${day.updated === "read" ? "as read on" : "last updated"} ${y.headcountDate}`}, which the publisher replaces ${day.cadence}`
       : day.kind === "unstated"
         ? day.snapshot !== undefined
-          ? `${countText(y.headcount)} employees in ${day.snapshot}`
-          : `${countText(y.headcount)} employees in the year's count (the publisher doesn't say which day it is taken)`
-        : `${countText(y.headcount)} employees on ${y.headcountDate}`;
+          ? `${countText(y.headcount)} ${unit} in ${day.snapshot}`
+          : `${countText(y.headcount)} ${unit} in the year's count (the publisher doesn't say which day it is taken)`
+        : `${countText(y.headcount)} ${unit} on ${y.headcountDate}`;
   const summary = [
     !pub.wages
       ? `${place.name}'s payroll, ${y.label}: ${who}. ${pub.rates === false ? "The file publishes no pay figures." : "The file publishes salaries or pay rates, not wages paid."}`
@@ -837,6 +839,7 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
     year_label: y.label,
     headcount_date: y.headcountDate,
     employees: y.headcount,
+    ...(pub.unit === undefined ? {} : { employees_counts: `${pub.unit}, not people` }),
     full_time_equivalent: y.fte,
     people_paid_during_year: y.peoplePaid,
     wages: { total: y.wages, regular: y.regular, overtime: y.overtime, other: y.other },
@@ -886,7 +889,7 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
       );
     for (const a of found.slice(0, 2)) {
       summary.push(
-        `${a.name}, ${latest.label}: ${countText(a.employees)} employees, ${dollars(a.wages)} in ${pub.payThrough === undefined ? "wages" : "pay so far"}, ${dollars(a.overtime)} in overtime; median full-time salary ${salaryText(a.medianSalary)}.`,
+        `${a.name}, ${latest.label}: ${countText(a.employees)} ${unit}, ${dollars(a.wages)} in ${pub.payThrough === undefined ? "wages" : "pay so far"}, ${dollars(a.overtime)} in overtime; median full-time salary ${salaryText(a.medianSalary)}.`,
       );
       sources.push({ label: a.name, href: a.href });
     }
@@ -900,7 +903,7 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
       );
     for (const j of found.slice(0, 3)) {
       summary.push(
-        `${j.name}, ${latest.label}: ${countText(j.employees)} employees; median full-time salary ${salaryText(j.medianSalary)}; ${dollars(j.overtime)} in overtime, about ${salaryText(Math.round(j.overtime / j.employees))} for each person.`,
+        `${j.name}, ${latest.label}: ${countText(j.employees)} ${unit}; median full-time salary ${salaryText(j.medianSalary)}; ${dollars(j.overtime)} in overtime, about ${salaryText(Math.round(j.overtime / j.employees))} for each person.`,
       );
       sources.push({ label: j.name, href: j.href });
     }
@@ -925,7 +928,7 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
     const first = ranked[0];
     if (first !== undefined)
       summary.push(
-        `${list.startsWith("agencies") ? "Agency" : "Job title"} with the most ${list.endsWith("overtime") ? "overtime" : list.endsWith("salary") ? "pay (median full-time salary, 5 or more people)" : "employees"} in ${latest.label}: ${first.name} (${list.endsWith("overtime") ? dollars(first.overtime) : list.endsWith("salary") ? salaryText(first.medianSalary) : `${countText(first.employees)} employees`}).`,
+        `${list.startsWith("agencies") ? "Agency" : "Job title"} with the most ${list.endsWith("overtime") ? "overtime" : list.endsWith("salary") ? "pay (median full-time salary, 5 or more people)" : unit} in ${latest.label}: ${first.name} (${list.endsWith("overtime") ? dollars(first.overtime) : list.endsWith("salary") ? salaryText(first.medianSalary) : `${countText(first.employees)} ${unit}`}).`,
       );
   }
   out["census_comparison"] =

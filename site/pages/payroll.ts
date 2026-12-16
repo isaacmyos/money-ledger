@@ -129,6 +129,21 @@ const unstated = (p: PayrollFile) =>
   p.fields.headcount.kind === "date" && p.fields.headcount.stated === false;
 /** The District of Columbia: one government, neither a state nor a city ("the District"). */
 const district = (p: PayrollFile) => p.kind === "state" && /^District\b/.test(p.name);
+/** What the headcount counts: ["employee", "employees"], or New York's filled positions. */
+const unitOf = (p: PayrollFile): [string, string] =>
+  p.labels.headcount === undefined
+    ? ["employee", "employees"]
+    : [p.labels.headcount.one, p.labels.headcount.many];
+/** "Employees", "Filled positions". */
+const Units = (p: PayrollFile) => capitalFirst(unitOf(p)[1]);
+/** A table's count column: "People", or the file's own unit. */
+const headWord = (p: PayrollFile) => (p.labels.headcount === undefined ? "People" : Units(p));
+/** The publisher's own groupings among the agencies (New York's "Multiple Agencies"). */
+const groupingOf = (p: PayrollFile, id: string) =>
+  (p.groupings ?? []).find((g) => g.agency === id) ?? null;
+/** The agencies that are agencies, without the publisher's groupings. */
+const realAgencies = (p: PayrollFile) =>
+  p.latest.agencies.filter((a) => groupingOf(p, a.id) === null);
 /** The publisher's dated list a yearly count is read from (Charlotte's fourth-quarter snapshot). */
 const snap = (p: PayrollFile) =>
   p.fields.headcount.kind === "date" ? (p.fields.headcount.snapshot ?? null) : null;
@@ -168,6 +183,7 @@ const CADENCE = {
   biweekly: "every two weeks",
   monthly: "each month",
   quarterly: "each quarter",
+  semiannual: "twice a year",
   annual: "each year",
   irregular: "from time to time",
 } as const;
@@ -208,26 +224,25 @@ const asOf = (p: PayrollFile, y: PayrollYear) =>
 /** One year, or one roster: no trend, no change from a year before, no range across years. */
 const oneYear = (p: PayrollFile) => p.years.length === 1;
 /** "Employees", or "People" for a file of everyone who held a position during the year. */
-const peopleWord = (p: PayrollFile) =>
-  p.fields.headcount.kind === "year" ? "People" : "Employees";
+const peopleWord = (p: PayrollFile) => (p.fields.headcount.kind === "year" ? "People" : Units(p));
 
 /** The headcount's label: "Employees on June 30, 2026", "People who held a position in fiscal 2026". */
 const headLabel = (p: PayrollFile, y: PayrollYear) =>
   p.fields.headcount.kind === "year"
     ? `People who held a position in ${yr(p, y.year)}`
     : roster(p) !== null
-      ? `Employees on ${rosterWords(p, y)}`
+      ? `${Units(p)} on ${rosterWords(p, y)}`
       : unstated(p)
         ? snap(p) !== null
-          ? `Employees in ${snapWords(p, y)}`
-          : `Employees in the ${yr(p, y.year)} count`
-        : `Employees on ${date(y.headcountDate)}`;
+          ? `${Units(p)} in ${snapWords(p, y)}`
+          : `${Units(p)} in the ${yr(p, y.year)} count`
+        : `${Units(p)} on ${date(y.headcountDate)}`;
 /** Each year's headcount in words. */
 const eachYearPeople = (p: PayrollFile) =>
   p.fields.headcount.kind === "year"
     ? `Everyone who held a position at any time in each ${yearNoun(p)}`
     : roster(p) !== null
-      ? `Employees on each ${yearNoun(p)}'s roster as read`
+      ? `${Units(p)} on each ${yearNoun(p)}'s roster as read`
       : unstated(p)
         ? snap(p) !== null
           ? `Employees in ${govWho(p)}'s ${snap(p)!.name} each ${yearNoun(p)}`
@@ -239,7 +254,7 @@ const trendTitle = (p: PayrollFile) =>
   p.fields.headcount.kind === "year"
     ? `People who held a position during the ${yearNoun(p)}`
     : roster(p) !== null
-      ? "Employees on the roster as read"
+      ? `${Units(p)} on the roster as read`
       : unstated(p)
         ? snap(p) !== null
           ? `Employees in the ${snap(p)!.name} each ${yearNoun(p)}`
@@ -326,10 +341,10 @@ function sourceChips(c: Context, p: PayrollFile, y: PayrollYear): string {
     sourceChip(
       c.data,
       y.receipts.headcount.sourceId,
-      `Employees, ${yr(p, y.year)}`,
+      `${Units(p)}, ${yr(p, y.year)}`,
       [],
       y.receipts.headcount.query,
-      "employees",
+      unitOf(p)[1],
     ),
     // A file with no wages paid has no wage receipt to show.
     !hasWages(p)
@@ -393,7 +408,7 @@ function groupCharts(
         g.tenureHist.map((n, i) => ({
           label: `${TENURE_BIN_LABELS[i]} ${i === 0 ? "year" : "years"}`,
           amount: n,
-          text: nOf(n, "employee", "employees"),
+          text: nOf(n, ...unitOf(p)),
         })),
         g.averageTenure === null
           ? "No hire dates."
@@ -458,7 +473,7 @@ function missingLine(p: PayrollFile, defsHref: string): string {
   const y = p.years.at(-1)!;
   const day =
     r !== null
-      ? ` ${capitalFirst(govWho(p))} replaces its roster ${CADENCE[r.cadence]}; these are the employees on ${r.asOf !== undefined ? `the roster as of ${monthWords(r.asOf)}, ${r.updated === "read" ? "read on" : "published"} ${date(y.headcountDate)}` : r.updated === "read" ? `it as read on ${date(y.headcountDate)}` : `the roster last updated ${date(y.headcountDate)}`}.`
+      ? ` ${capitalFirst(govWho(p))} replaces its roster ${CADENCE[r.cadence]}; these are the ${unitOf(p)[1]} on ${r.asOf !== undefined ? `the roster as of ${monthWords(r.asOf)}, ${r.updated === "read" ? "read on" : "published"} ${date(y.headcountDate)}` : r.updated === "read" ? `it as read on ${date(y.headcountDate)}` : `the roster last updated ${date(y.headcountDate)}`}.`
       : unstated(p)
         ? snap(p) !== null
           ? ` ${capitalFirst(govWho(p))} lists its employees ${SNAP_CADENCE[snap(p)!.cadence]} and doesn't publish the day of each list; the site reads the ${snap(p)!.name} of each ${yearNoun(p)}.`
@@ -595,7 +610,7 @@ function foldedLine(
   noun: readonly [string, string],
 ): string {
   if (f === null) return "";
-  return `<p class="cap">Plus ${esc(nOf(f.groups, noun[0], noun[1]))} with fewer than ${f.under} people each (${esc(nOf(f.n, "employee", "employees"))}${hasWages(p) ? `, ${esc(money(f.wages))} in ${toDate(p) ? "pay so far" : "wages"}` : ""}), counted together and not listed by name.</p>`;
+  return `<p class="cap">Plus ${esc(nOf(f.groups, noun[0], noun[1]))} with fewer than ${f.under} ${p.labels.headcount === undefined ? "people" : unitOf(p)[1]} each (${esc(nOf(f.n, ...unitOf(p)))}${hasWages(p) ? `, ${esc(money(f.wages))} in ${toDate(p) ? "pay so far" : "wages"}` : ""}), counted together and not listed by name.</p>`;
 }
 
 /** Whole dollars, as a cell: "$85,796", or a dash. */
@@ -671,7 +686,7 @@ function leafTable(
 ): string {
   return plainTable({
     caption: `${Jobs(p)}, ${where}`,
-    heads: [capital(jobOne(p)), "People", ...payHeads(p), ...wageHeads(p)],
+    heads: [capital(jobOne(p)), headWord(p), ...payHeads(p), ...wageHeads(p)],
     rows: leaves.map((l) => [
       pagePlan(p).jobs.has(l.id)
         ? `<a href="${esc(jobHref(c, l))}">${esc(l.name)}</a>`
@@ -710,9 +725,9 @@ function keyFigures(c: Context, p: PayrollFile): string {
     return kpis(`${stampWord(p)}, ${roster(p) === null ? y.label : rosterWords(p, y)}`, [
       headTile,
       {
-        display: show(v(L.agencies.length + (L.otherAgencies?.groups ?? 0)), "count"),
+        display: show(v(realAgencies(p).length + (L.otherAgencies?.groups ?? 0)), "count"),
         label: "Agencies, boards and offices",
-        exactLabel: `Agencies, boards and offices with employees, ${yr(p, L.year)}`,
+        exactLabel: `Agencies, boards and offices with ${unitOf(p)[1]}, ${yr(p, L.year)}`,
       },
       ...(hasJobs(p)
         ? [
@@ -954,20 +969,29 @@ function agencyCard(c: Context, p: PayrollFile): string {
   const L = p.latest;
   const rows = plainTable({
     caption: "Agencies",
-    heads: ["Agency", "People", ...payHeads(p), ...wageHeads(p), ...(hasJobs(p) ? [Jobs(p)] : [])],
-    rows: L.agencies.map((a) => [
-      `<a href="${esc(agencyHref(c, a))}">${esc(a.name)}</a>`,
-      esc(count(a.n)),
-      ...payCells(p, a),
-      ...wageCells(p, a),
-      ...(hasJobs(p) ? [esc(count(titlesOf(a.jobs, a.otherJobs)))] : []),
-    ]),
+    heads: [
+      "Agency",
+      headWord(p),
+      ...payHeads(p),
+      ...wageHeads(p),
+      ...(hasJobs(p) ? [Jobs(p)] : []),
+    ],
+    // The publisher's groupings follow the agencies, marked, never ranked among them.
+    rows: [...realAgencies(p), ...L.agencies.filter((a) => groupingOf(p, a.id) !== null)].map(
+      (a) => [
+        `<a href="${esc(agencyHref(c, a))}">${esc(a.name)}</a>${groupingOf(p, a.id) === null ? "" : ` <span class="cap">(${esc(govWho(p))}'s grouping, not an agency)</span>`}`,
+        esc(count(a.n)),
+        ...payCells(p, a),
+        ...wageCells(p, a),
+        ...(hasJobs(p) ? [esc(count(titlesOf(a.jobs, a.otherJobs)))] : []),
+      ],
+    ),
     fold: 15,
     noun: "agencies",
   });
   return card({
     id: "pr-agencies",
-    title: nOf(L.agencies.length, "agency", "agencies"),
+    title: nOf(realAgencies(p).length, "agency", "agencies"),
     cap: `Open an agency for its ${[
       p.latest.agencies.some((a) => a.divisions !== null) ? divsWord(p) : null,
       jobsWord(p),
@@ -980,7 +1004,14 @@ function agencyCard(c: Context, p: PayrollFile): string {
         /, ([^,]+)$/,
         " and $1",
       )}.${!hasWages(p) ? "" : p.fields.headcount.kind === "year" ? " Wages are the year's, paid to the people who held a position during it." : toDate(p) ? ` Pay is ${paidWhen(p, p.years.at(-1)!)}, for the people on the roster.` : roster(p) !== null ? " Wages are as the file gives them for the people on the roster." : countDays(p) ? " Wages are the year's, paid to the people on the payroll on its count day." : " Wages are the year's, paid to the people on the payroll on its last day."}`,
-    body: `${rows}${foldedLine(p, L.otherAgencies, ["agency, board or office", "agencies, boards and offices"])}`,
+    body: `${rows}${foldedLine(p, L.otherAgencies, ["agency, board or office", "agencies, boards and offices"])}${(
+      p.groupings ?? []
+    )
+      .map(
+        (g) =>
+          `<p class="cap">${esc(L.agencies.find((a) => a.id === g.agency)?.name ?? "")}: ${esc(g.note)}</p>`,
+      )
+      .join("")}`,
   });
 }
 
@@ -999,7 +1030,7 @@ function overtimeCards(c: Context, p: PayrollFile): string {
     body: barRows(
       byOt.slice(0, 8).map((a): BarRow => ({
         name: esc(a.name),
-        small: `${esc(percent(a.wages > 0 ? a.overtime / a.wages : 0))} of its wages · ${esc(nOf(a.n, "employee", "employees"))}`,
+        small: `${esc(percent(a.wages > 0 ? a.overtime / a.wages : 0))} of its wages · ${esc(nOf(a.n, ...unitOf(p)))}`,
         display: show(v(a.overtime)),
         exactLabel: `Overtime, ${a.name}, ${yr(p, y.year)}`,
         receipt: wageRows(c, y),
@@ -1021,7 +1052,7 @@ function overtimeCards(c: Context, p: PayrollFile): string {
     body: barRows(
       jobs.map((j): BarRow => ({
         name: esc(j.name),
-        small: `${esc(eachWords(j.overtime, j.n))} each · ${esc(nOf(j.n, "employee", "employees"))}`,
+        small: `${esc(eachWords(j.overtime, j.n))} each · ${esc(nOf(j.n, ...unitOf(p)))}`,
         display: show(v(j.overtime)),
         exactLabel: `Overtime, ${j.name}, ${yr(p, y.year)}`,
         receipt: wageRows(c, y),
@@ -1060,12 +1091,16 @@ function topJobsCard(c: Context, p: PayrollFile): string {
         name: esc(j.name),
         small: [
           payless(p) ? null : salaryWords(p, j.salary),
-          j.agencies[0] === undefined ? null : `most at ${esc(j.agencies[0].name)}`,
+          j.agencies[0] === undefined
+            ? null
+            : groupingOf(p, j.agencies[0].id) !== null
+              ? `listed under ${esc(j.agencies[0].name)}`
+              : `most at ${esc(j.agencies[0].name)}`,
         ]
           .filter((x) => x !== null)
           .join(" · "),
         display: show(v(j.n), "count"),
-        exactLabel: `Employees, ${j.name}`,
+        exactLabel: `${Units(p)}, ${j.name}`,
         bar: j.n / max,
         href: jobLink(c, p, j),
       })),
@@ -1079,7 +1114,7 @@ function topJobsCard(c: Context, p: PayrollFile): string {
     body: barRows(
       paid.map((j): BarRow => ({
         name: esc(j.name),
-        small: `${esc(nOf(j.n, "employee", "employees"))}`,
+        small: `${esc(nOf(j.n, ...unitOf(p)))}`,
         display: dollars(j.salary?.median ?? 0),
         exactLabel: `Median full-time salary, ${j.name}`,
         bar: (j.salary?.median ?? 0) / maxP,
@@ -1151,9 +1186,9 @@ function censusStrip(c: Context, p: PayrollFile): string {
   const rows: BarRow[] = [
     {
       name: `${esc(p.name)}'s payroll file`,
-      small: `${esc(nOf(py.headcount, "person", "people"))} ${esc(when(p, py))}`,
+      small: `${esc(p.labels.headcount === undefined ? nOf(py.headcount, "person", "people") : nOf(py.headcount, ...unitOf(p)))} ${esc(when(p, py))}`,
       display: per(ours),
-      exactLabel: `Payroll employees per 1,000 residents, ${yr(p, year)}`,
+      exactLabel: `Payroll ${unitOf(p)[1]} per 1,000 residents, ${yr(p, year)}`,
       receipt: headRows(c, py),
       bar: ours / max,
     },
@@ -1181,7 +1216,7 @@ function censusStrip(c: Context, p: PayrollFile): string {
   return card({
     id: "pr-compare",
     title: "Compared with Census",
-    cap: `Employees per 1,000 residents in ${year} (${esc(count(pop))} residents). The payroll file holds ${esc(percent(py.headcount / census.totals.totalEmployees.amount))} of Census's count: ${esc(p.aspepBand.justification)}`,
+    cap: `Employees per 1,000 residents in ${year} (${esc(count(pop))} residents). The payroll file${p.labels.headcount === undefined ? " holds" : `'s ${esc(unitOf(p)[1])} come to`} ${esc(percent(py.headcount / census.totals.totalEmployees.amount))} of Census's count: ${esc(p.aspepBand.justification)}`,
     body: `${barRows(rows, "pr-rows")}<p class="cap"><a href="#pr-census">${esc(compareHead(p))}</a>, on Census's measure, is below.</p>`,
   });
 }
@@ -1224,10 +1259,10 @@ function reconciliationNote(p: PayrollFile, explain = false): string {
     const against = own ? `${govWho(p)}'s own totals` : `${crossChecker(pub[0]!.note)}'s figures`;
     // Only the figures the file has: no overtime without a pay-type split, no wages without wages.
     const checked = hasPayTypes(p)
-      ? "Employees, wages and overtime"
+      ? `${Units(p)}, wages and overtime`
       : hasWages(p)
-        ? `Employees and ${toDate(p) ? "pay so far" : "wages"}`
-        : "Employees";
+        ? `${Units(p)} and ${toDate(p) ? "pay so far" : "wages"}`
+        : Units(p);
     items.push(
       years.length === 1
         ? `${checked} equal ${against} from the same file for ${yr(p, years[0]!)}.`
@@ -1238,6 +1273,8 @@ function reconciliationNote(p: PayrollFile, explain = false): string {
   if (census.length > 0) {
     const rs = census.map((r) => r.ratio ?? 0);
     const [lo, hi] = [percent(Math.min(...rs)), percent(Math.max(...rs))];
+    const holds =
+      p.labels.headcount === undefined ? "the file holds" : `the file's ${unitOf(p)[1]} come to`;
     if (census.length === 1) {
       // One comparison: the survey's own pay period, as the check's note dates it.
       const survey =
@@ -1245,11 +1282,11 @@ function reconciliationNote(p: PayrollFile, explain = false): string {
           census[0]!.note,
         )?.[0];
       items.push(
-        `Against Census's ${survey === undefined ? "survey" : `survey of ${survey}`}, the file holds ${lo} of the ${govWords(p)}'s employees.${explain ? ` ${p.aspepBand.justification}` : ""}`,
+        `Against Census's ${survey === undefined ? "survey" : `survey of ${survey}`}, ${holds} ${lo} of the ${govWords(p)}'s employees${p.labels.headcount === undefined ? "" : " (Census counts people)"}.${explain ? ` ${p.aspepBand.justification}` : ""}`,
       );
     } else
       items.push(
-        `Against Census's survey the files hold ${lo === hi ? lo : `${lo} to ${hi}`} of the ${govWords(p)}'s employees each year since ${census[0]!.year}, steady as the difference in what each counts would suggest.${explain ? ` ${p.aspepBand.justification}` : ""}`,
+        `Against Census's survey ${p.labels.headcount === undefined ? "the files hold" : `the files' ${unitOf(p)[1]} come to`} ${lo === hi ? lo : `${lo} to ${hi}`} of the ${govWords(p)}'s employees each year since ${census[0]!.year}, steady as the difference in what each counts would suggest.${explain ? ` ${p.aspepBand.justification}` : ""}`,
       );
   }
   if (items.length === 0) return "";
@@ -1283,8 +1320,8 @@ export function payrollTab(c: Context, p: PayrollFile, census: string): string {
       [
         {
           label: "Agencies, boards and offices",
-          display: show(v(L.agencies.length + (L.otherAgencies?.groups ?? 0)), "count"),
-          exactLabel: "Agencies, boards and offices with employees",
+          display: show(v(realAgencies(p).length + (L.otherAgencies?.groups ?? 0)), "count"),
+          exactLabel: `Agencies, boards and offices with ${unitOf(p)[1]}`,
         },
         hasJobs(p)
           ? {
@@ -1414,7 +1451,7 @@ function agencyYears(c: Context, p: PayrollFile, id: string): string {
     id: "pr-agency-trend",
     title: trendTitle(p),
     points: rows.map(({ y, a }) => ({ year: y.year, amount: v(a.n) })),
-    valueLabel: "Employees",
+    valueLabel: peopleWord(p),
     format: "number",
     level: 3,
   });
@@ -1437,7 +1474,7 @@ function divisionTable(c: Context, p: PayrollFile, a: PayrollAgency): string {
       caption: `${capital(divsWord(p))}, ${a.name}`,
       heads: [
         capital(divOne(p)),
-        "People",
+        headWord(p),
         ...payHeads(p),
         ...wageHeads(p),
         ...(hasJobs(p) ? [Jobs(p)] : []),
@@ -1483,7 +1520,7 @@ function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
     { label: a.name },
   ])}${pageHead({
     title: a.name,
-    sub: `${esc(count(a.n))} ${p.fields.headcount.kind === "year" ? "people" : "employees"} ${esc(when(p, y))}, from ${esc(publisherOf(p))} payroll file${roster(p) === null ? ` for ${esc(y.label)}` : ""}.`,
+    sub: `${esc(count(a.n))} ${p.fields.headcount.kind === "year" ? "people" : unitOf(p)[1]} ${esc(when(p, y))}, from ${esc(publisherOf(p))} ${payless(p) ? "file" : "payroll file"}${roster(p) === null ? ` for ${esc(y.label)}` : ""}.${groupingOf(p, a.id) === null ? "" : ` Not an agency: ${esc(groupingOf(p, a.id)!.note)}`}`,
   })}${stack(
     orgCard({
       id: "pr-agency",
@@ -1506,7 +1543,7 @@ function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
   return {
     path: `${base.slice(1)}/agency/${a.id}`,
     title: `${a.name} · Workforce`,
-    description: `${a.name}: ${nOf(a.n, "employee", "employees")}${hasJobs(p) ? `${payless(p) ? " and their" : ", their pay and"} ${jobsWord(p)}` : payless(p) ? "" : " and their pay"}, from ${publisherOf(p)} payroll file.`,
+    description: `${a.name}: ${nOf(a.n, ...unitOf(p))}${hasJobs(p) ? `${payless(p) ? " and their" : ", their pay and"} ${jobsWord(p)}` : payless(p) ? "" : " and their pay"}, from ${publisherOf(p)} payroll file.`,
     body,
   };
 }
@@ -1525,7 +1562,7 @@ function divisionPage(
     { label: d.name },
   ])}${pageHead({
     title: d.name,
-    sub: `A ${esc(divOne(p))} of ${esc(a.name)}: ${esc(count(d.n))} ${p.fields.headcount.kind === "year" ? "people" : "employees"} ${esc(when(p, y))}.`,
+    sub: `A ${esc(divOne(p))} of ${esc(a.name)}: ${esc(count(d.n))} ${p.fields.headcount.kind === "year" ? "people" : unitOf(p)[1]} ${esc(when(p, y))}.`,
   })}${stack(
     orgCard({
       id: "pr-division",
@@ -1548,7 +1585,7 @@ function divisionPage(
   return {
     path: `${base.slice(1)}/agency/${a.id}/${d.id}`,
     title: `${d.name} · ${a.name} · Workforce`,
-    description: `${d.name}, a ${divOne(p)} of ${a.name}: ${nOf(d.n, "employee", "employees")}${hasJobs(p) ? `${payless(p) ? " and their" : ", their pay and"} ${jobsWord(p)}` : payless(p) ? "" : " and their pay"}.`,
+    description: `${d.name}, a ${divOne(p)} of ${a.name}: ${nOf(d.n, ...unitOf(p))}${hasJobs(p) ? `${payless(p) ? " and their" : ", their pay and"} ${jobsWord(p)}` : payless(p) ? "" : " and their pay"}.`,
     body,
   };
 }
@@ -1564,7 +1601,7 @@ function jobPage(
   const where = card({
     id: "pr-job-agencies",
     title: "Where they work",
-    cap: `${esc(count(j.agencyCount))} ${j.agencyCount === 1 ? "agency employs" : "agencies employ"} people in this title; those with 3 or more are listed.`,
+    cap: `${esc(count(j.agencyCount))} ${p.labels.headcount === undefined ? (j.agencyCount === 1 ? "agency employs people" : "agencies employ people") : `${j.agencyCount === 1 ? "agency has" : "agencies have"} ${unitOf(p)[1]}`} in this title; those with 3 or more are listed.`,
     body: `${plainTable({
       caption: `Agencies with people in ${j.name}`,
       heads: ["Agency", "People"],

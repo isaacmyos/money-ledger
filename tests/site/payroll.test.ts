@@ -261,6 +261,16 @@ describe("fields a file doesn't publish", () => {
         ))
           if (cardHtml!.includes("Hover or tap any bar"))
             expect(cardHtml, where).toMatch(/class="(hist|mix)-bar"/);
+        // A file that counts something other than people (New York's filled positions) says so.
+        if (p.labels.headcount !== undefined)
+          expect(pay, where).not.toMatch(
+            /\bEmployees (on|in|counted)\b|\b\d[\d,]* employees\b|people each/,
+          );
+        // The publisher's own groupings are marked, never ranked among the agencies.
+        for (const g of p.groupings ?? []) {
+          const name = p.latest.agencies.find((a) => a.id === g.agency)!.name;
+          expect(pay, where).not.toContain(`most at ${name}`);
+        }
         if (p.labels.job.one !== "job title") expect(pay, where).not.toMatch(/job title/i);
         if (p.labels.division.one !== "division") expect(pay, where).not.toMatch(/\bdivisions?\b/i);
       }
@@ -329,7 +339,7 @@ describe("fields a file doesn't publish", () => {
         }
         if (hc.cadence === "annual")
           expect(plain, p.name).toContain("replaces its roster each year");
-        expect(tab, p.name).toMatch(/replaces its roster (each|every|from)/);
+        expect(tab, p.name).toMatch(/replaces its roster (each|every|from|twice)/);
         expect(tab, p.name).not.toMatch(/counted once a year|on the last day of/i);
       }
       // Pay to date (a roster's year-to-date gross): "so far in 2026, through <date>", never a
@@ -370,6 +380,11 @@ describe("fields a file doesn't publish", () => {
             expect(text(html), path).not.toMatch(
               /last day of (the|each) (year|calendar year|fiscal year)/,
             );
+      if ((p.groupings ?? []).length > 0) {
+        expect(tab, p.name).toContain("grouping, not an agency");
+        const real = p.latest.agencies.length - p.groupings!.length;
+        expect(tab, p.name).toContain(`${real} agencies`);
+      }
       // A file with no pay-type split never claims to check overtime.
       if (!p.fields.payTypes) expect(tab, p.name).not.toMatch(/wages and overtime equal/);
       // One year (or one roster): no trend, no change from or since an earlier year, no range.
@@ -436,6 +451,16 @@ describe("Ask AI: get_workforce", () => {
     expect(aus.summary.join(" ")).toContain("doesn't say which day");
     expect(aus.summary.join(" ")).not.toMatch(/2024-09-30|September 30/);
     expect(aus.summary.join(" ")).toContain("publishes no pay figures");
+  });
+
+  it("counts New York's filled positions as positions", () => {
+    const ny = runTool(facts, "get_workforce", { place: "New York" });
+    if (isError(ny)) throw new Error(ny.error);
+    const said = ny.summary.join(" ");
+    expect(said).toContain("filled positions on the roster last updated");
+    expect(said).toContain("twice a year");
+    expect(said).not.toMatch(/\d employees/);
+    expect(checkNumbers(said, allowedFrom([ny])).unsupported).toEqual([]);
   });
 
   it("says when a place has no payroll file, and gives Census's count", () => {

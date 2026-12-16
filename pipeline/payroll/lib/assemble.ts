@@ -72,6 +72,8 @@ export interface PlaceMeta {
   };
   /** The job and division levels' names, when they aren't job titles and divisions. */
   labels?: Partial<PayrollFile["labels"]>;
+  /** The publisher's own groupings among the agencies (agency ids), each with a note. */
+  groupings?: PayrollFile["groupings"];
 }
 
 /** Every `temporary` count in a year or tree set to 0: for a file with no appointment type. */
@@ -143,6 +145,7 @@ export function assemblePayroll(
   const labels = {
     job: meta.labels?.job ?? DEFAULT_LABELS.job,
     division: meta.labels?.division ?? DEFAULT_LABELS.division,
+    ...(meta.labels?.headcount === undefined ? {} : { headcount: meta.labels.headcount }),
   };
   const fields: PayrollFields = {
     payRates: d.place.salary !== null || years.some((y) => y.fullTimeSalary !== null),
@@ -199,6 +202,7 @@ export function assemblePayroll(
     },
     reconciliation,
     notes: meta.notes,
+    ...(meta.groupings === undefined ? {} : { groupings: meta.groupings }),
   };
   if (temporary) return file;
   return { ...file, years: withoutTemporary(file.years), latest: withoutTemporary(file.latest) };

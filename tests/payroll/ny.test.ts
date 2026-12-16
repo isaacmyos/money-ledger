@@ -42,14 +42,14 @@ describe("New York workforce file", () => {
       temporary: false,
       wages: false,
       payTypes: false,
-      headcount: { kind: "roster", cadence: "irregular", updated: "stated" },
+      headcount: { kind: "roster", cadence: "semiannual", updated: "stated" },
     });
     expect(file.latest.place.averageTenure).toBeNull();
     expect(file.latest.agencies.every((a) => a.divisions === null)).toBe(true);
     const reader = JSON.stringify([file.definitions, file.coverage, file.gaps, file.notes]);
     expect(reader).not.toMatch(/\$0(?![\dK.,])/);
     expect(reader).not.toMatch(/\d{4}-\d{2}-\d{2}/);
-    expect(file.definitions.headcount).toContain("filled positions");
+    expect(file.definitions.headcount).toMatch(/filled positions/i);
   });
 
   it("passes every check", () => {

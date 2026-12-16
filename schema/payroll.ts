@@ -322,6 +322,7 @@ const fields = z.strictObject({
         "biweekly",
         "monthly",
         "quarterly",
+        "semiannual",
         "annual",
         "irregular",
       ]),
@@ -395,7 +396,21 @@ export const payrollFileSchema = z
      * divisions (Houston's job level is the federal EEO job category; San Francisco's division
      * level is the City's job family).
      */
-    labels: z.strictObject({ job: levelName, division: levelName }),
+    labels: z.strictObject({
+      job: levelName,
+      division: levelName,
+      /**
+       * What the headcount counts, when it isn't people: New York's listing counts filled
+       * positions ({ one: "filled position", many: "filled positions" }). Default: employees.
+       */
+      headcount: levelName.optional(),
+    }),
+    /**
+     * Agencies in the file that are the publisher's own grouping rather than an agency (New
+     * York's "Multiple Agencies", titles used by more than one agency): the pages list them after
+     * the agencies, with the note, and leave them out of the agency count.
+     */
+    groupings: z.array(z.strictObject({ agency: z.string().min(1), note: words })).optional(),
     /** The headcount / Census ratio this place expects, and why (as checkbooks' census band). */
     aspepBand: z.strictObject({
       min: z.number().positive(),
@@ -445,6 +460,9 @@ export const payrollFileSchema = z
     )
       issue("fields.wages is false, but wages paid are recorded");
     if (f.fields.payToDate && !f.fields.wages) issue("fields.payToDate needs wages");
+    for (const g of f.groupings ?? [])
+      if (!f.latest.agencies.some((a) => a.id === g.agency))
+        issue(`groupings: ${g.agency} isn't a listed agency`);
     if (
       f.fields.headcount.kind === "date" &&
       f.fields.headcount.snapshot !== undefined &&

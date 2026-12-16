@@ -297,14 +297,25 @@ async function main(): Promise<void> {
       gaps: NY_GAPS,
       aspepBand: NY_ASPEP_BAND,
       // No pay, hire dates, schedule or appointment type; one current listing that the Department
-      // replaces about twice a year ("Semi-annually"), dated by its own last update. The roster
-      // cadences have no half-yearly value, so "irregular" (docs/payroll-requests.md asks for one).
-      // No level between agency and title.
+      // replaces twice a year ("Posting Frequency: Semi-annually"), dated by its own last update.
+      // No level between agency and title. The listing counts filled positions, not people, and
+      // two of its "agencies" are its own groupings, not agencies.
       fields: {
         schedule: { kind: "none" },
         temporary: false,
-        headcount: { kind: "roster", cadence: "irregular", updated: "stated" },
+        headcount: { kind: "roster", cadence: "semiannual", updated: "stated" },
       },
+      labels: { headcount: { one: "filled position", many: "filled positions" } },
+      groupings: [
+        {
+          agency: "multiple-agencies",
+          note: "the listing's heading for titles used by more than one agency, counted once each; it doesn't say which agencies hold those positions, so each agency's own figure is only its positions in titles no other agency uses.",
+        },
+        {
+          agency: "no-agency-given",
+          note: "titles the listing gives no agency.",
+        },
+      ],
       notes,
     },
     [y],

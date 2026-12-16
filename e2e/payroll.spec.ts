@@ -47,6 +47,8 @@ const PAGES = {
   "memphis, yearly roster as of a month": "/tn/memphis/workforce/",
   "kansas city, no job level and dated counts": "/mo/kansas-city/workforce/",
   "charlotte, one quarterly snapshot a year": "/nc/charlotte/workforce/",
+  "new york, filled positions": "/ny/workforce/",
+  "washington, 2011 to 2013": "/wa/workforce/",
 } as const;
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

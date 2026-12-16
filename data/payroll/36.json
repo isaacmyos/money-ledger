@@ -14,7 +14,7 @@
     "tenure": [0, 1, 5, 10, 15, 20, 25, 30]
   },
   "definitions": {
-    "headcount": "Employees are the filled positions in the Department of Civil Service's Title and Salary Listing as last updated on October 2, 2026, summed over every title: \"Number of positions filled when report was run\". Full-time, part-time and seasonal positions all count. The listing counts positions, not people, so someone holding two positions would count twice. A title used by more than one agency is counted once, under \"Multiple Agencies\", since the listing doesn't split it by agency.",
+    "headcount": "Filled positions are those in the Department of Civil Service's Title and Salary Listing as last updated on October 2, 2026, summed over every title: \"Number of positions filled when report was run\". Full-time, part-time and seasonal positions all count. The listing counts positions, not people, so someone holding two positions would count twice. A title used by more than one agency is counted once, under \"Multiple Agencies\", since the listing doesn't split it by agency.",
     "salary": "The listing gives each title a two-character salary grade, not a salary: no pay rate is published for any position, so no salary figure is shown.",
     "wages": "The listing publishes no wages paid: no regular, overtime or other pay. New York's wage, overtime and other-pay figures are therefore not available, and are not zero.",
     "tenure": "The listing has no hire dates, so years of service aren't shown."
@@ -72,12 +72,20 @@
     "temporary": false,
     "wages": false,
     "payTypes": false,
-    "headcount": { "kind": "roster", "cadence": "irregular", "updated": "stated" }
+    "headcount": { "kind": "roster", "cadence": "semiannual", "updated": "stated" }
   },
   "labels": {
     "job": { "one": "job title", "many": "job titles" },
-    "division": { "one": "division", "many": "divisions" }
+    "division": { "one": "division", "many": "divisions" },
+    "headcount": { "one": "filled position", "many": "filled positions" }
   },
+  "groupings": [
+    {
+      "agency": "multiple-agencies",
+      "note": "the listing's heading for titles used by more than one agency, counted once each; it doesn't say which agencies hold those positions, so each agency's own figure is only its positions in titles no other agency uses."
+    },
+    { "agency": "no-agency-given", "note": "titles the listing gives no agency." }
+  ],
   "aspepBand": {
     "min": 0.48,
     "max": 0.6,
