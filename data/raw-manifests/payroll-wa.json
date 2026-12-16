@@ -1,0 +1,29 @@
+{
+  "worker": "payroll-wa",
+  "entries": [
+    {
+      "url": "https://data.wa.gov/api/views/y3ds-rkew.json",
+      "label": "Annual Salary 2010 thru 2013, the dataset's metadata (description, columns, license, notes)",
+      "path": "data/raw/payroll/wa/metadata.json",
+      "retrieved": "2026-12-16",
+      "sha256": "bd06aacb15677df9fa3f7496f665cfa6988497fc400136e4c2079880e28327c0",
+      "bytes": 17700
+    },
+    {
+      "url": "https://data.wa.gov/resource/y3ds-rkew.csv?%24query=SELECT%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employeename%29%20AS%20person%2C%20agency%2C%20agencytitle%2C%20jobtitle%2C%20salary2010%2C%20salary2011%2C%20salary2012%2C%20salary2013%20ORDER%20BY%20%3Aid%20LIMIT%20400000",
+      "label": "Annual Salary 2010 thru 2013, every row without names (SoQL)",
+      "path": "data/raw/payroll/wa/rows.csv",
+      "retrieved": "2026-12-16",
+      "sha256": "f86d9861ae57e002c857940fa5febfd9fa808a81b99b805a85b116bd11398a31",
+      "bytes": 33850426
+    },
+    {
+      "url": "https://data.wa.gov/resource/y3ds-rkew.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28salary2010%29%20AS%20total2010%2C%20sum%28case%28salary2010%20%3E%200%2C%201%2C%20true%2C%200%29%29%20AS%20rows2010%2C%20count%28DISTINCT%20case%28salary2010%20%3E%200%2C%20employeename%2C%20true%2C%20NULL%29%29%20AS%20names2010%2C%20sum%28case%28salary2010%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negative2010%2C%20min%28case%28salary2010%20%3E%200%2C%20salary2010%2C%20true%2C%20NULL%29%29%20AS%20min2010%2C%20max%28salary2010%29%20AS%20max2010%2C%20sum%28salary2011%29%20AS%20total2011%2C%20sum%28case%28salary2011%20%3E%200%2C%201%2C%20true%2C%200%29%29%20AS%20rows2011%2C%20count%28DISTINCT%20case%28salary2011%20%3E%200%2C%20employeename%2C%20true%2C%20NULL%29%29%20AS%20names2011%2C%20sum%28case%28salary2011%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negative2011%2C%20min%28case%28salary2011%20%3E%200%2C%20salary2011%2C%20true%2C%20NULL%29%29%20AS%20min2011%2C%20max%28salary2011%29%20AS%20max2011%2C%20sum%28salary2012%29%20AS%20total2012%2C%20sum%28case%28salary2012%20%3E%200%2C%201%2C%20true%2C%200%29%29%20AS%20rows2012%2C%20count%28DISTINCT%20case%28salary2012%20%3E%200%2C%20employeename%2C%20true%2C%20NULL%29%29%20AS%20names2012%2C%20sum%28case%28salary2012%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negative2012%2C%20min%28case%28salary2012%20%3E%200%2C%20salary2012%2C%20true%2C%20NULL%29%29%20AS%20min2012%2C%20max%28salary2012%29%20AS%20max2012%2C%20sum%28salary2013%29%20AS%20total2013%2C%20sum%28case%28salary2013%20%3E%200%2C%201%2C%20true%2C%200%29%29%20AS%20rows2013%2C%20count%28DISTINCT%20case%28salary2013%20%3E%200%2C%20employeename%2C%20true%2C%20NULL%29%29%20AS%20names2013%2C%20sum%28case%28salary2013%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negative2013%2C%20min%28case%28salary2013%20%3E%200%2C%20salary2013%2C%20true%2C%20NULL%29%29%20AS%20min2013%2C%20max%28salary2013%29%20AS%20max2013%2C%20sum%28case%28salary2010%20%3D%200%20AND%20salary2011%20%3D%200%20AND%20salary2012%20%3D%200%20AND%20salary2013%20%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20unpaid%2C%20count%28DISTINCT%20agency%29%20AS%20agencies",
+      "label": "Annual Salary 2010 thru 2013, rows, earnings and distinct names counted on data.wa.gov (SoQL)",
+      "path": "data/raw/payroll/wa/totals.json",
+      "retrieved": "2026-12-16",
+      "sha256": "84059808111fc3fcfa1a5b655fedc00b9182226783c98b2942ddd96346fdc675",
+      "bytes": 534
+    }
+  ]
+}

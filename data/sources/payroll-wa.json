@@ -1,0 +1,42 @@
+[
+  {
+    "id": "payroll-wa-metadata",
+    "name": "Washington Office of Financial Management, State Employee Salary Database (data.wa.gov)",
+    "dataset": "Annual Salary 2010 thru 2013 (dataset y3ds-rkew): the portal's metadata, with the description, columns, license, attribution and the note on what the earnings include",
+    "url": "https://data.wa.gov/api/views/y3ds-rkew.json",
+    "coversYear": 2013,
+    "retrieved": "2026-12-16",
+    "sha256": "bd06aacb15677df9fa3f7496f665cfa6988497fc400136e4c2079880e28327c0",
+    "terms": "The dataset is marked \"Public Domain\" on data.wa.gov (attribution: fiscal.wa.gov); the portal sets no State terms of use (class A in docs/data-terms.md). fiscal.wa.gov, where LEAP publishes the database and OFM's notes, carries LEAP's disclaimer and puts no obligations on the user (class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on either site."
+  },
+  {
+    "id": "payroll-wa-page",
+    "name": "Washington Office of Financial Management, State Employee Salary Database (data.wa.gov)",
+    "dataset": "The portal's page for Annual Salary 2010 thru 2013, with OFM's FAQ (June 2014) attached; fiscal.wa.gov's State Employee Salaries page and its \"Personnel Listed in the Database\" notes",
+    "url": "https://data.wa.gov/d/y3ds-rkew",
+    "coversYear": 2013,
+    "retrieved": "2026-12-16",
+    "sha256": null,
+    "terms": "The dataset is marked \"Public Domain\" on data.wa.gov (attribution: fiscal.wa.gov); the portal sets no State terms of use (class A in docs/data-terms.md). fiscal.wa.gov, where LEAP publishes the database and OFM's notes, carries LEAP's disclaimer and puts no obligations on the user (class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on either site."
+  },
+  {
+    "id": "payroll-wa-rows",
+    "name": "Washington Office of Financial Management, State Employee Salary Database (data.wa.gov)",
+    "dataset": "Annual Salary 2010 thru 2013 (dataset y3ds-rkew), calendar 2010 to 2013 (January 1, 2010 to December 31, 2013): agency, job title and each year's earnings without names, with a person key computed on data.wa.gov",
+    "url": "https://data.wa.gov/resource/y3ds-rkew.csv?%24query=SELECT%20min%28%3Aid%29%20OVER%20%28PARTITION%20BY%20employeename%29%20AS%20person%2C%20agency%2C%20agencytitle%2C%20jobtitle%2C%20salary2010%2C%20salary2011%2C%20salary2012%2C%20salary2013%20ORDER%20BY%20%3Aid%20LIMIT%20400000",
+    "coversYear": 2013,
+    "retrieved": "2026-12-16",
+    "sha256": "f86d9861ae57e002c857940fa5febfd9fa808a81b99b805a85b116bd11398a31",
+    "terms": "The dataset is marked \"Public Domain\" on data.wa.gov (attribution: fiscal.wa.gov); the portal sets no State terms of use (class A in docs/data-terms.md). fiscal.wa.gov, where LEAP publishes the database and OFM's notes, carries LEAP's disclaimer and puts no obligations on the user (class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on either site."
+  },
+  {
+    "id": "payroll-wa-totals",
+    "name": "Washington Office of Financial Management, State Employee Salary Database (data.wa.gov)",
+    "dataset": "Annual Salary 2010 thru 2013 (dataset y3ds-rkew): the portal's own count of rows, sum of each year's earnings and count of distinct names paid each year (SoQL: SELECT count(*) AS rows, sum(salary2010) AS total2010, sum(case(salary2010 > 0, 1, true, 0)) AS rows2010, count(DISTINCT case(salary2010 > 0, employeename, true, NULL)) AS names2010, sum(case(salary2010 < 0, 1, true, 0)) AS negative2010, min(case(salary2010 > 0, salary2010, true, NULL)) AS min2010, max(salary2010) AS max2010, sum(salary2011) AS total2011, sum(case(salary2011 > 0, 1, true, 0)) AS rows2011, count(DISTINCT case(salary2011 > 0, employeename, true, NULL)) AS names2011, sum(case(salary2011 < 0, 1, true, 0)) AS negative2011, min(case(salary2011 > 0, salary2011, true, NULL)) AS min2011, max(salary2011) AS max2011, sum(salary2012) AS total2012, sum(case(salary2012 > 0, 1, true, 0)) AS rows2012, count(DISTINCT case(salary2012 > 0, employeename, true, NULL)) AS names2012, sum(case(salary2012 < 0, 1, true, 0)) AS negative2012, min(case(salary2012 > 0, salary2012, true, NULL)) AS min2012, max(salary2012) AS max2012, sum(salary2013) AS total2013, sum(case(salary2013 > 0, 1, true, 0)) AS rows2013, count(DISTINCT case(salary2013 > 0, employeename, true, NULL)) AS names2013, sum(case(salary2013 < 0, 1, true, 0)) AS negative2013, min(case(salary2013 > 0, salary2013, true, NULL)) AS min2013, max(salary2013) AS max2013, sum(case(salary2010 = 0 AND salary2011 = 0 AND salary2012 = 0 AND salary2013 = 0, 1, true, 0)) AS unpaid, count(DISTINCT agency) AS agencies)",
+    "url": "https://data.wa.gov/resource/y3ds-rkew.json?%24query=SELECT%20count%28*%29%20AS%20rows%2C%20sum%28salary2010%29%20AS%20total2010%2C%20sum%28case%28salary2010%20%3E%200%2C%201%2C%20true%2C%200%29%29%20AS%20rows2010%2C%20count%28DISTINCT%20case%28salary2010%20%3E%200%2C%20employeename%2C%20true%2C%20NULL%29%29%20AS%20names2010%2C%20sum%28case%28salary2010%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negative2010%2C%20min%28case%28salary2010%20%3E%200%2C%20salary2010%2C%20true%2C%20NULL%29%29%20AS%20min2010%2C%20max%28salary2010%29%20AS%20max2010%2C%20sum%28salary2011%29%20AS%20total2011%2C%20sum%28case%28salary2011%20%3E%200%2C%201%2C%20true%2C%200%29%29%20AS%20rows2011%2C%20count%28DISTINCT%20case%28salary2011%20%3E%200%2C%20employeename%2C%20true%2C%20NULL%29%29%20AS%20names2011%2C%20sum%28case%28salary2011%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negative2011%2C%20min%28case%28salary2011%20%3E%200%2C%20salary2011%2C%20true%2C%20NULL%29%29%20AS%20min2011%2C%20max%28salary2011%29%20AS%20max2011%2C%20sum%28salary2012%29%20AS%20total2012%2C%20sum%28case%28salary2012%20%3E%200%2C%201%2C%20true%2C%200%29%29%20AS%20rows2012%2C%20count%28DISTINCT%20case%28salary2012%20%3E%200%2C%20employeename%2C%20true%2C%20NULL%29%29%20AS%20names2012%2C%20sum%28case%28salary2012%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negative2012%2C%20min%28case%28salary2012%20%3E%200%2C%20salary2012%2C%20true%2C%20NULL%29%29%20AS%20min2012%2C%20max%28salary2012%29%20AS%20max2012%2C%20sum%28salary2013%29%20AS%20total2013%2C%20sum%28case%28salary2013%20%3E%200%2C%201%2C%20true%2C%200%29%29%20AS%20rows2013%2C%20count%28DISTINCT%20case%28salary2013%20%3E%200%2C%20employeename%2C%20true%2C%20NULL%29%29%20AS%20names2013%2C%20sum%28case%28salary2013%20%3C%200%2C%201%2C%20true%2C%200%29%29%20AS%20negative2013%2C%20min%28case%28salary2013%20%3E%200%2C%20salary2013%2C%20true%2C%20NULL%29%29%20AS%20min2013%2C%20max%28salary2013%29%20AS%20max2013%2C%20sum%28case%28salary2010%20%3D%200%20AND%20salary2011%20%3D%200%20AND%20salary2012%20%3D%200%20AND%20salary2013%20%3D%200%2C%201%2C%20true%2C%200%29%29%20AS%20unpaid%2C%20count%28DISTINCT%20agency%29%20AS%20agencies",
+    "coversYear": 2013,
+    "retrieved": "2026-12-16",
+    "sha256": "84059808111fc3fcfa1a5b655fedc00b9182226783c98b2942ddd96346fdc675",
+    "terms": "The dataset is marked \"Public Domain\" on data.wa.gov (attribution: fiscal.wa.gov); the portal sets no State terms of use (class A in docs/data-terms.md). fiscal.wa.gov, where LEAP publishes the database and OFM's notes, carries LEAP's disclaimer and puts no obligations on the user (class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on either site."
+  }
+]
