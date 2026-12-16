@@ -116,7 +116,7 @@ Parallel workers stay inside the folders they own. To change something outside t
 - **Receipts:** every field maps to a `SourceRef`. Every source has a URL, year, retrieval date, sha256 and reuse terms.
 - **Reconciliation:** pipeline totals must equal the source's own published totals (to the dollar after unit conversion), or the pipeline run and the tests fail (see "Checks" for where each test runs).
 - **Dependencies:** under 10 runtime dependencies. Ask in `docs/requests.md` before adding one.
-- **Performance budget:** under 50 KB of JavaScript per page (the build fails past it), and a full build under 5 seconds (it warns past 5 s and fails past 8 s; see `site/build.ts`).
+- **Performance budget:** under 50 KB of JavaScript per page (the build fails past it), and a full build under 5 seconds. The build warns past 5 s; it fails past 8 s only with `ML_STRICT_BUILD_TIME=1`, which no workflow sets, so time never blocks a deploy (`site/build.ts`). With about 9,500 pages it now takes far longer than 5 s; see `docs/code-review.md`, 3.8.
 - **Accessibility:** WCAG 2.1 AA. Every chart has an equivalent table.
 - **Style:**
   - Small single-purpose files and clear names.
