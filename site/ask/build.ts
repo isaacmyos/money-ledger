@@ -22,11 +22,16 @@ export async function writeAsk(data: SiteData, dist: string): Promise<void> {
     JSON.stringify({ index: facts.index, updated: facts.updated }),
   );
   await mkdir(join(out, "payees"), { recursive: true });
+  await mkdir(join(out, "local"), { recursive: true });
   await Promise.all([
     ...facts.places.map((p) => writeFile(join(out, "places", `${p.id}.json`), JSON.stringify(p))),
     // Every payee, for search_payees and agency_payees: read only when a question needs them.
     ...(facts.payees ?? []).map((p) =>
       writeFile(join(out, "payees", `${p.id}.json`), JSON.stringify(p)),
+    ),
+    // A state's local governments, for get_local: read only when a question needs them.
+    ...(facts.local ?? []).map((l) =>
+      writeFile(join(out, "local", `${l.id}.json`), JSON.stringify(l)),
     ),
   ]);
   const css = await transform(await readFile(join(HERE, "ask.css"), "utf8"), {

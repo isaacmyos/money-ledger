@@ -32,6 +32,7 @@ import { validateGapsFile, type Gap } from "../schema/gaps.ts";
 import { validateCityPensionFile, validateStatePensionFile } from "../schema/pensions.ts";
 import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.ts";
 import { validatePayrollFile, type PayrollFile } from "../schema/payroll.ts";
+import { validateLocalFile, type LocalFile } from "../schema/local.ts";
 import type { ExtraData, PensionFile, PlaceBudgets } from "./pages/extras-data.ts";
 import type { PlaceFile, Source } from "../schema/types.ts";
 import type { SiteData } from "./pages/data.ts";
@@ -292,6 +293,9 @@ async function loadExtras(
   // The payee ledgers beside the checkbooks (data/checkbooks/payees/), read alongside them.
   const ledgers = read<PayeeLedgerFile>(join("checkbooks", "payees"), validatePayeeLedger);
   ledgers.catch(() => undefined);
+  // A state's local governments (data/local/<fips>.json), for its Local tab: read alongside too.
+  const locals = read<LocalFile>("local", validateLocalFile);
+  locals.catch(() => undefined);
   const [checkbooks, workforce, payroll, pensions, budgetDirs, licenses] = await Promise.all([
     read<CheckbookFile>("checkbooks", validateCheckbookFile),
     read<WorkforceFile>("workforce", validateWorkforceFile),
@@ -304,6 +308,7 @@ async function loadExtras(
     names(join(DATA, "budgets")),
     readLicenses(join(DATA, "checkbooks", "LICENSES.md")),
   ]);
+  const local = await locals;
   const payees = await ledgers;
   const budgets = await Promise.all(
     budgetDirs
@@ -332,6 +337,7 @@ async function loadExtras(
     payees: new Map(payees),
     workforce: new Map(workforce),
     payroll: new Map(payroll),
+    local: new Map(local),
     pensions: new Map(pensions),
     budgets: new Map(budgets.filter(([, b]) => b.cycles.length > 0)),
     transparency: new Set(),

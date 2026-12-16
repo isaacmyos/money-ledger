@@ -105,6 +105,7 @@ import {
 } from "./extra-tabs.ts";
 import { payrollPages } from "./payroll.ts";
 import { payeePages } from "./payees.ts";
+import { localPages, localTab } from "./local.ts";
 import { agenciesGapTab, budgetGapTab, gapFor, gapSentence } from "./gap-tabs.ts";
 
 // ---------- Frame ----------
@@ -115,7 +116,11 @@ function frame(c: Context, key: TabKey, title: string, description: string, body
   const scopeWords =
     c.file.place.kind === "city" ? c.govNoun : SCOPE_LABELS[c.scope].short.toLowerCase();
   const where =
-    scopes.length > 1 && key !== "federal-money" && key !== "cities" && key !== "sources"
+    scopes.length > 1 &&
+    key !== "federal-money" &&
+    key !== "cities" &&
+    key !== "local" &&
+    key !== "sources"
       ? `${c.name}, ${scopeWords}`
       : label;
   return page({
@@ -950,9 +955,13 @@ function renderCities(c: Context): string {
     title: `Cities in ${c.name}`,
     sub: "City governments only. Their budgets are part of the state-and-local figures, not the state government's.",
   });
+  // Under the Local tab where the state has one (tabs.ts): the page stays, the tab is Local.
+  const under = tabsFor(c.data, c.file, c.scope).some((t) => t.key === "local")
+    ? "local"
+    : "cities";
   return frame(
     c,
-    "cities",
+    under,
     "Cities",
     `The cities in ${c.name} on this site, with spending per resident.`,
     `${head}${stack(card({ id: "cities", title: "Every city", body: table }))}`,
@@ -1275,13 +1284,28 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
                                 budgetGapTab(c),
                                 `Why there's no budget for ${c.inName} on this site, where to look for it, and what the site shows instead.`,
                               )
-                            : "";
+                            : tab.key === "local"
+                              ? renderExtra(
+                                  c,
+                                  "local",
+                                  "Local governments",
+                                  localTab(c),
+                                  `Every county, city, township, special district and school district in ${c.name}: spending, revenue, debt and employees by year, from Census.`,
+                                )
+                              : "";
       if (html !== "") pages.push({ path: tab.path, html });
       // The payroll layer's own pages under the Workforce tab: agencies, divisions, job titles.
       const payroll = tab.key === "workforce" ? extras(data, file).payrollFor(scope) : null;
       if (payroll !== null && html !== "")
         for (const p of payrollPages(c, payroll))
           pages.push({ path: p.path, html: frame(c, "workforce", p.title, p.description, p.body) });
+      // The Local tab's pages: the largest local governments, and the state's cities on this site.
+      if (tab.key === "local" && html !== "") {
+        for (const p of localPages(c))
+          pages.push({ path: p.path, html: frame(c, "local", p.title, p.description, p.body) });
+        if (cities(data).some((x) => x.place.stateId === file.place.id))
+          pages.push({ path: `${file.place.slug}/cities`, html: renderCities(c) });
+      }
       // The payee ledger's pages under the Payees tab: every payee, and the largest payees.
       const checkbook = tab.key === "agencies" ? extras(data, file).checkbook : null;
       if (checkbook !== null && html !== "")

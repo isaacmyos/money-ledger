@@ -22,6 +22,7 @@ import {
   type Usage,
 } from "./answer.ts";
 import type { AskData, AskIndexEntry, AskLink, AskPayees, AskPlace } from "./facts.ts";
+import type { AskLocal } from "./local-facts.ts";
 import { storeFor, type Store } from "./store.ts";
 import type { Facts } from "./tools.ts";
 
@@ -96,6 +97,7 @@ export function fileFacts(dir: string): Facts {
   const head = read("index.json") as Pick<AskData, "index" | "updated">;
   const cache = new Map<string, AskPlace | null>();
   const payeeCache = new Map<string, AskPayees | null>();
+  const localCache = new Map<string, AskLocal | null>();
   const ids = new Set(head.index.map((p) => p.id));
   return {
     index: head.index,
@@ -113,6 +115,19 @@ export function fileFacts(dir: string): Facts {
       }
       return p;
     },
+    local: (id) => {
+      if (!ids.has(id)) return null;
+      let l = localCache.get(id);
+      if (l === undefined) {
+        try {
+          l = read(`local/${id}.json`) as AskLocal;
+        } catch {
+          l = null;
+        }
+        localCache.set(id, l);
+      }
+      return l;
+    },
     place: (id) => {
       if (!ids.has(id)) return null;
       let p = cache.get(id);
@@ -129,11 +144,13 @@ export function fileFacts(dir: string): Facts {
 export function memoryFacts(data: AskData): Facts {
   const byId = new Map(data.places.map((p) => [p.id, p]));
   const payees = new Map((data.payees ?? []).map((p) => [p.id, p]));
+  const local = new Map((data.local ?? []).map((l) => [l.id, l]));
   return {
     index: data.index,
     updated: data.updated,
     place: (id) => byId.get(id) ?? null,
     payees: (id) => payees.get(id) ?? null,
+    local: (id) => local.get(id) ?? null,
   };
 }
 

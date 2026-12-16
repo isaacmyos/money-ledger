@@ -12,6 +12,7 @@ import type { SiteData } from "../pages/data.ts";
 import { extras, payrollScope } from "../pages/extras-data.ts";
 import { pagePlan } from "../pages/payroll.ts";
 import { payeeLedger, payeePlan, payeesHref } from "../pages/payees.ts";
+import { askLocal, type AskLocal } from "./local-facts.ts";
 import { deflator } from "../pages/inflation.ts";
 import { FEDERAL_FUNCTION_LABELS, revenueLabel, spendingLabel } from "../pages/labels.ts";
 import { placeScopes, scopeBase, tabsFor } from "../pages/tabs.ts";
@@ -318,6 +319,8 @@ export interface AskData {
   places: AskPlace[];
   /** Payee ledgers, for the places that have one. */
   payees?: AskPayees[];
+  /** States' local governments, for get_local (dist/_ask/local/<id>.json). */
+  local?: AskLocal[];
   /** When the data was last refreshed, in words. */
   updated: string;
 }
@@ -799,5 +802,12 @@ export function askData(data: SiteData): AskData {
   const payees = data.places
     .map((f) => askPayees(data, f))
     .filter((p): p is AskPayees => p !== null);
-  return { index, places, payees, updated: data.updated === "" ? "" : plain(date(data.updated)) };
+  const local = data.places.map((f) => askLocal(data, f)).filter((l): l is AskLocal => l !== null);
+  return {
+    index,
+    places,
+    payees,
+    local,
+    updated: data.updated === "" ? "" : plain(date(data.updated)),
+  };
 }

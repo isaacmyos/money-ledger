@@ -624,6 +624,7 @@ The principle: build the shared framework once, pilot it on Minnesota (where the
      - **Boston or Austin:** a city, with long history.
    - **Rollout:** the other checkbook places from cached raw files, about S each.
 2. **Local governments.** This closes gap 2.
+   - **Status, December 16, 2026: built for Minnesota** (`pipeline/local/`, `schema/local.ts`, `data/local/27.json`, the `/mn/local/` tab). 3,753 governments, finances 2012 to 2024 (every government in 2012, 2017 and 2022), F-33 schools 2012 to 2024, ASPEP employees 2012 to 2025, reconciled to Census's published local totals. Its 2024 school districts match the original's 328 exactly. Rollout recipe: `docs/agents/local-place.md`.
    - A `pipeline/local/` from Census unit files (2022 Census of Governments, plus sample years) and the F-33 school finances (FY2024 and earlier). Add ASPEP employees later.
    - Write per-state lazy tables, peer medians by size band, static pages above a threshold, and `/<st>/local/` tabs (cities, counties, schools, townships).
    - **Pilots:**

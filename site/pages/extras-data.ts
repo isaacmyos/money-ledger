@@ -5,6 +5,7 @@
 import type { BudgetCensusCrosscheck, BudgetCycleFile } from "../../schema/budgets.ts";
 import type { PayeeLedgerFile } from "../../schema/checkbook-payees.ts";
 import type { CheckbookFile } from "../../schema/checkbook.ts";
+import type { LocalFile } from "../../schema/local.ts";
 import type { PayrollFile } from "../../schema/payroll.ts";
 import type { CityPensionFile, StatePensionFile } from "../../schema/pensions.ts";
 import type { WorkforceFile, WorkforceRecord, WorkforceScope } from "../../schema/workforce.ts";
@@ -29,6 +30,8 @@ export interface ExtraData {
   payroll?: ReadonlyMap<string, PayrollFile>;
   /** Every payee a checkbook paid (data/checkbooks/payees/), where the run wrote a ledger. */
   payees?: ReadonlyMap<string, PayeeLedgerFile>;
+  /** A state's local governments (data/local/), keyed by state id. */
+  local?: ReadonlyMap<string, LocalFile>;
   /** Place ids with a transparency evidence page in the place's tabs. */
   transparency: ReadonlySet<string>;
 }

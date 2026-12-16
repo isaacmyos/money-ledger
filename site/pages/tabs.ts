@@ -11,7 +11,7 @@ import type { PlaceFile, Scope } from "../../schema/types.ts";
 import { tabBar } from "../ui/components/tabs.ts";
 import { cities, hasFigures, series, type SiteData } from "./data.ts";
 import { findingsPath } from "./findings-words.ts";
-import { extras } from "./extras-data.ts";
+import { extraData, extras } from "./extras-data.ts";
 
 export type TabKey =
   | "overview"
@@ -24,6 +24,7 @@ export type TabKey =
   | "audits"
   | "transparency"
   | "cities"
+  | "local"
   | "budget"
   | "sources";
 
@@ -138,10 +139,16 @@ function computeTabs(data: SiteData, file: PlaceFile, scope: Scope): Tab[] {
     file.place.kind === "state" && x.transparency,
     `${slug}/transparency`,
   );
+  // A state with its local-government layer (data/local/) has a Local tab, which lists its cities
+  // on this site too; the Cities page stays at its address, under the Local tab.
+  const local = file.place.kind === "state" && extraData(data).local?.has(file.place.id) === true;
+  add("local", "Local", local, `${slug}/local`);
   add(
     "cities",
     "Cities",
-    file.place.kind === "state" && cities(data).some((c) => c.place.stateId === file.place.id),
+    !local &&
+      file.place.kind === "state" &&
+      cities(data).some((c) => c.place.stateId === file.place.id),
     `${slug}/cities`,
   );
   add("sources", "Sources", true, `${slug}/sources`);

@@ -15,6 +15,8 @@ import type {
   AskYear,
   Fig,
 } from "./facts.ts";
+import { getLocal, LOCAL_TOOL } from "./local.ts";
+import type { AskLocal } from "./local-facts.ts";
 
 /** Where the tools read places from: the build's files on the server, memory in tests. */
 export interface Facts {
@@ -22,6 +24,8 @@ export interface Facts {
   place(id: string): AskPlace | null;
   /** The place's payee ledger (every payee), when the site has one. */
   payees?(id: string): AskPayees | null;
+  /** A state's local governments (get_local), when the site has them. */
+  local?(id: string): AskLocal | null;
   /** When the data was last refreshed, in words. */
   updated: string;
 }
@@ -1390,6 +1394,7 @@ export const TOOL_DEFS: readonly ToolDef[] = [
       required: ["place"],
     },
   },
+  LOCAL_TOOL,
   {
     name: "get_federal_money",
     description:
@@ -1463,6 +1468,7 @@ const RUN: Record<string, (facts: Facts, input: Record<string, unknown>) => Tool
   rank_places: rankPlaces,
   why_missing: whyMissing,
   find_places: findPlaces,
+  get_local: (facts, input) => getLocal(facts, input, resolvePlace),
 };
 
 /** A short label for the reader while a tool runs: "Looked up Minnesota's finances". */
@@ -1489,6 +1495,10 @@ export function stepLabel(name: string, input: Record<string, unknown>): string 
       return `Ranked ${str(input["kind"]) === "city" ? "cities" : "states"}`;
     case "why_missing":
       return `Checked what's missing for ${p}`;
+    case "get_local":
+      return str(input["query"]) !== ""
+        ? `Looked up “${str(input["query"], 30)}” among ${p}'s local governments`
+        : `Looked up ${p}'s local governments`;
     case "find_places":
       return `Searched places for “${str(input["query"], 30)}”`;
     default:

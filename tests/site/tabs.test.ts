@@ -60,6 +60,7 @@ describe("tabs", () => {
       "audits",
       "transparency",
       "cities",
+      "local",
       "sources",
     ];
     expect(keys).toEqual(order.filter((k) => keys.includes(k as never)));

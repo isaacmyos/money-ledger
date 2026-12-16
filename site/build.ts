@@ -13,6 +13,7 @@ import { PART_SHEETS, STYLEGUIDE_CSS_PATH } from "./ui/components/frame.ts";
 import { renderStyleguide } from "./ui/styleguide.ts";
 import { PAYROLL_JS_PATH } from "./pages/payroll.ts";
 import { PAYEES_JS_PATH } from "./pages/payees.ts";
+import { LOCAL_JS_PATH } from "./pages/local.ts";
 import { loadTransparency, type WithTransparency } from "./pages/transparency-data.ts";
 import { TRANSPARENCY_CSS_PATH, transparencyStyles } from "./pages/transparency-parts.ts";
 import { renderTransparency } from "./pages/transparency.ts";
@@ -134,6 +135,16 @@ async function writeAssets(): Promise<void> {
   await bundle({
     entryPoints: [join(ROOT, "site", "pages", "payroll-client.ts")],
     outfile: join(DIST, PAYROLL_JS_PATH.slice(1)),
+    bundle: true,
+    minify: true,
+    format: "iife",
+    target: "es2022",
+    logLevel: "silent",
+  });
+  // The script that runs a state's table of every local government (pages/local.ts).
+  await bundle({
+    entryPoints: [join(ROOT, "site", "pages", "local-client.ts")],
+    outfile: join(DIST, LOCAL_JS_PATH.slice(1)),
     bundle: true,
     minify: true,
     format: "iife",
