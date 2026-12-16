@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # The budget tests re-read PDF fixtures with pdftotext (pipeline/budgets/lib/alternate-reading.ts).
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
       - run: npm ci
       - run: npm run check
       - run: npm test
