@@ -42,10 +42,10 @@
     "payroll": {
       "exists": "partial",
       "url": "https://ai.wyo.gov/divisions/human-resources/consultative-services/compensation/pay-tables-salary-averages",
-      "format": "pay tables and salary averages by classification (Google Drive files)",
+      "format": "pay tables and salary averages by classification (PDFs on Google Drive)",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "2024-2026",
+      "years": "monthly averages November 2007 to September 2026 (yearly from 2007 to 2019, monthly from 2020)",
       "update_frequency": "monthly",
       "fields": {
         "agency": false,
@@ -60,10 +60,12 @@
         "names_present": false
       },
       "dataset_ids": [],
-      "notes": "Statewide average pay by position classification, posted as linked Google Drive files (format not verified; drive.google.com robots allows /file). No agency breakdown and no file per employee; WyOpen's salary search is a POST form.",
+      "notes": "A&I Human Resources' page (no robots.txt; it answers 404) lists the six Executive Branch pay tables (minimum, market pay policy position and maximum by pay grade) and 'Salary Averages by Classification', which it describes as 'the statewide average employee pay rates by position classification', updated monthly: one PDF a month from January 2020 to September 2026 (October and November 2026 are listed without links) and one a year (mostly December) from 2007 to 2019. The September 2026 file's Drive title is 'AVG_MED BY CC month of September 2026.pdf' (average and median by class code, 608,627 bytes). Statewide by classification only: no agency, division or employee rows, so nothing meets the payroll schema's minimum (a headcount or positions count by agency). The PDFs' contents were not read: drive.google.com's robots.txt disallows /uc and /open, and the download link points to drive.usercontent.google.com, whose robots.txt disallows everything. WyOpen (State Auditor, robots.txt allows all) is the vendor-payment checkbook; its 'Salaries Classified' and 'Salaries Other' categories are reachable only through its POST search form, one query at a time.",
       "license": "Public record of the State of Wyoming",
-      "verdict": "partial",
-      "checked": "2026-12-15"
+      "verdict": "blocked",
+      "checked": "2026-12-16",
+      "blocked": true,
+      "blockedReason": "Only statewide average and median pay by Executive Branch job classification, one PDF a month on Google Drive, with no agency breakdown and no employee or position rows; agency salary spending appears only in WyOpen's POST search form (checked December 16, 2026)."
     },
     "grants": {
       "exists": "unknown",

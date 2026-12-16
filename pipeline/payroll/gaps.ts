@@ -393,6 +393,17 @@ const READER: Record<string, Hand> = {
     "Wisconsin's OpenBook website has rules for automated tools that don't allow collecting anything from it, its payroll data included.",
     [["OpenBook Wisconsin: payroll", "https://openbook.wi.gov/PayrollData.aspx"]],
   ],
+  "56": [
+    "not_published",
+    "Wyoming publishes only the statewide average and median pay for each job classification, one file a month, with no breakdown by agency; its salary spending by agency can only be searched on WyOpen, one query at a time.",
+    [
+      [
+        "Wyoming pay tables and salary averages",
+        "https://ai.wyo.gov/divisions/human-resources/consultative-services/compensation/pay-tables-salary-averages",
+      ],
+      ["WyOpen: search", "https://www.wyopen.gov/search"],
+    ],
+  ],
   "5553000": [
     "blocks_automated",
     "Milwaukee publishes a city employee salary file for each year on its open data portal, but the portal doesn't allow automated collection.",
