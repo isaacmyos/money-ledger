@@ -111,7 +111,7 @@ describe("Maryland workforce file", () => {
       temporary: false,
       wages: false,
       payTypes: false,
-      headcount: { kind: "date", stated: false },
+      headcount: { kind: "budget" },
       jobs: false,
     });
     expect(file.latest.jobs).toEqual([]);

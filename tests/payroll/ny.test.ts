@@ -159,7 +159,7 @@ describe("New York workforce file", () => {
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
     expect(L.otherJobs!.groups).toBeGreaterThan(0);
     expect(L.otherAgencies!.groups).toBeGreaterThan(0);
-    expect(file.suppression.note).toContain("fewer than 3 people");
+    expect(file.suppression.note).toContain("fewer than 3 filled positions");
   });
 
   it("holds no employee names or IDs", () => {

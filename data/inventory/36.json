@@ -58,9 +58,9 @@
         "names_present": false
       },
       "dataset_ids": ["t3vp-5tka", "unag-2p27", "kcjb-nf3e", "fx93-cifz"],
-      "notes": "No official statewide agency payroll file. Title and Salary Listing gives filled_positions by agency and title with grade and bargaining unit, so headcount by agency and title is possible (pay only as grade). State authorities (unag-2p27) and the MTA (kcjb-nf3e) publish row-level pay with base, overtime and other pay. SeeThroughNY has state payroll but is a private think tank's site, so it isn't used; Open Book New York (osc.ny.gov) showed no payroll download.",
+      "notes": "No official statewide agency payroll file. Title and Salary Listing gives filled_positions by agency and title with grade and bargaining unit, so headcount by agency and title is possible (pay only as grade). State authorities (unag-2p27) and the MTA (kcjb-nf3e) publish row-level pay with base, overtime and other pay. SeeThroughNY has state payroll but is a private think tank's site, so it isn't used; Open Book New York (osc.ny.gov) showed no payroll download. December 16, 2026: built from the Title and Salary Listing (data/payroll/36.json): filled positions by agency and title as the listing was last updated (October 2, 2026), summed on data.ny.gov; positions, not people, and no pay (grade only). The listing replaces itself twice a year (\"Semi-annually\"); titles used by more than one agency come under \"Multiple Agencies\", which the pages show as the State's grouping. The authorities' and MTA payrolls are not used.",
       "license": "No license stated; public information of New York State agencies",
-      "verdict": "partial",
+      "verdict": "buildable",
       "checked": "2026-12-15"
     },
     "grants": {

@@ -196,31 +196,41 @@ const rosterWords = (p: PayrollFile, y: PayrollYear) => {
   if (r?.asOf !== undefined) return `${govWho(p)}'s roster as of ${monthWords(r.asOf)}`;
   return `${govWho(p)}'s roster ${r?.updated === "read" ? "as read on" : "last updated"} ${date(y.headcountDate)}`;
 };
+/** Each year's budgeted positions, with no count day (Maryland's): "for fiscal 2025, as the State's budget lists them". */
+const budgetCount = (p: PayrollFile) => p.fields.headcount.kind === "budget";
+const budgetWords = (p: PayrollFile, y: PayrollYear) =>
+  `for ${yr(p, y.year)}, as ${govWho(p)}'s budget lists them`;
 /** Who the headcount is, after "employees": "on June 30, 2026", "during fiscal 2026", "in the fiscal 2024 count". */
 const when = (p: PayrollFile, y: PayrollYear) =>
-  p.fields.headcount.kind === "year"
-    ? `during ${yr(p, y.year)}`
-    : roster(p) !== null
-      ? `on ${rosterWords(p, y)}`
-      : unstated(p)
-        ? snap(p) !== null
-          ? `in ${snapWords(p, y)}`
-          : `in the ${yr(p, y.year)} count`
-        : `on ${date(y.headcountDate)}`;
+  budgetCount(p)
+    ? budgetWords(p, y)
+    : p.fields.headcount.kind === "year"
+      ? `during ${yr(p, y.year)}`
+      : roster(p) !== null
+        ? `on ${rosterWords(p, y)}`
+        : unstated(p)
+          ? snap(p) !== null
+            ? `in ${snapWords(p, y)}`
+            : `in the ${yr(p, y.year)} count`
+          : `on ${date(y.headcountDate)}`;
 /** "to the people on the payroll on June 30, 2026", or "to the people who held a position during 2025". */
 const toPeople = (p: PayrollFile, y: PayrollYear) =>
-  p.fields.headcount.kind === "year"
-    ? `to the people who held a position during ${yr(p, y.year)}`
-    : roster(p) !== null
-      ? `to the people on ${rosterWords(p, y)}`
-      : unstated(p)
-        ? snap(p) !== null
-          ? `to the people in ${snapWords(p, y)}`
-          : `to the people in the ${yr(p, y.year)} count`
-        : `to the people on the payroll on ${date(y.headcountDate)}`;
+  budgetCount(p)
+    ? `to the ${unitOf(p)[1]} ${budgetWords(p, y)}`
+    : p.fields.headcount.kind === "year"
+      ? `to the people who held a position during ${yr(p, y.year)}`
+      : roster(p) !== null
+        ? `to the people on ${rosterWords(p, y)}`
+        : unstated(p)
+          ? snap(p) !== null
+            ? `to the people in ${snapWords(p, y)}`
+            : `to the people in the ${yr(p, y.year)} count`
+          : `to the people on the payroll on ${date(y.headcountDate)}`;
 /** When a salary figure applies: the headcount date, or the year. */
 const asOf = (p: PayrollFile, y: PayrollYear) =>
-  p.fields.headcount.kind === "year" || unstated(p) ? yr(p, y.year) : date(y.headcountDate);
+  p.fields.headcount.kind === "year" || unstated(p) || budgetCount(p)
+    ? yr(p, y.year)
+    : date(y.headcountDate);
 /** One year, or one roster: no trend, no change from a year before, no range across years. */
 const oneYear = (p: PayrollFile) => p.years.length === 1;
 /** "Employees", or "People" for a file of everyone who held a position during the year. */
@@ -228,40 +238,46 @@ const peopleWord = (p: PayrollFile) => (p.fields.headcount.kind === "year" ? "Pe
 
 /** The headcount's label: "Employees on June 30, 2026", "People who held a position in fiscal 2026". */
 const headLabel = (p: PayrollFile, y: PayrollYear) =>
-  p.fields.headcount.kind === "year"
-    ? `People who held a position in ${yr(p, y.year)}`
-    : roster(p) !== null
-      ? `${Units(p)} on ${rosterWords(p, y)}`
-      : unstated(p)
-        ? snap(p) !== null
-          ? `${Units(p)} in ${snapWords(p, y)}`
-          : `${Units(p)} in the ${yr(p, y.year)} count`
-        : `${Units(p)} on ${date(y.headcountDate)}`;
+  budgetCount(p)
+    ? `${Units(p)} for ${yr(p, y.year)}`
+    : p.fields.headcount.kind === "year"
+      ? `People who held a position in ${yr(p, y.year)}`
+      : roster(p) !== null
+        ? `${Units(p)} on ${rosterWords(p, y)}`
+        : unstated(p)
+          ? snap(p) !== null
+            ? `${Units(p)} in ${snapWords(p, y)}`
+            : `${Units(p)} in the ${yr(p, y.year)} count`
+          : `${Units(p)} on ${date(y.headcountDate)}`;
 /** Each year's headcount in words. */
 const eachYearPeople = (p: PayrollFile) =>
-  p.fields.headcount.kind === "year"
-    ? `Everyone who held a position at any time in each ${yearNoun(p)}`
-    : roster(p) !== null
-      ? `${Units(p)} on each ${yearNoun(p)}'s roster as read`
-      : unstated(p)
-        ? snap(p) !== null
-          ? `Employees in ${govWho(p)}'s ${snap(p)!.name} each ${yearNoun(p)}`
-          : `Employees counted once a year; ${govWho(p)} doesn't publish the date`
-        : countDays(p)
-          ? `Employees on one day each ${yearNoun(p)}, as ${govWho(p)} dates it (${p.years.map((y) => date(y.headcountDate)).join("; ")})`
-          : `People on the payroll on the last day of each ${yearNoun(p)}`;
+  budgetCount(p)
+    ? `${Units(p)} for each ${yearNoun(p)}, as ${govWho(p)}'s budget lists them`
+    : p.fields.headcount.kind === "year"
+      ? `Everyone who held a position at any time in each ${yearNoun(p)}`
+      : roster(p) !== null
+        ? `${Units(p)} on each ${yearNoun(p)}'s roster as read`
+        : unstated(p)
+          ? snap(p) !== null
+            ? `Employees in ${govWho(p)}'s ${snap(p)!.name} each ${yearNoun(p)}`
+            : `Employees counted once a year; ${govWho(p)} doesn't publish the date`
+          : countDays(p)
+            ? `Employees on one day each ${yearNoun(p)}, as ${govWho(p)} dates it (${p.years.map((y) => date(y.headcountDate)).join("; ")})`
+            : `People on the payroll on the last day of each ${yearNoun(p)}`;
 const trendTitle = (p: PayrollFile) =>
-  p.fields.headcount.kind === "year"
-    ? `People who held a position during the ${yearNoun(p)}`
-    : roster(p) !== null
-      ? `${Units(p)} on the roster as read`
-      : unstated(p)
-        ? snap(p) !== null
-          ? `Employees in the ${snap(p)!.name} each ${yearNoun(p)}`
-          : "Employees, counted once a year"
-        : countDays(p)
-          ? `Employees on ${govWho(p)}'s count day each ${yearNoun(p)}`
-          : `Employees on the last day of the ${yearNoun(p)}`;
+  budgetCount(p)
+    ? `${Units(p)} each ${yearNoun(p)}`
+    : p.fields.headcount.kind === "year"
+      ? `People who held a position during the ${yearNoun(p)}`
+      : roster(p) !== null
+        ? `${Units(p)} on the roster as read`
+        : unstated(p)
+          ? snap(p) !== null
+            ? `Employees in the ${snap(p)!.name} each ${yearNoun(p)}`
+            : "Employees, counted once a year"
+          : countDays(p)
+            ? `Employees on ${govWho(p)}'s count day each ${yearNoun(p)}`
+            : `Employees on the last day of the ${yearNoun(p)}`;
 /** Wages that are pay so far in the year, through the headcount date (Illinois's roster). */
 const toDate = (p: PayrollFile) => p.fields.payToDate === true;
 /** When pay was paid: "in 2025", or "so far in 2026, through December 13, 2026". */
@@ -471,8 +487,9 @@ function missingLine(p: PayrollFile, defsHref: string): string {
   ].filter((x): x is string[] => x !== null);
   const r = roster(p);
   const y = p.years.at(-1)!;
-  const day =
-    r !== null
+  const day = budgetCount(p)
+    ? ` These are ${unitOf(p)[1]} for each ${yearNoun(p)}, as ${govWho(p)}'s budget lists them, not a count of people on any day.`
+    : r !== null
       ? ` ${capitalFirst(govWho(p))} replaces its roster ${CADENCE[r.cadence]}; these are the ${unitOf(p)[1]} on ${r.asOf !== undefined ? `the roster as of ${monthWords(r.asOf)}, ${r.updated === "read" ? "read on" : "published"} ${date(y.headcountDate)}` : r.updated === "read" ? `it as read on ${date(y.headcountDate)}` : `the roster last updated ${date(y.headcountDate)}`}.`
       : unstated(p)
         ? snap(p) !== null
@@ -994,7 +1011,7 @@ function agencyCard(c: Context, p: PayrollFile): string {
     title: nOf(realAgencies(p).length, "agency", "agencies"),
     cap: `Open an agency for its ${[
       p.latest.agencies.some((a) => a.divisions !== null) ? divsWord(p) : null,
-      jobsWord(p),
+      hasJobs(p) ? jobsWord(p) : null,
       p.fields.payRates ? "salaries" : payless(p) ? null : "pay",
       p.fields.hireDates ? "years of service" : null,
     ]
@@ -1216,7 +1233,7 @@ function censusStrip(c: Context, p: PayrollFile): string {
   return card({
     id: "pr-compare",
     title: "Compared with Census",
-    cap: `Employees per 1,000 residents in ${year} (${esc(count(pop))} residents). The payroll file${p.labels.headcount === undefined ? " holds" : `'s ${esc(unitOf(p)[1])} come to`} ${esc(percent(py.headcount / census.totals.totalEmployees.amount))} of Census's count: ${esc(p.aspepBand.justification)}`,
+    cap: `${p.labels.headcount === undefined ? "Employees" : `${esc(Units(p))} in the file, and Census's employees,`} per 1,000 residents in ${year} (${esc(count(pop))} residents). The ${payless(p) ? "file" : "payroll file"}${p.labels.headcount === undefined ? " holds" : `'s ${esc(unitOf(p)[1])} come to`} ${esc(percent(py.headcount / census.totals.totalEmployees.amount))} of Census's count: ${esc(p.aspepBand.justification)}`,
     body: `${barRows(rows, "pr-rows")}<p class="cap"><a href="#pr-census">${esc(compareHead(p))}</a>, on Census's measure, is below.</p>`,
   });
 }
@@ -1256,7 +1273,9 @@ function reconciliationNote(p: PayrollFile, explain = false): string {
     const years = [...new Set(pub.map((r) => r.year))];
     // A publisher's own total in the same table ("The City's own ... total"), or another's figures.
     const own = /^The (City|State|District)'s own\b/.test(pub[0]!.note);
-    const against = own ? `${govWho(p)}'s own totals` : `${crossChecker(pub[0]!.note)}'s figures`;
+    const against = own
+      ? `${govWho(p)}'s own totals in the same file`
+      : `${crossChecker(pub[0]!.note)}'s published figures`;
     // Only the figures the file has: no overtime without a pay-type split, no wages without wages.
     const checked = hasPayTypes(p)
       ? `${Units(p)}, wages and overtime`
@@ -1265,8 +1284,8 @@ function reconciliationNote(p: PayrollFile, explain = false): string {
         : Units(p);
     items.push(
       years.length === 1
-        ? `${checked} equal ${against} from the same file for ${yr(p, years[0]!)}.`
-        : `${checked} equal ${against} from the same files for ${years.length} years (${yr(p, years[0]!)} to ${years.at(-1)}).`,
+        ? `${checked} equal ${against} for ${yr(p, years[0]!)}.`
+        : `${checked} equal ${against} for ${years.length} years (${yr(p, years[0]!)} to ${years.at(-1)}).`,
     );
   }
   const census = by("aspep_headcount");
@@ -1381,7 +1400,7 @@ export function payrollTab(c: Context, p: PayrollFile, census: string): string {
   return `<div class="pr">${pageHead({
     above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>${esc(stampWord(p))}, ${esc(roster(p) === null ? y.label : rosterWords(p, y))}</span></p>`,
     title: "Workforce",
-    sub: `Who works for ${esc(c.who)}${payless(p) ? "" : " and what they're paid"}, from ${esc(publisherOf(p))} ${payless(p) ? "files" : "payroll files"}. ${esc(p.definitions.headcount.split(". ")[0] ?? "")}.`,
+    sub: `${p.labels.headcount === undefined ? `Who works for ${esc(c.who)}` : `${esc(Units(p))} in ${esc(c.who)}`}${payless(p) ? "" : " and what they're paid"}, from ${esc(publisherOf(p))} ${payless(p) ? "files" : "payroll files"}. ${esc(p.definitions.headcount.split(". ")[0] ?? "")}.`,
   })}${stack(
     keyFigures(c, p),
     org,
@@ -1469,7 +1488,7 @@ function divisionTable(c: Context, p: PayrollFile, a: PayrollAgency): string {
   return card({
     id: "pr-divisions",
     title: nOf(a.divisions.length, divOne(p), divsWord(p)),
-    cap: `${p.labels.division.one === "division" ? "The units the payroll file names (an office, a facility, sometimes a shift)" : `The file's ${esc(divsWord(p))}`} with ${MIN_DIVISION} or more people. Those with ${count(DIVISION_PAGE_MIN)} or more open to a page of their own.`,
+    cap: `${p.labels.division.one === "division" ? "The units the payroll file names (an office, a facility, sometimes a shift)" : `The file's ${esc(divsWord(p))}`} with ${MIN_DIVISION} or more ${p.labels.headcount === undefined ? "people" : esc(unitOf(p)[1])}. Those with ${count(DIVISION_PAGE_MIN)} or more open to a page of their own.`,
     body: `${plainTable({
       caption: `${capital(divsWord(p))}, ${a.name}`,
       heads: [

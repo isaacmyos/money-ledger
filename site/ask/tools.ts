@@ -808,13 +808,15 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
       : `pay so far in the year, through ${pub.payThrough} (year-to-date gross, not a whole year's pay)`;
   const who = pub.headcountDuringYear
     ? `${countText(y.headcount)} people held a position during the year`
-    : day.kind === "roster"
-      ? `${countText(y.headcount)} ${unit} on the roster ${day.asOf !== undefined ? `as of ${day.asOf} (published ${y.headcountDate})` : `${day.updated === "read" ? "as read on" : "last updated"} ${y.headcountDate}`}, which the publisher replaces ${day.cadence}`
-      : day.kind === "unstated"
-        ? day.snapshot !== undefined
-          ? `${countText(y.headcount)} ${unit} in ${day.snapshot}`
-          : `${countText(y.headcount)} ${unit} in the year's count (the publisher doesn't say which day it is taken)`
-        : `${countText(y.headcount)} ${unit} on ${y.headcountDate}`;
+    : day.kind === "budget"
+      ? `${countText(y.headcount)} ${unit} in the year's budget, as the publisher's budget lists them (not a count of people on any day)`
+      : day.kind === "roster"
+        ? `${countText(y.headcount)} ${unit} on the roster ${day.asOf !== undefined ? `as of ${day.asOf} (published ${y.headcountDate})` : `${day.updated === "read" ? "as read on" : "last updated"} ${y.headcountDate}`}, which the publisher replaces ${day.cadence}`
+        : day.kind === "unstated"
+          ? day.snapshot !== undefined
+            ? `${countText(y.headcount)} ${unit} in ${day.snapshot}`
+            : `${countText(y.headcount)} ${unit} in the year's count (the publisher doesn't say which day it is taken)`
+          : `${countText(y.headcount)} ${unit} on ${y.headcountDate}`;
   const summary = [
     !pub.wages
       ? `${place.name}'s payroll, ${y.label}: ${who}. ${pub.rates === false ? "The file publishes no pay figures." : "The file publishes salaries or pay rates, not wages paid."}`

@@ -309,6 +309,12 @@ const fields = z.strictObject({
     }),
     z.strictObject({ kind: z.literal("year") }),
     /**
+     * Each year's budgeted positions as the publisher's budget lists them, with no count day
+     * (Maryland's full-time equivalents): `headcountDate` is the year's last day for filing only,
+     * and the pages say "for fiscal 2025, as the State's budget lists them", never a day.
+     */
+    z.strictObject({ kind: z.literal("budget") }),
+    /**
      * The publisher's current roster, which it replaces on a cadence and doesn't keep (Virginia
      * Beach's table, replaced monthly): one count of who is listed. `updated: "stated"` when
      * `headcountDate` is the publisher's own date for the roster (its last update), `"read"` when

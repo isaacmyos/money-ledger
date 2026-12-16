@@ -272,7 +272,17 @@ describe("fields a file doesn't publish", () => {
           expect(pay, where).not.toContain(`most at ${name}`);
         }
         if (p.labels.job.one !== "job title") expect(pay, where).not.toMatch(/job title/i);
-        if (p.labels.division.one !== "division") expect(pay, where).not.toMatch(/\bdivisions?\b/i);
+        // (A unit's own name, "Compliance Division", is the publisher's, not a label.)
+        if (p.labels.division.one !== "division") {
+          const names = p.latest.agencies.flatMap((g) => [
+            g.name,
+            ...(g.divisions ?? []).map((d) => d.name),
+          ]);
+          const bare = names
+            .sort((x, y) => y.length - x.length)
+            .reduce((t, n) => t.split(n).join(" "), pay);
+          expect(bare, where).not.toMatch(/\bdivisions?\b/i);
+        }
       }
       const tab = text(own.find(([path]) => path === `${f.place.slug}/workforce`)![1]);
       const missing = [
@@ -385,6 +395,20 @@ describe("fields a file doesn't publish", () => {
         const real = p.latest.agencies.length - p.groupings!.length;
         expect(tab, p.name).toContain(`${real} agencies`);
       }
+      // A year's budgeted positions, with no count day: said as the budget's, never a count.
+      if (p.fields.headcount.kind === "budget") {
+        expect(tab, p.name).toMatch(/as the (City|State)'s budget lists them/);
+        // The payroll layer only: Census's section below has its own words.
+        for (const [path, html] of own) {
+          const at = html.indexOf('id="pr-census"');
+          expect(text(at < 0 ? html : html.slice(0, at)), path).not.toMatch(
+            /counted once a year|last day of|Employees (on|in) /,
+          );
+        }
+      }
+      // A file that counts something other than people says so in its privacy note too.
+      if (p.labels.headcount !== undefined)
+        expect(p.suppression.note, p.name).toContain(`fewer than 3 ${p.labels.headcount.many}`);
       // A file with no pay-type split never claims to check overtime.
       if (!p.fields.payTypes) expect(tab, p.name).not.toMatch(/wages and overtime equal/);
       // One year (or one roster): no trend, no change from or since an earlier year, no range.

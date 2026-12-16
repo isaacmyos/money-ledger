@@ -49,6 +49,7 @@ const PAGES = {
   "charlotte, one quarterly snapshot a year": "/nc/charlotte/workforce/",
   "new york, filled positions": "/ny/workforce/",
   "washington, 2011 to 2013": "/wa/workforce/",
+  "maryland, budgeted positions": "/md/workforce/",
 } as const;
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

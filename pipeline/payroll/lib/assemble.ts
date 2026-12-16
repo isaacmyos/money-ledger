@@ -38,7 +38,9 @@ export function suppressionNote(
   ];
   const named =
     levels.length === 1 ? levels[0]! : `${levels.slice(0, -1).join(", ")} and ${levels.at(-1)!}`;
-  return `${named.charAt(0).toUpperCase()}${named.slice(1)} with fewer than ${MIN_GROUP} people are never listed by name: they are counted together as "Other". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people.`;
+  // A file that counts positions, not people (labels.headcount), says so.
+  const unit = labels.headcount?.many ?? "people";
+  return `${named.charAt(0).toUpperCase()}${named.slice(1)} with fewer than ${MIN_GROUP} ${unit} are never listed by name: they are counted together as "Other". No employee's name or ID is stored or shown; every figure is a total, an average or a count${unit === "people" ? " of people" : ""}.`;
 }
 export const SUPPRESSION_NOTE = suppressionNote();
 

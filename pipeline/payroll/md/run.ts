@@ -177,7 +177,7 @@ async function main(): Promise<void> {
     const period = yearPeriod(BASIS, y);
     const res = aggregateYear({
       period,
-      // The State doesn't date its counts (fields.headcount stated: false): the year's last day
+      // The State doesn't date its counts (fields.headcount kind "budget"): the year's last day
       // is kept for filing only and never printed.
       headcountDate: period.periodEnd,
       positions: mdPositions(rows, y, names),
@@ -380,7 +380,7 @@ async function main(): Promise<void> {
       fields: {
         schedule: { kind: "none" },
         temporary: false,
-        headcount: { kind: "date", stated: false },
+        headcount: { kind: "budget" },
         jobs: false,
       },
       labels: MD_LABELS,
