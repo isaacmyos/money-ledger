@@ -8,10 +8,12 @@ import { cx, esc } from "../html.ts";
 export const MAX_SORTS = 4;
 
 /**
- * Past this many rows only the first order is drawn in the page; the others are each a list of
- * row numbers that ui.js turns into rows when the reader picks that order (interactions.ts,
- * initSortOrders). Without JavaScript the table keeps its first order and offers no other. A
- * long table drawn once per order made pages of several megabytes (a city with 900 departments).
+ * In a table that asks for it (`lazyOrders`), past this many rows only the first order is drawn
+ * in the page; the others are each a list of row numbers that ui.js turns into rows when the
+ * reader picks that order (interactions.ts, initSortOrders). Without JavaScript such a table keeps
+ * its first order and offers no other, so it's for long tables whose other orders are a
+ * convenience (the Payees tab's: a city with 900 departments made a page of 6 MB), never for one
+ * whose sorting must work without JavaScript (the national findings tables).
  */
 export const LAZY_ROWS = 60;
 
@@ -45,6 +47,8 @@ export interface SortTableProps {
    * `noun` names the rows in the control ("Show all 118 agencies").
    */
   limit?: { rows: number; noun: string } | undefined;
+  /** Past LAZY_ROWS rows, draw only the first order and let ui.js draw the others. */
+  lazyOrders?: true | undefined;
 }
 
 /** Plain code-unit order, so a list never depends on the machine's locale. */
@@ -79,7 +83,7 @@ export function sortTable(p: SortTableProps): string {
   const row = (r: SortRow, i: number): string =>
     `<tr${cut !== null && i >= cut ? ' class="st-x"' : ""}>${built.get(r) ?? ""}`;
   const name = `${p.id}-sort`;
-  const lazy = p.rows.length > LAZY_ROWS && p.sorts.length > 1;
+  const lazy = p.lazyOrders === true && p.rows.length > LAZY_ROWS && p.sorts.length > 1;
   const choices = p.sorts
     .map(
       (s, i) =>

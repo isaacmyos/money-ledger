@@ -189,7 +189,12 @@ describe("a long sort table", () => {
       cells: [`Agency ${String(i).padStart(3, "0")}`, String(i)],
       values: { amount: i },
     }));
-    const html = sortTable({ ...props, rows: many, limit: { rows: 25, noun: "agencies" } });
+    const html = sortTable({
+      ...props,
+      rows: many,
+      limit: { rows: 25, noun: "agencies" },
+      lazyOrders: true,
+    });
     // The rows once, in the first order (largest first); the name order is their row numbers.
     expect(html.match(/<th scope="row">/g)).toHaveLength(many.length);
     const order = /<tbody class="st-by-1" data-order="([\d,]+)"><\/tbody>/.exec(html)?.[1];
@@ -197,5 +202,10 @@ describe("a long sort table", () => {
     // Without JavaScript only the first order is offered.
     expect(html).toMatch(/<label class="js-only"><input class="st-opt-1"/);
     expect(html).not.toMatch(/<label class="js-only"><input class="st-opt-0"/);
+    // A table that doesn't ask for it sorts without JavaScript, however long.
+    const full = sortTable({ ...props, rows: many });
+    expect(full.match(/<th scope="row">/g)).toHaveLength(many.length * 2);
+    expect(full).not.toContain("data-order");
+    expect(full).not.toContain("js-only");
   });
 });

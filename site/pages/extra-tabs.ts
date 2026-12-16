@@ -346,6 +346,7 @@ export function agenciesTab(c: Context): string {
     body: sortTable({
       id: "agency-table",
       limit: { rows: 25, noun: "agencies" },
+      lazyOrders: true,
       caption: `Payments by agency, ${y.label}`,
       columns: [
         { label: "Agency" },
@@ -448,6 +449,7 @@ export function agenciesTab(c: Context): string {
             body: `${sortTable({
               id: "payee-table",
               limit: { rows: 25, noun: "payees" },
+              lazyOrders: true,
               caption: `Largest payees, ${y.label}`,
               columns: [
                 { label: "Payee" },
