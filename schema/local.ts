@@ -100,10 +100,12 @@ export const SCHOOL_ROW_LENGTH = 13;
 export const T = { units: 0, revenue: 1, spending: 2, debt: 3, fromLocal: 4, toLocal: 5 } as const;
 
 /**
- * Size budget for the layer in dist/, per state: files and bytes under /<st>/local/. The table
- * holds every unit; pages go only to the largest (LOCAL_PAGES in site/pages/local.ts).
+ * Size budget for the layer in dist/, per state: files and bytes under /<st>/local/ (every deploy
+ * stores a full copy of dist/, under the host's storage cap). The table holds every unit; pages go
+ * only to the largest (LOCAL_PAGES in site/pages/local.ts). Aim for `targetBytes`; `bytes` is the
+ * limit the tests enforce. Minnesota: 55 files, 1.4 MB; Texas, with 5,594 governments, 1.8 MB.
  */
-export const LOCAL_BUDGET = { files: 150, bytes: 8_000_000 } as const;
+export const LOCAL_BUDGET = { files: 60, bytes: 2_000_000, targetBytes: 1_500_000 } as const;
 
 /**
  * How close the units must come to Census's published local totals in a complete year: a quarter

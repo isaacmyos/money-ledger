@@ -77,7 +77,7 @@ test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("the tab still shows the largest governments, linked", async ({ page }) => {
     await page.goto("/mn/local/");
-    await expect(page.locator("#lg-table tbody tr")).toHaveCount(150);
+    await expect(page.locator("#lg-table tbody tr")).toHaveCount(100);
     await expect(page.locator("#lg-table tbody tr").first()).toContainText("Hennepin County");
     await expect(page.locator(".js-only").first()).toBeHidden();
   });

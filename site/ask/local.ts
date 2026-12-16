@@ -101,16 +101,34 @@ function unitsOf(l: AskLocal): Unit[] {
     i,
     name,
     type: LETTER_TYPE.get(l.types[i] ?? "") ?? "special_district",
-    county: counties[i] ?? "",
+    county: counties[l.county[i] ?? -1] ?? "",
     page: links.get(i) ?? `${l.href}?q=${encodeURIComponent(name)}`,
   }));
 }
 
-const rowIn = (l: AskLocal, i: number, year: number) => l.f[i]?.find((r) => r[0] === year);
+/** Each unit's rows, [year, residents, revenue, spending, debt], decoded once per file. */
+const decoded = new WeakMap<AskLocal, number[][][]>();
+function rowsOf(l: AskLocal): number[][][] {
+  let out = decoded.get(l);
+  if (out === undefined) {
+    const rows: number[][][] = l.types.split("").map(() => []);
+    for (const c of l.y) {
+      let at = 0;
+      c.i.forEach((gap, j) => {
+        at += gap;
+        rows[at]?.push([c.year, c.p[j]!, c.r[j]!, c.x[j]!, c.d[j]!]);
+      });
+    }
+    out = rows;
+    decoded.set(l, out);
+  }
+  return out;
+}
+const rowIn = (l: AskLocal, i: number, year: number) => rowsOf(l)[i]?.find((r) => r[0] === year);
 
 /** One government's figures, every year, with per-resident figures and the change. */
 function unitFacts(l: AskLocal, u: Unit) {
-  const rows = l.f[u.i] ?? [];
+  const rows = rowsOf(l)[u.i] ?? [];
   const years = rows.map((r) => ({
     year: r[0]!,
     spending: r[3]! * 1000,
@@ -148,8 +166,8 @@ function unitFacts(l: AskLocal, u: Unit) {
       s.length === 0
         ? null
         : { fiscal_year: s[0], students: s[1], current_spending_per_student: s[2] },
-    largest_spending: (l.top[u.i] ?? []).map(([key, amount]) => ({
-      category: key,
+    largest_spending: (l.top[u.i] ?? []).map(([k, amount]) => ({
+      category: l.keys[k] ?? "other",
       amount: amount * 1000,
     })),
   };

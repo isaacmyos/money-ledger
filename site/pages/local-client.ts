@@ -3,14 +3,17 @@
 // counties, links), then one file per year (y2022.json, …) as the reader picks a year. Without it
 // the page shows the largest governments of the lead year.
 import { count, money } from "../ui/format.ts";
+import { unpackNames } from "./local-names.ts";
 
 interface Index {
   years: number[];
   complete: number[];
   lead: number;
   names: string;
+  words: string[];
   types: string;
   counties: string;
+  county: number[];
   links: [number, string][];
 }
 /** pages/local.ts, LocalYearFile. */
@@ -190,14 +193,20 @@ function init(): void {
   };
 
   const loadYear = async (y: number): Promise<void> => {
-    if (!years.has(y)) years.set(y, await json<YearFile>(`${base}y${y}.json`));
+    if (years.has(y)) return;
+    const file = await json<YearFile>(`${base}y${y}.json`);
+    // Unit indices come as gaps from the one before.
+    let at = 0;
+    file.i = file.i.map((gap) => (at += gap));
+    years.set(y, file);
   };
 
   const start = async (): Promise<void> => {
     try {
       index = await json<Index>(`${base}index.json`);
-      names = index.names.split("\n");
-      counties = index.counties.split("\n");
+      names = unpackNames(index.names, index.words);
+      const list = index.counties.split("\n");
+      counties = index.county.map((k) => list[k] ?? "");
       links = new Map(index.links);
       const y = Number(params.get("year"));
       if (index.years.includes(y)) yearSel.value = String(y);

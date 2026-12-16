@@ -57,7 +57,7 @@ The run, per state:
 6. Links the site's own cities (`data/cities.json`, `financeUnit.censusId`) and special districts' functions.
 7. Sums the totals by kind and year, runs the checks, writes `data/local/<fips>.json` only if it validates, and writes `data/sources/local.json` and the manifest.
 
-The run prints each check. A failed check stops it.
+The run prints each check. A state with a failed check is held back: its file isn't written, the run goes on with the other states and exits with an error listing the failures. Record a held state in your report; it stays off the site until the gap is explained.
 
 ## Reconciliation (non-negotiable)
 
@@ -69,15 +69,21 @@ The run prints each check. A failed check stops it.
 - **`coverage`** (sample years): the listed governments' share of Census's estimate for all of them; it may not exceed 1. Minnesota: 87% to 90%.
 - **`employees`** (2012, 2017, 2022): every government's March employees against the Workforce tab's local figure (state and local less the state government, `data/workforce/<fips>.json`), within 2%. Minnesota: 99.3% to 99.8%.
 
-A failure means a mapping gap, a duplicated or lost government, or a parse slip: find which. Never widen the tolerance to pass a state; if Census itself is inconsistent, write the evidence in `reconcile.ts` or the schema comment, as the 2022 revision is.
+A failure means a mapping gap, a duplicated or lost government, a parse slip, or Census's own revision of the unit file: find which. Never widen the tolerance to pass a state; the state stays out and the lead decides.
+
+Held back so far (December 16, 2026), both from Census revising its 2022 unit file (posted July 15, 2026) after it made the 2022 state-by-level file:
+
+- **Illinois:** townships' debt, 2022: $74.4 million in the unit file against $76.2 million published (long-term debt, item 49U), 97.7%.
+- **Pennsylvania:** townships' revenue and spending, 2022: 99.7% and 99.65% (items E29, E89, U99 and others revised).
 
 ## Size budget (non-negotiable)
 
-Each deploy stores a full copy of `dist/`. Per state, the layer under `/<st>/local/` holds at most `LOCAL_BUDGET`: **150 files and 8 MB**. `tests/site/local.test.ts` holds every state with a file to it.
+Each deploy stores a full copy of `dist/`. Per state, the layer under `/<st>/local/` holds at most `LOCAL_BUDGET`: **60 files and 2 MB, aiming for 1.5 MB**. `tests/site/local.test.ts` holds every state with a file to it.
 
-- Pages go only to the largest governments (`localPlan`): the 10 largest of each kind, then the rest by spending in the lead year, up to `LOCAL_PAGES` (120). The site's own cities never get a second page; their rows link to their city pages.
-- Everything else is a row in the one table, served as `index.json` plus one `y<year>.json` per finance year (13 files).
-- Minnesota: 135 files, 4.7 MB. A state with many more governments (Illinois, Pennsylvania, Texas) has the same page count, and larger JSON: check its bytes, and if it is over, ask for a smaller plan in the requests file rather than raising the budget.
+- Pages go only to the largest governments (`localPlan`): the 4 largest of each kind, then the rest by spending in the lead year, up to `LOCAL_PAGES` (40). The site's own cities never get a second page; their rows link to their city pages. Unit pages use plain tables, no popover per figure, to stay near 21 KB.
+- Everything else is a row in the one table, served as `index.json` plus one `y<year>.json` per finance year (13 files), all years kept. The JSON is compact: columns, not objects; unit indices as gaps; each county name once; common words in names shortened (`local-names.ts`).
+- Minnesota: 55 files, 1.4 MB. Texas (5,594 governments): 55 files, 1.8 MB. A state over 2 MB needs a smaller plan from the lead, never a bigger budget.
+- Ask AI's file for a state (`dist/_ask/local/<fips>.json`) is outside this budget: about 0.6 MB for Minnesota, 1 MB for Texas.
 - `data/local/<fips>.json` (Minnesota: 2.9 MB) is never copied into `dist/`.
 
 ## What the site shows (no code per state)
@@ -85,7 +91,7 @@ Each deploy stores a full copy of `dist/`. Per state, the layer under `/<st>/loc
 The file lights up the state's **Local** tab (it replaces the Cities tab in the bar; `/<st>/cities/` stays, under Local):
 
 - Above the fold: governments listed, what they spent (Census's net total), per resident, employees in March, then "By kind of government" beside "Largest".
-- The table of every government: search, kind and year filters, totals or per resident (per student for school districts; employees per 1,000 residents), sort by any column; 150 rows in the HTML for readers without JavaScript.
+- The table of every government: search, kind and year filters, totals or per resident (per student for school districts; employees per 1,000 residents), sort by any column; 100 rows in the HTML for readers without JavaScript.
 - "How the governments add up to Census's total": the reconciliation, year by year.
 - A page per large government: KPI tiles, where it goes and where it comes from (school districts: F-33 revenue by level, salaries and benefits), every year, and the median of governments of the same kind and size in the state.
 - Ask AI's `get_local`: a government by name, a ranking within a kind and year, or the state's totals by kind, every figure computed in code.
@@ -94,7 +100,7 @@ The file lights up the state's **Local** tab (it replaces the Cities tab in the 
 
 Add your state to the Minnesota-style checks only if something about it is special. Then run:
 
-- `npx vitest run --pool=forks --maxWorkers=1 tests/local tests/site/local.test.ts tests/site/tabs.test.ts`
+- `npx vitest run --pool=forks --maxWorkers=1 tests/local tests/site/local.test.ts tests/site/tabs.test.ts` (the site test checks every state's size and that each of the site's cities in it links to its city page)
 - `CI=true npm run -s check`
 - `npm run -s build` and, for a first state of a new shape, `npx playwright test e2e/local.spec.ts`.
 

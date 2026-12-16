@@ -366,7 +366,7 @@ async function main(): Promise<void> {
         (sys.ncesId !== null ? nces.get(sys.ncesId) : undefined);
       const d = id === undefined ? undefined : drafts.get(id);
       if (d === undefined || d.type !== "school_district") {
-        unmatchedSchools.push(`${sys.name} (${year})`);
+        unmatchedSchools.push(`${sys.state} ${sys.name} (${year})`);
         continue;
       }
       if (sys.ncesId !== null) d.ncesId = sys.ncesId;
@@ -401,6 +401,8 @@ async function main(): Promise<void> {
     if (d !== undefined && r.FUNCTION_NAME) d.function = functionName(r.FUNCTION_NAME);
   }
 
+  if (problems.length > 0) throw new Error(`Problems:\n  ${problems.join("\n  ")}`);
+  const held: string[] = [];
   // 7. Each state's file: totals, checks, notes.
   for (const s of states) {
     const units: LocalUnit[] = unitsOf(s.fips)
@@ -484,10 +486,11 @@ async function main(): Promise<void> {
       }, 0);
       checks.push(employeeCheck(year, ours, sl - st));
     }
-    const failed = checks.filter((c) => !c.ok);
-    for (const c of failed)
-      problems.push(
-        `${s.postal} ${c.year} ${c.kind} ${c.what}: ours ${c.ours}, Census ${c.theirs} (${c.ratio})`,
+    const failed = checks
+      .filter((c) => !c.ok)
+      .map(
+        (c) =>
+          `${s.postal} ${c.year} ${c.kind} ${c.what}: ours ${c.ours}, Census ${c.theirs} (${c.ratio})`,
       );
     const schoolYears = SCHOOL_YEARS.filter((y) => units.some((u) => u.s.some((r) => r[0] === y)));
     const deps = dependent.get(s.fips)?.size ?? 0;
@@ -535,20 +538,29 @@ async function main(): Promise<void> {
     const counts = LOCAL_TYPES.map((t) => `${t} ${units.filter((u) => u.type === t).length}`).join(
       ", ",
     );
+    const lostSchools = unmatchedSchools.filter((x) => x.startsWith(`${s.fips} `));
     log(
-      `${s.postal}: ${units.length} units (${counts}); ${unmatchedSchools.length} F-33 rows unmatched`,
+      `${s.postal}: ${units.length} units (${counts}); ${lostSchools.length} F-33 rows unmatched`,
     );
-    if (unmatchedSchools.length > 0)
-      log(`  unmatched schools: ${unmatchedSchools.slice(0, 40).join("; ")}`);
+    if (lostSchools.length > 0) log(`  unmatched schools: ${lostSchools.slice(0, 40).join("; ")}`);
     for (const c of checks)
       log(`  ${c.ok ? "ok  " : "FAIL"} ${c.year} ${c.kind} ${c.what}: ${c.ratio}`);
-    if (problems.length > 0) throw new Error(`Problems:\n  ${problems.join("\n  ")}`);
+    // A state that doesn't reconcile isn't written: it stays off the site until the gap is found.
+    if (failed.length > 0) {
+      held.push(...failed);
+      log(`  ${s.postal} held back: it doesn't reconcile with Census's published totals`);
+      continue;
+    }
     validateLocalFile(file, `data/local/${s.fips}.json`);
     await writeLocal(join(REPO, OUT_DIR, `${s.fips}.json`), file);
   }
 
   await writeJsonIfChanged(join(REPO, SOURCES_PATH), sources);
   await writeJsonIfChanged(join(REPO, MANIFEST_PATH), sortedManifest(manifest));
+  if (held.length > 0) {
+    console.error(`Held back, not reconciled:\n  ${held.join("\n  ")}`);
+    process.exitCode = 1;
+  }
 }
 
 /** One unit to a line, so a year's update reads as a short diff. */

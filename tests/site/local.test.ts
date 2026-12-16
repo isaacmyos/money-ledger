@@ -4,6 +4,7 @@
 // the layer stays inside its size budget, and reader text follows the site's rules. Ask AI's
 // get_local reads the same file, computes its figures in code and passes the number check.
 import { beforeAll, describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { LOCAL_BUDGET, LOCAL_TYPES, TYPE_WORDS as SCHEMA_WORDS } from "../../schema/local.ts";
 import { askData } from "../../site/ask/facts.ts";
@@ -22,6 +23,7 @@ import {
   TYPE_LETTER,
 } from "../../site/pages/local.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
+import { unpackNames } from "../../site/pages/local-names.ts";
 import { tabsFor } from "../../site/pages/tabs.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -109,6 +111,7 @@ describe("the Local tab", () => {
         files.reduce((s, x) => s + Buffer.byteLength(x.body), 0);
       expect(html.length + files.length, f.name).toBeLessThanOrEqual(LOCAL_BUDGET.files);
       expect(bytes, f.name).toBeLessThanOrEqual(LOCAL_BUDGET.bytes);
+      if (f.stateId === "27") expect(bytes).toBeLessThanOrEqual(LOCAL_BUDGET.targetBytes);
     }
   });
 
@@ -132,14 +135,32 @@ describe("the Local tab", () => {
     }
   });
 
+  it("links every one of the site's cities in a state with the layer to its own page", () => {
+    const list = JSON.parse(readFileSync(join(ROOT, "data", "cities.json"), "utf8")) as {
+      cities: { id: string; slug: string; financeUnit: { censusId: string } }[];
+    };
+    let checked = 0;
+    for (const city of list.cities) {
+      const f = localFile(data, city.id.slice(0, 2));
+      if (f === null) continue;
+      const i = f.units.findIndex((u) => u.id === city.financeUnit.censusId);
+      expect(i, city.slug).toBeGreaterThanOrEqual(0);
+      expect(f.units[i]!.placeId, city.slug).toBe(city.id);
+      expect(localPlan(data, f).links.get(i), city.slug).toBe(`/${city.slug}/`);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(1);
+  });
+
   it("serves the table one file per year, with a row for every government listed", () => {
     const f = localFile(data, "27")!;
     const files = new Map(localDataFiles(data).map((x) => [x.path, x.body]));
     const index = JSON.parse(files.get("mn/local/data/index.json")!) as {
       names: string;
+      words: string[];
       types: string;
     };
-    expect(index.names.split("\n")).toHaveLength(f.units.length);
+    expect(unpackNames(index.names, index.words)).toEqual(f.units.map((u) => u.name));
     expect(index.types).toHaveLength(f.units.length);
     for (const y of f.financeYears) {
       const file = JSON.parse(files.get(`mn/local/data/y${y}.json`)!) as { i: number[] };

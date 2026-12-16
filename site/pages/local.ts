@@ -44,14 +44,15 @@ import { extraData } from "./extras-data.ts";
 import { revenueLabel, spendingLabel } from "./labels.ts";
 import type { Context } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
+import { packNames } from "./local-names.ts";
 
 export { LOCAL_BUDGET };
 /** Governments with a page of their own, at most. */
-export const LOCAL_PAGES = 120;
+export const LOCAL_PAGES = 40;
 /** At least this many of each type get a page, when the type has them, before the rest by size. */
-export const LOCAL_PAGES_PER_TYPE = 10;
+export const LOCAL_PAGES_PER_TYPE = 4;
 /** Rows drawn in the tab itself, before the script loads the rest. */
-export const STATIC_ROWS = 150;
+export const STATIC_ROWS = 100;
 /** The script that runs the table (local-client.ts, bundled by the build). */
 export const LOCAL_JS_PATH = "/local.js";
 
@@ -549,24 +550,23 @@ function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: strin
     .map((key, j) => ({ key, amount: last[F.sources + j]! }))
     .filter((x) => x.amount !== 0)
     .sort((a, b) => b.amount - a.amount);
-  const bars = <K extends string>(
+  /** A plain table: pages stay light (no popover per figure), as the payroll pages do. */
+  const table = <K extends string>(
+    caption: string,
     list: { key: K; amount: number }[],
     label: (key: K) => string,
-  ): BarRow[] => {
-    const max = Math.max(0, ...list.map((x) => x.amount));
-    return list.map((x) => ({
-      name: esc(label(x.key)),
-      small:
-        n === null
-          ? undefined
-          : esc(
-              `${money((x.amount * 1000) / n, { style: "exact" }).replace(/\.\d+$/, "")} per ${per}`,
-            ),
-      display: show(k(x.amount)),
-      exactLabel: `${u.name}: ${label(x.key)}, ${fiscalWords(u, year)}`,
-      bar: max > 0 && x.amount > 0 ? x.amount / max : null,
-      quiet: x.amount < 0,
-    }));
+  ): string => {
+    const total = list.reduce((x, y) => x + y.amount, 0);
+    return amountTable(
+      `${u.name}: ${caption}`,
+      list.map((x) => ({
+        label: label(x.key),
+        amount: x.amount,
+        share: total > 0 ? x.amount / total : null,
+        per: n === null ? null : (x.amount * 1000) / n,
+      })),
+      n === null ? null : per,
+    );
   };
   const goes = card({
     id: "lg-goes",
@@ -575,11 +575,7 @@ function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: strin
     body:
       fn.length === 0
         ? `<p class="cap">No spending recorded.</p>`
-        : barRows(
-            bars(fn, (key) => spendingLabel(key, "city").list),
-            undefined,
-            { rows: 8, noun: "categories" },
-          ),
+        : table("spending by function", fn, (key) => spendingLabel(key, "city").list),
     foot: sourceChips(c, year),
   });
   const comes =
@@ -592,11 +588,7 @@ function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: strin
           body:
             src.length === 0
               ? `<p class="cap">No revenue recorded.</p>`
-              : barRows(
-                  bars(src, (key) => revenueLabel(key, "city").list),
-                  undefined,
-                  { rows: 8, noun: "sources" },
-                ),
+              : table("revenue by source", src, (key) => revenueLabel(key, "city").list),
         });
   const yearsCard = byYear(u);
   const estimated = last[F.estimated]! >= 50;
@@ -637,34 +629,46 @@ function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: strin
   };
 }
 
+/** Rows of amounts (thousands of dollars), with their share and, where known, per head. */
+function amountTable(
+  caption: string,
+  rows: readonly { label: string; amount: number; share: number | null; per: number | null }[],
+  perWord: string | null,
+): string {
+  const body = rows
+    .map(
+      (r) =>
+        `<tr><th scope="row">${esc(r.label)}</th><td>${esc(money(r.amount * 1000))}</td><td>${r.share === null ? "–" : esc(percent(r.share))}</td>${perWord === null ? "" : `<td>${r.per === null ? "–" : esc(money(Math.round(r.per), { style: "exact" }))}</td>`}</tr>`,
+    )
+    .join("");
+  return `<div class="st-wrap" tabindex="0" role="region" aria-label="${esc(caption)}"><table class="st-table pe-table"><caption class="sr">${esc(caption)}</caption><thead><tr><th scope="col">What</th><th scope="col">Amount</th><th scope="col">Share</th>${perWord === null ? "" : `<th scope="col">Per ${esc(perWord)}</th>`}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
 function schoolCard(c: Context, u: LocalUnit, r: number[]): string {
   const total = r[S.federal]! + r[S.state]! + r[S.local]!;
-  const max = Math.max(r[S.federal]!, r[S.state]!, r[S.local]!);
-  const share = (x: number) => (total > 0 ? `${percent(x / total)} of revenue` : undefined);
-  const row = (name: string, x: number, small?: string): BarRow => ({
-    name: esc(name),
-    small: small === undefined ? undefined : esc(small),
-    display: show(k(x)),
-    exactLabel: `${u.name}: ${name}, fiscal ${r[S.year]}`,
-    bar: max > 0 && x > 0 ? x / max : null,
+  const row = (label: string, amount: number, share = true) => ({
+    label,
+    amount,
+    share: share && total > 0 ? amount / total : null,
+    per: r[S.enrollment]! > 0 ? (amount * 1000) / r[S.enrollment]! : null,
   });
   return card({
     id: "lg-comes",
     title: "Where it comes from",
-    cap: `Revenue in fiscal ${r[S.year]} (the ${r[S.year]! - 1}–${String(r[S.year]).slice(2)} school year), and what the district paid its staff.`,
-    body: `${barRows([
-      row("From the state", r[S.state]!, share(r[S.state]!)),
-      row("Local, mostly property taxes", r[S.local]!, share(r[S.local]!)),
-      row("Federal", r[S.federal]!, share(r[S.federal]!)),
-    ])}${barRows(
+    cap: `Revenue in fiscal ${r[S.year]} (the ${r[S.year]! - 1}–${String(r[S.year]).slice(2)} school year), its share of revenue, and what the district paid its staff.`,
+    body: amountTable(
+      `${u.name}: revenue and staff costs, fiscal ${r[S.year]}`,
       [
-        { ...row("Salaries and wages", r[S.salaries]!), bar: null },
-        { ...row("Employee benefits", r[S.benefits]!), bar: null },
-        { ...row("Construction and equipment", r[S.capital]!), bar: null },
-        { ...row("Debt outstanding", r[S.debt]!), bar: null },
+        row("From the state", r[S.state]!),
+        row("Local, mostly property taxes", r[S.local]!),
+        row("Federal", r[S.federal]!),
+        row("Salaries and wages", r[S.salaries]!, false),
+        row("Employee benefits", r[S.benefits]!, false),
+        row("Construction and equipment", r[S.capital]!, false),
+        row("Debt outstanding", r[S.debt]!, false),
       ],
-      "rows--totals",
-    )}`,
+      "student",
+    ),
     foot: chips(
       sourceChip(
         c.data,
@@ -759,12 +763,16 @@ export interface LocalIndex {
   years: number[];
   complete: number[];
   lead: number;
-  /** Names, one per line, in unit order. */
+  /** Names, one per line, in unit order, with common words shortened (see `words`). */
   names: string;
+  /** "~" and a base-36 digit in `names` stands for the word at that index. */
+  words: string[];
   /** Type initials, one per unit: c county, m municipality, t township, s special, d school. */
   types: string;
-  /** County area names, one per line. */
+  /** County area names, one per line, each once. */
   counties: string;
+  /** Per unit, the index of its county in `counties`. */
+  county: number[];
   /** [unit index, address] for units with a page here or on the site. */
   links: [number, string][];
 }
@@ -778,8 +786,9 @@ export const TYPE_LETTER: Readonly<Record<LocalType, string>> = {
 };
 
 /**
- * One year's rows, by column: unit indices, residents or students (0 when none), spending,
- * revenue and debt in thousands of dollars, employees (-1 when none).
+ * One year's rows, by column: unit indices (each as the gap from the one before, to stay small),
+ * residents or students (0 when none), spending, revenue and debt in thousands of dollars,
+ * employees (-1 when none).
  */
 export interface LocalYearFile {
   i: number[];
@@ -796,22 +805,27 @@ export function localDataFiles(data: SiteData): { path: string; body: string }[]
   for (const f of extraData(data).local?.values() ?? []) {
     const plan = localPlan(data, f);
     const base = `${stateSlug(data, f)}/local/data`;
+    const counties = [...new Set(f.units.map((u) => u.county))].sort();
+    const at = new Map(counties.map((c, i) => [c, i]));
     const index: LocalIndex = {
       years: f.financeYears,
       complete: f.censusYears,
       lead: plan.lead,
-      names: f.units.map((u) => u.name).join("\n"),
+      ...packNames(f.units.map((u) => u.name)),
       types: f.units.map((u) => TYPE_LETTER[u.type]).join(""),
-      counties: f.units.map((u) => u.county).join("\n"),
+      counties: counties.join("\n"),
+      county: f.units.map((u) => at.get(u.county)!),
       links: [...plan.links].sort((a, b) => a[0] - b[0]),
     };
     out.push({ path: `${base}/index.json`, body: JSON.stringify(index) });
     for (const y of f.financeYears) {
       const file: LocalYearFile = { i: [], p: [], x: [], r: [], d: [], e: [] };
+      let before = 0;
       f.units.forEach((u, i) => {
         const r = rowOf(u, y);
         if (r === undefined) return;
-        file.i.push(i);
+        file.i.push(i - before);
+        before = i;
         file.p.push(people(u, y) ?? 0);
         file.x.push(r[F.spending]!);
         file.r.push(r[F.revenue]!);
