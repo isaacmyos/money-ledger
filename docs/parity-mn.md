@@ -262,6 +262,7 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
   - tax breaks;
   - business subsidies.
 - **Coverage:** Census debt and pensions for all places; budgets for 100 places; everything else nowhere.
+- **Status, December 16, 2026:** the national sources for General Fund and rainy-day fund balances were triaged (gap 5). None is usable: NASBO's terms bind by use and allow personal use only, Pew's site answers with a bot challenge, and Census's cash and security holdings are assets of all funds, not fund balances. Each state's Sources tab says so, with its own audited annual report linked (`docs/fiscal-method.md`, `data/gaps.json`).
 
 ### 6. Grants (`#/grants`, `#/grants/q:<query>`)
 
@@ -400,9 +401,8 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
   - the caveats;
   - the Census federal-aid comparison;
   - a cross-state ranking.
-- **What's missing:**
-  - a multi-year trend (FFY2025 only);
-  - payments by fund and the federal-fund share of what the state actually paid, which comes from the checkbook's fund dimension.
+- **Trend: built December 16, 2026** (gap 10). The tab now shows FFY2019–2025 for every state and city, as a chart (after inflation, with actual dollars a tap away) beside a table by type of award, with FFY2026 as a marked "so far" row that is kept off the chart (`data/flows/trend.json`, `site/pages/flows-trend.ts`). A city's years count every recipient in the city, not the city government alone.
+- **What's missing:** payments by fund and the federal-fund share of what the state actually paid, which comes from the checkbook's fund dimension.
 - **Coverage:** USAspending for all places. A fund dimension would come only from checkbooks that carry fund codes.
 
 ### 12. Sources (`#/about`)
@@ -487,7 +487,7 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
 | Payees: every payee, multi-year, search | none | Missing | none |
 | Agency × payee | none | Missing | none |
 | Budget against spent, by program | none; proposed against adopted instead | Different; execution missing | 100 budget places |
-| General Fund outlook and reserve | none | Missing | none |
+| General Fund outlook and reserve | none; the Sources tab says why (no usable national source) | Missing | none |
 | Balance sheet (ACFR) | none | Missing | none |
 | Debt | `/mn/debt/` (Census) | Different basis; capacity limits missing | All |
 | Pensions | `/mn/debt/` (Census survey) | Different basis (Census, not GASB 67) | All |
@@ -501,7 +501,7 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
 | Closer look | none | Missing | none |
 | Workforce drill-down | `/mn/workforce/**` | Match or ahead; county and union missing | Payroll file MN only; Census all |
 | Local: cities, counties, schools, towns | `/mn/cities/` (Minneapolis only) | Missing | 64 cities nationally |
-| Federal grants trend and fund share | `/mn/federal-money/` (one year, by program) | Ahead on programs; trend and fund share missing | All |
+| Federal grants trend and fund share | `/mn/federal-money/` (FFY2025 by program; every year FFY2019–2025, FFY2026 marked as still reported) | Ahead on programs and the trend; fund share missing | All |
 | Search | places only | Shallower | All |
 | Ask | built, off without a key | Shallower toolset | All |
 | Feedback form | GitHub link | Missing | All |
@@ -524,12 +524,12 @@ Ranked by what a resident, reporter or skeptic loses today, weighted by how many
 | 2 | **Local governments in the state:** cities, counties, school districts and townships with peer medians | **(all)** Census Individual Unit Files: every county, municipality and township in the 2017 and 2022 Census of Governments, a sample in other years. Census school finances (F-33): every district, every year to FY2024. Census employment (ASPEP) unit files. **(some)** State-auditor local data like Minnesota's | No. The inventory is per government and doesn't list state-published local datasets: **needs triage** | **L** | **Yes:** a `local` pipeline reusing `pipeline/cities` parsing |
 | 3 | **Grants to organizations** | **(some)** The checkbook's "Grants to organizations" payees, once gap 1 adds payee × category (41). **(all)** USAspending subawards from state and city primes (federal pass-through only, and incomplete). **(some)** State grant databases: 10 machine-readable (CA, MD, VT, NYC, Chicago, Philadelphia, Seattle, Louisville, Nashville, Burlington). **(MN)** Legacy CSV | Yes, `grants`, but mostly "unknown" (74 of 115): **needs triage** | **M** (checkbook plus subawards), **L** for portals | **Yes:** one grants schema with three feeders |
 | 4 | **Per-agency pages** joining payments, payees, budget, staff and audits | **(some)** Wherever two or more of checkbook (41), budget (100) and payroll (1 now, 29 buildable) exist | Covered by those items; needs an agency name crosswalk per place | **M** | **Yes:** a shared `data/agencies/<id>.json` crosswalk and one page template |
-| 5 | **Fiscal condition:** General Fund balance and forecast, reserve against target, balance sheet, net position, budget against actual | **(all)** ACFRs (states 49 "yes" and cities 36 in inventory; URLs in transparency criterion 8). **(all states)** NASBO Fiscal Survey (General Fund balances, rainy-day funds). **(some)** Revenue forecasts and reserve reports (PDF) | `acfr` yes. NASBO and forecasts aren't listed: **needs triage** (terms and robots) | **L** (ACFR extraction), **S–M** (NASBO, if allowed) | **Yes:** the planned annual-report extraction (PROJECT.md), with arithmetic checks |
+| 5 | **Fiscal condition:** General Fund balance and forecast, reserve against target, balance sheet, net position, budget against actual | **(all)** ACFRs (states 49 "yes" and cities 36 in inventory; URLs in transparency criterion 8). **(all states)** NASBO Fiscal Survey (General Fund balances, rainy-day funds): **held**, its terms bind by use and allow personal use only. Pew's rainy-day data: **held**, bot challenge. Census cash and security holdings: not fund balances. **(some)** Revenue forecasts and reserve reports (PDF) | `acfr` yes. **Triaged December 16, 2026** (`docs/fiscal-method.md`): no usable national source; reasons in `data/gaps.json` (`fiscal`, 51 entries) | **L** (ACFR extraction), **S–M** (NASBO, only with its written permission) | **Yes:** the planned annual-report extraction (PROJECT.md), with arithmetic checks |
 | 6 | **Audit depth:** state-auditor reports, and findings among the state's subrecipients | **(all)** The FAC's pass-through fields let every place's subrecipient findings come from the existing findings pipeline. **(all states, varied formats)** Legislative or state auditor report lists | FAC needs no triage. Auditor sites appear only under `other_notable`: **needs triage** | **M** (subrecipients), **L** (report indexes) | **Yes** for subrecipients. A light shared "report index" schema for auditor reports |
 | 7 | **Search across everything** (agencies, payees, jobs, programs, local governments, reports) | **(all)** It's built from the place's own data | n/a | **M** | **Yes:** a build-time per-place search index, lazy-loaded |
 | 8 | **Closer look:** official findings for subrecipients plus statistical patterns | **(all)** FAC. **(some)** Multi-year payees from gap 1. **(all)** IRS 990 (ProPublica or IRS bulk). **(some)** Secretary of State records | Not an inventory item | **L**, plus review time per place | **Partly:** shared screens and unnamed aggregates. Named flags stay case by case and are held for the owner (ops/RULES.md) |
 | 9 | **Budget execution and programs:** spent so far, budget by program | **(MN)** Open Checkbook Budgets. **(some)** Budget portals with actuals (machine-readable `budget_enacted`: 14 states and 20 cities). **(all)** ACFR budget-to-actual schedules (General Fund) | `budget_enacted` and `acfr` | **M** | **Yes:** extend `schema/budgets.ts` with actuals and programs |
-| 10 | **Federal trend and fund share:** FFY2019–2026 trend; the share of state payments from federal funds | **(all)** USAspending for prior years. **(some)** Fund codes in checkbooks | n/a | **S** (trend), **M** (fund share) | Trend: extend `pipeline/flows`. Fund share: checkbook v2 |
+| 10 | **Federal trend and fund share:** FFY2019–2026 trend; the share of state payments from federal funds | **(all)** USAspending for prior years. **(some)** Fund codes in checkbooks | n/a | **Trend built** December 16, 2026 (all 115 places, `data/flows/trend.json`); **M** (fund share) | Trend: `pipeline/flows/trend.ts`. Fund share: checkbook v2 |
 | 11 | **Contracts and purchase orders** | **(some)** Contracts machine-readable in 21 places (Sacramento, San Diego, San Francisco, Delaware, DC, Chicago, Louisiana, New Jersey, NYC, Oregon, Washington, Wisconsin and others), with 55 partial | Yes, `contracts` | **M** framework, **S–M** per place | **Yes**, after gaps 1–3 |
 | 12 | **Tax breaks** (tax expenditure reports) | **(most states)** Transparency criterion 16 records who publishes one; mostly PDF | Partly (`data/transparency`) | **M** per state | Light shared schema; don't add across states (definitions differ) |
 | 13 | **Capital and bonding projects** | **(some)** Capital budgets and CIPs: `capital_debt` machine-readable in 17 places | Yes, `capital_debt` | **M** | Later |
@@ -570,7 +570,7 @@ Ranked by what a resident, reporter or skeptic loses today, weighted by how many
 **5. Fiscal condition.**
 
 - **ACFR extraction** is already the planned "fresher data" framework. It yields the balance sheet, net position history, debt per resident and General Fund budget-to-actual for every state and city with an ACFR.
-- **NASBO's Fiscal Survey** would give General Fund balances and rainy-day funds for all 50 states in one table, if its terms and robots allow it. That's a triage question for the owner.
+- **NASBO's Fiscal Survey** would give General Fund balances and rainy-day funds for all 50 states in one table, but its terms don't allow it: "By accessing this website, we assume you accept these terms", use is "for your own personal use", and its historical data sets need a separate agreement. Triaged December 16, 2026 with Pew (bot challenge) and Census holdings (not fund balances): `docs/fiscal-method.md`. Asking NASBO for permission is the owner's call.
 - **The forecast and outlook** (Minnesota's best Finances card) stay per state and are PDF-only.
 
 **6. Audits.**
@@ -650,14 +650,14 @@ The principle: build the shared framework once, pilot it on Minnesota (where the
 3. **Fiscal condition** (gap 5): ACFR extraction.
    - Pilot Minnesota first: the original's hand-copied FY2025 ACFR figures are the check.
    - Then Connecticut and one city.
-   - In parallel, ask the owner about NASBO.
+   - NASBO was triaged and held (December 16, 2026, `docs/fiscal-method.md`): the owner can ask NASBO for written permission, which would make the state balances an S–M job.
 4. **Search** (gap 7) and **Ask toolset** (gap 17), once the new files exist.
 5. **Closer look nationally** (gap 8): unnamed aggregate patterns and subrecipient findings first. Named flags only with the owner's approval, place by place.
 6. **Budget execution** (gap 9), **contracts** (11), **tax breaks** (12), **capital** (13): per-place depth, queued like budgets.
 
 ### Quick wins (S), any time
 
-- **Federal awards trend** for FFY2019–2026 in `pipeline/flows`, for all places.
+- ~~**Federal awards trend** for FFY2019–2026 in `pipeline/flows`, for all places.~~ Built December 16, 2026: FFY2019–2025 settled, FFY2026 marked as still reported (`data/flows/trend.json`; checks in `docs/flows-spotchecks.md`, section 6).
 - **Feedback form and inbox:** port `api/feedback.js` and `inbox.html`.
 - **Minnesota workforce extras:** county and bargaining unit, and FY2011–2015, from the files already downloaded.
 - **Minnesota checkbook extras:** FY2012–2014 and FY2027 to date, from the original's data.

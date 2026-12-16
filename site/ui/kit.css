@@ -991,8 +991,10 @@
   background: var(--surface);
 }
 
+/* A figure never breaks across lines, a minus sign included: the table scrolls instead. */
 .st-table .st-num {
   text-align: right;
+  white-space: nowrap;
 }
 
 /* ---------- Motion off ---------- */

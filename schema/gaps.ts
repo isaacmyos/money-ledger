@@ -1,4 +1,5 @@
-// Shape of data/gaps.json: why a place has no checkbook, budget, payroll or local-government file on the site, in words for
+// Shape of data/gaps.json: why a place has no checkbook, budget, payroll, local-government or
+// fiscal-condition (General Fund and rainy-day fund balances) file on the site, in words for
 // readers. The working notes behind each entry (the inventory's `blockedReason`, the checkbook
 // triage and the requests logs) are written for the people building the site; this file says the
 // same thing for the public, with the official page where anyone can look for themselves.
@@ -7,7 +8,7 @@
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
 
-export const GAP_DATASETS = ["checkbook", "budget", "payroll", "local"] as const;
+export const GAP_DATASETS = ["checkbook", "budget", "payroll", "local", "fiscal"] as const;
 export type GapDataset = (typeof GAP_DATASETS)[number];
 
 /** Why the data isn't here, in a few categories a reader can understand. */

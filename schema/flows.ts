@@ -143,6 +143,73 @@ export const flowsNationalFile = z.strictObject({
   notes: z.array(z.string()),
 });
 
+/** A year's amounts by award type, aligned with the trend file's `years`. */
+const typeSeries = z.strictObject({
+  ...keyedBy(FLOW_TYPES, z.array(dollars)).shape,
+  total: z.array(dollars),
+});
+
+/**
+ * data/flows/trend.json: the same measure as the place files (obligations by place of
+ * performance, no direct payments) for every federal fiscal year from the first trend year.
+ * Every series is aligned with `years`; a year whose awards agencies are still reporting is
+ * marked, never mixed in with the settled years.
+ */
+export const flowsTrendFile = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    years: z
+      .array(
+        z.strictObject({
+          fiscalYear: z.number().int(),
+          period: z.strictObject({ start: isoDate, end: isoDate }),
+          /** complete: closed and past USAspending's reporting lag; reporting: agencies are
+           *  still reporting its awards, so its figures are what USAspending held on `asOf`. */
+          status: z.enum(["complete", "reporting"]),
+          asOf: isoDate,
+        }),
+      )
+      .min(2),
+    /** USAspending's own totals with no place filter, direct payments included. */
+    national: keyedBy(ALL_AWARD_TYPES, z.array(dollars)),
+    places: z.array(
+      z.strictObject({
+        placeId: z.string().min(1),
+        placeKind: z.enum(["state", "city"]),
+        name: z.string().min(1),
+        /** state: apportioned like the state files; city_all_recipients: every recipient whose
+         *  award names the city as its place of performance, not the city government alone. */
+        basis: z.enum(["state", "city_all_recipients"]),
+        amounts: typeSeries,
+      }),
+    ),
+    sourceIds: z.array(z.string().min(1)).min(1),
+    notes: z.array(z.string()),
+  })
+  .superRefine((f, ctx) => {
+    const n = f.years.length;
+    f.years.forEach((y, i) => {
+      if (i > 0 && y.fiscalYear !== f.years[i - 1]!.fiscalYear + 1)
+        ctx.addIssue({ code: "custom", message: `years must run one by one (${y.fiscalYear})` });
+      if (y.status === "reporting" && i !== n - 1)
+        ctx.addIssue({ code: "custom", message: "only the last year can still be reporting" });
+    });
+    for (const type of ALL_AWARD_TYPES)
+      if (f.national[type].length !== n)
+        ctx.addIssue({ code: "custom", message: `national ${type} needs ${n} years` });
+    for (const p of f.places) {
+      for (const key of [...FLOW_TYPES, "total"] as const)
+        if (p.amounts[key].length !== n)
+          ctx.addIssue({ code: "custom", message: `${p.name} ${key} needs ${n} years` });
+      p.amounts.total.forEach((total, i) => {
+        const sum = FLOW_TYPES.reduce((t, type) => t + (p.amounts[type][i] ?? 0), 0);
+        if (sum !== total)
+          ctx.addIssue({ code: "custom", message: `${p.name}: types don't add up in year ${i}` });
+      });
+    }
+  });
+
+export type FlowsTrendFile = z.infer<typeof flowsTrendFile>;
 export type FlowsPlaceFile = z.infer<typeof flowsPlaceFile>;
 export type FlowsNationalFile = z.infer<typeof flowsNationalFile>;
 export type FlowsRankedBreakdown = z.infer<typeof ranked>;
@@ -157,3 +224,4 @@ function validator<T>(schema: z.ZodType<T>, defaultLabel: string) {
 
 export const validateFlowsPlaceFile = validator(flowsPlaceFile, "flows place file");
 export const validateFlowsNationalFile = validator(flowsNationalFile, "flows national file");
+export const validateFlowsTrendFile = validator(flowsTrendFile, "flows trend file");

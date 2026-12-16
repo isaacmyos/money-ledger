@@ -13,8 +13,10 @@ import {
 import {
   validateFlowsNationalFile,
   validateFlowsPlaceFile,
+  validateFlowsTrendFile,
   type FlowsNationalFile,
   type FlowsPlaceFile,
+  type FlowsTrendFile,
 } from "../schema/flows.ts";
 import {
   validateFindingsSummary,
@@ -87,23 +89,25 @@ async function loadFederal(DATA: string): Promise<SiteData["federal"]> {
   return { summary, ytd, functions };
 }
 
-/** Validates and loads data/flows/: one file per place plus national.json. */
+/** Validates and loads data/flows/: one file per place, national.json and trend.json. */
 async function loadFlows(DATA: string): Promise<SiteData["flows"]> {
   const dir = join(DATA, "flows");
   const byPlace = new Map<string, FlowsPlaceFile>();
   let national: FlowsNationalFile | null = null;
+  let trend: FlowsTrendFile | null = null;
   await Promise.all(
     (await jsonNames(dir)).map(async (name) => {
       const label = `data/flows/${name}`;
       const json = await readJson(join(dir, name));
       if (name === "national.json") national = validateFlowsNationalFile(json, label);
+      else if (name === "trend.json") trend = validateFlowsTrendFile(json, label);
       else {
         const file = validateFlowsPlaceFile(json, label);
         byPlace.set(file.placeId, file);
       }
     }),
   );
-  return { byPlace, national };
+  return { byPlace, national, trend };
 }
 
 /** Validates and loads data/findings/: one file per place plus summary.json. */
@@ -397,6 +401,9 @@ export async function loadSiteData(DATA: string): Promise<SiteData> {
     ...(flows.national === null
       ? []
       : [{ label: "data/flows/national.json", sourceIds: flows.national.sourceIds }]),
+    ...(flows.trend == null
+      ? []
+      : [{ label: "data/flows/trend.json", sourceIds: flows.trend.sourceIds }]),
     ...(cpi === null ? [] : [{ label: "data/prices/cpi-u.json", sourceIds: cpi.sourceIds }]),
     ...(federal.ytd?.sourceIds === undefined
       ? []

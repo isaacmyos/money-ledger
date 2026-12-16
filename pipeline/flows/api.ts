@@ -1,6 +1,6 @@
 // Typed wrappers over the three USAspending endpoints the pipeline uses.
 import { z } from "zod";
-import { CATEGORY_URL, GEOGRAPHY_URL, PERIOD, RECIPIENT_URL } from "./config.ts";
+import { CATEGORY_URL, GEOGRAPHY_URL, OVER_TIME_URL, PERIOD, RECIPIENT_URL } from "./config.ts";
 import { type FlowsContext, recordedRequest } from "./fetcher.ts";
 
 export interface Filters {
@@ -39,8 +39,9 @@ const geographyResponse = z.object({
 const categoryResponse = z.object({
   results: z.array(
     z.object({
-      code: z.string().nullable(),
-      name: z.string().nullable(),
+      // Some years have a row for awards with no awarding agency, which omits both keys.
+      code: z.string().nullish(),
+      name: z.string().nullish(),
       amount: z.number(),
     }),
   ),
@@ -66,6 +67,30 @@ export async function geography(
     );
   }
   return out;
+}
+
+const overTimeResponse = z.object({
+  group: z.literal("fiscal_year"),
+  results: z.array(
+    z.object({
+      aggregated_amount: z.number(),
+      time_period: z.object({ fiscal_year: z.string().regex(/^\d{4}$/) }),
+    }),
+  ),
+});
+
+/** Obligations by federal fiscal year, in cents, for the filters (spending_over_time). */
+export async function overTime(
+  ctx: FlowsContext,
+  filters: Filters,
+  label: string,
+): Promise<Map<number, number>> {
+  const body = { group: "fiscal_year", filters };
+  const text = await recordedRequest(ctx, OVER_TIME_URL, body, label);
+  const parsed = overTimeResponse.parse(JSON.parse(text));
+  return new Map(
+    parsed.results.map((r) => [Number(r.time_period.fiscal_year), toCents(r.aggregated_amount)]),
+  );
 }
 
 export interface CategoryRow {

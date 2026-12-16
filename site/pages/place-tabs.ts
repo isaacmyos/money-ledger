@@ -106,7 +106,7 @@ import {
 import { payrollPages } from "./payroll.ts";
 import { payeePages } from "./payees.ts";
 import { localGapTab, localPages, localTab } from "./local.ts";
-import { agenciesGapTab, budgetGapTab, gapFor, gapSentence } from "./gap-tabs.ts";
+import { agenciesGapTab, budgetGapTab, gapFor, gapSentence, seeIt } from "./gap-tabs.ts";
 
 // ---------- Frame ----------
 
@@ -1146,6 +1146,15 @@ function coverageOf(c: Context): GapItem[] {
             body: `<p><a href="/transparency/${esc(c.file.place.slug)}/">What ${esc(c.name)} publishes</a></p>`,
           },
     );
+  // No national source of General Fund and rainy-day fund balances can be used (gap 5,
+  // docs/fiscal-method.md): the Sources tab says why, with the state's own report to look at.
+  const fiscal = c.file.place.kind === "state" ? gapFor(c, "fiscal") : undefined;
+  if (fiscal !== undefined)
+    items.push({
+      status: "not_available",
+      title: "General Fund and rainy-day fund balances",
+      body: `<p>${esc(fiscal.text)}</p>${seeIt(fiscal)}`,
+    });
   return items;
 }
 

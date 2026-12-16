@@ -17,10 +17,23 @@ export const RAW_REL_DIR = "data/raw/flows";
 export const FISCAL_YEAR = 2025;
 export const PERIOD = { start: "2024-10-01", end: "2025-09-30" };
 
+/**
+ * The trend (data/flows/trend.json) runs from FY2019, the first year the original Minnesota site
+ * showed, to FISCAL_YEAR, plus the year after it, marked as still being reported.
+ */
+export const TREND_FIRST_YEAR = 2019;
+export const TREND_FILE = join(ROOT, "data", "flows", "trend.json");
+/** A federal fiscal year runs from October 1 of the year before to September 30. */
+export const periodOf = (year: number): { start: string; end: string } => ({
+  start: `${year - 1}-10-01`,
+  end: `${year}-09-30`,
+});
+
 export const API = "https://api.usaspending.gov/api/v2";
 export const GEOGRAPHY_URL = `${API}/search/spending_by_geography/`;
 export const CATEGORY_URL = `${API}/search/spending_by_category/`;
 export const RECIPIENT_URL = `${API}/recipient/`;
+export const OVER_TIME_URL = `${API}/search/spending_over_time/`;
 /** Pages a person can open (the API endpoints answer only POST requests or need a key). */
 export const SEARCH_PAGE = "https://www.usaspending.gov/search";
 export const RECIPIENT_PAGE = "https://www.usaspending.gov/recipient";

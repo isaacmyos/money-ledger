@@ -15,6 +15,8 @@ export interface FlowsContext {
   manifest: Manifest;
   today: string;
   offline: boolean;
+  /** When set, collects the manifest URL of every request made through this context. */
+  used?: Set<string>;
 }
 
 const RETRIES = 4;
@@ -39,6 +41,12 @@ async function send(url: string, body: string | null): Promise<string> {
   throw lastError;
 }
 
+/** The URL a request is recorded under in the manifest (POST requests carry their hash). */
+export function manifestUrlFor(url: string, body: object | null): string {
+  if (body === null) return url;
+  return `${url}#request=${sha256Hex(`${url}\n${JSON.stringify(body)}`).slice(0, 16)}`;
+}
+
 /** Return the response body for a request, from the cache when its sha256 matches the manifest. */
 export async function recordedRequest(
   ctx: FlowsContext,
@@ -48,7 +56,8 @@ export async function recordedRequest(
 ): Promise<string> {
   const bodyText = body === null ? null : JSON.stringify(body);
   const requestHash = sha256Hex(`${url}\n${bodyText ?? ""}`);
-  const manifestUrl = bodyText === null ? url : `${url}#request=${requestHash.slice(0, 16)}`;
+  const manifestUrl = manifestUrlFor(url, body);
+  ctx.used?.add(manifestUrl);
   const relPath = `${RAW_REL_DIR}/${requestHash.slice(0, 24)}.json`;
   const absPath = join(ctx.root, relPath);
   const entries = ctx.manifest.entries;

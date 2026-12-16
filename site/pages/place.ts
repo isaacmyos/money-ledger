@@ -54,6 +54,7 @@ import { GLOSSARY, revenueLabel, SCOPE_LABELS, SERVICE_LABELS, spendingLabel } f
 import { capitalFirst, cityGovernment, inSentence, possessive, possessiveName } from "./names.ts";
 import { deflator, realChange, trendPair } from "./inflation.ts";
 import { heroViews } from "./hero-views.ts";
+import { flowsTrendCards } from "./flows-trend.ts";
 import type { ChartNote } from "../ui/components/trend-chart.ts";
 import { comparePath, neighbors } from "./neighbors.ts";
 import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
@@ -1354,6 +1355,12 @@ export function flowsSection(c: Context, flows: FlowsPlaceFile): string {
       body: `${programs}${programNotes}`,
     }),
   )}
+${flowsTrendCards({
+  data: c.data,
+  placeId: c.file.place.id,
+  inName: c.inName,
+  ...(c.file.place.kind === "city" ? { city: c.name } : {}),
+})}
 ${detail}</div>`;
 }
 

@@ -41,7 +41,7 @@ Each pipeline downloads its raw files into `data/raw/<pipeline>/` (not committed
 | `npm run pipeline:workforce` | Census Annual Survey of Public Employment & Payroll | `data/workforce/` (51 states, 64 cities) |
 | `npm run pipeline:pensions` | Census Annual Survey of Public Pensions | `data/pensions/` |
 | `npm run pipeline:federal` | Treasury Monthly Treasury Statement and public debt | `data/places/us.json`, `data/federal/` |
-| `npm run pipeline:flows` | USAspending awards by place of performance | `data/flows/` (national, 51 states, 64 cities) |
+| `npm run pipeline:flows` | USAspending awards by place of performance | `data/flows/` (national, 51 states, 64 cities, and `trend.json`: every place by federal fiscal year from 2019) |
 | `npm run pipeline:prices` | BLS CPI-U (paused; see `docs/operations.md`) | `data/prices/cpi-u.json` |
 | `npm run pipeline:geo` | Census cartographic boundaries | `data/geo/` |
 | `npm run pipeline:findings` | Federal Audit Clearinghouse findings | `data/findings/` |
@@ -64,7 +64,7 @@ Each state's and city's own publications differ in format, so these pipelines ha
 Run by hand with `npx tsx`:
 
 - `pipeline/census/anomalies-run.ts`: the anomaly scan behind `docs/data-anomalies.md` (open cases), `docs/archive/data-anomalies-2026.md` (explained cases) and `tests/anomalies/allowlist.json`.
-- `pipeline/flows/spotcheck.ts` and `crosscheck.ts`: `docs/flows-spotchecks.md` and `docs/flows-census-crosscheck.md`.
+- `pipeline/flows/spotcheck.ts`, `trend-spotcheck.ts` and `crosscheck.ts`: `docs/flows-spotchecks.md` (the trend's checks are its section 6) and `docs/flows-census-crosscheck.md`.
 - `pipeline/findings/spotcheck.ts`, `verify.ts`, `batches.ts` and `resummarize.ts`: the findings checks and summaries.
 - `pipeline/transparency/volcker.ts` (criteria 13-16, one-off) and `normalize.ts`. The other transparency evidence in `data/transparency/<fips>.json` was gathered by browser agents and is edited by hand, with a change log (`pipeline/transparency/changelog.ts`).
 - `pipeline/lib/robots-check.ts`: runs the robots.txt guard over every URL in `data/raw-manifests/` (`docs/operations.md`).

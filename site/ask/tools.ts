@@ -6,6 +6,7 @@
 import { REVENUE_SOURCES, SPENDING_FUNCTIONS } from "../../schema/types.ts";
 import { money } from "../ui/format.ts";
 import type {
+  AskFederalTrend,
   AskCheckbookYear,
   AskIndexEntry,
   AskLink,
@@ -396,6 +397,22 @@ export function whyMissing(facts: Facts, input: Record<string, unknown>): ToolOu
   };
   const results = datasets.map((d) => (have[d] ? null : gapResult(place, d)));
   const missing = results.filter((r): r is ToolResult => r !== null);
+  // General Fund and rainy-day fund balances: no usable national source (docs/fiscal-method.md).
+  const fiscal = place.gaps.find((g) => g.dataset === "fiscal");
+  if (fiscal !== undefined && (wanted === "" || wanted === "any" || wanted === "fiscal_condition"))
+    missing.push({
+      place: place.name,
+      dataset: "fiscal_condition",
+      available: false,
+      reason: fiscal.reason,
+      explanation: fiscal.text,
+      official_pages: fiscal.links,
+      checked: fiscal.checked,
+      summary: [
+        `The site has no General Fund or rainy-day fund balances for ${place.name}. ${fiscal.reason}: ${fiscal.text} Checked ${fiscal.checked}.`,
+      ],
+      sources: [{ label: `${place.name}: sources`, href: place.sourcesPage }],
+    });
   const present = datasets.filter((d) => have[d]);
   return {
     place: place.name,
@@ -963,6 +980,66 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
 
 // ---------- federal money ----------
 
+/**
+ * Every federal fiscal year on the same basis, with the change between two settled years (by
+ * default the first and the latest). A year agencies are still reporting is listed, marked, and
+ * never used in a change.
+ */
+function federalTrend(
+  name: string,
+  t: AskFederalTrend | null,
+  input: Record<string, unknown>,
+): { out: Record<string, unknown>; summary: string[] } {
+  if (t === null) return { out: {}, summary: [] };
+  const settled = t.years.filter((y) => y.status === "complete");
+  const pick = (v: unknown, fallback: AskFederalTrend["years"][number] | undefined) =>
+    settled.find((y) => y.fiscalYear === clampInt(v, 0, 9999, -1)) ?? fallback;
+  const from = pick(input["first_year"], settled[0]);
+  const to = pick(input["last_year"], settled.at(-1));
+  const summary: string[] = [];
+  const out: Record<string, unknown> = {
+    by_federal_fiscal_year: t.years.map((y) => ({
+      federal_fiscal_year: y.fiscalYear,
+      status: y.status === "complete" ? "complete" : `still being reported (as of ${y.asOf})`,
+      total_awards: y.total,
+      by_award_type: y.byType,
+      ...(y.afterInflation === null || t.priceYear === null
+        ? {}
+        : { [`total_in_${t.priceYear}_dollars`]: y.afterInflation }),
+    })),
+    trend_basis:
+      t.basis === "state"
+        ? "Awards for work in the state, on the same basis every year."
+        : "Every recipient's awards for work in the city (city government, school districts, state agencies, universities, nonprofits, businesses), not the city government's own.",
+    trend_notes: t.notes,
+  };
+  if (from !== undefined && to !== undefined && from.fiscalYear < to.fiscalYear && from.total > 0) {
+    const change: Record<string, unknown> = {
+      from_year: from.fiscalYear,
+      to_year: to.fiscalYear,
+      from: from.total,
+      to: to.total,
+      difference: to.total - from.total,
+      change_percent: round1((to.total / from.total - 1) * 100),
+    };
+    if (from.afterInflation !== null && to.afterInflation !== null && from.afterInflation > 0)
+      change["change_percent_after_inflation"] = round1(
+        (to.afterInflation / from.afterInflation - 1) * 100,
+      );
+    out["change"] = change;
+    const after = change["change_percent_after_inflation"];
+    summary.push(
+      `Federal awards for work in ${name} went from ${dollars(from.total)} in federal ${fy(from.fiscalYear)} to ${dollars(to.total)} in federal ${fy(to.fiscalYear)}: ${pctText(change["change_percent"] as number)} before inflation${typeof after === "number" ? `, ${pctText(after)} after inflation` : ""}.`,
+    );
+  }
+  const open = t.years.find((y) => y.status !== "complete");
+  if (open !== undefined)
+    summary.push(
+      `Federal ${fy(open.fiscalYear)} is still being reported: ${dollars(open.total)} recorded as of ${open.asOf}, which will grow, so it isn't compared with other years.`,
+    );
+  return { out, summary };
+}
+
 export function getFederalMoney(facts: Facts, input: Record<string, unknown>): ToolOutput {
   const place = load(facts, input["place"]);
   if ("error" in place) return place;
@@ -985,6 +1062,8 @@ export function getFederalMoney(facts: Facts, input: Record<string, unknown>): T
   const p0 = f.programs[0];
   if (p0 !== undefined)
     summary.push(`The largest grant program was ${p0.name}: ${dollars(p0.amount)}.`);
+  const trend = federalTrend(place.name, f.trend ?? null, input);
+  summary.push(...trend.summary);
   return {
     place: place.name,
     federal_fiscal_year: f.fiscalYear,
@@ -998,6 +1077,7 @@ export function getFederalMoney(facts: Facts, input: Record<string, unknown>): T
     largest_grant_agencies: f.agencies.slice(0, 8),
     city_government_received: f.cityGovernment,
     recipients: f.recipients,
+    ...trend.out,
     caveats: [
       "These are awards obligated (promised), not cash paid.",
       "Counted where the work happens (place of performance).",
@@ -1398,8 +1478,16 @@ export const TOOL_DEFS: readonly ToolDef[] = [
   {
     name: "get_federal_money",
     description:
-      "Federal awards (grants, contracts, loans) obligated for work in a state or city, with per-resident figures, the largest grant programs and agencies, and for a city how much went to the city government itself.",
-    input_schema: { type: "object", properties: { place }, required: ["place"] },
+      "Federal awards (grants, contracts, loans) obligated for work in a state or city, with per-resident figures, the largest grant programs and agencies, and for a city how much went to the city government itself. Also every federal fiscal year since 2019 by type of award, with the change between two years before and after inflation.",
+    input_schema: {
+      type: "object",
+      properties: {
+        place,
+        first_year: { type: "integer", description: "Federal fiscal year to measure change from." },
+        last_year: { type: "integer", description: "Federal fiscal year to measure change to." },
+      },
+      required: ["place"],
+    },
   },
   {
     name: "compare_places",
@@ -1438,10 +1526,13 @@ export const TOOL_DEFS: readonly ToolDef[] = [
   {
     name: "why_missing",
     description:
-      "Why the site has no checkbook or no budget for a place: the reason in plain words, the official pages to look at, and when it was checked.",
+      "Why the site has no checkbook, no budget, or (for a state) no General Fund and rainy-day fund balances for a place: the reason in plain words, the official pages to look at, and when it was checked.",
     input_schema: {
       type: "object",
-      properties: { place, dataset: { type: "string", enum: ["checkbook", "budget", "any"] } },
+      properties: {
+        place,
+        dataset: { type: "string", enum: ["checkbook", "budget", "fiscal_condition", "any"] },
+      },
       required: ["place"],
     },
   },

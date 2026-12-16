@@ -1,5 +1,5 @@
 {
-  "about": "Why a place has no checkbook (Agencies & payees), no budget (Budget) or no payroll file (Workforce) on the site, in words for readers, with the official pages where anyone can look. Written from data/inventory/*.json (blockedReason), docs/agents/checkbook-triage-states.md, docs/checkbooks-requests.md and docs/budgets-requests.md; the payroll entries are written by pipeline/payroll/gaps.ts. Validated by schema/gaps.ts. A place with neither data nor an entry here hasn't been tried yet, and its tab says so.",
+  "about": "Why a place has no checkbook (Agencies & payees), no budget (Budget), no payroll file (Workforce) or, for a state, no General Fund and rainy-day fund balances (Sources, \"fiscal\": docs/fiscal-method.md) on the site, in words for readers, with the official pages where anyone can look. Written from data/inventory/*.json (blockedReason), docs/agents/checkbook-triage-states.md, docs/checkbooks-requests.md and docs/budgets-requests.md; the payroll entries are written by pipeline/payroll/gaps.ts. Validated by schema/gaps.ts. A place with neither data nor an entry here hasn't been tried yet, and its tab says so.",
   "gaps": [
     {
       "placeId": "0137000",
@@ -2259,6 +2259,873 @@
         }
       ],
       "checked": "2026-12-15"
+    },
+    {
+      "placeId": "01",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Alabama's audited annual financial report",
+          "url": "https://comptroller.alabama.gov/wp-content/uploads/2026/03/ACFR-2025.Alabama.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "02",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Alaska's audited annual financial report",
+          "url": "https://doa.alaska.gov/dof/reports/resource/2025acfr.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "04",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Arizona's audited annual financial report",
+          "url": "https://gao.az.gov/publications/annual-comprehensive-financial-report"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "05",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Arkansas's audited annual financial report",
+          "url": "https://www.dfa.arkansas.gov/wp-content/uploads/2025-Arkansas-ACFR.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "06",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "California's audited annual financial report",
+          "url": "https://www.sco.ca.gov/Files-ARD/ACFR/ACFR25web.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "08",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Colorado's audited annual financial report",
+          "url": "https://osc.colorado.gov/sites/osc/files/documents/FY2025%20ACFR_ADA_1.30.26.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "09",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Connecticut's audited annual financial report",
+          "url": "https://osc.ct.gov/wp-content/uploads/2026/03/State-of-Connecticut-ACFR-2-27-26_Final.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "10",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Delaware's audited annual financial report",
+          "url": "https://accountingfiles.delaware.gov/docs/2025acfr.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "11",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "District of Columbia's audited annual financial report",
+          "url": "https://cfo.dc.gov/sites/default/files/dc/sites/ocfo/page_content/attachments/FY%202025%20ACFR%20021826_ADA%20Compliant_Independent%20Auditors%20Report.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "12",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Florida's audited annual financial report",
+          "url": "https://myfloridacfo.com/docs-sf/accounting-and-auditing-libraries/reports/florida's-annual-comprehensive-financial-report-(acfr)/state-of-fl-acfr-2025.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "13",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Georgia's audited annual financial report",
+          "url": "https://sao.georgia.gov/document/document/2025-acfr-21325-securedpdf/download"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "15",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Hawaii's audited annual financial report",
+          "url": "https://ags.hawaii.gov/wp-content/uploads/2026/02/acfr2025.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "16",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Idaho's audited annual financial report",
+          "url": "https://www.sco.idaho.gov/ViewerFiles/ACFR-Complete-2025/docs/2025-Annual-Comprehensive-Financial-Report.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "17",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Illinois's audited annual financial report",
+          "url": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/CAFR/ACFR%20Final%202025%20-%20Bookmarked.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "18",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Indiana's audited annual financial report",
+          "url": "https://www.in.gov/comptroller/files/Fiscal-2025-Annual-Comprehensive-Financial-Report.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "19",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Iowa's audited annual financial report",
+          "url": "https://publications.iowa.gov/54805/1/ACFR%20FY2025%20-%20Protected%2012.22.2025.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "20",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Kansas's audited annual financial report",
+          "url": "https://admin.ks.gov/browse/files/d2d39a0deef8464faaba21b8f4e69a24/download"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "21",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Kentucky's audited annual financial report",
+          "url": "https://finance.ky.gov/office-of-the-controller/office-of-statewide-accounting-services/financial-reporting-branch/ACFR/2025%20Commonwealth%20of%20Kentucky%20Annual%20Comprehensive%20Financial%20Report.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "22",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Louisiana's audited annual financial report",
+          "url": "https://www.doa.la.gov/media/lqvhnfhs/fy25-acfr-final.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "23",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Maine's audited annual financial report",
+          "url": "https://www.maine.gov/osc/sites/maine.gov.osc/files/inline-files/acfr2025financial.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "24",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Maryland's audited annual financial report",
+          "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/md/reports/financial/2025-acfr-accessible.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "25",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Massachusetts's audited annual financial report",
+          "url": "https://www.macomptroller.org/wp-content/uploads/acfr_fy-2025.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "26",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Michigan's audited annual financial report",
+          "url": "https://app.fac.gov/dissemination/report/pdf/2025-09-GSAFAC-0000408805"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "27",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Minnesota's audited annual financial report",
+          "url": "https://mn.gov/mmb-stat/documents/accounting/acfr/2025-ACFR.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "28",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Mississippi's audited annual financial report",
+          "url": "https://www.dfa.ms.gov/sites/default/files/Financial%20Reporting%20Home/Publications/ACFR/FY25%20ACFR%20Final%2012.11.2026.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "29",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Missouri's audited annual financial report",
+          "url": "https://acct.oa.mo.gov/sites/g/files/zuston241/files/2026-02/2025%20ACFR%20Final.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "30",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Montana's audited annual financial report",
+          "url": "https://doa.mt.gov/_docs/sfsd/sab/Montana-ACFR-2025-sig-on-file1.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "31",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Nebraska's audited annual financial report",
+          "url": "https://das.nebraska.gov/accounting/docs/NE_DAS_Accounting-Annual_Reports_Annual_Comprehensive_Financial_Report_ACFR_2025.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "32",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Nevada's audited annual financial report",
+          "url": "https://www.controller.nv.gov/siteassets/content/financialrpts/acfr/fy-2024-acfr.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "33",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "New Hampshire's audited annual financial report",
+          "url": "https://das.nh.gov/accounting/annual-comprehensive-financial-report.aspx"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "34",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "New Jersey's audited annual financial report",
+          "url": "https://nj.gov/treasury/omb/publications/25fr/NJFY2025Financial.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "35",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "New Mexico's audited annual financial report",
+          "url": "https://www.nmdfa.state.nm.us/wp-content/uploads/2026/04/FINAL-341-A-State-of-New-Mexico-FY-2025-FS-1.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "36",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "New York's audited annual financial report",
+          "url": "https://www.osc.ny.gov/files/reports/finance/pdf/nys-basic-financial-statements-2026.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "37",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "North Carolina's audited annual financial report",
+          "url": "https://ncosc.gov/sites/default/files/2025-12/2025_North_Carolina_Annual_Comprehensive_Financial_Report.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "38",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "North Dakota's audited annual financial report",
+          "url": "https://www.omb.nd.gov/news/2025-north-dakota-financial-report-released"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "39",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Ohio's audited annual financial report",
+          "url": "https://archives.obm.ohio.gov/Files/State_Accounting/Financial_Reporting/Comprehensive_Annual_Financial_Report/2025/Independent%20Auditor%20Report.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "40",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Oklahoma's audited annual financial report",
+          "url": "https://oklahoma.gov/content/dam/ok/en/omes/documents/acfr-2024.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "41",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Oregon's audited annual financial report",
+          "url": "https://www.oregon.gov/das/Financial/Acctng/Documents/2025.ACFR.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "42",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Pennsylvania's audited annual financial report",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/budget/documents/publications-and-reports/annualfinancialreport/june-30-2026%20acfr.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "44",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Rhode Island's audited annual financial report",
+          "url": "https://controller.admin.ri.gov/financial-reports/annual-comprehensive-financial-report"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "45",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "South Carolina's audited annual financial report",
+          "url": "https://osa.sc.gov/wp-content/uploads/2026/02/001-316-ACFR-FY2025.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "46",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "South Dakota's audited annual financial report",
+          "url": "https://bfm.sd.gov/ACFR/SD_ACFR_2025.PDF"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "47",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Tennessee's audited annual financial report",
+          "url": "https://www.tn.gov/finance/news/2025/12/31/tennessee-2025-annual-comprehensive-financial-report.html"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "48",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Texas's audited annual financial report",
+          "url": "https://sao.texas.gov/SAOReports/ReportNumber?id=26-555"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "49",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Utah's audited annual financial report",
+          "url": "https://storage.googleapis.com/wp-media-osa/7b96e744-news-release-osa-completes-2025-acfr.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "50",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Vermont's audited annual financial report",
+          "url": "https://legislature.vermont.gov/assets/Legislative-Reports/VERMONT_2025_ACFR_FINAL.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "51",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Virginia's audited annual financial report",
+          "url": "https://www.doa.virginia.gov/reports/ACFReport/2025/D_AuditorsReport.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "53",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Washington's audited annual financial report",
+          "url": "https://ofm.wa.gov/wp-content/uploads/FY-2025-Annual-Comprehensive-Financial-Report.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "54",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "West Virginia's audited annual financial report",
+          "url": "https://finance.wv.gov/media/37437/download"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "55",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Wisconsin's audited annual financial report",
+          "url": "https://doa.wi.gov/budget/FY%202025%20ACFR%20Final.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "56",
+      "dataset": "fiscal",
+      "reason": "terms_required",
+      "text": "No source has every state's General Fund and rainy-day fund balances in a form this site may republish. The National Association of State Budget Officers' survey of them is offered for personal use only under its terms, and Census's yearly survey counts cash and securities, not fund balances.",
+      "links": [
+        {
+          "label": "Wyoming's audited annual financial report",
+          "url": "https://sao.wyo.gov/wp-content/uploads/2026/01/2025-ACFR-12.22.25.pdf"
+        },
+        {
+          "label": "NASBO Fiscal Survey of States",
+          "url": "https://www.nasbo.org/reports-data/fiscal-survey-of-states"
+        }
+      ],
+      "checked": "2026-12-16"
     }
   ]
 }

@@ -4,7 +4,7 @@ import type { ExtraData } from "./extras-data.ts";
 import type { Gap } from "../../schema/gaps.ts";
 import type { FunctionsFile, SummaryFile, YtdFile } from "../../schema/federal.ts";
 import type { FindingsSummary, PlaceFindings } from "../../schema/findings.ts";
-import type { FlowsNationalFile, FlowsPlaceFile } from "../../schema/flows.ts";
+import type { FlowsNationalFile, FlowsPlaceFile, FlowsTrendFile } from "../../schema/flows.ts";
 import type { MappingFile } from "../../schema/mappings.ts";
 import type { CpiFile } from "../../pipeline/prices/schema.ts";
 import type {
@@ -28,6 +28,8 @@ export interface SiteData {
   flows: {
     byPlace: ReadonlyMap<string, FlowsPlaceFile>;
     national: FlowsNationalFile | null;
+    /** Every place's awards by federal fiscal year (data/flows/trend.json). */
+    trend?: FlowsTrendFile | null;
   };
   /** What auditors found: each place's two latest single audits, and the national roll-up. */
   findings: {

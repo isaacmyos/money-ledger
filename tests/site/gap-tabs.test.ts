@@ -279,8 +279,9 @@ describe("data/gaps.json", () => {
     }
     expect(missing).toEqual([]);
     // And every reason is for a route the inventory marks blocked. Local-government reasons
-    // aren't inventory routes: pipeline/local/gaps.ts writes them, tests/local checks them.
-    for (const g of gaps.gaps.filter((x) => x.dataset !== "local"))
+    // aren't inventory routes: pipeline/local/gaps.ts writes them, tests/local checks them. Nor
+    // are fiscal-condition reasons, about national sources (tests/fiscal/gap.test.ts).
+    for (const g of gaps.gaps.filter((x) => x.dataset !== "local" && x.dataset !== "fiscal"))
       expect(blocked.has(`${g.placeId} ${g.dataset}`), `${g.placeId} ${g.dataset}`).toBe(true);
   });
 });

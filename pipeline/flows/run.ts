@@ -1,13 +1,14 @@
 // Federal money flowing into each state (and, once city places exist, each city).
 // Usage: npx tsx pipeline/flows/run.ts [--offline]
 // Idempotent: unchanged upstream responses produce byte-identical files and manifest.
-import { mkdirSync } from "node:fs";
-import { dirname } from "node:path";
+import { mkdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import {
   ALL_AWARD_TYPES,
   FLOW_TYPES,
   type AwardType,
   type FlowType,
+  type FlowsPlaceFile,
   validateFlowsNationalFile,
   validateFlowsPlaceFile,
 } from "../../schema/flows.ts";
@@ -40,6 +41,7 @@ import {
   SOURCES_FILE,
   TERMS,
   TOP_PROGRAMS,
+  TREND_FILE,
 } from "./config.ts";
 import { type FlowsContext, recordedRequest } from "./fetcher.ts";
 import { DC_FIPS, STATES } from "../census/states.ts";
@@ -53,6 +55,7 @@ import {
   STATE_CAPITALS,
 } from "./recipients.ts";
 import { centsToDollars, sumOf } from "./rounding.ts";
+import { buildTrend } from "./trend.ts";
 
 const CITY_SOURCE_IDS = {
   profiles: "usaspending-recipient-profiles",
@@ -322,7 +325,20 @@ async function main(): Promise<void> {
     await buildCities(ctx, cities, fac);
   }
 
-  await writeOutputs(ctx.manifest, cities.length > 0 ? fac : null);
+  // The years before and after, on the same basis (docs/parity-mn.md, gap 10).
+  const yearFiles = new Map<string, FlowsPlaceFile>(
+    [...states, ...cities].map((p) => [
+      p.id,
+      validateFlowsPlaceFile(
+        JSON.parse(readFileSync(join(FLOWS_DIR, `${p.id}.json`), "utf8")),
+        p.name,
+      ),
+    ]),
+  );
+  const trend = await buildTrend(ctx, { states, cities, yearFiles, cityLocation: location });
+  await writeJsonIfChanged(TREND_FILE, trend.file);
+
+  await writeOutputs(ctx.manifest, cities.length > 0 ? fac : null, trend.sources);
 }
 
 async function buildCities(ctx: FlowsContext, cities: PlaceRef[], fac: FacUeis): Promise<void> {
@@ -439,17 +455,22 @@ async function buildCities(ctx: FlowsContext, cities: PlaceRef[], fac: FacUeis):
 
 function familyHash(manifest: Manifest, prefix: string): string {
   const lines = manifest.entries
-    .filter((entry) => entry.url.startsWith(prefix) && !entry.label.startsWith("spotcheck"))
+    // The spot-checks and the other years of the trend have sources of their own.
+    .filter((entry) => entry.url.startsWith(prefix) && !/^(spotcheck|trend)/.test(entry.label))
     .map((entry) => `${entry.url} ${entry.sha256}`)
     .sort();
   return sha256Hex(lines.join("\n"));
 }
 
-async function writeOutputs(manifest: Manifest, fac: FacUeis | null): Promise<void> {
+async function writeOutputs(
+  manifest: Manifest,
+  fac: FacUeis | null,
+  trendSources: Source[],
+): Promise<void> {
   const census = manifest.entries.find((entry) => entry.url === CENSUS_POPULATION_URL)!;
   const retrieved = (prefix: string): string =>
     manifest.entries
-      .filter((e) => e.url.startsWith(prefix))
+      .filter((e) => e.url.startsWith(prefix) && !e.label.startsWith("trend"))
       .map((e) => e.retrieved)
       .sort()
       .at(-1)!;
@@ -519,6 +540,7 @@ async function writeOutputs(manifest: Manifest, fac: FacUeis | null): Promise<vo
       },
     );
   }
+  sources.push(...trendSources);
   sources.sort((a, b) => a.id.localeCompare(b.id));
   await writeJsonIfChanged(SOURCES_FILE, sources);
   mkdirSync(dirname(MANIFEST_FILE), { recursive: true });

@@ -15,8 +15,8 @@
     "dataset": "The UEI and auditee name of each city government's own single audit, as collected in data/transparency/fac-single-audit.json (each entry links its audit report). The link opens the FAC search; search the UEI to see the audit. sha256 is of that file",
     "url": "https://app.fac.gov/dissemination/search/",
     "coversYear": 2025,
-    "retrieved": "2026-12-12",
-    "sha256": "38f32e800328c3fae8fb20a77a39c5b40cf3551758df613cda33e16d98197ff3",
+    "retrieved": "2026-12-16",
+    "sha256": "08f12bcce4fa11760731c1d089b7c73a7d3da58630c55aba0cf7aa6466567657",
     "terms": "Public domain (US government work)"
   },
   {
@@ -56,7 +56,27 @@
     "url": "https://www.usaspending.gov/recipient",
     "coversYear": 2025,
     "retrieved": "2026-12-16",
-    "sha256": "ae38308b023efa9a201cdb67b401e2a82ac22eb19746ebf48de1757776e83033",
+    "sha256": "04aa30f1507b63d8f0f39d450cbb67bda662bfe318a3074e8b88e45e2c18f05f",
+    "terms": "Public domain (US government work)"
+  },
+  {
+    "id": "usaspending-trend-geography-fy2019",
+    "name": "USAspending.gov (US Department of the Treasury), Spending by Geography and Spending by Category",
+    "dataset": "Prime award obligations by state (place of performance) and nationwide by awarding agency, by award type, for each federal fiscal year FY2019 to FY2026 (2018-10-01 to 2026-09-30). The link opens Award Search; set the same filters (each fiscal year, award type, place of performance) to see the figures. Read through the API (POST https://api.usaspending.gov/api/v2/search/spending_by_geography/ and https://api.usaspending.gov/api/v2/search/spending_by_category/awarding_agency/; each request body is in data/raw-manifests/flows.json); sha256 is of the sorted list of every response's URL and sha256 there",
+    "url": "https://www.usaspending.gov/search",
+    "coversYear": 2026,
+    "retrieved": "2026-12-16",
+    "sha256": "6b12bc4c69ec3e102b1b81cc0cb1302dede16cf818415a2fbd106f291a884b57",
+    "terms": "Public domain (US government work)"
+  },
+  {
+    "id": "usaspending-trend-over-time-fy2019",
+    "name": "USAspending.gov (US Department of the Treasury), Spending over Time",
+    "dataset": "Prime award obligations by federal fiscal year for every recipient whose award names the city as its place of performance, by award type, FY2019 to FY2026 (2018-10-01 to 2026-09-30). The link opens Award Search (time view); set the same filters to see the figures. Read through the API (POST https://api.usaspending.gov/api/v2/search/spending_over_time/, grouped by fiscal year; each request body is in data/raw-manifests/flows.json); sha256 is of the sorted list of every response's URL and sha256 there",
+    "url": "https://www.usaspending.gov/search",
+    "coversYear": 2026,
+    "retrieved": "2026-12-16",
+    "sha256": "1fa44ee5ac009a955582a79993ce7817ec26c169a6eeb177939f37b261e662b1",
     "terms": "Public domain (US government work)"
   }
 ]

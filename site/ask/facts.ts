@@ -123,6 +123,26 @@ export interface AskFederalMoney {
   cityGovernment: number | null;
   recipients: Record<string, number> | null;
   notes: string[];
+  /** Every federal fiscal year on the same basis (data/flows/trend.json), absent in older data. */
+  trend?: AskFederalTrend | null;
+}
+
+export interface AskFederalTrend {
+  /** "state", or every recipient in the city ("city_all_recipients"), not the city government. */
+  basis: string;
+  years: {
+    fiscalYear: number;
+    /** "complete", or "reporting": agencies are still reporting it; never compare it. */
+    status: string;
+    asOf: string;
+    total: number;
+    byType: Record<string, number>;
+    /** The total in the latest complete year's dollars (CPI-U over federal fiscal years). */
+    afterInflation: number | null;
+  }[];
+  /** The latest complete year whose dollars afterInflation is in. */
+  priceYear: number | null;
+  notes: string[];
 }
 
 export interface AskGap {
@@ -564,6 +584,42 @@ function federalMoneyOf(data: SiteData, file: PlaceFile): AskFederalMoney | null
         ? words(f.byRecipient.rows)
         : words({ state_government: f.grants.byRecipientType.rows.state_government }),
     notes: f.notes,
+    trend: federalTrendOf(data, file),
+  };
+}
+
+const FEDERAL_FY = { startMonth: 10, endMonth: 9 };
+
+function federalTrendOf(data: SiteData, file: PlaceFile): AskFederalTrend | null {
+  const trend = data.flows.trend;
+  const p = trend?.places.find((x) => x.placeId === file.place.id);
+  if (trend == null || p === undefined) return null;
+  const last = trend.years.filter((y) => y.status === "complete").at(-1)?.fiscalYear ?? null;
+  const d = last === null ? null : deflator(data, FEDERAL_FY, last);
+  return {
+    basis: p.basis,
+    years: trend.years.map((y, i) => {
+      const total = p.amounts.total[i]!;
+      const real = d === null ? null : d.adjust({ kind: "value", amount: total }, y.fiscalYear);
+      return {
+        fiscalYear: y.fiscalYear,
+        status: y.status,
+        asOf: plain(date(y.asOf)),
+        total,
+        byType: {
+          grants: p.amounts.grants[i]!,
+          loans: p.amounts.loans[i]!,
+          contracts: p.amounts.contracts[i]!,
+          "other financial assistance": p.amounts.other_financial_assistance[i]!,
+        },
+        afterInflation:
+          y.status === "complete" && real !== null && real.kind === "value"
+            ? Math.round(real.amount)
+            : null,
+      };
+    }),
+    priceYear: d === null ? null : last,
+    notes: trend.notes,
   };
 }
 
@@ -730,7 +786,7 @@ function placeOf(data: SiteData, file: PlaceFile, entry: AskIndexEntry): AskPlac
   const budgetCycles = x === null ? [] : budgetOf(x.budgets);
   const checkbook = file.place.kind === "federal" ? null : checkbookOf(data, file);
   const federalMoney = file.place.kind === "federal" ? null : federalMoneyOf(data, file);
-  const gaps: AskGap[] = (["checkbook", "budget", "payroll", "local"] as const).flatMap(
+  const gaps: AskGap[] = (["checkbook", "budget", "payroll", "local", "fiscal"] as const).flatMap(
     (dataset) => {
       const g = data.gaps?.get(`${file.place.id} ${dataset}`);
       return g === undefined
