@@ -95,6 +95,18 @@ export const SUGGESTIONS: Record<AskWhere, readonly string[]> = {
   ],
 };
 
+/** The question box's hint, by the kind of page. */
+const PLACEHOLDER: Record<AskWhere, string> = {
+  home: "Ask about spending, budgets, payees…",
+  place: "Ask about spending, budgets, payees…",
+  workforce: "Ask about employees, agencies, pay…",
+  payees: "Ask about payees, agencies, payments…",
+  compare: "Ask about how places compare…",
+  transparency: "Ask about what governments publish…",
+  about: "Ask about how the site counts…",
+  national: "Ask about spending, budgets, payees…",
+};
+
 function body(where: AskWhere): string {
   const sugg = SUGGESTIONS[where]
     .map(
@@ -112,7 +124,7 @@ function body(where: AskWhere): string {
 <p class="ask-nojs">Ask AI needs JavaScript. Every figure it uses is on the site's pages: start from <a href="/places/">Places</a>.</p>
 <form class="ask-form js-only" novalidate>
 <label class="sr" for="ask-q">Your question</label>
-<textarea id="ask-q" name="q" rows="2" maxlength="300" placeholder="Ask about spending, budgets, payees…"></textarea>
+<textarea id="ask-q" name="q" rows="2" maxlength="300" placeholder="${esc(PLACEHOLDER[where])}"></textarea>
 <button class="ask-send" type="submit">Ask</button>
 </form>
 <p class="ask-fine">Nonpartisan, and only from this site's data. Check the linked pages for anything important.</p>
