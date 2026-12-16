@@ -16,7 +16,7 @@ import {
   segLinks,
   sparkline,
 } from "../../site/ui/components/kit.ts";
-import { sortTable } from "../../site/ui/components/sort-table.ts";
+import { LAZY_ROWS, sortTable } from "../../site/ui/components/sort-table.ts";
 import { compare, show } from "../../site/ui/format.ts";
 import { uiCss } from "../../site/ui/assets.ts";
 
@@ -181,5 +181,21 @@ describe("a long sort table", () => {
     const html = sortTable({ ...props, rows: rows.slice(0, 28), limit: { rows: 25, noun: "x" } });
     expect(html).not.toContain("st-x");
     expect(html).not.toContain("st-more");
+  });
+
+  it("draws a very long table's other orders from row numbers, not again in full", () => {
+    const many = Array.from({ length: LAZY_ROWS + 1 }, (_, i) => ({
+      name: `Agency ${String(i).padStart(3, "0")}`,
+      cells: [`Agency ${String(i).padStart(3, "0")}`, String(i)],
+      values: { amount: i },
+    }));
+    const html = sortTable({ ...props, rows: many, limit: { rows: 25, noun: "agencies" } });
+    // The rows once, in the first order (largest first); the name order is their row numbers.
+    expect(html.match(/<th scope="row">/g)).toHaveLength(many.length);
+    const order = /<tbody class="st-by-1" data-order="([\d,]+)"><\/tbody>/.exec(html)?.[1];
+    expect(order?.split(",").map(Number)).toEqual(many.map((_, i) => many.length - 1 - i));
+    // Without JavaScript only the first order is offered.
+    expect(html).toMatch(/<label class="js-only"><input class="st-opt-1"/);
+    expect(html).not.toMatch(/<label class="js-only"><input class="st-opt-0"/);
   });
 });

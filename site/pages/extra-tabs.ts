@@ -324,11 +324,9 @@ export function agenciesTab(c: Context): string {
       name: a.name,
       cells: [
         nameCell(a.name, a.originalNames, ledger?.agency(a.id)),
-        tappable(
-          show(v(a.amount)),
-          `${shownName(a.name, cut)}, ${y.label}`,
-          checkbookRows(data, y.receipts.byAgency),
-        ),
+        // The exact figure on tap; the source is the card's chip, once, not in every row's
+        // popover (a long table carried the same receipt hundreds of times).
+        tappable(show(v(a.amount)), `${shownName(a.name, cut)}, ${y.label}`, undefined),
         before === undefined ? `<span class="muted">—</span>` : esc(money(before.amount)),
         pctWords(change),
         pctWords(real),
@@ -394,11 +392,7 @@ export function agenciesTab(c: Context): string {
               cells: [
                 nameCell(p.name, p.originalNames, ledger?.payee(p.name)),
                 esc(p.kind === "government" ? "Government" : "Organization"),
-                tappable(
-                  show(v(p.amount)),
-                  `${shownName(p.name, cut)}, ${y.label}`,
-                  checkbookRows(data, y.receipts.payees),
-                ),
+                tappable(show(v(p.amount)), `${shownName(p.name, cut)}, ${y.label}`, undefined),
                 change === null
                   ? `<span class="muted">Not compared</span>`
                   : esc(wholeChange(change)),

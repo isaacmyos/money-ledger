@@ -7,6 +7,14 @@ import { cx, esc } from "../html.ts";
 /** At most four orders: the stylesheet has a rule for each. */
 export const MAX_SORTS = 4;
 
+/**
+ * Past this many rows only the first order is drawn in the page; the others are each a list of
+ * row numbers that ui.js turns into rows when the reader picks that order (interactions.ts,
+ * initSortOrders). Without JavaScript the table keeps its first order and offers no other. A
+ * long table drawn once per order made pages of several megabytes (a city with 900 departments).
+ */
+export const LAZY_ROWS = 60;
+
 export interface SortColumn {
   label: string;
   /** Right-aligned figures. */
@@ -71,14 +79,23 @@ export function sortTable(p: SortTableProps): string {
   const row = (r: SortRow, i: number): string =>
     `<tr${cut !== null && i >= cut ? ' class="st-x"' : ""}>${built.get(r) ?? ""}`;
   const name = `${p.id}-sort`;
+  const lazy = p.rows.length > LAZY_ROWS && p.sorts.length > 1;
   const choices = p.sorts
     .map(
       (s, i) =>
-        `<label><input class="st-opt-${i}" type="radio" name="${esc(name)}" value="${esc(s.id)}"${i === 0 ? " checked" : ""}><span>${esc(s.label)}</span></label>`,
+        `<label${lazy && i > 0 ? ' class="js-only"' : ""}><input class="st-opt-${i}" type="radio" name="${esc(name)}" value="${esc(s.id)}"${i === 0 ? " checked" : ""}><span>${esc(s.label)}</span></label>`,
     )
     .join("");
+  const first = ordered(p.rows, p.sorts[0]!.id);
+  const at = new Map(first.map((r, i) => [r, i]));
   const bodies = p.sorts
-    .map((s, i) => `<tbody class="st-by-${i}">${ordered(p.rows, s.id).map(row).join("")}</tbody>`)
+    .map((s, i) =>
+      i === 0 || !lazy
+        ? `<tbody class="st-by-${i}">${(i === 0 ? first : ordered(p.rows, s.id)).map(row).join("")}</tbody>`
+        : `<tbody class="st-by-${i}" data-order="${ordered(p.rows, s.id)
+            .map((r) => at.get(r))
+            .join(",")}"></tbody>`,
+    )
     .join("\n");
   const more =
     cut === null || p.limit === undefined

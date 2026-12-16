@@ -658,8 +658,31 @@ function initToc(nav: Element): void {
   }
 }
 
+// A long sort table draws only its first order; another order is a list of row numbers, turned
+// into rows the first time the reader picks it (components/sort-table.ts, LAZY_ROWS).
+function initSortOrders(): void {
+  document.addEventListener("change", (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !input.matches(".st-sort input")) return;
+    const n = /st-opt-(\d)/.exec(input.className)?.[1];
+    const table = input.closest(".st");
+    const body = table?.querySelector<HTMLElement>(`tbody.st-by-${n ?? ""}`);
+    const order = body?.dataset["order"];
+    if (table == null || body == null || order === undefined || body.childElementCount > 0) return;
+    const rows = [...table.querySelectorAll<HTMLTableRowElement>("tbody.st-by-0 > tr")];
+    const cut = rows.filter((r) => !r.classList.contains("st-x")).length;
+    order.split(",").forEach((k, i) => {
+      const tr = rows[Number(k)]?.cloneNode(true);
+      if (!(tr instanceof HTMLTableRowElement)) return;
+      tr.classList.toggle("st-x", cut < rows.length && i >= cut);
+      body.append(tr);
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   oldAnchor();
+  initSortOrders();
   const toc = document.querySelector(".ref-toc");
   if (toc !== null) initToc(toc);
   const pick = document.getElementById("trx-pick");
