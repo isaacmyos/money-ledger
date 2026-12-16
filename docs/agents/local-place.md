@@ -78,6 +78,7 @@ Held back so far (December 16, 2026). The finance cases come from Census revisin
 - **California:** cities' revenue, 2022: 99.72%.
 - **Iowa:** cities' revenue, 2022: 99.2% (special assessments, item U20, are -$15.4 million in the unit file and $36.6 million published).
 - **New Jersey:** employees, 2022: the ASPEP unit file has 384,085 local and 157,454 state government employees; Census's published tables have 397,170 and 144,369 (96.7% for local).
+- **Oklahoma:** cities' revenue, 2022: 99.33% (special assessments, item U20, are -$18.9 million in the unit file and $24.4 million published).
 
 A held state gets a reader's reason through the gaps mechanism: add it to `HELD` in `pipeline/local/gaps.ts` and run `npx tsx pipeline/local/gaps.ts`, which writes its `local` entry in `data/gaps.json` (reason `not_reconciled`). Its Local tab then says why, links Census's finance page, and points to the state-and-local totals and the Cities page; Ask AI's `get_local` gives the same reason. When Census publishes totals that match, rerun the state, remove it from `HELD`, and rerun the gaps writer.
 

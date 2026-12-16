@@ -14,6 +14,8 @@
 // - New Jersey, employees: the 2022 ASPEP unit file has 384,085 local government employees and
 //   157,454 for the state government; Census's published tables (GS00EMP01 and GS00EMP02, on the
 //   Workforce tab) have 397,170 and 144,369, the same people counted at a different level.
+// - Oklahoma, cities' general revenue: 99.33%; the unit file has their special assessments (U20)
+//   at -$18.9 million, the published total at $24.4 million.
 // - Iowa, cities' general revenue: 99.2%; the unit file has its cities' special assessments
 //   (U20) at -$15.4 million, the published total at $36.6 million.
 //
@@ -35,6 +37,7 @@ export const HELD: Record<string, string> = {
   "17": "townships",
   "19": "cities",
   "34": "employee count",
+  "40": "cities",
   "42": "townships",
 };
 
