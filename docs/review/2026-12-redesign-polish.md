@@ -1,7 +1,7 @@
 # Redesign polish pass (step 11), December 2026
 
 The three readers from the December review read the redesign's screenshot set
-(docs/screenshots/redesign/steps/, steps 1 to 11, at 390 and 1280 px, light and dark):
+(docs/images/redesign/steps/, steps 1 to 11, at 390 and 1280 px, light and dark):
 
 - a parent on a phone;
 - a curious citizen;
@@ -95,7 +95,7 @@ descriptions) are fixed in polish pass two, below.
 
 "Rich, never overwhelming": each item below was found in a 390/1280, light/dark read of every tab
 of Minnesota, Minneapolis, New York, California, Texas, Chicago, DC and the federal government.
-Before and after pictures are in [`screenshots/polish/`](../screenshots/polish/); the scripts are
+Before and after pictures are in [`images/polish/`](../images/polish/); the scripts are
 in [`scripts-polish/`](scripts-polish/).
 
 - **"What this measures"** on Payees, and "Budgets and the Census figures" on Budget, lead with

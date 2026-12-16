@@ -2,7 +2,7 @@
 
 A buildable spec for giving Every Tax Dollar the same look, feel and depth as Minnesota Money Ledger (MN) and Minneapolis Money Ledger (Mpls), without losing what the national site does better: receipts, audit findings, transparency evidence, compare, the map, inflation handling, accessibility and accuracy.
 
-Spec only. Nothing in `site/` changes with this document. Side-by-side screenshots are in [`screenshots/redesign/`](screenshots/redesign/) (index at the end).
+Spec only. Nothing in `site/` changes with this document. Side-by-side screenshots are in [`images/redesign/`](images/redesign/) (index at the end).
 
 ## 0. Summary
 
@@ -33,7 +33,7 @@ Spec only. Nothing in `site/` changes with this document. Side-by-side screensho
   - every MN tab: Overview, Agencies, Payees, Finances, Grants, Audits, Closer look, Workforce, Local, Federal, Sources;
   - every Mpls tab: Overview, 2027 proposals, Timeline, Revenue, Spending, Departments, Property taxes, Capital & debt, Sources;
   - national pages: home, `/mn/`, `/mn/state-and-local/`, `/mn/minneapolis/`, `/federal/`, `/compare/`, `/transparency/`, `/transparency/mn/`, `/audit-findings/`, `/mn/audit-findings/`, `/places/`, `/styleguide/`.
-- **Interactions.** The three hero views; the household calculator set to 4; search for "police"; the share toast; the theme buttons; the Ask drawer; a payee row opened; the phone tab bar scrolled; and on the national site, the receipt popover, the drawer and the inflation toggle. That's 304 images. The curated pairs are in `screenshots/redesign/`.
+- **Interactions.** The three hero views; the household calculator set to 4; search for "police"; the share toast; the theme buttons; the Ask drawer; a payee row opened; the phone tab bar scrolled; and on the national site, the receipt popover, the drawer and the inflation toggle. That's 304 images. The curated pairs are in `images/redesign/`.
 
 ### What we learned from the two sites (and won't copy)
 
@@ -872,7 +872,7 @@ Each step is one pull request that ships on its own and leaves the site whole. E
   - no `style=` in `dist/**/*.html`;
   - JS per page < 50 KB.
 
-Before and after pairs go in `docs/screenshots/redesign/steps/`, beside the MN/Mpls reference image named in the step.
+Before and after pairs go in `docs/images/redesign/steps/`, beside the MN/Mpls reference image named in the step.
 
 0. **Visual harness.**
    - **Work:** commit `e2e/visual.spec.ts`: the screenshot set above, against a per-run build as `playwright.config.ts` does now, writing to `test-results/visual/`. Plus the automatic checks as assertions.
@@ -945,7 +945,7 @@ Before and after pairs go in `docs/screenshots/redesign/steps/`, beside the MN/M
 
 ## 11. Mockups
 
-The side-by-side screenshots are in `docs/screenshots/redesign/`. ETD = Every Tax Dollar at `fdd99af`; MN and Mpls are the live sites on 2026-12-12.
+The side-by-side screenshots are in `docs/images/redesign/`. ETD = Every Tax Dollar at `fdd99af`; MN and Mpls are the live sites on 2026-12-12.
 
 | File | Shows |
 | --- | --- |

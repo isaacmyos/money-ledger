@@ -1,6 +1,6 @@
 # Design review, December 2026
 
-A critique-and-fix pass over the main pages, phone first. Three rounds of screenshots, critique and fixes, each fix inside the design system (`site/ui`), with tests. Before/after pairs are in [`screenshots/review/`](screenshots/review/). "Before" is the site at `79cdb5c` (the commit this review started from), built from a separate worktree; "after" is the commit named in each row.
+A critique-and-fix pass over the main pages, phone first. Three rounds of screenshots, critique and fixes, each fix inside the design system (`site/ui`), with tests. Before/after pairs are in [`images/review/`](images/review/). "Before" is the site at `79cdb5c` (the commit this review started from), built from a separate worktree; "after" is the commit named in each row.
 
 ## How it was done
 
