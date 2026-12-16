@@ -1,0 +1,30 @@
+{
+  "placeId": "29",
+  "reviewed": "2026-12-16",
+  "groups": [
+    {
+      "name": "General Assembly",
+      "checkbook": ["Legislature"],
+      "budget": ["General Assembly"],
+      "payroll": ["LEGISLATURE"],
+      "note": "Missouri's legislature is the General Assembly."
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "budget",
+      "name": "American Rescue Plan Act",
+      "reason": "Federal relief appropriations, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Employee Benefits",
+      "reason": "Statewide employee benefit appropriations, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Real Estate",
+      "reason": "Statewide lease and building appropriations, not a department."
+    }
+  ]
+}

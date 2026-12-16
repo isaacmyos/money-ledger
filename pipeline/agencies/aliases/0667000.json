@@ -1,0 +1,87 @@
+{
+  "placeId": "0667000",
+  "reviewed": "2026-12-16",
+  "groups": [
+    {
+      "name": "General Services Agency - City Administrator",
+      "checkbook": ["General Services Agency - City Administrator"],
+      "budget": ["General Services Agency - City Admin"],
+      "payroll": ["City Administrator"]
+    },
+    {
+      "name": "Children, Youth and Their Families",
+      "checkbook": ["Children, Youth and Their Families"],
+      "budget": ["Children; Youth and Their Families"],
+      "payroll": ["Children Youth & Families"]
+    },
+    {
+      "name": "Department of Police Accountability",
+      "checkbook": ["Department of Police Accountability"],
+      "budget": ["Department Of Police Accountability"],
+      "payroll": ["Dept of Police Accountablility"]
+    },
+    {
+      "name": "General Services Agency - Technology",
+      "checkbook": ["General Services Agency - Technology"],
+      "budget": ["General Services Agency - Technology"],
+      "payroll": ["Technology"]
+    },
+    {
+      "name": "Municipal Transportation Agency",
+      "checkbook": ["Municipal Transportation Agency"],
+      "budget": ["Municipal Transportation Agency"],
+      "payroll": ["Municipal Transportation Agcy"]
+    },
+    {
+      "name": "Sheriff's Department Office of Inspector General",
+      "checkbook": ["Sheriff's Department Office of Inspector General"],
+      "budget": ["Office of Sheriff's Inspector General"],
+      "payroll": ["Shrf Dept Ofc Inspctr Genl"]
+    },
+    {
+      "name": "Mayor",
+      "checkbook": ["Mayor"],
+      "budget": [
+        "Mayor (General Administration and Finance)",
+        "Mayor (Human Welfare and Neighborhood Development)"
+      ],
+      "payroll": ["Mayor"],
+      "note": "The budget prints the Mayor's office on two lines, one per service area."
+    },
+    {
+      "name": "Department of Homelessness and Supportive Housing",
+      "checkbook": ["Homelessness Services"],
+      "budget": ["Homelessness And Supportive Housing"],
+      "payroll": ["Homelessness Services"]
+    },
+    {
+      "name": "Human Rights Commission",
+      "checkbook": ["Human Rights Commission"],
+      "budget": ["Agency for Human Rights"],
+      "payroll": ["Human Rights Commission"],
+      "note": "The budget's Agency for Human Rights includes the Human Rights Commission."
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "checkbook",
+      "name": "General City Responsibilities",
+      "reason": "Citywide payments, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "General City Responsibility",
+      "reason": "Citywide appropriations, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Less Citywide Transfer Adjustments",
+      "reason": "An adjustment line, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Less Interdepartmental Recoveries",
+      "reason": "An adjustment line, not a department."
+    }
+  ]
+}

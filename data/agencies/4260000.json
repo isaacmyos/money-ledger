@@ -1,0 +1,749 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4260000",
+  "name": "Philadelphia",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": null,
+    "budget": { "cycle": "fy2027", "names": 73 },
+    "payroll": { "year": 2025, "names": 52 },
+    "findings": {
+      "reportIds": ["2024-06-GSAFAC-0000392787", "2023-06-GSAFAC-0000063230"],
+      "findings": 12
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/4260000.json",
+  "agencies": [
+    {
+      "slug": "board-of-building-standards",
+      "name": "Board of Building Standards",
+      "checkbook": null,
+      "budget": {
+        "keys": ["l-and-i-board-of-building-standards"],
+        "names": ["L and I-Board of Building Standards"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["bbs-board-of-buildng-standards"],
+        "names": ["BBS Board of Buildng Standards"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "board-of-ethics",
+      "name": "Board of Ethics",
+      "checkbook": null,
+      "budget": { "keys": ["board-of-ethics"], "names": ["Board of Ethics"], "how": "normalized" },
+      "payroll": {
+        "ids": ["boe-board-of-ethics"],
+        "names": ["BOE Board of Ethics"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "board-of-license-and-inspection-review",
+      "name": "Board of License and Inspection Review",
+      "checkbook": null,
+      "budget": {
+        "keys": ["l-and-i-board-of-l-and-i-review"],
+        "names": ["L and I-Board of L and I Review"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["lrb-l-and-i-review-board"],
+        "names": ["LRB L and I Review Board"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "board-of-revision-of-taxes",
+      "name": "Board of Revision of Taxes",
+      "checkbook": null,
+      "budget": {
+        "keys": ["board-of-revision-of-taxes"],
+        "names": ["Board of Revision of Taxes"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["brt-board-of-revision-of-taxes"],
+        "names": ["BRT Board of Revision of Taxes"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-commissioners",
+      "name": "City Commissioners",
+      "checkbook": null,
+      "budget": {
+        "keys": ["city-commissioners"],
+        "names": ["City Commissioners"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["cms-city-commissioners"],
+        "names": ["CMS City Commissioners"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-controller",
+      "name": "City Controller",
+      "checkbook": null,
+      "budget": {
+        "keys": ["auditing-city-controller"],
+        "names": ["Auditing (City Controller)"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["clr-city-controller"],
+        "names": ["CLR City Controller"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-council",
+      "name": "City Council",
+      "checkbook": null,
+      "budget": { "keys": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "payroll": {
+        "ids": ["pcc-city-council"],
+        "names": ["PCC City Council"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-treasurer",
+      "name": "City Treasurer",
+      "checkbook": null,
+      "budget": { "keys": ["city-treasurer"], "names": ["City Treasurer"], "how": "normalized" },
+      "payroll": {
+        "ids": ["cto-city-treasurer"],
+        "names": ["CTO City Treasurer"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "civil-service-commission",
+      "name": "Civil Service Commission",
+      "checkbook": null,
+      "budget": {
+        "keys": ["civil-service-commission"],
+        "names": ["Civil Service Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["csc-civil-service-commission"],
+        "names": ["CSC Civil Service Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "commerce",
+      "name": "Commerce",
+      "checkbook": null,
+      "budget": { "keys": ["commerce"], "names": ["Commerce"], "how": "normalized" },
+      "payroll": { "ids": ["com-commerce"], "names": ["COM Commerce"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "commission-on-human-relations",
+      "name": "Commission on Human Relations",
+      "checkbook": null,
+      "budget": {
+        "keys": ["human-relations-commission"],
+        "names": ["Human Relations Commission"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["chr-phila-comsn-on-hum-relatns"],
+        "names": ["CHR Phila Comsn on Hum Relatns"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-behavioral-health-and-intellectual-disability-services",
+      "name": "Department of Behavioral Health and Intellectual disAbility Services",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-behavioral-health-and-intellectual-disability"],
+        "names": ["Office of Behavioral Health and Intellectual disAbility"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["dbh-behav-hlth-id-svcs"],
+        "names": ["DBH Behav Hlth ID Svcs"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-public-health",
+      "name": "Department of Public Health",
+      "checkbook": null,
+      "budget": { "keys": ["public-health"], "names": ["Public Health"], "how": "alias" },
+      "payroll": { "ids": ["dph-health"], "names": ["DPH Health"], "how": "alias" },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000392787",
+          "referenceNumber": "2024-013",
+          "phrase": "Department of Public Health",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000392787",
+          "referenceNumber": "2024-015",
+          "phrase": "Department of Public Health",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000392787",
+          "referenceNumber": "2024-016",
+          "phrase": "Department of Public Health",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "district-attorney",
+      "name": "District Attorney",
+      "checkbook": null,
+      "budget": {
+        "keys": ["district-attorney"],
+        "names": ["District Attorney"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dao-district-attorney"],
+        "names": ["DAO District Attorney"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "finance",
+      "name": "Finance",
+      "checkbook": null,
+      "budget": { "keys": ["finance"], "names": ["Finance"], "how": "normalized" },
+      "payroll": { "ids": ["fin-finance"], "names": ["FIN Finance"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "fire",
+      "name": "Fire",
+      "checkbook": null,
+      "budget": { "keys": ["fire"], "names": ["Fire"], "how": "normalized" },
+      "payroll": { "ids": ["pfd-fire"], "names": ["PFD Fire"], "how": "normalized" },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000392787",
+          "referenceNumber": "2024-014",
+          "phrase": "Philadelphia Fire Department",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "first-judicial-district",
+      "name": "First Judicial District",
+      "checkbook": null,
+      "budget": {
+        "keys": ["first-judicial-district"],
+        "names": ["First Judicial District"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["fjd-1st-judicial-district-pa"],
+        "names": ["FJD 1st Judicial District PA"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "fleet-services",
+      "name": "Fleet Services",
+      "checkbook": null,
+      "budget": { "keys": ["fleet-services"], "names": ["Fleet Services"], "how": "normalized" },
+      "payroll": {
+        "ids": ["dfs-dept-of-fleet-services"],
+        "names": ["DFS Dept of Fleet Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "free-library-of-philadelphia",
+      "name": "Free Library of Philadelphia",
+      "checkbook": null,
+      "budget": { "keys": ["free-library"], "names": ["Free Library"], "how": "alias" },
+      "payroll": {
+        "ids": ["flp-free-library-of-phila"],
+        "names": ["FLP Free Library of Phila"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "human-services",
+      "name": "Human Services",
+      "checkbook": null,
+      "budget": { "keys": ["human-services"], "names": ["Human Services"], "how": "normalized" },
+      "payroll": {
+        "ids": ["dhs-dept-of-human-services"],
+        "names": ["DHS Dept of Human Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "law",
+      "name": "Law",
+      "checkbook": null,
+      "budget": { "keys": ["law"], "names": ["Law"], "how": "normalized" },
+      "payroll": { "ids": ["law-law-dept"], "names": ["LAW Law Dept"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "licenses-and-inspections",
+      "name": "Licenses and Inspections",
+      "checkbook": null,
+      "budget": {
+        "keys": ["licenses-and-inspection"],
+        "names": ["Licenses and Inspection"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["lni-licenses-and-inspections"],
+        "names": ["LNI Licenses and Inspections"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "managing-director-s-office",
+      "name": "Managing Director's Office",
+      "checkbook": null,
+      "budget": { "keys": ["managing-director"], "names": ["Managing Director"], "how": "alias" },
+      "payroll": {
+        "ids": ["mdo-managing-director-office"],
+        "names": ["MDO Managing Director Office"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "mayor-s-office",
+      "name": "Mayor's Office",
+      "checkbook": null,
+      "budget": { "keys": ["mayors-office"], "names": ["Mayor's Office"], "how": "alias" },
+      "payroll": { "ids": ["may-mayor"], "names": ["MAY Mayor"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "mural-arts-program",
+      "name": "Mural Arts Program",
+      "checkbook": null,
+      "budget": {
+        "keys": ["mural-arts-program"],
+        "names": ["Mural Arts Program"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["map-mural-arts-program"],
+        "names": ["MAP Mural Arts Program"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "neighborhood-community-action-centers",
+      "name": "Neighborhood Community Action Centers",
+      "checkbook": null,
+      "budget": {
+        "keys": ["neighborhood-community-action-centers"],
+        "names": ["Neighborhood Community Action Centers"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["nca-neighbhd-commnty-actn-ctrs"],
+        "names": ["NCA Neighbhd Commnty Actn Ctrs"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-arts-culture-and-creative-economy",
+      "name": "Office of Arts, Culture and the Creative Economy",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-arts-and-culture-and-the-creative-economy"],
+        "names": ["Office of Arts and Culture and the Creative Economy"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["oac-ofc-arts-culture-creative"],
+        "names": ["OAC Ofc Arts Culture Creative"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-community-empowerment-and-opportunity",
+      "name": "Office of Community Empowerment and Opportunity",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-community-empowerment-and-opportunity"],
+        "names": ["Office of Community Empowerment and Opportunity"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["ceo-community-empowerment-ofc"],
+        "names": ["CEO Community Empowerment Ofc"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-education",
+      "name": "Office of Education",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-education"],
+        "names": ["Office of Education"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["moe-mayors-office-of-education"],
+        "names": ["MOE Mayors Office of Education"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-homeless-services",
+      "name": "Office of Homeless Services",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-homeless-services"],
+        "names": ["Office of Homeless Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["osh-ofc-of-homeless-services"],
+        "names": ["OSH Ofc of Homeless Services"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000392787",
+          "referenceNumber": "2024-011",
+          "phrase": "Office of Homeless Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000392787",
+          "referenceNumber": "2024-012",
+          "phrase": "Office of Homeless Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063230",
+          "referenceNumber": "2023-009",
+          "phrase": "Office of Homeless Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063230",
+          "referenceNumber": "2023-010",
+          "phrase": "Office of Homeless Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063230",
+          "referenceNumber": "2023-011",
+          "phrase": "Office of Homeless Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063230",
+          "referenceNumber": "2023-012",
+          "phrase": "Office of Homeless Services",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "office-of-human-resources",
+      "name": "Office of Human Resources",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-human-resources"],
+        "names": ["Office of Human Resources"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["ohr-office-of-human-resources"],
+        "names": ["OHR Office of Human Resources"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-innovation-and-technology",
+      "name": "Office of Innovation and Technology",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-innovation-and-technology"],
+        "names": ["Office of Innovation and Technology"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["oit-ofc-of-innovation-and-tech"],
+        "names": ["OIT Ofc of Innovation and Tech"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-labor",
+      "name": "Office of Labor",
+      "checkbook": null,
+      "budget": { "keys": ["labor"], "names": ["Labor"], "how": "alias" },
+      "payroll": {
+        "ids": ["olr-office-of-labor"],
+        "names": ["OLR Office of Labor"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-property-assessment",
+      "name": "Office of Property Assessment",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-property-assessment"],
+        "names": ["Office of Property Assessment"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["opa-ofc-of-property-assessment"],
+        "names": ["OPA Ofc of Property Assessment"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-sustainability",
+      "name": "Office of Sustainability",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-sustainability"],
+        "names": ["Office of Sustainability"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["mos-office-of-sustainability"],
+        "names": ["MOS Office of Sustainability"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-chief-administrative-officer",
+      "name": "Office of the Chief Administrative Officer",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-the-chief-administrative-officer"],
+        "names": ["Office of the Chief Administrative Officer"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["cao-ofc-of-chief-admin-officer"],
+        "names": ["CAO Ofc of Chief Admin Officer"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-inspector-general",
+      "name": "Office of the Inspector General",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-the-inspector-general"],
+        "names": ["Office of the Inspector General"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["oig-ofc-of-inspector-general"],
+        "names": ["OIG Ofc of Inspector General"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "parks-and-recreation",
+      "name": "Parks and Recreation",
+      "checkbook": null,
+      "budget": {
+        "keys": ["parks-and-recreation"],
+        "names": ["Parks and Recreation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["ppr-parks-and-recreation"],
+        "names": ["PPR Parks and Recreation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "planning-and-development",
+      "name": "Planning and Development",
+      "checkbook": null,
+      "budget": {
+        "keys": ["planning-and-development"],
+        "names": ["Planning and Development"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dpd-planning-and-development"],
+        "names": ["DPD Planning and Development"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "police",
+      "name": "Police",
+      "checkbook": null,
+      "budget": { "keys": ["police"], "names": ["Police"], "how": "normalized" },
+      "payroll": { "ids": ["ppd-police"], "names": ["PPD Police"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "prisons",
+      "name": "Prisons",
+      "checkbook": null,
+      "budget": { "keys": ["prisons"], "names": ["Prisons"], "how": "normalized" },
+      "payroll": { "ids": ["pps-prisons"], "names": ["PPS Prisons"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "procurement",
+      "name": "Procurement",
+      "checkbook": null,
+      "budget": { "keys": ["procurement"], "names": ["Procurement"], "how": "normalized" },
+      "payroll": { "ids": ["pro-procurement"], "names": ["PRO Procurement"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "public-property",
+      "name": "Public Property",
+      "checkbook": null,
+      "budget": { "keys": ["public-property"], "names": ["Public Property"], "how": "normalized" },
+      "payroll": {
+        "ids": ["dpp-public-property"],
+        "names": ["DPP Public Property"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "records",
+      "name": "Records",
+      "checkbook": null,
+      "budget": { "keys": ["records"], "names": ["Records"], "how": "normalized" },
+      "payroll": { "ids": ["rec-records"], "names": ["REC Records"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "register-of-wills",
+      "name": "Register of Wills",
+      "checkbook": null,
+      "budget": {
+        "keys": ["register-of-wills"],
+        "names": ["Register of Wills"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["row-register-of-wills"],
+        "names": ["ROW Register of Wills"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "revenue",
+      "name": "Revenue",
+      "checkbook": null,
+      "budget": { "keys": ["revenue"], "names": ["Revenue"], "how": "normalized" },
+      "payroll": { "ids": ["rev-revenue"], "names": ["REV Revenue"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "sanitation",
+      "name": "Sanitation",
+      "checkbook": null,
+      "budget": { "keys": ["sanitation"], "names": ["Sanitation"], "how": "normalized" },
+      "payroll": { "ids": ["san-sanitation"], "names": ["SAN Sanitation"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "sheriff",
+      "name": "Sheriff",
+      "checkbook": null,
+      "budget": { "keys": ["sheriff"], "names": ["Sheriff"], "how": "normalized" },
+      "payroll": { "ids": ["shf-sheriff"], "names": ["SHF Sheriff"], "how": "normalized" },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [],
+    "budget": [
+      "Art Museum",
+      "Citizens Police Oversight Commission",
+      "City Representative",
+      "Commerce-Convention Center Subsidy",
+      "Commerce-Economic Stimulus",
+      "Finance-Budget Stabilization",
+      "Finance-Community College Subsidy",
+      "Finance-Employee Benefits",
+      "Finance-Hero Scholarship Awards",
+      "Finance-Indemnities",
+      "Finance-Payment to Housing Trust Fund",
+      "Finance-Refunds",
+      "Finance-Reg #32",
+      "Finance-School District Contribution",
+      "Finance-Witness Fees",
+      "Fleet Services -Vehicle Lease/Purch.",
+      "Managing Director-Defenders Association",
+      "Office of Innovation and Technology-911",
+      "Office of Public Safety",
+      "Office of Public Safety- Office of Prison Oversight",
+      "Public Property-SEPTA Subsidy",
+      "Public Property-Space Rentals",
+      "Public Property-Utilities",
+      "Sanitation-Disposal",
+      "Sinking Fund Commission (Debt Service)"
+    ],
+    "payroll": [
+      "BPR Board of Pensions Retiremt",
+      "PHL Dept of Aviation",
+      "PWD Water",
+      "STS Streets"
+    ]
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 2,
+  "notes": []
+}

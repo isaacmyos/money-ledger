@@ -1,0 +1,1891 @@
+{
+  "schemaVersion": 1,
+  "placeId": "53",
+  "name": "Washington",
+  "kind": "state",
+  "unit": { "one": "agency", "many": "agencies" },
+  "layers": {
+    "checkbook": { "firstYear": 2014, "lastYear": 2026, "names": 106 },
+    "budget": { "cycle": "fy2026-2027", "names": 209 },
+    "payroll": { "year": 2013, "names": 127 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000396786", "2024-06-GSAFAC-0000356845"],
+      "findings": 132
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/53.json",
+  "agencies": [
+    {
+      "slug": "accountancy",
+      "name": "Accountancy",
+      "checkbook": { "ids": ["accountancy"], "names": ["Accountancy"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["accountancy"], "names": ["Accountancy"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "actuary",
+      "name": "Actuary",
+      "checkbook": { "ids": ["actuary"], "names": ["Actuary"], "how": "normalized" },
+      "budget": {
+        "keys": ["office-of-the-state-actuary"],
+        "names": ["Office of the State Actuary"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["actuary"], "names": ["Actuary"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "administrative-hearings",
+      "name": "Administrative Hearings",
+      "checkbook": {
+        "ids": ["administrative-hearings"],
+        "names": ["Administrative Hearings"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-administrative-hearings"],
+        "names": ["Office of Administrative Hearings"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["administrative-hearings"],
+        "names": ["Administrative Hearings"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "administrative-office-of-courts",
+      "name": "Administrative Office of the Courts",
+      "checkbook": {
+        "ids": ["administrative-office-of-courts"],
+        "names": ["Administrative Office of the Courts"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["administrative-office-of-the-courts"],
+        "names": ["Administrative Office of the Courts"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "african-american-affairs",
+      "name": "African American Affairs",
+      "checkbook": {
+        "ids": ["african-american-affairs"],
+        "names": ["African American Affairs"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["african-american-affairs"],
+        "names": ["African American Affairs"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "agriculture",
+      "name": "Agriculture",
+      "checkbook": { "ids": ["agriculture"], "names": ["Agriculture"], "how": "normalized" },
+      "budget": {
+        "keys": ["department-of-agriculture"],
+        "names": ["Department of Agriculture"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["agriculture"], "names": ["Agriculture"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "archaeology-and-historic-preservation",
+      "name": "Archaeology & Historic Preservation",
+      "checkbook": {
+        "ids": ["archaeology-and-historic-preservation"],
+        "names": ["Archaeology & Historic Preservation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-archaeology-and-historic-preservation"],
+        "names": ["Department of Archaeology and Historic Preservation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["archaeology-and-historic-preservation"],
+        "names": ["Archaeology & Historic Preservation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "arts-commission",
+      "name": "Arts Commission",
+      "checkbook": {
+        "ids": ["arts-commission"],
+        "names": ["Arts Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["washington-state-arts-commission"],
+        "names": ["Washington State Arts Commission"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["arts-commission"], "names": ["Arts Commission"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "asian-pacific-american-affairs",
+      "name": "Asian Pacific American Affairs",
+      "checkbook": {
+        "ids": ["asian-pacific-american-affairs"],
+        "names": ["Asian Pacific American Affairs"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["asian-pacific-american-affairs"],
+        "names": ["Asian Pacific American Affairs"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "attorney-general",
+      "name": "Attorney General",
+      "checkbook": {
+        "ids": ["attorney-general"],
+        "names": ["Attorney General"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["attorney-general"],
+        "names": ["Attorney General"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["attorney-general"],
+        "names": ["Attorney General"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "auditor",
+      "name": "Auditor",
+      "checkbook": { "ids": ["auditor"], "names": ["Auditor"], "how": "normalized" },
+      "budget": { "keys": ["state-auditor"], "names": ["State Auditor"], "how": "normalized" },
+      "payroll": { "ids": ["auditor"], "names": ["Auditor"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "board-of-registration-for-professional-engineers-and-land-surveyors",
+      "name": "Board of Registration for Professional Engineers and Land Surveyors",
+      "checkbook": {
+        "ids": ["bd-of-reg-prof-eng-and-land-surveyors"],
+        "names": ["Bd of Reg Prof Eng & Land Surveyors"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["board-of-registration-of-professional-engineers-and-land-surveyors"],
+        "names": ["Board of Registration of Professional Engineers and Land Surveyors"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "caseload-forecast-council",
+      "name": "Caseload Forecast Council",
+      "checkbook": {
+        "ids": ["caseload-forecast-council"],
+        "names": ["Caseload Forecast Council"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["caseload-forecast-council"],
+        "names": ["Caseload Forecast Council"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["caseload-forecast-council"],
+        "names": ["Caseload Forecast Council"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "central-washington-university",
+      "name": "Central Washington University",
+      "checkbook": null,
+      "budget": {
+        "keys": ["central-washington-university"],
+        "names": ["Central Washington University"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["central-washington-university"],
+        "names": ["Central Washington University"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "citizens-commission-on-salaries-for-elected-officials",
+      "name": "Citizens' Commission on Salaries for Elected Officials",
+      "checkbook": {
+        "ids": ["salaries-for-elected-officials"],
+        "names": ["Salaries for Elected Officials"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["citizens-commission-on-salaries-for-elected-officials"],
+        "names": ["Citizens' Commission on Salaries for Elected Officials"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "columbia-river-gorge-commission",
+      "name": "Columbia River Gorge Commission",
+      "checkbook": {
+        "ids": ["columbia-river-gorge-commission"],
+        "names": ["Columbia River Gorge Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["columbia-river-gorge-commission"],
+        "names": ["Columbia River Gorge Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["columbia-river-gorge-commission"],
+        "names": ["Columbia River Gorge Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "commerce",
+      "name": "Commerce",
+      "checkbook": { "ids": ["commerce"], "names": ["Commerce"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["commerce"], "names": ["Commerce"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "conservation-commission",
+      "name": "Conservation Commission",
+      "checkbook": {
+        "ids": ["conservation-commission"],
+        "names": ["Conservation Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["conservation-commission"],
+        "names": ["Conservation Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["conservation-commission"],
+        "names": ["Conservation Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "corrections",
+      "name": "Corrections",
+      "checkbook": { "ids": ["corrections"], "names": ["Corrections"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["corrections"], "names": ["Corrections"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "county-road-administration-board",
+      "name": "County Road Administration Board",
+      "checkbook": {
+        "ids": ["county-road-administration-board"],
+        "names": ["County Road Administration Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["county-road-administration-board"],
+        "names": ["County Road Administration Board"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "court-of-appeals",
+      "name": "Court of Appeals",
+      "checkbook": {
+        "ids": ["court-of-appeals"],
+        "names": ["Court of Appeals"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["court-of-appeals"],
+        "names": ["Court of Appeals"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["court-of-appeals"],
+        "names": ["Court of Appeals"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "criminal-justice-training-cmsn",
+      "name": "Criminal Justice Training Cmsn",
+      "checkbook": {
+        "ids": ["criminal-justice-training-cmsn"],
+        "names": ["Criminal Justice Training Cmsn"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["criminal-justice-training-commission"],
+        "names": ["Criminal Justice Training Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["criminal-justice-training-cmsn"],
+        "names": ["Criminal Justice Training Cmsn"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "early-learning",
+      "name": "Early Learning",
+      "checkbook": { "ids": ["early-learning"], "names": ["Early Learning"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["early-learning"], "names": ["Early Learning"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "eastern-wa-state-historical-society",
+      "name": "Eastern WA State Historical Society",
+      "checkbook": {
+        "ids": ["eastern-wa-state-historical-society"],
+        "names": ["Eastern WA State Historical Society"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["eastern-washington-state-historical-society"],
+        "names": ["Eastern Washington State Historical Society"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["eastern-wa-state-historical-society"],
+        "names": ["Eastern WA State Historical Society"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "eastern-washington-university",
+      "name": "Eastern Washington University",
+      "checkbook": null,
+      "budget": {
+        "keys": ["eastern-washington-university"],
+        "names": ["Eastern Washington University"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["eastern-washington-university"],
+        "names": ["Eastern Washington University"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "ecology",
+      "name": "Ecology",
+      "checkbook": { "ids": ["ecology"], "names": ["Ecology"], "how": "normalized" },
+      "budget": {
+        "keys": ["department-of-ecology"],
+        "names": ["Department of Ecology"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["ecology"], "names": ["Ecology"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "economic-and-revenue-forecast-council",
+      "name": "Economic & Revenue Forecast Council",
+      "checkbook": {
+        "ids": ["economic-and-revenue-forecast-council"],
+        "names": ["Economic & Revenue Forecast Council"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["economic-and-revenue-forecast-council"],
+        "names": ["Economic and Revenue Forecast Council"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["economic-and-revenue-forecast-council"],
+        "names": ["Economic & Revenue Forecast Council"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "employment-security-department",
+      "name": "Employment Security Department",
+      "checkbook": {
+        "ids": ["employment-security-department"],
+        "names": ["Employment Security Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["employment-security-department"],
+        "names": ["Employment Security Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["employment-security-department"],
+        "names": ["Employment Security Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "energy-facility-site-evaluation-council",
+      "name": "Energy Facility Site Evaluation Council",
+      "checkbook": {
+        "ids": ["energy-facility-site-eval-council"],
+        "names": ["Energy Facility Site Eval Council"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["energy-facility-site-evaluation-council"],
+        "names": ["Energy Facility Site Evaluation Council"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "enterprise-services",
+      "name": "Enterprise Services",
+      "checkbook": {
+        "ids": ["enterprise-services"],
+        "names": ["Enterprise Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-enterprise-services"],
+        "names": ["Department of Enterprise Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["enterprise-services"],
+        "names": ["Enterprise Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "environ-and-land-use-hearings-office",
+      "name": "Environ & Land Use Hearings Office",
+      "checkbook": {
+        "ids": ["environ-and-land-use-hearings-office"],
+        "names": ["Environ & Land Use Hearings Office"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["environ-and-land-use-hearings-office"],
+        "names": ["Environ & Land Use Hearings Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "evergreen-state-college",
+      "name": "Evergreen State College",
+      "checkbook": null,
+      "budget": {
+        "keys": ["evergreen-state-college"],
+        "names": ["Evergreen State College"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["the-evergreen-state-college"],
+        "names": ["The Evergreen State College"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "financial-institutions",
+      "name": "Financial Institutions",
+      "checkbook": {
+        "ids": ["financial-institutions"],
+        "names": ["Financial Institutions"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["financial-institutions"],
+        "names": ["Financial Institutions"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "financial-management",
+      "name": "Financial Management",
+      "checkbook": {
+        "ids": ["financial-management"],
+        "names": ["Financial Management"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-financial-management"],
+        "names": ["Office of Financial Management"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["financial-management"],
+        "names": ["Financial Management"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "fish-and-wildlife",
+      "name": "Fish and Wildlife",
+      "checkbook": {
+        "ids": ["fish-and-wildlife"],
+        "names": ["Fish and Wildlife"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-fish-and-wildlife"],
+        "names": ["Department of Fish and Wildlife"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["fish-and-wildlife"],
+        "names": ["Fish and Wildlife"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "forensic-investigations-council",
+      "name": "Forensic Investigations Council",
+      "checkbook": {
+        "ids": ["forensic-investigations-council"],
+        "names": ["Forensic Investigations Council"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["forensic-investigation-council"],
+        "names": ["Forensic Investigation Council"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "freight-mobility-strategic-investmt",
+      "name": "Freight Mobility Strategic Investmt",
+      "checkbook": {
+        "ids": ["freight-mobility-strategic-investmt"],
+        "names": ["Freight Mobility Strategic Investmt"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["freight-mobility-strategic-investmt"],
+        "names": ["Freight Mobility Strategic Investmt"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "gambling-commission",
+      "name": "Gambling Commission",
+      "checkbook": {
+        "ids": ["gambling-commission"],
+        "names": ["Gambling Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["gambling-commission"],
+        "names": ["Gambling Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "governor",
+      "name": "Governor",
+      "checkbook": { "ids": ["governor"], "names": ["Governor"], "how": "normalized" },
+      "budget": {
+        "keys": ["office-of-the-governor"],
+        "names": ["Office of the Governor"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["governor"], "names": ["Governor"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "governor-s-office-of-indian-affairs",
+      "name": "Governor's Office of Indian Affairs",
+      "checkbook": { "ids": ["indian-affairs"], "names": ["Indian Affairs"], "how": "alias" },
+      "budget": {
+        "keys": ["governors-office-of-indian-affairs"],
+        "names": ["Governor's Office of Indian Affairs"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "health",
+      "name": "Health",
+      "checkbook": { "ids": ["health"], "names": ["Health"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["health"], "names": ["Health"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "health-care-authority",
+      "name": "Health Care Authority",
+      "checkbook": {
+        "ids": ["health-care-authority"],
+        "names": ["Health Care Authority"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["health-care-authority"],
+        "names": ["Health Care Authority"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "hispanic-affairs",
+      "name": "Hispanic Affairs",
+      "checkbook": {
+        "ids": ["hispanic-affairs"],
+        "names": ["Hispanic Affairs"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["hispanic-affairs"],
+        "names": ["Hispanic Affairs"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "historical-society",
+      "name": "Historical Society",
+      "checkbook": {
+        "ids": ["historical-society"],
+        "names": ["Historical Society"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["washington-state-historical-society"],
+        "names": ["Washington State Historical Society"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["historical-society"],
+        "names": ["Historical Society"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "horse-racing-commission",
+      "name": "Horse Racing Commission",
+      "checkbook": {
+        "ids": ["horse-racing-commission"],
+        "names": ["Horse Racing Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["horse-racing-commission"],
+        "names": ["Horse Racing Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "house-of-representatives",
+      "name": "House of Representatives",
+      "checkbook": {
+        "ids": ["house-of-representatives"],
+        "names": ["House of Representatives"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["house-of-representatives"],
+        "names": ["House of Representatives"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["house-of-representatives"],
+        "names": ["House of Representatives"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "human-rights-commission",
+      "name": "Human Rights Commission",
+      "checkbook": {
+        "ids": ["human-rights-commission"],
+        "names": ["Human Rights Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["human-rights-commission"],
+        "names": ["Human Rights Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["human-rights-commission"],
+        "names": ["Human Rights Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "industrial-insurance-appeals",
+      "name": "Industrial Insurance Appeals",
+      "checkbook": {
+        "ids": ["industrial-insurance-appeals"],
+        "names": ["Industrial Insurance Appeals"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["industrial-insurance-appeals"],
+        "names": ["Industrial Insurance Appeals"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "insurance-commissioner",
+      "name": "Insurance Commissioner",
+      "checkbook": {
+        "ids": ["insurance-commissioner"],
+        "names": ["Insurance Commissioner"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["insurance-commissioner"],
+        "names": ["Insurance Commissioner"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["insurance-commissioner"],
+        "names": ["Insurance Commissioner"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "joint-leg-audit-and-review-committee",
+      "name": "Joint Leg Audit & Review Committee",
+      "checkbook": {
+        "ids": ["joint-leg-audit-and-review-committee"],
+        "names": ["Joint Leg Audit & Review Committee"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["joint-leg-audit-and-review-committee"],
+        "names": ["Joint Leg Audit & Review Committee"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "joint-legislative-systems-committee",
+      "name": "Joint Legislative Systems Committee",
+      "checkbook": {
+        "ids": ["joint-legislative-systems-committee"],
+        "names": ["Joint Legislative Systems Committee"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["joint-legislative-systems-committee"],
+        "names": ["Joint Legislative Systems Committee"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["joint-legislative-systems-committee"],
+        "names": ["Joint Legislative Systems Committee"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "joint-transportation-committee",
+      "name": "Joint Transportation Committee",
+      "checkbook": {
+        "ids": ["joint-transportation-committee"],
+        "names": ["Joint Transportation Committee"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["joint-transportation-committee"],
+        "names": ["Joint Transportation Committee"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "judicial-conduct",
+      "name": "Judicial Conduct",
+      "checkbook": {
+        "ids": ["judicial-conduct"],
+        "names": ["Judicial Conduct"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["judicial-conduct"],
+        "names": ["Judicial Conduct"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "labor-and-industries",
+      "name": "Labor and Industries",
+      "checkbook": {
+        "ids": ["labor-and-industries"],
+        "names": ["Labor and Industries"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-labor-and-industries"],
+        "names": ["Department of Labor and Industries"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["labor-and-industries"],
+        "names": ["Labor and Industries"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "law-library",
+      "name": "Law Library",
+      "checkbook": { "ids": ["law-library"], "names": ["Law Library"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["law-library"], "names": ["Law Library"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "leap-committee",
+      "name": "LEAP Committee",
+      "checkbook": { "ids": ["leap-committee"], "names": ["LEAP Committee"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["leap-committee"], "names": ["LEAP Committee"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "leoff-2-retirement-board",
+      "name": "LEOFF 2 Retirement Board",
+      "checkbook": {
+        "ids": ["leoff-2-retirement-board"],
+        "names": ["LEOFF 2 Retirement Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["leoff-2-retirement-board"],
+        "names": ["LEOFF 2 Retirement Board"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "licensing",
+      "name": "Licensing",
+      "checkbook": { "ids": ["licensing"], "names": ["Licensing"], "how": "normalized" },
+      "budget": {
+        "keys": ["department-of-licensing"],
+        "names": ["Department of Licensing"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["licensing"], "names": ["Licensing"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "lieutenant-governor",
+      "name": "Lieutenant Governor",
+      "checkbook": {
+        "ids": ["lieutenant-governor"],
+        "names": ["Lieutenant Governor"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["lieutenant-governor"],
+        "names": ["Lieutenant Governor"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["lieutenant-governor"],
+        "names": ["Lieutenant Governor"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "liquor-and-cannabis-board",
+      "name": "Liquor and Cannabis Board",
+      "checkbook": {
+        "ids": ["liquor-and-cannabis-board"],
+        "names": ["Liquor and Cannabis Board"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["liquor-and-cannabis-board"],
+        "names": ["Liquor and Cannabis Board"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["liquor-control-board"],
+        "names": ["Liquor Control Board"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "lottery-commission",
+      "name": "Lottery Commission",
+      "checkbook": {
+        "ids": ["lottery-commission"],
+        "names": ["Lottery Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["lottery-commission"],
+        "names": ["Lottery Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "military-department",
+      "name": "Military Department",
+      "checkbook": {
+        "ids": ["military-department"],
+        "names": ["Military Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["military-department"],
+        "names": ["Military Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["military-department"],
+        "names": ["Military Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "minority-and-women-s-business-enterp",
+      "name": "Minority & Women's Business Enterp",
+      "checkbook": {
+        "ids": ["minority-and-women-s-business-enterp"],
+        "names": ["Minority & Women's Business Enterp"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["minority-and-women-s-business-enterp"],
+        "names": ["Minority & Women's Business Enterp"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "natural-resources",
+      "name": "Natural Resources",
+      "checkbook": {
+        "ids": ["natural-resources"],
+        "names": ["Natural Resources"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-natural-resources"],
+        "names": ["Department of Natural Resources"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["natural-resources"],
+        "names": ["Natural Resources"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-civil-legal-aid",
+      "name": "Office of Civil Legal Aid",
+      "checkbook": { "ids": ["civil-legal-aid"], "names": ["Civil Legal Aid"], "how": "alias" },
+      "budget": {
+        "keys": ["office-of-civil-legal-aid"],
+        "names": ["Office of Civil Legal Aid"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-independent-investigations",
+      "name": "Office of Independent Investigations",
+      "checkbook": {
+        "ids": ["independent-investigations"],
+        "names": ["Independent Investigations"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["office-of-independent-investigations"],
+        "names": ["Office of Independent Investigations"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-legislative-support-svcs",
+      "name": "Office of Legislative Support Svcs",
+      "checkbook": {
+        "ids": ["office-of-legislative-support-svcs"],
+        "names": ["Office of Legislative Support Svcs"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-legislative-support-services"],
+        "names": ["Office of Legislative Support Services"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-state-legislative-labor-relations",
+      "name": "Office of State Legislative Labor Relations",
+      "checkbook": {
+        "ids": ["state-legislative-labor-relations"],
+        "names": ["State Legislative Labor Relations"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["office-of-state-legislative-labor-relations"],
+        "names": ["Office of State Legislative Labor Relations"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "pilotage-commissioners",
+      "name": "Pilotage Commissioners",
+      "checkbook": {
+        "ids": ["pilotage-commissioners"],
+        "names": ["Pilotage Commissioners"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["pilotage-commissioners"],
+        "names": ["Pilotage Commissioners"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "pollution-liability-insurance-prog",
+      "name": "Pollution Liability Insurance Prog",
+      "checkbook": {
+        "ids": ["pollution-liability-insurance-prog"],
+        "names": ["Pollution Liability Insurance Prog"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["pollution-liability-insurance-prog"],
+        "names": ["Pollution Liability Insurance Prog"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-defense",
+      "name": "Public Defense",
+      "checkbook": { "ids": ["public-defense"], "names": ["Public Defense"], "how": "normalized" },
+      "budget": {
+        "keys": ["office-of-public-defense"],
+        "names": ["Office of Public Defense"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["public-defense"], "names": ["Public Defense"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "public-disclosure-commission",
+      "name": "Public Disclosure Commission",
+      "checkbook": {
+        "ids": ["public-disclosure-commission"],
+        "names": ["Public Disclosure Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["public-disclosure-commission"],
+        "names": ["Public Disclosure Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["public-disclosure-commission"],
+        "names": ["Public Disclosure Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-employment-relations-cmsn",
+      "name": "Public Employment Relations Cmsn",
+      "checkbook": {
+        "ids": ["public-employment-relations-cmsn"],
+        "names": ["Public Employment Relations Cmsn"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["public-employment-relations-commission"],
+        "names": ["Public Employment Relations Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["public-employment-relations-cmsn"],
+        "names": ["Public Employment Relations Cmsn"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-schools",
+      "name": "Public Schools",
+      "checkbook": { "ids": ["public-schools"], "names": ["Public Schools"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["public-schools"], "names": ["Public Schools"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "puget-sound-partnership",
+      "name": "Puget Sound Partnership",
+      "checkbook": {
+        "ids": ["puget-sound-partnership"],
+        "names": ["Puget Sound Partnership"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["puget-sound-partnership"],
+        "names": ["Puget Sound Partnership"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["puget-sound-partnership"],
+        "names": ["Puget Sound Partnership"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "recreation-and-conservation-office",
+      "name": "Recreation and Conservation Office",
+      "checkbook": {
+        "ids": ["recreation-and-conservation-office"],
+        "names": ["Recreation and Conservation Office"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["recreation-and-conservation-office"],
+        "names": ["Recreation and Conservation Office"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "retirement-systems",
+      "name": "Retirement Systems",
+      "checkbook": {
+        "ids": ["retirement-systems"],
+        "names": ["Retirement Systems"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["retirement-systems"],
+        "names": ["Retirement Systems"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "revenue",
+      "name": "Revenue",
+      "checkbook": { "ids": ["revenue"], "names": ["Revenue"], "how": "normalized" },
+      "budget": {
+        "keys": ["department-of-revenue"],
+        "names": ["Department of Revenue"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["revenue"], "names": ["Revenue"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "school-for-blind",
+      "name": "School for the Blind",
+      "checkbook": {
+        "ids": ["school-for-blind"],
+        "names": ["School for the Blind"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["state-school-for-the-blind"],
+        "names": ["State School for the Blind"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["school-for-the-blind"],
+        "names": ["School for the Blind"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "secretary-of-state",
+      "name": "Secretary of State",
+      "checkbook": {
+        "ids": ["secretary-of-state"],
+        "names": ["Secretary of State"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["secretary-of-state"],
+        "names": ["Secretary of State"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["secretary-of-state"],
+        "names": ["Secretary of State"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "senate",
+      "name": "Senate",
+      "checkbook": { "ids": ["senate"], "names": ["Senate"], "how": "normalized" },
+      "budget": { "keys": ["senate"], "names": ["Senate"], "how": "normalized" },
+      "payroll": { "ids": ["senate"], "names": ["Senate"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "services-for-blind",
+      "name": "Services for the Blind",
+      "checkbook": {
+        "ids": ["services-for-blind"],
+        "names": ["Services for the Blind"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-services-for-the-blind"],
+        "names": ["Department of Services for the Blind"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["services-for-the-blind"],
+        "names": ["Services for the Blind"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "social-and-health-services",
+      "name": "Social and Health Services",
+      "checkbook": {
+        "ids": ["social-and-health-services"],
+        "names": ["Social and Health Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["social-and-health-services"],
+        "names": ["Social and Health Services"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000396786",
+          "referenceNumber": "2025-008",
+          "phrase": "Department of Social and Health Services",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "state-board-for-community-and-technical-colleges",
+      "name": "State Board for Community and Technical Colleges",
+      "checkbook": null,
+      "budget": {
+        "keys": ["state-board-for-community-and-technical-colleges"],
+        "names": ["State Board for Community and Technical Colleges"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["state-board-for-comm-and-tech-coll"],
+        "names": ["State Board for Comm and Tech Coll"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "state-investment-board",
+      "name": "State Investment Board",
+      "checkbook": {
+        "ids": ["state-investment-board"],
+        "names": ["State Investment Board"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["state-investment-board"],
+        "names": ["State Investment Board"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["state-investment-board"],
+        "names": ["State Investment Board"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "state-parks-and-recreation-comm",
+      "name": "State Parks and Recreation Comm",
+      "checkbook": {
+        "ids": ["state-parks-and-recreation-comm"],
+        "names": ["State Parks and Recreation Comm"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["state-parks-and-recreation-commission"],
+        "names": ["State Parks and Recreation Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["state-parks-and-recreation-comm"],
+        "names": ["State Parks and Recreation Comm"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "state-patrol",
+      "name": "State Patrol",
+      "checkbook": { "ids": ["state-patrol"], "names": ["State Patrol"], "how": "normalized" },
+      "budget": {
+        "keys": ["washington-state-patrol"],
+        "names": ["Washington State Patrol"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["state-patrol"], "names": ["State Patrol"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "statute-law-committee",
+      "name": "Statute Law Committee",
+      "checkbook": {
+        "ids": ["statute-law-committee"],
+        "names": ["Statute Law Committee"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["statute-law-committee"],
+        "names": ["Statute Law Committee"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["statute-law-committee"],
+        "names": ["Statute Law Committee"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "supreme-court",
+      "name": "Supreme Court",
+      "checkbook": { "ids": ["supreme-court"], "names": ["Supreme Court"], "how": "normalized" },
+      "budget": { "keys": ["supreme-court"], "names": ["Supreme Court"], "how": "normalized" },
+      "payroll": { "ids": ["supreme-court"], "names": ["Supreme Court"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "tax-appeals",
+      "name": "Tax Appeals",
+      "checkbook": { "ids": ["tax-appeals"], "names": ["Tax Appeals"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["tax-appeals"], "names": ["Tax Appeals"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "traffic-safety-commission",
+      "name": "Traffic Safety Commission",
+      "checkbook": {
+        "ids": ["traffic-safety-commission"],
+        "names": ["Traffic Safety Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["traffic-safety-commission"],
+        "names": ["Traffic Safety Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "transportation",
+      "name": "Transportation",
+      "checkbook": { "ids": ["transportation"], "names": ["Transportation"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["transportation"], "names": ["Transportation"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "transportation-commission",
+      "name": "Transportation Commission",
+      "checkbook": {
+        "ids": ["transportation-commission"],
+        "names": ["Transportation Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["transportation-commission"],
+        "names": ["Transportation Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "transportation-improvement-board",
+      "name": "Transportation Improvement Board",
+      "checkbook": {
+        "ids": ["transportation-improvement-board"],
+        "names": ["Transportation Improvement Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["transportation-improvement-board"],
+        "names": ["Transportation Improvement Board"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "treasurer",
+      "name": "Treasurer",
+      "checkbook": { "ids": ["treasurer"], "names": ["Treasurer"], "how": "normalized" },
+      "budget": { "keys": ["state-treasurer"], "names": ["State Treasurer"], "how": "normalized" },
+      "payroll": { "ids": ["treasurer"], "names": ["Treasurer"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "university-of-washington",
+      "name": "University of Washington",
+      "checkbook": null,
+      "budget": {
+        "keys": ["university-of-washington"],
+        "names": ["University of Washington"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["university-of-washington"],
+        "names": ["University of Washington"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "utilities-and-transportation-cmsn",
+      "name": "Utilities and Transportation Cmsn",
+      "checkbook": {
+        "ids": ["utilities-and-transportation-cmsn"],
+        "names": ["Utilities and Transportation Cmsn"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["utilities-and-transportation-commission"],
+        "names": ["Utilities and Transportation Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["utilities-and-transportation-cmsn"],
+        "names": ["Utilities and Transportation Cmsn"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "veterans-affairs",
+      "name": "Veterans' Affairs",
+      "checkbook": {
+        "ids": ["veterans-affairs"],
+        "names": ["Veterans' Affairs"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["veterans-affairs"],
+        "names": ["Veterans' Affairs"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "volunteer-firefighters",
+      "name": "Volunteer Firefighters",
+      "checkbook": {
+        "ids": ["volunteer-firefighters"],
+        "names": ["Volunteer Firefighters"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["volunteer-firefighters"],
+        "names": ["Volunteer Firefighters"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "washington-center-for-deaf-and-hard-of-hearing-youth",
+      "name": "Washington Center for Deaf and Hard of Hearing Youth",
+      "checkbook": {
+        "ids": ["deaf-and-hard-of-hearing-youth"],
+        "names": ["Deaf and Hard of Hearing Youth"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["washington-center-for-deaf-and-hard-of-hearing-youth"],
+        "names": ["Washington Center for Deaf and Hard of Hearing Youth"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["childhood-deafness-and-hearing-loss"],
+        "names": ["Childhood Deafness & Hearing Loss"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "washington-state-leadership-board",
+      "name": "Washington State Leadership Board",
+      "checkbook": {
+        "ids": ["washington-state-leadership-board"],
+        "names": ["Washington State Leadership Board"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["washington-state-leadership-board"],
+        "names": ["Washington State Leadership Board"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "washington-state-university",
+      "name": "Washington State University",
+      "checkbook": null,
+      "budget": {
+        "keys": ["washington-state-university"],
+        "names": ["Washington State University"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["washington-state-university"],
+        "names": ["Washington State University"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "washington-technology-solutions",
+      "name": "Washington Technology Solutions",
+      "checkbook": {
+        "ids": ["washington-technology-solutions"],
+        "names": ["Washington Technology Solutions"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["washington-technology-solutions-agency"],
+        "names": ["Washington Technology Solutions Agency"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "western-washington-university",
+      "name": "Western Washington University",
+      "checkbook": null,
+      "budget": {
+        "keys": ["western-washington-university"],
+        "names": ["Western Washington University"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["western-washington-university"],
+        "names": ["Western Washington University"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "workforce-trng-and-educ-coord-board",
+      "name": "Workforce Trng & Educ Coord Board",
+      "checkbook": {
+        "ids": ["workforce-trng-and-educ-coord-board"],
+        "names": ["Workforce Trng & Educ Coord Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["workforce-trng-and-educ-coord-board"],
+        "names": ["Workforce Trng & Educ Coord Board"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": ["Children, Youth, and Families", "Student Achievement Council"],
+    "budget": [
+      "Administrator for the Courts",
+      "Board for Volunteer Firefighters",
+      "Board for Volunteer Firefighters and Reserve Officers—Contributions to Retirement Systems",
+      "Board of Accountancy",
+      "Board of Industrial Insurance Appeals",
+      "Board of Tax Appeals",
+      "Central Service Charges",
+      "Commission on African-American Affairs",
+      "Commission on Asian Pacific American Affairs",
+      "Commission on Hispanic Affairs",
+      "Commission on Judicial Conduct",
+      "Compensation and Benefits",
+      "Department of Children, Youth, and Families—Children and Families Services Program",
+      "Department of Children, Youth, and Families—Early Learning Program",
+      "Department of Children, Youth, and Families—Juvenile Rehabilitation Program",
+      "Department of Children, Youth, and Families—Program Support",
+      "Department of Commerce—Community Reinvestment Account",
+      "Department of Commerce—Community Services",
+      "Department of Commerce—Energy and Innovation",
+      "Department of Commerce—Housing",
+      "Department of Commerce—Local Government",
+      "Department of Commerce—Office of Economic Development",
+      "Department of Commerce—Program Support",
+      "Department of Corrections: Administration and Support Services",
+      "Department of Corrections: Community Supervision",
+      "Department of Corrections: Correctional Industries",
+      "Department of Corrections: Correctional Operations",
+      "Department of Corrections: Health Care Services",
+      "Department of Corrections: Interagency Payments",
+      "Department of Corrections: Offender Change",
+      "Department of Enterprise Services—Prescribed Fire Claims Account",
+      "Department of Health—Administration",
+      "Department of Health—Environmental Public Health",
+      "Department of Health—External Affairs",
+      "Department of Health—Health Data and Planning",
+      "Department of Health—Health Science and Emergency Preparedness",
+      "Department of Health—Health Sciences",
+      "Department of Health—Health Systems Quality Assurance",
+      "Department of Health—Prevention and Community Health",
+      "Department of Health—Resiliency and Health Security",
+      "Department of Health—State Board of Health",
+      "Department of Retirement Systems—Contributions to Retirement Systems: judges' retirement system",
+      "Department of Retirement Systems—Contributions to Retirement Systems: judicial retirement system",
+      "Department of Retirement Systems—Contributions to Retirement Systems: law enforcement officers' and firefighters' retirement system",
+      "Department of Retirement Systems—Operations",
+      "Department of Social and Health Services—Administration and Supporting Services Program",
+      "Department of Social and Health Services—Aging and Adult Services Program",
+      "Department of Social and Health Services—Developmental Disabilities Program: Community Services",
+      "Department of Social and Health Services—Developmental Disabilities Program: Institutional Services",
+      "Department of Social and Health Services—Developmental Disabilities Program: Program Support",
+      "Department of Social and Health Services—Developmental Disabilities Program: Special Projects",
+      "Department of Social and Health Services—Economic Services Program",
+      "Department of Social and Health Services—Mental Health Program",
+      "Department of Social and Health Services—Payments to Other Agencies Program",
+      "Department of Social and Health Services—Special Commitment Program",
+      "Department of Social and Health Services—Vocational Rehabilitation Program",
+      "Department of Veterans Affairs: Cemetery Services",
+      "Department of Veterans Affairs: Field Services",
+      "Department of Veterans Affairs: Headquarters",
+      "Department of Veterans Affairs: State Veterans Homes Program",
+      "Environmental and Land Use Hearings Office",
+      "Joint Legislative Audit and Review Committee",
+      "Legislative Evaluation and Accountability Program Committee",
+      "Office of Financial Management—Affordable Housing for All Account",
+      "Office of Financial Management—Andy Hill Cancer Research Endowment Fund Match Transfer Account",
+      "Office of Financial Management—Behavioral Health Loan Repayment Program Account",
+      "Office of Financial Management—Cherberg Building Rehabilitation",
+      "Office of Financial Management—Common School Construction Account",
+      "Office of Financial Management—County Criminal Justice Assistance Account: Juvenile Code Revisions",
+      "Office of Financial Management—County Criminal Justice Assistance Account: Repeat Offenders",
+      "Office of Financial Management—Crime Victim and Witness Assistance Account",
+      "Office of Financial Management—Developmental Disabilities Community Services Account",
+      "Office of Financial Management—Dna Database Account",
+      "Office of Financial Management—Down Payment Assistance Account",
+      "Office of Financial Management—Education Technology Revolving Account",
+      "Office of Financial Management—Educator Conditional Scholarship Program",
+      "Office of Financial Management—Extraordinary Criminal Justice Costs",
+      "Office of Financial Management—Foundational Public Health Services",
+      "Office of Financial Management—Governor's Emergency Funding",
+      "Office of Financial Management—Health Professionals Loan Repayment and Scholarship Program Account",
+      "Office of Financial Management—Health Professions Account",
+      "Office of Financial Management—Home Visiting Services Account",
+      "Office of Financial Management—Indian Health Improvement Reinvestment Account",
+      "Office of Financial Management—Information Technology Investment Pool",
+      "Office of Financial Management—Judicial Informations System Account",
+      "Office of Financial Management—Landlord Mitigation Program Account",
+      "Office of Financial Management—Medical Student Loan Account",
+      "Office of Financial Management—Municipal Criminal Justice Assistance Account: Repeat Offenders",
+      "Office of Financial Management—Natural Resources Real Property Replacement Account",
+      "Office of Financial Management—Northeast Washington Wolf-Livestock Management Account",
+      "Office of Financial Management—Nurse Educator Loan Repayment Program",
+      "Office of Financial Management—O'brien Building Improvement",
+      "Office of Financial Management—Opportunity Scholarship Match Transfer Account",
+      "Office of Financial Management—Outdoor Education and Recreation Program Account",
+      "Office of Financial Management—Personnel Services Fee Rate Reduction",
+      "Office of Financial Management—Rural Jobs Program Match Transfer Account",
+      "Office of Financial Management—State Health Care Affordability Account",
+      "Office of Financial Management—Supplemental Criminal Justice Account",
+      "Office of Financial Management—Washington Career and College Pathways Innovation Challenge Program Account",
+      "Office of Financial Management—Washington Internet Crimes Against Children Account",
+      "Office of Financial Management—Washington State Leadership Board Account",
+      "Office of Financial Management—Washington State Library Operations Account",
+      "Office of Minority and Women's Business Enterprises",
+      "Office of the Superintendent of Public Instruction—For Charter Schools",
+      "Office of the Superintendent of Public Instruction—For Grants and Pass Through Funding",
+      "Office of the Superintendent of Public Instruction—For the Washington State Charter School Commission",
+      "Professional Educator Standards Board",
+      "State Board of Education",
+      "State Health Care Authority—Community Behavioral Health Program",
+      "State Health Care Authority—Employee and Retiree Benefits Program",
+      "State Health Care Authority—Health Benefit Exchange",
+      "State Health Care Authority—Medical Assistance",
+      "State Treasurer—Bond Retirement and Interest, and Ongoing Bond Registration and Transfer Charges: for Bond Sale Expenses",
+      "State Treasurer—Bond Retirement and Interest, and Ongoing Bond Registration and Transfer Charges: for Debt Subject to the Debt Limit",
+      "State Treasurer—Bond Retirement and Interest, and Ongoing Bond Registration and Transfer Charges: for General Obligation Debt to Be Reimbursed As Prescribed by Statute",
+      "State Treasurer—County Clerk Legal Financial Obligation Grants",
+      "State Treasurer—County Public Health Assistance",
+      "State Treasurer—Federal Revenues for Distribution",
+      "State Treasurer—For the County Criminal Justice Assistance Account",
+      "State Treasurer—Municipal Criminal Justice Assistance Account",
+      "State Treasurer—State Revenues for Distribution",
+      "Student Achievement Council—Office of Student Financial Assistance",
+      "Student Achievement Council—Policy Coordination and Administration",
+      "Superintendent of Public Instruction",
+      "Superintendent of Public Instruction—Education Reform Programs",
+      "Superintendent of Public Instruction—For Educational Service Districts",
+      "Superintendent of Public Instruction—For General Apportionment",
+      "Superintendent of Public Instruction—For Institutional Education Programs",
+      "Superintendent of Public Instruction—For Local Effort Assistance",
+      "Superintendent of Public Instruction—For Miscellaneous—Every Student Succeeds Act",
+      "Superintendent of Public Instruction—For Programs for Highly Capable Students",
+      "Superintendent of Public Instruction—For Pupil Transportation",
+      "Superintendent of Public Instruction—For School Employee Compensation Adjustments",
+      "Superintendent of Public Instruction—For Special Education Programs",
+      "Superintendent of Public Instruction—For Transition to Kindergarten Programs",
+      "Superintendent of Public Instruction—For Transitional Bilingual Programs",
+      "Superintendent of Public Instruction—For the Learning Assistance Program",
+      "Superintendent of Public Instruction—School Food Services",
+      "Washington Pollution Liability Insurance Program",
+      "Washington State Lottery",
+      "Washington State Patrol—State Firearms Background Check System Account",
+      "Workforce Training and Education Coordinating Board"
+    ],
+    "payroll": [
+      "Bates Technical College",
+      "Bellevue Community College",
+      "Bellingham Technical College",
+      "Big Bend Community College",
+      "Cascadia Community College",
+      "Centralia College",
+      "Clark College",
+      "Clover Park Technical College",
+      "Columbia Basin Community College",
+      "Consolidated Technology Services",
+      "Edmonds Community College",
+      "Everett Community College",
+      "Grays Harbor College",
+      "Green River Community College",
+      "Health Care Facilities Authority",
+      "Highline Community College",
+      "Housing Finance Commission",
+      "Lake Washington Technical College",
+      "Lower Columbia Community College",
+      "Olympic College",
+      "Peninsula Community College",
+      "Pierce Community College",
+      "Rec and Conservation Funding Board",
+      "Renton Technical College",
+      "Seattle Community College",
+      "Shoreline Community College",
+      "Skagit Valley College",
+      "South Puget Sound Community College",
+      "Spokane Community College",
+      "Tacoma Community College",
+      "Walla Walla Community College",
+      "Wenatchee Valley College",
+      "Whatcom Community College",
+      "Yakima Valley College"
+    ]
+  },
+  "ambiguous": [
+    {
+      "layer": "budget",
+      "key": "university",
+      "names": ["University of Washington", "Washington State University"]
+    },
+    {
+      "layer": "payroll",
+      "key": "university",
+      "names": ["University of Washington", "Washington State University"]
+    }
+  ],
+  "findingsUnattributed": 131,
+  "notes": []
+}

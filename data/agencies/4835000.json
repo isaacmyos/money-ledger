@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4835000",
+  "name": "Houston",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": { "firstYear": 2018, "lastYear": 2026, "names": 30 },
+    "budget": { "cycle": "fy2027", "names": 24 },
+    "payroll": { "year": 2023, "names": 25 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000394719", "2024-06-GSAFAC-0000344696"],
+      "findings": 0
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/4835000.json",
+  "agencies": [
+    {
+      "slug": "administration-and-regulatory-affairs",
+      "name": "Administration and Regulatory Affairs",
+      "checkbook": {
+        "ids": ["administration-and-regulatory-affairs"],
+        "names": ["Administration and Regulatory Affairs"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["administration-and-regulatory-affairs"],
+        "names": ["Administration and Regulatory Affairs"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["admin-and-regulatory-affairs"],
+        "names": ["Admin. & Regulatory Affairs"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "business-opportunity",
+      "name": "Business Opportunity",
+      "checkbook": {
+        "ids": ["business-opportunity"],
+        "names": ["Business Opportunity"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-business-opportunity"],
+        "names": ["Office of Business Opportunity"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["business-opportunity"],
+        "names": ["Business Opportunity"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-controller-s-office",
+      "name": "City Controller's Office",
+      "checkbook": {
+        "ids": ["city-controller-s-office"],
+        "names": ["City Controller's Office"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["city-controller"], "names": ["City Controller"], "how": "alias" },
+      "payroll": { "ids": ["controllers"], "names": ["Controllers"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "city-council",
+      "name": "City Council",
+      "checkbook": { "ids": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "budget": { "keys": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "payroll": { "ids": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "city-secretary",
+      "name": "City Secretary",
+      "checkbook": { "ids": ["city-secretary"], "names": ["City Secretary"], "how": "normalized" },
+      "budget": { "keys": ["city-secretary"], "names": ["City Secretary"], "how": "normalized" },
+      "payroll": { "ids": ["city-secretary"], "names": ["City Secretary"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-neighborhoods",
+      "name": "Department of Neighborhoods",
+      "checkbook": {
+        "ids": ["department-of-neighborhoods"],
+        "names": ["Department of Neighborhoods"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-neighborhoods"],
+        "names": ["Department of Neighborhoods"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-neighborhoods"],
+        "names": ["Department of Neighborhoods"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "finance",
+      "name": "Finance",
+      "checkbook": { "ids": ["finance"], "names": ["Finance"], "how": "normalized" },
+      "budget": {
+        "keys": ["finance-department"],
+        "names": ["Finance Department"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["finance"], "names": ["Finance"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "fleet-management-department",
+      "name": "Fleet Management Department",
+      "checkbook": {
+        "ids": ["fleet-management-department"],
+        "names": ["Fleet Management Department"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["fleet-management"],
+        "names": ["Fleet Management"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "general-services-department",
+      "name": "General Services Department",
+      "checkbook": {
+        "ids": ["general-services-department"],
+        "names": ["General Services Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["general-services"],
+        "names": ["General Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["general-services"],
+        "names": ["General Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "housing-and-community-development",
+      "name": "Housing and Community Development",
+      "checkbook": {
+        "ids": ["housing-and-community-development"],
+        "names": ["Housing and Community Development"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["housing-and-community-development"],
+        "names": ["Housing and Community Development"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["housing-and-community-devlpmnt"],
+        "names": ["Housing & Community Devlpmnt."],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "houston-airport-system",
+      "name": "Houston Airport System",
+      "checkbook": {
+        "ids": ["houston-airport-system"],
+        "names": ["Houston Airport System"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["houston-airport-system"],
+        "names": ["Houston Airport System"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "houston-emergency-center",
+      "name": "Houston Emergency Center",
+      "checkbook": {
+        "ids": ["houston-emergency-center"],
+        "names": ["Houston Emergency Center"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["houston-emergency-center"],
+        "names": ["Houston Emergency Center"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["houston-emergency-center"],
+        "names": ["Houston Emergency Center"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "houston-fire-department",
+      "name": "Houston Fire Department",
+      "checkbook": {
+        "ids": ["houston-fire-department"],
+        "names": ["Houston Fire Department"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["fire-department"], "names": ["Fire Department"], "how": "normalized" },
+      "payroll": { "ids": ["fire"], "names": ["Fire"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "houston-health-department",
+      "name": "Houston Health Department",
+      "checkbook": {
+        "ids": ["houston-health-department"],
+        "names": ["Houston Health Department"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["houston-health-department"],
+        "names": ["Houston Health Department"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["health-and-human-services"],
+        "names": ["Health & Human Services"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "houston-information-technology-services",
+      "name": "Houston Information Technology Services",
+      "checkbook": {
+        "ids": ["houston-information-technology-services"],
+        "names": ["Houston Information Technology Services"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["information-technology"],
+        "names": ["Information Technology"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "houston-police-department",
+      "name": "Houston Police Department",
+      "checkbook": {
+        "ids": ["houston-police-department"],
+        "names": ["Houston Police Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["police-department"],
+        "names": ["Police Department"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["police"], "names": ["Police"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "houston-public-works",
+      "name": "Houston Public Works",
+      "checkbook": {
+        "ids": ["houston-public-works"],
+        "names": ["Houston Public Works"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["houston-public-works"],
+        "names": ["Houston Public Works"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["houston-public-works"],
+        "names": ["Houston Public Works"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "human-resources-department",
+      "name": "Human Resources Department",
+      "checkbook": {
+        "ids": ["human-resources-department"],
+        "names": ["Human Resources Department"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "payroll": { "ids": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "legal-department",
+      "name": "Legal Department",
+      "checkbook": {
+        "ids": ["legal-department"],
+        "names": ["Legal Department"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["legal"], "names": ["Legal"], "how": "normalized" },
+      "payroll": { "ids": ["legal"], "names": ["Legal"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "library",
+      "name": "Library",
+      "checkbook": { "ids": ["library"], "names": ["Library"], "how": "normalized" },
+      "budget": { "keys": ["library"], "names": ["Library"], "how": "normalized" },
+      "payroll": { "ids": ["library"], "names": ["Library"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "mayor-s-office",
+      "name": "Mayor's Office",
+      "checkbook": { "ids": ["mayor-s-office"], "names": ["Mayor's Office"], "how": "normalized" },
+      "budget": { "keys": ["mayors-office"], "names": ["Mayor's Office"], "how": "normalized" },
+      "payroll": { "ids": ["mayor-s-office"], "names": ["Mayor's Office"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "municipal-courts-department",
+      "name": "Municipal Courts Department",
+      "checkbook": {
+        "ids": ["municipal-courts-department"],
+        "names": ["Municipal Courts Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["municipal-courts-department"],
+        "names": ["Municipal Courts Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["municipal-courts"],
+        "names": ["Municipal Courts"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "parks-and-recreation",
+      "name": "Parks and Recreation",
+      "checkbook": {
+        "ids": ["parks-and-recreation"],
+        "names": ["Parks and Recreation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["parks-and-recreation"],
+        "names": ["Parks and Recreation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["parks-and-recreation"],
+        "names": ["Parks & Recreation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "planning-and-development",
+      "name": "Planning and Development",
+      "checkbook": {
+        "ids": ["planning-and-development"],
+        "names": ["Planning and Development"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["planning-and-development"],
+        "names": ["Planning and Development"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["planning-and-development"],
+        "names": ["Planning & Development"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "solid-waste-management",
+      "name": "Solid Waste Management",
+      "checkbook": {
+        "ids": ["solid-waste-management"],
+        "names": ["Solid Waste Management"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["solid-waste-management"],
+        "names": ["Solid Waste Management"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": ["Convention and Entertainment Facilities"],
+    "budget": [],
+    "payroll": []
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 0,
+  "notes": []
+}

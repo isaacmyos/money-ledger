@@ -1,0 +1,1494 @@
+{
+  "schemaVersion": 1,
+  "placeId": "41",
+  "name": "Oregon",
+  "kind": "state",
+  "unit": { "one": "agency", "many": "agencies" },
+  "layers": {
+    "checkbook": { "firstYear": 2014, "lastYear": 2026, "names": 88 },
+    "budget": null,
+    "payroll": { "year": 2026, "names": 82 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000409930", "2024-06-GSAFAC-0000366163"],
+      "findings": 52
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/41.json",
+  "agencies": [
+    {
+      "slug": "board-of-chiropractic-examiners",
+      "name": "Board of Chiropractic Examiners",
+      "checkbook": {
+        "ids": ["board-of-chiropractic-examiners"],
+        "names": ["Board of Chiropractic Examiners"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["chiropractic-examiners-brd-of"],
+        "names": ["CHIROPRACTIC EXAMINERS, BRD OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "board-of-parole-and-post-prison-supervision",
+      "name": "Board of Parole and Post-Prison Supervision",
+      "checkbook": {
+        "ids": ["board-of-parole-and-post-prison-supervision"],
+        "names": ["Board of Parole and Post-Prison Supervision"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["parole-post-prison-supv-brd"],
+        "names": ["PAROLE/POST PRISON SUPV, BRD"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "bureau-of-labor-and-industries",
+      "name": "Bureau of Labor and Industries",
+      "checkbook": {
+        "ids": ["bureau-of-labor-and-industries"],
+        "names": ["Bureau of Labor and Industries"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["labor-and-industries-bureau-of"],
+        "names": ["LABOR & INDUSTRIES, BUREAU OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "business-oregon",
+      "name": "Business Oregon",
+      "checkbook": { "ids": ["business-oregon"], "names": ["Business Oregon"], "how": "alias" },
+      "budget": null,
+      "payroll": {
+        "ids": ["or-business-dev-dept"],
+        "names": ["OR BUSINESS DEV DEPT"],
+        "how": "alias"
+      },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-035",
+          "phrase": "Oregon Business Development Department",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-036",
+          "phrase": "Oregon Business Development Department",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-037",
+          "phrase": "Oregon Business Development Department",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-038",
+          "phrase": "Oregon Business Development Department",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "commission-for-blind",
+      "name": "Commission for the Blind",
+      "checkbook": {
+        "ids": ["commission-for-blind"],
+        "names": ["Commission for the Blind"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["blind-commission-for-the"],
+        "names": ["BLIND, COMMISSION FOR THE"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-029",
+          "phrase": "Commission for the Blind",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "commission-on-indian-services",
+      "name": "Commission on Indian Services",
+      "checkbook": {
+        "ids": ["commission-on-indian-services"],
+        "names": ["Commission on Indian Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["indian-services-commission"],
+        "names": ["INDIAN SERVICES COMMISSION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "construction-contractors-board",
+      "name": "Construction Contractors Board",
+      "checkbook": {
+        "ids": ["construction-contractors-board"],
+        "names": ["Construction Contractors Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["construction-contractors-board"],
+        "names": ["CONSTRUCTION CONTRACTORS BOARD"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-administrative-services",
+      "name": "Department of Administrative Services",
+      "checkbook": {
+        "ids": ["department-of-administrative-services"],
+        "names": ["Department of Administrative Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["administrative-srvcs-dept-of"],
+        "names": ["ADMINISTRATIVE SRVCS, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-aviation",
+      "name": "Department of Aviation",
+      "checkbook": {
+        "ids": ["department-of-aviation"],
+        "names": ["Department of Aviation"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["aviation-department-of"],
+        "names": ["AVIATION, DEPARTMENT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-consumer-and-business-services",
+      "name": "Department of Consumer and Business Services",
+      "checkbook": {
+        "ids": ["department-of-consumer-and-business-services"],
+        "names": ["Department of Consumer and Business Services"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["consumer-and-bus-srvcs-dept"],
+        "names": ["CONSUMER AND BUS SRVCS, DEPT"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-corrections",
+      "name": "Department of Corrections",
+      "checkbook": {
+        "ids": ["department-of-corrections"],
+        "names": ["Department of Corrections"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["corrections-dept-of"],
+        "names": ["CORRECTIONS, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-early-learning-and-care",
+      "name": "Department of Early Learning and Care",
+      "checkbook": {
+        "ids": ["department-of-early-learning-and-care"],
+        "names": ["Department of Early Learning and Care"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["early-learning-and-care-dept-of"],
+        "names": ["EARLY LEARNING AND CARE, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-environmental-quality",
+      "name": "Department of Environmental Quality",
+      "checkbook": {
+        "ids": ["department-of-environmental-quality"],
+        "names": ["Department of Environmental Quality"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["environmental-quality-dept"],
+        "names": ["ENVIRONMENTAL QUALITY, DEPT"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-geology-and-mineral-industries",
+      "name": "Department of Geology and Mineral Industries",
+      "checkbook": {
+        "ids": ["department-of-geology-and-mineral-industries"],
+        "names": ["Department of Geology and Mineral Industries"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["geology-and-mineral-ind-dept-of"],
+        "names": ["GEOLOGY & MINERAL IND, DEPT OF"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-human-services",
+      "name": "Department of Human Services",
+      "checkbook": {
+        "ids": ["department-of-human-services"],
+        "names": ["Department of Human Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["human-services-department-of"],
+        "names": ["HUMAN SERVICES, DEPARTMENT OF"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409930",
+          "referenceNumber": "2025-026",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-014",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-015",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-016",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-017",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-018",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-019",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-020",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-021",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-022",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-023",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-024",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-025",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-026",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-027",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-028",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-justice",
+      "name": "Department of Justice",
+      "checkbook": {
+        "ids": ["department-of-justice"],
+        "names": ["Department of Justice"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["justice-department-of"],
+        "names": ["JUSTICE, DEPARTMENT OF"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-032",
+          "phrase": "Department of Justice",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-land-conservation-and-development",
+      "name": "Department of Land Conservation and Development",
+      "checkbook": {
+        "ids": ["department-of-land-conservation-and-development"],
+        "names": ["Department of Land Conservation and Development"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["land-conserv-and-dev-dept-of"],
+        "names": ["LAND CONSERV & DEV, DEPT OF"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-public-safety-standards-and-training",
+      "name": "Department of Public Safety Standards and Training",
+      "checkbook": {
+        "ids": ["department-of-public-safety-standards-and-training"],
+        "names": ["Department of Public Safety Standards and Training"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["public-safety-standards-and-trng"],
+        "names": ["PUBLIC SAFETY STANDARDS & TRNG"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-revenue",
+      "name": "Department of Revenue",
+      "checkbook": {
+        "ids": ["department-of-revenue"],
+        "names": ["Department of Revenue"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["revenue-department-of"],
+        "names": ["REVENUE, DEPARTMENT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-state-lands",
+      "name": "Department of State Lands",
+      "checkbook": {
+        "ids": ["department-of-state-lands"],
+        "names": ["Department of State Lands"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["lands-department-of-state"],
+        "names": ["LANDS, DEPARTMENT OF STATE"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "district-attorneys-and-their-deputies",
+      "name": "District Attorneys and Their Deputies",
+      "checkbook": {
+        "ids": ["district-attorneys-and-their-deputies"],
+        "names": ["District Attorneys and Their Deputies"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["district-attorneys-deputies"],
+        "names": ["DISTRICT ATTORNEYS/DEPUTIES"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "employment-relations-board",
+      "name": "Employment Relations Board",
+      "checkbook": {
+        "ids": ["employment-relations-board"],
+        "names": ["Employment Relations Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["employment-relations-board"],
+        "names": ["EMPLOYMENT RELATIONS BOARD"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "higher-education-coordinating-commission",
+      "name": "Higher Education Coordinating Commission",
+      "checkbook": {
+        "ids": ["higher-education-coordinating-commission"],
+        "names": ["Higher Education Coordinating Commission"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["hi-ed-coordinating-comm"],
+        "names": ["HI-ED COORDINATING COMM"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "judicial-department",
+      "name": "Judicial Department",
+      "checkbook": {
+        "ids": ["judicial-department"],
+        "names": ["Judicial Department"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["judicial-department"],
+        "names": ["JUDICIAL DEPARTMENT"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "land-use-board-of-appeals",
+      "name": "Land Use Board of Appeals",
+      "checkbook": {
+        "ids": ["land-use-board-of-appeals"],
+        "names": ["Land Use Board of Appeals"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["land-use-board-of-appeals"],
+        "names": ["LAND USE BOARD OF APPEALS"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "legislative-administration-committee",
+      "name": "Legislative Administration Committee",
+      "checkbook": {
+        "ids": ["legislative-administration-committee"],
+        "names": ["Legislative Administration Committee"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["legislative-admin-committee"],
+        "names": ["LEGISLATIVE ADMIN COMMITTEE"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "legislative-assembly",
+      "name": "Legislative Assembly",
+      "checkbook": {
+        "ids": ["legislative-assembly"],
+        "names": ["Legislative Assembly"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["legislative-assembly"],
+        "names": ["LEGISLATIVE ASSEMBLY"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "legislative-fiscal-office",
+      "name": "Legislative Fiscal Office",
+      "checkbook": {
+        "ids": ["legislative-fiscal-office"],
+        "names": ["Legislative Fiscal Office"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["legislative-fiscal-officer"],
+        "names": ["LEGISLATIVE FISCAL OFFICER"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "legislative-policy-and-research-committee",
+      "name": "Legislative Policy and Research Committee",
+      "checkbook": {
+        "ids": ["legislative-policy-and-research-committee"],
+        "names": ["Legislative Policy and Research Committee"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["legislative-policy-and-research-committee"],
+        "names": ["LEGISLATIVE POLICY & RESEARCH COMMITTEE"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "legislative-revenue-office",
+      "name": "Legislative Revenue Office",
+      "checkbook": {
+        "ids": ["legislative-revenue-office"],
+        "names": ["Legislative Revenue Office"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["legislative-revenue-office"],
+        "names": ["LEGISLATIVE REVENUE OFFICE"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "long-term-care-ombudsman",
+      "name": "Long Term Care Ombudsman",
+      "checkbook": {
+        "ids": ["long-term-care-ombudsman"],
+        "names": ["Long Term Care Ombudsman"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["long-term-care-ombudsman"],
+        "names": ["LONG TERM CARE OMBUDSMAN"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "mental-health-regulatory-agency",
+      "name": "Mental Health Regulatory Agency",
+      "checkbook": {
+        "ids": ["mental-health-regulatory-agency"],
+        "names": ["Mental Health Regulatory Agency"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["mental-health-regulatory-agy"],
+        "names": ["MENTAL HEALTH REGULATORY AGY"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-public-defense-services",
+      "name": "Office of Public Defense Services",
+      "checkbook": {
+        "ids": ["office-of-public-defense-services"],
+        "names": ["Office of Public Defense Services"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["public-defense-services"],
+        "names": ["PUBLIC DEFENSE SERVICES"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-governor",
+      "name": "Office of the Governor",
+      "checkbook": {
+        "ids": ["office-of-governor"],
+        "names": ["Office of the Governor"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["governor-office-of-the"],
+        "names": ["GOVERNOR, OFFICE OF THE"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-legislative-counsel",
+      "name": "Office of the Legislative Counsel",
+      "checkbook": {
+        "ids": ["office-of-legislative-counsel"],
+        "names": ["Office of the Legislative Counsel"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["legislative-counsel-committee"],
+        "names": ["LEGISLATIVE COUNSEL COMMITTEE"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-advocacy-commissions-office",
+      "name": "Oregon Advocacy Commissions Office",
+      "checkbook": {
+        "ids": ["oregon-advocacy-commissions-office"],
+        "names": ["Oregon Advocacy Commissions Office"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["advocacy-commissions-oregon"],
+        "names": ["ADVOCACY COMMISSIONS, OREGON"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-board-of-accountancy",
+      "name": "Oregon Board of Accountancy",
+      "checkbook": {
+        "ids": ["oregon-board-of-accountancy"],
+        "names": ["Oregon Board of Accountancy"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["accountancy-oregon-board-of"],
+        "names": ["ACCOUNTANCY, OREGON BOARD OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-board-of-dentistry",
+      "name": "Oregon Board of Dentistry",
+      "checkbook": {
+        "ids": ["oregon-board-of-dentistry"],
+        "names": ["Oregon Board of Dentistry"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["dentistry-board-of"],
+        "names": ["DENTISTRY, BOARD OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-board-of-pharmacy",
+      "name": "Oregon Board of Pharmacy",
+      "checkbook": {
+        "ids": ["oregon-board-of-pharmacy"],
+        "names": ["Oregon Board of Pharmacy"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["pharmacy-oregon-board-of"],
+        "names": ["PHARMACY, OREGON BOARD OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-criminal-justice-commission",
+      "name": "Oregon Criminal Justice Commission",
+      "checkbook": {
+        "ids": ["oregon-criminal-justice-commission"],
+        "names": ["Oregon Criminal Justice Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["criminal-justice-commission"],
+        "names": ["CRIMINAL JUSTICE COMMISSION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-department-of-agriculture",
+      "name": "Oregon Department of Agriculture",
+      "checkbook": {
+        "ids": ["oregon-department-of-agriculture"],
+        "names": ["Oregon Department of Agriculture"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["agriculture-dept-of"],
+        "names": ["AGRICULTURE, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-department-of-education",
+      "name": "Oregon Department of Education",
+      "checkbook": {
+        "ids": ["oregon-department-of-education"],
+        "names": ["Oregon Department of Education"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["education-dept-of"],
+        "names": ["EDUCATION, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-030",
+          "phrase": "Department of Education",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-031",
+          "phrase": "Department of Education",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "oregon-department-of-emergency-management",
+      "name": "Oregon Department of Emergency Management",
+      "checkbook": {
+        "ids": ["oregon-department-of-emergency-management"],
+        "names": ["Oregon Department of Emergency Management"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["emergency-management-dept-of"],
+        "names": ["EMERGENCY MANAGEMENT, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-039",
+          "phrase": "Department of Emergency Management",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-040",
+          "phrase": "Department of Emergency Management",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "oregon-department-of-energy",
+      "name": "Oregon Department of Energy",
+      "checkbook": {
+        "ids": ["oregon-department-of-energy"],
+        "names": ["Oregon Department of Energy"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["energy-department-of"],
+        "names": ["ENERGY, DEPARTMENT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-department-of-fish-and-wildlife",
+      "name": "Oregon Department of Fish and Wildlife",
+      "checkbook": {
+        "ids": ["oregon-department-of-fish-and-wildlife"],
+        "names": ["Oregon Department of Fish and Wildlife"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["fish-and-wildlife-dept-of"],
+        "names": ["FISH & WILDLIFE, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-department-of-forestry",
+      "name": "Oregon Department of Forestry",
+      "checkbook": {
+        "ids": ["oregon-department-of-forestry"],
+        "names": ["Oregon Department of Forestry"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["forestry-dept-of"],
+        "names": ["FORESTRY, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-department-of-transportation",
+      "name": "Oregon Department of Transportation",
+      "checkbook": {
+        "ids": ["oregon-department-of-transportation"],
+        "names": ["Oregon Department of Transportation"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["transportation-dept-of"],
+        "names": ["TRANSPORTATION, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-department-of-veterans-affairs",
+      "name": "Oregon Department of Veterans' Affairs",
+      "checkbook": {
+        "ids": ["oregon-department-of-veterans-affairs"],
+        "names": ["Oregon Department of Veterans' Affairs"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["veterans-affairs-dept-of"],
+        "names": ["VETERANS AFFAIRS, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-043",
+          "phrase": "Department of Veterans’ Affairs",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "oregon-employment-department",
+      "name": "Oregon Employment Department",
+      "checkbook": {
+        "ids": ["oregon-employment-department"],
+        "names": ["Oregon Employment Department"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": { "ids": ["employment-dept"], "names": ["EMPLOYMENT DEPT"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "oregon-forest-resources-institute",
+      "name": "Oregon Forest Resources Institute",
+      "checkbook": {
+        "ids": ["oregon-forest-resources-institute"],
+        "names": ["Oregon Forest Resources Institute"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["forest-resources-inst-oregon"],
+        "names": ["FOREST RESOURCES INST, OREGON"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-government-ethics-commission",
+      "name": "Oregon Government Ethics Commission",
+      "checkbook": {
+        "ids": ["oregon-government-ethics-commission"],
+        "names": ["Oregon Government Ethics Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["government-ethics-commission"],
+        "names": ["GOVERNMENT ETHICS COMMISSION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-health-authority",
+      "name": "Oregon Health Authority",
+      "checkbook": {
+        "ids": ["oregon-health-authority"],
+        "names": ["Oregon Health Authority"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["oregon-health-authority"],
+        "names": ["OREGON HEALTH AUTHORITY"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409930",
+          "referenceNumber": "2025-021",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000409930",
+          "referenceNumber": "2025-025",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000409930",
+          "referenceNumber": "2025-026",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-009",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-010",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-011",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-012",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-013",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-014",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-015",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-016",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-017",
+          "phrase": "Oregon Health Authority",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "oregon-housing-and-community-services",
+      "name": "Oregon Housing and Community Services",
+      "checkbook": {
+        "ids": ["oregon-housing-and-community-services"],
+        "names": ["Oregon Housing and Community Services"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["housing-and-comm-srvcs-dept-of"],
+        "names": ["HOUSING & COMM SRVCS, DEPT OF"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-liquor-and-cannabis-commission",
+      "name": "Oregon Liquor and Cannabis Commission",
+      "checkbook": {
+        "ids": ["oregon-liquor-and-cannabis-commission"],
+        "names": ["Oregon Liquor and Cannabis Commission"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["liquor-control-commission"],
+        "names": ["LIQUOR CONTROL COMMISSION"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-medical-board",
+      "name": "Oregon Medical Board",
+      "checkbook": {
+        "ids": ["oregon-medical-board"],
+        "names": ["Oregon Medical Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["oregon-medical-board"],
+        "names": ["OREGON MEDICAL BOARD"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-military-department",
+      "name": "Oregon Military Department",
+      "checkbook": {
+        "ids": ["oregon-military-department"],
+        "names": ["Oregon Military Department"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["military-dept-of"],
+        "names": ["MILITARY, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-041",
+          "phrase": "Oregon Military Department",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000366163",
+          "referenceNumber": "2024-042",
+          "phrase": "Oregon Military Department",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "oregon-parks-and-recreation-department",
+      "name": "Oregon Parks and Recreation Department",
+      "checkbook": {
+        "ids": ["oregon-parks-and-recreation-department"],
+        "names": ["Oregon Parks and Recreation Department"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["parks-and-recreation-dept-of"],
+        "names": ["PARKS & RECREATION, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-racing-commission",
+      "name": "Oregon Racing Commission",
+      "checkbook": {
+        "ids": ["oregon-racing-commission"],
+        "names": ["Oregon Racing Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["racing-commission"],
+        "names": ["RACING COMMISSION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-real-estate-agency",
+      "name": "Oregon Real Estate Agency",
+      "checkbook": {
+        "ids": ["oregon-real-estate-agency"],
+        "names": ["Oregon Real Estate Agency"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["real-estate-agency"],
+        "names": ["REAL ESTATE AGENCY"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-state-board-of-nursing",
+      "name": "Oregon State Board of Nursing",
+      "checkbook": {
+        "ids": ["oregon-state-board-of-nursing"],
+        "names": ["Oregon State Board of Nursing"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["nursing-board-of"],
+        "names": ["NURSING, BOARD OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-state-fire-marshal",
+      "name": "Oregon State Fire Marshal",
+      "checkbook": {
+        "ids": ["oregon-state-fire-marshal"],
+        "names": ["Oregon State Fire Marshal"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["state-fire-marshall-office-of-the"],
+        "names": ["STATE FIRE MARSHALL, OFFICE OF THE"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-state-library",
+      "name": "Oregon State Library",
+      "checkbook": {
+        "ids": ["oregon-state-library"],
+        "names": ["Oregon State Library"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["library-oregon-state"],
+        "names": ["LIBRARY, OREGON STATE"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-state-lottery",
+      "name": "Oregon State Lottery",
+      "checkbook": {
+        "ids": ["oregon-state-lottery"],
+        "names": ["Oregon State Lottery"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["lottery-oregon-state"],
+        "names": ["LOTTERY, OREGON STATE"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-state-marine-board",
+      "name": "Oregon State Marine Board",
+      "checkbook": {
+        "ids": ["oregon-state-marine-board"],
+        "names": ["Oregon State Marine Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": { "ids": ["marine-board"], "names": ["MARINE BOARD"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "oregon-state-police",
+      "name": "Oregon State Police",
+      "checkbook": {
+        "ids": ["oregon-state-police"],
+        "names": ["Oregon State Police"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["police-oregon-state"],
+        "names": ["POLICE, OREGON STATE"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "oregon-watershed-enhancement-board",
+      "name": "Oregon Watershed Enhancement Board",
+      "checkbook": {
+        "ids": ["oregon-watershed-enhancement-board"],
+        "names": ["Oregon Watershed Enhancement Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["watershed-enhancement-board"],
+        "names": ["WATERSHED ENHANCEMENT BOARD"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409930",
+          "referenceNumber": "2025-029",
+          "phrase": "Oregon Watershed Enhancement Board",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "oregon-youth-authority",
+      "name": "Oregon Youth Authority",
+      "checkbook": {
+        "ids": ["oregon-youth-authority"],
+        "names": ["Oregon Youth Authority"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["youth-authority-oregon"],
+        "names": ["YOUTH AUTHORITY, OREGON"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "psychiatric-security-review-board",
+      "name": "Psychiatric Security Review Board",
+      "checkbook": {
+        "ids": ["psychiatric-security-review-board"],
+        "names": ["Psychiatric Security Review Board"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["psychiatric-security-rev-brd"],
+        "names": ["PSYCHIATRIC SECURITY REV BRD"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-employees-retirement-system",
+      "name": "Public Employees Retirement System",
+      "checkbook": {
+        "ids": ["public-employees-retirement-system"],
+        "names": ["Public Employees Retirement System"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["public-emps-retirement-system"],
+        "names": ["PUBLIC EMPS RETIREMENT SYSTEM"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-utility-commission",
+      "name": "Public Utility Commission",
+      "checkbook": {
+        "ids": ["public-utility-commission"],
+        "names": ["Public Utility Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["public-utility-commission"],
+        "names": ["PUBLIC UTILITY COMMISSION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "secretary-of-state",
+      "name": "Secretary of State",
+      "checkbook": {
+        "ids": ["secretary-of-state"],
+        "names": ["Secretary of State"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["secretary-of-state"],
+        "names": ["SECRETARY OF STATE"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "state-board-of-licensed-social-workers",
+      "name": "State Board of Licensed Social Workers",
+      "checkbook": {
+        "ids": ["state-board-of-licensed-social-workers"],
+        "names": ["State Board of Licensed Social Workers"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["licensed-social-workers-board"],
+        "names": ["LICENSED SOCIAL WORKERS BOARD"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "state-board-of-tax-practitioners",
+      "name": "State Board of Tax Practitioners",
+      "checkbook": {
+        "ids": ["state-board-of-tax-practitioners"],
+        "names": ["State Board of Tax Practitioners"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["tax-practitioners-st-brd-of"],
+        "names": ["TAX PRACTITIONERS, ST BRD OF"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "teacher-standards-and-practices-commission",
+      "name": "Teacher Standards and Practices Commission",
+      "checkbook": {
+        "ids": ["teacher-standards-and-practices-commission"],
+        "names": ["Teacher Standards and Practices Commission"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["teacher-standards-and-practices"],
+        "names": ["TEACHER STANDARDS & PRACTICES"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "water-resources-department",
+      "name": "Water Resources Department",
+      "checkbook": {
+        "ids": ["water-resources-department"],
+        "names": ["Water Resources Department"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["water-resources-dept-of"],
+        "names": ["WATER RESOURCES, DEPT OF"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "Columbia River Gorge Commission",
+      "Commission on Judicial Fitness and Disability",
+      "Health Related Licensing Boards",
+      "Office of the Public Records Advocate",
+      "Oregon Facilities Authority",
+      "Oregon State Treasury"
+    ],
+    "budget": [],
+    "payroll": [
+      "BOARD OF MEDICAL IMAGING",
+      "BOARD OF NATUROPATHIC MEDICINE",
+      "JUDICIAL DEPT-JUDGES IN PERS",
+      "STATE BOARD OF EXAMINERS FOR SPEECH-LANGUAGE PATHOLOGY AND AUDIOLOGY",
+      "STATE MORTUARY AND CEMETERY BOARD",
+      "TRAVEL INFORMATION COUNCIL",
+      "VETERINARY MEDICAL EXAMINING BOARD"
+    ]
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 15,
+  "notes": [
+    "Oregon's budget on this site is by program area (Education, Human Services, Public Safety and so on), not by agency, so it isn't joined to agencies here."
+  ]
+}

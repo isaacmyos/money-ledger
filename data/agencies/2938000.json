@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2938000",
+  "name": "Kansas City",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": null,
+    "budget": { "cycle": "fy2024", "names": 28 },
+    "payroll": { "year": 2022, "names": 20 },
+    "findings": {
+      "reportIds": ["2025-04-GSAFAC-0000399012", "2024-04-GSAFAC-0000344608"],
+      "findings": 4
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/2938000.json",
+  "agencies": [
+    {
+      "slug": "aviation",
+      "name": "Aviation",
+      "checkbook": null,
+      "budget": { "keys": ["aviation"], "names": ["Aviation"], "how": "normalized" },
+      "payroll": { "ids": ["aviation"], "names": ["Aviation"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "city-auditor-s-office",
+      "name": "City Auditor's Office",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-the-city-auditor"],
+        "names": ["Office of the City Auditor"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["city-auditor"], "names": ["City Auditor"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "city-clerk-s-office",
+      "name": "City Clerk's Office",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-the-city-clerk"],
+        "names": ["Office of the City Clerk"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["city-clerk"], "names": ["City Clerk"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "city-planning-and-development",
+      "name": "City Planning and Development",
+      "checkbook": null,
+      "budget": {
+        "keys": ["city-planning-and-development"],
+        "names": ["City Planning and Development"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["city-planning-and-development"],
+        "names": ["City Planning and Development"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "civil-rights-and-equal-opportunity",
+      "name": "Civil Rights and Equal Opportunity",
+      "checkbook": null,
+      "budget": {
+        "keys": ["civil-rights-and-equal-opportunity"],
+        "names": ["Civil Rights and Equal Opportunity"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["civil-rights-and-equal-opportunity"],
+        "names": ["Civil Rights and Equal Opportunity"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "convention-and-entertainment-facilities",
+      "name": "Convention and Entertainment Facilities",
+      "checkbook": null,
+      "budget": {
+        "keys": ["convention-and-entertainment-facilities"],
+        "names": ["Convention and Entertainment Facilities"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["convention-and-entertainment-facilities"],
+        "names": ["Convention & Entertainment Facilities"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "finance",
+      "name": "Finance",
+      "checkbook": null,
+      "budget": { "keys": ["finance"], "names": ["Finance"], "how": "normalized" },
+      "payroll": { "ids": ["finance"], "names": ["Finance"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "fire",
+      "name": "Fire",
+      "checkbook": null,
+      "budget": { "keys": ["fire"], "names": ["Fire"], "how": "alias" },
+      "payroll": { "ids": ["kcfd"], "names": ["KCFD"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "general-services",
+      "name": "General Services",
+      "checkbook": null,
+      "budget": {
+        "keys": ["general-services"],
+        "names": ["General Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["general-services"],
+        "names": ["General Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "health",
+      "name": "Health",
+      "checkbook": null,
+      "budget": { "keys": ["health"], "names": ["Health"], "how": "normalized" },
+      "payroll": { "ids": ["health"], "names": ["Health"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "housing",
+      "name": "Housing",
+      "checkbook": null,
+      "budget": { "keys": ["housing"], "names": ["Housing"], "how": "normalized" },
+      "payroll": { "ids": ["housing"], "names": ["Housing"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "human-resources",
+      "name": "Human Resources",
+      "checkbook": null,
+      "budget": { "keys": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "payroll": { "ids": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "law",
+      "name": "Law",
+      "checkbook": null,
+      "budget": { "keys": ["law"], "names": ["Law"], "how": "normalized" },
+      "payroll": { "ids": ["law"], "names": ["Law"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "mayor-and-city-council",
+      "name": "Mayor and City Council",
+      "checkbook": null,
+      "budget": {
+        "keys": ["offices-of-mayor-and-council"],
+        "names": ["Offices of Mayor and Council"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["mayor-council"], "names": ["Mayor/Council"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "municipal-court",
+      "name": "Municipal Court",
+      "checkbook": null,
+      "budget": { "keys": ["municipal-court"], "names": ["Municipal Court"], "how": "normalized" },
+      "payroll": { "ids": ["municipal-court"], "names": ["Municipal Court"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "neighborhoods-and-community-services",
+      "name": "Neighborhoods and Community Services",
+      "checkbook": null,
+      "budget": { "keys": ["neighborhoods"], "names": ["Neighborhoods"], "how": "alias" },
+      "payroll": {
+        "ids": ["neighborhoods-and-community-services"],
+        "names": ["Neighborhoods & Community Services"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-city-manager",
+      "name": "Office of the City Manager",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-the-city-manager"],
+        "names": ["Office of the City Manager"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["city-manager-s-office"],
+        "names": ["City Manager's Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "parks-and-recreation",
+      "name": "Parks and Recreation",
+      "checkbook": null,
+      "budget": {
+        "keys": ["parks-and-recreation"],
+        "names": ["Parks and Recreation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["parks-and-recreation"],
+        "names": ["Parks and Recreation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-works",
+      "name": "Public Works",
+      "checkbook": null,
+      "budget": { "keys": ["public-works"], "names": ["Public Works"], "how": "normalized" },
+      "payroll": { "ids": ["public-works"], "names": ["Public Works"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "water-services",
+      "name": "Water Services",
+      "checkbook": null,
+      "budget": { "keys": ["water-services"], "names": ["Water Services"], "how": "alias" },
+      "payroll": { "ids": ["kc-water"], "names": ["KC Water"], "how": "alias" },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [],
+    "budget": [
+      "Boards of Election Commissioners",
+      "Convention and Tourism",
+      "Economic Development",
+      "Health and Medical Care",
+      "Police",
+      "Transportation Authorities"
+    ],
+    "payroll": []
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 4,
+  "notes": [
+    "The checkbook records cost centers, not departments, so its payments aren't joined to them here. The City's file names a cost center for each payment, not a department: a division, program, grant or account group such as 'Snow And Ice Removal', 'City Council In Dist 1' or 'Finance Revenues'. It doesn't say which department each cost center belongs to, so payments are listed by cost center, as the City publishes them."
+  ]
+}

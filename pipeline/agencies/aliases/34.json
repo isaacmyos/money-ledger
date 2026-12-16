@@ -1,0 +1,47 @@
+{
+  "placeId": "34",
+  "reviewed": "2026-12-16",
+  "groups": [
+    {
+      "name": "Chief Executive (Office of the Governor)",
+      "checkbook": ["Chief Executive (Office of the Governor)"],
+      "budget": ["Chief Executive"],
+      "payroll": ["CHIEF EXECUTIVE"]
+    },
+    {
+      "name": "Department of Health",
+      "checkbook": ["Department of Health"],
+      "budget": ["Department of Health"],
+      "payroll": ["HEALTH AND SENIOR SERVICES"],
+      "note": "The payroll file keeps the department's name before 2012, Health and Senior Services."
+    },
+    {
+      "name": "Department of Labor and Workforce Development",
+      "checkbook": ["Department of Labor and Workforce Development"],
+      "budget": ["Department of Labor and Workforce Development"],
+      "payroll": ["LABOR"]
+    },
+    {
+      "name": "Catastrophic Illness in Children Relief Fund Commission",
+      "checkbook": ["Catastrophic Illness in Children Commission"],
+      "payroll": ["CATASTROPHIC ILLNESS IN CHILDREN"]
+    },
+    {
+      "name": "Election Law Enforcement Commission",
+      "checkbook": ["Election Law Enforcement Commission"],
+      "payroll": ["ELECTION LAW ENFORCEMENT"]
+    },
+    {
+      "name": "Board of Public Utilities",
+      "checkbook": ["Board of Public Utilities"],
+      "payroll": ["BOARD OF THE PUBLIC UTILITIES"]
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "budget",
+      "name": "Debt Service",
+      "reason": "Debt service appropriations, not a department."
+    }
+  ]
+}

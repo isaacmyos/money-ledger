@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "placeId": "49",
+  "name": "Utah",
+  "kind": "state",
+  "unit": { "one": "agency", "many": "agencies" },
+  "layers": {
+    "checkbook": null,
+    "budget": { "cycle": "fy2028", "names": 38 },
+    "payroll": { "year": 2025, "names": 39 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000409964", "2024-06-GSAFAC-0000361615"],
+      "findings": 31
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/49.json",
+  "agencies": [
+    {
+      "slug": "alcoholic-beverage-services",
+      "name": "Alcoholic Beverage Services",
+      "checkbook": null,
+      "budget": {
+        "keys": ["alcoholic-beverage-services"],
+        "names": ["Alcoholic Beverage Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dept-of-alcoholic-beverage-services"],
+        "names": ["Dept of Alcoholic Beverage Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "attorney-general",
+      "name": "Attorney General",
+      "checkbook": null,
+      "budget": {
+        "keys": ["attorney-general"],
+        "names": ["Attorney General"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["attorney-general"],
+        "names": ["Attorney General"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "auditor",
+      "name": "Auditor",
+      "checkbook": null,
+      "budget": { "keys": ["auditor"], "names": ["Auditor"], "how": "normalized" },
+      "payroll": {
+        "ids": ["utah-state-auditor"],
+        "names": ["Utah State Auditor"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "board-of-pardons-and-parole",
+      "name": "Board of Pardons and Parole",
+      "checkbook": null,
+      "budget": {
+        "keys": ["board-of-pardons-and-parole"],
+        "names": ["Board of Pardons and Parole"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["board-of-pardons-and-parole"],
+        "names": ["Board of Pardons & Parole"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "capitol-preservation-board",
+      "name": "Capitol Preservation Board",
+      "checkbook": null,
+      "budget": {
+        "keys": ["capitol-preservation-board"],
+        "names": ["Capitol Preservation Board"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["capitol-preservation-board"],
+        "names": ["Capitol Preservation Board"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "commerce",
+      "name": "Commerce",
+      "checkbook": null,
+      "budget": { "keys": ["commerce"], "names": ["Commerce"], "how": "normalized" },
+      "payroll": {
+        "ids": ["dept-of-commerce"],
+        "names": ["Dept of Commerce"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "corrections",
+      "name": "Corrections",
+      "checkbook": null,
+      "budget": { "keys": ["corrections"], "names": ["Corrections"], "how": "normalized" },
+      "payroll": {
+        "ids": ["dept-of-corrections"],
+        "names": ["Dept of Corrections"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "courts",
+      "name": "Courts",
+      "checkbook": null,
+      "budget": { "keys": ["courts"], "names": ["Courts"], "how": "alias" },
+      "payroll": { "ids": ["judicial-branch"], "names": ["Judicial Branch"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "cultural-and-community-engagement",
+      "name": "Cultural and Community Engagement",
+      "checkbook": null,
+      "budget": {
+        "keys": ["cultural-and-community-engagement"],
+        "names": ["Cultural and Community Engagement"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dept-of-cultural-and-community-engagement"],
+        "names": ["Dept of Cultural and Community Engagement"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-agriculture-and-food",
+      "name": "Department of Agriculture and Food",
+      "checkbook": null,
+      "budget": {
+        "keys": ["agriculture-and-food"],
+        "names": ["Agriculture and Food"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["dept-of-agriculture-and-food"],
+        "names": ["Dept of Agriculture & Food"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "environmental-quality",
+      "name": "Environmental Quality",
+      "checkbook": null,
+      "budget": {
+        "keys": ["environmental-quality"],
+        "names": ["Environmental Quality"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dept-of-environmental-quality"],
+        "names": ["Dept of Environmental Quality"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409964",
+          "referenceNumber": "2025-013",
+          "phrase": "Department of Environmental Quality",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000361615",
+          "referenceNumber": "2024-012",
+          "phrase": "Department of Environmental Quality",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "financial-institutions",
+      "name": "Financial Institutions",
+      "checkbook": null,
+      "budget": {
+        "keys": ["financial-institutions"],
+        "names": ["Financial Institutions"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dept-of-financial-institutions"],
+        "names": ["Dept of Financial Institutions"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "government-operations",
+      "name": "Government Operations",
+      "checkbook": null,
+      "budget": {
+        "keys": ["government-operations"],
+        "names": ["Government Operations"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dept-of-government-operations"],
+        "names": ["Dept of Government Operations"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409964",
+          "referenceNumber": "2025-015",
+          "phrase": "Department of Government Operations",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000361615",
+          "referenceNumber": "2024-016",
+          "phrase": "Department of Government Operations",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "governor-and-lieutenant-governor",
+      "name": "Governor and Lieutenant Governor",
+      "checkbook": null,
+      "budget": {
+        "keys": ["governor-and-lieutenant-governor"],
+        "names": ["Governor and Lieutenant Governor"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["governor-s-office"], "names": ["Governor's Office"], "how": "alias" },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409964",
+          "referenceNumber": "2025-013",
+          "phrase": "Governor’s Office",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000361615",
+          "referenceNumber": "2024-012",
+          "phrase": "Governor’s Office",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000361615",
+          "referenceNumber": "2024-013",
+          "phrase": "Governor’s Office",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "health-and-human-services",
+      "name": "Health and Human Services",
+      "checkbook": null,
+      "budget": {
+        "keys": ["health-and-human-services"],
+        "names": ["Health and Human Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dept-of-health-and-human-services"],
+        "names": ["Dept of Health and Human Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "insurance",
+      "name": "Insurance",
+      "checkbook": null,
+      "budget": { "keys": ["insurance"], "names": ["Insurance"], "how": "normalized" },
+      "payroll": {
+        "ids": ["dept-of-insurance"],
+        "names": ["Dept of Insurance"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "labor-commission",
+      "name": "Labor Commission",
+      "checkbook": null,
+      "budget": {
+        "keys": ["labor-commission"],
+        "names": ["Labor Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["labor-commission"],
+        "names": ["Labor Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "national-guard",
+      "name": "National Guard",
+      "checkbook": null,
+      "budget": { "keys": ["national-guard"], "names": ["National Guard"], "how": "normalized" },
+      "payroll": {
+        "ids": ["utah-national-guard"],
+        "names": ["Utah National Guard"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "natural-resources",
+      "name": "Natural Resources",
+      "checkbook": null,
+      "budget": {
+        "keys": ["natural-resources"],
+        "names": ["Natural Resources"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dept-of-natural-resources"],
+        "names": ["Dept of Natural Resources"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409964",
+          "referenceNumber": "2025-010",
+          "phrase": "Department of Natural Resources",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000361615",
+          "referenceNumber": "2024-012",
+          "phrase": "Department of Natural Resources",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "public-safety",
+      "name": "Public Safety",
+      "checkbook": null,
+      "budget": { "keys": ["public-safety"], "names": ["Public Safety"], "how": "normalized" },
+      "payroll": {
+        "ids": ["dept-of-public-safety"],
+        "names": ["Dept of Public Safety"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409964",
+          "referenceNumber": "2025-007",
+          "phrase": "Department of Public Safety",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "public-service-commission",
+      "name": "Public Service Commission",
+      "checkbook": null,
+      "budget": {
+        "keys": ["public-service-commission"],
+        "names": ["Public Service Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["public-service-commission"],
+        "names": ["Public Service Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "school-and-institutional-trust-fund-office",
+      "name": "School and Institutional Trust Fund Office",
+      "checkbook": null,
+      "budget": {
+        "keys": ["school-and-inst-trust-fund-office"],
+        "names": ["School and Inst. Trust Fund Office"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["school-and-institutional-trust-fund-office"],
+        "names": ["School & Institutional Trust Fund Office"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "school-and-institutional-trust-lands-administration",
+      "name": "School and Institutional Trust Lands Administration",
+      "checkbook": null,
+      "budget": {
+        "keys": ["school-and-inst-trust-lands-admin"],
+        "names": ["School and Inst. Trust Lands Admin."],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["school-and-institutional-trust-lands-admin"],
+        "names": ["School & Institutional Trust Lands Admin"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "tax-commission",
+      "name": "Tax Commission",
+      "checkbook": null,
+      "budget": { "keys": ["tax-commission"], "names": ["Tax Commission"], "how": "normalized" },
+      "payroll": { "ids": ["tax-commission"], "names": ["Tax Commission"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "transportation",
+      "name": "Transportation",
+      "checkbook": null,
+      "budget": { "keys": ["transportation"], "names": ["Transportation"], "how": "normalized" },
+      "payroll": {
+        "ids": ["dept-of-transportation"],
+        "names": ["Dept of Transportation"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409964",
+          "referenceNumber": "2025-016",
+          "phrase": "Department of Transportation",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "treasurer",
+      "name": "Treasurer",
+      "checkbook": null,
+      "budget": { "keys": ["treasurer"], "names": ["Treasurer"], "how": "normalized" },
+      "payroll": { "ids": ["state-treasurer"], "names": ["State Treasurer"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "veterans-and-military-affairs",
+      "name": "Veterans and Military Affairs",
+      "checkbook": null,
+      "budget": {
+        "keys": ["veterans-and-military-affairs"],
+        "names": ["Veterans and Military Affairs"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dept-of-veterans-and-military-affairs"],
+        "names": ["Dept of Veterans & Military Affairs"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "workforce-services",
+      "name": "Workforce Services",
+      "checkbook": null,
+      "budget": {
+        "keys": ["workforce-services"],
+        "names": ["Workforce Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dept-of-workforce-services"],
+        "names": ["Dept of Workforce Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [],
+    "budget": [
+      "Career Service Review Office",
+      "Criminal Justice",
+      "Economic Development",
+      "Higher Education",
+      "Legislature",
+      "Public Education",
+      "Utah Communications Authority",
+      "Utah Education and Telehealth Network"
+    ],
+    "payroll": [
+      "Governor's Office of Economic Opportunity",
+      "House of Representatives",
+      "Inland Port Authority",
+      "Legislative Auditor General",
+      "Legislative Fiscal Analyst",
+      "Legislative Research & General Counsel",
+      "Legislative Services",
+      "Navajo Trust Administration",
+      "Point of Mtn St Land Authority",
+      "Senate",
+      "Utah State Board of Education"
+    ]
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 23,
+  "notes": []
+}

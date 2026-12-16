@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1714000",
+  "name": "Chicago",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": { "firstYear": 2022, "lastYear": 2025, "names": 52 },
+    "budget": { "cycle": "fy2027", "names": 40 },
+    "payroll": { "year": 2025, "names": 37 },
+    "findings": {
+      "reportIds": ["2025-12-GSAFAC-0000424030", "2024-12-GSAFAC-0000374787"],
+      "findings": 5
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/1714000.json",
+  "agencies": [
+    {
+      "slug": "board-of-election-commissioners",
+      "name": "Board of Election Commissioners",
+      "checkbook": {
+        "ids": ["board-of-election-commissioners"],
+        "names": ["Board of Election Commissioners"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-election-commissioners"],
+        "names": ["Board of Election Commissioners"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["board-of-election-commissioners"],
+        "names": ["Board of Election Commissioners"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "board-of-ethics",
+      "name": "Board of Ethics",
+      "checkbook": {
+        "ids": ["board-of-ethics"],
+        "names": ["Board of Ethics"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["board-of-ethics"], "names": ["Board of Ethics"], "how": "normalized" },
+      "payroll": { "ids": ["board-of-ethics"], "names": ["Board of Ethics"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "chicago-animal-care-and-control",
+      "name": "Chicago Animal Care and Control",
+      "checkbook": {
+        "ids": ["chicago-animal-care-and-control"],
+        "names": ["Chicago Animal Care and Control"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["chicago-animal-care-and-control"],
+        "names": ["Chicago Animal Care and Control"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["chicago-animal-care-and-control"],
+        "names": ["Chicago Animal Care and Control"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "chicago-commission-on-human-relations",
+      "name": "Chicago Commission on Human Relations",
+      "checkbook": {
+        "ids": ["chicago-commission-on-human-relations"],
+        "names": ["Chicago Commission on Human Relations"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["chicago-commission-on-human-relations"],
+        "names": ["Chicago Commission on Human Relations"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["commission-on-human-relations"],
+        "names": ["Commission on Human Relations"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "chicago-department-of-aviation",
+      "name": "Chicago Department of Aviation",
+      "checkbook": {
+        "ids": ["chicago-department-of-aviation"],
+        "names": ["Chicago Department of Aviation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["chicago-department-of-aviation"],
+        "names": ["Chicago Department of Aviation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-aviation"],
+        "names": ["Department of Aviation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "chicago-department-of-public-health",
+      "name": "Chicago Department of Public Health",
+      "checkbook": {
+        "ids": ["chicago-department-of-public-health"],
+        "names": ["Chicago Department of Public Health"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["chicago-department-of-public-health"],
+        "names": ["Chicago Department of Public Health"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-public-health"],
+        "names": ["Department of Public Health"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2024-12-GSAFAC-0000374787",
+          "referenceNumber": "2024-002",
+          "phrase": "Department of Public Health",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "chicago-department-of-transportation",
+      "name": "Chicago Department of Transportation",
+      "checkbook": {
+        "ids": ["chicago-department-of-transportation"],
+        "names": ["Chicago Department of Transportation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["chicago-department-of-transportation"],
+        "names": ["Chicago Department of Transportation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["chicago-department-of-transportation"],
+        "names": ["Chicago Department of Transportation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "chicago-fire-department",
+      "name": "Chicago Fire Department",
+      "checkbook": {
+        "ids": ["chicago-fire-department"],
+        "names": ["Chicago Fire Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["chicago-fire-department"],
+        "names": ["Chicago Fire Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["chicago-fire-department"],
+        "names": ["Chicago Fire Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "chicago-police-board",
+      "name": "Chicago Police Board",
+      "checkbook": {
+        "ids": ["chicago-police-board"],
+        "names": ["Chicago Police Board"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["chicago-police-board"],
+        "names": ["Chicago Police Board"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "chicago-police-department",
+      "name": "Chicago Police Department",
+      "checkbook": {
+        "ids": ["chicago-police-department"],
+        "names": ["Chicago Police Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["chicago-police-department"],
+        "names": ["Chicago Police Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["chicago-police-department"],
+        "names": ["Chicago Police Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "chicago-public-library",
+      "name": "Chicago Public Library",
+      "checkbook": {
+        "ids": ["chicago-public-library"],
+        "names": ["Chicago Public Library"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["chicago-public-library"],
+        "names": ["Chicago Public Library"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["chicago-public-library"],
+        "names": ["Chicago Public Library"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-council",
+      "name": "City Council",
+      "checkbook": { "ids": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "budget": { "keys": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "payroll": { "ids": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "city-treasurer-s-office",
+      "name": "City Treasurer's Office",
+      "checkbook": {
+        "ids": ["city-treasurer-s-office"],
+        "names": ["City Treasurer's Office"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["city-treasurers-office"],
+        "names": ["City Treasurer's Office"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["city-treasurer"], "names": ["City Treasurer"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "civilian-office-of-police-accountability",
+      "name": "Civilian Office of Police Accountability",
+      "checkbook": {
+        "ids": ["civilian-office-of-police-accountability"],
+        "names": ["Civilian Office of Police Accountability"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["civilian-office-of-police-accountability"],
+        "names": ["Civilian Office of Police Accountability"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["civilian-office-of-police-accountability"],
+        "names": ["Civilian Office of Police Accountability"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "community-commission-for-public-safety-and-accountability",
+      "name": "Community Commission for Public Safety and Accountability",
+      "checkbook": {
+        "ids": ["community-commission-for-public-safety-and-accountability"],
+        "names": ["Community Commission for Public Safety and Accountability"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["community-commission-for-public-safety-and-accountability"],
+        "names": ["Community Commission for Public Safety and Accountability"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["community-commission-for-public-safety-and-accountability"],
+        "names": ["Community Commission for Public Safety and Accountability"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-administrative-hearings",
+      "name": "Department of Administrative Hearings",
+      "checkbook": {
+        "ids": ["department-of-administrative-hearings"],
+        "names": ["Department of Administrative Hearings"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-administrative-hearings"],
+        "names": ["Department of Administrative Hearings"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-administrative-hearings"],
+        "names": ["Department of Administrative Hearings"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-buildings",
+      "name": "Department of Buildings",
+      "checkbook": {
+        "ids": ["department-of-buildings"],
+        "names": ["Department of Buildings"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-buildings"],
+        "names": ["Department of Buildings"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-buildings"],
+        "names": ["Department of Buildings"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-business-affairs-and-consumer-protection",
+      "name": "Department of Business Affairs and Consumer Protection",
+      "checkbook": {
+        "ids": ["department-of-business-affairs-and-consumer-protection"],
+        "names": ["Department of Business Affairs and Consumer Protection"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-business-affairs-and-consumer-protection"],
+        "names": ["Department of Business Affairs and Consumer Protection"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-business-affairs-and-consumer-protection"],
+        "names": ["Department of Business Affairs and Consumer Protection"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-cultural-affairs-and-special-events",
+      "name": "Department of Cultural Affairs and Special Events",
+      "checkbook": {
+        "ids": ["department-of-cultural-affairs-and-special-events"],
+        "names": ["Department of Cultural Affairs and Special Events"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-cultural-affairs-and-special-events"],
+        "names": ["Department of Cultural Affairs and Special Events"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-cultural-affairs-and-special-events"],
+        "names": ["Department of Cultural Affairs and Special Events"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-environment",
+      "name": "Department of Environment",
+      "checkbook": {
+        "ids": ["department-of-environment"],
+        "names": ["Department of Environment"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-environment"],
+        "names": ["Department of Environment"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-environment"],
+        "names": ["Department of Environment"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-family-and-support-services",
+      "name": "Department of Family and Support Services",
+      "checkbook": {
+        "ids": ["department-of-family-and-support-services"],
+        "names": ["Department of Family and Support Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-family-and-support-services"],
+        "names": ["Department of Family and Support Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-family-and-support-services"],
+        "names": ["Department of Family and Support Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-finance",
+      "name": "Department of Finance",
+      "checkbook": {
+        "ids": ["department-of-finance"],
+        "names": ["Department of Finance"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-finance"],
+        "names": ["Department of Finance"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-finance"],
+        "names": ["Department of Finance"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-fleet-and-facility-management",
+      "name": "Department of Fleet and Facility Management",
+      "checkbook": {
+        "ids": ["department-of-fleet-and-facility-management"],
+        "names": ["Department of Fleet and Facility Management"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-fleet-and-facility-management"],
+        "names": ["Department of Fleet and Facility Management"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-fleet-and-facility-management"],
+        "names": ["Department of Fleet and Facility Management"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-housing",
+      "name": "Department of Housing",
+      "checkbook": {
+        "ids": ["department-of-housing"],
+        "names": ["Department of Housing"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-housing"],
+        "names": ["Department of Housing"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-housing"],
+        "names": ["Department of Housing"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-human-resources",
+      "name": "Department of Human Resources",
+      "checkbook": {
+        "ids": ["department-of-human-resources"],
+        "names": ["Department of Human Resources"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-human-resources"],
+        "names": ["Department of Human Resources"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-human-resources"],
+        "names": ["Department of Human Resources"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-law",
+      "name": "Department of Law",
+      "checkbook": {
+        "ids": ["department-of-law"],
+        "names": ["Department of Law"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-law"],
+        "names": ["Department of Law"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-law"],
+        "names": ["Department of Law"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-planning-and-development",
+      "name": "Department of Planning and Development",
+      "checkbook": {
+        "ids": ["department-of-planning-and-development"],
+        "names": ["Department of Planning and Development"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-planning-and-development"],
+        "names": ["Department of Planning and Development"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-planning-and-development"],
+        "names": ["Department of Planning and Development"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-procurement-services",
+      "name": "Department of Procurement Services",
+      "checkbook": {
+        "ids": ["department-of-procurement-services"],
+        "names": ["Department of Procurement Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-procurement-services"],
+        "names": ["Department of Procurement Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-procurement-services"],
+        "names": ["Department of Procurement Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-streets-and-sanitation",
+      "name": "Department of Streets and Sanitation",
+      "checkbook": {
+        "ids": ["department-of-streets-and-sanitation"],
+        "names": ["Department of Streets and Sanitation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-streets-and-sanitation"],
+        "names": ["Department of Streets and Sanitation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-streets-and-sanitation"],
+        "names": ["Department of Streets and Sanitation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-technology-and-innovation",
+      "name": "Department of Technology and Innovation",
+      "checkbook": {
+        "ids": ["department-of-technology-and-innovation"],
+        "names": ["Department of Technology and Innovation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-technology-and-innovation"],
+        "names": ["Department of Technology and Innovation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-technology-and-innovation"],
+        "names": ["Department of Technology and Innovation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-water-management",
+      "name": "Department of Water Management",
+      "checkbook": {
+        "ids": ["department-of-water-management"],
+        "names": ["Department of Water Management"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-water-management"],
+        "names": ["Department of Water Management"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["department-of-water-management"],
+        "names": ["Department of Water Management"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "finance-general",
+      "name": "Finance General",
+      "checkbook": {
+        "ids": ["finance-general"],
+        "names": ["Finance General"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["finance-general"], "names": ["Finance General"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "license-appeal-commission",
+      "name": "License Appeal Commission",
+      "checkbook": {
+        "ids": ["license-appeal-commission"],
+        "names": ["License Appeal Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["license-appeal-commission"],
+        "names": ["License Appeal Commission"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "mayor-s-office-for-people-with-disabilities",
+      "name": "Mayor's Office for People with Disabilities",
+      "checkbook": {
+        "ids": ["mayor-s-office-for-people-with-disabilities"],
+        "names": ["Mayor's Office for People with Disabilities"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["mayors-office-for-people-with-disabilities"],
+        "names": ["Mayor's Office for People with Disabilities"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["mayor-s-office-for-people-with-disabilities"],
+        "names": ["Mayor's Office For People With Disabilities"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-budget-and-management",
+      "name": "Office of Budget and Management",
+      "checkbook": {
+        "ids": ["office-of-budget-and-management"],
+        "names": ["Office of Budget and Management"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-budget-and-management"],
+        "names": ["Office of Budget and Management"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-budget-and-management"],
+        "names": ["Office of Budget And Management"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-city-clerk",
+      "name": "Office of City Clerk",
+      "checkbook": {
+        "ids": ["office-of-city-clerk"],
+        "names": ["Office of City Clerk"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-city-clerk"],
+        "names": ["Office of City Clerk"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["city-clerk"], "names": ["City Clerk"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "office-of-emergency-management-and-communications",
+      "name": "Office of Emergency Management and Communications",
+      "checkbook": {
+        "ids": ["office-of-emergency-management-and-communications"],
+        "names": ["Office of Emergency Management and Communications"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-emergency-management-and-communications"],
+        "names": ["Office of Emergency Management and Communications"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-emergency-management-and-communications"],
+        "names": ["Office of Emergency Management and Communications"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-inspector-general",
+      "name": "Office of Inspector General",
+      "checkbook": {
+        "ids": ["office-of-inspector-general"],
+        "names": ["Office of Inspector General"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-inspector-general"],
+        "names": ["Office of Inspector General"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-inspector-general"],
+        "names": ["Office of Inspector General"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-public-safety-administration",
+      "name": "Office of Public Safety Administration",
+      "checkbook": {
+        "ids": ["office-of-public-safety-administration"],
+        "names": ["Office of Public Safety Administration"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-public-safety-administration"],
+        "names": ["Office of Public Safety Administration"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-public-safety-administration"],
+        "names": ["Office of Public Safety Administration"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-mayor",
+      "name": "Office of the Mayor",
+      "checkbook": {
+        "ids": ["office-of-mayor"],
+        "names": ["Office of the Mayor"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-the-mayor"],
+        "names": ["Office of the Mayor"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-the-mayor"],
+        "names": ["Office of The Mayor"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "Department of Assets Information and Services",
+      "Department of Business and Information Services",
+      "Department of Cultural Affairs",
+      "Department of Fleet Management",
+      "Department of General Services",
+      "Department of Innovation and Technology",
+      "Department of Personnel",
+      "Department of Revenue",
+      "O'Hare Modernization Program",
+      "Office of Special Events"
+    ],
+    "budget": [],
+    "payroll": []
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 4,
+  "notes": []
+}

@@ -1,0 +1,43 @@
+{
+  "placeId": "49",
+  "reviewed": "2026-12-16",
+  "groups": [
+    {
+      "name": "Courts",
+      "budget": ["Courts"],
+      "payroll": ["Judicial Branch"]
+    },
+    {
+      "name": "Governor and Lieutenant Governor",
+      "budget": ["Governor and Lieutenant Governor"],
+      "payroll": ["Governor's Office"]
+    },
+    {
+      "name": "School and Institutional Trust Fund Office",
+      "budget": ["School and Inst. Trust Fund Office"],
+      "payroll": ["School & Institutional Trust Fund Office"]
+    },
+    {
+      "name": "School and Institutional Trust Lands Administration",
+      "budget": ["School and Inst. Trust Lands Admin."],
+      "payroll": ["School & Institutional Trust Lands Admin"]
+    },
+    {
+      "name": "Department of Agriculture and Food",
+      "budget": ["Agriculture and Food"],
+      "payroll": ["Dept of Agriculture & Food"]
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "budget",
+      "name": "Capital Budget",
+      "reason": "Capital appropriations, not an agency."
+    },
+    {
+      "layer": "budget",
+      "name": "Debt Service",
+      "reason": "Debt service appropriations, not an agency."
+    }
+  ]
+}

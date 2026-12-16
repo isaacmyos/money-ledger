@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 1,
+  "placeId": "50",
+  "name": "Vermont",
+  "kind": "state",
+  "unit": { "one": "agency", "many": "agencies" },
+  "layers": {
+    "checkbook": { "firstYear": 2010, "lastYear": 2026, "names": 75 },
+    "budget": null,
+    "payroll": { "year": 2026, "names": 32 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000409669", "2024-06-GSAFAC-0000359102"],
+      "findings": 45
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/50.json",
+  "agencies": [
+    {
+      "slug": "agency-of-administration",
+      "name": "Agency of Administration",
+      "checkbook": {
+        "ids": ["agency-of-administration"],
+        "names": ["Agency of Administration"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["agency-of-administration"],
+        "names": ["Agency of Administration"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409669",
+          "referenceNumber": "2025-012",
+          "phrase": "Agency of Administration",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000359102",
+          "referenceNumber": "2024-014",
+          "phrase": "Agency of Administration",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "agency-of-agriculture-food-and-markets",
+      "name": "Agency of Agriculture, Food and Markets",
+      "checkbook": {
+        "ids": ["agency-of-agriculture-food-and-markets"],
+        "names": ["Agency of Agriculture, Food and Markets"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["agency-of-agriculture-food-and-mrkts"],
+        "names": ["Agency of Agriculture, Food & Mrkts"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "agency-of-commerce-and-community-development",
+      "name": "Agency of Commerce and Community Development",
+      "checkbook": {
+        "ids": ["agency-of-commerce-and-community-development"],
+        "names": ["Agency of Commerce and Community Development"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["agency-of-commerce-and-community-development"],
+        "names": ["Agency of Commerce & Community Development"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409669",
+          "referenceNumber": "2025-005",
+          "phrase": "Agency of Commerce and Community Development",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "agency-of-digital-services",
+      "name": "Agency of Digital Services",
+      "checkbook": {
+        "ids": ["agency-of-digital-services"],
+        "names": ["Agency of Digital Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["agency-of-digital-services"],
+        "names": ["Agency of Digital Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "agency-of-education",
+      "name": "Agency of Education",
+      "checkbook": {
+        "ids": ["agency-of-education"],
+        "names": ["Agency of Education"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["agency-of-education"],
+        "names": ["Agency of Education"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "agency-of-transportation",
+      "name": "Agency of Transportation",
+      "checkbook": {
+        "ids": ["agency-of-transportation"],
+        "names": ["Agency of Transportation"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["agency-of-transportation"],
+        "names": ["Agency of Transportation"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000359102",
+          "referenceNumber": "2024-011",
+          "phrase": "Agency of Transportation",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000359102",
+          "referenceNumber": "2024-012",
+          "phrase": "Agency of Transportation",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "cannabis-control-board",
+      "name": "Cannabis Control Board",
+      "checkbook": {
+        "ids": ["cannabis-control-board"],
+        "names": ["Cannabis Control Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["cannabis-control-board"],
+        "names": ["Cannabis Control Board"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-financial-regulation",
+      "name": "Department of Financial Regulation",
+      "checkbook": {
+        "ids": ["department-of-financial-regulation"],
+        "names": ["Department of Financial Regulation"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["financial-regulation"],
+        "names": ["Financial Regulation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-labor",
+      "name": "Department of Labor",
+      "checkbook": {
+        "ids": ["department-of-labor"],
+        "names": ["Department of Labor"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": { "ids": ["labor"], "names": ["Labor"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-liquor-and-lottery",
+      "name": "Department of Liquor and Lottery",
+      "checkbook": {
+        "ids": ["department-of-liquor-and-lottery"],
+        "names": ["Department of Liquor and Lottery"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["liquor-and-lottery"],
+        "names": ["Liquor and Lottery"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-public-safety",
+      "name": "Department of Public Safety",
+      "checkbook": {
+        "ids": ["department-of-public-safety"],
+        "names": ["Department of Public Safety"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": { "ids": ["public-safety"], "names": ["Public Safety"], "how": "normalized" },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000359102",
+          "referenceNumber": "2024-028",
+          "phrase": "Department of Public Safety",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-state-s-attorneys-and-sheriffs",
+      "name": "Department of State's Attorneys and Sheriffs",
+      "checkbook": {
+        "ids": ["department-of-state-s-attorneys-and-sheriffs"],
+        "names": ["Department of State's Attorneys and Sheriffs"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["state-s-attorneys-and-sheriffs"],
+        "names": ["State's Attorneys and Sheriffs"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "enhanced-911-board",
+      "name": "Enhanced 911 Board",
+      "checkbook": {
+        "ids": ["enhanced-911-board"],
+        "names": ["Enhanced 911 Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["enhanced-911-board"],
+        "names": ["Enhanced 911 Board"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "green-mountain-care-board",
+      "name": "Green Mountain Care Board",
+      "checkbook": {
+        "ids": ["green-mountain-care-board"],
+        "names": ["Green Mountain Care Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["green-mountain-care-board"],
+        "names": ["Green Mountain Care Board"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "human-rights-commission",
+      "name": "Human Rights Commission",
+      "checkbook": {
+        "ids": ["human-rights-commission"],
+        "names": ["Human Rights Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["human-rights-commission"],
+        "names": ["Human Rights Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "judiciary",
+      "name": "Judiciary",
+      "checkbook": { "ids": ["judiciary"], "names": ["Judiciary"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["judiciary"], "names": ["Judiciary"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "legislature",
+      "name": "Legislature",
+      "checkbook": { "ids": ["legislature"], "names": ["Legislature"], "how": "alias" },
+      "budget": null,
+      "payroll": { "ids": ["legislative"], "names": ["Legislative"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "military-department",
+      "name": "Military Department",
+      "checkbook": {
+        "ids": ["military-department"],
+        "names": ["Military Department"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": { "ids": ["military"], "names": ["Military"], "how": "normalized" },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000359102",
+          "referenceNumber": "2024-007",
+          "phrase": "Vermont State Military Department",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "office-of-attorney-general",
+      "name": "Office of the Attorney General",
+      "checkbook": {
+        "ids": ["office-of-attorney-general"],
+        "names": ["Office of the Attorney General"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["attorney-general-s-office"],
+        "names": ["Attorney General's Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-defender-general",
+      "name": "Office of the Defender General",
+      "checkbook": {
+        "ids": ["office-of-defender-general"],
+        "names": ["Office of the Defender General"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["defender-general-s-office"],
+        "names": ["Defender General's Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-governor",
+      "name": "Office of the Governor",
+      "checkbook": {
+        "ids": ["office-of-governor"],
+        "names": ["Office of the Governor"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": { "ids": ["executive-office"], "names": ["Executive Office"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "office-of-secretary-of-state",
+      "name": "Office of the Secretary of State",
+      "checkbook": {
+        "ids": ["office-of-secretary-of-state"],
+        "names": ["Office of the Secretary of State"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["secretary-of-state-s-office"],
+        "names": ["Secretary of State's Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-state-auditor",
+      "name": "Office of the State Auditor",
+      "checkbook": {
+        "ids": ["office-of-state-auditor"],
+        "names": ["Office of the State Auditor"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["auditor-of-accounts-office"],
+        "names": ["Auditor of Accounts' Office"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-state-treasurer",
+      "name": "Office of the State Treasurer",
+      "checkbook": {
+        "ids": ["office-of-state-treasurer"],
+        "names": ["Office of the State Treasurer"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["state-treasurer-s-office"],
+        "names": ["State Treasurer's Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-service-department",
+      "name": "Public Service Department",
+      "checkbook": {
+        "ids": ["public-service-department"],
+        "names": ["Public Service Department"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["public-service-department"],
+        "names": ["Public Service Department"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000409669",
+          "referenceNumber": "2025-012",
+          "phrase": "Department of Public Service",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000409669",
+          "referenceNumber": "2025-013",
+          "phrase": "Public Service Department",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "public-utility-commission",
+      "name": "Public Utility Commission",
+      "checkbook": {
+        "ids": ["public-utility-commission"],
+        "names": ["Public Utility Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["public-utility-commission"],
+        "names": ["Public Utility Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "vermont-commission-on-women",
+      "name": "Vermont Commission on Women",
+      "checkbook": {
+        "ids": ["vermont-commission-on-women"],
+        "names": ["Vermont Commission on Women"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["vermont-commission-on-women"],
+        "names": ["Vermont Commission on Women"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "vermont-criminal-justice-council",
+      "name": "Vermont Criminal Justice Council",
+      "checkbook": {
+        "ids": ["vermont-criminal-justice-council"],
+        "names": ["Vermont Criminal Justice Council"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["vermont-criminal-justice-council"],
+        "names": ["Vermont Criminal Justice Council"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "vermont-pension-investment-commission",
+      "name": "Vermont Pension Investment Commission",
+      "checkbook": {
+        "ids": ["vermont-pension-investment-commission"],
+        "names": ["Vermont Pension Investment Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["vermont-pension-investment-commission"],
+        "names": ["Vermont Pension Investment Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "vermont-veterans-home",
+      "name": "Vermont Veterans' Home",
+      "checkbook": {
+        "ids": ["vermont-veterans-home"],
+        "names": ["Vermont Veterans' Home"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["vermont-veterans-home"],
+        "names": ["Vermont Veterans' Home"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "Agency of Human Services, Central Office",
+      "Agency of Natural Resources, Central Office",
+      "Agency of Transportation (proprietary funds)",
+      "Center for Crime Victim Services",
+      "Department for Children and Families",
+      "Department of Buildings and General Services (capital)",
+      "Department of Buildings and General Services (governmental funds)",
+      "Department of Buildings and General Services (proprietary funds)",
+      "Department of Corrections",
+      "Department of Disabilities, Aging and Independent Living",
+      "Department of Economic Development",
+      "Department of Environmental Conservation",
+      "Department of Finance and Management",
+      "Department of Finance and Management, Financial Management System",
+      "Department of Fish and Wildlife",
+      "Department of Forests, Parks and Recreation",
+      "Department of Housing and Community Development",
+      "Department of Human Resources (governmental funds)",
+      "Department of Human Resources (proprietary funds)",
+      "Department of Libraries",
+      "Department of Mental Health",
+      "Department of Taxes",
+      "Department of Tourism and Marketing",
+      "Department of Vermont Health Access",
+      "Joint Fiscal Office",
+      "Land Use Review Board",
+      "Office of Legislative Counsel",
+      "Office of Legislative Information Technology",
+      "Office of the Child, Youth and Family Advocate",
+      "Office of the Lieutenant Governor",
+      "Office of the State Treasurer, Retirement Division",
+      "Sergeant at Arms",
+      "State Ethics Commission",
+      "Unorganized Towns and Gores",
+      "VOSHA Review Board",
+      "Vermont Department of Health",
+      "Vermont Housing and Conservation Board",
+      "Vermont Labor Relations Board",
+      "Vermont Offender Work Program"
+    ],
+    "budget": [],
+    "payroll": ["Agency of Human Services", "Agency of Natural Resources"]
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 37,
+  "notes": []
+}

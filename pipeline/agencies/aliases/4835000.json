@@ -1,0 +1,62 @@
+{
+  "placeId": "4835000",
+  "reviewed": "2026-12-16",
+  "groups": [
+    {
+      "name": "City Controller's Office",
+      "checkbook": ["City Controller's Office"],
+      "budget": ["City Controller"],
+      "payroll": ["Controllers"]
+    },
+    {
+      "name": "Housing and Community Development",
+      "checkbook": ["Housing and Community Development"],
+      "budget": ["Housing and Community Development"],
+      "payroll": ["Housing & Community Devlpmnt."]
+    },
+    {
+      "name": "Houston Health Department",
+      "checkbook": ["Houston Health Department"],
+      "budget": ["Houston Health Department"],
+      "payroll": ["Health & Human Services"],
+      "note": "The payroll file keeps the department's former name, Health and Human Services."
+    },
+    {
+      "name": "Houston Information Technology Services",
+      "checkbook": ["Houston Information Technology Services"],
+      "payroll": ["Information Technology"]
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "checkbook",
+      "name": "Constant In and Out (vendor disbursement clearing)",
+      "reason": "A clearing account, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "General Debt Services",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Citywide General Government",
+      "reason": "Citywide payments, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Captured Revenue Transfer to DDSRF",
+      "reason": "A transfer between funds, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Trans to PIB Bonds Debt Service",
+      "reason": "A transfer for debt service, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "General Government",
+      "reason": "Citywide appropriations, not a department."
+    }
+  ]
+}

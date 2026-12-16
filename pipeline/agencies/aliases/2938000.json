@@ -1,0 +1,50 @@
+{
+  "placeId": "2938000",
+  "reviewed": "2026-12-16",
+  "groups": [
+    {
+      "name": "Fire",
+      "budget": ["Fire"],
+      "payroll": ["KCFD"],
+      "note": "KCFD is the Kansas City Fire Department."
+    },
+    {
+      "name": "Water Services",
+      "budget": ["Water Services"],
+      "payroll": ["KC Water"],
+      "note": "KC Water is the Water Services Department's own name."
+    },
+    {
+      "name": "City Auditor's Office",
+      "budget": ["Office of the City Auditor"],
+      "payroll": ["City Auditor"]
+    },
+    {
+      "name": "City Clerk's Office",
+      "budget": ["Office of the City Clerk"],
+      "payroll": ["City Clerk"]
+    },
+    {
+      "name": "Mayor and City Council",
+      "budget": ["Offices of Mayor and Council"],
+      "payroll": ["Mayor/Council"]
+    },
+    {
+      "name": "Neighborhoods and Community Services",
+      "budget": ["Neighborhoods"],
+      "payroll": ["Neighborhoods & Community Services"]
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "budget",
+      "name": "Contingent Appropriation",
+      "reason": "A reserve appropriation, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Transfers",
+      "reason": "Transfers between funds, not a department."
+    }
+  ]
+}

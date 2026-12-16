@@ -1,0 +1,1271 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2507000",
+  "name": "Boston",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": { "firstYear": 2012, "lastYear": 2026, "names": 111 },
+    "budget": { "cycle": "fy2027", "names": 67 },
+    "payroll": { "year": 2025, "names": 64 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000411164", "2024-06-GSAFAC-0000360793"],
+      "findings": 17
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/2507000.json",
+  "agencies": [
+    {
+      "slug": "age-strong-commission",
+      "name": "Age Strong Commission",
+      "checkbook": {
+        "ids": ["age-strong", "age-strong-commission"],
+        "names": ["Age Strong", "Age Strong Commission"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["age-strong"], "names": ["Age Strong"], "how": "alias" },
+      "payroll": { "ids": ["age-strong"], "names": ["Age Strong"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "assessing-department",
+      "name": "Assessing Department",
+      "checkbook": {
+        "ids": ["assessing-department"],
+        "names": ["Assessing Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["assessing-department"],
+        "names": ["Assessing Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["assessing-department"],
+        "names": ["Assessing Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "auditing-department",
+      "name": "Auditing Department",
+      "checkbook": {
+        "ids": ["auditing-department"],
+        "names": ["Auditing Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["auditing-department"],
+        "names": ["Auditing Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["auditing-department"],
+        "names": ["Auditing Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "black-male-advancement",
+      "name": "Black Male Advancement",
+      "checkbook": {
+        "ids": ["black-male-advancement"],
+        "names": ["Black Male Advancement"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["black-male-advancement"],
+        "names": ["Black Male Advancement"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "boston-centers-for-youth-and-families",
+      "name": "Boston Centers for Youth and Families",
+      "checkbook": {
+        "ids": ["boston-centers-for-youth-and-families"],
+        "names": ["Boston Centers for Youth and Families"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["boston-center-for-youth-and-families"],
+        "names": ["Boston Center for Youth and Families"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["boston-cntr-youth-and-families"],
+        "names": ["Boston Cntr - Youth & Families"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "boston-public-library",
+      "name": "Boston Public Library",
+      "checkbook": {
+        "ids": ["library-department"],
+        "names": ["Library Department"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["library-department"], "names": ["Library Department"], "how": "alias" },
+      "payroll": {
+        "ids": ["boston-public-library"],
+        "names": ["Boston Public Library"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "boston-public-schools",
+      "name": "Boston Public Schools",
+      "checkbook": {
+        "ids": ["boston-public-schools"],
+        "names": ["Boston Public Schools"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["boston-public-schools"],
+        "names": ["Boston Public Schools"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["boston-public-schools"],
+        "names": ["Boston Public Schools"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "budget-management",
+      "name": "Budget Management",
+      "checkbook": { "ids": ["budget-management"], "names": ["Budget Management"], "how": "alias" },
+      "budget": { "keys": ["budget-management"], "names": ["Budget Management"], "how": "alias" },
+      "payroll": {
+        "ids": ["asd-office-of-budget-mangmnt"],
+        "names": ["ASD Office of Budget Mangmnt"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "cemetery-division",
+      "name": "Cemetery Division",
+      "checkbook": {
+        "ids": ["cemetery-division"],
+        "names": ["Cemetery Division"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["cemetery-division"],
+        "names": ["Cemetery Division"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "central-fleet-management",
+      "name": "Central Fleet Management",
+      "checkbook": {
+        "ids": ["central-fleet-management"],
+        "names": ["Central Fleet Management"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["central-fleet-management"],
+        "names": ["Central Fleet Management"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "city-clerk",
+      "name": "City Clerk",
+      "checkbook": { "ids": ["city-clerk"], "names": ["City Clerk"], "how": "normalized" },
+      "budget": { "keys": ["city-clerk"], "names": ["City Clerk"], "how": "normalized" },
+      "payroll": { "ids": ["city-clerk"], "names": ["City Clerk"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "city-council",
+      "name": "City Council",
+      "checkbook": { "ids": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "budget": { "keys": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "payroll": {
+        "ids": ["boston-city-council"],
+        "names": ["Boston City Council"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "collecting-division",
+      "name": "Collecting Division",
+      "checkbook": {
+        "ids": ["collecting-division"],
+        "names": ["Collecting Division"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["treasury-collecting-division"],
+        "names": ["Treasury-Collecting Division"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "commission-for-persons-with-disabilities",
+      "name": "Commission for Persons with Disabilities",
+      "checkbook": {
+        "ids": ["commission-for-persons-with-disabilities"],
+        "names": ["Commission for Persons with Disabilities"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["commission-for-persons-w-disabilities"],
+        "names": ["Commission For Persons W/Disabilities"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["comm-for-persons-with-disabil"],
+        "names": ["Comm. for Persons with Disabil"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "consumer-affairs-and-licensing",
+      "name": "Consumer Affairs and Licensing",
+      "checkbook": {
+        "ids": ["consumer-affairs-and-licensing"],
+        "names": ["Consumer Affairs and Licensing"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["consumer-affairs-and-licensing"],
+        "names": ["Consumer Affairs and Licensing"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["consumer-affairs-and-licensing"],
+        "names": ["Consumer Affairs & Licensing"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-innovation-and-technology",
+      "name": "Department of Innovation and Technology",
+      "checkbook": {
+        "ids": ["department-of-innovation-and-technology"],
+        "names": ["Department of Innovation and Technology"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-innovation-and-technology"],
+        "names": ["Department of Innovation and Technology"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["dpt-of-innovation-and-technology"],
+        "names": ["Dpt of Innovation & Technology"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "election-department",
+      "name": "Election Department",
+      "checkbook": {
+        "ids": ["election-department"],
+        "names": ["Election Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["election-department"],
+        "names": ["Election Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["election-division"],
+        "names": ["Election Division"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "emergency-management",
+      "name": "Emergency Management",
+      "checkbook": {
+        "ids": ["emergency-management"],
+        "names": ["Emergency Management"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["emergency-management"],
+        "names": ["Emergency Management"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000411164",
+          "referenceNumber": "2025-008",
+          "phrase": "Office of Emergency Management",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "emergency-preparedness",
+      "name": "Emergency Preparedness",
+      "checkbook": {
+        "ids": ["emergency-preparedness"],
+        "names": ["Emergency Preparedness"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["emergency-preparedness"],
+        "names": ["Emergency Preparedness"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "environment-department",
+      "name": "Environment Department",
+      "checkbook": {
+        "ids": ["environment-department"],
+        "names": ["Environment Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["environment-department"],
+        "names": ["Environment Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["environment-department"],
+        "names": ["Environment Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "fair-housing-and-equity",
+      "name": "Fair Housing and Equity",
+      "checkbook": {
+        "ids": ["fair-housing-and-equity"],
+        "names": ["Fair Housing and Equity"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["fair-housing-and-equity"],
+        "names": ["Fair Housing and Equity"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["fair-housing-and-equity"],
+        "names": ["Fair Housing & Equity"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "finance-commission",
+      "name": "Finance Commission",
+      "checkbook": {
+        "ids": ["finance-commission"],
+        "names": ["Finance Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["finance-commission"],
+        "names": ["Finance Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["finance-commission"],
+        "names": ["Finance Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "fire-department",
+      "name": "Fire Department",
+      "checkbook": {
+        "ids": ["fire-department"],
+        "names": ["Fire Department"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["fire-department"], "names": ["Fire Department"], "how": "normalized" },
+      "payroll": {
+        "ids": ["boston-fire-department"],
+        "names": ["Boston Fire Department"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000360793",
+          "referenceNumber": "2024-012",
+          "phrase": "Boston Fire Department",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "health-insurance",
+      "name": "Health Insurance",
+      "checkbook": {
+        "ids": ["health-insurance"],
+        "names": ["Health Insurance"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["health-insurance"],
+        "names": ["Health Insurance"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "human-resources",
+      "name": "Human Resources",
+      "checkbook": { "ids": ["human-resources"], "names": ["Human Resources"], "how": "alias" },
+      "budget": { "keys": ["human-resources"], "names": ["Human Resources"], "how": "alias" },
+      "payroll": {
+        "ids": ["asd-human-resources"],
+        "names": ["ASD Human Resources"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "human-rights-commission",
+      "name": "Human Rights Commission",
+      "checkbook": {
+        "ids": ["human-right-commission"],
+        "names": ["Human Right Commission"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["human-rights-commission"],
+        "names": ["Human Rights Commission"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "inspectional-services-department",
+      "name": "Inspectional Services Department",
+      "checkbook": {
+        "ids": ["inspectional-services-department"],
+        "names": ["Inspectional Services Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["inspectional-services-department"],
+        "names": ["Inspectional Services Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["inspectional-services-dept"],
+        "names": ["Inspectional Services Dept"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "intergovernmental-relations",
+      "name": "Intergovernmental Relations",
+      "checkbook": {
+        "ids": ["intergovernmental-relations"],
+        "names": ["Intergovernmental Relations"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["intergovernmental-relations"],
+        "names": ["Intergovernmental Relations"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "labor-compliance-and-worker-protection",
+      "name": "Labor Compliance and Worker Protection",
+      "checkbook": {
+        "ids": ["labor-compliance-and-worker-protection"],
+        "names": ["Labor Compliance and Worker Protection"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["labor-compliance-and-worker-protections"],
+        "names": ["Labor Compliance and Worker Protections"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["labor-compliance-and-worker-prot"],
+        "names": ["Labor Compliance & Worker Prot"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "labor-relations",
+      "name": "Labor Relations",
+      "checkbook": {
+        "ids": ["labor-relations"],
+        "names": ["Labor Relations"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-labor-relations"],
+        "names": ["Office of Labor Relations"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "law-department",
+      "name": "Law Department",
+      "checkbook": { "ids": ["law-department"], "names": ["Law Department"], "how": "normalized" },
+      "budget": { "keys": ["law-department"], "names": ["Law Department"], "how": "normalized" },
+      "payroll": { "ids": ["law-department"], "names": ["Law Department"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "lgbtq-advancement",
+      "name": "LGBTQ+ Advancement",
+      "checkbook": {
+        "ids": ["lgbtq-advancement"],
+        "names": ["LGBTQ+ Advancement"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["lgbtq-advancement"],
+        "names": ["LGBTQ+ Advancement"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "listing-board",
+      "name": "Listing Board",
+      "checkbook": { "ids": ["listing-board"], "names": ["Listing Board"], "how": "alias" },
+      "budget": null,
+      "payroll": {
+        "ids": ["election-dept-listing-board"],
+        "names": ["Election Dept-Listing Board"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "mayor-s-office",
+      "name": "Mayor's Office",
+      "checkbook": { "ids": ["mayor-s-office"], "names": ["Mayor's Office"], "how": "normalized" },
+      "budget": { "keys": ["mayors-office"], "names": ["Mayor's Office"], "how": "normalized" },
+      "payroll": { "ids": ["mayor-s-office"], "names": ["Mayor's Office"], "how": "normalized" },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000411164",
+          "referenceNumber": "2025-003",
+          "phrase": "Mayor’s Office",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "mayor-s-office-of-housing",
+      "name": "Mayor's Office of Housing",
+      "checkbook": {
+        "ids": ["mayor-s-office-of-housing"],
+        "names": ["Mayor's Office of Housing"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["mayors-office-of-housing"],
+        "names": ["Mayor's Office of Housing"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["office-of-housing"], "names": ["Office of Housing"], "how": "alias" },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000411164",
+          "referenceNumber": "2025-003",
+          "phrase": "Office of Housing",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "neighborhood-services",
+      "name": "Neighborhood Services",
+      "checkbook": {
+        "ids": ["neighborhood-services"],
+        "names": ["Neighborhood Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["neighborhood-services"],
+        "names": ["Neighborhood Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["neighborhood-services"],
+        "names": ["Neighborhood Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-for-immigrant-advancement",
+      "name": "Office for Immigrant Advancement",
+      "checkbook": {
+        "ids": [
+          "department-of-immigrant-advancement",
+          "immigrant-advancement",
+          "office-of-immigrant-advancement"
+        ],
+        "names": [
+          "Department of Immigrant Advancement",
+          "Immigrant Advancement",
+          "Office of Immigrant Advancement"
+        ],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["office-for-immigrant-advancement"],
+        "names": ["Office for Immigrant Advancement"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["immigrant-advancement"],
+        "names": ["Immigrant Advancement"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-arts-and-culture",
+      "name": "Office of Arts and Culture",
+      "checkbook": {
+        "ids": ["office-of-arts-and-culture"],
+        "names": ["Office of Arts and Culture"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-arts-and-culture"],
+        "names": ["Office of Arts and Culture"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-arts-and-culture"],
+        "names": ["Office of Arts & Culture"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-economic-opportunity-and-inclusion",
+      "name": "Office of Economic Opportunity and Inclusion",
+      "checkbook": {
+        "ids": ["office-of-economic-opportunity-and-inclusion"],
+        "names": ["Office of Economic Opportunity and Inclusion"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["office-of-economic-opportunity-and-inclusion"],
+        "names": ["Office of Economic Opportunity and Inclusion"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["off-of-eco-opp-and-incl"],
+        "names": ["Off of Eco Opp & Incl"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-equity",
+      "name": "Office of Equity",
+      "checkbook": {
+        "ids": ["office-of-equity"],
+        "names": ["Office of Equity"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-equity"],
+        "names": ["Office of Equity"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-equity"],
+        "names": ["Office of Equity"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-finance",
+      "name": "Office of Finance",
+      "checkbook": {
+        "ids": ["office-of-finance"],
+        "names": ["Office of Finance"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-finance"],
+        "names": ["Office of Finance"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-finance"],
+        "names": ["Office of Finance"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-food-justice",
+      "name": "Office of Food Justice",
+      "checkbook": {
+        "ids": ["office-of-food-justice"],
+        "names": ["Office of Food Justice"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-food-justice"],
+        "names": ["Office of Food Justice"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-food-justice"],
+        "names": ["Office of Food Justice"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-historic-preservation",
+      "name": "Office of Historic Preservation",
+      "checkbook": {
+        "ids": ["office-of-historic-preservation"],
+        "names": ["Office of Historic Preservation"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["office-of-historic-preservation"],
+        "names": ["Office of Historic Preservation"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["off-of-historic-pres"],
+        "names": ["Off of Historic Pres"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-human-services",
+      "name": "Office of Human Services",
+      "checkbook": {
+        "ids": ["office-of-human-services"],
+        "names": ["Office of Human Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-human-services"],
+        "names": ["Office of Human Services"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["human-services"], "names": ["Human Services"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "office-of-language-and-communications-access",
+      "name": "Office of Language and Communications Access",
+      "checkbook": {
+        "ids": ["language-and-communication-access"],
+        "names": ["Language and Communication Access"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["office-of-language-and-communications-access"],
+        "names": ["Office of Language and Communications Access"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["offc-of-language-and-communica"],
+        "names": ["Offc of Language and Communica"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-participatory-budgeting",
+      "name": "Office of Participatory Budgeting",
+      "checkbook": {
+        "ids": ["office-of-participatory-budget"],
+        "names": ["Office of Participatory Budget"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["office-of-participatory-budgeting"],
+        "names": ["Office of Participatory Budgeting"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["off-of-part-budgeting"],
+        "names": ["Off of Part Budgeting"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-people-operations",
+      "name": "Office of People Operations",
+      "checkbook": {
+        "ids": ["office-of-people-operations"],
+        "names": ["Office of People Operations"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-people-operations"],
+        "names": ["Office of People Operations"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-people-operations"],
+        "names": ["Office of People Operations"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-police-accountability-and-transparency",
+      "name": "Office of Police Accountability and Transparency",
+      "checkbook": {
+        "ids": ["office-of-police-accountability-and-transparency"],
+        "names": ["Office of Police Accountability and Transparency"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-police-accountability-and-transparency"],
+        "names": ["Office of Police Accountability and Transparency"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-streets",
+      "name": "Office of Streets",
+      "checkbook": {
+        "ids": ["office-of-streets"],
+        "names": ["Office of Streets"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-streets"],
+        "names": ["Office of Streets"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-streets"],
+        "names": ["Office of Streets"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-parking-clerk",
+      "name": "Office of the Parking Clerk",
+      "checkbook": { "ids": ["parking-clerk"], "names": ["Parking Clerk"], "how": "alias" },
+      "budget": null,
+      "payroll": {
+        "ids": ["transportation-parking-clerk"],
+        "names": ["Transportation-Parking Clerk"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-tourism",
+      "name": "Office of Tourism",
+      "checkbook": {
+        "ids": ["office-of-tourism"],
+        "names": ["Office of Tourism"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-tourism"],
+        "names": ["Office of Tourism"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-tourism"],
+        "names": ["Office of Tourism"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-workforce-development",
+      "name": "Office of Workforce Development",
+      "checkbook": {
+        "ids": ["office-workforce-development"],
+        "names": ["Office Workforce Development"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["office-of-workforce-development"],
+        "names": ["Office of Workforce Development"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["office-ofworkforce-development"],
+        "names": ["Office ofWorkforce Development"],
+        "how": "alias"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000411164",
+          "referenceNumber": "2025-002",
+          "phrase": "Office of Workforce Development",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "parks-and-recreation-department",
+      "name": "Parks and Recreation Department",
+      "checkbook": {
+        "ids": ["parks-and-recreation-department"],
+        "names": ["Parks and Recreation Department"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["parks-and-recreation-department"],
+        "names": ["Parks and Recreation Department"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["parks-department"], "names": ["Parks Department"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "planning",
+      "name": "Planning",
+      "checkbook": { "ids": ["planning"], "names": ["Planning"], "how": "normalized" },
+      "budget": {
+        "keys": ["planning-department"],
+        "names": ["Planning Department"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["planning"], "names": ["Planning"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "police-department",
+      "name": "Police Department",
+      "checkbook": {
+        "ids": ["police-department"],
+        "names": ["Police Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["police-department"],
+        "names": ["Police Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["boston-police-department"],
+        "names": ["Boston Police Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "procurement",
+      "name": "Procurement",
+      "checkbook": { "ids": ["procurement"], "names": ["Procurement"], "how": "normalized" },
+      "budget": { "keys": ["procurement"], "names": ["Procurement"], "how": "normalized" },
+      "payroll": { "ids": ["procurement"], "names": ["Procurement"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "property-management",
+      "name": "Property Management",
+      "checkbook": {
+        "ids": ["property-management"],
+        "names": ["Property Management"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["property-management-department"],
+        "names": ["Property Management Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["property-management"],
+        "names": ["Property Management"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-facilities-department",
+      "name": "Public Facilities Department",
+      "checkbook": {
+        "ids": ["public-facilities-department"],
+        "names": ["Public Facilities Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["public-facilities-department"],
+        "names": ["Public Facilities Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["public-facilities-department"],
+        "names": ["Public Facilities Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-works-department",
+      "name": "Public Works Department",
+      "checkbook": {
+        "ids": ["public-works-department"],
+        "names": ["Public Works Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["public-works-department"],
+        "names": ["Public Works Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["public-works-department"],
+        "names": ["Public Works Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "registry-division",
+      "name": "Registry Division",
+      "checkbook": {
+        "ids": ["registry-division"],
+        "names": ["Registry Division"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["registry-division"],
+        "names": ["Registry Division"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["registry-division"],
+        "names": ["Registry Division"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "snow-and-winter-management",
+      "name": "Snow and Winter Management",
+      "checkbook": {
+        "ids": ["snow-and-winter-management"],
+        "names": ["Snow and Winter Management"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["snow-and-winter-management"],
+        "names": ["Snow and Winter Management"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "supplier-diversity",
+      "name": "Supplier Diversity",
+      "checkbook": {
+        "ids": ["supplier-diversity"],
+        "names": ["Supplier Diversity"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["supplier-diversity"],
+        "names": ["Supplier Diversity"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["supplier-diversity"],
+        "names": ["Supplier Diversity"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "traffic-department",
+      "name": "Traffic Department",
+      "checkbook": {
+        "ids": ["traffic-department"],
+        "names": ["Traffic Department"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["traffic-division"],
+        "names": ["Traffic Division"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "transportation-department",
+      "name": "Transportation Department",
+      "checkbook": {
+        "ids": ["transportation-department"],
+        "names": ["Transportation Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["transportation-department"],
+        "names": ["Transportation Department"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "treasury-department-treasury-division",
+      "name": "Treasury Department, Treasury Division",
+      "checkbook": {
+        "ids": ["treasury-department-treasury-division"],
+        "names": ["Treasury Department, Treasury Division"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["treasury-treasury-division"],
+        "names": ["Treasury-Treasury Division"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "veterans-services",
+      "name": "Veterans' Services",
+      "checkbook": {
+        "ids": ["veterans-services"],
+        "names": ["Veterans' Services"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["boston-vets"], "names": ["Boston VETS"], "how": "alias" },
+      "payroll": { "ids": ["veterans-services"], "names": ["Veterans' Services"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "women-s-advancement",
+      "name": "Women's Advancement",
+      "checkbook": {
+        "ids": ["women-s-advancement"],
+        "names": ["Women's Advancement"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["womens-advancement"],
+        "names": ["Women's Advancement"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["women-s-advancement"],
+        "names": ["Women's Advancement"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "workers-compensation-fund",
+      "name": "Workers Compensation Fund",
+      "checkbook": {
+        "ids": ["workers-compensation-fund"],
+        "names": ["Workers Compensation Fund"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["workers-compensation-fund"],
+        "names": ["Workers' Compensation Fund"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "youth-employment-and-opportunity",
+      "name": "Youth Employment and Opportunity",
+      "checkbook": {
+        "ids": ["youth-employment-and-opportunity"],
+        "names": ["Youth Employment and Opportunity"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["youth-employment-and-opportunity"],
+        "names": ["Youth Employment and Opportunity"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["youth-employment-and-opportunity"],
+        "names": ["Youth Employment & Opportunity"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": ["Housing Trust Fund", "SPO Intelepath Centrex"],
+    "budget": [
+      "Office of LGBTQIA2S+ Advancement",
+      "Public Health Commission",
+      "Treasury Department"
+    ],
+    "payroll": [
+      "ASD Intergvernmtl Relations",
+      "ASD Office Of Labor Relation",
+      "Black Male Ad",
+      "Boston Retirement System",
+      "OPAT",
+      "Workers Compensation Service"
+    ]
+  },
+  "ambiguous": [
+    {
+      "layer": "checkbook",
+      "key": "immigrant advancement",
+      "names": [
+        "Department of Immigrant Advancement",
+        "Immigrant Advancement",
+        "Office of Immigrant Advancement"
+      ]
+    }
+  ],
+  "findingsUnattributed": 13,
+  "notes": []
+}

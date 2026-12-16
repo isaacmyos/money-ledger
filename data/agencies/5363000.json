@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5363000",
+  "name": "Seattle",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": null,
+    "budget": { "cycle": "fy2027", "names": 43 },
+    "payroll": { "year": 2026, "names": 40 },
+    "findings": {
+      "reportIds": ["2025-12-GSAFAC-0000428046", "2024-12-GSAFAC-0000380719"],
+      "findings": 5
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/5363000.json",
+  "agencies": [
+    {
+      "slug": "city-budget-office",
+      "name": "City Budget Office",
+      "checkbook": null,
+      "budget": {
+        "keys": ["city-budget-office"],
+        "names": ["City Budget Office"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["city-budget-office"],
+        "names": ["City Budget Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "civil-service-commissions",
+      "name": "Civil Service Commissions",
+      "checkbook": null,
+      "budget": {
+        "keys": ["civil-service-department"],
+        "names": ["Civil Service Department"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["civil-service-commissions"],
+        "names": ["Civil Service Commissions"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "community-assisted-response-and-engagement",
+      "name": "Community Assisted Response and Engagement",
+      "checkbook": null,
+      "budget": {
+        "keys": ["community-assisted-response-and-engagement"],
+        "names": ["Community Assisted Response and Engagement"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["community-safety-and-communication-center"],
+        "names": ["Community Safety and Communication Center"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "community-police-commission",
+      "name": "Community Police Commission",
+      "checkbook": null,
+      "budget": {
+        "keys": ["community-police-commission"],
+        "names": ["Community Police Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["community-police-commission"],
+        "names": ["Community Police Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-education-and-early-learning",
+      "name": "Department of Education and Early Learning",
+      "checkbook": null,
+      "budget": {
+        "keys": ["department-of-education-and-early-learning"],
+        "names": ["Department of Education and Early Learning"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["education-and-early-learning"],
+        "names": ["Education and Early Learning"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-neighborhoods",
+      "name": "Department of Neighborhoods",
+      "checkbook": null,
+      "budget": {
+        "keys": ["department-of-neighborhoods"],
+        "names": ["Department of Neighborhoods"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["neighborhoods"], "names": ["Neighborhoods"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "ethics-and-elections-commission",
+      "name": "Ethics and Elections Commission",
+      "checkbook": null,
+      "budget": {
+        "keys": ["ethics-and-elections-commission"],
+        "names": ["Ethics and Elections Commission"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["ethics-and-elections-commissions"],
+        "names": ["Ethics and Elections Commissions"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "finance-and-administrative-services",
+      "name": "Finance and Administrative Services",
+      "checkbook": null,
+      "budget": {
+        "keys": ["finance-and-administrative-services"],
+        "names": ["Finance and Administrative Services"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["finance-and-administrative-service"],
+        "names": ["Finance and Administrative Service"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "human-services-department",
+      "name": "Human Services Department",
+      "checkbook": null,
+      "budget": {
+        "keys": ["human-services-department"],
+        "names": ["Human Services Department"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["human-services"], "names": ["Human Services"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "law-department",
+      "name": "Law Department",
+      "checkbook": null,
+      "budget": { "keys": ["law-department"], "names": ["Law Department"], "how": "normalized" },
+      "payroll": { "ids": ["law-department"], "names": ["Law Department"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "legislative-department",
+      "name": "Legislative Department",
+      "checkbook": null,
+      "budget": {
+        "keys": ["legislative-department"],
+        "names": ["Legislative Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["legislative-department"],
+        "names": ["Legislative Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-for-civil-rights",
+      "name": "Office for Civil Rights",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-for-civil-rights"],
+        "names": ["Office for Civil Rights"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["civil-rights-office"],
+        "names": ["Civil Rights Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-arts-and-culture",
+      "name": "Office of Arts and Culture",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-arts-and-culture"],
+        "names": ["Office of Arts and Culture"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-arts-and-culture"],
+        "names": ["Office of Arts and Culture"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-city-auditor",
+      "name": "Office of City Auditor",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-city-auditor"],
+        "names": ["Office of City Auditor"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["city-auditor-s-office"],
+        "names": ["City Auditor's Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-emergency-management",
+      "name": "Office of Emergency Management",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-emergency-management"],
+        "names": ["Office of Emergency Management"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["emergency-management-office"],
+        "names": ["Emergency Management Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-hearing-examiner",
+      "name": "Office of Hearing Examiner",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-hearing-examiner"],
+        "names": ["Office of Hearing Examiner"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["hearing-examiner"],
+        "names": ["Hearing Examiner"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-housing",
+      "name": "Office of Housing",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-housing"],
+        "names": ["Office of Housing"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["housing-office"], "names": ["Housing Office"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "office-of-immigrant-and-refugee-affairs",
+      "name": "Office of Immigrant and Refugee Affairs",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-immigrant-and-refugee-affairs"],
+        "names": ["Office of Immigrant and Refugee Affairs"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["immigration-and-refugee-affairs"],
+        "names": ["Immigration and Refugee Affairs"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-inspector-general-for-public-safety",
+      "name": "Office of Inspector General for Public Safety",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-inspector-general-for-public-safety"],
+        "names": ["Office of Inspector General for Public Safety"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-the-inspector-general-for-public-safety"],
+        "names": ["Office of the Inspector General for Public Safety"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-intergovernmental-relations",
+      "name": "Office of Intergovernmental Relations",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-intergovernmental-relations"],
+        "names": ["Office of Intergovernmental Relations"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["intergovernmental-relations"],
+        "names": ["Intergovernmental Relations"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-labor-standards",
+      "name": "Office of Labor Standards",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-labor-standards"],
+        "names": ["Office of Labor Standards"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-labor-standards"],
+        "names": ["Office of Labor Standards"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-planning-and-community-development",
+      "name": "Office of Planning and Community Development",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-planning-and-community-development"],
+        "names": ["Office of Planning and Community Development"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["planning-and-community-office"],
+        "names": ["Planning and Community Office"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-sustainability-and-environment",
+      "name": "Office of Sustainability and Environment",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-sustainability-and-environment"],
+        "names": ["Office of Sustainability and Environment"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["sustainability-and-environment"],
+        "names": ["Sustainability and Environment"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-employee-ombud",
+      "name": "Office of the Employee Ombud",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-the-employee-ombud"],
+        "names": ["Office of the Employee Ombud"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["office-of-the-employee-ombud"],
+        "names": ["Office of the Employee Ombud"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-mayor",
+      "name": "Office of the Mayor",
+      "checkbook": null,
+      "budget": {
+        "keys": ["office-of-the-mayor"],
+        "names": ["Office of the Mayor"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["mayor-s-office"], "names": ["Mayor's Office"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "police-relief-and-pension",
+      "name": "Police Relief and Pension",
+      "checkbook": null,
+      "budget": {
+        "keys": ["police-relief-and-pension"],
+        "names": ["Police Relief and Pension"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["police-relief-and-pension"],
+        "names": ["Police Relief and Pension"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "seattle-center",
+      "name": "Seattle Center",
+      "checkbook": null,
+      "budget": { "keys": ["seattle-center"], "names": ["Seattle Center"], "how": "normalized" },
+      "payroll": { "ids": ["seattle-center"], "names": ["Seattle Center"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "seattle-city-employees-retirement-system",
+      "name": "Seattle City Employees' Retirement System",
+      "checkbook": null,
+      "budget": { "keys": ["seattle-retirement"], "names": ["Seattle Retirement"], "how": "alias" },
+      "payroll": {
+        "ids": ["employees-retirement-system"],
+        "names": ["Employees Retirement System"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "seattle-city-light",
+      "name": "Seattle City Light",
+      "checkbook": null,
+      "budget": {
+        "keys": ["seattle-city-light"],
+        "names": ["Seattle City Light"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["seattle-city-light"],
+        "names": ["Seattle City Light"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "seattle-department-of-construction-and-inspections",
+      "name": "Seattle Department of Construction and Inspections",
+      "checkbook": null,
+      "budget": {
+        "keys": ["seattle-department-of-construction-and-inspections"],
+        "names": ["Seattle Department of Construction and Inspections"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["construction-and-inspections"],
+        "names": ["Construction and Inspections"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "seattle-department-of-human-resources",
+      "name": "Seattle Department of Human Resources",
+      "checkbook": null,
+      "budget": {
+        "keys": ["seattle-department-of-human-resources"],
+        "names": ["Seattle Department of Human Resources"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "seattle-department-of-transportation",
+      "name": "Seattle Department of Transportation",
+      "checkbook": null,
+      "budget": {
+        "keys": ["seattle-department-of-transportation"],
+        "names": ["Seattle Department of Transportation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["seattle-department-of-transportation"],
+        "names": ["Seattle Department of Transportation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "seattle-fire-department",
+      "name": "Seattle Fire Department",
+      "checkbook": null,
+      "budget": {
+        "keys": ["seattle-fire-department"],
+        "names": ["Seattle Fire Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["seattle-fire-department"],
+        "names": ["Seattle Fire Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "seattle-information-technology-department",
+      "name": "Seattle Information Technology Department",
+      "checkbook": null,
+      "budget": {
+        "keys": ["seattle-information-technology-department"],
+        "names": ["Seattle Information Technology Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["information-technology"],
+        "names": ["Information Technology"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "seattle-municipal-court",
+      "name": "Seattle Municipal Court",
+      "checkbook": null,
+      "budget": {
+        "keys": ["seattle-municipal-court"],
+        "names": ["Seattle Municipal Court"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["seattle-municipal-courts"],
+        "names": ["Seattle Municipal Courts"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "seattle-parks-and-recreation",
+      "name": "Seattle Parks and Recreation",
+      "checkbook": null,
+      "budget": {
+        "keys": ["seattle-parks-and-recreation"],
+        "names": ["Seattle Parks and Recreation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["parks-and-recreation-department"],
+        "names": ["Parks and Recreation Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "seattle-police-department",
+      "name": "Seattle Police Department",
+      "checkbook": null,
+      "budget": {
+        "keys": ["seattle-police-department"],
+        "names": ["Seattle Police Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["seattle-police-department"],
+        "names": ["Seattle Police Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "seattle-public-library",
+      "name": "Seattle Public Library",
+      "checkbook": null,
+      "budget": {
+        "keys": ["seattle-public-library"],
+        "names": ["Seattle Public Library"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["seattle-public-library"],
+        "names": ["Seattle Public Library"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "seattle-public-utilities",
+      "name": "Seattle Public Utilities",
+      "checkbook": null,
+      "budget": {
+        "keys": ["seattle-public-utilities"],
+        "names": ["Seattle Public Utilities"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["seattle-public-utilities"],
+        "names": ["Seattle Public Utilities"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [],
+    "budget": [
+      "Firefighters' Pension",
+      "Office of Economic Development",
+      "Office of Economic and Revenue Forecasts"
+    ],
+    "payroll": ["Office of Economic Development and Special Events Office"]
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 5,
+  "notes": []
+}

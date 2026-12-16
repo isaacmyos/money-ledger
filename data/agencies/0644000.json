@@ -1,0 +1,700 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0644000",
+  "name": "Los Angeles",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": { "firstYear": 2018, "lastYear": 2026, "names": 59 },
+    "budget": { "cycle": "fy2027", "names": 55 },
+    "payroll": { "year": 2023, "names": 46 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000409337", "2024-06-GSAFAC-0000360362"],
+      "findings": 1
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/0644000.json",
+  "agencies": [
+    {
+      "slug": "aging",
+      "name": "Aging",
+      "checkbook": { "ids": ["aging"], "names": ["Aging"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["aging"], "names": ["AGING"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "airports",
+      "name": "Airports",
+      "checkbook": { "ids": ["airports"], "names": ["Airports"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["airports"], "names": ["AIRPORTS"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "animal-services",
+      "name": "Animal Services",
+      "checkbook": {
+        "ids": ["animal-services"],
+        "names": ["Animal Services"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["animal-services"], "names": ["Animal Services"], "how": "normalized" },
+      "payroll": { "ids": ["animal-services"], "names": ["ANIMAL SERVICES"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "board-of-public-works",
+      "name": "Board of Public Works",
+      "checkbook": {
+        "ids": ["public-works-board-of-public-works"],
+        "names": ["Public Works - Board of Public Works"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["board-of-public-works"],
+        "names": ["Board of Public Works"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["public-works-board-of-public-works"],
+        "names": ["PUBLIC WORKS - BOARD OF PUBLIC WORKS"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "building-and-safety",
+      "name": "Building and Safety",
+      "checkbook": {
+        "ids": ["building-and-safety"],
+        "names": ["Building and Safety"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["building-and-safety"],
+        "names": ["Building and Safety"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["building-and-safety"],
+        "names": ["BUILDING AND SAFETY"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "bureau-of-contract-administration",
+      "name": "Bureau of Contract Administration",
+      "checkbook": {
+        "ids": ["public-works-contract-administration"],
+        "names": ["Public Works - Contract Administration"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["bureau-of-contract-administration"],
+        "names": ["Bureau of Contract Administration"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["public-works-contract-administration"],
+        "names": ["PUBLIC WORKS - CONTRACT ADMINISTRATION"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "bureau-of-engineering",
+      "name": "Bureau of Engineering",
+      "checkbook": {
+        "ids": ["public-works-engineering"],
+        "names": ["Public Works - Engineering"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["bureau-of-engineering"],
+        "names": ["Bureau of Engineering"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["public-works-engineering"],
+        "names": ["PUBLIC WORKS - ENGINEERING"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "bureau-of-street-lighting",
+      "name": "Bureau of Street Lighting",
+      "checkbook": {
+        "ids": ["public-works-street-lighting"],
+        "names": ["Public Works - Street Lighting"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["bureau-of-street-lighting"],
+        "names": ["Bureau of Street Lighting"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["public-works-street-lighting"],
+        "names": ["PUBLIC WORKS - STREET LIGHTING"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "bureau-of-street-services",
+      "name": "Bureau of Street Services",
+      "checkbook": {
+        "ids": ["public-works-street-services"],
+        "names": ["Public Works - Street Services"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["bureau-of-street-services"],
+        "names": ["Bureau of Street Services"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["public-works-street-services"],
+        "names": ["PUBLIC WORKS - STREET SERVICES"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "cannabis-regulation",
+      "name": "Cannabis Regulation",
+      "checkbook": {
+        "ids": ["cannabis-regulation"],
+        "names": ["Cannabis Regulation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["cannabis-regulation"],
+        "names": ["Cannabis Regulation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["cannabis-regulation"],
+        "names": ["CANNABIS REGULATION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-administrative-officer",
+      "name": "City Administrative Officer",
+      "checkbook": {
+        "ids": ["city-administrative-officer"],
+        "names": ["City Administrative Officer"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["city-administrative-officer"],
+        "names": ["City Administrative Officer"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["city-administrative-officer"],
+        "names": ["CITY ADMINISTRATIVE OFFICER"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-attorney",
+      "name": "City Attorney",
+      "checkbook": { "ids": ["city-attorney"], "names": ["City Attorney"], "how": "normalized" },
+      "budget": { "keys": ["city-attorney"], "names": ["City Attorney"], "how": "normalized" },
+      "payroll": { "ids": ["city-attorney"], "names": ["CITY ATTORNEY"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "city-clerk",
+      "name": "City Clerk",
+      "checkbook": { "ids": ["city-clerk"], "names": ["City Clerk"], "how": "normalized" },
+      "budget": { "keys": ["city-clerk"], "names": ["City Clerk"], "how": "normalized" },
+      "payroll": { "ids": ["city-clerk"], "names": ["CITY CLERK"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "city-employees-retirement-system",
+      "name": "City Employees Retirement System",
+      "checkbook": {
+        "ids": ["city-employees-retirement-system"],
+        "names": ["City Employees Retirement System"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["city-employees-retirement-system"],
+        "names": ["CITY EMPLOYEES RETIREMENT SYSTEM"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-ethics-commission",
+      "name": "City Ethics Commission",
+      "checkbook": {
+        "ids": ["city-ethics-commission"],
+        "names": ["City Ethics Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["ethics-commission"],
+        "names": ["Ethics Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["city-ethics-commission"],
+        "names": ["CITY ETHICS COMMISSION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-planning",
+      "name": "City Planning",
+      "checkbook": { "ids": ["city-planning"], "names": ["City Planning"], "how": "normalized" },
+      "budget": { "keys": ["city-planning"], "names": ["City Planning"], "how": "normalized" },
+      "payroll": { "ids": ["city-planning"], "names": ["CITY PLANNING"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "civil-human-rights-and-equity-department",
+      "name": "Civil Human Rights and Equity Department",
+      "checkbook": {
+        "ids": ["civil-human-rights-and-equity-department"],
+        "names": ["Civil Human Rights and Equity Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["civil-human-rights-and-equity"],
+        "names": ["Civil, Human Rights and Equity"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["civil-human-rights-and-equity-department"],
+        "names": ["CIVIL, HUMAN RIGHTS, AND EQUITY DEPARTMENT"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "community-investment-department",
+      "name": "Community Investment Department",
+      "checkbook": {
+        "ids": ["community-investment-department"],
+        "names": ["Community Investment Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["community-investment"],
+        "names": ["Community Investment"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["community-investment-department"],
+        "names": ["COMMUNITY INVESTMENT DEPARTMENT"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "controller",
+      "name": "Controller",
+      "checkbook": { "ids": ["controller"], "names": ["Controller"], "how": "normalized" },
+      "budget": { "keys": ["controller"], "names": ["Controller"], "how": "normalized" },
+      "payroll": { "ids": ["controller"], "names": ["CONTROLLER"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "council",
+      "name": "Council",
+      "checkbook": { "ids": ["council"], "names": ["Council"], "how": "normalized" },
+      "budget": { "keys": ["council"], "names": ["Council"], "how": "normalized" },
+      "payroll": { "ids": ["council"], "names": ["COUNCIL"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "cultural-affairs",
+      "name": "Cultural Affairs",
+      "checkbook": {
+        "ids": ["cultural-affairs"],
+        "names": ["Cultural Affairs"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["cultural-affairs"],
+        "names": ["Cultural Affairs"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["cultural-affairs"],
+        "names": ["CULTURAL AFFAIRS"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "disability",
+      "name": "Disability",
+      "checkbook": { "ids": ["disability"], "names": ["Disability"], "how": "normalized" },
+      "budget": { "keys": ["disability"], "names": ["Disability"], "how": "normalized" },
+      "payroll": { "ids": ["disability"], "names": ["DISABILITY"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "economic-and-workforce-development-department",
+      "name": "Economic and Workforce Development Department",
+      "checkbook": {
+        "ids": ["economic-and-workforce-development-department"],
+        "names": ["Economic and Workforce Development Department"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["economic-and-workforce-development-department"],
+        "names": ["ECONOMIC AND WORKFORCE DEVELOPMENT DEPARTMENT"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "el-pueblo-de-los-angeles-historical-monument-authority",
+      "name": "El Pueblo de Los Angeles Historical Monument Authority",
+      "checkbook": {
+        "ids": ["el-pueblo-de-los-angeles-historical-monument-authority"],
+        "names": ["El Pueblo De Los Angeles Historical Monument Authority"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["el-pueblo-de-los-angeles"],
+        "names": ["El Pueblo de Los Angeles"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["el-pueblo-de-los-angeles-historical-monument-authority"],
+        "names": ["EL PUEBLO DE LOS ANGELES HISTORICAL MONUMENT AUTHORITY"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "emergency-management",
+      "name": "Emergency Management",
+      "checkbook": {
+        "ids": ["emergency-management"],
+        "names": ["Emergency Management"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["emergency-management"],
+        "names": ["Emergency Management"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["emergency-management"],
+        "names": ["EMERGENCY MANAGEMENT"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "employee-relations-board",
+      "name": "Employee Relations Board",
+      "checkbook": {
+        "ids": ["employee-relations-board"],
+        "names": ["Employee Relations Board"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["employee-relations-board"],
+        "names": ["Employee Relations Board"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["employee-relations-board"],
+        "names": ["EMPLOYEE RELATIONS BOARD"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "fire",
+      "name": "Fire",
+      "checkbook": { "ids": ["fire"], "names": ["Fire"], "how": "normalized" },
+      "budget": { "keys": ["fire"], "names": ["Fire"], "how": "normalized" },
+      "payroll": { "ids": ["fire"], "names": ["FIRE"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "general-services",
+      "name": "General Services",
+      "checkbook": {
+        "ids": ["general-services"],
+        "names": ["General Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["general-services"],
+        "names": ["General Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["general-services"],
+        "names": ["GENERAL SERVICES"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "information-technology-agency",
+      "name": "Information Technology Agency",
+      "checkbook": {
+        "ids": ["information-technology-agency"],
+        "names": ["Information Technology Agency"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["information-technology-agency"],
+        "names": ["Information Technology Agency"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["information-technology-agency"],
+        "names": ["INFORMATION TECHNOLOGY AGENCY"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "la-sanitation-and-environment",
+      "name": "LA Sanitation and Environment",
+      "checkbook": {
+        "ids": ["public-works-sanitation"],
+        "names": ["Public Works - Sanitation"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["bureau-of-sanitation"],
+        "names": ["Bureau of Sanitation"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["public-works-sanitation"],
+        "names": ["PUBLIC WORKS - SANITATION"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "library",
+      "name": "Library",
+      "checkbook": { "ids": ["library"], "names": ["Library"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["library"], "names": ["LIBRARY"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "los-angeles-city-tourism-department",
+      "name": "Los Angeles City Tourism Department",
+      "checkbook": {
+        "ids": ["los-angeles-city-tourism-department"],
+        "names": ["Los Angeles City Tourism Department"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["city-tourism"], "names": ["City Tourism"], "how": "normalized" },
+      "payroll": {
+        "ids": ["los-angeles-city-tourism-department"],
+        "names": ["LOS ANGELES CITY TOURISM DEPARTMENT"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "los-angeles-housing",
+      "name": "Los Angeles Housing",
+      "checkbook": {
+        "ids": ["los-angeles-housing"],
+        "names": ["Los Angeles Housing"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["housing"], "names": ["Housing"], "how": "normalized" },
+      "payroll": {
+        "ids": ["los-angeles-housing"],
+        "names": ["LOS ANGELES HOUSING"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "mayor",
+      "name": "Mayor",
+      "checkbook": { "ids": ["mayor"], "names": ["Mayor"], "how": "normalized" },
+      "budget": { "keys": ["mayor"], "names": ["Mayor"], "how": "normalized" },
+      "payroll": { "ids": ["mayor"], "names": ["MAYOR"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "neighborhood-empowerment",
+      "name": "Neighborhood Empowerment",
+      "checkbook": {
+        "ids": ["neighborhood-empowerment"],
+        "names": ["Neighborhood Empowerment"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["neighborhood-empowerment"],
+        "names": ["Neighborhood Empowerment"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["neighborhood-empowerment"],
+        "names": ["NEIGHBORHOOD EMPOWERMENT"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-finance",
+      "name": "Office of Finance",
+      "checkbook": {
+        "ids": ["office-of-finance"],
+        "names": ["Office of Finance"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["finance"], "names": ["Finance"], "how": "normalized" },
+      "payroll": {
+        "ids": ["office-of-finance"],
+        "names": ["OFFICE OF FINANCE"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "personnel",
+      "name": "Personnel",
+      "checkbook": { "ids": ["personnel"], "names": ["Personnel"], "how": "normalized" },
+      "budget": { "keys": ["personnel"], "names": ["Personnel"], "how": "normalized" },
+      "payroll": { "ids": ["personnel"], "names": ["PERSONNEL"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "police",
+      "name": "Police",
+      "checkbook": { "ids": ["police"], "names": ["Police"], "how": "normalized" },
+      "budget": { "keys": ["police"], "names": ["Police"], "how": "normalized" },
+      "payroll": { "ids": ["police"], "names": ["POLICE"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "port-of-los-angeles",
+      "name": "Port of Los Angeles",
+      "checkbook": {
+        "ids": ["harbor-port-of-los-angeles"],
+        "names": ["Harbor (Port of Los Angeles)"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": { "ids": ["harbor"], "names": ["HARBOR"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "public-accountability",
+      "name": "Public Accountability",
+      "checkbook": {
+        "ids": ["public-accountability"],
+        "names": ["Public Accountability"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["public-accountability"],
+        "names": ["Public Accountability"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["public-accountability"],
+        "names": ["PUBLIC ACCOUNTABILITY"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "recreation-and-parks",
+      "name": "Recreation and Parks",
+      "checkbook": {
+        "ids": ["recreation-and-parks"],
+        "names": ["Recreation and Parks"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["recreation-and-parks"],
+        "names": ["RECREATION AND PARKS"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "transportation",
+      "name": "Transportation",
+      "checkbook": { "ids": ["transportation"], "names": ["Transportation"], "how": "normalized" },
+      "budget": { "keys": ["transportation"], "names": ["Transportation"], "how": "normalized" },
+      "payroll": { "ids": ["transportation"], "names": ["TRANSPORTATION"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "water-and-power",
+      "name": "Water and Power",
+      "checkbook": {
+        "ids": ["water-and-power"],
+        "names": ["Water and Power"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": { "ids": ["water-and-power"], "names": ["WATER AND POWER"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "youth-development-department",
+      "name": "Youth Development Department",
+      "checkbook": {
+        "ids": ["youth-development-department"],
+        "names": ["Youth Development Department"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["youth-development-department"],
+        "names": ["YOUTH DEVELOPMENT DEPARTMENT"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "zoo",
+      "name": "Zoo",
+      "checkbook": { "ids": ["zoo"], "names": ["Zoo"], "how": "normalized" },
+      "budget": { "keys": ["zoo"], "names": ["Zoo"], "how": "normalized" },
+      "payroll": { "ids": ["zoo"], "names": ["ZOO"], "how": "normalized" },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "Community Investment for Families Department",
+      "Emergency Operations Board",
+      "Fire and Police Pensions",
+      "Recreation and Parks - Special Accounts"
+    ],
+    "budget": [],
+    "payroll": ["PENSION"]
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 1,
+  "notes": []
+}

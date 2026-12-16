@@ -1,0 +1,783 @@
+{
+  "schemaVersion": 1,
+  "placeId": "34",
+  "name": "New Jersey",
+  "kind": "state",
+  "unit": { "one": "agency", "many": "agencies" },
+  "layers": {
+    "checkbook": { "firstYear": 2003, "lastYear": 2026, "names": 58 },
+    "budget": { "cycle": "fy2027", "names": 22 },
+    "payroll": { "year": 2025, "names": 38 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000411243", "2024-06-GSAFAC-0000349446"],
+      "findings": 26
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/34.json",
+  "agencies": [
+    {
+      "slug": "board-of-public-utilities",
+      "name": "Board of Public Utilities",
+      "checkbook": {
+        "ids": ["board-of-public-utilities"],
+        "names": ["Board of Public Utilities"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["board-of-the-public-utilities"],
+        "names": ["BOARD OF THE PUBLIC UTILITIES"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "casino-control-commission",
+      "name": "Casino Control Commission",
+      "checkbook": {
+        "ids": ["casino-control-commission"],
+        "names": ["Casino Control Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["casino-control-commission"],
+        "names": ["CASINO CONTROL COMMISSION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "catastrophic-illness-in-children-relief-fund-commission",
+      "name": "Catastrophic Illness in Children Relief Fund Commission",
+      "checkbook": {
+        "ids": ["catastrophic-illness-in-children-commission"],
+        "names": ["Catastrophic Illness in Children Commission"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["catastrophic-illness-in-children"],
+        "names": ["CATASTROPHIC ILLNESS IN CHILDREN"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "chief-executive-office-of-governor",
+      "name": "Chief Executive (Office of the Governor)",
+      "checkbook": {
+        "ids": ["chief-executive-office-of-governor"],
+        "names": ["Chief Executive (Office of the Governor)"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["chief-executive"], "names": ["Chief Executive"], "how": "alias" },
+      "payroll": { "ids": ["chief-executive"], "names": ["CHIEF EXECUTIVE"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "civil-service-commission",
+      "name": "Civil Service Commission",
+      "checkbook": {
+        "ids": ["civil-service-commission"],
+        "names": ["Civil Service Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["civil-service-commission"],
+        "names": ["CIVIL SERVICE COMMISSION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "commission-on-higher-education",
+      "name": "Commission on Higher Education",
+      "checkbook": {
+        "ids": ["commission-on-higher-education"],
+        "names": ["Commission on Higher Education"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["commission-on-higher-education"],
+        "names": ["COMMISSION ON HIGHER EDUCATION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-agriculture",
+      "name": "Department of Agriculture",
+      "checkbook": {
+        "ids": ["department-of-agriculture"],
+        "names": ["Department of Agriculture"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-agriculture"],
+        "names": ["Department of Agriculture"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["agriculture"], "names": ["AGRICULTURE"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-banking-and-insurance",
+      "name": "Department of Banking and Insurance",
+      "checkbook": {
+        "ids": ["department-of-banking-and-insurance"],
+        "names": ["Department of Banking and Insurance"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-banking-and-insurance"],
+        "names": ["Department of Banking and Insurance"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["banking-and-insurance"],
+        "names": ["BANKING AND INSURANCE"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-children-and-families",
+      "name": "Department of Children and Families",
+      "checkbook": {
+        "ids": ["department-of-children-and-families"],
+        "names": ["Department of Children and Families"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-children-and-families"],
+        "names": ["Department of Children and Families"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["children-and-families"],
+        "names": ["CHILDREN AND FAMILIES"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000411243",
+          "referenceNumber": "2025-008",
+          "phrase": "Department of Children and Families",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-community-affairs",
+      "name": "Department of Community Affairs",
+      "checkbook": {
+        "ids": ["department-of-community-affairs"],
+        "names": ["Department of Community Affairs"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-community-affairs"],
+        "names": ["Department of Community Affairs"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["community-affairs"],
+        "names": ["COMMUNITY AFFAIRS"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000411243",
+          "referenceNumber": "2025-002",
+          "phrase": "Department of Community Affairs",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000411243",
+          "referenceNumber": "2025-005",
+          "phrase": "Department of Community Affairs",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-001",
+          "phrase": "Department of Community Affairs",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-007",
+          "phrase": "Department of Community Affairs",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-010",
+          "phrase": "Department of Community Affairs",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-corrections",
+      "name": "Department of Corrections",
+      "checkbook": {
+        "ids": ["department-of-corrections"],
+        "names": ["Department of Corrections"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-corrections"],
+        "names": ["Department of Corrections"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["corrections"], "names": ["CORRECTIONS"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-education",
+      "name": "Department of Education",
+      "checkbook": {
+        "ids": ["department-of-education"],
+        "names": ["Department of Education"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-education"],
+        "names": ["Department of Education"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["education"], "names": ["EDUCATION"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-environmental-protection",
+      "name": "Department of Environmental Protection",
+      "checkbook": {
+        "ids": ["department-of-environmental-protection"],
+        "names": ["Department of Environmental Protection"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-environmental-protection"],
+        "names": ["Department of Environmental Protection"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["environmental-protection"],
+        "names": ["ENVIRONMENTAL PROTECTION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-health",
+      "name": "Department of Health",
+      "checkbook": {
+        "ids": ["department-of-health"],
+        "names": ["Department of Health"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["department-of-health"],
+        "names": ["Department of Health"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["health-and-senior-services"],
+        "names": ["HEALTH AND SENIOR SERVICES"],
+        "how": "alias"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000411243",
+          "referenceNumber": "2025-009",
+          "phrase": "Department of Health",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-015",
+          "phrase": "Department of Health",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-human-services",
+      "name": "Department of Human Services",
+      "checkbook": {
+        "ids": ["department-of-human-services"],
+        "names": ["Department of Human Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-human-services"],
+        "names": ["Department of Human Services"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["human-services"], "names": ["HUMAN SERVICES"], "how": "normalized" },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000411243",
+          "referenceNumber": "2025-006",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000411243",
+          "referenceNumber": "2025-007",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-008",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-009",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-011",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-012",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-013",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-014",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-labor-and-workforce-development",
+      "name": "Department of Labor and Workforce Development",
+      "checkbook": {
+        "ids": ["department-of-labor-and-workforce-development"],
+        "names": ["Department of Labor and Workforce Development"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["department-of-labor-and-workforce-development"],
+        "names": ["Department of Labor and Workforce Development"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["labor"], "names": ["LABOR"], "how": "alias" },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000411243",
+          "referenceNumber": "2025-003",
+          "phrase": "Department of Labor and Workforce Development",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000411243",
+          "referenceNumber": "2025-004",
+          "phrase": "Department of Labor and Workforce Development",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-002",
+          "phrase": "Department of Labor and Workforce Development",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-004",
+          "phrase": "Department of Labor and Workforce Development",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-005",
+          "phrase": "Department of Labor and Workforce Development",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-law-and-public-safety",
+      "name": "Department of Law and Public Safety",
+      "checkbook": {
+        "ids": ["department-of-law-and-public-safety"],
+        "names": ["Department of Law and Public Safety"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-law-and-public-safety"],
+        "names": ["Department of Law and Public Safety"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["law-and-public-safety"],
+        "names": ["LAW AND PUBLIC SAFETY"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000411243",
+          "referenceNumber": "2025-010",
+          "phrase": "Department of Law and Public Safety",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000349446",
+          "referenceNumber": "2024-016",
+          "phrase": "Department of Law and Public Safety",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-military-affairs",
+      "name": "Department of Military Affairs",
+      "checkbook": {
+        "ids": ["department-of-military-affairs"],
+        "names": ["Department of Military Affairs"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-military-affairs"],
+        "names": ["Department of Military Affairs"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["military-affairs"],
+        "names": ["MILITARY AFFAIRS"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-state",
+      "name": "Department of State",
+      "checkbook": {
+        "ids": ["department-of-state"],
+        "names": ["Department of State"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-state"],
+        "names": ["Department of State"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["state"], "names": ["STATE"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-public-advocate",
+      "name": "Department of the Public Advocate",
+      "checkbook": {
+        "ids": ["department-of-public-advocate"],
+        "names": ["Department of the Public Advocate"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": { "ids": ["public-advocate"], "names": ["PUBLIC ADVOCATE"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-treasury",
+      "name": "Department of the Treasury",
+      "checkbook": {
+        "ids": ["department-of-treasury"],
+        "names": ["Department of the Treasury"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-the-treasury"],
+        "names": ["Department of the Treasury"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["treasury"], "names": ["TREASURY"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-transportation",
+      "name": "Department of Transportation",
+      "checkbook": {
+        "ids": ["department-of-transportation"],
+        "names": ["Department of Transportation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-transportation"],
+        "names": ["Department of Transportation"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["transportation"], "names": ["TRANSPORTATION"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-veterans-affairs",
+      "name": "Department of Veterans Affairs",
+      "checkbook": {
+        "ids": ["department-of-veterans-affairs"],
+        "names": ["Department of Veterans Affairs"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-veterans-affairs"],
+        "names": ["Department of Veterans Affairs"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["veterans-affairs"],
+        "names": ["VETERANS AFFAIRS"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "division-of-elderly-advocacy-ombudsperson-for-institutionalized-elderl",
+      "name": "Division of Elderly Advocacy/Ombudsperson for the Institutionalized Elderly",
+      "checkbook": {
+        "ids": ["division-of-elderly-advocacy-ombudsperson-for-institutionalized-elderly"],
+        "names": ["Division of Elderly Advocacy/Ombudsperson for the Institutionalized Elderly"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["division-of-elderly-advocacy-ombudsperson-for-the-institutionalized-elderly"],
+        "names": ["DIVISION OF ELDERLY ADVOCACY/OMBUDSPERSON FOR THE INSTITUTIONALIZED ELDERLY"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "division-of-rate-counsel",
+      "name": "Division of Rate Counsel",
+      "checkbook": {
+        "ids": ["division-of-rate-counsel"],
+        "names": ["Division of Rate Counsel"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["division-of-rate-counsel"],
+        "names": ["DIVISION OF RATE COUNSEL"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "election-law-enforcement-commission",
+      "name": "Election Law Enforcement Commission",
+      "checkbook": {
+        "ids": ["election-law-enforcement-commission"],
+        "names": ["Election Law Enforcement Commission"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["election-law-enforcement"],
+        "names": ["ELECTION LAW ENFORCEMENT"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "interdepartmental-accounts",
+      "name": "Interdepartmental Accounts",
+      "checkbook": {
+        "ids": ["interdepartmental-accounts"],
+        "names": ["Interdepartmental Accounts"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["interdepartmental-accounts"],
+        "names": ["Interdepartmental Accounts"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "judiciary",
+      "name": "Judiciary",
+      "checkbook": { "ids": ["judiciary"], "names": ["Judiciary"], "how": "normalized" },
+      "budget": { "keys": ["the-judiciary"], "names": ["The Judiciary"], "how": "normalized" },
+      "payroll": { "ids": ["judiciary"], "names": ["JUDICIARY"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "juvenile-justice-commission",
+      "name": "Juvenile Justice Commission",
+      "checkbook": {
+        "ids": ["juvenile-justice-commission"],
+        "names": ["Juvenile Justice Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["juvenile-justice-commission"],
+        "names": ["JUVENILE JUSTICE COMMISSION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "legislature",
+      "name": "Legislature",
+      "checkbook": { "ids": ["legislature"], "names": ["Legislature"], "how": "normalized" },
+      "budget": { "keys": ["legislature"], "names": ["Legislature"], "how": "normalized" },
+      "payroll": { "ids": ["legislature"], "names": ["LEGISLATURE"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "motor-vehicle-commission",
+      "name": "Motor Vehicle Commission",
+      "checkbook": {
+        "ids": ["motor-vehicle-commission"],
+        "names": ["Motor Vehicle Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["motor-vehicle-commission"],
+        "names": ["MOTOR VEHICLE COMMISSION"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-administrative-law",
+      "name": "Office of Administrative Law",
+      "checkbook": {
+        "ids": ["office-of-administrative-law"],
+        "names": ["Office of Administrative Law"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-administrative-law"],
+        "names": ["OFFICE OF ADMINISTRATIVE LAW"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-homeland-security-and-preparedness",
+      "name": "Office of Homeland Security and Preparedness",
+      "checkbook": {
+        "ids": ["office-of-homeland-security-and-preparedness"],
+        "names": ["Office of Homeland Security and Preparedness"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-homeland-security-and-preparedness"],
+        "names": ["OFFICE OF HOMELAND SECURITY AND PREPAREDNESS"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-information-technology",
+      "name": "Office of Information Technology",
+      "checkbook": {
+        "ids": ["office-of-information-technology"],
+        "names": ["Office of Information Technology"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-information-technology"],
+        "names": ["OFFICE OF INFORMATION TECHNOLOGY"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-public-defender",
+      "name": "Office of the Public Defender",
+      "checkbook": {
+        "ids": ["office-of-public-defender"],
+        "names": ["Office of the Public Defender"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-the-public-defender"],
+        "names": ["OFFICE OF THE PUBLIC DEFENDER"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-state-comptroller",
+      "name": "Office of the State Comptroller",
+      "checkbook": {
+        "ids": ["office-of-state-comptroller"],
+        "names": ["Office of the State Comptroller"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-state-comptroller"],
+        "names": ["OFFICE OF STATE COMPTROLLER"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "state-parole-board",
+      "name": "State Parole Board",
+      "checkbook": {
+        "ids": ["state-parole-board"],
+        "names": ["State Parole Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["state-parole-board"],
+        "names": ["STATE PAROLE BOARD"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "Commerce Commission",
+      "Garden State Preservation Trust",
+      "Highlands Council",
+      "Miscellaneous Executive Commissions",
+      "Mosquito Control Commission",
+      "New Jersey Transit Corporation",
+      "Palisades Interstate Park Commission",
+      "Pinelands Commission",
+      "Public Employment Relations Commission",
+      "State Ethics Commission",
+      "Urban Enterprise Zone Program"
+    ],
+    "budget": ["Miscellaneous Commissions"],
+    "payroll": ["CANNABIS REGULATORY COMMISSION", "GOVERNORS COUNCIL ON ALCOHOLISM AND DRUG ABUSE"]
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 3,
+  "notes": []
+}

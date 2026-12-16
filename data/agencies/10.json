@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "placeId": "10",
+  "name": "Delaware",
+  "kind": "state",
+  "unit": { "one": "agency", "many": "agencies" },
+  "layers": {
+    "checkbook": { "firstYear": 2015, "lastYear": 2026, "names": 25 },
+    "budget": { "cycle": "fy2027", "names": 24 },
+    "payroll": { "year": 2026, "names": 23 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000411427", "2024-06-GSAFAC-0000359732"],
+      "findings": 53
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/10.json",
+  "agencies": [
+    {
+      "slug": "advisory-council-for-exceptional-citizens",
+      "name": "Advisory Council for Exceptional Citizens",
+      "checkbook": {
+        "ids": ["advisory-council-for-exceptional-citizens"],
+        "names": ["Advisory Council for Exceptional Citizens"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["advisory-council-for-exceptional-citizens"],
+        "names": ["Advisory Council for Exceptional Citizens"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["advisory-council-for-exceptional-citizens"],
+        "names": ["Advisory Council for Exceptional Citizens"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "delaware-national-guard",
+      "name": "Delaware National Guard",
+      "checkbook": {
+        "ids": ["delaware-national-guard"],
+        "names": ["Delaware National Guard"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["delaware-national-guard"],
+        "names": ["Delaware National Guard"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["delaware-national-guard"],
+        "names": ["Delaware National Guard"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-agriculture",
+      "name": "Department of Agriculture",
+      "checkbook": {
+        "ids": ["department-of-agriculture"],
+        "names": ["Department of Agriculture"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-agriculture"],
+        "names": ["Department of Agriculture"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["agriculture"], "names": ["Agriculture"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-correction",
+      "name": "Department of Correction",
+      "checkbook": {
+        "ids": ["department-of-correction"],
+        "names": ["Department of Correction"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-correction"],
+        "names": ["Department of Correction"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["correction"], "names": ["Correction"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-education",
+      "name": "Department of Education",
+      "checkbook": {
+        "ids": [
+          "department-of-education-continued",
+          "department-of-education-with-school-districts-and-charter-schools"
+        ],
+        "names": [
+          "Department of Education (with the school districts and charter schools)",
+          "Department of Education (continued)"
+        ],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["department-of-education"],
+        "names": ["Department of Education"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["education"], "names": ["Education"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-elections",
+      "name": "Department of Elections",
+      "checkbook": {
+        "ids": ["department-of-elections"],
+        "names": ["Department of Elections"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-elections"],
+        "names": ["Department of Elections"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["elections"], "names": ["Elections"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-finance",
+      "name": "Department of Finance",
+      "checkbook": {
+        "ids": ["department-of-finance"],
+        "names": ["Department of Finance"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-finance"],
+        "names": ["Department of Finance"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["finance"], "names": ["Finance"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-health-and-social-services",
+      "name": "Department of Health and Social Services",
+      "checkbook": {
+        "ids": ["department-of-health-and-social-services"],
+        "names": ["Department of Health and Social Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-health-and-social-services"],
+        "names": ["Department of Health and Social Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["health-and-social-services"],
+        "names": ["Health and Social Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-human-resources",
+      "name": "Department of Human Resources",
+      "checkbook": {
+        "ids": ["department-of-human-resources"],
+        "names": ["Department of Human Resources"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-human-resources"],
+        "names": ["Department of Human Resources"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-justice",
+      "name": "Department of Justice",
+      "checkbook": {
+        "ids": ["department-of-justice-legal"],
+        "names": ["Department of Justice (Legal)"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["legal"], "names": ["Legal"], "how": "alias" },
+      "payroll": { "ids": ["legal"], "names": ["Legal"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-labor",
+      "name": "Department of Labor",
+      "checkbook": {
+        "ids": ["department-of-labor"],
+        "names": ["Department of Labor"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-labor"],
+        "names": ["Department of Labor"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["labor"], "names": ["Labor"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-natural-resources-and-environmental-control",
+      "name": "Department of Natural Resources and Environmental Control",
+      "checkbook": {
+        "ids": ["department-of-natural-resources-and-environmental-control"],
+        "names": ["Department of Natural Resources and Environmental Control"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-natural-resources-and-environmental-control"],
+        "names": ["Department of Natural Resources and Environmental Control"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["natural-resources-and-environmental-control"],
+        "names": ["Natural Resources and Environmental Control"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-safety-and-homeland-security",
+      "name": "Department of Safety and Homeland Security",
+      "checkbook": {
+        "ids": ["department-of-safety-and-homeland-security"],
+        "names": ["Department of Safety and Homeland Security"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-safety-and-homeland-security"],
+        "names": ["Department of Safety and Homeland Security"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["safety-and-homeland-security"],
+        "names": ["Safety and Homeland Security"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-services-for-children-youth-and-their-families",
+      "name": "Department of Services for Children, Youth and Their Families",
+      "checkbook": {
+        "ids": ["department-of-services-for-children-youth-and-their-families"],
+        "names": ["Department of Services for Children, Youth and Their Families"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-services-for-children-youth-and-their-families"],
+        "names": ["Department of Services for Children, Youth and Their Families"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["services-for-children-youth-and-their-families"],
+        "names": ["Services for Children, Youth and Their Families"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-state",
+      "name": "Department of State",
+      "checkbook": {
+        "ids": ["department-of-state"],
+        "names": ["Department of State"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-state"],
+        "names": ["Department of State"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["state"], "names": ["State"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "department-of-technology-and-information",
+      "name": "Department of Technology and Information",
+      "checkbook": {
+        "ids": ["department-of-technology-and-information"],
+        "names": ["Department of Technology and Information"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-technology-and-information"],
+        "names": ["Department of Technology and Information"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["technology-and-information"],
+        "names": ["Technology and Information"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-transportation",
+      "name": "Department of Transportation",
+      "checkbook": {
+        "ids": ["department-of-transportation"],
+        "names": ["Department of Transportation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-transportation"],
+        "names": ["Department of Transportation"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["transportation"], "names": ["Transportation"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "executive-department",
+      "name": "Executive Department",
+      "checkbook": {
+        "ids": ["executive-department"],
+        "names": ["Executive Department"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["executive"], "names": ["Executive"], "how": "normalized" },
+      "payroll": { "ids": ["executive"], "names": ["Executive"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "fire-prevention-commission",
+      "name": "Fire Prevention Commission",
+      "checkbook": {
+        "ids": ["fire-prevention-commission"],
+        "names": ["Fire Prevention Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["fire-prevention-commission"],
+        "names": ["Fire Prevention Commission"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["fire-prevention-commission"],
+        "names": ["Fire Prevention Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "higher-education",
+      "name": "Higher Education",
+      "checkbook": {
+        "ids": ["higher-education"],
+        "names": ["Higher Education"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["higher-education"],
+        "names": ["Higher Education"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["higher-education"],
+        "names": ["Higher Education"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "judicial-branch",
+      "name": "Judicial Branch",
+      "checkbook": { "ids": ["judicial-branch"], "names": ["Judicial Branch"], "how": "alias" },
+      "budget": { "keys": ["judicial"], "names": ["Judicial"], "how": "alias" },
+      "payroll": { "ids": ["judicial"], "names": ["Judicial"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "legislative-branch",
+      "name": "Legislative Branch",
+      "checkbook": {
+        "ids": ["legislative-branch"],
+        "names": ["Legislative Branch"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["legislative"], "names": ["Legislative"], "how": "alias" },
+      "payroll": { "ids": ["legislative"], "names": ["Legislative"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "office-of-inspector-general",
+      "name": "Office of Inspector General",
+      "checkbook": {
+        "ids": ["office-of-inspector-general"],
+        "names": ["Office of Inspector General"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-inspector-general"],
+        "names": ["Office of Inspector General"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "other-elective-offices",
+      "name": "Other Elective Offices",
+      "checkbook": {
+        "ids": ["other-elective-offices"],
+        "names": ["Other Elective Offices"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["other-elective"], "names": ["Other Elective"], "how": "alias" },
+      "payroll": {
+        "ids": ["other-elective-offices"],
+        "names": ["Other Elective Offices"],
+        "how": "alias"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": { "checkbook": [], "budget": [], "payroll": [] },
+  "ambiguous": [],
+  "findingsUnattributed": 53,
+  "notes": []
+}
