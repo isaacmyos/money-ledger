@@ -35,6 +35,7 @@ import type { Source } from "../../../schema/types.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { dollars } from "../lib/format.ts";
 import { parseCents } from "../lib/normalize.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
@@ -165,8 +166,6 @@ export function payeeKind(name: string): string {
   return "unknown";
 }
 
-const dollars = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${Math.abs(Math.round(cents / 100)).toLocaleString("en-US")}`;
 const count = (n: number) => n.toLocaleString("en-US");
 
 interface Built {

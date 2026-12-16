@@ -10,15 +10,19 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { join } from "node:path";
-import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { millions } from "../lib/format.ts";
 import { fiscalPeriodMonth } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import {
+  printHeldForReview,
+  REPO_ROOT,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
@@ -77,9 +81,6 @@ interface Built {
   redaction: ReturnType<typeof assembleYear>["redaction"];
   portal: { cents: number; records: number };
 }
-
-const millions = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${(Math.abs(cents) / 1e8).toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} million`;
 
 function buildYear(d: MesaYearData): Built {
   const fy = d.fiscalYear;
@@ -207,12 +208,6 @@ function buildYear(d: MesaYearData): Built {
   return { year, redaction, portal };
 }
 
-const saveManifest = (manifest: Parameters<typeof sortedManifest>[0]) =>
-  writeJsonIfChanged(
-    join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${MESA.code}.json`),
-    sortedManifest(manifest),
-  );
-
 async function main(): Promise<void> {
   checkRules(MESA_CATEGORY_RULES);
   const options = runOptions(MESA.code);
@@ -223,7 +218,7 @@ async function main(): Promise<void> {
   const sources: Source[] = [];
   for (let fy = MESA.firstYear; fy <= MESA.lastYear; fy++) {
     const d = await fetchMesaYear(options, fy);
-    if (!options.offline) await saveManifest(options.manifest);
+    if (!options.offline) await saveManifest(MESA.code, options.manifest);
     const built = buildYear(d);
     years.push(built.year);
     redactions.push(built.redaction);

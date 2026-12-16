@@ -16,6 +16,7 @@ import { sortedManifest } from "../../lib/manifest.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { dollars } from "../lib/format.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { classifyName } from "../lib/person.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
@@ -143,9 +144,6 @@ interface Built {
   year: CheckbookYear;
   redaction: ReturnType<typeof assembleYear>["redaction"];
 }
-
-const dollars = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${Math.abs(Math.round(cents / 100)).toLocaleString("en-US")}`;
 
 /** The year's files, in date order, as a short list for receipts. */
 export const fileList = (y: PhxYearSums): string =>

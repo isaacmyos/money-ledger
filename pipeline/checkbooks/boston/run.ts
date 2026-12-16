@@ -13,6 +13,7 @@ import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { dollars } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
@@ -162,9 +163,6 @@ interface Built {
   redaction: ReturnType<typeof assembleYear>["redaction"];
   portal: ReturnType<typeof portalTotal>;
 }
-
-const dollars = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${Math.abs(Math.round(cents / 100)).toLocaleString("en-US")}`;
 
 function buildYear(files: BosYearFiles, sums: BosYearSums): Built {
   const fy = files.fiscalYear;

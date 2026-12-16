@@ -32,16 +32,20 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { join } from "node:path";
-import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
+import { dollars } from "../lib/format.ts";
 import { parseCents, readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import {
+  printHeldForReview,
+  REPO_ROOT,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
@@ -252,9 +256,6 @@ interface Built {
   redaction: ReturnType<typeof assembleYear>["redaction"];
 }
 
-const dollars = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${Math.abs(Math.round(cents / 100)).toLocaleString("en-US")}`;
-
 function buildYear(fy: number, files: DetFiles, sums: DetYearSums): Built {
   const totalCents = sums.cents;
   const table = files.tableTotals.get(fy);
@@ -353,12 +354,6 @@ function buildYear(fy: number, files: DetFiles, sums: DetYearSums): Built {
   return { year, redaction };
 }
 
-const saveManifest = (manifest: Parameters<typeof sortedManifest>[0]) =>
-  writeJsonIfChanged(
-    join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${DET.code}.json`),
-    sortedManifest(manifest),
-  );
-
 const CENSUS_BAND = { min: 0.5, max: 0.95 } as const;
 const CENSUS_JUSTIFICATION =
   "Census city-government general expenditure counts City payroll (salaries and wages are not in the checkbook, which the City says excludes payroll and benefits expenses, though it holds health premiums and amounts withheld from pay) and leaves out the water and sewer utility; the checkbook holds what Census leaves out of general expenditure: property taxes collected for the school district, Wayne County, the Library and tax-increment authorities and passed on (about $420 million a year), the water and sewer department's payments, and refunds. Payroll is the larger part, so the checkbook sits below Census: observed FY2018-FY2020 0.69-0.78.";
@@ -367,7 +362,7 @@ async function main(): Promise<void> {
   checkRules(DET_CATEGORY_RULES);
   const options = runOptions(DET.code);
   const files = await fetchDetroit(options);
-  if (!options.offline) await saveManifest(options.manifest);
+  if (!options.offline) await saveManifest(DET.code, options.manifest);
   const { years: sumsByYear, others } = await sumFile(files.csvPath);
 
   // The table holds FY2018-FY2021 and nothing else; FY2021 is the partial year left out.

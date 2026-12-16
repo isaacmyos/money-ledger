@@ -19,14 +19,18 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { join } from "node:path";
-import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { millions } from "../lib/format.ts";
+import {
+  printHeldForReview,
+  REPO_ROOT,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
@@ -182,9 +186,6 @@ export function dateInWords(iso: string): string {
   if (!m) throw new Error(`Not an ISO date: ${iso}`);
   return `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
 }
-
-const millions = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${(Math.abs(cents) / 1e8).toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} million`;
 
 const count = (n: number) => n.toLocaleString("en-US");
 
@@ -389,12 +390,6 @@ const METHOD_NAMES: Readonly<Record<string, string>> = {
   WIR: "wire",
 };
 
-const saveManifest = (manifest: Parameters<typeof sortedManifest>[0]) =>
-  writeJsonIfChanged(
-    join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${KC.code}.json`),
-    sortedManifest(manifest),
-  );
-
 async function main(): Promise<void> {
   checkRules(KC_CATEGORY_RULES);
   const options = runOptions(KC.code);
@@ -424,12 +419,12 @@ async function main(): Promise<void> {
       terms: KC.terms,
     }),
   );
-  if (!options.offline) await saveManifest(options.manifest);
+  if (!options.offline) await saveManifest(KC.code, options.manifest);
 
   for (let fy = KC.firstYear; fy <= KC.lastYear; fy++) {
     const slices: SliceData[] = [];
     for (const s of slicesOf(fy)) slices.push(await fetchSlice(options, fy, s));
-    if (!options.offline) await saveManifest(options.manifest);
+    if (!options.offline) await saveManifest(KC.code, options.manifest);
     const built = buildYear(fy, slices);
     years.push(built.year);
     redactions.push(built.redaction);

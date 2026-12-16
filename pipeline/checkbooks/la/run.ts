@@ -5,21 +5,25 @@
 // expenditures in the FY2025 ACFR, and writes data/checkbooks/0644000.json. Field meanings are in
 // config.ts.
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
 import type {
   CheckbookFile,
   CheckbookReconciliation,
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { millions } from "../lib/format.ts";
 import { fiscalPeriodMonth, readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import {
+  printHeldForReview,
+  REPO_ROOT,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
@@ -81,9 +85,6 @@ export const NO_SYSTEM = "(no system recorded)";
 /** Calendar month of a fiscal month: 1 = July ... 12 = June. */
 export const periodMonth = (fy: number, period: number): string =>
   fiscalPeriodMonth(fy, period, LA.fiscalYearStartMonth);
-
-const millions = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${(Math.abs(cents) / 1e8).toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} million`;
 
 interface Built {
   year: CheckbookYear;
@@ -248,12 +249,6 @@ function checkAcfr(path: string): void {
       throw new Error(`ACFR: total expenditures ${t} for FY${fy} not found in the PDF`);
 }
 
-const saveManifest = (manifest: Parameters<typeof sortedManifest>[0]) =>
-  writeJsonIfChanged(
-    join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${LA.code}.json`),
-    sortedManifest(manifest),
-  );
-
 async function main(): Promise<void> {
   checkRules(LA_CATEGORY_RULES);
   const options = runOptions(LA.code);
@@ -264,7 +259,7 @@ async function main(): Promise<void> {
   const sources: Source[] = [];
   for (let fy = LA.firstYear; fy <= LA.lastYear; fy++) {
     const d = await fetchLaYear(options, fy);
-    if (!options.offline) await saveManifest(options.manifest);
+    if (!options.offline) await saveManifest(LA.code, options.manifest);
     const built = buildYear(d);
     years.push(built.year);
     redactions.push(built.redaction);

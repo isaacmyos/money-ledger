@@ -36,6 +36,7 @@ import type { Source } from "../../../schema/types.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { dollars } from "../lib/format.ts";
 import { parseCents } from "../lib/normalize.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
@@ -283,8 +284,6 @@ const MONTH_NAMES = [
 export const dateInWords = (d: string) =>
   `${MONTH_NAMES[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}, ${d.slice(0, 4)}`;
 
-const dollars = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${Math.abs(Math.round(cents / 100)).toLocaleString("en-US")}`;
 const count = (n: number) => n.toLocaleString("en-US");
 
 /** Check the workbook against what it prints at its top; returns the sentence for the notes. */

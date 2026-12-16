@@ -27,16 +27,20 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { join } from "node:path";
-import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
+import { dollars } from "../lib/format.ts";
 import { parseCents, readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import {
+  printHeldForReview,
+  REPO_ROOT,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
@@ -217,9 +221,6 @@ interface Built {
   redaction: ReturnType<typeof assembleYear>["redaction"];
 }
 
-const dollars = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${Math.abs(Math.round(cents / 100)).toLocaleString("en-US")}`;
-
 function buildYear(files: DenYearFiles, sums: DenYearSums): Built {
   const fy = files.fiscalYear;
   const totalCents = sums.cents;
@@ -323,12 +324,6 @@ function buildYear(files: DenYearFiles, sums: DenYearSums): Built {
   return { year, redaction };
 }
 
-const saveManifest = (manifest: Parameters<typeof sortedManifest>[0]) =>
-  writeJsonIfChanged(
-    join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${DEN.code}.json`),
-    sortedManifest(manifest),
-  );
-
 async function main(): Promise<void> {
   checkRules(DEN_CATEGORY_RULES);
   const options = runOptions(DEN.code);
@@ -338,7 +333,7 @@ async function main(): Promise<void> {
   const sources: Source[] = [];
   for (let fy = DEN.firstYear; fy <= DEN.lastYear; fy++) {
     const files = await fetchDenYear(options, fy);
-    if (!options.offline) await saveManifest(options.manifest);
+    if (!options.offline) await saveManifest(DEN.code, options.manifest);
     const sums = await sumYear(files);
     const built = buildYear(files, sums);
     years.push(built.year);

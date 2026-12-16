@@ -10,15 +10,19 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { join } from "node:path";
-import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { dollars, millions } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import {
+  printHeldForReview,
+  REPO_ROOT,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
@@ -239,11 +243,6 @@ interface Built {
   portal: { cents: number; lines: number };
 }
 
-const dollars = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${Math.abs(Math.round(cents / 100)).toLocaleString("en-US")}`;
-const millions = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${(Math.abs(cents) / 1e8).toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} million`;
-
 function buildYear(files: HouYearFiles, sums: HouYearSums): Built {
   const fy = files.fiscalYear;
   const totalCents = sums.cents;
@@ -338,12 +337,6 @@ function buildYear(files: HouYearFiles, sums: HouYearSums): Built {
   return { year, redaction, portal };
 }
 
-const saveManifest = (manifest: Parameters<typeof sortedManifest>[0]) =>
-  writeJsonIfChanged(
-    join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${HOU.code}.json`),
-    sortedManifest(manifest),
-  );
-
 async function main(): Promise<void> {
   checkRules(HOU_CATEGORY_RULES);
   const options = runOptions(HOU.code);
@@ -354,7 +347,7 @@ async function main(): Promise<void> {
   for (let fy = HOU.firstYear; fy <= HOU.lastYear; fy++) {
     const files = await fetchHouYear(options, fy);
     // Keep what is downloaded so far: a connection lost later in the run then costs one file.
-    if (!options.offline) await saveManifest(options.manifest);
+    if (!options.offline) await saveManifest(HOU.code, options.manifest);
     const sums = await sumYear(files);
     const built = buildYear(files, sums);
     years.push(built.year);

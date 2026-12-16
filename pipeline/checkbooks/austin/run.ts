@@ -10,15 +10,19 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { join } from "node:path";
-import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { millions } from "../lib/format.ts";
 import { fiscalPeriodMonth } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import {
+  printHeldForReview,
+  REPO_ROOT,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
@@ -101,9 +105,6 @@ interface Built {
   redaction: ReturnType<typeof assembleYear>["redaction"];
   portal: { cents: number; records: number; byStatus: Map<string, number> };
 }
-
-const millions = (cents: number) =>
-  `${cents < 0 ? "-" : ""}$${(Math.abs(cents) / 1e8).toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} million`;
 
 function buildYear(d: AustinYearData): Built {
   const fy = d.fiscalYear;
@@ -242,12 +243,6 @@ function buildYear(d: AustinYearData): Built {
   return { year, redaction, portal };
 }
 
-const saveManifest = (manifest: Parameters<typeof sortedManifest>[0]) =>
-  writeJsonIfChanged(
-    join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${AUSTIN.code}.json`),
-    sortedManifest(manifest),
-  );
-
 async function main(): Promise<void> {
   checkRules(AUSTIN_CATEGORY_RULES);
   const options = runOptions(AUSTIN.code);
@@ -260,7 +255,7 @@ async function main(): Promise<void> {
   const sources: Source[] = [];
   for (let fy = AUSTIN.firstYear; fy <= AUSTIN.lastYear; fy++) {
     const d = await fetchAustinYear(options, fy);
-    if (!options.offline) await saveManifest(options.manifest);
+    if (!options.offline) await saveManifest(AUSTIN.code, options.manifest);
     const built = buildYear(d);
     years.push(built.year);
     redactions.push(built.redaction);

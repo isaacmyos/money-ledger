@@ -29,6 +29,10 @@ function manifestPath(st: string): string {
   return join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${st}.json`);
 }
 
+/** Save the raw-file manifest now (sorted, and only if it changed), e.g. after each download. */
+export const saveManifest = (st: string, manifest: Manifest): Promise<boolean> =>
+  writeJsonIfChanged(manifestPath(st), sortedManifest(manifest));
+
 /**
  * With --review, print the names held back as unverified top payees, for a person to check and
  * add to the state's reviewed list. Console only: these names are never written to a file.
