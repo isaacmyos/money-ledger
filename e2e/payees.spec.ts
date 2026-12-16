@@ -3,10 +3,10 @@
 // the table of every payee loads its chunks, searches, filters by agency and year, and reads
 // ?q= and ?agency=, and its "who each agency paid" section filters it.
 import { readFileSync } from "node:fs";
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { PayeeLedgerFile } from "../schema/checkbook-payees.ts";
 import { payeePlan } from "../site/pages/payees.ts";
+import { axeProblems } from "./axe.ts";
 
 const ledger = JSON.parse(
   readFileSync("data/checkbooks/payees/27.json", "utf8"),
@@ -19,8 +19,6 @@ const PAGES = {
   "every payee": "/mn/agencies/payees/",
   payee: `/mn/agencies/payee/${payee}/`,
 } as const;
-
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -42,8 +40,7 @@ for (const width of [390, 1280]) {
         await expect(page.locator("h1")).toHaveCount(1);
         await page.waitForLoadState("networkidle");
         expect(errors).toEqual([]);
-        const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-        expect(violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`)).toEqual([]);
+        expect(await axeProblems(page)).toEqual([]);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );

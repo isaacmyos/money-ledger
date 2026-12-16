@@ -2,8 +2,8 @@
 // Content-Security-Policy without errors, pass axe (WCAG 2.2 AA) and fit the screen; the table of
 // every local government loads its year files, searches, filters by kind and year, switches to
 // per-resident figures and reads the address; and it works without JavaScript.
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { axeProblems } from "./axe.ts";
 
 const PAGES = {
   "local tab": "/mn/local/",
@@ -11,8 +11,6 @@ const PAGES = {
   "school district": "/mn/local/anoka-hennepin-school-district-11/",
   "cities, under the local tab": "/mn/cities/",
 } as const;
-
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -34,8 +32,7 @@ for (const width of [390, 1280]) {
         await expect(page.locator("h1")).toHaveCount(1);
         await page.waitForLoadState("networkidle");
         expect(errors).toEqual([]);
-        const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-        expect(violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`)).toEqual([]);
+        expect(await axeProblems(page)).toEqual([]);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );

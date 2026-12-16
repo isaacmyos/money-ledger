@@ -2,10 +2,10 @@
 // Content-Security-Policy, pass axe (WCAG 2.2 AA), work by keyboard and without JavaScript, and
 // show exactly the numbers in the data files.
 import { readFileSync } from "node:fs";
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { Amount, FinanceRecord, PlaceFile } from "../schema/types.ts";
 import { money } from "../site/ui/format.ts";
+import { axeProblems } from "./axe.ts";
 
 const PAGES = {
   home: "/",
@@ -33,8 +33,6 @@ const PAGES = {
   methods: "/methods/",
 } as const;
 
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on("console", (m) => {
@@ -55,8 +53,7 @@ for (const width of [390, 1280]) {
         await expect(page.locator("h1")).toHaveCount(1);
         await page.waitForLoadState("networkidle");
         expect(errors).toEqual([]);
-        const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-        expect(violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`)).toEqual([]);
+        expect(await axeProblems(page)).toEqual([]);
         // Nothing wider than the screen.
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

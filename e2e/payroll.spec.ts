@@ -2,10 +2,10 @@
 // under the production Content-Security-Policy without errors, pass axe (WCAG 2.2 AA), fit the
 // screen, and the job-title list filters as the reader types (and from ?q=).
 import { readFileSync } from "node:fs";
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { PayrollFile } from "../schema/payroll.ts";
 import { pagePlan } from "../site/pages/payroll.ts";
+import { axeProblems } from "./axe.ts";
 
 const file = JSON.parse(readFileSync("data/payroll/27.json", "utf8")) as PayrollFile;
 const plan = pagePlan(file);
@@ -53,8 +53,6 @@ const PAGES = {
   "texas, yearly average full-time equivalents": "/tx/workforce/",
 } as const;
 
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on("console", (m) => {
@@ -75,8 +73,7 @@ for (const width of [390, 1280]) {
         await expect(page.locator("h1")).toHaveCount(1);
         await page.waitForLoadState("networkidle");
         expect(errors).toEqual([]);
-        const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-        expect(violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`)).toEqual([]);
+        expect(await axeProblems(page)).toEqual([]);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );

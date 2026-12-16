@@ -1,9 +1,7 @@
 // The 404 page: served for an unknown address, under the production Content-Security-Policy, and
 // accessible.
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+import { axeProblems } from "./axe.ts";
 
 for (const width of [390, 1280]) {
   test(`404 page loads cleanly and passes axe at ${width}px`, async ({ page }) => {
@@ -19,8 +17,7 @@ for (const width of [390, 1280]) {
     await expect(page.locator("#nf-search")).toBeVisible();
     await page.waitForLoadState("networkidle");
     expect(errors).toEqual([]);
-    const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-    expect(violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`)).toEqual([]);
+    expect(await axeProblems(page)).toEqual([]);
   });
 }
 

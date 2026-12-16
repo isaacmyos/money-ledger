@@ -8,11 +8,10 @@ import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { checkShell } from "./shell.ts";
+import { axeProblems } from "./axe.ts";
 
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const port = Number(process.env["ML_PORT"] ?? 4300) + 700;
 const dist = join(tmpdir(), `money-ledger-e2e-ask-${process.pid}`);
 const base = `http://localhost:${port}`;
@@ -116,8 +115,7 @@ for (const width of [390, 1280]) {
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );
         expect(overflow).toBeLessThanOrEqual(0);
-        const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-        expect(violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`)).toEqual([]);
+        expect(await axeProblems(page)).toEqual([]);
       });
 
     test("the drawer opens as a labelled modal, keeps focus inside and closes on Escape", async ({
@@ -137,8 +135,7 @@ for (const width of [390, 1280]) {
         await page.keyboard.press(key);
         expect(await inDialog(page)).toBe(true);
       }
-      const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-      expect(violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`)).toEqual([]);
+      expect(await axeProblems(page)).toEqual([]);
       await page.keyboard.press("Escape");
       await expect(dialog).toBeHidden();
       await expect(button).toBeFocused();
@@ -171,8 +168,7 @@ for (const width of [390, 1280]) {
         history: [],
         page: "/mn/spending/",
       });
-      const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-      expect(violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`)).toEqual([]);
+      expect(await axeProblems(page)).toEqual([]);
       expect(errors).toEqual([]);
     });
 

@@ -2,10 +2,10 @@
 // national view load cleanly under the production Content-Security-Policy, pass axe, fit the
 // screen, show the numbers in data/findings, and filter and sort without JavaScript.
 import { readFileSync } from "node:fs";
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { FindingsSummary, PlaceFindings } from "../schema/findings.ts";
 import { byProgram, programNames } from "../site/pages/findings-words.ts";
+import { axeProblems } from "./axe.ts";
 
 const PAGES = {
   "Montana's findings": "/mt/audit-findings/",
@@ -14,8 +14,6 @@ const PAGES = {
   "the national view": "/audit-findings/",
   "a city page with no findings": "/az/phoenix/",
 } as const;
-
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
 const montana = read<PlaceFindings>("data/findings/30.json");
@@ -42,8 +40,7 @@ for (const width of [390, 1280]) {
         await expect(page.locator("h1")).toHaveCount(1);
         await page.waitForLoadState("networkidle");
         expect(errors).toEqual([]);
-        const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-        expect(violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`)).toEqual([]);
+        expect(await axeProblems(page)).toEqual([]);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );
