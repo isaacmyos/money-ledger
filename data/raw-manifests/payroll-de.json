@@ -1,0 +1,77 @@
+{
+  "worker": "payroll-de",
+  "entries": [
+    {
+      "url": "https://data.delaware.gov/api/views/metadata/v1/2fby-ie7g",
+      "label": "Annual Appropriated Expense and Positions Budgets: the dataset's metadata (data.delaware.gov)",
+      "path": "data/raw/payroll/de/metadata.json",
+      "retrieved": "2026-12-16",
+      "sha256": "42e207bdee1e731767d4836967f39dcb36ac6969f71d74bde3f5296beef26e13",
+      "bytes": 3163
+    },
+    {
+      "url": "https://data.delaware.gov/resource/2fby-ie7g.csv?%24query=SELECT%20fiscalyear%2C%20deptid%2C%20department%2C%20apu%2C%20ipu%2C%20appropriation%2C%20fund%2C%20amount%20WHERE%20budgettype%20%3D%20%27POS%27%20ORDER%20BY%20fiscalyear%2C%20deptid%2C%20fund%20LIMIT%2050000",
+      "label": "Annual Appropriated Expense and Positions Budgets: every position row, fiscal 2016 to 2026 (data.delaware.gov, SoQL)",
+      "path": "data/raw/payroll/de/positions.csv",
+      "retrieved": "2026-12-16",
+      "sha256": "3acaa3f156b30b20846caaa87245040441b117f7dbf4919f88941de602fe455e",
+      "bytes": 542484
+    },
+    {
+      "url": "https://data.delaware.gov/resource/2fby-ie7g.json?%24query=SELECT%20apu%2C%20budgettype%2C%20sum%28amount%29%20AS%20amount%20WHERE%20starts_with%28deptid%2C%20%2790%27%29%20AND%20fiscalyear%20%3D%202025%20GROUP%20BY%20apu%2C%20budgettype%20ORDER%20BY%20apu%2C%20budgettype",
+      "label": "Annual Appropriated Expense and Positions Budgets: Higher Education's appropriations and positions by unit, fiscal 2025, summed on the State's server (SoQL)",
+      "path": "data/raw/payroll/de/higher-education-2025.json",
+      "retrieved": "2026-12-16",
+      "sha256": "8c46923d57154cf5699dce5a0d96589a2fa2d1f4cb43345fdf7953233d2016c5",
+      "bytes": 370
+    },
+    {
+      "url": "https://data.delaware.gov/resource/2fby-ie7g.json?%24query=SELECT%20fiscalyear%2C%20count%28*%29%20AS%20lines%2C%20sum%28amount%29%20AS%20fte%20WHERE%20budgettype%20%3D%20%27POS%27%20GROUP%20BY%20fiscalyear%20ORDER%20BY%20fiscalyear",
+      "label": "Annual Appropriated Expense and Positions Budgets: position rows and full-time equivalents by fiscal year, summed on the State's server (SoQL)",
+      "path": "data/raw/payroll/de/totals.json",
+      "retrieved": "2026-12-16",
+      "sha256": "a374781f54897b32718083ce5103c3450a20289991f48cf60662c280b9b8f71a",
+      "bytes": 587
+    },
+    {
+      "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=402297",
+      "label": "Laws of Delaware, Volume 83, Chapter 54: the Fiscal Year 2022 Operating Budget Act",
+      "path": "data/raw/payroll/de/act-fy2022.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "4a74c358a30047d6a1326b40f8c4fef7a3a1017d283f26e924be3b2765b3f4fe",
+      "bytes": 3483952
+    },
+    {
+      "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=572947",
+      "label": "Laws of Delaware, Volume 83, Chapter 325: the Fiscal Year 2023 Operating Budget Act",
+      "path": "data/raw/payroll/de/act-fy2023.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "a7e44f50cf3f47a0ebdb71bb4d7b5a206aa9867a4e420f5f599f466ffc79157e",
+      "bytes": 3638684
+    },
+    {
+      "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=628734",
+      "label": "Laws of Delaware, Volume 84, Chapter 81: the Fiscal Year 2024 Operating Budget Act",
+      "path": "data/raw/payroll/de/act-fy2024.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "0f3262606cd9b41111f0510842b9d90d9772f0368d691ad25ec3b37f18e6e61f",
+      "bytes": 6681973
+    },
+    {
+      "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=644834",
+      "label": "Laws of Delaware, Volume 84, Chapter 295: the Fiscal Year 2025 Operating Budget Act",
+      "path": "data/raw/payroll/de/act-fy2025.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "f7b8a45b165a7ffa1b15a3b764e8ecce383b46562b6259df791a9c2cfcd27392",
+      "bytes": 4065985
+    },
+    {
+      "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=650662",
+      "label": "Laws of Delaware, Volume 85, Chapter 62: the Fiscal Year 2026 Operating Budget Act",
+      "path": "data/raw/payroll/de/act-fy2026.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "0ca5adece8aa49de173fde1705229f1de525b1f7b73868eaf4ef469827ed2153",
+      "bytes": 2925336
+    }
+  ]
+}

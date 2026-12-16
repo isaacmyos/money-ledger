@@ -1,0 +1,4593 @@
+{
+  "schemaVersion": 1,
+  "placeId": "10",
+  "name": "Delaware",
+  "kind": "state",
+  "publisher": "Delaware Office of Management and Budget",
+  "yearBasis": { "kind": "fiscal", "startMonth": 7 },
+  "bins": {
+    "salary": [
+      0, 10000, 20000, 30000, 40000, 50000, 60000, 70000, 80000, 90000, 100000, 110000, 120000,
+      130000, 140000, 150000, 160000, 170000, 180000, 190000, 200000, 210000, 220000, 230000,
+      240000, 250000
+    ],
+    "tenure": [0, 1, 5, 10, 15, 20, 25, 30]
+  },
+  "definitions": {
+    "headcount": "Budgeted full-time-equivalent positions are the positions each year's operating budget act authorizes, in full-time equivalents, filled or vacant: positions, not people. The count is the Office of Management and Budget's, as enacted, for every fund, without the school districts' and charter schools' positions. The site rounds each department's and appropriation unit's figure to whole positions so that a year's total equals the State's own total, rounded. The budget gives no day on which positions are counted.",
+    "salary": "The file gives no pay rate or salary, so salaries aren't shown. Census's survey, below, gives the State government's March payroll.",
+    "wages": "The file gives no wages: it counts budgeted positions only. Census's survey, below, gives the State government's one-month March payroll.",
+    "tenure": "The file gives no hire date, so years of service aren't shown."
+  },
+  "coverage": {
+    "includes": [
+      "The State of Delaware's authorized full-time-equivalent positions by department and appropriation unit, from the Office of Management and Budget's \"Annual Appropriated Expense and Positions Budgets\" (in its words, \"appropriated budgets for expense and positions effective July 1 through June 30 annually\", as \"enacted in the final operating budget acts\"): the Legislative and Judicial branches, the elected offices, the executive departments and Delaware Technical Community College.",
+      "Budgeted full-time-equivalent positions in each fiscal year from 2016 to 2026, filled or vacant, as each year's operating budget act authorizes them: positions, not people.",
+      "Positions paid from every fund the budget lists: the General Fund, Appropriated Special Funds, Non-appropriated Special Funds (federal and other funds) and the Transportation Trust Fund."
+    ],
+    "excludes": [
+      "The positions of the school districts and charter schools, which the budget funds through the Department of Education (\"District and Charter Operations\": 16,492 positions in fiscal 2025). Their staff work for the districts and charter schools, not the State government, and Census counts no school staff in Delaware's state government.",
+      "The University of Delaware and Delaware State University: the budget appropriates money to them but lists no positions.",
+      "People: the file counts authorized positions, not employees, and doesn't say how many are filled or by whom. It has no names, job titles, pay, pay rates, hire dates, full- or part-time field or appointment type.",
+      "Governments apart from the State: the counties, cities and towns, and the school districts."
+    ]
+  },
+  "gaps": [
+    {
+      "topic": "benefits",
+      "text": "The file has no pay at all, so neither wages nor benefits can be shown; Census's survey below gives the State government's March payroll."
+    },
+    {
+      "topic": "hours",
+      "text": "The file gives each unit's positions in full-time equivalents, not hours worked, and has no full- or part-time field."
+    },
+    {
+      "topic": "contractors",
+      "text": "Casual and seasonal workers and contractors who hold no authorized position aren't counted."
+    },
+    {
+      "topic": "other",
+      "text": "The file counts authorized positions by department, appropriation unit, program unit and fund and nothing else: no people, job titles, pay rate, salary, wages, overtime, hire date, appointment type or vacancies, so employees, job titles, salaries, pay, years of service, temporary appointments and how many positions are filled can't be shown."
+    }
+  ],
+  "suppression": {
+    "minimum": 3,
+    "note": "Appropriation units and agencies with fewer than 3 budgeted full-time-equivalent positions are never listed by name: they are counted together as \"Other\". No employee's name or ID is stored or shown; every figure is a total, an average or a count."
+  },
+  "fields": {
+    "payRates": false,
+    "jobs": false,
+    "hireDates": false,
+    "schedule": { "kind": "none" },
+    "temporary": false,
+    "wages": false,
+    "payTypes": false,
+    "headcount": { "kind": "budget" }
+  },
+  "labels": {
+    "job": { "one": "job title", "many": "job titles" },
+    "division": { "one": "appropriation unit", "many": "appropriation units" },
+    "headcount": {
+      "one": "budgeted full-time-equivalent position",
+      "many": "budgeted full-time-equivalent positions"
+    }
+  },
+  "aspepBand": {
+    "min": 0.5,
+    "max": 0.66,
+    "justification": "Census counts people in one March pay period, each part-time employee as one, while the file counts authorized full-time-equivalent positions, filled or vacant. Most of the difference is higher education: in March 2025 Census counted 14,106 people in the State's higher education, 8,136 of them part-time, while the budget lists positions only for Delaware Technical Community College (1,153); the University of Delaware and Delaware State University get appropriations but no positions. Outside higher education the positions are 0.89 to 1.01 times Census's employees in every year from 2016 to 2025: the budget's positions there grew by about 1,000 over those years while Census's employees there changed little. The ratio fell from 0.58 to 0.54 in 2017, when Census's higher-education count rose by 2,465, most of them part-time."
+  },
+  "years": [
+    {
+      "year": 2016,
+      "label": "fiscal 2016 (July 2015 to June 2016)",
+      "periodStart": "2015-07-01",
+      "periodEnd": "2016-06-30",
+      "headcountDate": "2016-06-30",
+      "headcount": 17768,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 17768 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "health-and-social-services",
+          "name": "Health and Social Services",
+          "n": 4192,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "correction",
+          "name": "Correction",
+          "n": 2556,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "transportation",
+          "name": "Transportation",
+          "n": 1779,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "judicial",
+          "name": "Judicial",
+          "n": 1250,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "safety-and-homeland-security",
+          "name": "Safety and Homeland Security",
+          "n": 1229,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "services-for-children-youth-and-their-families",
+          "name": "Services for Children, Youth and Their Families",
+          "n": 1202,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "n": 1144,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "natural-resources-and-environmental-control",
+          "name": "Natural Resources and Environmental Control",
+          "n": 772,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "n": 608,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 571,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "executive",
+          "name": "Executive",
+          "n": 533,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "labor",
+          "name": "Labor",
+          "n": 475,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 294,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "technology-and-information",
+          "name": "Technology and Information",
+          "n": 289,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "n": 265,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "other-elective-offices",
+          "name": "Other Elective Offices",
+          "n": 145,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "agriculture",
+          "name": "Agriculture",
+          "n": 140,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "delaware-national-guard",
+          "name": "Delaware National Guard",
+          "n": 117,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legislative",
+          "name": "Legislative",
+          "n": 87,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "fire-prevention-commission",
+          "name": "Fire Prevention Commission",
+          "n": 75,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "elections",
+          "name": "Elections",
+          "n": 42,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "advisory-council-for-exceptional-citizens",
+          "name": "Advisory Council for Exceptional Citizens",
+          "n": 3,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-de-positions",
+          "query": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov dataset 2fby-ie7g), SoQL: SELECT fiscalyear, deptid, department, apu, ipu, appropriation, fund, amount WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000; the amount column summed over fiscalyear = 2016 without the District and Charter Operations unit (deptid 9502..) (17,767.6 full-time equivalents in 423 lines), each department and appropriation unit rounded to whole positions"
+        },
+        "wages": {
+          "sourceId": "payroll-de-metadata",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "label": "fiscal 2017 (July 2016 to June 2017)",
+      "periodStart": "2016-07-01",
+      "periodEnd": "2017-06-30",
+      "headcountDate": "2017-06-30",
+      "headcount": 17742,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 17742 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "health-and-social-services",
+          "name": "Health and Social Services",
+          "n": 4150,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "correction",
+          "name": "Correction",
+          "n": 2555,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "transportation",
+          "name": "Transportation",
+          "n": 1778,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "judicial",
+          "name": "Judicial",
+          "n": 1258,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "safety-and-homeland-security",
+          "name": "Safety and Homeland Security",
+          "n": 1233,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "services-for-children-youth-and-their-families",
+          "name": "Services for Children, Youth and Their Families",
+          "n": 1202,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "n": 1144,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "natural-resources-and-environmental-control",
+          "name": "Natural Resources and Environmental Control",
+          "n": 769,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "n": 607,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 575,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "executive",
+          "name": "Executive",
+          "n": 533,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "labor",
+          "name": "Labor",
+          "n": 475,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "technology-and-information",
+          "name": "Technology and Information",
+          "n": 297,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 293,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "n": 262,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "other-elective-offices",
+          "name": "Other Elective Offices",
+          "n": 147,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "agriculture",
+          "name": "Agriculture",
+          "n": 140,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "delaware-national-guard",
+          "name": "Delaware National Guard",
+          "n": 117,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legislative",
+          "name": "Legislative",
+          "n": 87,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "fire-prevention-commission",
+          "name": "Fire Prevention Commission",
+          "n": 75,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "elections",
+          "name": "Elections",
+          "n": 42,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "advisory-council-for-exceptional-citizens",
+          "name": "Advisory Council for Exceptional Citizens",
+          "n": 3,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-de-positions",
+          "query": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov dataset 2fby-ie7g), SoQL: SELECT fiscalyear, deptid, department, apu, ipu, appropriation, fund, amount WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000; the amount column summed over fiscalyear = 2017 without the District and Charter Operations unit (deptid 9502..) (17,741.9 full-time equivalents in 413 lines), each department and appropriation unit rounded to whole positions"
+        },
+        "wages": {
+          "sourceId": "payroll-de-metadata",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    },
+    {
+      "year": 2018,
+      "label": "fiscal 2018 (July 2017 to June 2018)",
+      "periodStart": "2017-07-01",
+      "periodEnd": "2018-06-30",
+      "headcountDate": "2018-06-30",
+      "headcount": 17627,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 17627 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "health-and-social-services",
+          "name": "Health and Social Services",
+          "n": 3990,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "correction",
+          "name": "Correction",
+          "n": 2634,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "transportation",
+          "name": "Transportation",
+          "n": 1768,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "judicial",
+          "name": "Judicial",
+          "n": 1258,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "safety-and-homeland-security",
+          "name": "Safety and Homeland Security",
+          "n": 1236,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "services-for-children-youth-and-their-families",
+          "name": "Services for Children, Youth and Their Families",
+          "n": 1219,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "n": 1144,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "natural-resources-and-environmental-control",
+          "name": "Natural Resources and Environmental Control",
+          "n": 744,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "n": 603,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 581,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "executive",
+          "name": "Executive",
+          "n": 530,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "labor",
+          "name": "Labor",
+          "n": 466,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "technology-and-information",
+          "name": "Technology and Information",
+          "n": 297,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 281,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "n": 265,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "other-elective-offices",
+          "name": "Other Elective Offices",
+          "n": 148,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "agriculture",
+          "name": "Agriculture",
+          "n": 140,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "delaware-national-guard",
+          "name": "Delaware National Guard",
+          "n": 115,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legislative",
+          "name": "Legislative",
+          "n": 89,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "fire-prevention-commission",
+          "name": "Fire Prevention Commission",
+          "n": 74,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "elections",
+          "name": "Elections",
+          "n": 42,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "advisory-council-for-exceptional-citizens",
+          "name": "Advisory Council for Exceptional Citizens",
+          "n": 3,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-de-positions",
+          "query": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov dataset 2fby-ie7g), SoQL: SELECT fiscalyear, deptid, department, apu, ipu, appropriation, fund, amount WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000; the amount column summed over fiscalyear = 2018 without the District and Charter Operations unit (deptid 9502..) (17,626.9 full-time equivalents in 410 lines), each department and appropriation unit rounded to whole positions"
+        },
+        "wages": {
+          "sourceId": "payroll-de-metadata",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    },
+    {
+      "year": 2019,
+      "label": "fiscal 2019 (July 2018 to June 2019)",
+      "periodStart": "2018-07-01",
+      "periodEnd": "2019-06-30",
+      "headcountDate": "2019-06-30",
+      "headcount": 17754,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 17754 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "health-and-social-services",
+          "name": "Health and Social Services",
+          "n": 3987,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "correction",
+          "name": "Correction",
+          "n": 2662,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "transportation",
+          "name": "Transportation",
+          "n": 1772,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "services-for-children-youth-and-their-families",
+          "name": "Services for Children, Youth and Their Families",
+          "n": 1278,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "judicial",
+          "name": "Judicial",
+          "n": 1267,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "safety-and-homeland-security",
+          "name": "Safety and Homeland Security",
+          "n": 1249,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "n": 1148,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "natural-resources-and-environmental-control",
+          "name": "Natural Resources and Environmental Control",
+          "n": 746,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "n": 631,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 586,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "labor",
+          "name": "Labor",
+          "n": 466,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "executive",
+          "name": "Executive",
+          "n": 391,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "technology-and-information",
+          "name": "Technology and Information",
+          "n": 302,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 290,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "n": 264,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "other-elective-offices",
+          "name": "Other Elective Offices",
+          "n": 148,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "agriculture",
+          "name": "Agriculture",
+          "n": 141,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "delaware-national-guard",
+          "name": "Delaware National Guard",
+          "n": 116,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 103,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legislative",
+          "name": "Legislative",
+          "n": 88,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "fire-prevention-commission",
+          "name": "Fire Prevention Commission",
+          "n": 74,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "elections",
+          "name": "Elections",
+          "n": 42,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "advisory-council-for-exceptional-citizens",
+          "name": "Advisory Council for Exceptional Citizens",
+          "n": 3,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-de-positions",
+          "query": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov dataset 2fby-ie7g), SoQL: SELECT fiscalyear, deptid, department, apu, ipu, appropriation, fund, amount WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000; the amount column summed over fiscalyear = 2019 without the District and Charter Operations unit (deptid 9502..) (17,753.6 full-time equivalents in 446 lines), each department and appropriation unit rounded to whole positions"
+        },
+        "wages": {
+          "sourceId": "payroll-de-metadata",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    },
+    {
+      "year": 2020,
+      "label": "fiscal 2020 (July 2019 to June 2020)",
+      "periodStart": "2019-07-01",
+      "periodEnd": "2020-06-30",
+      "headcountDate": "2020-06-30",
+      "headcount": 17922,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 17922 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "health-and-social-services",
+          "name": "Health and Social Services",
+          "n": 3928,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "correction",
+          "name": "Correction",
+          "n": 2645,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "transportation",
+          "name": "Transportation",
+          "n": 1784,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "services-for-children-youth-and-their-families",
+          "name": "Services for Children, Youth and Their Families",
+          "n": 1308,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "judicial",
+          "name": "Judicial",
+          "n": 1277,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "safety-and-homeland-security",
+          "name": "Safety and Homeland Security",
+          "n": 1257,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "n": 1153,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "natural-resources-and-environmental-control",
+          "name": "Natural Resources and Environmental Control",
+          "n": 735,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "n": 626,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 607,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "labor",
+          "name": "Labor",
+          "n": 472,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "executive",
+          "name": "Executive",
+          "n": 398,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "technology-and-information",
+          "name": "Technology and Information",
+          "n": 304,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 288,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "n": 264,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 252,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "other-elective-offices",
+          "name": "Other Elective Offices",
+          "n": 160,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "agriculture",
+          "name": "Agriculture",
+          "n": 139,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "delaware-national-guard",
+          "name": "Delaware National Guard",
+          "n": 117,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legislative",
+          "name": "Legislative",
+          "n": 89,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "fire-prevention-commission",
+          "name": "Fire Prevention Commission",
+          "n": 74,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "elections",
+          "name": "Elections",
+          "n": 42,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "advisory-council-for-exceptional-citizens",
+          "name": "Advisory Council for Exceptional Citizens",
+          "n": 3,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-de-positions",
+          "query": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov dataset 2fby-ie7g), SoQL: SELECT fiscalyear, deptid, department, apu, ipu, appropriation, fund, amount WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000; the amount column summed over fiscalyear = 2020 without the District and Charter Operations unit (deptid 9502..) (17,921.9 full-time equivalents in 430 lines), each department and appropriation unit rounded to whole positions"
+        },
+        "wages": {
+          "sourceId": "payroll-de-metadata",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    },
+    {
+      "year": 2021,
+      "label": "fiscal 2021 (July 2020 to June 2021)",
+      "periodStart": "2020-07-01",
+      "periodEnd": "2021-06-30",
+      "headcountDate": "2021-06-30",
+      "headcount": 18001,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 18001 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "health-and-social-services",
+          "name": "Health and Social Services",
+          "n": 3925,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "correction",
+          "name": "Correction",
+          "n": 2645,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "transportation",
+          "name": "Transportation",
+          "n": 1820,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "services-for-children-youth-and-their-families",
+          "name": "Services for Children, Youth and Their Families",
+          "n": 1288,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "judicial",
+          "name": "Judicial",
+          "n": 1285,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "safety-and-homeland-security",
+          "name": "Safety and Homeland Security",
+          "n": 1259,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "n": 1153,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "natural-resources-and-environmental-control",
+          "name": "Natural Resources and Environmental Control",
+          "n": 735,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "n": 626,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 613,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "labor",
+          "name": "Labor",
+          "n": 472,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "executive",
+          "name": "Executive",
+          "n": 396,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "technology-and-information",
+          "name": "Technology and Information",
+          "n": 310,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 304,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "n": 288,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 252,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "other-elective-offices",
+          "name": "Other Elective Offices",
+          "n": 162,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "agriculture",
+          "name": "Agriculture",
+          "n": 141,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "delaware-national-guard",
+          "name": "Delaware National Guard",
+          "n": 120,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legislative",
+          "name": "Legislative",
+          "n": 88,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "fire-prevention-commission",
+          "name": "Fire Prevention Commission",
+          "n": 74,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "elections",
+          "name": "Elections",
+          "n": 42,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "advisory-council-for-exceptional-citizens",
+          "name": "Advisory Council for Exceptional Citizens",
+          "n": 3,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-de-positions",
+          "query": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov dataset 2fby-ie7g), SoQL: SELECT fiscalyear, deptid, department, apu, ipu, appropriation, fund, amount WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000; the amount column summed over fiscalyear = 2021 without the District and Charter Operations unit (deptid 9502..) (18,000.9 full-time equivalents in 429 lines), each department and appropriation unit rounded to whole positions"
+        },
+        "wages": {
+          "sourceId": "payroll-de-metadata",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    },
+    {
+      "year": 2022,
+      "label": "fiscal 2022 (July 2021 to June 2022)",
+      "periodStart": "2021-07-01",
+      "periodEnd": "2022-06-30",
+      "headcountDate": "2022-06-30",
+      "headcount": 18114,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 18114 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "health-and-social-services",
+          "name": "Health and Social Services",
+          "n": 3922,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "correction",
+          "name": "Correction",
+          "n": 2645,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "transportation",
+          "name": "Transportation",
+          "n": 1852,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "services-for-children-youth-and-their-families",
+          "name": "Services for Children, Youth and Their Families",
+          "n": 1304,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "judicial",
+          "name": "Judicial",
+          "n": 1295,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "safety-and-homeland-security",
+          "name": "Safety and Homeland Security",
+          "n": 1270,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "n": 1153,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "natural-resources-and-environmental-control",
+          "name": "Natural Resources and Environmental Control",
+          "n": 739,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "n": 634,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 629,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "labor",
+          "name": "Labor",
+          "n": 473,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "executive",
+          "name": "Executive",
+          "n": 400,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "technology-and-information",
+          "name": "Technology and Information",
+          "n": 314,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 303,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "n": 291,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 253,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "other-elective-offices",
+          "name": "Other Elective Offices",
+          "n": 162,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "agriculture",
+          "name": "Agriculture",
+          "n": 141,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "delaware-national-guard",
+          "name": "Delaware National Guard",
+          "n": 121,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legislative",
+          "name": "Legislative",
+          "n": 91,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "fire-prevention-commission",
+          "name": "Fire Prevention Commission",
+          "n": 77,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "elections",
+          "name": "Elections",
+          "n": 42,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "advisory-council-for-exceptional-citizens",
+          "name": "Advisory Council for Exceptional Citizens",
+          "n": 3,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-de-positions",
+          "query": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov dataset 2fby-ie7g), SoQL: SELECT fiscalyear, deptid, department, apu, ipu, appropriation, fund, amount WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000; the amount column summed over fiscalyear = 2022 without the District and Charter Operations unit (deptid 9502..) (18,113.9 full-time equivalents in 439 lines), each department and appropriation unit rounded to whole positions"
+        },
+        "wages": {
+          "sourceId": "payroll-de-metadata",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    },
+    {
+      "year": 2023,
+      "label": "fiscal 2023 (July 2022 to June 2023)",
+      "periodStart": "2022-07-01",
+      "periodEnd": "2023-06-30",
+      "headcountDate": "2023-06-30",
+      "headcount": 18374,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 18374 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "health-and-social-services",
+          "name": "Health and Social Services",
+          "n": 4013,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "correction",
+          "name": "Correction",
+          "n": 2647,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "transportation",
+          "name": "Transportation",
+          "n": 1860,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "judicial",
+          "name": "Judicial",
+          "n": 1328,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "services-for-children-youth-and-their-families",
+          "name": "Services for Children, Youth and Their Families",
+          "n": 1308,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "safety-and-homeland-security",
+          "name": "Safety and Homeland Security",
+          "n": 1288,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "n": 1153,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "natural-resources-and-environmental-control",
+          "name": "Natural Resources and Environmental Control",
+          "n": 746,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 655,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "n": 635,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "labor",
+          "name": "Labor",
+          "n": 476,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "executive",
+          "name": "Executive",
+          "n": 413,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "technology-and-information",
+          "name": "Technology and Information",
+          "n": 341,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 305,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "n": 294,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 259,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "other-elective-offices",
+          "name": "Other Elective Offices",
+          "n": 165,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "agriculture",
+          "name": "Agriculture",
+          "n": 144,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "delaware-national-guard",
+          "name": "Delaware National Guard",
+          "n": 121,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legislative",
+          "name": "Legislative",
+          "n": 97,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "fire-prevention-commission",
+          "name": "Fire Prevention Commission",
+          "n": 80,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "elections",
+          "name": "Elections",
+          "n": 43,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "advisory-council-for-exceptional-citizens",
+          "name": "Advisory Council for Exceptional Citizens",
+          "n": 3,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-de-positions",
+          "query": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov dataset 2fby-ie7g), SoQL: SELECT fiscalyear, deptid, department, apu, ipu, appropriation, fund, amount WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000; the amount column summed over fiscalyear = 2023 without the District and Charter Operations unit (deptid 9502..) (18,373.87 full-time equivalents in 447 lines), each department and appropriation unit rounded to whole positions"
+        },
+        "wages": {
+          "sourceId": "payroll-de-metadata",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    },
+    {
+      "year": 2024,
+      "label": "fiscal 2024 (July 2023 to June 2024)",
+      "periodStart": "2023-07-01",
+      "periodEnd": "2024-06-30",
+      "headcountDate": "2024-06-30",
+      "headcount": 18639,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 18639 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "health-and-social-services",
+          "name": "Health and Social Services",
+          "n": 4031,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "correction",
+          "name": "Correction",
+          "n": 2652,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "transportation",
+          "name": "Transportation",
+          "n": 1868,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "safety-and-homeland-security",
+          "name": "Safety and Homeland Security",
+          "n": 1360,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "judicial",
+          "name": "Judicial",
+          "n": 1344,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "services-for-children-youth-and-their-families",
+          "name": "Services for Children, Youth and Their Families",
+          "n": 1310,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "n": 1153,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "natural-resources-and-environmental-control",
+          "name": "Natural Resources and Environmental Control",
+          "n": 772,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 688,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "n": 648,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "labor",
+          "name": "Labor",
+          "n": 488,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "executive",
+          "name": "Executive",
+          "n": 419,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "technology-and-information",
+          "name": "Technology and Information",
+          "n": 354,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 312,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "n": 301,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 261,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "other-elective-offices",
+          "name": "Other Elective Offices",
+          "n": 169,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "agriculture",
+          "name": "Agriculture",
+          "n": 148,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "delaware-national-guard",
+          "name": "Delaware National Guard",
+          "n": 124,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legislative",
+          "name": "Legislative",
+          "n": 104,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "fire-prevention-commission",
+          "name": "Fire Prevention Commission",
+          "n": 84,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "elections",
+          "name": "Elections",
+          "n": 46,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "advisory-council-for-exceptional-citizens",
+          "name": "Advisory Council for Exceptional Citizens",
+          "n": 3,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-de-positions",
+          "query": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov dataset 2fby-ie7g), SoQL: SELECT fiscalyear, deptid, department, apu, ipu, appropriation, fund, amount WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000; the amount column summed over fiscalyear = 2024 without the District and Charter Operations unit (deptid 9502..) (18,638.87 full-time equivalents in 461 lines), each department and appropriation unit rounded to whole positions"
+        },
+        "wages": {
+          "sourceId": "payroll-de-metadata",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "label": "fiscal 2025 (July 2024 to June 2025)",
+      "periodStart": "2024-07-01",
+      "periodEnd": "2025-06-30",
+      "headcountDate": "2025-06-30",
+      "headcount": 18790,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 18790 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "health-and-social-services",
+          "name": "Health and Social Services",
+          "n": 4018,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "correction",
+          "name": "Correction",
+          "n": 2653,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "transportation",
+          "name": "Transportation",
+          "n": 1882,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "safety-and-homeland-security",
+          "name": "Safety and Homeland Security",
+          "n": 1390,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "judicial",
+          "name": "Judicial",
+          "n": 1369,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "services-for-children-youth-and-their-families",
+          "name": "Services for Children, Youth and Their Families",
+          "n": 1310,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "n": 1153,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "natural-resources-and-environmental-control",
+          "name": "Natural Resources and Environmental Control",
+          "n": 785,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 706,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "n": 657,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "labor",
+          "name": "Labor",
+          "n": 494,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "executive",
+          "name": "Executive",
+          "n": 440,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "technology-and-information",
+          "name": "Technology and Information",
+          "n": 354,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 312,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "n": 307,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 262,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "other-elective-offices",
+          "name": "Other Elective Offices",
+          "n": 175,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "agriculture",
+          "name": "Agriculture",
+          "n": 151,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "delaware-national-guard",
+          "name": "Delaware National Guard",
+          "n": 129,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legislative",
+          "name": "Legislative",
+          "n": 109,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "fire-prevention-commission",
+          "name": "Fire Prevention Commission",
+          "n": 86,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "elections",
+          "name": "Elections",
+          "n": 45,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "advisory-council-for-exceptional-citizens",
+          "name": "Advisory Council for Exceptional Citizens",
+          "n": 3,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-de-positions",
+          "query": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov dataset 2fby-ie7g), SoQL: SELECT fiscalyear, deptid, department, apu, ipu, appropriation, fund, amount WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000; the amount column summed over fiscalyear = 2025 without the District and Charter Operations unit (deptid 9502..) (18,789.9 full-time equivalents in 470 lines), each department and appropriation unit rounded to whole positions"
+        },
+        "wages": {
+          "sourceId": "payroll-de-metadata",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    },
+    {
+      "year": 2026,
+      "label": "fiscal 2026 (July 2025 to June 2026)",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "headcountDate": "2026-06-30",
+      "headcount": 18789,
+      "fte": null,
+      "peoplePaid": 0,
+      "wages": { "total": 0, "regular": 0, "overtime": 0, "other": 0 },
+      "fullTimeSalary": null,
+      "medianWagesPaid": 0,
+      "paid100k": 0,
+      "paid150k": 0,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 18789 },
+      "temporary": 0,
+      "agencies": [
+        {
+          "id": "health-and-social-services",
+          "name": "Health and Social Services",
+          "n": 3840,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "correction",
+          "name": "Correction",
+          "n": 2641,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "transportation",
+          "name": "Transportation",
+          "n": 1882,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "safety-and-homeland-security",
+          "name": "Safety and Homeland Security",
+          "n": 1421,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "judicial",
+          "name": "Judicial",
+          "n": 1394,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "services-for-children-youth-and-their-families",
+          "name": "Services for Children, Youth and Their Families",
+          "n": 1310,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "higher-education",
+          "name": "Higher Education",
+          "n": 1153,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "natural-resources-and-environmental-control",
+          "name": "Natural Resources and Environmental Control",
+          "n": 783,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "n": 713,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "n": 656,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "labor",
+          "name": "Labor",
+          "n": 515,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "executive",
+          "name": "Executive",
+          "n": 514,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "technology-and-information",
+          "name": "Technology and Information",
+          "n": 357,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "n": 328,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "n": 310,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "human-resources",
+          "name": "Human Resources",
+          "n": 266,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "other-elective-offices",
+          "name": "Other Elective Offices",
+          "n": 177,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "agriculture",
+          "name": "Agriculture",
+          "n": 151,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "delaware-national-guard",
+          "name": "Delaware National Guard",
+          "n": 130,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "legislative",
+          "name": "Legislative",
+          "n": 111,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "fire-prevention-commission",
+          "name": "Fire Prevention Commission",
+          "n": 89,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "elections",
+          "name": "Elections",
+          "n": 45,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        },
+        {
+          "id": "advisory-council-for-exceptional-citizens",
+          "name": "Advisory Council for Exceptional Citizens",
+          "n": 3,
+          "wages": 0,
+          "overtime": 0,
+          "medianSalary": null
+        }
+      ],
+      "otherAgencies": null,
+      "receipts": {
+        "headcount": {
+          "sourceId": "payroll-de-positions",
+          "query": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov dataset 2fby-ie7g), SoQL: SELECT fiscalyear, deptid, department, apu, ipu, appropriation, fund, amount WHERE budgettype = 'POS' ORDER BY fiscalyear, deptid, fund LIMIT 50000; the amount column summed over fiscalyear = 2026 without the District and Charter Operations unit (deptid 9502..) (18,788.8 full-time equivalents in 479 lines), each department and appropriation unit rounded to whole positions"
+        },
+        "wages": {
+          "sourceId": "payroll-de-metadata",
+          "query": "The file has no pay column: no wages are read"
+        }
+      }
+    }
+  ],
+  "latest": {
+    "year": 2026,
+    "place": {
+      "id": "all",
+      "name": "Delaware",
+      "n": 18789,
+      "wages": 0,
+      "overtime": 0,
+      "salary": null,
+      "salaryHist": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+      "averageTenure": null,
+      "schedule": { "fullTime": 0, "partTime": 0, "other": 18789 },
+      "temporary": 0
+    },
+    "agencies": [
+      {
+        "id": "health-and-social-services",
+        "name": "Health and Social Services",
+        "n": 3840,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 3840 },
+        "temporary": 0,
+        "code": "35",
+        "divisions": [
+          {
+            "id": "public-health",
+            "name": "Public Health",
+            "n": 691,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 691 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "office-of-the-secretary",
+            "name": "Office of the Secretary",
+            "n": 594,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 594 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "substance-abuse-and-mental-health",
+            "name": "Substance Abuse and Mental Health",
+            "n": 564,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 564 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "aging-and-adults-with-disabilities",
+            "name": "Aging and Adults with Disabilities",
+            "n": 562,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 562 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "social-services",
+            "name": "Social Services",
+            "n": 508,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 508 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "developmental-disabilities-services",
+            "name": "Developmental Disabilities Services",
+            "n": 397,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 397 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "medicaid-and-medical-assistance",
+            "name": "Medicaid and Medical Assistance",
+            "n": 203,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 203 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "child-support-services",
+            "name": "Child Support Services",
+            "n": 183,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 183 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "health-care-quality",
+            "name": "Health Care Quality",
+            "n": 73,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 73 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "visually-impaired",
+            "name": "Visually Impaired",
+            "n": 65,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 65 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "correction",
+        "name": "Correction",
+        "n": 2641,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 2641 },
+        "temporary": 0,
+        "code": "38",
+        "divisions": [
+          {
+            "id": "prisons",
+            "name": "Prisons",
+            "n": 1904,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 1904 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "community-corrections",
+            "name": "Community Corrections",
+            "n": 609,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 609 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "administration",
+            "name": "Administration",
+            "n": 115,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 115 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "healthcare-and-samh-services",
+            "name": "Healthcare and SAMH Services",
+            "n": 13,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 13 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "transportation",
+        "name": "Transportation",
+        "n": 1882,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 1882 },
+        "temporary": 0,
+        "code": "55",
+        "divisions": [
+          {
+            "id": "maintenance-and-operations",
+            "name": "Maintenance and Operations",
+            "n": 717,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 717 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "motor-vehicles",
+            "name": "Motor Vehicles",
+            "n": 517,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 517 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "transportation-solutions",
+            "name": "Transportation Solutions",
+            "n": 461,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 461 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "office-of-the-secretary",
+            "name": "Office of the Secretary",
+            "n": 100,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 100 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "planning",
+            "name": "Planning",
+            "n": 60,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 60 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "technology-and-innovation",
+            "name": "Technology and Innovation",
+            "n": 18,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 18 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": { "groups": 1, "n": 9, "wages": 0, "under": 10 },
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "safety-and-homeland-security",
+        "name": "Safety and Homeland Security",
+        "n": 1421,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 1421 },
+        "temporary": 0,
+        "code": "45",
+        "divisions": [
+          {
+            "id": "state-police",
+            "name": "State Police",
+            "n": 1088,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 1088 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "office-of-the-secretary",
+            "name": "Office of the Secretary",
+            "n": 177,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 177 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "capitol-police",
+            "name": "Capitol Police",
+            "n": 115,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 115 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "alcohol-and-tobacco-enforcement",
+            "name": "Alcohol and Tobacco Enforcement",
+            "n": 32,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 32 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": { "groups": 1, "n": 9, "wages": 0, "under": 10 },
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "judicial",
+        "name": "Judicial",
+        "n": 1394,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 1394 },
+        "temporary": 0,
+        "code": "02",
+        "divisions": [
+          {
+            "id": "family-court",
+            "name": "Family Court",
+            "n": 352,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 352 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "superior-court",
+            "name": "Superior Court",
+            "n": 328,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 328 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "justice-of-the-peace-court",
+            "name": "Justice of the Peace Court",
+            "n": 290,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 290 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "court-of-common-pleas",
+            "name": "Court of Common Pleas",
+            "n": 149,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 149 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "court-of-chancery",
+            "name": "Court of Chancery",
+            "n": 95,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 95 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "aoc-court-services",
+            "name": "AOC - Court Services",
+            "n": 87,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 87 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "aoc-non-judicial-services",
+            "name": "AOC - Non-Judicial Services",
+            "n": 50,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 50 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "supreme-court",
+            "name": "Supreme Court",
+            "n": 43,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 43 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "services-for-children-youth-and-their-families",
+        "name": "Services for Children, Youth and Their Families",
+        "n": 1310,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 1310 },
+        "temporary": 0,
+        "code": "37",
+        "divisions": [
+          {
+            "id": "family-services",
+            "name": "Family Services",
+            "n": 425,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 425 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "youth-rehabilitative-services",
+            "name": "Youth Rehabilitative Services",
+            "n": 391,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 391 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "prevention-and-behavioral-health-services",
+            "name": "Prevention and Behavioral Health Services",
+            "n": 274,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 274 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "management-support-services",
+            "name": "Management Support Services",
+            "n": 220,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 220 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "higher-education",
+        "name": "Higher Education",
+        "n": 1153,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 1153 },
+        "temporary": 0,
+        "code": "90",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "natural-resources-and-environmental-control",
+        "name": "Natural Resources and Environmental Control",
+        "n": 783,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 783 },
+        "temporary": 0,
+        "code": "40",
+        "divisions": [
+          {
+            "id": "office-of-environmental-protection",
+            "name": "Office of Environmental Protection",
+            "n": 314,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 314 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "office-of-natural-resources",
+            "name": "Office of Natural Resources",
+            "n": 292,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 292 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "office-of-the-secretary",
+            "name": "Office of the Secretary",
+            "n": 177,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 177 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "legal",
+        "name": "Legal",
+        "n": 713,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 713 },
+        "temporary": 0,
+        "code": "15",
+        "divisions": [
+          {
+            "id": "department-of-justice",
+            "name": "Department of Justice",
+            "n": 520,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 520 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "office-of-defense-services",
+            "name": "Office of Defense Services",
+            "n": 193,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 193 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "state",
+        "name": "State",
+        "n": 656,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 656 },
+        "temporary": 0,
+        "code": "20",
+        "divisions": [
+          {
+            "id": "veterans-home",
+            "name": "Veterans Home",
+            "n": 225,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 225 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "corporations",
+            "name": "Corporations",
+            "n": 119,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 119 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "regulation-and-licensing",
+            "name": "Regulation and Licensing",
+            "n": 78,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 78 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "office-of-the-secretary",
+            "name": "Office of the Secretary",
+            "n": 54,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 54 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "historical-and-cultural-affairs",
+            "name": "Historical and Cultural Affairs",
+            "n": 47,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 47 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "state-banking-commission",
+            "name": "State Banking Commission",
+            "n": 36,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 36 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "delaware-public-archives",
+            "name": "Delaware Public Archives",
+            "n": 31,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 31 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "small-business",
+            "name": "Small Business",
+            "n": 27,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 27 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "libraries",
+            "name": "Libraries",
+            "n": 15,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 15 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": { "groups": 3, "n": 24, "wages": 0, "under": 10 },
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "labor",
+        "name": "Labor",
+        "n": 515,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 515 },
+        "temporary": 0,
+        "code": "60",
+        "divisions": [
+          {
+            "id": "vocational-rehabilitation",
+            "name": "Vocational Rehabilitation",
+            "n": 131,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 131 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "unemployment-insurance",
+            "name": "Unemployment Insurance",
+            "n": 123,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 123 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "employment-and-training",
+            "name": "Employment and Training",
+            "n": 96,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 96 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "industrial-affairs",
+            "name": "Industrial Affairs",
+            "n": 92,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 92 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "administration",
+            "name": "Administration",
+            "n": 73,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 73 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "executive",
+        "name": "Executive",
+        "n": 514,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 514 },
+        "temporary": 0,
+        "code": "10",
+        "divisions": [
+          {
+            "id": "office-of-management-and-budget",
+            "name": "Office of Management and Budget",
+            "n": 415,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 415 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "criminal-justice",
+            "name": "Criminal Justice",
+            "n": 66,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 66 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "office-of-the-governor",
+            "name": "Office of the Governor",
+            "n": 31,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 31 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": { "groups": 1, "n": 2, "wages": 0, "under": 10 },
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "technology-and-information",
+        "name": "Technology and Information",
+        "n": 357,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 357 },
+        "temporary": 0,
+        "code": "11",
+        "divisions": [
+          {
+            "id": "technology-office",
+            "name": "Technology Office",
+            "n": 142,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 142 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "operations-office",
+            "name": "Operations Office",
+            "n": 105,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 105 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "chief-of-partner-services",
+            "name": "Chief of Partner Services",
+            "n": 75,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 75 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "security-office",
+            "name": "Security Office",
+            "n": 21,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 21 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": { "groups": 2, "n": 14, "wages": 0, "under": 10 },
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "finance",
+        "name": "Finance",
+        "n": 328,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 328 },
+        "temporary": 0,
+        "code": "25",
+        "divisions": [
+          {
+            "id": "revenue",
+            "name": "Revenue",
+            "n": 149,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 149 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "accounting",
+            "name": "Accounting",
+            "n": 64,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 64 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "office-of-the-secretary",
+            "name": "Office of the Secretary",
+            "n": 59,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 59 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "state-lottery-office",
+            "name": "State Lottery Office",
+            "n": 56,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 56 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "education",
+        "name": "Education",
+        "n": 310,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 310 },
+        "temporary": 0,
+        "code": "95",
+        "divisions": [
+          {
+            "id": "department-of-education",
+            "name": "Department of Education",
+            "n": 235,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 235 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "pass-through-and-other-support-programs",
+            "name": "Pass Through and Other Support Programs",
+            "n": 72,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 72 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": { "groups": 1, "n": 3, "wages": 0, "under": 10 },
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "human-resources",
+        "name": "Human Resources",
+        "n": 266,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 266 },
+        "temporary": 0,
+        "code": "16",
+        "divisions": [
+          {
+            "id": "office-of-the-secretary",
+            "name": "Office of the Secretary",
+            "n": 85,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 85 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "division-of-class-comp-and-talent-acquisition",
+            "name": "Division of Class Comp and Talent Acquisition",
+            "n": 52,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 52 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "division-of-talent-management",
+            "name": "Division of Talent Management",
+            "n": 44,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 44 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "division-of-statewide-benefits",
+            "name": "Division of Statewide Benefits",
+            "n": 33,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 33 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "division-of-training-and-hr-solutions",
+            "name": "Division of Training and HR Solutions",
+            "n": 24,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 24 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "division-of-employee-and-labor-relations",
+            "name": "Division of Employee and Labor Relations",
+            "n": 21,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 21 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": { "groups": 2, "n": 7, "wages": 0, "under": 10 },
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "other-elective-offices",
+        "name": "Other Elective Offices",
+        "n": 177,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 177 },
+        "temporary": 0,
+        "code": "12",
+        "divisions": [
+          {
+            "id": "insurance-commissioner",
+            "name": "Insurance Commissioner",
+            "n": 108,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 108 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "state-treasurer",
+            "name": "State Treasurer",
+            "n": 33,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 33 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "auditor-of-accounts",
+            "name": "Auditor of Accounts",
+            "n": 28,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 28 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": { "groups": 1, "n": 8, "wages": 0, "under": 10 },
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "agriculture",
+        "name": "Agriculture",
+        "n": 151,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 151 },
+        "temporary": 0,
+        "code": "65",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "delaware-national-guard",
+        "name": "Delaware National Guard",
+        "n": 130,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 130 },
+        "temporary": 0,
+        "code": "76",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "legislative",
+        "name": "Legislative",
+        "n": 111,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 111 },
+        "temporary": 0,
+        "code": "01",
+        "divisions": [
+          {
+            "id": "general-assembly-house",
+            "name": "General Assembly, House",
+            "n": 41,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 41 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "legislative-services",
+            "name": "Legislative Services",
+            "n": 36,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 36 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "general-assembly-senate",
+            "name": "General Assembly, Senate",
+            "n": 34,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 34 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "fire-prevention-commission",
+        "name": "Fire Prevention Commission",
+        "n": 89,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 89 },
+        "temporary": 0,
+        "code": "75",
+        "divisions": [
+          {
+            "id": "office-of-the-state-fire-marshal",
+            "name": "Office of the State Fire Marshal",
+            "n": 55,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 55 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "state-fire-school",
+            "name": "State Fire School",
+            "n": 22,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 22 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          },
+          {
+            "id": "state-fire-prevention-commission",
+            "name": "State Fire Prevention Commission",
+            "n": 12,
+            "wages": 0,
+            "overtime": 0,
+            "salary": null,
+            "salaryHist": [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ],
+            "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+            "averageTenure": null,
+            "schedule": { "fullTime": 0, "partTime": 0, "other": 12 },
+            "temporary": 0,
+            "jobs": [],
+            "otherJobs": null
+          }
+        ],
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "elections",
+        "name": "Elections",
+        "n": 45,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 45 },
+        "temporary": 0,
+        "code": "70",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      },
+      {
+        "id": "advisory-council-for-exceptional-citizens",
+        "name": "Advisory Council for Exceptional Citizens",
+        "n": 3,
+        "wages": 0,
+        "overtime": 0,
+        "salary": null,
+        "salaryHist": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
+        "averageTenure": null,
+        "schedule": { "fullTime": 0, "partTime": 0, "other": 3 },
+        "temporary": 0,
+        "code": "77",
+        "divisions": null,
+        "otherDivisions": null,
+        "jobs": [],
+        "otherJobs": null
+      }
+    ],
+    "otherAgencies": null,
+    "jobs": [],
+    "otherJobs": null
+  },
+  "reconciliation": [
+    {
+      "check": "tree_sum",
+      "year": 2016,
+      "ours": 17768,
+      "theirs": 17768,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-de-positions"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2017,
+      "ours": 17742,
+      "theirs": 17742,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-de-positions"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2018,
+      "ours": 17627,
+      "theirs": 17627,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-de-positions"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2019,
+      "ours": 17754,
+      "theirs": 17754,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-de-positions"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2020,
+      "ours": 17922,
+      "theirs": 17922,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-de-positions"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2021,
+      "ours": 18001,
+      "theirs": 18001,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-de-positions"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2022,
+      "ours": 18114,
+      "theirs": 18114,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-de-positions"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2023,
+      "ours": 18374,
+      "theirs": 18374,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-de-positions"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2024,
+      "ours": 18639,
+      "theirs": 18639,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-de-positions"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2025,
+      "ours": 18790,
+      "theirs": 18790,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-de-positions"
+    },
+    {
+      "check": "tree_sum",
+      "year": 2026,
+      "ours": 18789,
+      "theirs": 18789,
+      "ratio": null,
+      "status": "pass",
+      "note": "Employees by agency, with the agencies too small to list, add up to the headcount.",
+      "sourceId": "payroll-de-positions"
+    },
+    {
+      "check": "published_crosscheck",
+      "year": 2022,
+      "ours": 33650,
+      "theirs": 33650,
+      "ratio": null,
+      "status": "pass",
+      "note": "Every authorized position in the file for fiscal 2022, the school districts' and charter schools' 15,536.1 included, against the GRAND TOTAL of Section 1 of the Fiscal Year 2022 Operating Budget Act (Laws of Delaware, Volume 83, Chapter 54), all funds: the same, department by department.",
+      "sourceId": "payroll-de-act-2022"
+    },
+    {
+      "check": "published_crosscheck",
+      "year": 2023,
+      "ours": 34169.97,
+      "theirs": 34170,
+      "ratio": null,
+      "status": "pass",
+      "note": "Every authorized position in the file for fiscal 2023, the school districts' and charter schools' 15,796.1 included, against the GRAND TOTAL of Section 1 of the Fiscal Year 2023 Operating Budget Act (Laws of Delaware, Volume 83, Chapter 325), all funds: the same, department by department.",
+      "sourceId": "payroll-de-act-2023"
+    },
+    {
+      "check": "published_crosscheck",
+      "year": 2024,
+      "ours": 34805.97,
+      "theirs": 34804,
+      "ratio": null,
+      "status": "pass",
+      "note": "Every authorized position in the file for fiscal 2024, the school districts' and charter schools' 16,167.1 included, against the GRAND TOTAL of Section 1 of the Fiscal Year 2024 Operating Budget Act (Laws of Delaware, Volume 84, Chapter 81), all funds: 1.97 more in the file; by department, Safety and Homeland Security, 1,360 in the file against 1,358 in the act. The portal says its figures differ from Section 1 where a later appropriation act amended the budget.",
+      "sourceId": "payroll-de-act-2024"
+    },
+    {
+      "check": "published_crosscheck",
+      "year": 2025,
+      "ours": 35282,
+      "theirs": 35282,
+      "ratio": null,
+      "status": "pass",
+      "note": "Every authorized position in the file for fiscal 2025, the school districts' and charter schools' 16,492.1 included, against the GRAND TOTAL of Section 1 of the Fiscal Year 2025 Operating Budget Act (Laws of Delaware, Volume 84, Chapter 295), all funds: the same, department by department.",
+      "sourceId": "payroll-de-act-2025"
+    },
+    {
+      "check": "published_crosscheck",
+      "year": 2026,
+      "ours": 35474.9,
+      "theirs": 35474.9,
+      "ratio": null,
+      "status": "pass",
+      "note": "Every authorized position in the file for fiscal 2026, the school districts' and charter schools' 16,686.1 included, against the GRAND TOTAL of Section 1 of the Fiscal Year 2026 Operating Budget Act (Laws of Delaware, Volume 85, Chapter 62), all funds: the same, department by department.",
+      "sourceId": "payroll-de-act-2026"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2016,
+      "ours": 17768,
+      "theirs": 30659,
+      "ratio": 0.5795,
+      "status": "explained",
+      "note": "Ratio 0.58 (within the expected 0.50–0.66): 17,768 budgeted full-time-equivalent positions in fiscal 2016 against Census's 30,659 state government employees in March 2016. Census counts people in one March pay period, each part-time employee as one, while the file counts authorized full-time-equivalent positions, filled or vacant. Most of the difference is higher education: in March 2025 Census counted 14,106 people in the State's higher education, 8,136 of them part-time, while the budget lists positions only for Delaware Technical Community College (1,153); the University of Delaware and Delaware State University get appropriations but no positions. Outside higher education the positions are 0.89 to 1.01 times Census's employees in every year from 2016 to 2025: the budget's positions there grew by about 1,000 over those years while Census's employees there changed little. The ratio fell from 0.58 to 0.54 in 2017, when Census's higher-education count rose by 2,465, most of them part-time.",
+      "sourceId": "workforce-aspep-gs00emp02"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2017,
+      "ours": 17742,
+      "theirs": 33147,
+      "ratio": 0.5353,
+      "status": "explained",
+      "note": "Ratio 0.54 (within the expected 0.50–0.66): 17,742 budgeted full-time-equivalent positions in fiscal 2017 against Census's 33,147 state government employees in March 2017. Census counts people in one March pay period, each part-time employee as one, while the file counts authorized full-time-equivalent positions, filled or vacant. Most of the difference is higher education: in March 2025 Census counted 14,106 people in the State's higher education, 8,136 of them part-time, while the budget lists positions only for Delaware Technical Community College (1,153); the University of Delaware and Delaware State University get appropriations but no positions. Outside higher education the positions are 0.89 to 1.01 times Census's employees in every year from 2016 to 2025: the budget's positions there grew by about 1,000 over those years while Census's employees there changed little. The ratio fell from 0.58 to 0.54 in 2017, when Census's higher-education count rose by 2,465, most of them part-time.",
+      "sourceId": "workforce-aspep-gs00emp02"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2018,
+      "ours": 17627,
+      "theirs": 32640,
+      "ratio": 0.54,
+      "status": "explained",
+      "note": "Ratio 0.54 (within the expected 0.50–0.66): 17,627 budgeted full-time-equivalent positions in fiscal 2018 against Census's 32,640 state government employees in March 2018. Census counts people in one March pay period, each part-time employee as one, while the file counts authorized full-time-equivalent positions, filled or vacant. Most of the difference is higher education: in March 2025 Census counted 14,106 people in the State's higher education, 8,136 of them part-time, while the budget lists positions only for Delaware Technical Community College (1,153); the University of Delaware and Delaware State University get appropriations but no positions. Outside higher education the positions are 0.89 to 1.01 times Census's employees in every year from 2016 to 2025: the budget's positions there grew by about 1,000 over those years while Census's employees there changed little. The ratio fell from 0.58 to 0.54 in 2017, when Census's higher-education count rose by 2,465, most of them part-time.",
+      "sourceId": "workforce-aspep-gs00emp02"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2019,
+      "ours": 17754,
+      "theirs": 32303,
+      "ratio": 0.5496,
+      "status": "explained",
+      "note": "Ratio 0.55 (within the expected 0.50–0.66): 17,754 budgeted full-time-equivalent positions in fiscal 2019 against Census's 32,303 state government employees in March 2019. Census counts people in one March pay period, each part-time employee as one, while the file counts authorized full-time-equivalent positions, filled or vacant. Most of the difference is higher education: in March 2025 Census counted 14,106 people in the State's higher education, 8,136 of them part-time, while the budget lists positions only for Delaware Technical Community College (1,153); the University of Delaware and Delaware State University get appropriations but no positions. Outside higher education the positions are 0.89 to 1.01 times Census's employees in every year from 2016 to 2025: the budget's positions there grew by about 1,000 over those years while Census's employees there changed little. The ratio fell from 0.58 to 0.54 in 2017, when Census's higher-education count rose by 2,465, most of them part-time.",
+      "sourceId": "workforce-aspep-gs00emp02"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2020,
+      "ours": 17922,
+      "theirs": 32247,
+      "ratio": 0.5558,
+      "status": "explained",
+      "note": "Ratio 0.56 (within the expected 0.50–0.66): 17,922 budgeted full-time-equivalent positions in fiscal 2020 against Census's 32,247 state government employees in March 2020. Census counts people in one March pay period, each part-time employee as one, while the file counts authorized full-time-equivalent positions, filled or vacant. Most of the difference is higher education: in March 2025 Census counted 14,106 people in the State's higher education, 8,136 of them part-time, while the budget lists positions only for Delaware Technical Community College (1,153); the University of Delaware and Delaware State University get appropriations but no positions. Outside higher education the positions are 0.89 to 1.01 times Census's employees in every year from 2016 to 2025: the budget's positions there grew by about 1,000 over those years while Census's employees there changed little. The ratio fell from 0.58 to 0.54 in 2017, when Census's higher-education count rose by 2,465, most of them part-time.",
+      "sourceId": "workforce-aspep-gs00emp02"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2021,
+      "ours": 18001,
+      "theirs": 30025,
+      "ratio": 0.5995,
+      "status": "explained",
+      "note": "Ratio 0.60 (within the expected 0.50–0.66): 18,001 budgeted full-time-equivalent positions in fiscal 2021 against Census's 30,025 state government employees in March 2021. Census counts people in one March pay period, each part-time employee as one, while the file counts authorized full-time-equivalent positions, filled or vacant. Most of the difference is higher education: in March 2025 Census counted 14,106 people in the State's higher education, 8,136 of them part-time, while the budget lists positions only for Delaware Technical Community College (1,153); the University of Delaware and Delaware State University get appropriations but no positions. Outside higher education the positions are 0.89 to 1.01 times Census's employees in every year from 2016 to 2025: the budget's positions there grew by about 1,000 over those years while Census's employees there changed little. The ratio fell from 0.58 to 0.54 in 2017, when Census's higher-education count rose by 2,465, most of them part-time.",
+      "sourceId": "workforce-aspep-gs00emp02"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2022,
+      "ours": 18114,
+      "theirs": 30278,
+      "ratio": 0.5983,
+      "status": "explained",
+      "note": "Ratio 0.60 (within the expected 0.50–0.66): 18,114 budgeted full-time-equivalent positions in fiscal 2022 against Census's 30,278 state government employees in March 2022. Census counts people in one March pay period, each part-time employee as one, while the file counts authorized full-time-equivalent positions, filled or vacant. Most of the difference is higher education: in March 2025 Census counted 14,106 people in the State's higher education, 8,136 of them part-time, while the budget lists positions only for Delaware Technical Community College (1,153); the University of Delaware and Delaware State University get appropriations but no positions. Outside higher education the positions are 0.89 to 1.01 times Census's employees in every year from 2016 to 2025: the budget's positions there grew by about 1,000 over those years while Census's employees there changed little. The ratio fell from 0.58 to 0.54 in 2017, when Census's higher-education count rose by 2,465, most of them part-time.",
+      "sourceId": "workforce-aspep-gs00emp02"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2023,
+      "ours": 18374,
+      "theirs": 30899,
+      "ratio": 0.5946,
+      "status": "explained",
+      "note": "Ratio 0.59 (within the expected 0.50–0.66): 18,374 budgeted full-time-equivalent positions in fiscal 2023 against Census's 30,899 state government employees in March 2023. Census counts people in one March pay period, each part-time employee as one, while the file counts authorized full-time-equivalent positions, filled or vacant. Most of the difference is higher education: in March 2025 Census counted 14,106 people in the State's higher education, 8,136 of them part-time, while the budget lists positions only for Delaware Technical Community College (1,153); the University of Delaware and Delaware State University get appropriations but no positions. Outside higher education the positions are 0.89 to 1.01 times Census's employees in every year from 2016 to 2025: the budget's positions there grew by about 1,000 over those years while Census's employees there changed little. The ratio fell from 0.58 to 0.54 in 2017, when Census's higher-education count rose by 2,465, most of them part-time.",
+      "sourceId": "workforce-aspep-gs00emp02"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2024,
+      "ours": 18639,
+      "theirs": 32137,
+      "ratio": 0.58,
+      "status": "explained",
+      "note": "Ratio 0.58 (within the expected 0.50–0.66): 18,639 budgeted full-time-equivalent positions in fiscal 2024 against Census's 32,137 state government employees in March 2024. Census counts people in one March pay period, each part-time employee as one, while the file counts authorized full-time-equivalent positions, filled or vacant. Most of the difference is higher education: in March 2025 Census counted 14,106 people in the State's higher education, 8,136 of them part-time, while the budget lists positions only for Delaware Technical Community College (1,153); the University of Delaware and Delaware State University get appropriations but no positions. Outside higher education the positions are 0.89 to 1.01 times Census's employees in every year from 2016 to 2025: the budget's positions there grew by about 1,000 over those years while Census's employees there changed little. The ratio fell from 0.58 to 0.54 in 2017, when Census's higher-education count rose by 2,465, most of them part-time.",
+      "sourceId": "workforce-aspep-gs00emp02"
+    },
+    {
+      "check": "aspep_headcount",
+      "year": 2025,
+      "ours": 18790,
+      "theirs": 32400,
+      "ratio": 0.5799,
+      "status": "explained",
+      "note": "Ratio 0.58 (within the expected 0.50–0.66): 18,790 budgeted full-time-equivalent positions in fiscal 2025 against Census's 32,400 state government employees in March 2025. Census counts people in one March pay period, each part-time employee as one, while the file counts authorized full-time-equivalent positions, filled or vacant. Most of the difference is higher education: in March 2025 Census counted 14,106 people in the State's higher education, 8,136 of them part-time, while the budget lists positions only for Delaware Technical Community College (1,153); the University of Delaware and Delaware State University get appropriations but no positions. Outside higher education the positions are 0.89 to 1.01 times Census's employees in every year from 2016 to 2025: the budget's positions there grew by about 1,000 over those years while Census's employees there changed little. The ratio fell from 0.58 to 0.54 in 2017, when Census's higher-education count rose by 2,465, most of them part-time.",
+      "sourceId": "workforce-aspep-gs00emp02"
+    }
+  ],
+  "notes": [
+    "The Office of Management and Budget's file gives the authorized full-time-equivalent positions of every program unit and fund in each year's operating budget, as enacted, from fiscal 2016 to 2026 (last updated July 31, 2025; it doesn't yet have fiscal 2027). It has no names, people, job titles or pay of any kind, so this layer shows how many positions the State budgets and in which departments and appropriation units; it can't show who holds them, how many are filled or what they pay. The State's open-data portal has no State employee pay file. Census's survey below gives the State government's employees and March payroll.",
+    "What the count is: in total, each year from fiscal 2022 to 2026 equals, to within a tenth of a position, the GRAND TOTAL of authorized positions in Section 1 of that year's Operating Budget Act, all funds (33,650 in fiscal 2022, 34,170 in fiscal 2023, 34,804 in fiscal 2024, 35,282 in fiscal 2025, 35,474.9 in fiscal 2026), except fiscal 2024, where the file has 1.97 more (Safety and Homeland Security, 1,360 in the file against 1,358 in the act); the portal says its figures differ from Section 1 where a later appropriation act amended the budget. Department by department the file and the acts agree in every other case. Those totals include the school districts' and charter schools' positions, which this layer leaves out.",
+    "Scope: the budget funds the positions of Delaware's school districts and charter schools through the Department of Education (\"District and Charter Operations\", 14,118 positions in fiscal 2016 and 16,686.1 in fiscal 2026). Their staff work for the districts and charter schools, and Census counts no elementary or secondary school staff in Delaware's state government, so the layer leaves them out and keeps to the State government: the Legislative and Judicial branches, the elected offices, the executive departments, the Department of Education's own offices and programs, and Delaware Technical Community College. The Department of Education's \"Educator Average Salary\" and \"Educator Salary Distribution\" on the same portal report school staff by school year, already aggregated; they are the districts', not the State's.",
+    "Positions are full-time equivalents with up to two decimals (155 of 479 program-unit and fund lines in fiscal 2026 have a fraction). The site rounds them to whole positions by largest remainders: the year's total, rounded, is shared among the departments and each department's among its appropriation units, so the year equals the State's own total rounded (18,789 for 18,788.8 in fiscal 2026) and every department and unit is within one position of its own total. The file lists a line for each fund (General Fund, Appropriated Special Funds, Non-appropriated Special Funds and the Transportation Trust Fund); they are added together.",
+    "The Department of Human Resources first appears in fiscal 2019, with 103 positions, the year the Office of Management and Budget's fell from 411 to 315; it is shown as a department of its own from then on, and the earlier years' positions stay where the budget put them. Department and unit names are the latest the file gives for each code.",
+    "Census counts people, the file positions. Outside higher education the budgeted positions are 0.89 to 1.01 times Census's state government employees from 2016 to 2025 (0.89 in 2016, 0.89 in 2017, 0.90 in 2018, 0.92 in 2019, 0.93 in 2020, 0.94 in 2021, 0.99 in 2022, 1.01 in 2023, 0.98 in 2024, 0.96 in 2025): the positions there grew from 16,624 to 17,637, while Census's employees there went from 18,651 to 18,294. In higher education, Census's 14,106 people in March 2025 (8,136 part-time) compare with the 1,153 budgeted positions at Delaware Technical Community College; the budget appropriates $146.3 million to the University of Delaware and $52.0 million to Delaware State University in fiscal 2025 but lists no positions for them. Census's part-time count for the whole State government was 9,277 in March 2025.",
+    "The largest departments by budgeted positions in fiscal 2026: Health and Social Services (3,840), Correction (2,641), Transportation (1,882), Safety and Homeland Security (1,421), Judicial (1,394), Services for Children, Youth and Their Families (1,310). Appropriation units are the units each department's budget is appropriated to (a division, an institution, a campus)."
+  ]
+}
