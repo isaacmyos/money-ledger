@@ -21,6 +21,7 @@ export const WHY_TITLE: Record<GapDataset, string> = {
   budget: "Why there's no budget here",
   checkbook: "Why there's no checkbook here",
   payroll: "Why there's no payroll file here",
+  local: "Why there are no local governments here yet",
 };
 
 /** "See it yourself: <a>A</a> or <a>B</a>." */

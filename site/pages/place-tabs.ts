@@ -105,7 +105,7 @@ import {
 } from "./extra-tabs.ts";
 import { payrollPages } from "./payroll.ts";
 import { payeePages } from "./payees.ts";
-import { localPages, localTab } from "./local.ts";
+import { localGapTab, localPages, localTab } from "./local.ts";
 import { agenciesGapTab, budgetGapTab, gapFor, gapSentence } from "./gap-tabs.ts";
 
 // ---------- Frame ----------
@@ -1299,6 +1299,13 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
                                   "Local governments",
                                   localTab(c),
                                   `Every county, city, township, special district and school district in ${c.name}: spending, revenue, debt and employees by year, from Census.`,
+                                ) ||
+                                renderExtra(
+                                  c,
+                                  "local",
+                                  "Local governments",
+                                  localGapTab(c),
+                                  `Why ${c.name}'s local governments aren't on this site yet, and what it shows instead.`,
                                 )
                               : "";
       if (html !== "") pages.push({ path: tab.path, html });

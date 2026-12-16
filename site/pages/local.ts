@@ -45,6 +45,7 @@ import { revenueLabel, spendingLabel } from "./labels.ts";
 import type { Context } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
 import { packNames } from "./local-names.ts";
+import { gapFor, whyPanel } from "./gap-tabs.ts";
 
 export { LOCAL_BUDGET };
 /** Governments with a page of their own, at most. */
@@ -281,6 +282,23 @@ function sourceChips(c: Context, year: number, extra: readonly string[] = []): s
 }
 
 // ---------- The tab ----------
+
+/** The tab of a state held back from the layer: why, and where its local figures are instead. */
+export function localGapTab(c: Context): string {
+  if (localFile(c.data, c.file.place.id) !== null || gapFor(c, "local") === undefined) return "";
+  const slug = c.file.place.slug;
+  const cities = c.data.places.some((p) => p.place.stateId === c.file.place.id);
+  const items = [
+    `<li>Every local government in ${esc(c.inName)} together, counted with the state government: <a href="/${esc(slug)}/state-and-local/">${esc(c.name)} state and local governments</a>.</li>`,
+    cities
+      ? `<li>The cities in ${esc(c.inName)} with a page of their own: <a href="/${esc(slug)}/cities/">Cities on this site</a>.</li>`
+      : "",
+  ].join("");
+  return `${pageHead({
+    title: `Local governments in ${c.name}`,
+    sub: `Every county, city, township, special district and school district in ${esc(c.inName)}, from Census. They aren't on this site yet, and this page says why.`,
+  })}${stack(whyPanel(c, "local"), card({ id: "instead", title: "What this site shows instead", body: `<ul class="notes">${items}</ul>` }))}`;
+}
 
 export function localTab(c: Context): string {
   const f = localFile(c.data, c.file.place.id);

@@ -25,6 +25,7 @@ import { Crosswalk, displayName } from "../../pipeline/local/identity.ts";
 import { employeeCheck, netMeasures, yearChecks } from "../../pipeline/local/reconcile.ts";
 import { financeRow } from "../../pipeline/local/rows.ts";
 import { parseF33 } from "../../pipeline/local/f33.ts";
+import { localGaps } from "../../pipeline/local/gaps.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "local", "27.json"), "utf8");
@@ -282,4 +283,17 @@ describe("Minnesota", () => {
     },
     60_000,
   );
+});
+
+describe("states held back", () => {
+  it("each have a reader's reason in data/gaps.json and no local file", () => {
+    const gaps = (
+      JSON.parse(readFileSync(join(ROOT, "data", "gaps.json"), "utf8")) as {
+        gaps: { placeId: string; dataset: string }[];
+      }
+    ).gaps.filter((g) => g.dataset === "local");
+    expect(gaps).toEqual(localGaps().map((g) => expect.objectContaining(g)));
+    for (const g of gaps)
+      expect(existsSync(join(ROOT, "data", "local", `${g.placeId}.json`))).toBe(false);
+  });
 });

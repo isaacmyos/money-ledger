@@ -1,4 +1,4 @@
-// Shape of data/gaps.json: why a place has no checkbook, budget or payroll file on the site, in words for
+// Shape of data/gaps.json: why a place has no checkbook, budget, payroll or local-government file on the site, in words for
 // readers. The working notes behind each entry (the inventory's `blockedReason`, the checkbook
 // triage and the requests logs) are written for the people building the site; this file says the
 // same thing for the public, with the official page where anyone can look for themselves.
@@ -7,7 +7,7 @@
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
 
-export const GAP_DATASETS = ["checkbook", "budget", "payroll"] as const;
+export const GAP_DATASETS = ["checkbook", "budget", "payroll", "local"] as const;
 export type GapDataset = (typeof GAP_DATASETS)[number];
 
 /** Why the data isn't here, in a few categories a reader can understand. */
@@ -21,6 +21,7 @@ export const GAP_REASONS = [
   "incomplete", // published, but leaving out too much, or changing too much, to total honestly
   "pending_terms", // built, and waiting on a decision about the terms that come with the data
   "terms_required", // reading it means first agreeing to terms (a disclaimer to accept, conditions binding by use)
+  "not_reconciled", // the publisher's own detail and its own published totals don't yet agree
 ] as const;
 export type GapReason = (typeof GAP_REASONS)[number];
 
@@ -35,6 +36,7 @@ export const GAP_REASON_LABELS: Record<GapReason, string> = {
   incomplete: "Published, but too incomplete to add up",
   pending_terms: "Built, waiting on a decision about the data's terms",
   terms_required: "Available only after agreeing to terms of use",
+  not_reconciled: "The publisher's detail doesn't yet match its own totals",
 };
 
 /**

@@ -141,7 +141,11 @@ function computeTabs(data: SiteData, file: PlaceFile, scope: Scope): Tab[] {
   );
   // A state with its local-government layer (data/local/) has a Local tab, which lists its cities
   // on this site too; the Cities page stays at its address, under the Local tab.
-  const local = file.place.kind === "state" && extraData(data).local?.has(file.place.id) === true;
+  // A state held back from the layer (data/gaps.json, dataset "local") has the tab too, saying why.
+  const local =
+    file.place.kind === "state" &&
+    (extraData(data).local?.has(file.place.id) === true ||
+      data.gaps?.has(`${file.place.id} local`) === true);
   add("local", "Local", local, `${slug}/local`);
   add(
     "cities",

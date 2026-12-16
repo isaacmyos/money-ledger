@@ -230,10 +230,17 @@ export function getLocal(
   const state: AskPlace | null = facts.place(stateId);
   if (state === null) return { error: "No such state." };
   const l = facts.local?.(stateId) ?? null;
-  if (l === null)
+  if (l === null) {
+    const gap = state.gaps.find((g) => g.dataset === "local");
     return {
-      error: `The site doesn't have ${state.name}'s local governments yet. Census's state-and-local totals (get_finances with scope state_and_local) include them.`,
+      error: `${gap === undefined ? `The site doesn't have ${state.name}'s local governments yet.` : gap.text} Census's state-and-local totals (get_finances with scope state_and_local) include them.`,
+      ...(gap === undefined
+        ? {}
+        : {
+            sources: [{ label: `${state.name}: local governments`, href: `${state.href}local/` }],
+          }),
     };
+  }
   const units = unitsOf(l);
   const kindIn = text(input["kind"], 30).toLowerCase().replace(/\s+/g, "_");
   const kind = kindIn === "" ? null : (KINDS[kindIn] ?? null);

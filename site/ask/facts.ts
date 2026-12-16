@@ -730,20 +730,22 @@ function placeOf(data: SiteData, file: PlaceFile, entry: AskIndexEntry): AskPlac
   const budgetCycles = x === null ? [] : budgetOf(x.budgets);
   const checkbook = file.place.kind === "federal" ? null : checkbookOf(data, file);
   const federalMoney = file.place.kind === "federal" ? null : federalMoneyOf(data, file);
-  const gaps: AskGap[] = (["checkbook", "budget", "payroll"] as const).flatMap((dataset) => {
-    const g = data.gaps?.get(`${file.place.id} ${dataset}`);
-    return g === undefined
-      ? []
-      : [
-          {
-            dataset,
-            reason: GAP_REASON_LABELS[g.reason],
-            text: g.text,
-            links: g.links.map((l) => ({ label: l.label, href: l.url })),
-            checked: plain(date(g.checked)),
-          },
-        ];
-  });
+  const gaps: AskGap[] = (["checkbook", "budget", "payroll", "local"] as const).flatMap(
+    (dataset) => {
+      const g = data.gaps?.get(`${file.place.id} ${dataset}`);
+      return g === undefined
+        ? []
+        : [
+            {
+              dataset,
+              reason: GAP_REASON_LABELS[g.reason],
+              text: g.text,
+              links: g.links.map((l) => ({ label: l.label, href: l.url })),
+              checked: plain(date(g.checked)),
+            },
+          ];
+    },
+  );
   return {
     ...entry,
     href: `/${file.place.slug}/`,

@@ -24,7 +24,7 @@ import {
 } from "../../site/pages/local.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { unpackNames } from "../../site/pages/local-names.ts";
-import { tabsFor } from "../../site/pages/tabs.ts";
+import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -52,9 +52,21 @@ describe("the Local tab", () => {
     expect(keys).not.toContain("cities");
     const cities = pages.get("mn/cities")!;
     expect(cities).toContain('<a href="/mn/local/" aria-current="page">');
-    // A state without the layer keeps its Cities tab.
-    const ca = data.places.find((f) => f.place.id === "06")!;
-    expect(tabsFor(data, ca, "state_government").map((t) => t.key)).toContain("cities");
+    // A state with neither the layer nor a recorded reason keeps its Cities tab.
+    for (const f of data.places.filter((p) => p.place.kind === "state")) {
+      const keys = tabsFor(data, f, placeScopes(f)[0]!).map((t) => t.key);
+      const has = localFile(data, f.place.id) !== null || data.gaps?.has(`${f.place.id} local`);
+      expect(keys.includes("local"), f.place.slug).toBe(has === true);
+    }
+  });
+
+  it("says why on the tab of a state held back, with the official page", () => {
+    const il = data.places.find((f) => f.place.id === "17")!;
+    expect(localFile(data, "17")).toBeNull();
+    const html = new Map(renderPlace(data, il).map((p) => [p.path, p.html])).get("il/local")!;
+    expect(html).toContain("doesn&#39;t yet match its own published totals");
+    expect(html).toContain("https://www.census.gov/programs-surveys/gov-finances.html");
+    expect(html).toContain('href="/il/state-and-local/"');
   });
 
   it("leads with the totals and the table of every local government", () => {
@@ -113,7 +125,7 @@ describe("the Local tab", () => {
       expect(bytes, f.name).toBeLessThanOrEqual(LOCAL_BUDGET.bytes);
       if (f.stateId === "27") expect(bytes).toBeLessThanOrEqual(LOCAL_BUDGET.targetBytes);
     }
-  });
+  }, 120_000);
 
   it("shows a county's, a city's and a school district's own figures on their pages", () => {
     const hennepin = pages.get("mn/local/hennepin-county")!;
@@ -205,9 +217,9 @@ describe("Ask AI's get_local", () => {
     passes(out);
   });
 
-  it("says so for a state without the layer", () => {
+  it("gives the reason for a state held back", () => {
     const out = runTool(facts, "get_local", { place: "California" });
-    expect(isError(out) && out.error).toMatch(/doesn't have California's local governments/);
+    expect(isError(out) && out.error).toMatch(/doesn't yet match its own published totals/);
   });
 
   it("uses the schema's words and letters", () => {

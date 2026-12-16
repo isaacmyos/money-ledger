@@ -71,10 +71,13 @@ The run prints each check. A state with a failed check is held back: its file is
 
 A failure means a mapping gap, a duplicated or lost government, a parse slip, or Census's own revision of the unit file: find which. Never widen the tolerance to pass a state; the state stays out and the lead decides.
 
-Held back so far (December 16, 2026), both from Census revising its 2022 unit file (posted July 15, 2026) after it made the 2022 state-by-level file:
+Held back so far (December 16, 2026), all from Census revising its 2022 unit file (item file of July 15, 2026; zip posted August 4, 2026) after it made the 2022 state-by-level file. Census's newest published local totals, GS00LOCALFIN (posted September 24, 2026), carry the same unrevised figures, so no published release matches the revised file:
 
 - **Illinois:** townships' debt, 2022: $74.4 million in the unit file against $76.2 million published (long-term debt, item 49U), 97.7%.
 - **Pennsylvania:** townships' revenue and spending, 2022: 99.7% and 99.65% (items E29, E89, U99 and others revised).
+- **California:** cities' revenue, 2022: 99.72%.
+
+A held state gets a reader's reason through the gaps mechanism: add it to `HELD` in `pipeline/local/gaps.ts` and run `npx tsx pipeline/local/gaps.ts`, which writes its `local` entry in `data/gaps.json` (reason `not_reconciled`). Its Local tab then says why, links Census's finance page, and points to the state-and-local totals and the Cities page; Ask AI's `get_local` gives the same reason. When Census publishes totals that match, rerun the state, remove it from `HELD`, and rerun the gaps writer.
 
 ## Size budget (non-negotiable)
 
