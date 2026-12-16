@@ -37,8 +37,8 @@
       "notes": "mesaaz.gov returned 403 to the workspace, so the proposed budget and timeline could not be read. FY runs Jul-Jun; FY2027 data already in the Open Budget dataset. Builders should use a browser."
     },
     "payroll": {
-      "exists": "partial",
-      "url": "https://data.mesaaz.gov/d/vdg8-dx96",
+      "exists": "yes",
+      "url": "https://data.mesaaz.gov/d/tvk9-xjpp",
       "format": "Socrata datasets",
       "machine_readable": true,
       "reachable_from_workspace": true,
@@ -47,7 +47,7 @@
       "fields": {
         "agency": true,
         "division": false,
-        "job_title": false,
+        "job_title": true,
         "regular_pay": false,
         "overtime_pay": false,
         "other_pay": false,
@@ -56,10 +56,10 @@
         "full_part_time": false,
         "names_present": false
       },
-      "dataset_ids": ["vdg8-dx96", "6b4j-9t77", "bdtv-tbrq"],
-      "notes": "No employee salary roster (catalog searched for payroll, salary, salaries, compensation, earnings). City Expenditures (vdg8-dx96) includes payroll postings by department and expense category, so personnel cost by department works; Employee Turnover and Police Staffing give some headcount context.",
+      "dataset_ids": ["tvk9-xjpp", "vdg8-dx96", "6b4j-9t77", "bdtv-tbrq"],
+      "notes": "No employee salary roster (catalog searched for payroll, salary, salaries, compensation, earnings). City Expenditures (vdg8-dx96) includes payroll postings by department and expense category, so personnel cost by department works; Employee Turnover and Police Staffing give some headcount context. December 16, 2026: built (data/payroll/0446000.json): current employees by department and job title from the Human Resources view tvk9-xjpp, December 7, 2026; no pay. The City Expenditures ledger's payroll postings are not used.",
       "license": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (City of Mesa web content, per the checkbook build)",
-      "verdict": "partial",
+      "verdict": "buildable",
       "checked": "2026-12-15"
     },
     "grants": {

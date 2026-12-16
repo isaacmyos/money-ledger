@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { payrollGaps } from "../../pipeline/payroll/gaps.ts";
+import { payrollDrift, payrollGaps } from "../../pipeline/payroll/gaps.ts";
 import { INTERNAL_WORDS, validateGapsFile, type GapsFile } from "../../schema/gaps.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { loadSiteData } from "../../site/load.ts";
@@ -244,6 +244,11 @@ describe("data/gaps.json", () => {
         gaps: [{ ...entry, text: "The state's website doesn't allow automated collection." }],
       }),
     ).not.toThrow();
+  });
+
+  it("keeps data/payroll, the gaps, the inventory and the triage table in step", () => {
+    // Every place is built or a gap, and the inventory and triage row say which.
+    expect(payrollDrift()).toEqual([]);
   });
 
   it("has the payroll entries pipeline/payroll/gaps.ts writes from the inventory", () => {

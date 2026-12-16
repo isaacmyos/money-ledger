@@ -9,7 +9,8 @@
 // blocked payroll item (or a newly built one) can't drift from the file.
 //
 //   npx tsx pipeline/payroll/gaps.ts          # rewrite the payroll entries
-//   npx tsx pipeline/payroll/gaps.ts --check  # fail if data/gaps.json is out of step
+//   npx tsx pipeline/payroll/gaps.ts --check  # fail if data/gaps.json is out of step, or if
+//                                             # payrollDrift() finds any disagreement
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import prettier from "prettier";
@@ -480,6 +481,64 @@ export function payrollGaps(): Gap[] {
 const ABOUT =
   "Why a place has no checkbook (Agencies & payees), no budget (Budget) or no payroll file (Workforce) on the site, in words for readers, with the official pages where anyone can look. Written from data/inventory/*.json (blockedReason), docs/agents/checkbook-triage-states.md, docs/checkbooks-requests.md and docs/budgets-requests.md; the payroll entries are written by pipeline/payroll/gaps.ts. Validated by schema/gaps.ts. A place with neither data nor an entry here hasn't been tried yet, and its tab says so.";
 
+const TRIAGE = join(ROOT, "docs", "agents", "payroll-triage.md");
+
+/**
+ * Where data/payroll, data/gaps.json, the inventory's payroll items and the triage table
+ * (docs/agents/payroll-triage.md) disagree. Triage is complete, so every inventory place is
+ * built (a data/payroll file; inventory verdict "buildable", not blocked; triage "yes...") or a
+ * gap (a payroll entry in data/gaps.json; inventory blocked, verdict "blocked"; triage "no"),
+ * never both and never neither.
+ */
+export function payrollDrift(): string[] {
+  const problems: string[] = [];
+  const gaps = new Set(
+    validateGapsFile(JSON.parse(readFileSync(GAPS, "utf8")))
+      .gaps.filter((g) => g.dataset === "payroll")
+      .map((g) => g.placeId),
+  );
+  const triage = new Map<string, string>();
+  for (const line of readFileSync(TRIAGE, "utf8").split("\n")) {
+    const cells = /^\| (\d+) \|/.test(line) ? line.split(" | ") : null;
+    if (cells !== null) triage.set(cells[0]!.slice(2), (cells[5] ?? "").trim());
+  }
+  const ids = readdirSync(INVENTORY)
+    .filter((n) => /^\d+\.json$/.test(n))
+    .map((n) => n.replace(/\.json$/, ""));
+  for (const id of ids) {
+    const inv = JSON.parse(readFileSync(join(INVENTORY, `${id}.json`), "utf8")) as {
+      items: Record<string, (PayrollItem & { verdict?: string }) | undefined>;
+    };
+    const item = inv.items["payroll"];
+    const built = existsSync(join(ROOT, "data", "payroll", `${id}.json`));
+    const gap = gaps.has(id);
+    const verdict = triage.get(id);
+    if (item === undefined) problems.push(`${id}: no payroll item in data/inventory`);
+    if (verdict === undefined) problems.push(`${id}: no row in docs/agents/payroll-triage.md`);
+    if (built && gap) problems.push(`${id}: both a payroll file and a payroll gap`);
+    if (!built && !gap) problems.push(`${id}: neither a payroll file nor a payroll gap`);
+    if (built) {
+      if (item?.verdict !== "buildable" || item.blocked === true)
+        problems.push(
+          `${id}: built, but the inventory reads ${item?.verdict}${item?.blocked === true ? ", blocked" : ""}`,
+        );
+      if (verdict !== undefined && !/^yes\b/.test(verdict))
+        problems.push(`${id}: built, but its triage row reads "${verdict}"`);
+    }
+    if (gap) {
+      if (item?.verdict !== "blocked" || item.blocked !== true)
+        problems.push(
+          `${id}: a gap, but the inventory reads ${item?.verdict}${item?.blocked === true ? ", blocked" : ""}`,
+        );
+      if (verdict !== undefined && verdict !== "no")
+        problems.push(`${id}: a gap, but its triage row reads "${verdict}"`);
+    }
+  }
+  for (const id of triage.keys())
+    if (!ids.includes(id)) problems.push(`${id}: a triage row with no inventory file`);
+  return problems;
+}
+
 async function main(): Promise<void> {
   const current = validateGapsFile(JSON.parse(readFileSync(GAPS, "utf8")));
   const next = validateGapsFile({
@@ -491,10 +550,16 @@ async function main(): Promise<void> {
     filepath: GAPS,
   });
   if (process.argv.includes("--check")) {
+    let ok = true;
     if (text !== readFileSync(GAPS, "utf8")) {
       console.error("data/gaps.json is out of step: run npx tsx pipeline/payroll/gaps.ts");
-      process.exit(1);
+      ok = false;
     }
+    for (const d of payrollDrift()) {
+      console.error(d);
+      ok = false;
+    }
+    if (!ok) process.exit(1);
     return;
   }
   writeFileSync(GAPS, text);
