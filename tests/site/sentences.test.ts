@@ -190,7 +190,8 @@ describe("the District, consolidated governments and Commonwealths", () => {
       // (Massachusetts's "C/O Utility Maintenance") it is the employer's own abbreviation.
       if (!p.path.includes("/workforce")) expect(words(p.html), p.path).not.toMatch(/C\/O /);
     }
-  });
+    // Reads every built page (over 9,000), so it needs more than vitest's 5-second default.
+  }, 120_000);
 });
 
 describe("every place page's first screen", () => {
