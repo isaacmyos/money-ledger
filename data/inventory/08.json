@@ -45,8 +45,8 @@
       "format": "Socrata dataset (one agency)",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "fiscal years (CDOT only); updated December 8, 2026",
-      "update_frequency": "periodic",
+      "years": "fiscal 2024 to 2027 (CDOT only; fiscal 2027 under way); rows updated December 15, 2026",
+      "update_frequency": "weekly",
       "fields": {
         "agency": true,
         "division": false,
@@ -60,10 +60,12 @@
         "names_present": false
       },
       "dataset_ids": ["rkmy-yymq"],
-      "notes": "CDOT Payroll Expenditures: job title, personnel area, employee count and amount by fiscal year, for the Department of Transportation only. No statewide payroll dataset on data.colorado.gov (catalog searched for payroll, salary, salaries, compensation, earnings). The TOPS transparency host (cotransparency.state.co.us) did not connect. DHR pay plans give ranges only.",
+      "notes": "CDOT Payroll Expenditures: one row per employee number and fiscal year with job description, personnel area (headquarters and five regions) and amount, for the Department of Transportation only (\"Payroll expenditures for Colorado Department of Transportation\"). Read only as SoQL sums on December 16, 2026: fiscal 2024 3,776 employees and $254.7 million, fiscal 2025 3,836 and $275.1 million, fiscal 2026 3,837 and $282.2 million, fiscal 2027 (under way) 3,564 and $117.0 million; about 206 job descriptions. That is about 3 percent of Census's 126,326 Colorado state government employees (March 2025), and close to Census's highways line (3,198 full-time, 168 part-time). No statewide employee, position or payroll file on data.colorado.gov: its catalog (/api/catalog/v1) was searched on December 16, 2026 for payroll, salary, salaries, compensation, employee(s), state employee(s), workforce, position(s), FTE, headcount, personnel, staffing, human resources, wages, earnings, job title, classification, pay plan and Department of Personnel; the only Department of Personnel and Administration items are the two TOPS revenue and expenditure stories (fjyf-bdat, rifs-n6ib), which link no payroll or salary data. robots.txt on data.colorado.gov has one `*` group (Crawl-delay 1) that doesn't touch /api/ or /resource/. The TOPS transparency host (cotransparency.state.co.us) still doesn't connect from the workspace (502 at the proxy, December 16, 2026), and dpa.colorado.gov and osc.colorado.gov answer with a CloudFront 403. DHR pay plans give ranges only.",
       "license": "Public Domain (as marked on data.colorado.gov)",
-      "verdict": "partial",
-      "checked": "2026-12-15"
+      "verdict": "blocked",
+      "checked": "2026-12-16",
+      "blocked": true,
+      "blockedReason": "Only the Department of Transportation's payroll is published (about 3,800 people, about 3 percent of the state government's employees); no statewide employee, position or payroll file on data.colorado.gov, and the TOPS transparency host doesn't connect (checked December 16, 2026). One agency isn't a state workforce, so no layer was built."
     },
     "grants": {
       "exists": "unknown",

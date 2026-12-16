@@ -113,6 +113,17 @@ const READER: Record<string, Hand> = {
     "California's State Controller publishes pay for state, county and city employees, but its pay website has rules for automated tools that don't allow collecting it.",
     [["Government Compensation in California", "https://publicpay.ca.gov/"]],
   ],
+  "08": [
+    "not_published",
+    "Colorado doesn't publish a payroll or roster for its state workforce: the only payroll file on its open data portal is the Department of Transportation's (about 3,800 people, some 3 percent of the state government's employees), and its transparency website covers revenue and spending, not pay.",
+    [
+      ["CDOT Payroll Expenditures", "https://data.colorado.gov/d/rkmy-yymq"],
+      [
+        "Transparency Online Project (TOPS)",
+        "https://data.colorado.gov/stories/s/Transparency-Online-Project-TOPS-State-Government-/fjyf-bdat/",
+      ],
+    ],
+  ],
   "0668000": [
     "not_published",
     "San Jose publishes only the pay ranges of its job classifications, not what employees are paid, and the City's website doesn't allow automated collection, so its own pay pages couldn't be checked.",
