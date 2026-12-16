@@ -1,0 +1,11 @@
+import { chromium } from "@playwright/test";
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const ctx = await b.newContext({ javaScriptEnabled: false });
+const p = await ctx.newPage();
+await p.goto("http://localhost:4803/audit-findings/");
+const t = p.locator("#city-findings");
+await t.locator("label", { hasText: "Findings" }).first().click({ timeout: 5000 });
+console.log("visible tbody class:", await t.locator("tbody:visible").getAttribute("class"));
+await p.goto("http://localhost:4803/mn/agencies/");
+console.log("payees tab hidden name label (no JS):", await p.locator("#agency-table .st-sort label.js-only").count(), await p.locator("#agency-table .st-sort label.js-only").first().isVisible());
+await b.close();
