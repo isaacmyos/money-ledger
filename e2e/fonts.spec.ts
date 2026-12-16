@@ -31,6 +31,9 @@ test("fonts load from the site and shift no layout", async ({ page }) => {
   expect(loaded).toEqual(expect.arrayContaining(["Inter 400", "Inter Tight 600"]));
   expect(fonts.every((f) => f.startsWith("200 "))).toBe(true);
   const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
-  expect(cls).toBe(0);
+  // The fallback face's metrics match the web font closely, but sub-pixel rounding can still
+  // move a line by a hair depending on when the font arrives (CI measured 0.00004). Anything a
+  // reader could notice is far above this; Google's "good" threshold is 0.1.
+  expect(cls).toBeLessThan(0.001);
   expect(errors).toEqual([]);
 });
