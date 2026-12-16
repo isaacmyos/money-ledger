@@ -61,6 +61,7 @@ import { noteHtml } from "../ui/words.ts";
 import type { SiteData } from "./data.ts";
 import { extras, payrollScope, type PensionFile } from "./extras-data.ts";
 import { payrollGapNote, payrollTab } from "./payroll.ts";
+import { capitalFirst, possessiveName } from "./names.ts";
 import { payeeLinks } from "./payees.ts";
 import { deflator } from "./inflation.ts";
 import { spendingLabel } from "./labels.ts";
@@ -1261,7 +1262,9 @@ export function workforceTab(c: Context): string {
   return `${pageHead({
     above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>Pay period ${esc(r.payPeriod)}</span></p>`,
     title: "Workforce",
-    sub: `Employees of ${esc(c.who)} and their pay for one month, ${esc(r.payPeriod)}, from Census's Annual Survey of Public Employment and Payroll. Payroll is March's, not a year's, and isn't multiplied out.`,
+    // The payroll layer's absence is said at the top too, where a reader who came for agencies
+    // and job titles looks: the full reason is the note at the end.
+    sub: `Employees of ${esc(c.who)} and their pay for one month, ${esc(r.payPeriod)}, from Census's Annual Survey of Public Employment and Payroll. Payroll is March's, not a year's, and isn't multiplied out.${own ? ` ${esc(capitalFirst(possessiveName(c.name)))} own payroll file, by ${c.file.place.kind === "city" ? "department" : "agency"} and job title, isn't on this site: <a href="#why-payroll">why</a>.` : ""}`,
   })}${stack(...census, own ? payrollGapNote(c) : "")}`;
 }
 

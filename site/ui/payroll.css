@@ -165,3 +165,12 @@
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-display);
 }
+
+/* The list of every title folds after its first rows; a search shows every match. */
+.fold .pr-table.pr-all tr.st-x:not([hidden]) {
+  display: table-row;
+}
+
+#pr-jobs-more[hidden] {
+  display: none;
+}

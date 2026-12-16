@@ -13,7 +13,12 @@ import { isError, runTool, type Facts } from "../../site/ask/tools.ts";
 import { allowedFrom, checkNumbers } from "../../site/ask/verify.ts";
 import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
-import { DIVISION_PAGE_MIN, PAYROLL_BUDGET, pagePlan } from "../../site/pages/payroll.ts";
+import {
+  DIVISION_PAGE_MIN,
+  JOBS_FOLD,
+  PAYROLL_BUDGET,
+  pagePlan,
+} from "../../site/pages/payroll.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -106,7 +111,10 @@ describe("the Workforce tab with a payroll file", () => {
     expect(plan.jobs.size).toBeGreaterThan(50);
     expect(pages.has("mn/workforce/jobs")).toBe(true);
     const list = pages.get("mn/workforce/jobs")!;
-    expect(list.match(/<tr><th scope="row">/g)?.length).toBe(L.jobs.length);
+    // Every title is a row; past the first JOBS_FOLD they wait behind "Show all".
+    expect(list.match(/<tr(?: class="st-x")?><th scope="row">/g)?.length).toBe(L.jobs.length);
+    expect(list.match(/<tr class="st-x">/g)?.length).toBe(L.jobs.length - JOBS_FOLD);
+    expect(list).toContain(`Show all ${L.jobs.length.toLocaleString("en-US")} job titles`);
     expect(list).toContain('src="/payroll.js"');
   });
 
@@ -444,12 +452,46 @@ describe("fields a file doesn't publish", () => {
   });
 });
 
+describe("the payroll pages read once, link onward and don't repeat themselves", () => {
+  it("never shows the same figure twice at the top of a tab", () => {
+    for (const [id, own] of workforce) {
+      const f = data.places.find((x) => x.place.id === id)!;
+      const html = own.find(([path]) => path === `${f.place.slug}/workforce`)![1];
+      // The key figures' labels, and the org card's: no label in both.
+      const kpi = [...html.matchAll(/class="kpi-label">([^<]*)</g)].map((m) => m[1]);
+      const org = html.slice(html.indexOf('id="pr-all"'), html.indexOf('id="pr-all"') + 20_000);
+      const stats = [...org.matchAll(/<dt>([^<]*)<\/dt>/g)].map((m) => m[1]);
+      expect(
+        stats.filter((l) => kpi.includes(l)),
+        f.place.slug,
+      ).toEqual([]);
+      // Every sentence that opens a list names something to open.
+      expect(text(html), f.place.slug).not.toMatch(/for its \./);
+    }
+  });
+
+  it("names an agency once at the top of its page, and links to what it paid", () => {
+    const page = pages.get("mn/workforce/agency/human-services-dept")!;
+    expect(page).toContain('<h2 class="card-h" id="pr-agency-title">At a glance</h2>');
+    expect(page).toMatch(
+      /<a href="\/mn\/agencies\/payees\/\?agency=[^"]+#pe-all">Who it paid<\/a>/,
+    );
+    // A grouping isn't an agency and has no payments of its own.
+    for (const [path, html] of workforce.get("36")!)
+      if (path.includes("/agency/")) expect(html, path).not.toContain("Who it paid");
+  });
+});
+
 describe("a Workforce tab without a payroll file", () => {
   it("keeps Census's view and says why the city's payroll isn't here", () => {
     expect(data.extras?.payroll?.has("5553000")).toBe(false);
     const t = text(mke.get("wi/milwaukee/workforce")!);
     expect(t).toContain("March payroll, a one-month figure");
     expect(t).toContain("Why there's no payroll file here");
+    // Said at the top too, linked to the reason.
+    expect(mke.get("wi/milwaukee/workforce")).toContain(
+      'isn\'t on this site: <a href="#why-payroll">why</a>',
+    );
     expect(t).toContain("the portal doesn't allow automated collection");
     expect(t).not.toContain("How Milwaukee compares with other cities");
     expect([...mke.keys()].some((k) => k.startsWith("wi/milwaukee/workforce/"))).toBe(false);
