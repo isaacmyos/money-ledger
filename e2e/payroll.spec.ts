@@ -44,6 +44,8 @@ const PAGES = {
   "illinois, pay so far in the year": "/il/workforce/",
   "district of columbia, state and local scope": "/dc/workforce/",
   oklahoma: "/ok/workforce/",
+  "memphis, yearly roster as of a month": "/tn/memphis/workforce/",
+  "kansas city, no job level and dated counts": "/mo/kansas-city/workforce/",
 } as const;
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

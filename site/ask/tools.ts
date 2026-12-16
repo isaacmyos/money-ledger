@@ -807,7 +807,7 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
   const who = pub.headcountDuringYear
     ? `${countText(y.headcount)} people held a position during the year`
     : day.kind === "roster"
-      ? `${countText(y.headcount)} employees on the roster ${day.updated === "read" ? "as read on" : "last updated"} ${y.headcountDate}, which the publisher replaces ${day.cadence}`
+      ? `${countText(y.headcount)} employees on the roster ${day.asOf !== undefined ? `as of ${day.asOf} (published ${y.headcountDate})` : `${day.updated === "read" ? "as read on" : "last updated"} ${y.headcountDate}`}, which the publisher replaces ${day.cadence}`
       : day.kind === "unstated"
         ? `${countText(y.headcount)} employees in the year's count (the publisher doesn't say which day it is taken)`
         : `${countText(y.headcount)} employees on ${y.headcountDate}`;
@@ -818,6 +818,8 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
         ? `${place.name}'s payroll, ${y.label}: ${who}; ${dollars(y.wages)} in ${paid}. The file gives gross pay only, with no overtime figure.`
         : `${place.name}'s payroll, ${y.label}: ${who}; ${dollars(y.wages)} in ${paid}, ${dollars(y.overtime)} of it overtime (${pctText((y.overtime / y.wages) * 100)}).`,
   ];
+  if (pub.jobs === false)
+    summary.push("The file has no job titles: it counts employees by department only.");
   if (y.medianSalary !== null)
     summary.push(`The median full-time salary was ${salaryText(y.medianSalary)} a year.`);
   if (prev !== undefined)

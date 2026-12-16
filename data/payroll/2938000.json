@@ -47,10 +47,11 @@
   ],
   "suppression": {
     "minimum": 3,
-    "note": "Departments and agencies with fewer than 3 people are never listed by name: they are counted together as \"Other\". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people."
+    "note": "Agencies with fewer than 3 people are never listed by name: they are counted together as \"Other\". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people."
   },
   "fields": {
     "payRates": false,
+    "jobs": false,
     "hireDates": false,
     "schedule": { "kind": "none" },
     "temporary": false,
@@ -59,7 +60,7 @@
     "headcount": { "kind": "date" }
   },
   "labels": {
-    "job": { "one": "department", "many": "departments" },
+    "job": { "one": "job title", "many": "job titles" },
     "division": { "one": "division", "many": "divisions" }
   },
   "aspepBand": {
@@ -460,19 +461,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "kcfd",
-            "name": "KCFD",
-            "n": 1236,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 1236 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -492,19 +481,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "kc-water",
-            "name": "KC Water",
-            "n": 741,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 741 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -524,19 +501,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "aviation",
-            "name": "Aviation",
-            "n": 368,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 368 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -556,19 +521,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "public-works",
-            "name": "Public Works",
-            "n": 358,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 358 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -588,19 +541,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "parks-and-recreation",
-            "name": "Parks and Recreation",
-            "n": 277,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 277 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -620,19 +561,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "health",
-            "name": "Health",
-            "n": 195,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 195 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -652,19 +581,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "general-services",
-            "name": "General Services",
-            "n": 161,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 161 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -684,19 +601,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "city-planning-and-development",
-            "name": "City Planning and Development",
-            "n": 104,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 104 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -716,19 +621,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "neighborhoods-and-community-services",
-            "name": "Neighborhoods & Community Services",
-            "n": 101,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 101 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -748,19 +641,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "finance",
-            "name": "Finance",
-            "n": 87,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 87 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -780,19 +661,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "law",
-            "name": "Law",
-            "n": 66,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 66 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -812,19 +681,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "municipal-court",
-            "name": "Municipal Court",
-            "n": 65,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 65 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -844,19 +701,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "city-manager-s-office",
-            "name": "City Manager's Office",
-            "n": 58,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 58 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -876,19 +721,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "convention-and-entertainment-facilities",
-            "name": "Convention & Entertainment Facilities",
-            "n": 58,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 58 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -908,19 +741,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "human-resources",
-            "name": "Human Resources",
-            "n": 46,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 46 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -940,19 +761,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "mayor-council",
-            "name": "Mayor/Council",
-            "n": 43,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 43 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -972,19 +781,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "housing",
-            "name": "Housing",
-            "n": 29,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 29 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -1004,19 +801,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "civil-rights-and-equal-opportunity",
-            "name": "Civil Rights and Equal Opportunity",
-            "n": 17,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 17 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -1036,19 +821,7 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "city-auditor",
-            "name": "City Auditor",
-            "n": 8,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 8 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       },
       {
@@ -1068,409 +841,12 @@
         "code": null,
         "divisions": null,
         "otherDivisions": null,
-        "jobs": [
-          {
-            "id": "city-clerk",
-            "name": "City Clerk",
-            "n": 4,
-            "wages": 0,
-            "overtime": 0,
-            "salary": null,
-            "averageTenure": null,
-            "schedule": { "fullTime": 0, "partTime": 0, "other": 4 },
-            "temporary": 0
-          }
-        ],
+        "jobs": [],
         "otherJobs": null
       }
     ],
     "otherAgencies": null,
-    "jobs": [
-      {
-        "id": "kcfd",
-        "name": "KCFD",
-        "n": 1236,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 1236 },
-        "temporary": 0,
-        "agencies": [{ "id": "kcfd", "name": "KCFD", "n": 1236 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "kc-water",
-        "name": "KC Water",
-        "n": 741,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 741 },
-        "temporary": 0,
-        "agencies": [{ "id": "kc-water", "name": "KC Water", "n": 741 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "aviation",
-        "name": "Aviation",
-        "n": 368,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 368 },
-        "temporary": 0,
-        "agencies": [{ "id": "aviation", "name": "Aviation", "n": 368 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "public-works",
-        "name": "Public Works",
-        "n": 358,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 358 },
-        "temporary": 0,
-        "agencies": [{ "id": "public-works", "name": "Public Works", "n": 358 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "parks-and-recreation",
-        "name": "Parks and Recreation",
-        "n": 277,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 277 },
-        "temporary": 0,
-        "agencies": [{ "id": "parks-and-recreation", "name": "Parks and Recreation", "n": 277 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "health",
-        "name": "Health",
-        "n": 195,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 195 },
-        "temporary": 0,
-        "agencies": [{ "id": "health", "name": "Health", "n": 195 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "general-services",
-        "name": "General Services",
-        "n": 161,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 161 },
-        "temporary": 0,
-        "agencies": [{ "id": "general-services", "name": "General Services", "n": 161 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "city-planning-and-development",
-        "name": "City Planning and Development",
-        "n": 104,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 104 },
-        "temporary": 0,
-        "agencies": [
-          {
-            "id": "city-planning-and-development",
-            "name": "City Planning and Development",
-            "n": 104
-          }
-        ],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "neighborhoods-and-community-services",
-        "name": "Neighborhoods & Community Services",
-        "n": 101,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 101 },
-        "temporary": 0,
-        "agencies": [
-          {
-            "id": "neighborhoods-and-community-services",
-            "name": "Neighborhoods & Community Services",
-            "n": 101
-          }
-        ],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "finance",
-        "name": "Finance",
-        "n": 87,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 87 },
-        "temporary": 0,
-        "agencies": [{ "id": "finance", "name": "Finance", "n": 87 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "law",
-        "name": "Law",
-        "n": 66,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 66 },
-        "temporary": 0,
-        "agencies": [{ "id": "law", "name": "Law", "n": 66 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "municipal-court",
-        "name": "Municipal Court",
-        "n": 65,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 65 },
-        "temporary": 0,
-        "agencies": [{ "id": "municipal-court", "name": "Municipal Court", "n": 65 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "city-manager-s-office",
-        "name": "City Manager's Office",
-        "n": 58,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 58 },
-        "temporary": 0,
-        "agencies": [{ "id": "city-manager-s-office", "name": "City Manager's Office", "n": 58 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "convention-and-entertainment-facilities",
-        "name": "Convention & Entertainment Facilities",
-        "n": 58,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 58 },
-        "temporary": 0,
-        "agencies": [
-          {
-            "id": "convention-and-entertainment-facilities",
-            "name": "Convention & Entertainment Facilities",
-            "n": 58
-          }
-        ],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "human-resources",
-        "name": "Human Resources",
-        "n": 46,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 46 },
-        "temporary": 0,
-        "agencies": [{ "id": "human-resources", "name": "Human Resources", "n": 46 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "mayor-council",
-        "name": "Mayor/Council",
-        "n": 43,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 43 },
-        "temporary": 0,
-        "agencies": [{ "id": "mayor-council", "name": "Mayor/Council", "n": 43 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "housing",
-        "name": "Housing",
-        "n": 29,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 29 },
-        "temporary": 0,
-        "agencies": [{ "id": "housing", "name": "Housing", "n": 29 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "civil-rights-and-equal-opportunity",
-        "name": "Civil Rights and Equal Opportunity",
-        "n": 17,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 17 },
-        "temporary": 0,
-        "agencies": [
-          {
-            "id": "civil-rights-and-equal-opportunity",
-            "name": "Civil Rights and Equal Opportunity",
-            "n": 17
-          }
-        ],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "city-auditor",
-        "name": "City Auditor",
-        "n": 8,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 8 },
-        "temporary": 0,
-        "agencies": [{ "id": "city-auditor", "name": "City Auditor", "n": 8 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      },
-      {
-        "id": "city-clerk",
-        "name": "City Clerk",
-        "n": 4,
-        "wages": 0,
-        "overtime": 0,
-        "salary": null,
-        "salaryHist": [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        ],
-        "tenureHist": [0, 0, 0, 0, 0, 0, 0, 0],
-        "averageTenure": null,
-        "schedule": { "fullTime": 0, "partTime": 0, "other": 4 },
-        "temporary": 0,
-        "agencies": [{ "id": "city-clerk", "name": "City Clerk", "n": 4 }],
-        "agencyCount": 1,
-        "otherAgencies": 0
-      }
-    ],
+    "jobs": [],
     "otherJobs": null
   },
   "reconciliation": [

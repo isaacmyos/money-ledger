@@ -295,13 +295,12 @@ async function main(): Promise<void> {
       },
       // The City's divisions are the agencies, with no level between them and the job title, so
       // the default labels stand. Category is the published full- or part-time field. No
-      // appointment type; one roster that the City replaces each year (the schema has no yearly
-      // cadence: "irregular" reads "from time to time"; asked for in docs/payroll-requests.md),
-      // dated by the day the City loaded it.
+      // appointment type; one roster that the City replaces each year, which the City dates
+      // "as of January 2025" (the month first; the day it loaded the table, headcountDate, after).
       fields: {
         schedule: { kind: "published" },
         temporary: false,
-        headcount: { kind: "roster", cadence: "irregular", updated: "stated" },
+        headcount: { kind: "roster", cadence: "annual", updated: "stated", asOf: "2025-01" },
       },
       notes,
     },

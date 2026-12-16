@@ -186,13 +186,14 @@ async function main(): Promise<void> {
       gaps: KC_GAPS,
       aspepBand: KC_ASPEP_BAND,
       // No full- or part-time field and no appointment type; each count is of one stated day.
+      // No job level either: the rows carry the department as a placeholder job, which the
+      // assembler drops (fields.jobs false), so the pages show no job titles at all.
       fields: {
         schedule: { kind: "none" },
         temporary: false,
         headcount: { kind: "date" },
+        jobs: false,
       },
-      // No job level: the department stands in (docs/payroll-requests.md).
-      labels: { job: { one: "department", many: "departments" } },
       notes,
     },
     years,

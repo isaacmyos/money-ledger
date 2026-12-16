@@ -263,6 +263,11 @@ const fields = z.strictObject({
    * December 13, 2026" wherever they give pay.
    */
   payToDate: z.literal(true).optional(),
+  /**
+   * false: the file has no job level at all (Kansas City's count by department). Every job list
+   * is then empty, and the pages show no job titles, job pages or job columns.
+   */
+  jobs: z.literal(false).optional(),
   /** Hire dates: years of service and their histograms. */
   hireDates: z.boolean(),
   schedule: scheduleField,
@@ -300,8 +305,25 @@ const fields = z.strictObject({
      */
     z.strictObject({
       kind: z.literal("roster"),
-      cadence: z.enum(["daily", "weekly", "biweekly", "monthly", "quarterly", "irregular"]),
+      cadence: z.enum([
+        "daily",
+        "weekly",
+        "biweekly",
+        "monthly",
+        "quarterly",
+        "annual",
+        "irregular",
+      ]),
       updated: z.enum(["stated", "read"]),
+      /**
+       * The month the publisher dates the roster by, when it gives a month but no day (Memphis:
+       * "Data is as of January 2025"). The pages then date the roster by it ("as of January
+       * 2025") and give `headcountDate` only as when it was published.
+       */
+      asOf: z
+        .string()
+        .regex(/^\d{4}-(0[1-9]|1[0-2])$/)
+        .optional(),
     }),
   ]),
 });
@@ -376,7 +398,7 @@ export const payrollFileSchema = z
       place: group,
       agencies: z.array(agency).min(1),
       otherAgencies: folded.nullable(),
-      jobs: z.array(jobTitle).min(1),
+      jobs: z.array(jobTitle),
       otherJobs: folded.nullable(),
     }),
     reconciliation: z.array(reconciliation),
@@ -432,15 +454,31 @@ export const payrollFileSchema = z
     if (f.latest.place.n !== last.headcount) issue("latest.place.n must equal the headcount");
     if (sumN(f.latest.agencies, f.latest.otherAgencies) !== last.headcount)
       issue("agencies and other agencies must add up to the headcount");
-    if (sumN(f.latest.jobs, f.latest.otherJobs) !== last.headcount)
-      issue("job titles and other titles must add up to the headcount");
-    for (const a of f.latest.agencies) {
-      if (sumN(a.jobs, a.otherJobs) !== a.n) issue(`${a.name}: its job titles must add up`);
+    // A file with no job level has no job lists anywhere; any other has them, adding up.
+    const noJobs = f.fields.jobs === false;
+    const jobLists = [
+      { jobs: f.latest.jobs, other: f.latest.otherJobs, n: last.headcount, who: "the file" },
+      ...f.latest.agencies.flatMap((a) => [
+        { jobs: a.jobs, other: a.otherJobs, n: a.n, who: a.name },
+        ...(a.divisions ?? []).map((d) => ({
+          jobs: d.jobs,
+          other: d.otherJobs,
+          n: d.n,
+          who: `${a.name} / ${d.name}`,
+        })),
+      ]),
+    ];
+    if (noJobs) {
+      if (jobLists.some((l) => l.jobs.length > 0 || l.other !== null))
+        issue("fields.jobs is false, but a job list is recorded");
+    } else {
+      if (f.latest.jobs.length === 0) issue("latest.jobs must list at least one job title");
+      for (const l of jobLists)
+        if (sumN(l.jobs, l.other) !== l.n) issue(`${l.who}: its job titles must add up`);
+    }
+    for (const a of f.latest.agencies)
       if (a.divisions !== null && sumN(a.divisions, a.otherDivisions) !== a.n)
         issue(`${a.name}: its divisions must add up`);
-      for (const d of a.divisions ?? [])
-        if (sumN(d.jobs, d.otherJobs) !== d.n) issue(`${a.name} / ${d.name}: jobs must add up`);
-    }
     for (const y of f.years) {
       const w = y.wages;
       if (Math.abs(w.regular + w.overtime + w.other - w.total) > 3)

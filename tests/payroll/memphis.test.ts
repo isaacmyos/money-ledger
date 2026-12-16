@@ -45,7 +45,7 @@ describe("Memphis payroll", () => {
       temporary: false,
       wages: false,
       payTypes: false,
-      headcount: { kind: "roster", cadence: "irregular", updated: "stated" },
+      headcount: { kind: "roster", cadence: "annual", updated: "stated", asOf: "2025-01" },
     });
     expect(file.labels).toEqual({
       job: { one: "job title", many: "job titles" },

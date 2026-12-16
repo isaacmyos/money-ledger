@@ -15,7 +15,7 @@ import { payeeLedger, payeePlan, payeesHref } from "../pages/payees.ts";
 import { deflator } from "../pages/inflation.ts";
 import { FEDERAL_FUNCTION_LABELS, revenueLabel, spendingLabel } from "../pages/labels.ts";
 import { placeScopes, scopeBase, tabsFor } from "../pages/tabs.ts";
-import { date } from "../ui/format.ts";
+import { date, MONTHS } from "../ui/format.ts";
 
 /** Where the build writes Ask AI's files, under dist/. */
 export const ASK_DIR = "_ask";
@@ -150,6 +150,8 @@ export interface AskPayroll {
     rates?: boolean;
     /** Wages are pay so far in the year, through this date (a roster's pay to date), not a year's. */
     payThrough?: string;
+    /** false: the file has no job level (no job titles at all). */
+    jobs?: boolean;
     /**
      * How the count is dated: one stated day, a day the publisher doesn't give (never quote the
      * internal date), or the publisher's current roster ("stated" its own update, "read" the day
@@ -158,7 +160,7 @@ export interface AskPayroll {
     day?:
       | { kind: "stated" }
       | { kind: "unstated" }
-      | { kind: "roster"; updated: "stated" | "read"; cadence: string };
+      | { kind: "roster"; updated: "stated" | "read"; cadence: string; asOf?: string };
   };
   href: string;
   jobsHref: string;
@@ -590,6 +592,7 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
       payTypes: p.fields.wages && p.fields.payTypes,
       headcountDuringYear: p.fields.headcount.kind === "year",
       rates: p.fields.payRates || p.fields.ratesWithoutSchedule === true,
+      jobs: p.fields.jobs !== false,
       ...(p.fields.payToDate === true
         ? { payThrough: plain(date(p.years.at(-1)!.headcountDate)) }
         : {}),
@@ -604,8 +607,14 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
                 biweekly: "every two weeks",
                 monthly: "each month",
                 quarterly: "each quarter",
+                annual: "each year",
                 irregular: "from time to time",
               }[p.fields.headcount.cadence],
+              ...(p.fields.headcount.asOf === undefined
+                ? {}
+                : {
+                    asOf: `${MONTHS[Number(p.fields.headcount.asOf.slice(5, 7)) - 1]} ${p.fields.headcount.asOf.slice(0, 4)}`,
+                  }),
             }
           : p.fields.headcount.kind === "date" && p.fields.headcount.stated === false
             ? { kind: "unstated" }

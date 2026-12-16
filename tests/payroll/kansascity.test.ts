@@ -69,8 +69,11 @@ describe("Kansas City workforce file", () => {
       wages: false,
       payTypes: false,
       headcount: { kind: "date" },
+      jobs: false,
     });
-    expect(file.labels.job).toEqual({ one: "department", many: "departments" });
+    expect(file.latest.jobs).toEqual([]);
+    expect(file.latest.otherJobs).toBeNull();
+    expect(file.suppression.note).toMatch(/^Agencies with fewer than 3 people/);
     for (const y of file.years) {
       expect(y.wages).toEqual({ total: 0, regular: 0, overtime: 0, other: 0 });
       expect(y.peoplePaid).toBe(0);
@@ -81,8 +84,9 @@ describe("Kansas City workforce file", () => {
     expect(file.latest.place.averageTenure).toBeNull();
     for (const a of file.latest.agencies) {
       expect(a.divisions, a.name).toBeNull();
-      // The department is its own (only) job-level row.
-      expect(a.jobs.map((j) => [j.name, j.n])).toEqual([[a.name, a.n]]);
+      // No job level: no job list anywhere.
+      expect(a.jobs).toEqual([]);
+      expect(a.otherJobs).toBeNull();
     }
   });
 

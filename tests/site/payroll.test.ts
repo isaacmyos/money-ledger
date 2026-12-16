@@ -304,7 +304,22 @@ describe("fields a file doesn't publish", () => {
           timeZone: "UTC",
         });
         const how = hc.updated === "read" ? "as read on" : "last updated";
-        expect(tab.replace(/\u00a0/g, " "), p.name).toContain(`roster ${how} ${day}`);
+        const plain = tab.replace(/\u00a0/g, " ");
+        if (hc.asOf === undefined) expect(plain, p.name).toContain(`roster ${how} ${day}`);
+        else {
+          // A month-only date leads; the day it went up follows as a secondary fact.
+          const month = new Date(`${hc.asOf}-01T00:00:00Z`).toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC",
+          });
+          expect(plain, p.name).toContain(
+            `roster as of ${month}, ${hc.updated === "read" ? "read on" : "published"} ${day}`,
+          );
+          expect(plain, p.name).not.toContain(`last updated ${day}`);
+        }
+        if (hc.cadence === "annual")
+          expect(plain, p.name).toContain("replaces its roster each year");
         expect(tab, p.name).toMatch(/replaces its roster (each|every|from)/);
         expect(tab, p.name).not.toMatch(/counted once a year|on the last day of/i);
       }
@@ -330,6 +345,22 @@ describe("fields a file doesn't publish", () => {
       }
       // A publisher named for a plural noun takes a bare apostrophe.
       expect(tab, p.name).not.toMatch(/(Resources|Services|Affairs)'s/);
+      // No job level: no list or pages of job titles, and the sentence says so once.
+      if (p.fields.jobs === false) {
+        expect(tab, p.name).toMatch(/no job titles/);
+        expect(
+          own.some(([path]) => /\/workforce\/(jobs|job)(\/|$)/.test(path)),
+          p.name,
+        ).toBe(false);
+        expect(tab, p.name).not.toMatch(/Job titles \d|see every one/);
+      }
+      // A count on a day the publisher names, not the year's last, never says "last day".
+      if (p.fields.headcount.kind === "date" && p.fields.headcount.stated !== false)
+        if (p.years.some((y) => y.headcountDate !== y.periodEnd))
+          for (const [path, html] of own)
+            expect(text(html), path).not.toMatch(
+              /last day of (the|each) (year|calendar year|fiscal year)/,
+            );
       // A file with no pay-type split never claims to check overtime.
       if (!p.fields.payTypes) expect(tab, p.name).not.toMatch(/wages and overtime equal/);
       // One year (or one roster): no trend, no change from or since an earlier year, no range.
@@ -344,7 +375,7 @@ describe("fields a file doesn't publish", () => {
       }
       if (missing)
         expect(tab, p.name).toMatch(
-          /payroll file publishes (no |salaries but no |pay rates but no |gross pay only, with no )/,
+          /(payroll )?file publishes (no |salaries but no |pay rates but no |gross pay only, with no )/,
         );
       seen.add(p.name);
     }

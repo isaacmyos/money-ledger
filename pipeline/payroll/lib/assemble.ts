@@ -28,9 +28,17 @@ export function suppressionNote(
   labels: PayrollFile["labels"] = DEFAULT_LABELS,
   /** Whether the file has a division level at all; the note names only levels it has. */
   divisions = true,
+  /** Whether the file has a job level at all. */
+  hasJobs = true,
 ): string {
-  const jobs = labels.job.many.charAt(0).toUpperCase() + labels.job.many.slice(1);
-  return `${divisions ? `${jobs}, ${labels.division.many} and` : `${jobs} and`} agencies with fewer than ${MIN_GROUP} people are never listed by name: they are counted together as "Other". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people.`;
+  const levels = [
+    ...(hasJobs ? [labels.job.many] : []),
+    ...(divisions ? [labels.division.many] : []),
+    "agencies",
+  ];
+  const named =
+    levels.length === 1 ? levels[0]! : `${levels.slice(0, -1).join(", ")} and ${levels.at(-1)!}`;
+  return `${named.charAt(0).toUpperCase()}${named.slice(1)} with fewer than ${MIN_GROUP} people are never listed by name: they are counted together as "Other". No employee's name or ID is stored or shown; every figure is a total, an average or a count of people.`;
 }
 export const SUPPRESSION_NOTE = suppressionNote();
 
@@ -59,6 +67,8 @@ export interface PlaceMeta {
     ratesWithoutSchedule?: true;
     /** Wages are pay so far in the year, through the headcount date (a roster's pay to date). */
     payToDate?: true;
+    /** false: no job level; every job list is left empty (Kansas City's count by department). */
+    jobs?: false;
   };
   /** The job and division levels' names, when they aren't job titles and divisions. */
   labels?: Partial<PayrollFile["labels"]>;
@@ -147,7 +157,12 @@ export function assemblePayroll(
     headcount: meta.fields?.headcount ?? { kind: "date" },
     ...(meta.fields?.ratesWithoutSchedule === true ? { ratesWithoutSchedule: true as const } : {}),
     ...(meta.fields?.payToDate === true ? { payToDate: true as const } : {}),
+    ...(meta.fields?.jobs === false ? { jobs: false as const } : {}),
   };
+  // No job level: the aggregation's job lists (one stand-in row per group) are dropped.
+  const noJobs = meta.fields?.jobs === false;
+  const jobless = <T extends { jobs: unknown[]; otherJobs: unknown }>(g: T): T =>
+    noJobs ? { ...g, jobs: [], otherJobs: null } : g;
   const file: PayrollFile = {
     schemaVersion: PAYROLL_SCHEMA_VERSION,
     placeId: meta.placeId,
@@ -164,6 +179,7 @@ export function assemblePayroll(
       note: suppressionNote(
         labels,
         d.agencies.some((a) => a.divisions !== null),
+        meta.fields?.jobs !== false,
       ),
     },
     fields,
@@ -173,10 +189,13 @@ export function assemblePayroll(
     latest: {
       year: last.period.year,
       place: { ...d.place, name: meta.name },
-      agencies: d.agencies.map(({ key: _key, ...a }) => a),
+      agencies: d.agencies.map(({ key: _key, ...a }) => ({
+        ...jobless(a),
+        divisions: a.divisions === null ? null : a.divisions.map(jobless),
+      })),
       otherAgencies: d.otherAgencies,
-      jobs: d.jobs,
-      otherJobs: d.otherJobs,
+      jobs: noJobs ? [] : d.jobs,
+      otherJobs: noJobs ? null : d.otherJobs,
     },
     reconciliation,
     notes: meta.notes,
