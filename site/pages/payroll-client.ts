@@ -17,8 +17,8 @@ function init(): void {
   const body = table?.tBodies[0];
   if (table === null || input === null || body === undefined) return;
   const empty = document.getElementById("pr-jobs-empty");
-  // The first rows show until "Show all"; a search shows every match, so the control steps aside.
-  const fold = Number(table.dataset["fold"] ?? "") || 0;
+  // The first rows show until "Show all" (by their place in the table, so a new order folds the
+  // same way); a search shows every match, so the control steps aside.
   const more = document.getElementById("pr-jobs-more");
   const status = document.getElementById("pr-jobs-status");
   const heads = [...(table.tHead?.rows[0]?.cells ?? [])];
@@ -39,7 +39,6 @@ function init(): void {
         : (b.nums[col - 1] ?? 0) - (a.nums[col - 1] ?? 0) || (a.name < b.name ? -1 : 1),
     );
     body.append(...sorted.map((x) => x.r));
-    if (fold > 0) sorted.forEach((x, i) => x.r.classList.toggle("st-x", i >= fold));
     heads.forEach((h, i) => {
       if (i === col) h.setAttribute("aria-sort", col === 0 ? "ascending" : "descending");
       else h.removeAttribute("aria-sort");
@@ -53,10 +52,8 @@ function init(): void {
       x.r.hidden = words !== "" && !x.name.includes(words);
       if (!x.r.hidden) shown++;
     }
-    if (fold > 0) {
-      table.classList.toggle("pr-all", words !== "");
-      if (more !== null) more.hidden = words !== "";
-    }
+    table.classList.toggle("pr-all", words !== "");
+    if (more !== null) more.hidden = words !== "";
     if (empty !== null) empty.hidden = shown > 0;
     if (status !== null)
       status.textContent = words === "" ? "" : `${shown} job title${shown === 1 ? "" : "s"} shown`;

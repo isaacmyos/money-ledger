@@ -112,8 +112,12 @@ describe("the Workforce tab with a payroll file", () => {
     expect(pages.has("mn/workforce/jobs")).toBe(true);
     const list = pages.get("mn/workforce/jobs")!;
     // Every title is a row; past the first JOBS_FOLD they wait behind "Show all".
-    expect(list.match(/<tr(?: class="st-x")?><th scope="row">/g)?.length).toBe(L.jobs.length);
-    expect(list.match(/<tr class="st-x">/g)?.length).toBe(L.jobs.length - JOBS_FOLD);
+    expect(list.match(/<tr><th scope="row">/g)?.length).toBe(L.jobs.length);
+    expect(list).toContain('<table class="st-table pr-table pr-folded" id="pr-jobs-table">');
+    // The stylesheet folds at the same row as the page says.
+    expect(readFileSync(join(ROOT, "site", "ui", "payroll.css"), "utf8")).toContain(
+      `tr:nth-child(n + ${JOBS_FOLD + 1})`,
+    );
     expect(list).toContain(`Show all ${L.jobs.length.toLocaleString("en-US")} job titles`);
     expect(list).toContain('src="/payroll.js"');
   });

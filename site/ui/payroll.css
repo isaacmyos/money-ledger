@@ -166,9 +166,10 @@
   letter-spacing: var(--tracking-display);
 }
 
-/* The list of every title folds after its first rows; a search shows every match. */
-.fold .pr-table.pr-all tr.st-x:not([hidden]) {
-  display: table-row;
+/* The list of every title shows its first 100 rows (JOBS_FOLD in pages/payroll.ts) until "Show
+   all"; a search (.pr-all) shows every match. */
+.fold:has(.st-more-in:not(:checked)) .pr-folded:not(.pr-all) tbody tr:nth-child(n + 101) {
+  display: none;
 }
 
 #pr-jobs-more[hidden] {

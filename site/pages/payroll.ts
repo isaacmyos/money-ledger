@@ -62,7 +62,7 @@ export const DIVISION_PAGE_MIN = 250;
 /** Job titles with this many people, or the TOP largest if that is more, may get a page. */
 export const JOB_PAGE_MIN = 50;
 export const JOB_PAGE_TOP = 150;
-/** Rows of the list of every title shown before "Show all". */
+/** Rows of the list of every title shown before "Show all" (payroll.css says the same: 101). */
 export const JOBS_FOLD = 100;
 
 export interface PagePlan {
@@ -1818,12 +1818,13 @@ function jobsPage(c: Context, p: PayrollFile): PayrollPage {
   const L = p.latest;
   const plan = pagePlan(p);
   // The largest JOBS_FOLD show until the reader asks for all, as the other tables fold; a search
-  // shows every match (payroll-client.ts).
+  // shows every match (payroll-client.ts). The rows past it are hidden by their place in the
+  // table (payroll.css, :nth-child), not a class on each, so the list stays as light as before.
   const fold = L.jobs.length > JOBS_FOLD + 4 ? JOBS_FOLD : null;
   const rows = L.jobs
     .map(
-      (j, i) =>
-        `<tr${fold !== null && i >= fold ? ' class="st-x"' : ""}><th scope="row">${plan.jobs.has(j.id) ? `<a href="${esc(jobHref(c, j))}">${esc(j.name)}</a>` : esc(j.name)}</th><td>${esc(count(j.n))}</td>${payCells(
+      (j) =>
+        `<tr><th scope="row">${plan.jobs.has(j.id) ? `<a href="${esc(jobHref(c, j))}">${esc(j.name)}</a>` : esc(j.name)}</th><td>${esc(count(j.n))}</td>${payCells(
           p,
           j,
         )
@@ -1847,7 +1848,7 @@ function jobsPage(c: Context, p: PayrollFile): PayrollPage {
     fold === null
       ? ""
       : `<label class="st-more" id="pr-jobs-more"><input class="st-more-in" type="checkbox"><span class="st-more-off">Show all ${esc(nOf(L.jobs.length, jobOne(p), jobsWord(p)))}</span><span class="st-more-on">Show the first ${fold}</span></label>`;
-  const table = `<div class="fold"><div class="st-wrap" tabindex="0" role="region" aria-label="Every ${esc(jobOne(p))}"><table class="st-table pr-table" id="pr-jobs-table" data-fold="${fold ?? ""}"><caption class="sr">Every ${esc(jobOne(p))}, largest first</caption><thead><tr><th scope="col">${esc(capital(jobOne(p)))}</th>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${more}</div><p class="cap" id="pr-jobs-empty" hidden>No ${esc(jobOne(p))} matches. Names are the publisher's own, often shortened: try one word.</p><p class="sr" id="pr-jobs-status" aria-live="polite"></p>`;
+  const table = `<div class="fold"><div class="st-wrap" tabindex="0" role="region" aria-label="Every ${esc(jobOne(p))}"><table class="st-table pr-table${fold === null ? "" : " pr-folded"}" id="pr-jobs-table"><caption class="sr">Every ${esc(jobOne(p))}, largest first</caption><thead><tr><th scope="col">${esc(capital(jobOne(p)))}</th>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${more}</div><p class="cap" id="pr-jobs-empty" hidden>No ${esc(jobOne(p))} matches. Names are the publisher's own, often shortened: try one word.</p><p class="sr" id="pr-jobs-status" aria-live="polite"></p>`;
   const body = `<div class="pr">${crumbs([{ label: "Workforce", href: `${base}/` }, { label: Jobs(p) }])}${pageHead(
     {
       title: `Every ${jobOne(p)}`,
