@@ -83,17 +83,27 @@ Severity: **H** is wrong, broken or very heavy; **M** is confusing, inconsistent
 
 The first version of P1 drew the other orders lazily on every sort table over 60 rows. That hid the other orders without JavaScript on the national findings page (64 cities), and `e2e/findings.spec.ts` "the national view sorts" timed out on the hidden label. Lazy orders are now opt-in, and only the Payees tab's two tables use them (`3a3285c`). Every other table draws each order in full, as before. A unit test checks that a table that doesn't opt in still sorts without JavaScript.
 
+## Second round (after the first fixes were pushed)
+
+The leftovers worth doing, done:
+
+| # | What | Commit |
+| --- | --- | --- |
+| R1 | **Text-only cards beside the next card.** A file with no hire dates, pay rates or schedule (Maryland, Texas, Kansas City) has an org card that is only a few lines of text, and it took the full width with its text in the left 60%. On the tab it now sits beside the trend chart; on an agency's page it sits with its notes beside the years; on a division's page it sits beside the notes. The first screen at 1280 px now reaches the chart. | `eaabd77` |
+| R2 | **A payee's years beside the agencies that paid it.** Both are now on the first screen at 1280 px, instead of the years filling the width with three narrow columns. | `eaabd77` |
+| R3 | **The popover close button is drawn in CSS** (was L2's suggestion). Every exact-figure popover had carried the same 230-byte SVG. Minnesota's Payees tab went from 319 KB to 295 KB and Kansas City's from 914 KB to 868 KB. Pages over 300 KB went from 70 to 56. | `1c81d26` |
+| R4 | **Ask AI's hint follows the page** (was L5): "Ask about employees, agencies, pay…" on the Workforce tab, payees on the Payees tab, and so on. | `b2d8ea4` |
+
 ## What's left
 
 | # | What | Why not here | Suggested owner |
 | --- | --- | --- | --- |
-| L1 | Kansas City's checkbook lists 869 programs and funds as "departments" ("Accounts", "Debt Service", "Streetcar Extension Grant"). That makes the heaviest Payees tab (914 KB) and an "Every department" table that isn't one. | Pipeline data (`pipeline/checkbooks/kansascity/`): group by the department the program belongs to, if the file has it. | Checkbook pipeline |
-| L2 | 70 pages are still over 300 KB. Most are budget tabs (California 1.1 MB, Hawaii 933 KB), which weren't in scope. In scope: 15 Payees tabs (305 to 914 KB) and the title lists of Massachusetts (397 KB) and Washington (310 KB). | The cheapest site-wide saving is the popover close button: its inline SVG (about 230 bytes) is in every popover. A CSS-drawn ✕ would save about 45 KB on Minnesota's Payees tab alone. The title lists could load rows past the first 100 from JSON, as "Every payee" does. | Design system; payroll pages |
+| L1 | Kansas City's checkbook lists 869 programs and funds as "departments" ("Accounts", "Debt Service", "Streetcar Extension Grant"). That makes the heaviest Payees tab (868 KB) and an "Every department" table that isn't one. | Pipeline data (`pipeline/checkbooks/kansascity/`): group by the department the program belongs to, if the file has it. | Checkbook pipeline |
+| L2 | 56 pages are still over 300 KB. Most are budget tabs (California 1.1 MB, Hawaii 933 KB), which weren't in scope. In scope: 16 Payees tabs (up to 868 KB) and the title lists of Massachusetts (397 KB) and Washington (311 KB). | The Payees tabs' remaining weight is their rows and sparklines; the title lists could load rows past the first 100 from JSON, as "Every payee" does. | Payroll and payee pages |
 | L3 | Publisher names are clumsy where the data spells them that way: "from City of Seattle, Seattle Department of Human Resources' files". Virginia Beach's stamp says "roster last updated December 14", while its definition says "read on December 15". | `publisher` and `definitions` are pipeline data. | Payroll pipeline |
-| L4 | Positions files (Maryland, New York State, Texas) have only one or two key figures. Maryland's tiles are half the page wide each, and its division pages are one number and a caveat. | Nothing else is published to show. Two tiles could share a row with the stamp, but that's a design-system change to `kpis`. | Design system |
-| L5 | Ask AI's placeholder says "Ask about spending, budgets, payees…" on every page, the Workforce tab included. | Minor. It could follow the suggestions' kind. | Ask AI |
-| L6 | There is no "new conversation" control, and the conversation is lost when the drawer is reloaded. | Matches the Minnesota site. | Ask AI |
-| L7 | The Payees tab's label differs from its page title (P4). | Owner's call. | Owner |
+| L4 | Positions files (Maryland, New York State, Texas) still have only one or two key figures, each half the page wide. | Nothing else is published to show. A narrower two-tile row is a design-system change to `kpis`. | Design system |
+| L5 | There is no "new conversation" control, and the conversation is lost when the drawer is reloaded. | Matches the Minnesota site. | Ask AI |
+| L6 | The Payees tab's label differs from its page title (P4). | Owner's call. | Owner |
 
 ## Checks run
 
