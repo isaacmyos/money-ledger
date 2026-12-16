@@ -11,11 +11,11 @@ Tools used: `gh` (read-only), `git` history, `npx knip` and `npx jscpd` (run wit
 | 1 | CI has been red on `main` since December 12; the browser tests haven't run on `main` since | High | Cause fixed (`a2a2cfd`); gate recommended |
 | 2 | `main` is unprotected and pushes don't wait for CI | High | Advice below |
 | 3 | Every scheduled refresh has failed (2 of 2) | High | Both causes fixed |
-| 4 | Screenshots are 60% of the repository's history | High (cost grows) | Recommendation |
+| 4 | Screenshots are 60% of the repository's history | High (cost grows) | Fixed going forward (`a8fc2de`); history kept |
 | 5 | Generated data is committed whole, and large files are rewritten on each rebuild | Medium-high | Recommendation |
-| 6 | Per-place pipelines copy the same code (244 clones, 3,559 lines) | Medium | Partly fixed |
+| 6 | Per-place pipelines copy the same code (244 clones, 3,559 lines) | Medium | Mostly fixed (payroll and checkbook helpers); budget prefetch left |
 | 7 | Folder names are inconsistent, and the site build depends on them | Medium | Recommendation |
-| 8 | Unvalidated JSON at boundaries: 130 `JSON.parse(...) as T`; no schema for `data/inventory/` | Medium | Recommendation |
+| 8 | Unvalidated JSON at boundaries: 130 `JSON.parse(...) as T`; no schema for `data/inventory/` | Medium | Fixed (163 casts to 3) |
 | 9 | The architecture doc was out of date and there was no yearly runbook | Medium | Fixed |
 | 10 | No Dependabot, no issue or PR templates; actions run on deprecated Node 20 | Medium | Fixed (Dependabot will bump the actions) |
 
@@ -37,6 +37,24 @@ Tools used: `gh` (read-only), `git` history, `npx knip` and `npx jscpd` (run wit
 | Local only | Deleted the merged local branch `hold/sacramento-checkbook` (never pushed) |
 
 None of these touch `site/pages/payroll.ts`, `pipeline/payroll/`, `tests/payroll/`, the page frame, `site/ask/` or the local-governments files, which other work was changing at the time.
+
+## Fixed in the follow-up (December 16, afternoon)
+
+| Commit | What |
+| --- | --- |
+| `6c17fc0` Read JSON through one zod-checked helper | `pipeline/lib/read-json.ts`: `readJson(path, schema)`, `parseJson`, `checkJson`; errors name the file and each zod issue (at most ten). The site loader, the raw-file manifests (now zod schemas, checked by `tests/manifest.test.ts`), `schema/geo.ts` for the map, and Ask AI's request body, methods file and cached answers (finding 8, and 3.5) |
+| `5175435` Inventory schema | `schema/inventory.ts` names every form the agents' values take; `tests/inventory.test.ts` checks all 115 files; `scripts/queue.ts` and `pipeline/payroll/gaps.ts` read through it with byte-identical output (finding 8) |
+| `09d7462` Payroll | All 89 casts gone. Shared `pipeline/lib/arcgis.ts`, `soda.ts`, `ckan.ts`; `keepPageSource` (20 copies), `cachePayrollFileWithRetry` (9), `sodaQueryUrl` (18), `arcgisQueryUrl` (9), one `soqlCents` (4). All 38 places rebuilt offline with no change (findings 6 and 8) |
+| `c6096d0` Checkbooks | All 32 casts gone; shared `readTableTotal(s)` (4 copies), `arcgisStatisticsUrl`, `CENSUS_GIVEN_NAMES` (4 copies). The 18 places touched rebuilt offline with no change (findings 6 and 8) |
+| `56cf920` Budgets, findings, transparency, flows, census, pensions, federal | The remaining casts, through existing schemas where there was one (place files, `data/cities.json`, the FAC file, transparency evidence). The FAC file's schema gains `uei`, which it dropped. Rebuilt offline with no change; `volcker.ts` (not idempotent against hand edits) gives the same output as before (finding 8) |
+| `a8fc2de` Screenshots | Shot scripts write to `docs/screenshots/`, now gitignored; the pictures the docs show are in `docs/images/` (the README's hero as a 75 KB JPEG); `tests/repo-images.test.ts` keeps every tracked picture there and under 300 KB. Tracked pictures: 253 files and 64.7 MB before, 112 files and 13.5 MB after. History is not rewritten, so `.git` stays about 146 MB (finding 4) |
+| `5a1aef2` Build time | The per-page budget above (3.8) |
+| `cacc7fd` Manifests | Seven more hand-written "replace by URL, else push" updates use `upsertEntry` (1.3) |
+| `82c6ef6`, `d00010e` Site tests' memory | The whole site is rendered once per run, a group at a time, to gzipped files the site tests read one page at a time; the site tests run with a 1,152 MB heap. Largest process per file: 2.2 to 3.0 GB before, about 1.3 GB after (3.8) |
+
+This commit also adds `timeout-minutes: 30` to `ci.yml` (1.4).
+
+Left: 3 casts on purpose (two in browser code, `site/ask/client.ts` and `site/ui/interactions.ts`, where zod would add about 50 KB to the pages' scripts; one in `pipeline/local/`, which another agent owns). Budget `prefetchDocuments` and the checkbook `cityRatioChecks` wrapper (3.1) are not done. Folder renames (3.2) wait for a quiet moment in each dataset.
 
 ## 1. CI and GitHub
 
@@ -140,7 +158,7 @@ None of these touch `site/pages/payroll.ts`, `pipeline/payroll/`, `tests/payroll
 
 ### 3.8 Tests and build time
 
-- **Build time.** `npm run build` now renders 9,547 pages and took 35 s on the shared machine (37 s wall clock), against the 5 s target in CONTRIBUTING and ARCHITECTURE. The 8 s limit only fails with `ML_STRICT_BUILD_TIME=1`, which nothing sets, so the budget is no longer enforced anywhere. Either restate the budget per page (for example milliseconds per page, measured in CI) or turn the limit back on at a realistic number (S).
+- **Build time.** Fixed in `5a1aef2`: the budget is 2.5 ms a page (`site/build-time.ts`); past it the build warns and CI annotates the run, and only `ML_STRICT_BUILD_TIME=1` fails (past 4 ms a page). The original finding: `npm run build` now renders 9,547 pages and took 35 s on the shared machine (37 s wall clock), against the 5 s target in CONTRIBUTING and ARCHITECTURE. The 8 s limit only fails with `ML_STRICT_BUILD_TIME=1`, which nothing sets, so the budget is no longer enforced anywhere. Either restate the budget per page (for example milliseconds per page, measured in CI) or turn the limit back on at a realistic number (S).
 
 - 255 test files under `tests/`, mirroring `pipeline/` (one file per place for budgets, checkbooks and payroll) plus site, UI and schema tests; 13 Playwright specs in `e2e/`. Raw-file reconciliation tests skip themselves where `data/raw/` is missing (83 files use `skipIf` on a cached file), so CI and a fresh clone run the same suite minus those.
 - The full suite takes several minutes and a lot of memory; the documented low-memory command (`--pool=forks --maxWorkers=1`) is now in README and CONTRIBUTING. On the shared 8 GB machine the full suite at `9ca5ab2` (`npx vitest run --pool=forks --maxWorkers=1`) took 12 minutes: 253 files passed, 5 skipped, and two workers were killed for memory (`tests/site/pages.test.ts`, `tests/site/findings.test.ts`), both of which pass when run alone (61 and 21 tests). The slowest files are the ones that render the whole site's data: `tests/site/pages.test.ts` (43 s alone), `tests/checkbooks/ledger.test.ts` (44 s), `tests/transparency/pages.test.ts` (37 s), `tests/site/payees.test.ts` (25 s) and `tests/site/sentences.test.ts` (14 s, with a 120-second limit for over 9,000 pages); the top ten files take 88% of the measured test time. Each loads and validates `data/` on its own. Recommended (M): split vitest into two projects, `unit` (fast, every push) and `site` (renders everything), load the site data once per worker through `site/validated-cache.ts`, and give the `site` project its own memory-aware settings, so a memory kill is reported as such and not as a mystery failure.
