@@ -3,8 +3,29 @@ node_modules
 package-lock.json
 playwright-report
 test-results
-data/places
-data/index.json
 docs
+
+# Generated data. The pipelines write every file here through formatJson (pipeline/lib/json.ts), so
+# it is already in Prettier's format, and reading 350 MB of it took minutes of every `npm run check`.
+# Still checked: all code, and the data edited by hand (data/transparency/, data/inventory/,
+# data/gaps.json, data/checkbooks/LICENSES.md). tests/prettierignore.test.ts keeps this list to
+# generated data.
+data/budgets
+data/census
+data/checkbooks/*.json
 data/checkbooks/payees
+data/cities.json
+data/federal
+data/findings
+data/flows
+data/geo
+data/index.json
 data/local
+data/mappings
+data/payroll
+data/pensions
+data/places
+data/prices
+data/raw-manifests
+data/sources
+data/workforce
