@@ -76,6 +76,7 @@ Held back so far (December 16, 2026), all from Census revising its 2022 unit fil
 - **Illinois:** townships' debt, 2022: $74.4 million in the unit file against $76.2 million published (long-term debt, item 49U), 97.7%.
 - **Pennsylvania:** townships' revenue and spending, 2022: 99.7% and 99.65% (items E29, E89, U99 and others revised).
 - **California:** cities' revenue, 2022: 99.72%.
+- **Iowa:** cities' revenue, 2022: 99.2% (special assessments, item U20, are -$15.4 million in the unit file and $36.6 million published).
 
 A held state gets a reader's reason through the gaps mechanism: add it to `HELD` in `pipeline/local/gaps.ts` and run `npx tsx pipeline/local/gaps.ts`, which writes its `local` entry in `data/gaps.json` (reason `not_reconciled`). Its Local tab then says why, links Census's finance page, and points to the state-and-local totals and the Cities page; Ask AI's `get_local` gives the same reason. When Census publishes totals that match, rerun the state, remove it from `HELD`, and rerun the gaps writer.
 

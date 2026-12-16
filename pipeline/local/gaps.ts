@@ -11,6 +11,8 @@
 // - Illinois, townships' debt: $74.4 million in the unit file, $76.2 million published.
 // - Pennsylvania, townships' general revenue and spending: 99.7% and 99.65% of the published totals.
 // - California, cities' general revenue: 99.72% of the published total.
+// - Iowa, cities' general revenue: 99.2%; the unit file has its cities' special assessments
+//   (U20) at -$15.4 million, the published total at $36.6 million.
 //
 //   npx tsx pipeline/local/gaps.ts           # rewrite the local entries
 //   npx tsx pipeline/local/gaps.ts --check   # fail if data/gaps.json is out of step
@@ -28,6 +30,7 @@ const CHECKED = "2026-12-16";
 export const HELD: Record<string, string> = {
   "06": "cities",
   "17": "townships",
+  "19": "cities",
   "42": "townships",
 };
 
