@@ -415,8 +415,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* Two figures are as wide as two in a row of four, not half the page each (UX review 2, L4). */
 .kpis[data-n="2"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, calc((100% - 3 * var(--gap-kpis)) / 4));
 }
 
 .kpis[data-n="5"] {
@@ -478,6 +479,7 @@
 
 @media (max-width: 760px) {
   .kpis,
+  .kpis[data-n="2"],
   .kpis[data-n="3"],
   .kpis[data-n="5"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
