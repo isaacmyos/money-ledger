@@ -1,6 +1,7 @@
 // Ask AI's part of the build: the drawer's stylesheet and script for the pages (/ask.css,
-// /ask.js), and the function's files under dist/_ask/: one compact file per place, an index, and
-// the handler bundled into one module that api/ask.js re-exports. vercel.json includes
+// /ask.js), and the function's files under dist/_ask/: one compact file per place, an index, the
+// text of How we count and the glossary (methods.json), and the handler bundled into one module
+// that api/ask.js re-exports. vercel.json includes
 // dist/_ask/** in the function. Written whether or not this build shows the button, so the
 // function and the pages never disagree about the data.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -8,6 +9,8 @@ import { join } from "node:path";
 import { build as bundle, transform } from "esbuild";
 import type { SiteData } from "../pages/data.ts";
 import { ASK_DIR, askData } from "./facts.ts";
+import { METHODS_FILE } from "./methods.ts";
+import { methodsGuide } from "./methods-text.ts";
 import { ASK_CSS_PATH, ASK_JS_PATH } from "./mount.ts";
 
 const HERE = import.meta.dirname;
@@ -21,6 +24,7 @@ export async function writeAsk(data: SiteData, dist: string): Promise<void> {
     join(out, "index.json"),
     JSON.stringify({ index: facts.index, updated: facts.updated }),
   );
+  await writeFile(join(out, METHODS_FILE), JSON.stringify(methodsGuide(data)));
   await mkdir(join(out, "payees"), { recursive: true });
   await mkdir(join(out, "local"), { recursive: true });
   await Promise.all([

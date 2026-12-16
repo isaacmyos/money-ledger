@@ -1,8 +1,10 @@
 // The page frame: skip link, header, the place's tab bar (when it has one), the main column and
-// the footer. Styles and the one script are external files, as the Content-Security-Policy
+// the footer. Every page on the site is drawn by page() here, so they all share one header, one
+// footer and Ask AI. Styles and the one script are external files, as the Content-Security-Policy
 // requires. The header is the Minnesota sites' (docs/redesign-2026-12.md §3.1): the brand tile,
-// the five sections inline, search with instant results, share and the theme buttons. Without
-// JavaScript, search submits to /places/?q= and share and theme stay hidden.
+// the five sections inline (in a menu on narrow screens, on every page), search with instant
+// results, Ask, share and the theme buttons. Without JavaScript, search submits to /places/?q=
+// and Ask, share and theme stay hidden.
 import { REPORT_URL } from "../../repo.ts";
 import { cx, esc } from "../html.ts";
 import { fontPreloads } from "../fonts.ts";
@@ -91,23 +93,23 @@ function navItems(current: NavKey | undefined): string {
 
 export interface HeaderProps {
   current?: NavKey | undefined;
-  /** True on pages with a tab bar: on narrow screens the sections move into a menu. */
-  hasTabs?: boolean | undefined;
   /** Trusted HTML: the Ask button (site/ask/mount.ts), before share. */
   ask?: string | undefined;
 }
 
-export function siteHeader({ current, hasTabs = false, ask = "" }: HeaderProps = {}): string {
+/**
+ * The one header every page has. Below 1024px the sections are in a menu on every page, not only
+ * on pages with a tab bar, so the header looks and works the same everywhere (the owner's request,
+ * December 2026); the theme buttons move into that menu on a narrow phone so search keeps its room.
+ */
+export function siteHeader({ current, ask = "" }: HeaderProps = {}): string {
   const items = navItems(current);
   const theme = THEMES.map(
     (t) =>
       `<button type="button" data-theme-set="${t.value}" aria-pressed="${t.value === "auto"}" aria-label="${t.label}">${icon(t.icon)}</button>`,
   ).join("");
-  // On a narrow phone with tabs, the theme buttons move into the menu so search keeps its room.
-  const menu = hasTabs
-    ? `<details class="menu"><summary aria-label="Sections">${icon("menu")}</summary><div class="menu-panel"><nav aria-label="Sections"><ul>${items}</ul></nav><div class="theme theme--menu js-only" role="group" aria-label="Color theme">${theme}</div></div></details>`
-    : "";
-  return `<header class="${cx("top", hasTabs && "top--tabs")}">
+  const menu = `<details class="menu"><summary aria-label="Sections">${icon("menu")}</summary><div class="menu-panel"><nav aria-label="Sections"><ul>${items}</ul></nav><div class="theme theme--menu js-only" role="group" aria-label="Color theme">${theme}</div></div></details>`;
+  return `<header class="top">
 <div class="wrap bar">
 <a class="brand" href="/">${TILE}<span class="brand-name">${SITE_NAME}</span></a>
 <nav class="site-nav" aria-label="Main"><ul>${items}</ul></nav>
@@ -158,16 +160,33 @@ export interface PageProps {
   jsHref?: string | undefined;
   /** Trusted HTML: the place's tab bar (components/tabs.ts), between the header and the page. */
   tabs?: string | undefined;
-  /** Ask AI (site/ask/mount.ts): on every page with a place's tab bar, and where a page asks. */
+  /**
+   * Which questions Ask AI suggests (site/ask/mount.ts). Every page has Ask when the build does;
+   * without this the kind is read from the page: a place's tab bar, or its section.
+   */
   ask?: AskWhere | undefined;
+}
+
+/** The kind of page for Ask's suggestions, when the page doesn't say. */
+export function askWhere(p: Pick<PageProps, "ask" | "current">, hasTabs: boolean): AskWhere {
+  if (p.ask !== undefined) return p.ask;
+  if (hasTabs) return "place";
+  switch (p.current) {
+    case "compare":
+    case "transparency":
+    case "about":
+      return p.current;
+    default:
+      return "national";
+  }
 }
 
 export function page(p: PageProps): string {
   const title = p.title === SITE_NAME ? SITE_NAME : `${p.title} · ${SITE_NAME}`;
   const hasTabs = p.tabs !== undefined && p.tabs !== "";
   const { html: body, popovers } = liftPopovers(p.body);
-  // Shown only when the build has an API key (askEnabled).
-  const ask = askParts(p.ask ?? (hasTabs ? "place" : null));
+  // On every page, shown only when the build has an API key (askEnabled).
+  const ask = askParts(askWhere(p, hasTabs));
   // The style guide's own stylesheet has every part.
   const parts =
     p.cssHref === STYLEGUIDE_CSS_PATH
@@ -196,7 +215,7 @@ ${fontPreloads()}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${siteHeader({ current: p.current, hasTabs, ask: ask.button })}
+${siteHeader({ current: p.current, ask: ask.button })}
 ${hasTabs ? p.tabs : ""}
 <main id="main" class="${cx("wrap", "main", p.mainClass)}" tabindex="-1">
 ${body}

@@ -512,16 +512,21 @@ describe("page frame", () => {
     expect(html).toContain('<div class="toast" role="status" aria-live="polite"></div>');
   });
 
-  it("moves the sections into a menu when the page has tabs", () => {
+  // One header on every page (the owner's request, December 2026): the sections move into the
+  // same menu on narrow screens whether or not the page has a place's tab bar.
+  it("draws the same header, with the sections' menu, with or without tabs", () => {
     const withTabs = page({
       title: "T",
       description: "d",
       body: "",
       tabs: '<nav class="tabs"></nav>',
     });
-    expect(withTabs).toContain('<header class="top top--tabs">');
-    expect(withTabs).toContain('<details class="menu">');
-    expect(html).not.toContain('<details class="menu">');
+    const without = page({ title: "T", description: "d", body: "" });
+    const header = (h: string): string => h.slice(h.indexOf("<header"), h.indexOf("</header>"));
+    expect(header(withTabs)).toBe(header(without));
+    expect(without).toContain('<header class="top">');
+    expect(without).toContain('<details class="menu">');
+    expect(without).toContain('<nav class="site-nav" aria-label="Main">');
   });
 });
 

@@ -78,7 +78,8 @@ function markdown(text: string): DocumentFragment {
 }
 
 function init(): void {
-  const dialog = document.getElementById("ask");
+  // ASK_DRAWER_ID in mount.ts, written out so the page templates stay out of this script.
+  const dialog = document.getElementById("ask-ai");
   const form = dialog?.querySelector<HTMLFormElement>(".ask-form");
   const input = dialog?.querySelector<HTMLTextAreaElement>("#ask-q");
   const log = dialog?.querySelector<HTMLElement>(".ask-log");
@@ -246,7 +247,7 @@ function init(): void {
   // Opening the drawer puts the cursor in the question box (showModal honors autofocus; this
   // covers browsers that don't).
   document.addEventListener("click", (e) => {
-    if ((e.target as Element).closest('[data-drawer="ask"]') !== null)
+    if ((e.target as Element).closest('[data-drawer="ask-ai"]') !== null)
       requestAnimationFrame(() => {
         if ((dialog as HTMLDialogElement).open) input.focus();
       });

@@ -1,7 +1,9 @@
 // Ask AI in the page shell: the header's Ask button, the chat drawer, and the stylesheet and
-// script they need (ask.css, ask.js), on the home page and every place page. The drawer is the
-// design system's `drawer` (a <dialog>, so focus stays inside and Escape closes it, with the
-// :target fallback); the button is a drawer link that ui.js opens.
+// script they need (ask.css, ask.js), on every page the frame draws (components/frame.ts). The
+// drawer is the design system's `drawer` (a <dialog>, so focus stays inside and Escape closes it,
+// with the :target fallback); the button is a drawer link that ui.js opens. The script is
+// deferred and small; the questions it suggests depend on the kind of page, and the server reads
+// the page's address for the rest (handler.ts, pageContext).
 //
 // The off switch: the build reads ANTHROPIC_API_KEY. Without it (local builds, tests, a deploy
 // whose owner hasn't set it), no page shows the button, so none offers something that can't work.
@@ -11,7 +13,9 @@ import { esc } from "../ui/html.ts";
 
 export const ASK_CSS_PATH = "/ask.css";
 export const ASK_JS_PATH = "/ask.js";
-export const ASK_DRAWER_ID = "ask";
+// Not "ask": How we count has a section with that anchor (/methods/#ask), and two elements with
+// one id would break the drawer there (getElementById finds the heading) and its :target fallback.
+export const ASK_DRAWER_ID = "ask-ai";
 
 type Env = Record<string, string | undefined>;
 
@@ -20,7 +24,12 @@ export function askEnabled(env: Env = process.env): boolean {
   return (env["ANTHROPIC_API_KEY"] ?? "").trim() !== "" && env["ASK_ENABLED"] !== "0";
 }
 
-export type AskWhere = "home" | "place";
+/**
+ * The kind of page, for the questions the drawer suggests: the home page, a place's pages (with
+ * its tab bar), the compare pages, the transparency pages, the About family (About, How we count,
+ * Glossary, Corrections), and any other page with no place of its own.
+ */
+export type AskWhere = "home" | "place" | "compare" | "transparency" | "about" | "national";
 
 export interface AskParts {
   /** Trusted HTML for <head>: the stylesheet and the deferred script. */
@@ -36,7 +45,10 @@ const NONE: AskParts = { head: "", button: "", drawer: "" };
 // Four rays, the Minnesota site's Ask mark.
 const SPARK = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>`;
 
-/** Questions to start with. On a place page "here" is that place (the server knows the page). */
+/**
+ * Questions to start with. On a place page "here" is that place (the server knows the page);
+ * elsewhere a question that names no place is about the whole country.
+ */
 export const SUGGESTIONS: Record<AskWhere, readonly string[]> = {
   home: [
     "Which states spent the most per resident?",
@@ -47,6 +59,26 @@ export const SUGGESTIONS: Record<AskWhere, readonly string[]> = {
     "How has spending here changed, after inflation?",
     "Who were the largest payees here?",
     "How much federal money came here?",
+  ],
+  compare: [
+    "Which states spent the most per resident on K–12 schools?",
+    "How does Iowa's spending per resident compare with Minnesota's?",
+    "Which cities spent the most per resident on police?",
+  ],
+  transparency: [
+    "Why doesn't Texas have a checkbook on this site?",
+    "Does this site have Ohio's budget books?",
+    "How do you decide a government's payments are missing?",
+  ],
+  about: [
+    "How do you count Medicaid spending?",
+    "What does “not counted in this measure” mean?",
+    "Why are some city figures Census estimates?",
+  ],
+  national: [
+    "Which states spent the most per resident?",
+    "How big was the federal deficit last year?",
+    "How do you count spending per resident?",
   ],
 };
 

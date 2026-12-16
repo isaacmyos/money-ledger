@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { checkShell } from "./shell.ts";
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const port = Number(process.env["ML_PORT"] ?? 4300) + 700;
@@ -84,13 +85,24 @@ function watchErrors(page: Page): string[] {
 }
 
 const inDialog = (page: Page) =>
-  page.evaluate(() => document.getElementById("ask")?.contains(document.activeElement) ?? false);
+  page.evaluate(() => document.getElementById("ask-ai")?.contains(document.activeElement) ?? false);
 
 for (const width of [390, 1280]) {
   test.describe(`Ask at ${width}px`, () => {
     test.use({ viewport: { width, height: 900 } });
 
-    for (const path of ["/", "/mn/", "/mn/minneapolis/budget/", "/federal/"])
+    for (const path of [
+      "/",
+      "/mn/",
+      "/mn/minneapolis/budget/",
+      "/federal/",
+      "/about/",
+      "/methods/",
+      "/compare/ia-mn/",
+      "/transparency/",
+      "/places/",
+      "/404.html",
+    ])
       test(`${path} shows the button, loads cleanly, fits and passes axe`, async ({ page }) => {
         const errors = watchErrors(page);
         await page.goto(base + path);
@@ -174,6 +186,28 @@ for (const width of [390, 1280]) {
     });
   });
 }
+
+test("every page in the build with a key has the shared shell and the Ask button", async () => {
+  test.setTimeout(180_000);
+  const r = await checkShell(dist, true);
+  expect(r.pages).toBeGreaterThan(100);
+  expect(r.problems.slice(0, 20)).toEqual([]);
+  expect(r.headers).toBe(1);
+  expect(r.footers).toBe(1);
+});
+
+test("How we count suggests questions about how the site counts, and sends its address", async ({
+  page,
+}) => {
+  const asked = await mockAsk(page);
+  await page.goto(`${base}/methods/`);
+  await page.locator(".ask-open").click();
+  const chip = page.locator(".ask-chip").first();
+  await expect(chip).toHaveText("How do you count Medicaid spending?");
+  await chip.click();
+  await expect(page.locator(".ask-q")).toHaveText("How do you count Medicaid spending?");
+  expect(JSON.parse(asked[0] ?? "{}")["page"]).toBe("/methods/");
+});
 
 test("a server error is shown in words", async ({ page }) => {
   await page.route("**/api/ask", (route) =>

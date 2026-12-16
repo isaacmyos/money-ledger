@@ -23,6 +23,7 @@ import {
 } from "./answer.ts";
 import type { AskData, AskIndexEntry, AskLink, AskPayees, AskPlace } from "./facts.ts";
 import type { AskLocal } from "./local-facts.ts";
+import { METHODS_FILE, type MethodsGuide } from "./methods.ts";
 import { storeFor, type Store } from "./store.ts";
 import type { Facts } from "./tools.ts";
 
@@ -187,9 +188,62 @@ export function placeOfPath(
     : { place: best, rest: clean.slice(best.slug.length + 2).replace(/\/$/, "") };
 }
 
+// Pages that aren't about one place, by their first path segment: what the reader is looking at.
+const SITE_PAGES: Record<string, string> = {
+  methods:
+    "the site's How we count page (Methods), which explains its sources, what the totals include, categories, missing data, per-resident figures, fiscal years and how figures are checked. For how the site counts or defines something, call site_methods and answer from its text",
+  glossary:
+    "the site's Glossary, which defines the budget terms it uses. For what a term means, call site_methods",
+  about:
+    "the site's About page: what the site is and the rules it follows. For how the site counts something, call site_methods",
+  corrections: "the site's Corrections page, which lists fixes and data updates",
+  data: "the site's Data downloads page",
+  places: "the list of every place on the site",
+  compare: "the Compare page, where states are set side by side",
+  transparency:
+    "the Transparency page: what each state publishes (payment records, budget books, payroll files and audits), not how much it spends. For one state's records call get_checkbook, get_budget or why_missing",
+  "audit-findings":
+    "the national What auditors found page, of findings in federal single audits; the tools don't hold the findings themselves, so point to the page",
+  styleguide: "the site's style guide, whose figures are samples, not data",
+};
+
+const NATIONAL =
+  "No place is selected, so a question that names no place is about the country as a whole: rank or compare the states, or use the federal government's figures.";
+
+/** The page key for a page that isn't about one place: "methods", "compare/ia-mn", or "" for home. */
+export function sitePageOf(path: string): string {
+  return path
+    .replace(/[?#].*$/, "")
+    .replace(/^\/+|\/+$/g, "")
+    .split("/")
+    .slice(0, 2)
+    .join("/")
+    .toLowerCase()
+    .slice(0, 60);
+}
+
+/** What the reader is looking at on a page that isn't about one place. */
+function sitePageContext(index: readonly AskIndexEntry[], path: string): string {
+  const key = sitePageOf(path);
+  if (key === "") return "The reader is on the site's home page.";
+  const [first = "", second = ""] = key.split("/");
+  const known = SITE_PAGES[first];
+  if (known === undefined)
+    return `The reader is on a page of the site that isn't about one place. ${NATIONAL}`;
+  // A comparison of two states: "/compare/ia-mn/".
+  if (first === "compare" && second !== "") {
+    const names = second
+      .split("-")
+      .map((code) => index.find((p) => p.kind === "state" && p.slug === code)?.name);
+    if (names.length >= 2 && names.every((n) => n !== undefined))
+      return `The reader is on the Compare page for ${names.join(" and ")}, so "these places" or "both" means ${names.join(" and ")}. Use compare_places for figures side by side.`;
+  }
+  return `The reader is on ${known}. ${NATIONAL}`;
+}
+
 export function pageContext(index: readonly AskIndexEntry[], path: string): string {
   const hit = placeOfPath(index, path);
-  if (hit === null) return "The reader is on the site's home page.";
+  if (hit === null) return sitePageContext(index, path);
   const { place, rest } = hit;
   const name =
     place.kind === "city"
@@ -293,6 +347,8 @@ export interface CachedAnswer {
 export interface Deps {
   env: Env;
   facts: () => Facts;
+  /** How we count and the glossary, for site_methods (methods.ts); null if the file is missing. */
+  methods?: () => MethodsGuide | null;
   store?: Store;
   fetchFn?: typeof fetch;
   now?: () => Date;
@@ -361,7 +417,10 @@ export function makeHandler(deps: Deps): (req: Req, res: ServerResponse) => Prom
       return json(res, 503, { error: "Ask AI's data isn't available right now.", code: "no_data" });
     }
     const where = placeOfPath(facts.index, path);
-    const cacheKey = `ask:ans:v1:${sha(`${c.model}|${where?.place.slug ?? ""}|${normalizeQuestion(q)}`)}`;
+    // The page matters off a place too: "how do you count this" on How we count, or "these places"
+    // on a comparison.
+    const pageKey = where?.place.slug ?? `site:${sitePageOf(path)}`;
+    const cacheKey = `ask:ans:v2:${sha(`${c.model}|${pageKey}|${normalizeQuestion(q)}`)}`;
 
     try {
       const [dayUsd, monthUsd] = (
@@ -432,6 +491,7 @@ export function makeHandler(deps: Deps): (req: Req, res: ServerResponse) => Prom
           },
           {
             facts,
+            methods: deps.methods?.() ?? null,
             callModel,
             model: c.model,
             maxTurns: c.maxTurns,
@@ -501,10 +561,23 @@ function dataDir(): string {
 }
 
 let factsCache: Facts | null = null;
+let methodsCache: MethodsGuide | null | undefined;
+
+/** The build's methods.json, read once; null when it's missing, so the tool is left out. */
+function fileMethods(dir: string): MethodsGuide | null {
+  try {
+    return JSON.parse(readFileSync(join(dir, METHODS_FILE), "utf8")) as MethodsGuide;
+  } catch (e) {
+    console.error("ask: methods text missing", e instanceof Error ? e.message : e);
+    return null;
+  }
+}
 
 const handler = makeHandler({
   env: process.env,
   facts: () => (factsCache ??= fileFacts(dataDir())),
+  methods: () =>
+    methodsCache === undefined ? (methodsCache = fileMethods(dataDir())) : methodsCache,
 });
 
 export default handler;

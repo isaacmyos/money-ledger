@@ -1,5 +1,5 @@
-// The Ask button and drawer, in both modes: with ANTHROPIC_API_KEY at build time the home page
-// and every place page have them; without it (as in every other test) no page does.
+// The Ask button and drawer, in both modes: with ANTHROPIC_API_KEY at build time every page has
+// them, with questions that suit the page; without it (as in every other test) no page does.
 import { join } from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { askEnabled, askParts, SUGGESTIONS } from "../../site/ask/mount.ts";
@@ -9,7 +9,7 @@ import { deriveIndex } from "../../site/pages/index-data.ts";
 import { renderPlace } from "../../site/pages/place.ts";
 import { renderInfoPages } from "../../site/pages/info.ts";
 import { loadSiteData } from "../../site/load.ts";
-import { page } from "../../site/ui/components/frame.ts";
+import { askWhere, page } from "../../site/ui/components/frame.ts";
 
 const KEY = "ANTHROPIC_API_KEY";
 const saved = process.env[KEY];
@@ -42,7 +42,7 @@ describe("the off switch", () => {
     expect(hasAsk(html)).toBe(false);
     expect(html).not.toContain("ask.js");
     expect(html).not.toContain("ask.css");
-    expect(html).not.toContain('id="ask"');
+    expect(html).not.toContain('id="ask-ai"');
   });
 });
 
@@ -56,13 +56,13 @@ describe("with a key", () => {
       tabs: "<nav>tabs</nav>",
     });
     expect(html).toMatch(
-      /<a class="ibtn ask-open js-only" href="#ask" data-drawer="ask" aria-haspopup="dialog">[\s\S]*?<\/a>\n<button class="ibtn share/,
+      /<a class="ibtn ask-open js-only" href="#ask-ai" data-drawer="ask-ai" aria-haspopup="dialog">[\s\S]*?<\/a>\n<button class="ibtn share/,
     );
     expect(html).toContain('<link rel="stylesheet" href="/ask.css">');
     expect(html).toContain('<script src="/ask.js" defer></script>');
     // A labelled modal dialog, with a labelled question box.
-    expect(html).toContain('<dialog class="drawer" id="ask" aria-labelledby="ask-title"');
-    expect(html).toContain('<h2 class="drawer-title" id="ask-title">Ask AI</h2>');
+    expect(html).toContain('<dialog class="drawer" id="ask-ai" aria-labelledby="ask-ai-title"');
+    expect(html).toContain('<h2 class="drawer-title" id="ask-ai-title">Ask AI</h2>');
     expect(html).toContain('<label class="sr" for="ask-q">Your question</label>');
     expect(html).toContain('<textarea id="ask-q"');
     for (const q of SUGGESTIONS.place) expect(html).toContain(q);
@@ -71,12 +71,25 @@ describe("with a key", () => {
     expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/);
   });
 
-  it("shows nowhere else unless a page asks", () => {
+  it("shows on a page without tabs too, with questions for the whole country", () => {
     process.env[KEY] = "test";
-    expect(hasAsk(page({ title: "T", description: "D", body: "" }))).toBe(false);
+    const plain = page({ title: "T", description: "D", body: "" });
+    expect(hasAsk(plain)).toBe(true);
+    for (const q of SUGGESTIONS.national) expect(plain).toContain(q.replace(/'/g, "&#39;"));
     const home = page({ title: "T", description: "D", body: "", ask: "home" });
     expect(hasAsk(home)).toBe(true);
     for (const q of SUGGESTIONS.home) expect(home).toContain(q.replace(/'/g, "&#39;"));
+  });
+
+  it("picks the questions from the page: tabs, then its section", () => {
+    expect(askWhere({}, true)).toBe("place");
+    expect(askWhere({ current: "federal" }, true)).toBe("place");
+    expect(askWhere({ current: "about" }, false)).toBe("about");
+    expect(askWhere({ current: "compare" }, false)).toBe("compare");
+    expect(askWhere({ current: "transparency" }, false)).toBe("transparency");
+    expect(askWhere({ current: "places" }, false)).toBe("national");
+    expect(askWhere({}, false)).toBe("national");
+    expect(askWhere({ ask: "home" }, false)).toBe("home");
   });
 });
 
@@ -96,13 +109,17 @@ describe("the site's pages, both modes", () => {
     };
   };
 
-  it("has Ask on the home page and every place page with a key", () => {
+  it("has Ask on the home page, every place page and the info pages with a key", () => {
     process.env[KEY] = "test";
     const r = render();
     expect(hasAsk(r.home)).toBe(true);
     expect(r.place.length).toBeGreaterThan(5);
     for (const html of r.place) expect(hasAsk(html)).toBe(true);
-    for (const html of r.info) expect(hasAsk(html)).toBe(false);
+    expect(r.info.length).toBeGreaterThanOrEqual(5);
+    for (const html of r.info) expect(hasAsk(html)).toBe(true);
+    // How we count suggests questions about how the site counts.
+    const methods = r.info.find((h) => h.includes("<title>How we count")) ?? "";
+    expect(methods).toContain(SUGGESTIONS.about[0]);
   });
 
   it("has it on no page without a key", () => {

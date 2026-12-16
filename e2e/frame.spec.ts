@@ -122,25 +122,27 @@ test.describe("header at 1280px", () => {
 test.describe("header at 390px", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test("keeps search, share and theme in the first row", async ({ page }) => {
-    await page.goto("/compare/");
-    const row = async (sel: string) => (await page.locator(sel).first().boundingBox())?.y ?? -1;
-    const search = await row(".top .search input");
-    expect(Math.abs((await row(".top .share")) - search)).toBeLessThan(8);
-    expect(Math.abs((await row(".top .tools > .theme")) - search)).toBeLessThan(8);
-    // With a tab bar, the theme moves into the menu on a narrow phone, so search keeps its room.
-    await page.goto("/mn/");
-    await expect(page.locator(".top .tools > .theme")).toBeHidden();
-    expect((await page.locator(".top .search input").boundingBox())?.width ?? 0).toBeGreaterThan(
-      140,
-    );
-    await page.locator(".menu > summary").click();
-    await expect(page.locator(".theme--menu")).toBeVisible();
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-  });
+  // The same header on every page, with or without a tab bar: one row of brand, search, share and
+  // the sections' menu; on a narrow phone the theme moves into the menu so search keeps its room.
+  for (const path of ["/compare/", "/mn/"])
+    test(`keeps search, share and the menu in one row on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const row = async (sel: string) => (await page.locator(sel).first().boundingBox())?.y ?? -1;
+      const search = await row(".top .search input");
+      expect(Math.abs((await row(".top .share")) - search)).toBeLessThan(8);
+      expect(Math.abs((await row(".menu > summary")) - search)).toBeLessThan(8);
+      await expect(page.locator(".top .site-nav")).toBeHidden();
+      await expect(page.locator(".top .tools > .theme")).toBeHidden();
+      expect((await page.locator(".top .search input").boundingBox())?.width ?? 0).toBeGreaterThan(
+        140,
+      );
+      await page.locator(".menu > summary").click();
+      await expect(page.locator(".theme--menu")).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
 });
 
 test.describe("header without JavaScript", () => {
@@ -149,7 +151,8 @@ test.describe("header without JavaScript", () => {
   test("search submits to the places page; share and theme are hidden", async ({ page }) => {
     await page.goto("/compare/");
     await expect(page.locator(".top .share")).toBeHidden();
-    await expect(page.locator(".top .theme")).toBeHidden();
+    // Both theme controls: the header's and the sections menu's.
+    for (const theme of await page.locator(".top .theme").all()) await expect(theme).toBeHidden();
     await page.locator("#site-search").fill("wyoming");
     await page.locator("#site-search").press("Enter");
     await expect(page).toHaveURL(/\/places\/\?q=wyoming$/);

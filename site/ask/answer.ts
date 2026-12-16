@@ -4,6 +4,13 @@
 // to rewrite with only those numbers; if it still can't, the reader gets a plain answer that
 // quotes the tools' own sentences. The model call is passed in, so tests run with a mock.
 import type { AskLink } from "./facts.ts";
+import {
+  METHODS_TOOL,
+  METHODS_TOOL_NAME,
+  methodsStep,
+  siteMethods,
+  type MethodsGuide,
+} from "./methods.ts";
 import { isError, runTool, stepLabel, TOOL_DEFS, type Facts, type ToolOutput } from "./tools.ts";
 import { allowedFrom, checkNumbers, keepKnownLinks } from "./verify.ts";
 
@@ -68,6 +75,7 @@ export const SYSTEM_PROMPT = `You answer questions on "Every Tax Dollar", a nonp
 
 How to answer:
 - Call the tools for every fact. Use only numbers that appear in the tool results. You may round them (for example $82.2 billion) but never add, subtract, divide or estimate numbers yourself: if you need a difference, share, ranking or per-resident figure, call a tool that computes it (compare_places, rank_places, get_finances).
+- For how the site counts, defines, sources or checks something, or what a term means, call site_methods and answer from its text, linking the section it returns.
 - If the tools don't have the answer, say plainly that this site's data doesn't cover it. For a missing checkbook or budget, call why_missing and give its reason. Never guess, and never use outside knowledge for figures.
 - Be neutral. Describe and compare; never say spending, taxes or debt are good, bad, too high, too low, wasteful or efficient, never take sides on policy, and never predict future figures.
 - For a named company, nonprofit, county or other organization, call search_payees; for who an agency or department paid, call agency_payees.
@@ -92,6 +100,8 @@ export interface AnswerInput {
 
 export interface AnswerOptions {
   facts: Facts;
+  /** How we count and the glossary, for site_methods; without it the tool isn't offered. */
+  methods?: MethodsGuide | null | undefined;
   callModel: CallModel;
   model: string;
   maxTokens?: number;
@@ -166,8 +176,10 @@ export async function answer(input: AnswerInput, o: AnswerOptions): Promise<Answ
     content:
       input.history.length === 0 ? `${context}\n\nQuestion: ${input.question}` : input.question,
   });
-  const tools = TOOL_DEFS.map((t, i) =>
-    i === TOOL_DEFS.length - 1 ? { ...t, cache_control: { type: "ephemeral" } } : t,
+  const methods = o.methods ?? null;
+  const defs = methods === null ? TOOL_DEFS : [...TOOL_DEFS, METHODS_TOOL];
+  const tools = defs.map((t, i) =>
+    i === defs.length - 1 ? { ...t, cache_control: { type: "ephemeral" } } : t,
   );
   const call = async (toolChoice: "auto" | "none"): Promise<ModelResponse> => {
     const d = await o.callModel({
@@ -199,10 +211,11 @@ export async function answer(input: AnswerInput, o: AnswerOptions): Promise<Answ
     const blocks: ToolResultBlock[] = uses.map((u) => {
       const args =
         u.input !== null && typeof u.input === "object" ? (u.input as Record<string, unknown>) : {};
-      const label = stepLabel(u.name, args);
+      const own = methods !== null && u.name === METHODS_TOOL_NAME;
+      const label = own ? methodsStep(args) : stepLabel(u.name, args);
       steps.push(label);
       o.onStep?.(label);
-      const r = runTool(o.facts, u.name, args);
+      const r = own ? siteMethods(methods, args) : runTool(o.facts, u.name, args);
       results.push(r);
       let s = JSON.stringify(r);
       if (s.length > 24000) s = `${s.slice(0, 24000)} …(cut)`;

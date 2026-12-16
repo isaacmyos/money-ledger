@@ -27,11 +27,9 @@ html:has(.tabs) {
 
 .bar {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   column-gap: var(--space-12);
-  /* The first row keeps its height when the section nav wraps below it, so nothing touches the
-     top of the window. */
   grid-template-rows: minmax(var(--head-h), auto);
 }
 
@@ -133,22 +131,9 @@ html:has(.tabs) {
   font-weight: var(--weight-semibold);
 }
 
-/* Narrow screens: the section nav is row 2, scrolling sideways. On pages with tabs it moves into
-   the menu instead, and the tabs are row 2. */
+/* Narrow screens: the sections are in the menu on every page, so the header is one row and the
+   same everywhere; on a place page its tab bar follows. */
 .site-nav {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  margin-inline: calc(var(--gutter) * -1);
-  padding: 0 var(--gutter) var(--space-8);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.site-nav::-webkit-scrollbar {
-  display: none;
-}
-
-.top--tabs .site-nav {
   display: none;
 }
 
@@ -208,14 +193,6 @@ html:has(.tabs) {
   min-width: 0;
   grid-row: 1;
   grid-column: 2;
-}
-
-.top--tabs .tools {
-  grid-column: 2;
-}
-
-.top--tabs .bar {
-  grid-template-columns: auto minmax(0, 1fr) auto;
 }
 
 /* Search: MN's pill. */
@@ -425,28 +402,21 @@ html:has(.tabs) {
     top: 0;
   }
 
-  .bar,
-  .top--tabs .bar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+  .bar {
     column-gap: var(--space-24);
   }
 
-  .site-nav,
-  .top--tabs .site-nav {
+  .site-nav {
     display: block;
     grid-column: 2;
     grid-row: 1;
-    margin: 0;
-    padding: 0;
-    overflow: visible;
   }
 
   .menu {
     display: none;
   }
 
-  .tools,
-  .top--tabs .tools {
+  .tools {
     grid-column: 3;
   }
 
@@ -684,11 +654,11 @@ html:has(.tabs) {
 }
 
 @media (max-width: 479px) {
-  .top--tabs .tools > .theme {
+  .tools > .theme {
     display: none;
   }
 
-  html.js .top--tabs .theme--menu {
+  html.js .theme--menu {
     display: inline-flex;
   }
 }
