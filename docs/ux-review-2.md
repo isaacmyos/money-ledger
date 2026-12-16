@@ -94,14 +94,24 @@ The leftovers worth doing, done:
 | R3 | **The popover close button is drawn in CSS** (was L2's suggestion). Every exact-figure popover had carried the same 230-byte SVG. Minnesota's Payees tab went from 319 KB to 295 KB and Kansas City's from 914 KB to 868 KB. Pages over 300 KB went from 70 to 56. | `1c81d26` |
 | R4 | **Ask AI's hint follows the page** (was L5): "Ask about employees, agencies, pay…" on the Workforce tab, payees on the Payees tab, and so on. | `b2d8ea4` |
 
+## Third round (December 16, evening)
+
+| # | What | Commit |
+| --- | --- | --- |
+| L1 | **Kansas City's cost centers.** The source's field is the City's cost center (`deptid_descr`: a division, program, grant or account group), not a department; it lists 901 in fiscal 2026. The six-digit codes' first two digits appear to follow departments, but nothing the City publishes (its checkbook, budget or payroll datasets) names each code's department, so the rows are not grouped. The file now says what its rows are (`agencyUnit` in `schema/checkbook.ts`, set by Kansas City's pipeline), and the pages use those words: "Cost centers and payees", "Every cost center" with the reason once in its caption, "Cost centers that paid", "Who each cost center paid", and the Overview card. Other cities' tabs now say "Departments that paid" and "Show all 58 departments" where they still said "Agencies". | `7932e37` |
+| L3 | **Publisher names in sentences.** The files keep each publisher's own form; the pages name it as a sentence would (`site/pages/publisher.ts`): "from files published by the Seattle Department of Human Resources", "the Human Resources Department of the City of Mesa", "the Massachusetts Office of the Comptroller" (the aside in parentheses left out). No publisher takes a possessive any more. | `45a079c` |
+| L4 | **Narrower two-figure rows.** Two key figures are each a quarter of the row, as wide as a four-figure row's tiles (275 px at 1280 px, was 563 px), and line up with the two-column cards below. Under 760 px they still share the row. | `23770f7` |
+
+Checked on a build of the tree at `7932e37`: Maryland's and Texas's Workforce tabs and Kansas City's Payees tab at 1280 and 375 px; `ui.css` 55.7 KB; e2e payees, payroll, pages, visual, shell and frame specs pass; the site, UI, payroll and checkbook tests pass.
+
 ## What's left
 
 | # | What | Why not here | Suggested owner |
 | --- | --- | --- | --- |
-| L1 | Kansas City's checkbook lists 869 programs and funds as "departments" ("Accounts", "Debt Service", "Streetcar Extension Grant"). That makes the heaviest Payees tab (868 KB) and an "Every department" table that isn't one. | Pipeline data (`pipeline/checkbooks/kansascity/`): group by the department the program belongs to, if the file has it. | Checkbook pipeline |
+| L1 | Kansas City: the rows are now called cost centers (third round). Grouping them into departments needs the City's own list of which cost center belongs to which department; it isn't published in any dataset the site reads. The Payees tab is still the heaviest (its 901 rows). Ask AI's checkbook tool still calls every city's rows agencies or departments. | A department table from the City (by request), then a grouping with its source. | Checkbook pipeline, Ask AI |
 | L2 | 56 pages are still over 300 KB. Most are budget tabs (California 1.1 MB, Hawaii 933 KB), which weren't in scope. In scope: 16 Payees tabs (up to 868 KB) and the title lists of Massachusetts (397 KB) and Washington (311 KB). | The Payees tabs' remaining weight is their rows and sparklines; the title lists could load rows past the first 100 from JSON, as "Every payee" does. | Payroll and payee pages |
-| L3 | Publisher names are clumsy where the data spells them that way: "from City of Seattle, Seattle Department of Human Resources' files". Virginia Beach's stamp says "roster last updated December 14", while its definition says "read on December 15". | `publisher` and `definitions` are pipeline data. | Payroll pipeline |
-| L4 | Positions files (Maryland, New York State, Texas) still have only one or two key figures, each half the page wide. | Nothing else is published to show. A narrower two-tile row is a design-system change to `kpis`. | Design system |
+| L3 | Publisher names: done (third round). Virginia Beach's stamp says "roster last updated December 14" (the date the City gives) while its definition says "read on December 15" (the day the pipeline read it): both are right, but the definition could give both dates. | `definitions` is pipeline data. | Payroll pipeline |
+| L4 | Done (third round). Positions files still have only one or two key figures, because nothing else is published; the row's other half is empty on desktop. | – | – |
 | L5 | There is no "new conversation" control, and the conversation is lost when the drawer is reloaded. | Matches the Minnesota site. | Ask AI |
 | L6 | The Payees tab's label differs from its page title (P4). | Owner's call. | Owner |
 

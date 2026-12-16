@@ -12,8 +12,8 @@ Tools used: `gh` (read-only), `git` history, `npx knip` and `npx jscpd` (run wit
 | 2 | `main` is unprotected and pushes don't wait for CI | High | Advice below |
 | 3 | Every scheduled refresh has failed (2 of 2) | High | Both causes fixed |
 | 4 | Screenshots are 60% of the repository's history | High (cost grows) | Fixed going forward (`a8fc2de`); history kept |
-| 5 | Generated data is committed whole, and large files are rewritten on each rebuild | Medium-high | Recommendation |
-| 6 | Per-place pipelines copy the same code (244 clones, 3,559 lines) | Medium | Mostly fixed (payroll and checkbook helpers); budget prefetch left |
+| 5 | Generated data is committed whole, and large files are rewritten on each rebuild | Medium-high | Format check fixed (`e31aea5`); the rest a recommendation |
+| 6 | Per-place pipelines copy the same code (244 clones, 3,559 lines) | Medium | Fixed for the shapes named here (payroll, checkbook and budget helpers); ArcGIS and Socrata readers left |
 | 7 | Folder names are inconsistent, and the site build depends on them | Medium | Recommendation |
 | 8 | Unvalidated JSON at boundaries: 130 `JSON.parse(...) as T`; no schema for `data/inventory/` | Medium | Fixed (163 casts to 3) |
 | 9 | The architecture doc was out of date and there was no yearly runbook | Medium | Fixed |
@@ -54,7 +54,18 @@ None of these touch `site/pages/payroll.ts`, `pipeline/payroll/`, `tests/payroll
 
 This commit also adds `timeout-minutes: 30` to `ci.yml` (1.4).
 
-Left: 3 casts on purpose (two in browser code, `site/ask/client.ts` and `site/ui/interactions.ts`, where zod would add about 50 KB to the pages' scripts; one in `pipeline/local/`, which another agent owns). Budget `prefetchDocuments` and the checkbook `cityRatioChecks` wrapper (3.1) are not done. Folder renames (3.2) wait for a quiet moment in each dataset.
+Left: 3 casts on purpose (two in browser code, `site/ask/client.ts` and `site/ui/interactions.ts`, where zod would add about 50 KB to the pages' scripts; one in `pipeline/local/`, which another agent owns). Budget `prefetchDocuments` and the checkbook `cityRatioChecks` wrapper (3.1) were done in the second follow-up, below. Folder renames (3.2) wait for a quiet moment in each dataset.
+
+## Fixed in the second follow-up (December 16, evening)
+
+| Commit | What |
+| --- | --- |
+| `8253730` Budgets | `prefetchDocuments` in `pipeline/budgets/lib/prefetch.ts` replaces the loop of 30 `prefetch.ts` files (1,252 lines removed). Options for the variants that existed: `refreshLabels` (17 places rewrite a cached document's manifest label, 13 don't), `spaceRobots` (robots.txt read per host between two waits: Fresno, Utah, Honolulu, Burlington, Portland ME, Charleston SC) and `retry` (Arkansas). South Dakota (gzip bodies), Billings and Cheyenne (their own curl, no redirects) keep their loops. Evidence: each converted script, old and new, run with no network (`unshare -n`) on the committed manifests (no change), then on manifests with every label set to "PERTURBED": byte-identical manifests for all 30. `tests/budgets/prefetch.test.ts` checks waits, robots reads, downloads and retries with an injected downloader (3.1) |
+| `3287a70` Checkbooks | `cityRatioChecks` and `acfrTotals` in `pipeline/checkbooks/lib/city-ratios.ts` for the 18 cities that compared with Census and their ACFR by hand; Anchorage and Las Vegas keep `ratioChecks` (they quote the ratios in their notes). Evidence: all 18 rebuilt offline from `data/raw/` with no network; no change to `data/checkbooks/`, the payee ledgers or `data/sources/`. `tests/checkbooks/city-ratios.test.ts` (3.1) |
+| `e31aea5` Prettier | `.prettierignore` leaves out every folder the pipelines write (they format through `formatJson`); the hand-edited data (`data/transparency/`, `data/inventory/`, `data/gaps.json`, `data/checkbooks/LICENSES.md`) and all code stay checked, which `tests/prettierignore.test.ts` enforces. `prettier --check .` took 1 min 3 s on the shared machine, against 5 min 41 s for `data/` alone before (2.2). The format test suggested in 2.2 was not added: running Prettier over 350 MB in the test suite would move the minutes there |
+| `9abdacd` Docs | An "Open items" index at the top of `docs/data-anomalies.md` and the three request logs; answered entries moved unchanged to `docs/archive/<name>-2026.md` (data-anomalies 754 to 258 KB, budgets 455 to 133 KB, checkbooks 140 to 43 KB, payroll 138 to 31 KB). The anomaly file is generated, so `pipeline/census/anomalies-run.ts` now writes the open cases there and the explained ones to the archive. No test or script parses the request logs. `docs/redesign-2026-12.md` and `docs/design-review-2026-12.md` are marked as history (4) |
+
+Still left from this list: the ArcGIS and Socrata reader helpers (3.1); the folder renames and the explicit coverage list (3.2), as above; the open-item rule in the request logs is mechanical (an item is open when it asks for something and no answer is recorded with it), so a few answered elsewhere may still be listed as open.
 
 ## 1. CI and GitHub
 
@@ -96,7 +107,7 @@ Left: 3 casts on purpose (two in browser code, `site/ask/client.ts` and `site/ui
 ### 2.2 Generated data is committed whole (Medium-high)
 
 - **Evidence.** 383 MB of tracked JSON under `data/` in the working tree (budgets 149 MB, checkbooks 119 MB, payroll 56 MB, places 23 MB), compressing to about 50 MB of history so far. Single files reach 5 MB (`data/payroll/25.json` 5.0 MB, `data/checkbooks/32.json` 4.1 MB, `data/checkbooks/payees/*.json` about 3 MB each). A rebuild that changes one number rewrites the whole file, so every yearly refresh adds roughly the compressed size of what changed. `prettier --check .` also reads all of it: on the shared machine `npx prettier --check data` alone took 5 min 41 s, while the whole `npm run check` takes about 3 minutes unloaded and 7 to 8 minutes under load.
-- **Fix.** Short term (S): add the generated folders (`data/budgets`, `data/checkbooks`, `data/payroll`, `data/workforce`, `data/pensions`, `data/places`, ...) to `.prettierignore`, since the pipelines already format through `writeJsonIfChanged`, and add one fast test that each file equals `formatJson` of itself. Medium term (M to L): decide whether generated data belongs in git at all. Options: keep it (simple, reviewable diffs; accept growth), shard large files by year so a new year adds a file instead of rewriting one, or publish `data/` as a versioned release asset that the build downloads by checksum.
+- **Fix.** Short term (S): add the generated folders (`data/budgets`, `data/checkbooks`, `data/payroll`, `data/workforce`, `data/pensions`, `data/places`, ...) to `.prettierignore`, since the pipelines already format through `writeJsonIfChanged`, and add one fast test that each file equals `formatJson` of itself. **The ignore list is done (`e31aea5`); the test isn't, since formatting 350 MB with Prettier is not fast.** Medium term (M to L): decide whether generated data belongs in git at all. Options: keep it (simple, reviewable diffs; accept growth), shard large files by year so a new year adds a file instead of rewriting one, or publish `data/` as a versioned release asset that the build downloads by checksum.
 
 ### 2.3 Python in a TypeScript repository (Low)
 
@@ -119,7 +130,7 @@ Left: 3 casts on purpose (two in browser code, `site/ask/client.ts` and `site/ui
   - **Checkbook census and ACFR ratio checks**: the same `ratioChecks("census_ratio", ...)`/`ratioChecks("state_ledger_ratio", ...)` block in at least 6 city `run.ts` files, with per-place bands.
   - **Fetch helpers**: ArcGIS statistics readers (`anchorage/fetch.ts`, `lasvegas/fetch.ts`, 40 lines), a redirect-following 403-aware fetch (`baltimore/fetch.ts`, `louisville/fetch.ts`, 37 lines), Socrata year queries (`mesa`, `providence`, `dallas`).
   - Small helpers: `const sleep` (33 copies), `MONTHS` arrays, `fyLabel` (5), `isFigure` variants (12), `millions` with a different format (4).
-- **Fixed.** `dollars`, `millions` and `saveManifest` (checkbooks, 27 copies) and `collapse` (budgets, 25 copies). Each replaced function was byte-identical; Houston and Boston were rebuilt offline with no change to their output.
+- **Fixed.** `dollars`, `millions` and `saveManifest` (checkbooks, 27 copies) and `collapse` (budgets, 25 copies). Each replaced function was byte-identical; Houston and Boston were rebuilt offline with no change to their output. Later: budget `prefetchDocuments` (30 places, `8253730`) and the checkbook `cityRatioChecks` (18 cities, `3287a70`), each shown to leave the output unchanged.
 - **Recommended next (M each).** A `prefetchDocuments(placeId, documents, { delayMs, refreshLabels })` in `pipeline/budgets/lib/` with a unit test using an injected fetcher, then convert the 16 prefetch files that are identical except for the place id and delay. A `pipeline/checkbooks/lib/arcgis.ts` and `lib/socrata.ts` (one already exists for Socrata receipts) for the shared readers. A `cityRatioChecks(place, years, census, acfr, bands)` wrapper. Payroll (`pipeline/payroll/`, 158 files) has the same shape and was not reviewed for this while it is being built; apply the same pattern there once it settles.
 
 ### 3.2 Naming and folder layout (Medium)
@@ -169,7 +180,7 @@ Left: 3 casts on purpose (two in browser code, `site/ask/client.ts` and `site/ui
 - **Map for newcomers.** `docs/ARCHITECTURE.md` described the December 12 state: no budgets, checkbooks, payroll, workforce, pensions, inventory or Ask AI. It now has a "Start here" table (task, what to read, which file to open), both kinds of pipeline, the test layout and the system tools.
 - **Adding a place.** Well covered per dataset: `docs/budgets-adding-a-place.md`, `docs/checkbooks-adding-a-state.md`, and the agent instructions in `docs/agents/` (`budget-place.md`, `checkbook-place.md`, `payroll-place.md`). There is no single "adding a city" page that says which datasets to try in which order; the "Start here" table now points to each.
 - **Yearly refresh.** There was none; `docs/REFRESH.md` now says what refreshes itself, what to bump, in what order, how to verify and what usually breaks.
-- **Very large logs.** `docs/data-anomalies.md` (754 KB), `docs/budgets-requests.md` (455 KB), `docs/checkbooks-requests.md` (140 KB) and `docs/payroll-requests.md` (137 KB) are append-only logs that GitHub won't render in full and nobody can read end to end. Keep an index of open items at the top of each and move resolved entries to `docs/archive/<name>-2026.md` (M). `docs/redesign-2026-12.md` (75 KB) and `docs/design-review-2026-12.md` describe finished work; mark them as history (S).
+- **Very large logs.** `docs/data-anomalies.md` (754 KB), `docs/budgets-requests.md` (455 KB), `docs/checkbooks-requests.md` (140 KB) and `docs/payroll-requests.md` (137 KB) are append-only logs that GitHub won't render in full and nobody can read end to end. Keep an index of open items at the top of each and move resolved entries to `docs/archive/<name>-2026.md` (M). `docs/redesign-2026-12.md` (75 KB) and `docs/design-review-2026-12.md` describe finished work; mark them as history (S). **Done (`9abdacd`).**
 - **Corrections.** The Corrections page (`corrections()` in `site/pages/info.ts`) has no log behind it; it says corrections will be listed from launch. Before launch, add a `data/corrections.json` with a schema, so a refresh or fix can record what changed (M).
 
 ## Recommended order of work
@@ -178,9 +189,9 @@ Left: 3 casts on purpose (two in browser code, `site/ask/client.ts` and `site/ui
 2. Protect `main` (required `verify` check) and gate the verify script on CI or on e2e (S).
 3. Run "Refresh data" with group `all`; delete `data-refresh-failed` (S).
 4. Stop committing screenshots (M).
-5. `.prettierignore` the generated data plus a format test, to bring `npm run check` from about 3 minutes to well under one (S). Restate the build-time budget for 9,500 pages and enforce it in CI (S).
+5. `.prettierignore` the generated data plus a format test, to bring `npm run check` from about 3 minutes to well under one (S). Restate the build-time budget for 9,500 pages and enforce it in CI (S). **Done, without the format test (`e31aea5`, `5a1aef2`).**
 6. Inventory schema, population vintages in one file, knip report in CI (S each).
-7. Budget `prefetchDocuments`, checkbook ArcGIS/Socrata/ratio helpers (M each).
+7. Budget `prefetchDocuments`, checkbook ArcGIS/Socrata/ratio helpers (M each). **Prefetch and ratio helpers done (`8253730`, `3287a70`); ArcGIS and Socrata readers left.**
 8. Folder naming rule and an explicit coverage list for the site, then the renames (M to L).
-9. Archive the large request and anomaly logs (M).
+9. Archive the large request and anomaly logs (M). **Done (`9abdacd`).**
 10. Decide on keeping generated data in git versus sharding or release assets (L).
