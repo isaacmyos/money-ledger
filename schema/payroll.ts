@@ -295,6 +295,17 @@ const fields = z.strictObject({
        * The pages then never print `headcountDate`, which the file still needs internally.
        */
       stated: z.literal(false).optional(),
+      /**
+       * With `stated: false`, the publisher's own dated list the count is read from, when it keeps
+       * one on a cadence and the site reads one a year (Charlotte's fourth-quarter snapshot, of
+       * one each quarter). `name` reads after "the City's": "fourth-quarter snapshot".
+       */
+      snapshot: z
+        .strictObject({
+          name: z.string().min(1),
+          cadence: z.enum(["weekly", "monthly", "quarterly", "irregular"]),
+        })
+        .optional(),
     }),
     z.strictObject({ kind: z.literal("year") }),
     /**
@@ -434,6 +445,12 @@ export const payrollFileSchema = z
     )
       issue("fields.wages is false, but wages paid are recorded");
     if (f.fields.payToDate && !f.fields.wages) issue("fields.payToDate needs wages");
+    if (
+      f.fields.headcount.kind === "date" &&
+      f.fields.headcount.snapshot !== undefined &&
+      f.fields.headcount.stated !== false
+    )
+      issue("fields.headcount.snapshot needs stated: false");
     if (f.fields.ratesWithoutSchedule && (f.fields.payRates || f.fields.schedule.kind !== "none"))
       issue("fields.ratesWithoutSchedule needs payRates false and no schedule");
     if (

@@ -159,7 +159,7 @@ export interface AskPayroll {
      */
     day?:
       | { kind: "stated" }
-      | { kind: "unstated" }
+      | { kind: "unstated"; snapshot?: string }
       | { kind: "roster"; updated: "stated" | "read"; cadence: string; asOf?: string };
   };
   href: string;
@@ -617,7 +617,14 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
                   }),
             }
           : p.fields.headcount.kind === "date" && p.fields.headcount.stated === false
-            ? { kind: "unstated" }
+            ? {
+                kind: "unstated",
+                ...(p.fields.headcount.snapshot === undefined
+                  ? {}
+                  : {
+                      snapshot: `the publisher's ${p.fields.headcount.snapshot.name} (it lists its employees ${{ weekly: "each week", monthly: "each month", quarterly: "each quarter", irregular: "from time to time" }[p.fields.headcount.snapshot.cadence]} and doesn't publish the day)`,
+                    }),
+              }
             : { kind: "stated" },
     },
     href: `${base}/`,

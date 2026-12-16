@@ -49,7 +49,11 @@ describe("Charlotte payroll", () => {
       temporary: true,
       wages: false,
       payTypes: false,
-      headcount: { kind: "date", stated: false },
+      headcount: {
+        kind: "date",
+        stated: false,
+        snapshot: { name: "fourth-quarter snapshot", cadence: "quarterly" },
+      },
     });
     const reader = JSON.stringify([file.definitions, file.coverage, file.gaps, file.notes]);
     expect(reader).not.toMatch(/\$0(?![\dK.,])/);

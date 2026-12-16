@@ -313,7 +313,13 @@ async function main(): Promise<void> {
       fields: {
         schedule: { kind: "published" },
         temporary: true,
-        headcount: { kind: "date", stated: false },
+        // One of the City's quarterly snapshots a year, the fourth quarter's, whose day the City
+        // doesn't publish.
+        headcount: {
+          kind: "date",
+          stated: false,
+          snapshot: { name: "fourth-quarter snapshot", cadence: "quarterly" },
+        },
       },
       notes,
     },

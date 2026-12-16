@@ -288,10 +288,19 @@ describe("fields a file doesn't publish", () => {
       // (A stand-in schedule is said to stand in for a field the file doesn't have.)
       if (p.fields.schedule.kind === "published")
         expect(tab, p.name).not.toMatch(/no full- or part-time field/);
-      if (p.fields.headcount.kind === "date" && p.fields.headcount.stated === false)
-        expect(tab, p.name).toMatch(
-          /counted once a year; the (City|State) doesn't publish the date/,
-        );
+      if (p.fields.headcount.kind === "date" && p.fields.headcount.stated === false) {
+        const sn = p.fields.headcount.snapshot;
+        if (sn === undefined)
+          expect(tab, p.name).toMatch(
+            /counted once a year; the (City|State) doesn't publish the date/,
+          );
+        else {
+          // A list the publisher keeps on a cadence, read once a year: said as what it is.
+          expect(tab, p.name).toMatch(/lists its employees each \w+ and doesn't publish the day/);
+          expect(tab, p.name).toContain(`'s ${sn.name} of `);
+          expect(tab, p.name).not.toMatch(/counted once a year|the \d{4} count/);
+        }
+      }
       // A roster the publisher replaces: dated by its update (or the day read), with its cadence,
       // never "counted once a year".
       const hc = p.fields.headcount;

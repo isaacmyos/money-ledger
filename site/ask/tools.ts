@@ -809,7 +809,9 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
     : day.kind === "roster"
       ? `${countText(y.headcount)} employees on the roster ${day.asOf !== undefined ? `as of ${day.asOf} (published ${y.headcountDate})` : `${day.updated === "read" ? "as read on" : "last updated"} ${y.headcountDate}`}, which the publisher replaces ${day.cadence}`
       : day.kind === "unstated"
-        ? `${countText(y.headcount)} employees in the year's count (the publisher doesn't say which day it is taken)`
+        ? day.snapshot !== undefined
+          ? `${countText(y.headcount)} employees in ${day.snapshot}`
+          : `${countText(y.headcount)} employees in the year's count (the publisher doesn't say which day it is taken)`
         : `${countText(y.headcount)} employees on ${y.headcountDate}`;
   const summary = [
     !pub.wages

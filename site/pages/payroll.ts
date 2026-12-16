@@ -129,6 +129,18 @@ const unstated = (p: PayrollFile) =>
   p.fields.headcount.kind === "date" && p.fields.headcount.stated === false;
 /** The District of Columbia: one government, neither a state nor a city ("the District"). */
 const district = (p: PayrollFile) => p.kind === "state" && /^District\b/.test(p.name);
+/** The publisher's dated list a yearly count is read from (Charlotte's fourth-quarter snapshot). */
+const snap = (p: PayrollFile) =>
+  p.fields.headcount.kind === "date" ? (p.fields.headcount.snapshot ?? null) : null;
+const SNAP_CADENCE = {
+  weekly: "each week",
+  monthly: "each month",
+  quarterly: "each quarter",
+  irregular: "from time to time",
+} as const;
+/** "the City's fourth-quarter snapshot of 2026". */
+const snapWords = (p: PayrollFile, y: PayrollYear) =>
+  `${govWho(p)}'s ${snap(p)?.name ?? "count"} of ${yr(p, y.year)}`;
 /** Who publishes the count, in a sentence: "the City", "the State", "the District". */
 const govWho = (p: PayrollFile) =>
   p.kind === "city" ? "the City" : district(p) ? "the District" : "the State";
@@ -175,7 +187,9 @@ const when = (p: PayrollFile, y: PayrollYear) =>
     : roster(p) !== null
       ? `on ${rosterWords(p, y)}`
       : unstated(p)
-        ? `in the ${yr(p, y.year)} count`
+        ? snap(p) !== null
+          ? `in ${snapWords(p, y)}`
+          : `in the ${yr(p, y.year)} count`
         : `on ${date(y.headcountDate)}`;
 /** "to the people on the payroll on June 30, 2026", or "to the people who held a position during 2025". */
 const toPeople = (p: PayrollFile, y: PayrollYear) =>
@@ -184,7 +198,9 @@ const toPeople = (p: PayrollFile, y: PayrollYear) =>
     : roster(p) !== null
       ? `to the people on ${rosterWords(p, y)}`
       : unstated(p)
-        ? `to the people in the ${yr(p, y.year)} count`
+        ? snap(p) !== null
+          ? `to the people in ${snapWords(p, y)}`
+          : `to the people in the ${yr(p, y.year)} count`
         : `to the people on the payroll on ${date(y.headcountDate)}`;
 /** When a salary figure applies: the headcount date, or the year. */
 const asOf = (p: PayrollFile, y: PayrollYear) =>
@@ -202,7 +218,9 @@ const headLabel = (p: PayrollFile, y: PayrollYear) =>
     : roster(p) !== null
       ? `Employees on ${rosterWords(p, y)}`
       : unstated(p)
-        ? `Employees in the ${yr(p, y.year)} count`
+        ? snap(p) !== null
+          ? `Employees in ${snapWords(p, y)}`
+          : `Employees in the ${yr(p, y.year)} count`
         : `Employees on ${date(y.headcountDate)}`;
 /** Each year's headcount in words. */
 const eachYearPeople = (p: PayrollFile) =>
@@ -211,7 +229,9 @@ const eachYearPeople = (p: PayrollFile) =>
     : roster(p) !== null
       ? `Employees on each ${yearNoun(p)}'s roster as read`
       : unstated(p)
-        ? `Employees counted once a year; ${govWho(p)} doesn't publish the date`
+        ? snap(p) !== null
+          ? `Employees in ${govWho(p)}'s ${snap(p)!.name} each ${yearNoun(p)}`
+          : `Employees counted once a year; ${govWho(p)} doesn't publish the date`
         : countDays(p)
           ? `Employees on one day each ${yearNoun(p)}, as ${govWho(p)} dates it (${p.years.map((y) => date(y.headcountDate)).join("; ")})`
           : `People on the payroll on the last day of each ${yearNoun(p)}`;
@@ -221,7 +241,9 @@ const trendTitle = (p: PayrollFile) =>
     : roster(p) !== null
       ? "Employees on the roster as read"
       : unstated(p)
-        ? "Employees, counted once a year"
+        ? snap(p) !== null
+          ? `Employees in the ${snap(p)!.name} each ${yearNoun(p)}`
+          : "Employees, counted once a year"
         : countDays(p)
           ? `Employees on ${govWho(p)}'s count day each ${yearNoun(p)}`
           : `Employees on the last day of the ${yearNoun(p)}`;
@@ -336,9 +358,11 @@ function scheduleMix(p: PayrollFile, g: PayrollGroup, idWords: string): string {
     f.kind === "proxy"
       ? f.labels
       : { fullTime: "Full-time", partTime: "Part-time", other: "Intermittent and other" };
-  // A group the file's stand-in never fills is left out, not shown as 0%.
+  // A group the file's stand-in never fills is left out, not shown as 0%; so is a published
+  // third kind ("Intermittent and other") that no year of the file has anyone in.
+  const neverOther = f.kind === "published" && p.years.every((y) => y.schedule.other === 0);
   const parts = (["fullTime", "partTime", "other"] as const)
-    .filter((k) => names[k] !== null)
+    .filter((k) => names[k] !== null && !(k === "other" && neverOther))
     .map((k) => ({ label: names[k] ?? "", value: esc(share(s[k])), amount: s[k] }));
   const bar = mixBar(
     parts,
@@ -436,7 +460,9 @@ function missingLine(p: PayrollFile, defsHref: string): string {
     r !== null
       ? ` ${capitalFirst(govWho(p))} replaces its roster ${CADENCE[r.cadence]}; these are the employees on ${r.asOf !== undefined ? `the roster as of ${monthWords(r.asOf)}, ${r.updated === "read" ? "read on" : "published"} ${date(y.headcountDate)}` : r.updated === "read" ? `it as read on ${date(y.headcountDate)}` : `the roster last updated ${date(y.headcountDate)}`}.`
       : unstated(p)
-        ? ` Employees are counted once a year; ${govWho(p)} doesn't publish the date.`
+        ? snap(p) !== null
+          ? ` ${capitalFirst(govWho(p))} lists its employees ${SNAP_CADENCE[snap(p)!.cadence]} and doesn't publish the day of each list; the site reads the ${snap(p)!.name} of each ${yearNoun(p)}.`
+          : ` Employees are counted once a year; ${govWho(p)} doesn't publish the date.`
         : "";
   if (gone.length === 0)
     return day === ""
