@@ -23,6 +23,7 @@ import {
   sortedManifest,
   type Manifest,
   type RawFileEntry,
+  upsertEntry,
 } from "../../lib/manifest.ts";
 import { assertRobotsAllowed } from "../../lib/robots.ts";
 import { requestHeaders } from "../../lib/useragent.ts";
@@ -175,8 +176,7 @@ async function streamDownload(
     sha256,
     bytes,
   };
-  if (known) o.manifest.entries.splice(o.manifest.entries.indexOf(known), 1, entry);
-  else o.manifest.entries.push(entry);
+  upsertEntry(o.manifest, entry);
   o.log(`downloaded ${url} (${bytes} bytes)`);
   return entry;
 }

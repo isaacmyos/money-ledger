@@ -14,7 +14,7 @@ import { dirname, join } from "node:path";
 import { Readable } from "node:stream";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
 import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest, type RawFileEntry } from "../../lib/manifest.ts";
+import { sortedManifest, type RawFileEntry, upsertEntry } from "../../lib/manifest.ts";
 import { robotsFetch } from "../../lib/robots.ts";
 import { requestHeaders } from "../../lib/useragent.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
@@ -315,9 +315,7 @@ export async function ensureAggregate(
         sha256: sidecar.sha256,
         bytes: sidecar.bytes,
       };
-      const again = entries.find((e) => e.url === file.url);
-      if (again) entries.splice(entries.indexOf(again), 1, entry);
-      else entries.push(entry);
+      upsertEntry(options.manifest, entry);
       options.log?.(
         `${file.fileName}: ${(sidecar.bytes / 1e6).toFixed(0)} MB, ${sidecar.lines} lines, ${sidecar.groups} groups, ${Math.round((Date.now() - started) / 1000)} s`,
       );

@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { sha256Hex } from "../lib/hash.ts";
-import type { Manifest, RawFileEntry } from "../lib/manifest.ts";
+import { type Manifest, type RawFileEntry, upsertEntry } from "../lib/manifest.ts";
 import { robotsFetch } from "../lib/robots.ts";
 import { requestHeaders } from "../lib/useragent.ts";
 import { RAW_REL_DIR } from "./config.ts";
@@ -72,7 +72,6 @@ export async function recordedRequest(
     sha256,
     bytes: Buffer.byteLength(text),
   };
-  if (known) entries.splice(entries.indexOf(known), 1, entry);
-  else entries.push(entry);
+  upsertEntry(ctx.manifest, entry);
   return text;
 }

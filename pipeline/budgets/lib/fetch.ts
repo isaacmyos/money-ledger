@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { sha256Hex } from "../../lib/hash.ts";
-import type { Manifest, RawFileEntry } from "../../lib/manifest.ts";
+import { type Manifest, type RawFileEntry, upsertEntry } from "../../lib/manifest.ts";
 import { assertRobotsAllowedSync } from "../../lib/robots.ts";
 import { userAgent } from "../../lib/useragent.ts";
 
@@ -80,7 +80,6 @@ export function fetchBudgetFile(
     sha256,
     bytes: bytes.length,
   };
-  if (known) entries.splice(entries.indexOf(known), 1, entry);
-  else entries.push(entry);
+  upsertEntry(options.manifest, entry);
   return { bytes, entry, absPath };
 }

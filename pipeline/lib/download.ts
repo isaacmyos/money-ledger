@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { sha256Hex } from "./hash.ts";
 import { assertRobotsAllowed } from "./robots.ts";
 import { requestHeaders } from "./useragent.ts";
-import type { Manifest, RawFileEntry } from "./manifest.ts";
+import { type Manifest, type RawFileEntry, upsertEntry } from "./manifest.ts";
 
 export interface FetchOptions {
   repoRoot: string;
@@ -89,7 +89,6 @@ export async function fetchRaw(
     sha256,
     bytes: bytes.length,
   };
-  if (known) entries.splice(entries.indexOf(known), 1, entry);
-  else entries.push(entry);
+  upsertEntry(options.manifest, entry);
   return { bytes, entry };
 }

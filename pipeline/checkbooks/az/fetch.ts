@@ -22,7 +22,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import type { RawFileEntry } from "../../lib/manifest.ts";
+import { type RawFileEntry, upsertEntry } from "../../lib/manifest.ts";
 import { assertRobotsAllowed } from "../../lib/robots.ts";
 import { userAgent } from "../../lib/useragent.ts";
 import { parseCents } from "../lib/normalize.ts";
@@ -522,10 +522,7 @@ export async function ensureAll(
     const side = await ensureAggregate(options, f, keep);
     out.push({ file: f, side });
     const entry = manifestEntry(f, side);
-    const entries = options.manifest.entries;
-    const known = entries.findIndex((e) => e.url === f.url);
-    if (known >= 0) entries.splice(known, 1, entry);
-    else entries.push(entry);
+    upsertEntry(options.manifest, entry);
   }
   return out;
 }

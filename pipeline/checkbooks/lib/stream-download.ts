@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
-import type { Manifest, RawFileEntry } from "../../lib/manifest.ts";
+import { type Manifest, type RawFileEntry, upsertEntry } from "../../lib/manifest.ts";
 import { assertRobotsAllowed } from "../../lib/robots.ts";
 import { requestHeaders } from "../../lib/useragent.ts";
 
@@ -107,8 +107,7 @@ export async function cacheFile(
         sha256,
         bytes,
       };
-      if (known) entries.splice(entries.indexOf(known), 1, entry);
-      else entries.push(entry);
+      upsertEntry(options.manifest, entry);
       return entry;
     } catch (error) {
       lastError = error;
