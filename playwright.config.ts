@@ -11,12 +11,17 @@ const localChrome = "/usr/bin/google-chrome";
 process.env["ML_PORT"] ??= String(4300 + (process.pid % 600));
 process.env["ML_E2E_DIST"] ??= join(tmpdir(), `money-ledger-e2e-${process.pid}`);
 const port = process.env["ML_PORT"];
-const dist = process.env["ML_E2E_DIST"];
+// ML_E2E_PREBUILT names a dist/ that was just built from the same commit (the pre-push check
+// builds once and tests that build), so the run serves it instead of building a second copy.
+const prebuilt = process.env["ML_E2E_PREBUILT"];
+const dist = prebuilt ?? process.env["ML_E2E_DIST"];
 
 export default defineConfig({
   testDir: "e2e",
   webServer: {
-    command: "npm run build && tsx e2e/serve.ts",
+    command: prebuilt ? "tsx e2e/serve.ts" : "npm run build && tsx e2e/serve.ts",
+    // A full build takes 20 to 60 seconds on a busy machine.
+    timeout: 180_000,
     env: { ML_DIST: dist, ML_PORT: port },
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
