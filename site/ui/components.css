@@ -542,6 +542,22 @@ html:not(.js) .js-only {
   color: var(--ink);
 }
 
+/* The ✕, as the close icon draws it: two 1.5 px strokes across a 10 px square. */
+.pop-close::before,
+.pop-close::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.pop-close::after {
+  transform: rotate(-45deg);
+}
+
 .pop-label,
 .pop-title,
 .pop-text,

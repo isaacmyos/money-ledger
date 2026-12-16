@@ -6,7 +6,6 @@
 // Popovers are built from <span>s so they are valid inside a paragraph (a glossary term in prose):
 // a <div> there would make the HTML parser close the paragraph early.
 import { cx, esc } from "./html.ts";
-import { icon } from "./icons.ts";
 
 export interface PopoverProps {
   id: string;
@@ -17,8 +16,10 @@ export interface PopoverProps {
   kind: "figure" | "receipt" | "term";
 }
 
+// The close button's ✕ is drawn by CSS (.pop-close::before and ::after), not an inline SVG: a
+// page with hundreds of exact figures carried the same icon hundreds of times.
 export function popover({ id, label, body, kind }: PopoverProps): string {
-  return `<span class="${cx("pop", `pop--${kind}`)}" id="${esc(id)}" popover role="dialog" aria-label="${esc(label)}"><span class="pop-body">${body}</span><button type="button" class="pop-close" popovertarget="${esc(id)}" popovertargetaction="hide">${icon("close")}<span class="sr">Close</span></button></span>`;
+  return `<span class="${cx("pop", `pop--${kind}`)}" id="${esc(id)}" popover role="dialog" aria-label="${esc(label)}"><span class="pop-body">${body}</span><button type="button" class="pop-close" popovertarget="${esc(id)}" popovertargetaction="hide"><span class="sr">Close</span></button></span>`;
 }
 
 const POP_OPEN = '<span class="pop ';
