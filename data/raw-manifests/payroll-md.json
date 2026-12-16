@@ -1,0 +1,77 @@
+{
+  "worker": "payroll-md",
+  "entries": [
+    {
+      "url": "https://dbm.maryland.gov/budget/Documents/operbudget/2022/proposed/FY2022MarylandStateBudgetHighlights.pdf",
+      "label": "Maryland State Budget Highlights, fiscal 2022 (Department of Budget and Management)",
+      "path": "data/raw/payroll/md/FY2022MarylandStateBudgetHighlights.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "998f8cb5c1e8b07c5aaff8f5a00e2708d35e76d930a8fab55eff4483adf6ab03",
+      "bytes": 6544278
+    },
+    {
+      "url": "https://dbm.maryland.gov/budget/Documents/operbudget/2023/proposed/FY2023MarylandStateBudgetHighlights.pdf",
+      "label": "Maryland State Budget Highlights, fiscal 2023 (Department of Budget and Management)",
+      "path": "data/raw/payroll/md/FY2023MarylandStateBudgetHighlights.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "f0ce847ffb52603126317dc63b63a931180fe71f3f100c22875f41538258a5ce",
+      "bytes": 3134844
+    },
+    {
+      "url": "https://dbm.maryland.gov/budget/Documents/operbudget/2024/proposed/FY2024MarylandStateBudgetHighlights.pdf",
+      "label": "Maryland State Budget Highlights, fiscal 2024 (Department of Budget and Management)",
+      "path": "data/raw/payroll/md/FY2024MarylandStateBudgetHighlights.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "fc68963bccaa84508c34d80148ec80498b75b955557214cf7d40dcf9c21a3f6d",
+      "bytes": 27238913
+    },
+    {
+      "url": "https://dbm.maryland.gov/budget/Documents/operbudget/2025/proposed/FY2025MarylandStateBudgetHighlights.pdf",
+      "label": "Maryland State Budget Highlights, fiscal 2025 (Department of Budget and Management)",
+      "path": "data/raw/payroll/md/FY2025MarylandStateBudgetHighlights.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "0f622633d51d113f2c1fc761600b1f596351a96b13d007151ae4e484348efeed",
+      "bytes": 9049457
+    },
+    {
+      "url": "https://dbm.maryland.gov/budget/Documents/operbudget/2026/proposed/FY2026MarylandStateBudgetHighlights.pdf",
+      "label": "Maryland State Budget Highlights, fiscal 2026 (Department of Budget and Management)",
+      "path": "data/raw/payroll/md/FY2026MarylandStateBudgetHighlights.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "9d676e15d88803851afc019be058a77fe42ca18752917d07bc4e510659ab5ac3",
+      "bytes": 17967200
+    },
+    {
+      "url": "https://dbm.maryland.gov/budget/Documents/operbudget/2027/proposed/FY2027MarylandStateBudgetHighlights.pdf",
+      "label": "Maryland State Budget Highlights, fiscal 2027 (Department of Budget and Management)",
+      "path": "data/raw/payroll/md/FY2027MarylandStateBudgetHighlights.pdf",
+      "retrieved": "2026-12-16",
+      "sha256": "5a3022be0dca46a49da4f434a07c977d1ea313a0d41ad9a54364fff4faf14e8f",
+      "bytes": 17248403
+    },
+    {
+      "url": "https://opendata.maryland.gov/api/views/metadata/v1/x8qy-486w",
+      "label": "State of Maryland Full Time Equivalents: the dataset's metadata (opendata.maryland.gov)",
+      "path": "data/raw/payroll/md/metadata.json",
+      "retrieved": "2026-12-16",
+      "sha256": "c2dc38f9e7b737109d830262205a9f3a8a317f94513966f49b6bfc42d5636267",
+      "bytes": 3064
+    },
+    {
+      "url": "https://opendata.maryland.gov/resource/x8qy-486w.csv?%24query=SELECT%20fiscal_year%2C%20agency_code%2C%20agency_name%2C%20unit_code%2C%20unit_name%2C%20program_code%2C%20program_name%2C%20organization_code%2C%20count%20ORDER%20BY%20fiscal_year%2C%20organization_code%20LIMIT%2050000",
+      "label": "State of Maryland Full Time Equivalents: every budget program's count, fiscal 2017 to 2027 (opendata.maryland.gov, SoQL)",
+      "path": "data/raw/payroll/md/positions.csv",
+      "retrieved": "2026-12-16",
+      "sha256": "c5ae9536a5de5e2660e9553b796f0ed18f6302da6317cb42cf17b2c4430dbed9",
+      "bytes": 859810
+    },
+    {
+      "url": "https://opendata.maryland.gov/resource/x8qy-486w.json?%24query=SELECT%20fiscal_year%2C%20count%28*%29%20AS%20programs%2C%20count%28distinct%20organization_code%29%20AS%20codes%2C%20sum%28count%29%20AS%20fte%20GROUP%20BY%20fiscal_year%20ORDER%20BY%20fiscal_year",
+      "label": "State of Maryland Full Time Equivalents: programs and full-time equivalents by fiscal year, summed on the State's server (SoQL)",
+      "path": "data/raw/payroll/md/totals.json",
+      "retrieved": "2026-12-16",
+      "sha256": "6c6f87dd6a0ee3f81ceedc94938520570b6956260738f0c897c3b8bbe0ef5579",
+      "bytes": 875
+    }
+  ]
+}
