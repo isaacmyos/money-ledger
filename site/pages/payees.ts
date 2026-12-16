@@ -10,6 +10,7 @@
 // as on the tab. Nothing here can name a person.
 import type { PayeeLedgerAgency, PayeeLedgerFile } from "../../schema/checkbook-payees.ts";
 import { INDIVIDUALS_LABEL, type CheckbookFile } from "../../schema/checkbook.ts";
+import { agencyWords, capitalWord } from "./agency-words.ts";
 import type { Amount } from "../../schema/types.ts";
 import { slug } from "../../pipeline/checkbooks/lib/normalize.ts";
 import {
@@ -252,7 +253,7 @@ function tablePage(c: Context, cb: CheckbookFile, l: PayeeLedgerFile): PayeePage
   const y = l.years[lead]!;
   const prev = lead > 0 && l.years[lead - 1]!.complete ? lead - 1 : null;
   const isCity = c.file.place.kind === "city";
-  const agencyWord = isCity ? "department" : "agency";
+  const agencyWord = agencyWords(cb, isCity).one;
   const sorted = l.payees
     .map((r, i) => ({ r, i }))
     .filter((x) => x.r[2][lead] !== 0)
@@ -356,7 +357,7 @@ ${
       exactLabel: `Payees paid $100 million or more, ${y.label}`,
     },
   ]);
-  const byAgency = agencySection(c, l);
+  const byAgency = agencySection(c, cb, l);
   const about = note(
     `<ul><li>${esc(l.threshold.reason)}</li><li>Names are as ${isCity ? "the city" : "the state"} records them; spellings that differ only in case, spacing or punctuation are one row.</li><li>People are never named: every payment to a person, and every payee whose name was withheld, is one line, “${esc(INDIVIDUALS_LABEL)}”. Names with nothing to show they belong to an organization are held back too.</li>${
       l.agencyYears.length === 0
@@ -393,11 +394,11 @@ ${
  * Who each agency paid, as a section of the table page: the largest agencies in the latest year
  * with agency × payee, each a link that filters the table to its payees.
  */
-function agencySection(c: Context, l: PayeeLedgerFile): string {
+function agencySection(c: Context, cb: CheckbookFile, l: PayeeLedgerFile): string {
   const ay = l.agencyYears.at(-1);
   if (ay === undefined) return "";
-  const isCity = c.file.place.kind === "city";
-  const word = isCity ? "department" : "agency";
+  const words = agencyWords(cb, c.file.place.kind === "city");
+  const word = words.one;
   const rows = l.agencies
     .map((a) => ({ a, y: a.years.find((x) => x.fiscalYear === ay) }))
     .filter(
@@ -418,8 +419,8 @@ function agencySection(c: Context, l: PayeeLedgerFile): string {
   return card({
     id: "pe-by-agency",
     title: `Who each ${word} paid`,
-    cap: `Choose a${isCity ? "" : "n"} ${word} to see every payee it paid in ${esc(fy(ay))}, in the table above.${more}`,
-    body: `<div class="st-wrap" tabindex="0" role="region" aria-label="${esc(`Payees by ${word}, ${fy(ay)}`)}"><table class="st-table pe-agencies"><caption class="sr">${esc(`Payees by ${word}, ${fy(ay)}`)}</caption><thead><tr><th scope="col">${isCity ? "Department" : "Agency"}</th><th scope="col" class="st-num">Paid</th><th scope="col" class="st-num">Payees</th><th scope="col">Largest payee</th></tr></thead><tbody>${rows}</tbody></table></div>`,
+    cap: `Choose ${words.a} ${word} to see every payee it paid in ${esc(fy(ay))}, in the table above.${more}`,
+    body: `<div class="st-wrap" tabindex="0" role="region" aria-label="${esc(`Payees by ${word}, ${fy(ay)}`)}"><table class="st-table pe-agencies"><caption class="sr">${esc(`Payees by ${word}, ${fy(ay)}`)}</caption><thead><tr><th scope="col">${esc(capitalWord(word))}</th><th scope="col" class="st-num">Paid</th><th scope="col" class="st-num">Payees</th><th scope="col">Largest payee</th></tr></thead><tbody>${rows}</tbody></table></div>`,
   });
 }
 
@@ -444,6 +445,7 @@ function payeePage(
   const lead = leadIndex(l);
   const y = l.years[lead]!;
   const isCity = c.file.place.kind === "city";
+  const words = agencyWords(cb, isCity);
   const all = amounts.reduce((a, x) => a + x, 0);
   const paidYears = amounts.filter((x) => x !== 0).length;
   const rank =
@@ -501,19 +503,19 @@ function payeePage(
             `<tr><th scope="row"><a href="${esc(agencyFilterHref(c, p.agency.id))}">${esc(p.agency.name)}</a></th><td class="st-num">${esc(money(p.amount))}</td><td class="st-num">${esc(sum > 0 ? percent(p.amount / sum) : "–")}</td></tr>`,
         )
         .join("");
-      return `<h3 class="pe-h3">${esc(fy(ay).replace(/^f/, "F"))}</h3><div class="st-wrap" tabindex="0" role="region" aria-label="${esc(`Who paid ${name}, ${fy(ay)}`)}"><table class="st-table"><caption class="sr">${esc(`Who paid ${name}, ${fy(ay)}`)}</caption><thead><tr><th scope="col">${isCity ? "Department" : "Agency"}</th><th scope="col" class="st-num">Paid</th><th scope="col" class="st-num">Share</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      return `<h3 class="pe-h3">${esc(fy(ay).replace(/^f/, "F"))}</h3><div class="st-wrap" tabindex="0" role="region" aria-label="${esc(`Who paid ${name}, ${fy(ay)}`)}"><table class="st-table"><caption class="sr">${esc(`Who paid ${name}, ${fy(ay)}`)}</caption><thead><tr><th scope="col">${esc(capitalWord(words.one))}</th><th scope="col" class="st-num">Paid</th><th scope="col" class="st-num">Share</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     })
     .join("");
   const agencies =
     l.agencyYears.length === 0
       ? note(
-          `<p>The source doesn't say which ${isCity ? "department" : "agency"} paid each payee in a form this site reads.</p>`,
-          `Which ${isCity ? "departments" : "agencies"} paid`,
+          `<p>The source doesn't say which ${esc(words.one)} paid each payee in a form this site reads.</p>`,
+          `Which ${words.many} paid`,
         )
       : card({
           id: "pe-agencies",
-          title: `Which ${isCity ? "departments" : "agencies"} paid`,
-          cap: `${isCity ? "Departments" : "Agencies"} that paid ${esc(name)}, by year. Small differences from the yearly totals are rounding.`,
+          title: `Which ${words.many} paid`,
+          cap: `${esc(capitalWord(words.many))} that paid ${esc(name)}, by year. Small differences from the yearly totals are rounding.`,
           body: byYear === "" ? `<p class="cap">None recorded in these years.</p>` : byYear,
         });
   const spellings = r.slice(3) as string[];
@@ -540,7 +542,7 @@ function payeePage(
   return {
     path: payeePageHref(c, s).slice(1, -1),
     title: `${name} · Payees`,
-    description: `What ${c.name}'s ${isCity ? "city" : "state"} government paid ${name}, ${span}, and which ${isCity ? "departments" : "agencies"} paid it.`,
+    description: `What ${c.name}'s ${isCity ? "city" : "state"} government paid ${name}, ${span}, and which ${words.many} paid it.`,
     body,
   };
 }

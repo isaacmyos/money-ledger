@@ -466,6 +466,7 @@ async function main(): Promise<void> {
     name: KC.name,
     fiscalYearStartMonth: KC.fiscalYearStartMonth,
     basis: `The City of Kansas City, Missouri's Vendor Payments Calendar Year datasets on data.kcmo.org (2016-2026), every payment of fiscal years FY${KC.firstYear}-FY${KC.lastYear} (May to April), summed on the portal.`,
+    agencyUnit: KC_AGENCY_UNIT,
     coverage: {
       firstYear: KC.firstYear,
       lastYear: KC.lastYear,
@@ -521,6 +522,13 @@ const CENSUS_JUSTIFICATION =
 /** Census years whose ratio is known to move for a reason on the Census side. */
 const CENSUS_EXPLAINED: Readonly<Record<number, string>> = {
   2021: "Construction of the new airport terminal paid from bond money held by trustees, which the City records at a check total of $0 and Census counts, peaked this year: $455.6 million of construction rows sit in $0 payments in FY2021, against $16.6 million in FY2019 and $54.4 million in FY2024. With them the ratio would be 0.93, near the usual level.",
+};
+
+/** The datasets' deptid_descr is a cost center, not a department; the pages say so (UX review 2, L1). */
+const KC_AGENCY_UNIT = {
+  one: "cost center",
+  many: "cost centers",
+  why: "The City's file names a cost center for each payment, not a department: a division, program, grant or account group such as 'Snow And Ice Removal', 'City Council In Dist 1' or 'Finance Revenues'. It doesn't say which department each cost center belongs to, so payments are listed by cost center, as the City publishes them.",
 };
 
 const KC_NOTES: string[] = [

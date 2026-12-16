@@ -63,6 +63,7 @@ import { extras, payrollScope, type PensionFile } from "./extras-data.ts";
 import { payrollGapNote, payrollTab } from "./payroll.ts";
 import { capitalFirst, possessiveName } from "./names.ts";
 import { payeeLinks } from "./payees.ts";
+import { agencyWords, capitalWord } from "./agency-words.ts";
 import { deflator } from "./inflation.ts";
 import { spendingLabel } from "./labels.ts";
 import type { Context } from "./place.ts";
@@ -159,6 +160,7 @@ export function agenciesTab(c: Context): string {
   const prev = [...file.years].reverse().find((x) => x.complete && x.fiscalYear < y.fiscalYear);
   const who = c.file.place.kind === "city" ? `the ${c.govNoun}` : `${c.name}'s state government`;
   const isCity = c.file.place.kind === "city";
+  const words = agencyWords(file, isCity);
   // The shared labels speak of a state ("Transfers between state accounts"): a city's say city.
   const catLabel = (k: keyof typeof CHECKBOOK_CATEGORY_LABELS): string =>
     isCity
@@ -185,8 +187,8 @@ export function agenciesTab(c: Context): string {
     },
     {
       display: show(v(y.byAgency.length), "count"),
-      label: "Agencies that paid",
-      exactLabel: `Agencies, ${y.label}`,
+      label: `${capitalWord(words.many)} that paid`,
+      exactLabel: `${capitalWord(words.many)}, ${y.label}`,
       receipt: checkbookRows(data, y.receipts.byAgency),
     },
     {
@@ -338,18 +340,19 @@ export function agenciesTab(c: Context): string {
   });
   const agencies = card({
     id: "agencies",
-    title: c.file.place.kind === "city" ? "Every department" : "Every agency",
-    cap:
+    title: `Every ${words.one}`,
+    cap: `${
       prev === undefined
         ? `${esc(y.label)}. No earlier complete year to compare with.`
-        : `${esc(y.label)}, with ${esc(shortYear(prev))} beside it. Changes compare complete years only; after inflation uses consumer prices over each fiscal year.`,
+        : `${esc(y.label)}, with ${esc(shortYear(prev))} beside it. Changes compare complete years only; after inflation uses consumer prices over each fiscal year.`
+    }${words.why === null ? "" : ` ${esc(words.why)}`}`,
     body: sortTable({
       id: "agency-table",
-      limit: { rows: 25, noun: "agencies" },
+      limit: { rows: 25, noun: words.many },
       lazyOrders: true,
-      caption: `Payments by agency, ${y.label}`,
+      caption: `Payments by ${words.one}, ${y.label}`,
       columns: [
-        { label: "Agency" },
+        { label: capitalWord(words.one) },
         { label: capitalize(label), numeric: true },
         { label: prev === undefined ? "Year before" : capitalize(shortYear(prev)), numeric: true },
         { label: "Change", numeric: true },
@@ -364,7 +367,7 @@ export function agenciesTab(c: Context): string {
       ],
     }),
     foot: chips(
-      checkbookChip(data, y.receipts.byAgency, `Payments by agency, ${y.label}`, "agencies"),
+      checkbookChip(data, y.receipts.byAgency, `Payments by ${words.one}, ${y.label}`, "agencies"),
     ),
   });
 
@@ -444,7 +447,7 @@ export function agenciesTab(c: Context): string {
             cap: `The ${esc(count(payees.rows.length))} largest organizations paid in ${esc(label)}${
               ledger === null
                 ? ""
-                : `; <a href="${esc(ledger.all)}">see every payee${listedAll === null ? "" : ` (${esc(count(listedAll))} this year)`}</a>, with search, years and ${isCity ? "departments" : "agencies"}`
+                : `; <a href="${esc(ledger.all)}">see every payee${listedAll === null ? "" : ` (${esc(count(listedAll))} this year)`}</a>, with search, years and ${esc(words.many)}`
             }. People are never named: every payment to a person, and every payee the ${isCity ? "city" : "state"} withheld, is one total.`,
             body: `${sortTable({
               id: "payee-table",
@@ -536,8 +539,8 @@ export function agenciesTab(c: Context): string {
 
   const body = `${pageHead({
     above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>Payments, ${esc(y.label.replace(/^State\b/, "state"))}</span></p>`,
-    title: c.file.place.kind === "city" ? "Departments and payees" : "Agencies and payees",
-    sub: `Who ${esc(who)} paid, which ${c.file.place.kind === "city" ? "departments" : "agencies"} paid them and what for, from its checkbook.`,
+    title: `${capitalWord(words.many)} and payees`,
+    sub: `Who ${esc(who)} paid, which ${esc(words.many)} paid them and what for, from its checkbook.`,
   })}${stack(tiles, what, bought, agencies, payeesCard, months, withheld, later, missing, checkbookTerms(data, file))}`;
   return body;
 }
@@ -1532,13 +1535,14 @@ export function extraLinkCards(
   const cards: string[] = [];
   const cb = x.checkbook;
   const y = cb?.years.find((yy) => yy.fiscalYear === cb.coverage.latestCompleteYear);
+  const cbWords = agencyWords(cb, c.file.place.kind === "city");
   if (cb !== null && y !== undefined)
     cards.push(
       linkCard({
         href: href("agencies"),
-        eyebrow: c.file.place.kind === "city" ? "Departments & payees" : "Agencies & payees",
+        eyebrow: `${capitalWord(cbWords.many)} & payees`,
         big: money(y.total),
-        text: `paid in ${esc(y.label.replace(/^\w/, (m) => m.toLowerCase()))}, by ${esc(count(y.byAgency.length))} ${c.file.place.kind === "city" ? "departments" : "agencies"}, from the checkbook`,
+        text: `paid in ${esc(y.label.replace(/^\w/, (m) => m.toLowerCase()))}, by ${esc(count(y.byAgency.length))} ${esc(cbWords.many)}, from the checkbook`,
       }),
     );
   const cycle = x.budgets.at(-1);

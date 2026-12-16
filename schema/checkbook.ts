@@ -284,6 +284,16 @@ export const checkbookFileSchema = z
     fiscalYearStartMonth: z.number().int().min(1).max(12),
     /** What was read, in one sentence, e.g. the dataset ids or the cached files. */
     basis: z.string().min(1),
+    /** Only where the source's agency field holds something other than agencies or departments
+     *  (Kansas City's cost centers): what to call its rows, and why, in words for readers (at least
+     *  40 characters). The pages use these words in place of "agency" or "department". */
+    agencyUnit: z
+      .strictObject({
+        one: z.string().min(1),
+        many: z.string().min(1),
+        why: z.string().min(40),
+      })
+      .optional(),
     coverage: z.strictObject({
       firstYear: fiscalYear,
       lastYear: fiscalYear,

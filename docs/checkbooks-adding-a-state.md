@@ -75,12 +75,14 @@ Then look at the redaction log: a year with no `person_like_name` or no `state_f
 
 ### 6. Build the year and reconcile
 
-Write `pipeline/checkbooks/<st>/run.ts` from `ct/run.ts`: for each year, `buildPayees` → `assembleYear` → `internalChecks` + `sourceTotalCheck`; then `ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, fips), band)`, and `state_ledger_ratio` against the state's own expense ledger or ACFR total when one is published as data; then `writeOutputs`.
+Write `pipeline/checkbooks/<st>/run.ts` from `ct/run.ts`: for each year, `buildPayees` → `assembleYear` → `internalChecks` + `sourceTotalCheck`; then `ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, fips), band)` (a city calls `cityRatioChecks` in `lib/city-ratios.ts`, which makes both comparisons), and `state_ledger_ratio` against the state's own expense ledger or ACFR total when one is published as data; then `writeOutputs`.
 
 Declare coverage in the file (required; the schema refuses a file without it). In `coverage`, next to the years:
 
 - `scope.includes` and `scope.excludes`: plain-English lists, shown on the site, of what the checkbook holds and what it leaves out (payroll, agencies or universities that pay from their own systems, a payee-size threshold such as Maryland's $25,000, years the source does not publish, bulk lines). Take every item from the source's own documentation or your notes; do not guess.
 - `censusRatioBand`: `{ min, max, justification }`, the checkbook-to-Census ratio you expect every year. The shared test checks each year's `census_ratio` against it, fails when `max - min` is over 0.5, and fails when the justification is missing or under 40 characters. A full checkbook sits near 0.9-1.4; a partial one (no payroll, no university system, a payee threshold) sits lower, and that is fine if the band says so and the justification says why. Do not widen the band to make a year pass; a year outside it needs its cause found.
+
+If the source's agency field isn't agencies or departments (Kansas City's names cost centers: divisions, programs and account groups), set the file's top-level `agencyUnit`: `{ one, many, why }` ("cost center", "cost centers", and why in words for readers). The pages then use those words in place of "agency" or "department" and show the reason once. Don't group the rows into departments the source doesn't name.
 
 Setting the band:
 

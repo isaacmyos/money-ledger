@@ -23,6 +23,7 @@ import {
   type PayeeIndex,
 } from "../../site/pages/payees.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
+import { agencyWords } from "../../site/pages/agency-words.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -179,5 +180,29 @@ describe("Ask AI's payee tools", () => {
         q,
       ).toEqual([]);
     }
+  });
+});
+
+describe("Kansas City's cost centers", () => {
+  // The City's file names cost centers, not departments (data/checkbooks/2938000.json,
+  // agencyUnit): the pages call them that and say why, once.
+  it("calls the rows cost centers on the Payees tab, its pages and the Overview", () => {
+    const f = data.places.find((x) => x.place.id === "2938000")!;
+    const pages = new Map(renderPlace(data, f).map((p) => [p.path, p.html]));
+    const base = `${f.place.slug}/agencies`;
+    const tab = text(pages.get(base)!);
+    expect(tab).toContain("Cost centers and payees");
+    expect(tab).toContain("Every cost center");
+    expect(tab).toContain("It doesn't say which department each cost center belongs to");
+    expect(tab).not.toMatch(/Every department|Departments and payees/);
+    const table = text(pages.get(`${base}/payees`)!);
+    expect(table).toContain("Every cost center");
+    expect(table).toContain("Who each cost center paid");
+    expect(text(pages.get(f.place.slug)!)).toMatch(/by [\d,]+ cost centers, from the checkbook/);
+  });
+
+  it("leaves other cities' departments and states' agencies as they are", () => {
+    expect(agencyWords(null, true)).toMatchObject({ one: "department", a: "a", why: null });
+    expect(agencyWords(null, false)).toMatchObject({ many: "agencies", a: "an" });
   });
 });
