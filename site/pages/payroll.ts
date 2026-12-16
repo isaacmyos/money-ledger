@@ -273,6 +273,12 @@ const asOf = (p: PayrollFile, y: PayrollYear) =>
   p.fields.headcount.kind === "year" || unstated(p) || budgetCount(p) || averageOf(p) !== null
     ? yr(p, y.year)
     : date(y.headcountDate);
+/**
+ * A file with no hire dates, no pay rates and no schedule: its org cards draw no charts, only a
+ * few lines of text, so they sit beside the next card on a wide screen rather than above it.
+ */
+const chartless = (p: PayrollFile) =>
+  !p.fields.hireDates && !p.fields.payRates && p.fields.schedule.kind === "none";
 /** One year, or one roster: no trend, no change from a year before, no range across years. */
 const oneYear = (p: PayrollFile) => p.years.length === 1;
 /** "Employees", or "People" for a file of everyone who held a position during the year. */
@@ -1532,8 +1538,11 @@ export function payrollTab(c: Context, p: PayrollFile, census: string): string {
     sub: `${p.labels.headcount === undefined ? `Who works for ${esc(c.who)}` : `${esc(Units(p))} in ${esc(c.who)}`}${payless(p) ? "" : " and what they're paid"}, from ${esc(publisherOf(p))} ${payless(p) ? "files" : "payroll files"}. ${esc(p.definitions.headcount.split(". ")[0] ?? "")}.`,
   })}${stack(
     keyFigures(c, p),
-    org,
-    trendCards(c, p),
+    // A text-only card beside the one trend chart (Maryland's, Texas's, Kansas City's counts).
+    ((trend) =>
+      chartless(p) && trend !== "" && !trend.startsWith('<div class="g2">')
+        ? grid(2, org, trend)
+        : `${org}${trend}`)(trendCards(c, p)),
     agencyCard(c, p),
     overtimeCards(c, p),
     topJobsCard(c, p),
@@ -1679,7 +1688,19 @@ function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
   ])}${pageHead({
     title: a.name,
     sub: `${esc(count(a.n))} ${p.fields.headcount.kind === "year" ? "people" : unitOf(p)[1]} ${esc(when(p, y))}, from ${esc(publisherOf(p))} ${payless(p) ? "file" : "payroll file"}${roster(p) === null ? ` for ${esc(y.label)}` : ""}.${groupingOf(p, a.id) === null ? "" : ` Not an agency: ${esc(groupingOf(p, a.id)!.note)}`}${((href) => (href === null ? "" : ` <a href="${esc(href)}">Who it paid</a>, from the checkbook on the Payees tab.`))(groupingOf(p, a.id) === null ? agencyPaymentsHref(c, a.name) : null)}`,
-  })}${stack(
+  })}${((org, notes) =>
+    stack(
+      // No job level and no charts: the card and the notes beside the years (or divisions),
+      // the rest below.
+      !hasJobs(p)
+        ? ((both) =>
+            chartless(p) && both.length > 0
+              ? `${grid(2, stack(org, notes), both[0]!)}${both[1] ?? ""}`
+              : `${org}${both.length === 2 ? grid(2, both[0]!, both[1]!) : (both[0] ?? "")}${notes}`)(
+            [years, divisions].filter((x) => x !== ""),
+          )
+        : `${org}${grid(2, jobs, years === "" ? divisions : years)}${years !== "" ? divisions : ""}${notes}`,
+    ))(
     orgCard({
       id: "pr-agency",
       file: p,
@@ -1690,13 +1711,6 @@ function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
       stats: groupStats(p, y, a, titlesOf(a.jobs, a.otherJobs)),
       foot: sourceChips(c, p, y),
     }),
-    // No job level: the divisions and the years, side by side when there are both.
-    hasJobs(p)
-      ? grid(2, jobs, years === "" ? divisions : years)
-      : ((both) => (both.length === 2 ? grid(2, both[0]!, both[1]!) : (both[0] ?? "")))(
-          [divisions, years].filter((x) => x !== ""),
-        ),
-    hasJobs(p) && years !== "" ? divisions : "",
     aboutNote(c, p),
   )}</div>`;
   return {
@@ -1722,7 +1736,19 @@ function divisionPage(
   ])}${pageHead({
     title: d.name,
     sub: `A ${esc(divOne(p))} of ${esc(a.name)}: ${esc(count(d.n))} ${p.fields.headcount.kind === "year" ? "people" : unitOf(p)[1]} ${esc(when(p, y))}.`,
-  })}${stack(
+  })}${((org, notes) =>
+    stack(
+      // No titles and no charts: the card and the notes side by side.
+      !hasJobs(p) && chartless(p) ? grid(2, org, notes) : org,
+      hasJobs(p)
+        ? card({
+            id: "pr-division-jobs",
+            title: Jobs(p),
+            body: `${leafTable(c, p, d.jobs, d.name, 15)}${foldedLine(p, d.otherJobs, [jobOne(p), jobsWord(p)])}`,
+          })
+        : "",
+      !hasJobs(p) && chartless(p) ? "" : notes,
+    ))(
     orgCard({
       id: "pr-division",
       file: p,
@@ -1733,13 +1759,6 @@ function divisionPage(
       stats: groupStats(p, y, d, titlesOf(d.jobs, d.otherJobs)),
       foot: sourceChips(c, p, y),
     }),
-    hasJobs(p)
-      ? card({
-          id: "pr-division-jobs",
-          title: Jobs(p),
-          body: `${leafTable(c, p, d.jobs, d.name, 15)}${foldedLine(p, d.otherJobs, [jobOne(p), jobsWord(p)])}`,
-        })
-      : "",
     aboutNote(c, p),
   )}</div>`;
   return {

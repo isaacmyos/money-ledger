@@ -12,7 +12,16 @@ import type { PayeeLedgerAgency, PayeeLedgerFile } from "../../schema/checkbook-
 import { INDIVIDUALS_LABEL, type CheckbookFile } from "../../schema/checkbook.ts";
 import type { Amount } from "../../schema/types.ts";
 import { slug } from "../../pipeline/checkbooks/lib/normalize.ts";
-import { barRows, card, kpis, note, pageHead, stack, type BarRow } from "../ui/components/kit.ts";
+import {
+  barRows,
+  card,
+  grid,
+  kpis,
+  note,
+  pageHead,
+  stack,
+  type BarRow,
+} from "../ui/components/kit.ts";
 import { searchField } from "../ui/components/layout.ts";
 import { count, money, percent, show, wholeChange } from "../ui/format.ts";
 import { esc as escape } from "../ui/html.ts";
@@ -522,7 +531,12 @@ function payeePage(
   ])}${pageHead({
     title: name.replace(/ {2,}/g, " "),
     sub: `${esc(kindWord(kind))} paid by ${esc(isCity ? `the ${c.govNoun}` : `${c.name}'s state government`)}, ${esc(span)}. <a href="${esc(findHref(c, name))}">Find it in the table of every payee</a>.`,
-  })}${stack(tiles, years, agencies, recorded)}</div>`;
+  })}${stack(
+    tiles,
+    // The years beside who paid them, so both are on the first screen of a wide window.
+    grid(2, years, agencies),
+    recorded,
+  )}</div>`;
   return {
     path: payeePageHref(c, s).slice(1, -1),
     title: `${name} · Payees`,
