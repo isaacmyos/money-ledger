@@ -353,6 +353,11 @@ const READER: Record<string, Hand> = {
     "Tennessee's state salaries can only be searched through a form; there is no file to download.",
     [["Tennessee state salary search", "https://salary.app.tn.gov/salary/"]],
   ],
+  "4819000": [
+    "incomplete",
+    "Dallas publishes only citywide payroll totals for each pay period, with no departments or job titles, and no year is complete: every year from 2016 to 2019 is missing pay periods, and nothing has been added since October 2019.",
+    [["City of Dallas Payroll Registry", "https://www.dallasopendata.com/d/qrgv-mijx"]],
+  ],
   "4827000": [
     "search_only",
     "Fort Worth publishes only employment statistics, in an interactive dashboard, with no pay file to download.",

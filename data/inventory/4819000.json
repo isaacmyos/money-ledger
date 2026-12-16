@@ -58,10 +58,12 @@
         "names_present": false
       },
       "dataset_ids": ["qrgv-mijx"],
-      "notes": "City of Dallas Payroll Registry: per pay period, employee count, gross payroll, taxes, insurance, health and retirement for the whole City. No department or title, and nothing after 2019.",
+      "notes": "City of Dallas Payroll Registry: per pay period, employee count, gross payroll, taxes, insurance, health and retirement for the whole City, split only into Civilian and Uniform payrolls. No department or title, and nothing after 2019. Read in full on December 16, 2026 (134 rows): fiscal 2012 has one period, fiscal 2016 periods 1 to 25 (the 26th, September 6 to 20, 2016, is missing for both payrolls), fiscal 2017 periods 1 to 7, fiscal 2018 1 to 17, fiscal 2019 1 to 16 and fiscal 2020 1 to 2. The yearly 'Payroll Registry - FY' datasets (ewz9-tp3m, vd4s-kg88, dwqa-wei7, 7qym-fjj4, 59bm-iv9d, mwju-uckt, 2cme-qrtp, 8mwc-drrj, 7ebj-y35k, 67vp-avr7) are empty or hold the same rows, so no fiscal or calendar year is complete.",
       "license": "No license on this dataset (Dallas OpenData datasets are often ODC-By)",
-      "verdict": "partial",
-      "checked": "2026-12-15"
+      "verdict": "blocked",
+      "checked": "2026-12-16",
+      "blocked": true,
+      "blockedReason": "Only citywide totals per pay period (Civilian and Uniform), with no department, title or pay split, and no complete fiscal or calendar year: fiscal 2016 lacks its 26th pay period and the other years hold 1 to 17 periods; nothing after October 2019 (checked December 16, 2026)."
     },
     "grants": {
       "exists": "unknown",
