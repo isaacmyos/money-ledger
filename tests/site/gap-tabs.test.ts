@@ -11,6 +11,8 @@ import type { PlaceFile } from "../../schema/types.ts";
 import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
 import { extras, payrollScope } from "../../site/pages/extras-data.ts";
+import { payrollGapNote } from "../../site/pages/payroll.ts";
+import type { Context } from "../../site/pages/place.ts";
 import { deriveIndex } from "../../site/pages/index-data.ts";
 import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
 import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
@@ -169,13 +171,29 @@ describe("Budget and Agencies & payees on every place", () => {
       expect(panel, where).not.toMatch(INTERNAL_WORDS);
     }
     expect(reasons).toBeGreaterThan(70);
-    expect(notYet).toBeGreaterThan(0);
+    // Every place now has a payroll file or a recorded gap; the "not added yet" wording is
+    // tested on a fixture below.
+    expect(notYet).toBe(0);
     // Milwaukee, as request 29 asked.
     const mke = payrollWhy(pages.get("wi/milwaukee/workforce") ?? "");
     expect(mke).toContain("the portal doesn't allow automated collection");
     expect(pages.get("wi/milwaukee/workforce")).toContain(
       'href="https://data.milwaukee.gov/dataset/city-employee-salary-data"',
     );
+  });
+
+  it("Workforce says plainly when a payroll file hasn't been added yet (fixture)", () => {
+    // A place with no payroll file and no recorded gap: Milwaukee, with its gap removed.
+    const f = places().find((x) => x.place.id === "5553000")!;
+    const c = {
+      data: { ...data, gaps: new Map() },
+      file: f,
+      name: f.place.name,
+    } as unknown as Context;
+    const panel = mainText(`<main>${payrollGapNote(c)}</main>`);
+    expect(panel).toContain("Why there's no payroll file here");
+    expect(panel).toContain("Milwaukee's own payroll file hasn't been added to this site yet");
+    expect(panel).not.toMatch(INTERNAL_WORDS);
   });
 
   it("keep the Sources tab's coverage list in step", () => {

@@ -85,7 +85,7 @@ describe("Texas workforce file", () => {
       temporary: false,
       wages: false,
       payTypes: false,
-      headcount: { kind: "date", stated: false },
+      headcount: { kind: "average", over: "quarters", by: "the State Auditor" },
       jobs: false,
     });
     expect(file.latest.jobs).toEqual([]);

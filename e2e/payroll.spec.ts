@@ -50,6 +50,7 @@ const PAGES = {
   "new york, filled positions": "/ny/workforce/",
   "washington, 2011 to 2013": "/wa/workforce/",
   "maryland, budgeted positions": "/md/workforce/",
+  "texas, yearly average full-time equivalents": "/tx/workforce/",
 } as const;
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

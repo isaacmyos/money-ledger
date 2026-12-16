@@ -163,6 +163,7 @@ export interface AskPayroll {
       | { kind: "stated" }
       | { kind: "unstated"; snapshot?: string }
       | { kind: "budget" }
+      | { kind: "average"; words: string }
       | { kind: "roster"; updated: "stated" | "read"; cadence: string; asOf?: string };
   };
   href: string;
@@ -601,38 +602,43 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
         ? { payThrough: plain(date(p.years.at(-1)!.headcountDate)) }
         : {}),
       day:
-        p.fields.headcount.kind === "budget"
-          ? { kind: "budget" }
-          : p.fields.headcount.kind === "roster"
-            ? {
-                kind: "roster",
-                updated: p.fields.headcount.updated,
-                cadence: {
-                  daily: "each day",
-                  weekly: "each week",
-                  biweekly: "every two weeks",
-                  monthly: "each month",
-                  quarterly: "each quarter",
-                  semiannual: "twice a year",
-                  annual: "each year",
-                  irregular: "from time to time",
-                }[p.fields.headcount.cadence],
-                ...(p.fields.headcount.asOf === undefined
-                  ? {}
-                  : {
-                      asOf: `${MONTHS[Number(p.fields.headcount.asOf.slice(5, 7)) - 1]} ${p.fields.headcount.asOf.slice(0, 4)}`,
-                    }),
-              }
-            : p.fields.headcount.kind === "date" && p.fields.headcount.stated === false
+        p.fields.headcount.kind === "average"
+          ? {
+              kind: "average",
+              words: `the average of the year's ${p.fields.headcount.over}, as ${p.fields.headcount.by} reports them (not a count on any day)`,
+            }
+          : p.fields.headcount.kind === "budget"
+            ? { kind: "budget" }
+            : p.fields.headcount.kind === "roster"
               ? {
-                  kind: "unstated",
-                  ...(p.fields.headcount.snapshot === undefined
+                  kind: "roster",
+                  updated: p.fields.headcount.updated,
+                  cadence: {
+                    daily: "each day",
+                    weekly: "each week",
+                    biweekly: "every two weeks",
+                    monthly: "each month",
+                    quarterly: "each quarter",
+                    semiannual: "twice a year",
+                    annual: "each year",
+                    irregular: "from time to time",
+                  }[p.fields.headcount.cadence],
+                  ...(p.fields.headcount.asOf === undefined
                     ? {}
                     : {
-                        snapshot: `the publisher's ${p.fields.headcount.snapshot.name} (it lists its employees ${{ weekly: "each week", monthly: "each month", quarterly: "each quarter", irregular: "from time to time" }[p.fields.headcount.snapshot.cadence]} and doesn't publish the day)`,
+                        asOf: `${MONTHS[Number(p.fields.headcount.asOf.slice(5, 7)) - 1]} ${p.fields.headcount.asOf.slice(0, 4)}`,
                       }),
                 }
-              : { kind: "stated" },
+              : p.fields.headcount.kind === "date" && p.fields.headcount.stated === false
+                ? {
+                    kind: "unstated",
+                    ...(p.fields.headcount.snapshot === undefined
+                      ? {}
+                      : {
+                          snapshot: `the publisher's ${p.fields.headcount.snapshot.name} (it lists its employees ${{ weekly: "each week", monthly: "each month", quarterly: "each quarter", irregular: "from time to time" }[p.fields.headcount.snapshot.cadence]} and doesn't publish the day)`,
+                        }),
+                  }
+                : { kind: "stated" },
     },
     href: `${base}/`,
     jobsHref: `${base}/jobs/`,

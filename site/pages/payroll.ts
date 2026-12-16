@@ -196,39 +196,56 @@ const rosterWords = (p: PayrollFile, y: PayrollYear) => {
   if (r?.asOf !== undefined) return `${govWho(p)}'s roster as of ${monthWords(r.asOf)}`;
   return `${govWho(p)}'s roster ${r?.updated === "read" ? "as read on" : "last updated"} ${date(y.headcountDate)}`;
 };
+/** A yearly average with no count day (Texas's full-time equivalents), or null. */
+const averageOf = (p: PayrollFile) =>
+  p.fields.headcount.kind === "average" ? p.fields.headcount : null;
+/** "its four quarters", "its twelve months", "its pay periods". */
+const averagedOver = (p: PayrollFile) =>
+  ({
+    quarters: "its four quarters",
+    months: "its twelve months",
+    "pay periods": "its pay periods",
+  })[averageOf(p)?.over ?? "quarters"];
+/** "averaged over fiscal 2025, as the State Auditor reports them". */
+const averageWords = (p: PayrollFile, y: PayrollYear) =>
+  `averaged over ${yr(p, y.year)}, as ${averageOf(p)?.by ?? govWho(p)} reports them`;
 /** Each year's budgeted positions, with no count day (Maryland's): "for fiscal 2025, as the State's budget lists them". */
 const budgetCount = (p: PayrollFile) => p.fields.headcount.kind === "budget";
 const budgetWords = (p: PayrollFile, y: PayrollYear) =>
   `for ${yr(p, y.year)}, as ${govWho(p)}'s budget lists them`;
 /** Who the headcount is, after "employees": "on June 30, 2026", "during fiscal 2026", "in the fiscal 2024 count". */
 const when = (p: PayrollFile, y: PayrollYear) =>
-  budgetCount(p)
-    ? budgetWords(p, y)
-    : p.fields.headcount.kind === "year"
-      ? `during ${yr(p, y.year)}`
-      : roster(p) !== null
-        ? `on ${rosterWords(p, y)}`
-        : unstated(p)
-          ? snap(p) !== null
-            ? `in ${snapWords(p, y)}`
-            : `in the ${yr(p, y.year)} count`
-          : `on ${date(y.headcountDate)}`;
+  averageOf(p) !== null
+    ? averageWords(p, y)
+    : budgetCount(p)
+      ? budgetWords(p, y)
+      : p.fields.headcount.kind === "year"
+        ? `during ${yr(p, y.year)}`
+        : roster(p) !== null
+          ? `on ${rosterWords(p, y)}`
+          : unstated(p)
+            ? snap(p) !== null
+              ? `in ${snapWords(p, y)}`
+              : `in the ${yr(p, y.year)} count`
+            : `on ${date(y.headcountDate)}`;
 /** "to the people on the payroll on June 30, 2026", or "to the people who held a position during 2025". */
 const toPeople = (p: PayrollFile, y: PayrollYear) =>
-  budgetCount(p)
-    ? `to the ${unitOf(p)[1]} ${budgetWords(p, y)}`
-    : p.fields.headcount.kind === "year"
-      ? `to the people who held a position during ${yr(p, y.year)}`
-      : roster(p) !== null
-        ? `to the people on ${rosterWords(p, y)}`
-        : unstated(p)
-          ? snap(p) !== null
-            ? `to the people in ${snapWords(p, y)}`
-            : `to the people in the ${yr(p, y.year)} count`
-          : `to the people on the payroll on ${date(y.headcountDate)}`;
+  averageOf(p) !== null
+    ? `to the ${unitOf(p)[1]} ${averageWords(p, y)}`
+    : budgetCount(p)
+      ? `to the ${unitOf(p)[1]} ${budgetWords(p, y)}`
+      : p.fields.headcount.kind === "year"
+        ? `to the people who held a position during ${yr(p, y.year)}`
+        : roster(p) !== null
+          ? `to the people on ${rosterWords(p, y)}`
+          : unstated(p)
+            ? snap(p) !== null
+              ? `to the people in ${snapWords(p, y)}`
+              : `to the people in the ${yr(p, y.year)} count`
+            : `to the people on the payroll on ${date(y.headcountDate)}`;
 /** When a salary figure applies: the headcount date, or the year. */
 const asOf = (p: PayrollFile, y: PayrollYear) =>
-  p.fields.headcount.kind === "year" || unstated(p) || budgetCount(p)
+  p.fields.headcount.kind === "year" || unstated(p) || budgetCount(p) || averageOf(p) !== null
     ? yr(p, y.year)
     : date(y.headcountDate);
 /** One year, or one roster: no trend, no change from a year before, no range across years. */
@@ -238,46 +255,52 @@ const peopleWord = (p: PayrollFile) => (p.fields.headcount.kind === "year" ? "Pe
 
 /** The headcount's label: "Employees on June 30, 2026", "People who held a position in fiscal 2026". */
 const headLabel = (p: PayrollFile, y: PayrollYear) =>
-  budgetCount(p)
-    ? `${Units(p)} for ${yr(p, y.year)}`
-    : p.fields.headcount.kind === "year"
-      ? `People who held a position in ${yr(p, y.year)}`
-      : roster(p) !== null
-        ? `${Units(p)} on ${rosterWords(p, y)}`
-        : unstated(p)
-          ? snap(p) !== null
-            ? `${Units(p)} in ${snapWords(p, y)}`
-            : `${Units(p)} in the ${yr(p, y.year)} count`
-          : `${Units(p)} on ${date(y.headcountDate)}`;
+  averageOf(p) !== null
+    ? `${Units(p)}, average over ${yr(p, y.year)}`
+    : budgetCount(p)
+      ? `${Units(p)} for ${yr(p, y.year)}`
+      : p.fields.headcount.kind === "year"
+        ? `People who held a position in ${yr(p, y.year)}`
+        : roster(p) !== null
+          ? `${Units(p)} on ${rosterWords(p, y)}`
+          : unstated(p)
+            ? snap(p) !== null
+              ? `${Units(p)} in ${snapWords(p, y)}`
+              : `${Units(p)} in the ${yr(p, y.year)} count`
+            : `${Units(p)} on ${date(y.headcountDate)}`;
 /** Each year's headcount in words. */
 const eachYearPeople = (p: PayrollFile) =>
-  budgetCount(p)
-    ? `${Units(p)} for each ${yearNoun(p)}, as ${govWho(p)}'s budget lists them`
-    : p.fields.headcount.kind === "year"
-      ? `Everyone who held a position at any time in each ${yearNoun(p)}`
-      : roster(p) !== null
-        ? `${Units(p)} on each ${yearNoun(p)}'s roster as read`
-        : unstated(p)
-          ? snap(p) !== null
-            ? `Employees in ${govWho(p)}'s ${snap(p)!.name} each ${yearNoun(p)}`
-            : `Employees counted once a year; ${govWho(p)} doesn't publish the date`
-          : countDays(p)
-            ? `Employees on one day each ${yearNoun(p)}, as ${govWho(p)} dates it (${p.years.map((y) => date(y.headcountDate)).join("; ")})`
-            : `People on the payroll on the last day of each ${yearNoun(p)}`;
+  averageOf(p) !== null
+    ? `${Units(p)}, each ${yearNoun(p)}'s average of ${averagedOver(p)}, as ${averageOf(p)!.by} reports them`
+    : budgetCount(p)
+      ? `${Units(p)} for each ${yearNoun(p)}, as ${govWho(p)}'s budget lists them`
+      : p.fields.headcount.kind === "year"
+        ? `Everyone who held a position at any time in each ${yearNoun(p)}`
+        : roster(p) !== null
+          ? `${Units(p)} on each ${yearNoun(p)}'s roster as read`
+          : unstated(p)
+            ? snap(p) !== null
+              ? `Employees in ${govWho(p)}'s ${snap(p)!.name} each ${yearNoun(p)}`
+              : `Employees counted once a year; ${govWho(p)} doesn't publish the date`
+            : countDays(p)
+              ? `Employees on one day each ${yearNoun(p)}, as ${govWho(p)} dates it (${p.years.map((y) => date(y.headcountDate)).join("; ")})`
+              : `People on the payroll on the last day of each ${yearNoun(p)}`;
 const trendTitle = (p: PayrollFile) =>
-  budgetCount(p)
-    ? `${Units(p)} each ${yearNoun(p)}`
-    : p.fields.headcount.kind === "year"
-      ? `People who held a position during the ${yearNoun(p)}`
-      : roster(p) !== null
-        ? `${Units(p)} on the roster as read`
-        : unstated(p)
-          ? snap(p) !== null
-            ? `Employees in the ${snap(p)!.name} each ${yearNoun(p)}`
-            : "Employees, counted once a year"
-          : countDays(p)
-            ? `Employees on ${govWho(p)}'s count day each ${yearNoun(p)}`
-            : `Employees on the last day of the ${yearNoun(p)}`;
+  averageOf(p) !== null
+    ? `${Units(p)}, each ${yearNoun(p)}'s average`
+    : budgetCount(p)
+      ? `${Units(p)} each ${yearNoun(p)}`
+      : p.fields.headcount.kind === "year"
+        ? `People who held a position during the ${yearNoun(p)}`
+        : roster(p) !== null
+          ? `${Units(p)} on the roster as read`
+          : unstated(p)
+            ? snap(p) !== null
+              ? `Employees in the ${snap(p)!.name} each ${yearNoun(p)}`
+              : "Employees, counted once a year"
+            : countDays(p)
+              ? `Employees on ${govWho(p)}'s count day each ${yearNoun(p)}`
+              : `Employees on the last day of the ${yearNoun(p)}`;
 /** Wages that are pay so far in the year, through the headcount date (Illinois's roster). */
 const toDate = (p: PayrollFile) => p.fields.payToDate === true;
 /** When pay was paid: "in 2025", or "so far in 2026, through December 13, 2026". */
@@ -487,15 +510,18 @@ function missingLine(p: PayrollFile, defsHref: string): string {
   ].filter((x): x is string[] => x !== null);
   const r = roster(p);
   const y = p.years.at(-1)!;
-  const day = budgetCount(p)
-    ? ` These are ${unitOf(p)[1]} for each ${yearNoun(p)}, as ${govWho(p)}'s budget lists them, not a count of people on any day.`
-    : r !== null
-      ? ` ${capitalFirst(govWho(p))} replaces its roster ${CADENCE[r.cadence]}; these are the ${unitOf(p)[1]} on ${r.asOf !== undefined ? `the roster as of ${monthWords(r.asOf)}, ${r.updated === "read" ? "read on" : "published"} ${date(y.headcountDate)}` : r.updated === "read" ? `it as read on ${date(y.headcountDate)}` : `the roster last updated ${date(y.headcountDate)}`}.`
-      : unstated(p)
-        ? snap(p) !== null
-          ? ` ${capitalFirst(govWho(p))} lists its employees ${SNAP_CADENCE[snap(p)!.cadence]} and doesn't publish the day of each list; the site reads the ${snap(p)!.name} of each ${yearNoun(p)}.`
-          : ` Employees are counted once a year; ${govWho(p)} doesn't publish the date.`
-        : "";
+  const day =
+    averageOf(p) !== null
+      ? ` These are the average of each ${yearNoun(p)}'s ${averagedOver(p).replace(/^its /, "")}, as ${averageOf(p)!.by} reports them, not a count on any day.`
+      : budgetCount(p)
+        ? ` These are ${unitOf(p)[1]} for each ${yearNoun(p)}, as ${govWho(p)}'s budget lists them, not a count of people on any day.`
+        : r !== null
+          ? ` ${capitalFirst(govWho(p))} replaces its roster ${CADENCE[r.cadence]}; these are the ${unitOf(p)[1]} on ${r.asOf !== undefined ? `the roster as of ${monthWords(r.asOf)}, ${r.updated === "read" ? "read on" : "published"} ${date(y.headcountDate)}` : r.updated === "read" ? `it as read on ${date(y.headcountDate)}` : `the roster last updated ${date(y.headcountDate)}`}.`
+          : unstated(p)
+            ? snap(p) !== null
+              ? ` ${capitalFirst(govWho(p))} lists its employees ${SNAP_CADENCE[snap(p)!.cadence]} and doesn't publish the day of each list; the site reads the ${snap(p)!.name} of each ${yearNoun(p)}.`
+              : ` Employees are counted once a year; ${govWho(p)} doesn't publish the date.`
+            : "";
   if (gone.length === 0)
     return day === ""
       ? ""

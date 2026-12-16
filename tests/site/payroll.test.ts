@@ -19,7 +19,9 @@ import { renderPlace } from "../../site/pages/place-tabs.ts";
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
 let pages: Map<string, string>;
-let tx: Map<string, string>;
+// A place that will stay without a payroll file: Milwaukee, whose portal turns away automated
+// collection (a recorded gap in data/gaps.json).
+let mke: Map<string, string>;
 let facts: Facts;
 /** Each payroll place's Workforce pages, by place id: [path, html]. */
 const workforce = new Map<string, (readonly [string, string])[]>();
@@ -43,8 +45,8 @@ beforeAll(async () => {
   data = await loadSiteData(join(ROOT, "data"));
   const mn = data.places.find((f) => f.place.id === "27")!;
   pages = new Map(renderPlace(data, mn).map((p) => [p.path, p.html]));
-  const texas = data.places.find((f) => f.place.id === "48")!;
-  tx = new Map(renderPlace(data, texas).map((p) => [p.path, p.html]));
+  const milwaukee = data.places.find((f) => f.place.id === "5553000")!;
+  mke = new Map(renderPlace(data, milwaukee).map((p) => [p.path, p.html]));
   facts = memoryFacts(askData(data));
   // Every place with a payroll file, rendered once here for the tests that check them all (the
   // size budget, the unpublished fields): each place's Workforce tab and its up to 200 pages.
@@ -395,6 +397,17 @@ describe("fields a file doesn't publish", () => {
         const real = p.latest.agencies.length - p.groupings!.length;
         expect(tab, p.name).toContain(`${real} agencies`);
       }
+      // A yearly average with no count day: said as an average, never a count or a day.
+      if (p.fields.headcount.kind === "average") {
+        expect(tab, p.name).toContain(`as ${p.fields.headcount.by} reports them`);
+        expect(tab, p.name).toContain("not a count on any day");
+        for (const [path, html] of own) {
+          const at = html.indexOf('id="pr-census"');
+          expect(text(at < 0 ? html : html.slice(0, at)), path).not.toMatch(
+            /counted once a year|last day of|Employees (on|in) /,
+          );
+        }
+      }
       // A year's budgeted positions, with no count day: said as the budget's, never a count.
       if (p.fields.headcount.kind === "budget") {
         expect(tab, p.name).toMatch(/as the (City|State)'s budget lists them/);
@@ -432,13 +445,14 @@ describe("fields a file doesn't publish", () => {
 });
 
 describe("a Workforce tab without a payroll file", () => {
-  it("keeps Census's view and says the state's payroll isn't here yet", () => {
-    const t = text(tx.get("tx/workforce")!);
+  it("keeps Census's view and says why the city's payroll isn't here", () => {
+    expect(data.extras?.payroll?.has("5553000")).toBe(false);
+    const t = text(mke.get("wi/milwaukee/workforce")!);
     expect(t).toContain("March payroll, a one-month figure");
     expect(t).toContain("Why there's no payroll file here");
-    expect(t).toContain("Texas's own payroll file hasn't been added to this site yet");
-    expect(t).not.toContain("How Texas compares with other states");
-    expect([...tx.keys()].some((k) => k.startsWith("tx/workforce/"))).toBe(false);
+    expect(t).toContain("the portal doesn't allow automated collection");
+    expect(t).not.toContain("How Milwaukee compares with other cities");
+    expect([...mke.keys()].some((k) => k.startsWith("wi/milwaukee/workforce/"))).toBe(false);
   });
 });
 
@@ -488,9 +502,10 @@ describe("Ask AI: get_workforce", () => {
   });
 
   it("says when a place has no payroll file, and gives Census's count", () => {
-    const out = runTool(facts, "get_workforce", { place: "Texas" });
+    const out = runTool(facts, "get_workforce", { place: "Milwaukee" });
     if (isError(out)) throw new Error(out.error);
     expect(out["payroll_file"]).toBe(false);
+    expect(out.summary.join(" ")).toContain("doesn't allow automated collection");
     expect(out.summary.join(" ")).toContain("Census's survey counted");
   });
 });

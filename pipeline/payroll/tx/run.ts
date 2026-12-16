@@ -227,13 +227,12 @@ async function main(): Promise<void> {
       gaps: TX_GAPS,
       aspepBand: TX_ASPEP_BAND,
       // Full-time equivalents averaged over the year, not people: no pay, job titles, full- or
-      // part-time field or appointment type. There is no count day; the schema has no kind for a
-      // yearly average yet (docs/payroll-requests.md asks for one), so the count is declared as one
-      // whose day isn't published, which never prints a day.
+      // part-time field or appointment type. There is no count day: each year's figure is the
+      // average of its four quarters, as the State Auditor reports it.
       fields: {
         schedule: { kind: "none" },
         temporary: false,
-        headcount: { kind: "date", stated: false },
+        headcount: { kind: "average", over: "quarters", by: "the State Auditor" },
         jobs: false,
       },
       labels: TX_LABELS,

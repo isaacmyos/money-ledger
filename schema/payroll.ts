@@ -315,6 +315,17 @@ const fields = z.strictObject({
      */
     z.strictObject({ kind: z.literal("budget") }),
     /**
+     * A yearly average with no count day (Texas's full-time equivalents, the average of each
+     * fiscal year's four quarters, as the State Auditor reports them): `over` is what is averaged,
+     * `by` who reports it ("the State Auditor"). The pages say "average over fiscal 2025, as the
+     * State Auditor reports them", never a day or "counted once a year".
+     */
+    z.strictObject({
+      kind: z.literal("average"),
+      over: z.enum(["quarters", "months", "pay periods"]),
+      by: z.string().min(1),
+    }),
+    /**
      * The publisher's current roster, which it replaces on a cadence and doesn't keep (Virginia
      * Beach's table, replaced monthly): one count of who is listed. `updated: "stated"` when
      * `headcountDate` is the publisher's own date for the roster (its last update), `"read"` when
