@@ -57,6 +57,8 @@ export interface PlaceMeta {
     headcount?: PayrollFields["headcount"];
     /** The file publishes pay rates, but no full- or part-time field to read salaries by. */
     ratesWithoutSchedule?: true;
+    /** Wages are pay so far in the year, through the headcount date (a roster's pay to date). */
+    payToDate?: true;
   };
   /** The job and division levels' names, when they aren't job titles and divisions. */
   labels?: Partial<PayrollFile["labels"]>;
@@ -144,6 +146,7 @@ export function assemblePayroll(
     payTypes: years.some((y) => y.wages.overtime !== 0 || y.wages.other !== 0),
     headcount: meta.fields?.headcount ?? { kind: "date" },
     ...(meta.fields?.ratesWithoutSchedule === true ? { ratesWithoutSchedule: true as const } : {}),
+    ...(meta.fields?.payToDate === true ? { payToDate: true as const } : {}),
   };
   const file: PayrollFile = {
     schemaVersion: PAYROLL_SCHEMA_VERSION,

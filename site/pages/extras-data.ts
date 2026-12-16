@@ -9,7 +9,7 @@ import type { PayrollFile } from "../../schema/payroll.ts";
 import type { CityPensionFile, StatePensionFile } from "../../schema/pensions.ts";
 import type { WorkforceFile, WorkforceRecord, WorkforceScope } from "../../schema/workforce.ts";
 import type { PlaceFile, Scope } from "../../schema/types.ts";
-import type { SiteData } from "./data.ts";
+import { hasFigures, type SiteData } from "./data.ts";
 import { transparencyOf } from "./transparency-data.ts";
 
 export type PensionFile = StatePensionFile | CityPensionFile;
@@ -96,12 +96,18 @@ export function extras(data: SiteData, file: PlaceFile): PlaceExtras {
       if (file.place.kind === "city") return scope === "city_government" ? pensions : null;
       return scope === "state_government" || scope === "state_and_local" ? pensions : null;
     },
-    payrollFor: (scope) =>
-      payroll !== null &&
-      scope === (file.place.kind === "city" ? "city_government" : "state_government")
-        ? payroll
-        : null,
+    payrollFor: (scope) => (payroll !== null && scope === payrollScope(file) ? payroll : null),
   };
+}
+
+/**
+ * The scope a place's own payroll file describes: the city government, the state government, or
+ * for the District of Columbia, whose one government Census files under state and local (it has
+ * no state-government figures), that scope.
+ */
+export function payrollScope(file: PlaceFile): Scope {
+  if (file.place.kind === "city") return "city_government";
+  return hasFigures(file, "state_government") ? "state_government" : "state_and_local";
 }
 
 /** A state with an evidence page: scored (or checked) and with evidence (transparency.ts). */

@@ -180,9 +180,13 @@ describe("fields a file doesn't publish", () => {
       const own = workforce.get(id)!;
       for (const [path, html] of own) {
         const t = text(html.slice(html.indexOf("<main"), html.indexOf("</main>")));
-        // The payroll layer only: Census's section further down has its own words.
-        const cut = t.indexOf(`How ${p.name} compares with other`);
-        const pay = cut < 0 ? t : t.slice(0, cut);
+        // The payroll layer only: the Census comparison, the notes on what the files can't show
+        // (in the publisher's words) and Census's section have their own words.
+        const ends = ['id="pr-compare"', "What the payroll files can&#39;t show", 'id="pr-census"']
+          .map((m) => html.indexOf(m))
+          .filter((i) => i >= 0);
+        const pay =
+          ends.length === 0 ? t : text(html.slice(html.indexOf("<main"), Math.min(...ends)));
         const where = `${p.name} ${path}`;
         if (!p.fields.temporary) expect(pay, where).not.toMatch(/are in temporary/);
         if (!p.fields.payRates)
@@ -304,6 +308,30 @@ describe("fields a file doesn't publish", () => {
         expect(tab, p.name).toMatch(/replaces its roster (each|every|from)/);
         expect(tab, p.name).not.toMatch(/counted once a year|on the last day of/i);
       }
+      // Pay to date (a roster's year-to-date gross): "so far in 2026, through <date>", never a
+      // year's wages, on every page of the place.
+      if (p.fields.payToDate === true) {
+        const yy = p.years.at(-1)!.year;
+        expect(tab, p.name).toMatch(new RegExp(`so far in (calendar |fiscal )?${yy}, through`));
+        for (const [path, html] of own) {
+          const t = text(html).replace(/\u00a0/g, " ");
+          expect(t, path).not.toMatch(
+            /Wages paid in|Median wages paid|[Pp]aid (to them )?in (calendar |fiscal )?\d{4}|wages for the|the year's, paid/,
+          );
+        }
+      }
+      // The District: its own words, and the Census caveat said on the page.
+      if (/^District\b/.test(p.name)) {
+        expect(tab, p.name).toContain("the District's roster");
+        expect(tab, p.name).not.toMatch(
+          /(?<!Office of )\bthe State\b|State of District|District of Columbia's state government/,
+        );
+        expect(tab, p.name).toContain("Neither DCHR nor Census says why");
+      }
+      // A publisher named for a plural noun takes a bare apostrophe.
+      expect(tab, p.name).not.toMatch(/(Resources|Services|Affairs)'s/);
+      // A file with no pay-type split never claims to check overtime.
+      if (!p.fields.payTypes) expect(tab, p.name).not.toMatch(/wages and overtime equal/);
       // One year (or one roster): no trend, no change from or since an earlier year, no range.
       if (p.years.length === 1) {
         const y = String(p.years[0]!.year);
@@ -351,6 +379,23 @@ describe("Ask AI: get_workforce", () => {
     const summary = out.summary.join(" ");
     expect(checkNumbers(summary, allowedFrom([out])).unsupported).toEqual([]);
     expect(out.sources.some((s) => s.href === "/mn/workforce/")).toBe(true);
+  });
+
+  it("gives a roster's pay to date as pay so far, and dates counts as the file does", () => {
+    const il = runTool(facts, "get_workforce", { place: "Illinois", agency: "Human Services" });
+    if (isError(il)) throw new Error(il.error);
+    const said = il.summary.join(" ");
+    expect(said).toContain("pay so far in the year, through December 13, 2026");
+    expect(said).toContain("roster last updated December 13, 2026");
+    expect(said).not.toMatch(/wages paid during the year|in wages\b|fiscal 2026/);
+    expect(il["wages_are"]).toMatch(/not a whole year's pay/);
+    expect(checkNumbers(said, allowedFrom([il])).unsupported).toEqual([]);
+    // Austin's count day isn't published: the internal date never shows.
+    const aus = runTool(facts, "get_workforce", { place: "Austin" });
+    if (isError(aus)) throw new Error(aus.error);
+    expect(aus.summary.join(" ")).toContain("doesn't say which day");
+    expect(aus.summary.join(" ")).not.toMatch(/2024-09-30|September 30/);
+    expect(aus.summary.join(" ")).toContain("publishes no pay figures");
   });
 
   it("says when a place has no payroll file, and gives Census's count", () => {

@@ -799,6 +799,11 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
   const limit = clampInt(input["limit"], 1, 25, 10);
   const pub = p.published ?? { wages: true, payTypes: true, headcountDuringYear: false };
   const day = pub.day ?? { kind: "stated" };
+  // A roster's pay to date is never a whole year's pay.
+  const paid =
+    pub.payThrough === undefined
+      ? "wages paid during the year"
+      : `pay so far in the year, through ${pub.payThrough} (year-to-date gross, not a whole year's pay)`;
   const who = pub.headcountDuringYear
     ? `${countText(y.headcount)} people held a position during the year`
     : day.kind === "roster"
@@ -810,14 +815,14 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
     !pub.wages
       ? `${place.name}'s payroll, ${y.label}: ${who}. ${pub.rates === false ? "The file publishes no pay figures." : "The file publishes salaries or pay rates, not wages paid."}`
       : !pub.payTypes
-        ? `${place.name}'s payroll, ${y.label}: ${who}; ${dollars(y.wages)} in wages paid during the year. The file gives gross pay only, with no overtime figure.`
-        : `${place.name}'s payroll, ${y.label}: ${who}; ${dollars(y.wages)} in wages paid during the year, ${dollars(y.overtime)} of it overtime (${pctText((y.overtime / y.wages) * 100)}).`,
+        ? `${place.name}'s payroll, ${y.label}: ${who}; ${dollars(y.wages)} in ${paid}. The file gives gross pay only, with no overtime figure.`
+        : `${place.name}'s payroll, ${y.label}: ${who}; ${dollars(y.wages)} in ${paid}, ${dollars(y.overtime)} of it overtime (${pctText((y.overtime / y.wages) * 100)}).`,
   ];
   if (y.medianSalary !== null)
     summary.push(`The median full-time salary was ${salaryText(y.medianSalary)} a year.`);
   if (prev !== undefined)
     summary.push(
-      `Compared with fiscal ${prev.year}: employees ${pctChange(y.headcount, prev.headcount)}%${pub.wages ? `, wages ${pctChange(y.wages, prev.wages)}%` : ""}${y.medianSalary !== null && prev.medianSalary !== null ? `, median full-time salary ${pctChange(y.medianSalary, prev.medianSalary)}%` : ""}.`,
+      `Compared with ${prev.label}: employees ${pctChange(y.headcount, prev.headcount)}%${pub.wages ? `, wages ${pctChange(y.wages, prev.wages)}%` : ""}${y.medianSalary !== null && prev.medianSalary !== null ? `, median full-time salary ${pctChange(y.medianSalary, prev.medianSalary)}%` : ""}.`,
     );
   const sources: AskLink[] = [{ label: `${place.name}: workforce`, href: p.href }];
   const out: ToolResult = {
@@ -831,6 +836,11 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
     full_time_equivalent: y.fte,
     people_paid_during_year: y.peoplePaid,
     wages: { total: y.wages, regular: y.regular, overtime: y.overtime, other: y.other },
+    ...(pub.payThrough === undefined
+      ? {}
+      : {
+          wages_are: `pay so far in ${y.year}, through ${pub.payThrough}: not a whole year's pay`,
+        }),
     overtime_share_percent: round1((y.overtime / y.wages) * 100),
     median_full_time_salary: y.medianSalary,
     average_full_time_salary: y.averageSalary,
@@ -872,7 +882,7 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
       );
     for (const a of found.slice(0, 2)) {
       summary.push(
-        `${a.name}, fiscal ${latest.year}: ${countText(a.employees)} employees, ${dollars(a.wages)} in wages, ${dollars(a.overtime)} in overtime; median full-time salary ${salaryText(a.medianSalary)}.`,
+        `${a.name}, ${latest.label}: ${countText(a.employees)} employees, ${dollars(a.wages)} in ${pub.payThrough === undefined ? "wages" : "pay so far"}, ${dollars(a.overtime)} in overtime; median full-time salary ${salaryText(a.medianSalary)}.`,
       );
       sources.push({ label: a.name, href: a.href });
     }
@@ -886,7 +896,7 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
       );
     for (const j of found.slice(0, 3)) {
       summary.push(
-        `${j.name}, fiscal ${latest.year}: ${countText(j.employees)} employees; median full-time salary ${salaryText(j.medianSalary)}; ${dollars(j.overtime)} in overtime, about ${salaryText(Math.round(j.overtime / j.employees))} for each person.`,
+        `${j.name}, ${latest.label}: ${countText(j.employees)} employees; median full-time salary ${salaryText(j.medianSalary)}; ${dollars(j.overtime)} in overtime, about ${salaryText(Math.round(j.overtime / j.employees))} for each person.`,
       );
       sources.push({ label: j.name, href: j.href });
     }
@@ -911,7 +921,7 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
     const first = ranked[0];
     if (first !== undefined)
       summary.push(
-        `${list.startsWith("agencies") ? "Agency" : "Job title"} with the most ${list.endsWith("overtime") ? "overtime" : list.endsWith("salary") ? "pay (median full-time salary, 5 or more people)" : "employees"} in fiscal ${latest.year}: ${first.name} (${list.endsWith("overtime") ? dollars(first.overtime) : list.endsWith("salary") ? salaryText(first.medianSalary) : `${countText(first.employees)} employees`}).`,
+        `${list.startsWith("agencies") ? "Agency" : "Job title"} with the most ${list.endsWith("overtime") ? "overtime" : list.endsWith("salary") ? "pay (median full-time salary, 5 or more people)" : "employees"} in ${latest.label}: ${first.name} (${list.endsWith("overtime") ? dollars(first.overtime) : list.endsWith("salary") ? salaryText(first.medianSalary) : `${countText(first.employees)} employees`}).`,
       );
   }
   out["census_comparison"] =

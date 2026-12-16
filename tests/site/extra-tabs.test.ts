@@ -140,7 +140,8 @@ describe("Workforce", () => {
       if (extras(data, f).payrollFor(placeScopes(f)[0] ?? "city_government") === null)
         expect(html, f.place.slug).toContain(`Pay period ${r.payPeriod}`);
       else {
-        expect(html, f.place.slug).toContain(`How ${f.place.name} compares with other`);
+        expect(html, f.place.slug).toContain('id="pr-census"');
+        expect(html, f.place.slug).toMatch(/How (the )?[A-Z][^<]* compares with (other|the) /);
         if (r.notes.length > 0) expect(html, f.place.slug).toContain(`Notes on ${r.payPeriod}`);
       }
       // Census's March payroll is never multiplied out. Where the place's own payroll file leads

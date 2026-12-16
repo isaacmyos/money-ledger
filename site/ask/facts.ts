@@ -9,7 +9,7 @@ import { CHECKBOOK_CATEGORY_LABELS, INDIVIDUALS_LABEL } from "../../schema/check
 import { GAP_REASON_LABELS } from "../../schema/gaps.ts";
 import { MEASURE_LABELS, type BudgetCycleFile } from "../../schema/budgets.ts";
 import type { SiteData } from "../pages/data.ts";
-import { extras } from "../pages/extras-data.ts";
+import { extras, payrollScope } from "../pages/extras-data.ts";
 import { pagePlan } from "../pages/payroll.ts";
 import { payeeLedger, payeePlan, payeesHref } from "../pages/payees.ts";
 import { deflator } from "../pages/inflation.ts";
@@ -148,6 +148,8 @@ export interface AskPayroll {
     headcountDuringYear: boolean;
     /** Salaries or pay rates of any kind (false: the file counts people only). */
     rates?: boolean;
+    /** Wages are pay so far in the year, through this date (a roster's pay to date), not a year's. */
+    payThrough?: string;
     /**
      * How the count is dated: one stated day, a day the publisher doesn't give (never quote the
      * internal date), or the publisher's current roster ("stated" its own update, "read" the day
@@ -563,7 +565,7 @@ const ASK_JOBS = 150;
 
 function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
   const x = extras(data, file);
-  const scope = file.place.kind === "city" ? "city_government" : "state_government";
+  const scope = payrollScope(file);
   const p = x.payrollFor(scope);
   if (p === null) return null;
   const base = `/${scopeBase(file, scope)}/workforce`;
@@ -588,6 +590,9 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
       payTypes: p.fields.wages && p.fields.payTypes,
       headcountDuringYear: p.fields.headcount.kind === "year",
       rates: p.fields.payRates || p.fields.ratesWithoutSchedule === true,
+      ...(p.fields.payToDate === true
+        ? { payThrough: plain(date(p.years.at(-1)!.headcountDate)) }
+        : {}),
       day:
         p.fields.headcount.kind === "roster"
           ? {
@@ -674,7 +679,7 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
 }
 
 function censusWorkforceOf(data: SiteData, file: PlaceFile): AskCensusWorkforce | null {
-  const scope = file.place.kind === "city" ? "city_government" : "state_government";
+  const scope = payrollScope(file);
   const r = extras(data, file).workforceFor(scope)?.at(-1);
   if (r === undefined || r.totals.totalEmployees.kind !== "value") return null;
   const per = r.derived.employeesPer10kResidents;

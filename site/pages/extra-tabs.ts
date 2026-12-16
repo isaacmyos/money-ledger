@@ -59,7 +59,7 @@ import { esc as escape } from "../ui/html.ts";
 import { MONTHS } from "../ui/format.ts";
 import { noteHtml } from "../ui/words.ts";
 import type { SiteData } from "./data.ts";
-import { extras, type PensionFile } from "./extras-data.ts";
+import { extras, payrollScope, type PensionFile } from "./extras-data.ts";
 import { payrollGapNote, payrollTab } from "./payroll.ts";
 import { payeeLinks } from "./payees.ts";
 import { deflator } from "./inflation.ts";
@@ -1263,7 +1263,7 @@ export function workforceTab(c: Context): string {
   if (payroll !== null) return payrollTab(c, payroll, stack(...census));
   // The payroll layer's place on a tab without one: why, or that it hasn't been added yet. Only
   // in the scope a payroll file would describe (a state's or city's own government).
-  const own = c.scope === (c.file.place.kind === "city" ? "city_government" : "state_government");
+  const own = c.scope === payrollScope(c.file);
   return `${pageHead({
     above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>Pay period ${esc(r.payPeriod)}</span></p>`,
     title: "Workforce",

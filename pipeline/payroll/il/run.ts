@@ -309,12 +309,14 @@ async function main(): Promise<void> {
       aspepBand: IL_ASPEP_BAND,
       // Divisions are the file's agency divisions, units of each agency, so the default label
       // stands. No full- or part-time field, no appointment type, a period pay rate that can't be
-      // made yearly, and one roster that the State replaces weekly, dated by its last load.
+      // made yearly, and one roster that the State replaces weekly, dated by its last load. Its
+      // pay is year-to-date gross, through that load: never a whole year's pay.
       fields: {
         schedule: { kind: "none" },
         temporary: false,
         headcount: { kind: "roster", cadence: "weekly", updated: "stated" },
         ratesWithoutSchedule: true,
+        payToDate: true,
       },
       notes,
     },

@@ -62,7 +62,7 @@ import {
   type SiteData,
 } from "./data.ts";
 import { deepLinkFor } from "./deep-links.ts";
-import { extras } from "./extras-data.ts";
+import { extras, payrollScope } from "./extras-data.ts";
 import { findingsPath } from "./findings-words.ts";
 import { deflator, pricesUpdated, trendPair } from "./inflation.ts";
 import { SCOPE_LABELS } from "./labels.ts";
@@ -1062,7 +1062,7 @@ function coverageOf(c: Context): GapItem[] {
             body: "<p>Census has no employment figures for this government.</p>",
           },
     // The government's own payroll file, in the scope it describes (pages/payroll.ts).
-    ...(c.scope === "state_and_local"
+    ...(c.scope !== payrollScope(c.file)
       ? []
       : [
           x.payrollFor(c.scope) !== null

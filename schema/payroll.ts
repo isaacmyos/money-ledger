@@ -257,6 +257,12 @@ const fields = z.strictObject({
    * file has no rates.
    */
   ratesWithoutSchedule: z.literal(true).optional(),
+  /**
+   * Wages are pay so far in the year, through the headcount date (Illinois's roster carries
+   * year-to-date gross): never a whole year's pay. The pages say "so far in 2026, through
+   * December 13, 2026" wherever they give pay.
+   */
+  payToDate: z.literal(true).optional(),
   /** Hire dates: years of service and their histograms. */
   hireDates: z.boolean(),
   schedule: scheduleField,
@@ -405,6 +411,7 @@ export const payrollFileSchema = z
       )
     )
       issue("fields.wages is false, but wages paid are recorded");
+    if (f.fields.payToDate && !f.fields.wages) issue("fields.payToDate needs wages");
     if (f.fields.ratesWithoutSchedule && (f.fields.payRates || f.fields.schedule.kind !== "none"))
       issue("fields.ratesWithoutSchedule needs payRates false and no schedule");
     if (

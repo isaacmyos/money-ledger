@@ -40,6 +40,10 @@ const PAGES = {
   "austin, no pay and no count date": "/tx/austin/workforce/",
   "milwaukee, why there's no payroll file": "/wi/milwaukee/workforce/",
   "virginia beach, one monthly roster": "/va/virginia-beach/workforce/",
+  "seattle, monthly roster": "/wa/seattle/workforce/",
+  "illinois, pay so far in the year": "/il/workforce/",
+  "district of columbia, state and local scope": "/dc/workforce/",
+  oklahoma: "/ok/workforce/",
 } as const;
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

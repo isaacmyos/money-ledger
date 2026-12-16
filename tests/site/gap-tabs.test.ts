@@ -10,7 +10,7 @@ import { INTERNAL_WORDS, validateGapsFile, type GapsFile } from "../../schema/ga
 import type { PlaceFile } from "../../schema/types.ts";
 import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
-import { extras } from "../../site/pages/extras-data.ts";
+import { extras, payrollScope } from "../../site/pages/extras-data.ts";
 import { deriveIndex } from "../../site/pages/index-data.ts";
 import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
 import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
@@ -51,8 +51,7 @@ const why = (html: string): string => {
 };
 
 /** The scope a payroll file describes: the state's or the city's own government. */
-const ownScope = (f: PlaceFile) =>
-  f.place.kind === "city" ? ("city_government" as const) : ("state_government" as const);
+const ownScope = (f: PlaceFile) => payrollScope(f);
 
 const hasData = (f: PlaceFile, dataset: "checkbook" | "budget" | "payroll"): boolean =>
   dataset === "checkbook"

@@ -52,6 +52,7 @@ describe("Illinois payroll", () => {
       wages: true,
       payTypes: false,
       headcount: { kind: "roster", cadence: "weekly", updated: "stated" },
+      payToDate: true,
     });
     expect(file.labels.division).toEqual({ one: "division", many: "divisions" });
     expect(file.latest.place.averageTenure).toBeNull();
