@@ -29,10 +29,8 @@
 //   the shared miscellaneous vendor codes ("MV" plus the department code: claims, refunds,
 //   settlements), where companies are paid too.
 // - Negative lines (credits and reversals) are netted; there is no void or cancel flag.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { nameKey } from "../lib/normalize.ts";
-import { classifyName, looksGovernmental } from "../lib/person.ts";
+import { CENSUS_GIVEN_NAMES, classifyName, looksGovernmental } from "../lib/person.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 
 export const DALLAS = {
@@ -111,13 +109,7 @@ export const DALLAS_MISSING_YEARS: { fiscalYear: number; reason: string }[] = [
 ];
 
 /** Census given names, from the shared detector's list, for a lone first name after "FOR". */
-const GIVEN: ReadonlySet<string> = new Set(
-  (
-    JSON.parse(
-      readFileSync(join(import.meta.dirname, "..", "lib", "given-names.json"), "utf8"),
-    ) as { names: string[] }
-  ).names,
-);
+const GIVEN = CENSUS_GIVEN_NAMES;
 
 // Reviewed with run.ts --review (December 14, 2026): companies, nonprofits and public bodies whose
 // names carry no legal form or institution word the detector reads. Left out as doubtful: firms

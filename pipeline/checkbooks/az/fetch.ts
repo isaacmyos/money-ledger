@@ -30,6 +30,8 @@ import { REPO_ROOT, runOptions } from "../lib/output.ts";
 import { cacheFile, sha256OfFile, type CacheOptions } from "../lib/stream-download.ts";
 import { AZ, COLUMNS, EXPENDITURE_TYPE } from "./config.ts";
 import { azCsvRows, type RowStats } from "./csv.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 /** Bump when the aggregation changes, so cached aggregates are rebuilt. */
 export const AGGREGATE_VERSION = 1;
@@ -65,54 +67,47 @@ export interface AzFile {
   id: string;
 }
 
-export interface Totals {
-  lines: number;
-  cents: number;
-}
+const totals = z.object({ lines: z.number(), cents: z.number() });
+export type Totals = z.infer<typeof totals>;
+const aggregate = z.object({ path: z.string(), sha256: z.string(), groups: z.number() });
 
-export interface Sidecar {
-  version: number;
-  name: string;
-  url: string;
-  kind: "zip" | "csv";
+const sidecarSchema = z.object({
+  version: z.number(),
+  name: z.string(),
+  url: z.string(),
+  kind: z.enum(["zip", "csv"]),
   /** sha256 and size of the file as downloaded (the ZIP, or the CSV). */
-  sha256: string;
-  bytes: number;
+  sha256: z.string(),
+  bytes: z.number(),
   /** For a ZIP: its one entry and the entry's size. */
-  zipEntry: { name: string; bytes: number } | null;
+  zipEntry: z.object({ name: z.string(), bytes: z.number() }).nullable(),
   /** Bytes of CSV text read. */
-  csvBytes: number;
-  header: string[];
+  csvBytes: z.number(),
+  header: z.array(z.string()),
   /** Columns this file does not have (FY2020 has no codes or periods); left empty. */
-  missingColumns: string[];
+  missingColumns: z.array(z.string()),
   /** Lines whose text fields escape quotes with a backslash (read as quotes; see csv.ts). */
-  backslashLines: number;
+  backslashLines: z.number(),
   /** Lines with a bare quote inside a quoted field (read as text; see csv.ts). */
-  bareQuoteLines: number;
+  bareQuoteLines: z.number(),
   /** Copies of the header line found part-way through the file (skipped). */
-  repeatedHeaders: number;
+  repeatedHeaders: z.number(),
   /** Data lines (header excluded) and amounts by transaction_type, summed apart from the grouping. */
-  byType: Record<string, Totals>;
+  byType: z.record(z.string(), totals),
   /** Expenditure lines by the fiscal_year column. */
-  expenditureByYear: Record<string, Totals>;
-  recordNumbers: { min: string; max: string };
+  expenditureByYear: z.record(z.string(), totals),
+  recordNumbers: z.object({ min: z.string(), max: z.string() }),
   /** Expenditure lines whose amount carries digits below a cent (rounded half away from zero). */
-  subCentLines: number;
-  aggregates: Record<
-    "ledger" | "payees" | "periods",
-    { path: string; sha256: string; groups: number }
-  >;
-  retrieved: string;
-  seconds: number;
-}
+  subCentLines: z.number(),
+  aggregates: z.object({ ledger: aggregate, payees: aggregate, periods: aggregate }),
+  retrieved: z.string(),
+  seconds: z.number(),
+});
+export type Sidecar = z.infer<typeof sidecarSchema>;
 
 const ckanPath = `${AZ.rawDir}/ckan/package_show-fiscal-year-downloads.json`;
 
-interface CkanResource {
-  name: string;
-  url: string;
-  size: number | null;
-}
+const ckanResource = z.object({ name: z.string(), url: z.string(), size: z.number().nullable() });
 
 /** "State of Arizona FY2017.zip" → 2017, part 0; "State_of_Arizona_FY22_001.zip" → 2022, part 1. */
 export function parseResourceName(name: string): { fiscalYear: number; part: number } {
@@ -130,9 +125,10 @@ export async function listFiles(options: CacheOptions): Promise<AzFile[]> {
     ckanPath,
     "CKAN package_show record of the Fiscal Year Downloads dataset (its list of files)",
   );
-  const json = JSON.parse(readFileSync(join(REPO_ROOT, entry.path), "utf8")) as {
-    result: { resources: CkanResource[] };
-  };
+  const json = readJson(
+    join(REPO_ROOT, entry.path),
+    z.object({ result: z.object({ resources: z.array(ckanResource) }) }),
+  );
   return json.result.resources
     .map((r) => {
       const { fiscalYear, part } = parseResourceName(r.name);
@@ -157,7 +153,7 @@ const aggregatePath = (f: AzFile, what: string) =>
 
 export function readSidecar(f: Pick<AzFile, "fiscalYear" | "id">): Sidecar | null {
   const abs = join(REPO_ROOT, sidecarPath(f));
-  return existsSync(abs) ? (JSON.parse(readFileSync(abs, "utf8")) as Sidecar) : null;
+  return existsSync(abs) ? readJson(abs, sidecarSchema) : null;
 }
 
 function csvField(value: string): string {

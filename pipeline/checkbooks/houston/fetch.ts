@@ -4,12 +4,13 @@
 // of the same resource in the CKAN datastore (datastore_search_sql), cached as JSON. The FY2025 ACFR
 // (for the audited totals) is cached the same way. Everything is read back from the cache, so
 // --offline reproduces a run.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { HOU, HOU_ACFR, HOU_RESOURCES, csvFileName, resourceUrl } from "./config.ts";
+import { z } from "zod";
+import { readCkanRecords } from "../../lib/ckan.ts";
 
 /** One line of a payment document, with the fields the pipeline uses. */
 export interface HouLine {
@@ -116,17 +117,20 @@ export async function fetchHouYear(options: CacheOptions, fy: number): Promise<H
   await cacheFile(options, resourceUrl(fy), csvRel, `Houston Checkbook ${fy} CSV`);
   const totalRel = `${yearDir(fy)}datastore-total.json`;
   await cacheFile(options, totalUrl(fy), totalRel, `Houston Checkbook ${fy} portal total`);
-  const json = JSON.parse(readFileSync(join(options.repoRoot, totalRel), "utf8")) as {
-    success: boolean;
-    result?: { records: { fiscal_year: string | number; lines: number | string; total: string }[] };
-  };
-  if (!json.success || !json.result) throw new Error(`FY${fy}: datastore query failed`);
+  const records = readCkanRecords(
+    join(options.repoRoot, totalRel),
+    z.object({
+      fiscal_year: z.union([z.string(), z.number()]),
+      lines: z.union([z.number(), z.string()]),
+      total: z.string(),
+    }),
+  );
   return {
     fiscalYear: fy,
     resourceId: id,
     csvPath: join(options.repoRoot, csvRel),
     csvUrl: resourceUrl(fy),
-    portalTotal: json.result.records.map((x) => ({
+    portalTotal: records.map((x) => ({
       fiscalYear: Number(x.fiscal_year),
       lines: Number(x.lines),
       cents: parseCents(String(x.total)),

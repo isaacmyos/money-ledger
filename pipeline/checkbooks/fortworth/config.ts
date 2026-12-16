@@ -15,10 +15,9 @@
 // financial reports page nor /files/assets/public/ (the workbooks and the ACFR) is disallowed.
 // The files are served by the same host (no redirect, no bot protection page, no terms to accept).
 // Requests are spaced at least two seconds apart anyway.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import { nameKey } from "../lib/normalize.ts";
+import { CENSUS_GIVEN_NAMES } from "../lib/person.ts";
 
 export const FTW = {
   /** Code for file names (data/sources/checkbooks-fortworth.json and the raw manifest). */
@@ -79,13 +78,7 @@ export const FTW_ACFR = {
 } as const;
 
 /** Census given names, from the shared detector's list. */
-const GIVEN: ReadonlySet<string> = new Set(
-  (
-    JSON.parse(
-      readFileSync(join(import.meta.dirname, "..", "lib", "given-names.json"), "utf8"),
-    ) as { names: string[] }
-  ).names,
-);
+const GIVEN = CENSUS_GIVEN_NAMES;
 
 /**
  * Names are read with single spaces. A legal form written as spaced letters at the end of a name

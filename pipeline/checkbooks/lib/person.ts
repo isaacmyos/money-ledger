@@ -6,8 +6,9 @@
 // only on positive evidence (a legal form or an institutional word), and "unknown" otherwise; an
 // unknown name is never shown either (pipeline/checkbooks/lib/privacy.ts), so a miss here costs a
 // row in the payee list, never a person's privacy.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 export type NameKind = "person" | "organization" | "unknown";
 export interface NameVerdict {
@@ -119,13 +120,15 @@ function placePrefixLength(plain: string[]): number {
  */
 const STATES_NEVER_GIVEN = new Set(["MARYLAND"]);
 
-/** Census 1990 given names (built by given-names-build.ts), less the common words above. */
+/** Census 1990 given names, as given-names-build.ts wrote them (some places' rules read these). */
+export const CENSUS_GIVEN_NAMES: ReadonlySet<string> = new Set(
+  readJson(join(import.meta.dirname, "given-names.json"), z.object({ names: z.array(z.string()) }))
+    .names,
+);
+
+/** Census 1990 given names, less the common words above. */
 const GIVEN: ReadonlySet<string> = new Set(
-  (
-    JSON.parse(readFileSync(join(import.meta.dirname, "given-names.json"), "utf8")) as {
-      names: string[];
-    }
-  ).names.filter((n) => !NOT_GIVEN.has(n) && !STATES_NEVER_GIVEN.has(n)),
+  [...CENSUS_GIVEN_NAMES].filter((n) => !NOT_GIVEN.has(n) && !STATES_NEVER_GIVEN.has(n)),
 );
 
 /** Legal forms of a business entity: an organization, whatever else the name says. */

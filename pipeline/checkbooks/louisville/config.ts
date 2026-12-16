@@ -27,6 +27,7 @@
 // Field meanings are in run.ts (checked against the values of every file).
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import { nameKey } from "../lib/normalize.ts";
+import { arcgisStatisticsUrl } from "../../lib/arcgis.ts";
 
 export const LOU = {
   /** Code for file names (data/sources/checkbooks-louisville.json and the raw manifest). */
@@ -110,11 +111,10 @@ export const layerUrl = (fy: number): string =>
 /** The table's own count and sum of the amount field: the independent total. */
 export const totalUrl = (fy: number): string => {
   const field = amountField(table(fy).layout);
-  const stats = JSON.stringify([
+  return arcgisStatisticsUrl(layerUrl(fy), [
     { statisticType: "count", onStatisticField: "ObjectId", outStatisticFieldName: "lines" },
     { statisticType: "sum", onStatisticField: field, outStatisticFieldName: "total" },
   ]);
-  return `${layerUrl(fy)}/query?where=1%3D1&outStatistics=${encodeURIComponent(stats)}&f=json`;
 };
 
 export const csvFileName = (fy: number) => `expenditures-${fy}.csv`;

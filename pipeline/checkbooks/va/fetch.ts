@@ -4,13 +4,14 @@
 // memory. Text is read as Latin-1, one character per byte, so the fixed-width FY2025 files keep
 // their widths; Windows-1252 punctuation is restored afterwards for display.
 import { execFileSync, spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { VA, vaCleanName, vaPayeeKind, type PayeeKind } from "./config.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 /** FY2003-FY2016: the "Downloadable Data Sets" ZIPs on legacyindex.php. */
 export const vaLegacyUrl = (fy: number) =>
@@ -61,11 +62,11 @@ export async function fetchVaDashboard(options: CacheOptions, fy: number): Promi
 
 /** The dashboard's total for a year: the sum of its branch amounts, in cents. */
 export function readDashboardTotal(repoRoot: string, fy: number): { cents: number; rows: number } {
-  const rows = JSON.parse(readFileSync(join(repoRoot, vaDashboardPath(fy)), "utf8")) as {
-    NAME: string;
-    amount: number;
-  }[];
-  if (!Array.isArray(rows) || rows.length === 0) throw new Error(`FY${fy}: empty dashboard file`);
+  const rows = readJson(
+    join(repoRoot, vaDashboardPath(fy)),
+    z.array(z.object({ NAME: z.string(), amount: z.number() })),
+  );
+  if (rows.length === 0) throw new Error(`FY${fy}: empty dashboard file`);
   const cents = rows.reduce((s, r) => s + Math.round(r.amount * 100), 0);
   return { cents, rows: rows.length };
 }

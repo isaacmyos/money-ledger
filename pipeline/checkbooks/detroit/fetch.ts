@@ -6,27 +6,32 @@
 // - the table's own count and sum of invoice_payment_dist_amount by fiscal_year, from a
 //   statistics query of the feature service on services2.arcgis.com;
 // - the item's metadata from ArcGIS Online (title, description, license, last edit).
-import { closeSync, existsSync, openSync, readFileSync, readSync, rmSync } from "node:fs";
+import { closeSync, existsSync, openSync, readSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { assertRobotsAllowed } from "../../lib/robots.ts";
-import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { DET, csvUrl, itemMetadataUrl, totalsUrl } from "./config.ts";
+import { readTableTotals, type TableTotal } from "../lib/arcgis.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 export const csvRelPath = `${DET.rawDir}/${DET.csvFile}`;
 export const totalsRelPath = `${DET.rawDir}/table-totals.json`;
 export const itemRelPath = `${DET.rawDir}/item-metadata.json`;
 
-export interface TableTotal {
-  lines: number;
-  cents: number;
-}
+const itemSchema = z.object({
+  id: z.string().optional(),
+  title: z.string(),
+  modified: z.number(),
+  licenseInfo: z.string().nullable(),
+  description: z.string(),
+});
 
 export interface DetFiles {
   csvPath: string;
   /** The table's own count and sum by fiscal_year. */
   tableTotals: Map<number, TableTotal>;
-  item: { title: string; modified: number; licenseInfo: string | null; description: string };
+  item: z.infer<typeof itemSchema>;
 }
 
 let lastHubRequest = 0;
@@ -43,20 +48,6 @@ const hubFetch: typeof fetch = async (input, init) => {
   await hubPause();
   return fetch(input, init);
 };
-
-/** The statistics query's answer: one row per fiscal_year with `lines` and `total`. */
-export function readTableTotals(path: string): Map<number, TableTotal> {
-  const json = JSON.parse(readFileSync(path, "utf8")) as {
-    error?: unknown;
-    features?: { attributes: { fiscal_year: number; lines: number; total: number } }[];
-  };
-  if (json.error || !json.features?.length) throw new Error(`${path}: statistics query failed`);
-  const out = new Map<number, TableTotal>();
-  for (const { attributes: a } of json.features)
-    // The service sums in floating point; its total is rounded to the cent here.
-    out.set(a.fiscal_year, { lines: a.lines, cents: parseCents(a.total.toFixed(2)) });
-  return out;
-}
 
 function firstBytes(path: string, n: number): string {
   const fd = openSync(path, "r");
@@ -95,13 +86,7 @@ export async function fetchDetroit(options: CacheOptions): Promise<DetFiles> {
   }
   await cacheFile(options, totalsUrl, totalsRelPath, "Detroit Open Checkbook table totals");
   await cacheFile(options, itemMetadataUrl, itemRelPath, "Detroit Open Checkbook item metadata");
-  const item = JSON.parse(readFileSync(join(options.repoRoot, itemRelPath), "utf8")) as {
-    id?: string;
-    title: string;
-    modified: number;
-    licenseInfo: string | null;
-    description: string;
-  };
+  const item = readJson(join(options.repoRoot, itemRelPath), itemSchema);
   if (item.id !== DET.item) throw new Error(`${itemRelPath}: not item ${DET.item}`);
   return {
     csvPath: join(options.repoRoot, csvRelPath),

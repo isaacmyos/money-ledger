@@ -10,11 +10,13 @@
 //   PAYMENTTYPE, in keyset pages ordered by those fields. The service ignores resultOffset on
 //   statistics queries, so each page after the first asks for SUPPLIERNAME at or after the last
 //   name of the page before, and the rows of that last name are taken from the next page.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { DC, DC_ACFR, itemMetadataUrl, layerInfoUrl } from "./config.ts";
+import { z } from "zod";
+import { arcgisItemSummary, arcgisStatsAnswer, readArcgis } from "../../lib/arcgis.ts";
+import { readJson } from "../../lib/read-json.ts";
 
 let lastRequest = 0;
 
@@ -75,19 +77,12 @@ export const yearDir = (fy: number) => `${DC.rawDir}/fy${fy}/`;
 const pagePath = (fy: number, page: number) =>
   `${yearDir(fy)}payees-${String(page).padStart(3, "0")}.json`;
 
-interface StatsAnswer {
-  error?: unknown;
-  exceededTransferLimit?: boolean;
-  features?: { attributes: Record<string, string | number | null> }[];
-}
-
 /** The rows of a cached statistics answer, with field names as the table spells them. */
 export function readStats(path: string): {
   rows: Record<string, string | number | null>[];
   exceeded: boolean;
 } {
-  const json = JSON.parse(readFileSync(path, "utf8")) as StatsAnswer;
-  if (json.error || !Array.isArray(json.features)) throw new Error(`${path}: query failed`);
+  const json = readArcgis(path, arcgisStatsAnswer);
   // The service upper-cases the names of statistic fields.
   const rows = json.features.map(
     (f) =>
@@ -130,16 +125,13 @@ export interface YearFiles {
   firstPageUrl: string;
 }
 
+const layerSchema = z.object({ name: z.string(), description: z.string() });
+
 export interface DcFiles {
   years: YearFiles[];
   byYearAndCode: { fiscalYear: number; code: string; lines: number; cents: number }[];
-  item: {
-    title: string;
-    modified: number;
-    licenseInfo: string | null;
-    accessInformation: string | null;
-  };
-  layer: { name: string; description: string };
+  item: z.infer<typeof arcgisItemSummary>;
+  layer: z.infer<typeof layerSchema>;
 }
 
 async function fetchYear(options: CacheOptions, fy: number): Promise<YearFiles> {
@@ -214,11 +206,9 @@ export async function fetchDc(options: CacheOptions): Promise<DcFiles> {
   await cacheFile(opts, itemMetadataUrl, itemPath, "DC Payments from PASS item metadata");
   await cacheFile(opts, layerInfoUrl, layerPath, "DC PASS Payments table description");
   await cacheFile(opts, byYearAndCodeUrl, codesPath, "DC PASS payments by year and code");
-  const item = JSON.parse(readFileSync(abs(itemPath), "utf8")) as DcFiles["item"] & {
-    id?: string;
-  };
+  const item = readJson(abs(itemPath), arcgisItemSummary);
   if (item.id !== DC.item) throw new Error(`${itemPath}: not item ${DC.item}`);
-  const layer = JSON.parse(readFileSync(abs(layerPath), "utf8")) as DcFiles["layer"];
+  const layer = readJson(abs(layerPath), layerSchema);
   const byYearAndCode = readStats(abs(codesPath)).rows.map((r) => ({
     fiscalYear: Number(r["FISCALYEAR"]),
     code: String(r["transaction_code"] ?? r["TRANSACTION_CODE"] ?? ""),

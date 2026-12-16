@@ -28,17 +28,12 @@ import { dirname, join } from "node:path";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
 import { assertRobotsAllowed, checkRobots } from "../../lib/robots.ts";
-import { parseCents } from "../lib/normalize.ts";
 import { REPO_ROOT, runOptions } from "../lib/output.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { LOU, LOU_TABLES, csvFileName, csvUrl, totalUrl } from "./config.ts";
+import { readTableTotal, type TableTotal } from "../lib/arcgis.ts";
 
 export const yearDir = (fy: number) => `${LOU.rawDir}/${fy}/`;
-
-export interface TableTotal {
-  lines: number;
-  cents: number;
-}
 
 export interface LouYearFiles {
   fiscalYear: number;
@@ -108,18 +103,6 @@ async function primeRobots(repoRoot: string, url: string): Promise<void> {
   if (isHub(url)) await hubPause(repoRoot);
   await checkRobots(url);
   robotsRead.add(origin);
-}
-
-/** The sum query's answer: one row, `lines` and `total`. */
-export function readTableTotal(path: string): TableTotal {
-  const json = JSON.parse(readFileSync(path, "utf8")) as {
-    error?: unknown;
-    features?: { attributes: { lines: number; total: number } }[];
-  };
-  const a = json.features?.[0]?.attributes;
-  if (json.error || !a) throw new Error(`${path}: statistics query failed`);
-  // The service sums in floating point; its total is rounded to the cent here.
-  return { lines: a.lines, cents: parseCents(a.total.toFixed(2)) };
 }
 
 function firstBytes(path: string, n: number): string {

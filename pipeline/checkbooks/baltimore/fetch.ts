@@ -28,19 +28,16 @@ import { dirname, join } from "node:path";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
 import { assertRobotsAllowed, checkRobots } from "../../lib/robots.ts";
-import { parseCents } from "../lib/normalize.ts";
 import { REPO_ROOT, runOptions } from "../lib/output.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { BAL, BAL_ACFR, csvUrl, totalUrl } from "./config.ts";
+import { readTableTotal, type TableTotal } from "../lib/arcgis.ts";
+
+export type { TableTotal };
 
 export const csvRelPath = `${BAL.rawDir}/${BAL.csvFile}`;
 export const totalRelPath = (fy: number) => `${BAL.rawDir}/totals/${fy}.json`;
 export const acfrRelPath = `${BAL.rawDir}/${BAL_ACFR.file}`;
-
-export interface TableTotal {
-  lines: number;
-  cents: number;
-}
 
 const stampPath = (repoRoot: string) => join(repoRoot, BAL.rawDir, ".hub-last-request");
 
@@ -113,18 +110,6 @@ async function primeRobots(repoRoot: string, url: string): Promise<void> {
   if (isHub(url)) await hubPause(repoRoot);
   await checkRobots(url);
   robotsRead.add(origin);
-}
-
-/** The statistics query's answer: one row, `lines` and `total`. */
-export function readTableTotal(path: string): TableTotal {
-  const json = JSON.parse(readFileSync(path, "utf8")) as {
-    error?: unknown;
-    features?: { attributes: { lines: number; total: number | null } }[];
-  };
-  const a = json.features?.[0]?.attributes;
-  if (json.error || !a) throw new Error(`${path}: statistics query failed`);
-  // The service sums in floating point; its total is rounded to the cent here.
-  return { lines: a.lines, cents: parseCents((a.total ?? 0).toFixed(2)) };
 }
 
 function firstBytes(path: string, n: number): string {

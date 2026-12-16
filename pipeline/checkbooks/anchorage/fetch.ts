@@ -14,11 +14,18 @@
 // - fy<year>/ledger-NNN.json: count and sum by Business_Area, Fund and G_L_Account, in pages of
 //   ANC.maxRecordCount groups (resultOffset);
 // - fy<year>/payees-NNN.json: count and sum by Vendor_Name, in pages the same way.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { ANC, itemMetadataUrl, layerInfoUrl } from "./config.ts";
+import { z } from "zod";
+import {
+  arcgisItemSummary,
+  arcgisLayerSummary,
+  arcgisStatsAnswer,
+  readArcgis,
+} from "../../lib/arcgis.ts";
+import { readJson } from "../../lib/read-json.ts";
 
 let lastRequest = 0;
 
@@ -90,16 +97,9 @@ const pagePath = (fy: number, kind: "ledger" | "payees", page: number) =>
 
 type Row = Record<string, string | number | null>;
 
-interface StatsAnswer {
-  error?: unknown;
-  exceededTransferLimit?: boolean;
-  features?: { attributes: Row }[];
-}
-
 /** The rows of a cached statistics answer; statistic fields lower-cased, group fields as named. */
 export function readStats(path: string): { rows: Row[]; exceeded: boolean } {
-  const json = JSON.parse(readFileSync(path, "utf8")) as StatsAnswer;
-  if (json.error || !Array.isArray(json.features)) throw new Error(`${path}: query failed`);
+  const json = readArcgis(path, arcgisStatsAnswer);
   const rows = json.features.map(
     (f) =>
       Object.fromEntries(
@@ -165,14 +165,8 @@ export interface AncFiles {
   scopeGl: ScopeRow[];
   /** By year and fund, rows with a vendor name (Duplicate = 'No'). */
   scopeVendorFunds: ScopeRow[];
-  item: {
-    id?: string;
-    title: string;
-    modified: number;
-    licenseInfo: string | null;
-    accessInformation: string | null;
-  };
-  layer: { name: string; editingInfo?: { dataLastEditDate?: number } };
+  item: z.infer<typeof arcgisItemSummary>;
+  layer: z.infer<typeof arcgisLayerSummary>;
 }
 
 const sumOf = (r: Row): Sum => ({ lines: Number(r["lines"]), cents: statCents(r["total"]) });
@@ -253,9 +247,9 @@ export async function fetchAnc(options: CacheOptions): Promise<AncFiles> {
   );
   await cacheFile(opts, layerInfoUrl, layerPath, "Anchorage Open Checkbook expenditure table");
   await cacheFile(opts, yearsUrl, yearsPath, "Anchorage checkbook by year, flag and source file");
-  const item = JSON.parse(readFileSync(abs(itemPath), "utf8")) as AncFiles["item"];
+  const item = readJson(abs(itemPath), arcgisItemSummary);
   if (item.id !== ANC.serviceItem) throw new Error(`${itemPath}: not item ${ANC.serviceItem}`);
-  const layer = JSON.parse(readFileSync(abs(layerPath), "utf8")) as AncFiles["layer"];
+  const layer = readJson(abs(layerPath), arcgisLayerSummary);
   const y = readStats(abs(yearsPath));
   if (y.exceeded) throw new Error(`${yearsPath}: more groups than one page`);
   const files = y.rows.map((r) => ({

@@ -19,7 +19,6 @@
 //   FUND_TYPE, in pages of LV.maxRecordCount groups (resultOffset);
 // - fy<year>/payees-NNN.json: count and sum by VENDOR, in pages the same way;
 // - acfr/clv-fy2025-acfr.pdf: the FY2025 ACFR.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
@@ -31,6 +30,14 @@ import {
   itemMetadataUrl,
   layerInfoUrl,
 } from "./config.ts";
+import { z } from "zod";
+import {
+  arcgisItemSummary,
+  arcgisLayerSummary,
+  arcgisStatsAnswer,
+  readArcgis,
+} from "../../lib/arcgis.ts";
+import { readJson } from "../../lib/read-json.ts";
 
 let lastRequest = 0;
 
@@ -105,16 +112,9 @@ const loadPath = (r: ObjectIdRange) => `${LV.rawDir}/loads/${r.first}-${r.last}.
 
 type Row = Record<string, string | number | null>;
 
-interface StatsAnswer {
-  error?: unknown;
-  exceededTransferLimit?: boolean;
-  features?: { attributes: Row }[];
-}
-
 /** The rows of a cached statistics answer; statistic fields lower-cased, group fields as named. */
 export function readStats(path: string): { rows: Row[]; exceeded: boolean } {
-  const json = JSON.parse(readFileSync(path, "utf8")) as StatsAnswer;
-  if (json.error || !Array.isArray(json.features)) throw new Error(`${path}: query failed`);
+  const json = readArcgis(path, arcgisStatsAnswer);
   const rows = json.features.map(
     (f) =>
       Object.fromEntries(
@@ -171,14 +171,8 @@ export interface LvFiles {
   extent: { lines: number; first: number; last: number };
   /** OBJECTIDs of rows dated December 10, 2026 or later around LATEST_LOAD.first. */
   boundaryIds: number[];
-  item: {
-    id?: string;
-    title: string;
-    modified: number;
-    licenseInfo: string | null;
-    accessInformation: string | null;
-  };
-  layer: { name: string; editingInfo?: { dataLastEditDate?: number } };
+  item: z.infer<typeof arcgisItemSummary>;
+  layer: z.infer<typeof arcgisLayerSummary>;
 }
 
 const sumOf = (r: Row): Sum => ({ lines: Number(r["lines"]), cents: statCents(r["total"]) });
@@ -246,9 +240,9 @@ export async function fetchLv(options: CacheOptions): Promise<LvFiles> {
   await cacheFile(opts, layerInfoUrl, layerPath, "Las Vegas checkbook table description");
   await cacheFile(opts, extentUrl, extentPath, "Las Vegas checkbook table rows and OBJECTIDs");
   await cacheFile(opts, boundaryUrl, boundaryPath, "Las Vegas checkbook copy boundary");
-  const item = JSON.parse(readFileSync(abs(itemPath), "utf8")) as LvFiles["item"];
+  const item = readJson(abs(itemPath), arcgisItemSummary);
   if (item.id !== LV.item) throw new Error(`${itemPath}: not item ${LV.item}`);
-  const layer = JSON.parse(readFileSync(abs(layerPath), "utf8")) as LvFiles["layer"];
+  const layer = readJson(abs(layerPath), arcgisLayerSummary);
   const e = readStats(abs(extentPath)).rows;
   if (e.length !== 1) throw new Error(`${extentPath}: expected one row`);
   const extent = {
@@ -256,8 +250,7 @@ export async function fetchLv(options: CacheOptions): Promise<LvFiles> {
     first: Number(e[0]!["first"]),
     last: Number(e[0]!["last"]),
   };
-  const boundary = JSON.parse(readFileSync(abs(boundaryPath), "utf8")) as { objectIds?: number[] };
-  if (!Array.isArray(boundary.objectIds)) throw new Error(`${boundaryPath}: query failed`);
+  const boundary = readArcgis(abs(boundaryPath), z.object({ objectIds: z.array(z.number()) }));
   const loads: LoadTotals[] = [];
   for (const range of [LATEST_LOAD, ...PREVIOUS_LOADS]) {
     const path = loadPath(range);

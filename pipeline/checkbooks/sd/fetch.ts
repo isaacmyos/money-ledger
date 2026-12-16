@@ -1,7 +1,6 @@
 // South Dakota: cache BFM's checkbook-level detail file for a fiscal year and sum it, streaming one
 // record at a time. Every file goes through cacheFile, so `--offline` rebuilds from
 // data/raw/checkbooks/46/ with verified sha256s.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { parseCents } from "../lib/normalize.ts";
@@ -15,6 +14,8 @@ import {
   sdFileUrl,
   sdYearDir,
 } from "./config.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 export interface SdYearData {
   fiscalYear: number;
@@ -118,11 +119,10 @@ export async function fetchOpenCheckbookTotal(
   const url = SD_OPEN_CHECKBOOK.totalsUrl(fy);
   const path = SD_OPEN_CHECKBOOK.path(fy);
   await cacheFile(options, url, path, `Open Checkbook totals FY${fy}`);
-  const body = JSON.parse(readFileSync(join(options.repoRoot, path), "utf8")) as {
-    total: number;
-    count: string;
-  };
-  if (typeof body.total !== "number" || body.total <= 0)
-    throw new Error(`${path}: no total for FY${fy}`);
+  const body = readJson(
+    join(options.repoRoot, path),
+    z.object({ total: z.number(), count: z.string() }),
+  );
+  if (body.total <= 0) throw new Error(`${path}: no total for FY${fy}`);
   return { cents: parseCents(body.total.toFixed(2)), count: Number(body.count), url };
 }

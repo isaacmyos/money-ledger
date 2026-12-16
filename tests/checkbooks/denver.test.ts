@@ -21,7 +21,7 @@ import {
   denCleanName,
   totalUrl,
 } from "../../pipeline/checkbooks/denver/config.ts";
-import { readTableTotal } from "../../pipeline/checkbooks/denver/fetch.ts";
+import { readTableTotal } from "../../pipeline/checkbooks/lib/arcgis.ts";
 import { agencyName, paymentMonth } from "../../pipeline/checkbooks/denver/run.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");

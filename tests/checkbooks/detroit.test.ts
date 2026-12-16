@@ -23,7 +23,7 @@ import {
   portalDownloadUrl,
   totalsUrl,
 } from "../../pipeline/checkbooks/detroit/config.ts";
-import { readTableTotals } from "../../pipeline/checkbooks/detroit/fetch.ts";
+import { readTableTotals } from "../../pipeline/checkbooks/lib/arcgis.ts";
 import { agencyName, periodMonth } from "../../pipeline/checkbooks/detroit/run.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");

@@ -4,18 +4,13 @@
 // separate statistics query of the feature service, cached as JSON. Everything is read back from
 // the cache, so --offline reproduces a run. The Hub's robots.txt asks for 60 seconds between
 // requests, so a download that is not cached yet waits for that.
-import { closeSync, existsSync, openSync, readFileSync, readSync, rmSync } from "node:fs";
+import { closeSync, existsSync, openSync, readSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { DEN, DEN_ACFR, DEN_TABLES, csvFileName, csvUrl, totalUrl } from "./config.ts";
+import { readTableTotal, type TableTotal } from "../lib/arcgis.ts";
 
 export const yearDir = (fy: number) => `${DEN.rawDir}/${fy}/`;
-
-export interface TableTotal {
-  lines: number;
-  cents: number;
-}
 
 export interface DenYearFiles {
   fiscalYear: number;
@@ -32,18 +27,6 @@ async function hubPause(): Promise<void> {
   const wait = lastHubRequest + DEN.hubCrawlDelaySeconds * 1000 - Date.now();
   if (lastHubRequest > 0 && wait > 0) await new Promise((r) => setTimeout(r, wait));
   lastHubRequest = Date.now();
-}
-
-/** The sum query's answer: one row, `lines` and `total`. */
-export function readTableTotal(path: string): TableTotal {
-  const json = JSON.parse(readFileSync(path, "utf8")) as {
-    error?: unknown;
-    features?: { attributes: { lines: number; total: number } }[];
-  };
-  const a = json.features?.[0]?.attributes;
-  if (json.error || !a) throw new Error(`${path}: statistics query failed`);
-  // The service sums in floating point; its total is rounded to the cent here.
-  return { lines: a.lines, cents: parseCents(a.total.toFixed(2)) };
 }
 
 function firstBytes(path: string, n: number): string {

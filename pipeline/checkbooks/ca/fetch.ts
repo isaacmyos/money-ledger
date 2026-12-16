@@ -9,7 +9,7 @@
 //
 // Run directly to fill the cache: npx tsx pipeline/checkbooks/ca/fetch.ts [--concurrency 4]
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { Readable } from "node:stream";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
@@ -23,6 +23,8 @@ import { REPO_ROOT, runOptions } from "../lib/output.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { CA, fileYear } from "./config.ts";
 import { fastCsvRows } from "./fast-csv.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 export type FileKind = "spending" | "vendor" | "dept";
 
@@ -62,21 +64,22 @@ export const AGGREGATE_KEYS: Readonly<Record<FileKind, readonly string[]>> = {
 /** Bump when the aggregation changes, so cached aggregates are rebuilt. */
 export const AGGREGATE_VERSION = 1;
 
-export interface Sidecar {
-  version: number;
-  kind: FileKind;
-  url: string;
-  file: string;
-  sha256: string;
-  bytes: number;
+export const sidecarSchema = z.object({
+  version: z.number(),
+  kind: z.enum(["spending", "vendor", "dept"]),
+  url: z.string(),
+  file: z.string(),
+  sha256: z.string(),
+  bytes: z.number(),
   /** Data lines in the source file (the header excluded). */
-  lines: number;
+  lines: z.number(),
   /** Sum of monetary_amount over every line, in cents, summed apart from the grouping. */
-  cents: number;
+  cents: z.number(),
   /** Groups in the aggregate file. */
-  groups: number;
-  retrieved: string;
-}
+  groups: z.number(),
+  retrieved: z.string(),
+});
+export type Sidecar = z.infer<typeof sidecarSchema>;
 
 export interface PointerRow {
   fileName: string;
@@ -262,7 +265,7 @@ async function streamAggregate(
 
 function readSidecar(path: string): Sidecar | null {
   const abs = join(REPO_ROOT, path);
-  return existsSync(abs) ? (JSON.parse(readFileSync(abs, "utf8")) as Sidecar) : null;
+  return existsSync(abs) ? readJson(abs, sidecarSchema) : null;
 }
 
 /**

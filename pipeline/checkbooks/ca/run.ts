@@ -4,7 +4,6 @@
 // that carry a vendor name) for payees, through the cached aggregates written by fetch.ts. Compares
 // the totals with the department files for three years, with Census and with the State
 // Controller's ACFR, and writes data/checkbooks/06.json.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type {
   CheckbookFile,
@@ -39,7 +38,8 @@ import {
   caAgencyLabel,
   fileYear,
 } from "./config.ts";
-import { ensureAllAggregates, sidecarPath, type Sidecar } from "./fetch.ts";
+import { ensureAllAggregates, sidecarPath, sidecarSchema, type Sidecar } from "./fetch.ts";
+import { readJson } from "../../lib/read-json.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -64,7 +64,7 @@ interface SpendingYear {
 }
 
 function sidecarOf(entry: RawFileEntry): Sidecar {
-  return JSON.parse(readFileSync(join(REPO_ROOT, sidecarPath(entry.path)), "utf8")) as Sidecar;
+  return readJson(join(REPO_ROOT, sidecarPath(entry.path)), sidecarSchema);
 }
 
 async function readSpending(fy: number, files: readonly RawFileEntry[]): Promise<SpendingYear> {

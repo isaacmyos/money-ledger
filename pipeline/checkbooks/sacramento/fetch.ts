@@ -14,7 +14,7 @@
 // Requests to the feature service are spaced a second apart. A 403 from any host stops the run:
 // we never route around a block. ArcGIS answers a bad query with HTTP 200 and an "error" object;
 // such an answer is removed from the cache and the run stops.
-import { readFileSync, rmSync } from "node:fs";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
@@ -22,6 +22,9 @@ import { parseCents } from "../lib/normalize.ts";
 import { REPO_ROOT, runOptions } from "../lib/output.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { SAC, SAC_ACFR, yearWhere } from "./config.ts";
+import { arcgisQueryUrl } from "../../lib/arcgis.ts";
+import { z } from "zod";
+import { readJson } from "../../lib/read-json.ts";
 
 const COUNT = {
   statisticType: "count",
@@ -38,7 +41,7 @@ const TIME_GROUP = "EXTRACT(HOUR FROM Check_Date),EXTRACT(MINUTE FROM Check_Date
 
 /** A query URL of the layer, its parameters in a fixed order (the URL is the cache key). */
 export function queryUrl(params: Record<string, string>): string {
-  return `${SAC.layerUrl}/query?${new URLSearchParams({ ...params, f: "json" }).toString()}`;
+  return arcgisQueryUrl(SAC.layerUrl, params);
 }
 
 export type QueryName = "total" | "monthly" | "times" | "payeeCount" | "zero";
@@ -121,7 +124,13 @@ const pacedFetch: typeof fetch = async (input, init) => {
   return response;
 };
 
-type Attributes = Record<string, string | number | null>;
+const attributes = z.record(z.string(), z.union([z.string(), z.number(), z.null()]));
+const queryAnswer = z.object({
+  error: z.unknown().optional(),
+  features: z.array(z.object({ attributes })).optional(),
+  count: z.number().optional(),
+  exceededTransferLimit: z.boolean().optional(),
+});
 
 /** Cache one query and return its parsed JSON; an ArcGIS error answer is dropped from the cache. */
 async function cachedQuery(
@@ -129,19 +138,10 @@ async function cachedQuery(
   url: string,
   relPath: string,
   label: string,
-): Promise<{
-  features?: { attributes: Attributes }[];
-  count?: number;
-  exceededTransferLimit?: boolean;
-}> {
+): Promise<z.infer<typeof queryAnswer>> {
   await cacheFile({ ...options, fetchImpl: pacedFetch }, url, relPath, label);
   const abs = join(options.repoRoot, relPath);
-  const json = JSON.parse(readFileSync(abs, "utf8")) as {
-    error?: unknown;
-    features?: { attributes: Attributes }[];
-    count?: number;
-    exceededTransferLimit?: boolean;
-  };
+  const json = readJson(abs, queryAnswer);
   if (json.error !== undefined) {
     const entries = options.manifest.entries;
     const i = entries.findIndex((e) => e.url === url);
@@ -254,14 +254,15 @@ export async function fetchSacYear(options: CacheOptions, fy: number): Promise<S
   };
 }
 
-export interface ItemMetadata {
-  id: string;
-  title: string;
-  snippet: string;
-  description: string;
-  licenseInfo: string | null;
-  modified: number;
-}
+const itemMetadata = z.object({
+  id: z.string(),
+  title: z.string(),
+  snippet: z.string(),
+  description: z.string(),
+  licenseInfo: z.string().nullable(),
+  modified: z.number(),
+});
+export type ItemMetadata = z.infer<typeof itemMetadata>;
 
 export async function fetchItem(options: CacheOptions): Promise<ItemMetadata> {
   await cacheFile(
@@ -270,9 +271,7 @@ export async function fetchItem(options: CacheOptions): Promise<ItemMetadata> {
     itemRelPath,
     "Checks Issued item metadata (ArcGIS Online)",
   );
-  const item = JSON.parse(
-    readFileSync(join(options.repoRoot, itemRelPath), "utf8"),
-  ) as ItemMetadata;
+  const item = readJson(join(options.repoRoot, itemRelPath), itemMetadata);
   if (item.id !== SAC.item) throw new Error(`${itemRelPath}: not item ${SAC.item}`);
   return item;
 }

@@ -16,6 +16,8 @@ import {
   type OkResource,
   type OkYearSource,
 } from "./config.ts";
+import { z } from "zod";
+import { parseJson, readJson } from "../../lib/read-json.ts";
 
 export const filePath = (y: OkYearSource, r: OkResource) =>
   `${OK.rawDir}/fy${y.fiscalYear}/${r.file}`;
@@ -265,9 +267,12 @@ export async function incompleteYear(
   dataset: string,
 ): Promise<IncompleteYear> {
   await cacheFile(options, packageUrl(dataset), packagePath(fy), `CKAN package_show ${dataset}`);
-  const pkg = JSON.parse(readFileSync(join(options.repoRoot, packagePath(fy)), "utf8")) as {
-    result: { resources: { id: string; name: string }[] };
-  };
+  const pkg = readJson(
+    join(options.repoRoot, packagePath(fy)),
+    z.object({
+      result: z.object({ resources: z.array(z.object({ id: z.string(), name: z.string() })) }),
+    }),
+  );
   const out: IncompleteYear = { fiscalYear: fy, files: 0, unread: [], lines: 0, cents: 0 };
   for (const r of [...pkg.result.resources].sort((a, b) => a.name.localeCompare(b.name))) {
     out.files += 1;
@@ -293,10 +298,22 @@ export async function incompleteYear(
 
 /** The DataStore's line count and sum for one file, from its cached response. */
 export function parseDatastore(json: string): { lines: number; cents: number } {
-  const body = JSON.parse(json) as {
-    success: boolean;
-    result?: { records?: { lines: number | string; amount: string | null }[] };
-  };
+  const body = parseJson(
+    json,
+    z.object({
+      success: z.boolean(),
+      result: z
+        .object({
+          records: z
+            .array(
+              z.object({ lines: z.union([z.number(), z.string()]), amount: z.string().nullable() }),
+            )
+            .optional(),
+        })
+        .optional(),
+    }),
+    "DataStore reply",
+  );
   const rec = body.result?.records?.[0];
   if (!body.success || !rec || rec.amount === null) throw new Error("Unexpected DataStore reply");
   return { lines: Number(rec.lines), cents: parseCents(String(rec.amount)) };

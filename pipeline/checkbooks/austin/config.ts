@@ -26,10 +26,8 @@
 //   settlements); companies are paid under those codes too.
 // - Object numbers are stable; a few objects were renamed over the years (6825 "Grants to
 //   subrecipients" and "Grants to others/subrecipients"), so the rules match the number.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { nameKey } from "../lib/normalize.ts";
-import { classifyName } from "../lib/person.ts";
+import { CENSUS_GIVEN_NAMES, classifyName } from "../lib/person.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 
 export const AUSTIN = {
@@ -116,13 +114,7 @@ export const acfrReportFor = (fy: number) =>
 export const AUSTIN_MISSING_YEARS: { fiscalYear: number; reason: string }[] = [];
 
 /** Census given names, from the shared detector's list, for a lone first name after "FOR". */
-const GIVEN: ReadonlySet<string> = new Set(
-  (
-    JSON.parse(
-      readFileSync(join(import.meta.dirname, "..", "lib", "given-names.json"), "utf8"),
-    ) as { names: string[] }
-  ).names,
-);
+const GIVEN = CENSUS_GIVEN_NAMES;
 
 /** Words that mark a payment made to someone for, or jointly with, another party. */
 const ON_BEHALF =

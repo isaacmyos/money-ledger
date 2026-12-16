@@ -19,6 +19,7 @@
 // Field meanings are in run.ts (checked against the values of every row).
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import { nameKey } from "../lib/normalize.ts";
+import { arcgisStatisticsUrl } from "../../lib/arcgis.ts";
 
 export const DET = {
   /** Code for file names (data/sources/checkbooks-detroit.json and the raw manifest). */
@@ -69,17 +70,18 @@ export const itemPage = `https://${DET.portal}/datasets/${DET.item}`;
 export const itemMetadataUrl = `https://www.arcgis.com/sharing/rest/content/items/${DET.item}?f=json`;
 
 /** The table's own count and sum of invoice_payment_dist_amount by fiscal_year: the independent total. */
-export const totalsUrl = (() => {
-  const stats = JSON.stringify([
+export const totalsUrl = arcgisStatisticsUrl(
+  DET.layerUrl,
+  [
     { statisticType: "count", onStatisticField: "ObjectId", outStatisticFieldName: "lines" },
     {
       statisticType: "sum",
       onStatisticField: "invoice_payment_dist_amount",
       outStatisticFieldName: "total",
     },
-  ]);
-  return `${DET.layerUrl}/query?where=1%3D1&outStatistics=${encodeURIComponent(stats)}&groupByFieldsForStatistics=fiscal_year&orderByFields=fiscal_year&f=json`;
-})();
+  ],
+  "&groupByFieldsForStatistics=fiscal_year&orderByFields=fiscal_year",
+);
 
 /** Years before FY2018 are not published as payments on the portal. */
 export const DET_MISSING_YEARS: { fiscalYear: number; reason: string }[] = [];

@@ -3,12 +3,14 @@
 // query of the same resource in the CKAN datastore (datastore_search_sql), cached as JSON. The FY2025
 // ACFR (for the audited totals) is cached the same way. Everything is read back from the cache, so
 // --offline reproduces a run.
-import { createReadStream, readFileSync } from "node:fs";
+import { createReadStream } from "node:fs";
 import { join } from "node:path";
 import { csvRecords } from "../lib/csv-stream.ts";
 import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { BOS, BOS_ACFR, BOS_RESOURCES, type BosResource, resourceUrl } from "./config.ts";
+import { z } from "zod";
+import { readCkanRecords } from "../../lib/ckan.ts";
 
 /** One distribution line of a voucher, with the three header styles mapped to one. */
 export interface BosLine {
@@ -145,24 +147,21 @@ export async function fetchBosYear(options: CacheOptions, fy: number): Promise<B
     totalRel,
     `Boston Checkbook Explorer FY${fy} portal total`,
   );
-  const json = JSON.parse(readFileSync(join(options.repoRoot, totalRel), "utf8")) as {
-    success: boolean;
-    result?: {
-      records: {
-        fiscal_year: string;
-        first_copy?: boolean;
-        lines: number | string;
-        total: string;
-      }[];
-    };
-  };
-  if (!json.success || !json.result) throw new Error(`FY${fy}: datastore query failed`);
+  const records = readCkanRecords(
+    join(options.repoRoot, totalRel),
+    z.object({
+      fiscal_year: z.string(),
+      first_copy: z.boolean().optional(),
+      lines: z.union([z.number(), z.string()]),
+      total: z.string(),
+    }),
+  );
   return {
     fiscalYear: fy,
     resource: r,
     csvPath: join(options.repoRoot, csvRel),
     csvUrl: resourceUrl(fy),
-    portalTotal: json.result.records.map((x) => ({
+    portalTotal: records.map((x) => ({
       fiscalYear: Number.parseInt(x.fiscal_year, 10),
       ...(x.first_copy === undefined ? {} : { firstCopy: x.first_copy }),
       lines: Number(x.lines),
