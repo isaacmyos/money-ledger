@@ -82,7 +82,7 @@ Every place uses the same layout at one of three tiers:
 | GitHub Actions for scheduled data jobs and checks | Free for public repos, deterministic, uses no AI usage |
 | DuckDB + Parquet only when payment records arrive | Don't build for scale we don't have yet |
 
-Targets: build under 5 s, tests under 1 min, under 50 KB of JavaScript per page, fewer than 10 runtime dependencies, clone-to-running under 2 minutes.
+Targets: build under 2.5 ms a page (the target was 5 s for the whole build when the site had a few hundred pages), tests under 1 min, under 50 KB of JavaScript per page, fewer than 10 runtime dependencies, clone-to-running under 2 minutes.
 
 ## How work gets done
 

@@ -19,7 +19,7 @@ Read [docs/PROJECT.md](docs/PROJECT.md) and [docs/ARCHITECTURE.md](docs/ARCHITEC
 - Pipeline totals must equal the source's published totals, or the pipeline run and the tests fail (raw-file tests run where `data/raw/` exists; see `docs/ARCHITECTURE.md`, "Checks").
 - Fewer than 10 runtime dependencies. Ask in `docs/requests.md` before adding one. Dependabot proposes updates weekly (`.github/dependabot.yml`).
 - Put shared code in the dataset's `lib/` (for example `pipeline/checkbooks/lib/`) rather than copying it into another place's folder.
-- Under 50 KB of JavaScript per page, and a full build under 5 seconds.
+- Under 50 KB of JavaScript per page, and a build under 2.5 ms a page (about 24 s for today's 9,700 pages; `site/build-time.ts`). Past it the build warns, and CI marks the run with a warning annotation; it never fails on time unless you set `ML_STRICT_BUILD_TIME=1`.
 - WCAG 2.1 AA. Every chart has an equivalent table.
 - No third-party trackers, outside fonts or external scripts.
 - Commit messages start with the area ("Checkbooks: ...", "Budgets: Ohio ...", "CI: ...") and say what changed and why.

@@ -1,5 +1,5 @@
 // Reads data/, validates it, renders pages and writes dist/. Fails on any error.
-import { cp, mkdir, rm, stat, writeFile } from "node:fs/promises";
+import { appendFile, cp, mkdir, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build as bundle, transform } from "esbuild";
@@ -20,6 +20,7 @@ import { renderTransparency } from "./pages/transparency.ts";
 import { FINDINGS_CSS_PATH, findingsStyles } from "./pages/findings-parts.ts";
 import { finishSite } from "./seo/index.ts";
 import { writeAsk } from "./ask/build.ts";
+import { buildTimeLines, buildTimeReport } from "./build-time.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = resolve(process.env["ML_DATA"] ?? join(ROOT, "data"));
@@ -28,13 +29,6 @@ const DIST = resolve(process.env["ML_DIST"] ?? join(ROOT, "dist"));
 const STATIC = join(ROOT, "site", "static");
 
 export const MAX_JS_BYTES_PER_PAGE = 50 * 1024;
-// The build budget. PROJECT.md's target is a full build under 5 s; it takes about 2.5 s on a
-// 2-core machine. Past 5 s it warns. It fails only past 8 s, so a slow or busy CI runner doesn't
-// turn the check red, while a regression like review M23 (a formatter rebuilt per number, which
-// doubled the time) still does. Drawing preview images that aren't cached yet (about 3 s for all
-// 168 on a fresh runner, then cached by content) is reported apart and left out of the budget.
-const BUILD_WARN_MS = 5000;
-const BUILD_FAIL_MS = 8000;
 
 async function writePage({ path, html }: RenderedPage): Promise<string> {
   const dir = path === "" ? DIST : join(DIST, path);
@@ -221,17 +215,14 @@ async function build(): Promise<void> {
   console.log(
     `Built ${pages.length} pages in ${(total / 1000).toFixed(2)} s, of which preview images took ${(imageMs / 1000).toFixed(2)} s (${drawn} drawn, ${cached} cached)`,
   );
-  const s = (n: number): string => `${(n / 1000).toFixed(2)} s`;
-  // Time is a guard for regressions, not for publishing: a busy deploy server must never block a
-  // deploy. Only a run that asks for it (ML_STRICT_BUILD_TIME=1, e.g. locally) fails on time.
-  if (ms > BUILD_FAIL_MS && process.env["ML_STRICT_BUILD_TIME"] === "1")
-    throw new Error(
-      `The build took ${s(ms)} without drawing preview images, over the ${BUILD_FAIL_MS / 1000} s limit (site/build.ts)`,
-    );
-  else if (ms > BUILD_WARN_MS)
-    console.warn(
-      `Warning: the build took ${s(ms)} without drawing preview images, over the ${BUILD_WARN_MS / 1000} s target`,
-    );
+  // The budget is per page and only warns (site/build-time.ts); CI annotates the run, and the
+  // main build (not e2e's copy, which sets ML_DIST) adds its time to the run's summary.
+  const report = buildTimeReport(ms, pages.length, process.env);
+  if (report.error !== null) throw new Error(report.error);
+  for (const line of buildTimeLines(report, process.env)) console.warn(line);
+  const summaryFile = process.env["GITHUB_STEP_SUMMARY"];
+  if (summaryFile !== undefined && process.env["ML_DIST"] === undefined)
+    await appendFile(summaryFile, `Build: ${report.summary}\n`);
 }
 
 build().catch((error: unknown) => {
