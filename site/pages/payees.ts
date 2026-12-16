@@ -295,7 +295,6 @@ ${
     placeholder: "Health plan, county, university…",
     action: payeesHref(c),
     extra: filters,
-    className: "pe-find",
   });
   const heads = ["Payee", "Paid", "Change", "All years"];
   const sort = `<div class="pe-sort js-only" role="group" aria-label="Sort by"><span class="pe-sort-label" aria-hidden="true">Sort by</span>${[

@@ -46,22 +46,22 @@
 /* On a wide screen the year and agency sit beside the search, so the table starts on the first
    screen. */
 @media (min-width: 900px) {
-  .pe-find {
+  .pe .find {
     grid-template-columns: minmax(0, 30rem) auto;
     align-items: end;
     max-width: none;
   }
 
-  .pe-find .find-label {
+  .pe .find .find-label {
     grid-column: 1 / -1;
   }
 
-  .pe-find .pe-filters {
+  .pe .find .pe-filters {
     flex-wrap: nowrap;
     margin-top: 0;
   }
 
-  .pe-find .pe-filter select {
+  .pe .find .pe-filter select {
     max-width: 20rem;
     min-height: 48px;
   }
