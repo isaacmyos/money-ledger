@@ -17,6 +17,8 @@ import { fetchAll, type FacData } from "./fetch.ts";
 import { joinAudits, type JoinedFinding } from "./join.ts";
 import { placeAudits, type PlaceAudits } from "./places.ts";
 import { readSummaries } from "./summaries.ts";
+import { z } from "zod";
+import { readJson, readJsonKeepingKeys } from "../lib/read-json.ts";
 
 export const VERIFY_DIR = join(import.meta.dirname, "verification");
 
@@ -59,14 +61,17 @@ const STRATA: { id: string; n: number; take: (r: Row) => boolean }[] = [
   { id: "other states, the rest", n: 34, take: () => true },
 ];
 
-export interface SampleEntry {
-  key: string;
-  place: string;
-  stratum: string;
-  summary: string; // the summary as graded
-  grade: "accurate" | "minor" | "wrong" | null;
-  note: string;
-}
+const sampleEntry = z.object({
+  key: z.string(),
+  place: z.string(),
+  stratum: z.string(),
+  /** The summary as graded. */
+  summary: z.string(),
+  grade: z.enum(["accurate", "minor", "wrong"]).nullable(),
+  note: z.string(),
+});
+export type SampleEntry = z.infer<typeof sampleEntry>;
+const sampleFile = z.looseObject({ entries: z.array(sampleEntry) });
 
 async function rows(): Promise<Row[]> {
   const places = placeAudits();
@@ -150,9 +155,7 @@ async function sample(
 }
 
 function tally(name: string): void {
-  const { entries } = JSON.parse(readFileSync(join(VERIFY_DIR, `${name}.json`), "utf8")) as {
-    entries: SampleEntry[];
-  };
+  const { entries } = readJson(join(VERIFY_DIR, `${name}.json`), sampleFile);
   const by = (es: SampleEntry[]): string => {
     const n = (g: string): number => es.filter((e) => e.grade === g).length;
     const pct = (x: number): string => `${((100 * x) / es.length).toFixed(1)}%`;
@@ -169,7 +172,7 @@ function tally(name: string): void {
  */
 async function grade(name: string, tsv: string): Promise<void> {
   const out = join(VERIFY_DIR, `${name}.json`);
-  const data = JSON.parse(readFileSync(out, "utf8")) as { entries: SampleEntry[] };
+  const data = readJsonKeepingKeys(out, sampleFile);
   const listed = new Set<number>();
   for (const line of readFileSync(tsv, "utf8").split("\n")) {
     if (!line.trim()) continue;

@@ -3,18 +3,21 @@
 // Agency does, QA cities-a I1), so a row must also carry the government's own name. FAC's entity
 // type is checked too, but it is self-reported and sometimes wrong, so the few mislabeled audits
 // are listed below by report ID instead of being dropped.
+import { z } from "zod";
 
 /** One row of FAC's general table, as fac.ts requests it. */
-export interface FacRow {
-  report_id: string;
-  auditee_name: string;
-  auditee_state: string;
-  auditee_uei: string;
-  fy_end_date: string;
-  fac_accepted_date: string;
-  audit_year: string;
-  entity_type: string;
-}
+/** A FAC general record, with the columns fac.ts selects. */
+export const facRow = z.object({
+  report_id: z.string(),
+  auditee_name: z.string(),
+  auditee_state: z.string(),
+  auditee_uei: z.string(),
+  fy_end_date: z.string(),
+  fac_accepted_date: z.string(),
+  audit_year: z.string(),
+  entity_type: z.string(),
+});
+export type FacRow = z.infer<typeof facRow>;
 
 const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

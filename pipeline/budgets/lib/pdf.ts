@@ -4,6 +4,8 @@
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { z } from "zod";
+import { parseJson } from "../../lib/read-json.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -42,6 +44,6 @@ export function pdfplumberNumbers(path: string, pages: number[]): Map<number, nu
     ["-I", join(HERE, "pdf_numbers.py"), path, ...pages.map(String)],
     { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
   );
-  const parsed = JSON.parse(out) as Record<string, number[]>;
+  const parsed = parseJson(out, z.record(z.string(), z.array(z.number())), `numbers of ${path}`);
   return new Map(Object.entries(parsed).map(([page, values]) => [Number(page), values]));
 }

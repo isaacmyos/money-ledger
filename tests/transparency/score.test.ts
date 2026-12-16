@@ -78,6 +78,7 @@ describe("points()", () => {
     const audit = {
       placeKind: "state" as const,
       auditeeName: "x",
+      uei: "X",
       auditYear: 2025,
       latest: true,
       fyEnd: "2025-06-30",

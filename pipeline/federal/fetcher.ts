@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { type ManifestEntry, recordEntry } from "./manifest.ts";
 import { robotsFetch } from "../lib/robots.ts";
 import { requestHeaders } from "../lib/useragent.ts";
+import { z } from "zod";
+import { parseJson } from "../lib/read-json.ts";
 
 export interface FetchContext {
   manifest: Map<string, ManifestEntry>;
@@ -68,22 +70,15 @@ export async function recordedGet(
   return { body, entry };
 }
 
-export interface ApiPage {
-  data: Record<string, string>[];
-  meta: { "total-count": number };
-}
+const apiPage = z.object({
+  data: z.array(z.record(z.string(), z.string())),
+  meta: z.object({ "total-count": z.number() }),
+});
+export type ApiPage = z.infer<typeof apiPage>;
 
 /** Parse a Fiscal Data response and fail loudly if it is not a complete JSON page. */
 export function parseApiPage(body: string, url: string, allowPartial = false): ApiPage {
-  let parsed: ApiPage;
-  try {
-    parsed = JSON.parse(body) as ApiPage;
-  } catch {
-    throw new Error(`Response is not JSON: ${url}`);
-  }
-  if (!Array.isArray(parsed.data) || typeof parsed.meta?.["total-count"] !== "number") {
-    throw new Error(`Unexpected response shape: ${url}`);
-  }
+  const parsed = parseJson(body, apiPage, url);
   if (!allowPartial && parsed.data.length !== parsed.meta["total-count"]) {
     throw new Error(
       `Incomplete page (${parsed.data.length} of ${parsed.meta["total-count"]}): ${url}`,

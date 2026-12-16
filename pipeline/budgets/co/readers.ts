@@ -10,6 +10,8 @@
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { z } from "zod";
+import { parseJson } from "../../lib/read-json.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -142,7 +144,18 @@ export function readWorkbook(path: string): Map<string, Sheet> {
     encoding: "utf8",
     maxBuffer: 256 * 1024 * 1024,
   });
-  const parsed = JSON.parse(out) as { sheets: { name: string; cells: [string, CellValue][] }[] };
+  const parsed = parseJson(
+    out,
+    z.object({
+      sheets: z.array(
+        z.object({
+          name: z.string(),
+          cells: z.array(z.tuple([z.string(), z.union([z.string(), z.number()])])),
+        }),
+      ),
+    }),
+    `cells of ${path}`,
+  );
   return new Map(parsed.sheets.map((s) => [s.name, { name: s.name, cells: new Map(s.cells) }]));
 }
 

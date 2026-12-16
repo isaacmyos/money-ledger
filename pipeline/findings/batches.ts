@@ -13,6 +13,8 @@ import { fetchAll, type FacData } from "./fetch.ts";
 import { joinAudits, type JoinedFinding } from "./join.ts";
 import { placeAudits } from "./places.ts";
 import { readSummaries, SUMMARIES_PATH } from "./summaries.ts";
+import { z } from "zod";
+import { readJson } from "../lib/read-json.ts";
 
 const words = (s: string): Set<string> =>
   new Set(
@@ -113,10 +115,10 @@ async function write(dir: string): Promise<void> {
 }
 
 async function importSummaries(dir: string): Promise<void> {
-  const groups = JSON.parse(readFileSync(join(dir, "groups.json"), "utf8")) as {
-    id: string;
-    keys: string[];
-  }[];
+  const groups = readJson(
+    join(dir, "groups.json"),
+    z.array(z.object({ id: z.string(), keys: z.array(z.string()) })),
+  );
   const byId = new Map(groups.map((g) => [g.id, g.keys]));
   const summaries = readSummaries();
   let added = 0;

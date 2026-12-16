@@ -1,7 +1,9 @@
 // Place lists come from the Census worker's files in data/places/, never from a hard-coded table.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { PLACES_DIR } from "./config.ts";
+import { z } from "zod";
+import { readJson } from "../lib/read-json.ts";
 
 export interface PlaceRef {
   id: string;
@@ -17,15 +19,20 @@ export function readPlaces(kind: "state" | "city", dir = PLACES_DIR): PlaceRef[]
   const out: PlaceRef[] = [];
   for (const name of readdirSync(dir).sort()) {
     if (!name.endsWith(".json")) continue;
-    const parsed = JSON.parse(readFileSync(join(dir, name), "utf8")) as {
-      place?: {
-        id: string;
-        name: string;
-        kind: string;
-        slug: string;
-        population: Record<string, number>;
-      };
-    };
+    const parsed = readJson(
+      join(dir, name),
+      z.object({
+        place: z
+          .object({
+            id: z.string(),
+            name: z.string(),
+            kind: z.string(),
+            slug: z.string(),
+            population: z.record(z.string(), z.number()),
+          })
+          .optional(),
+      }),
+    );
     const place = parsed.place;
     if (!place || place.kind !== kind) continue;
     const stateCode = place.slug.split("/")[0]!.toUpperCase();

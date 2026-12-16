@@ -39,6 +39,8 @@ import { ROOT } from "./config.ts";
 import type { FlowsContext } from "./fetcher.ts";
 import type { PlaceRef } from "./places.ts";
 import { apportionTo, sumOf } from "./rounding.ts";
+import { facFileSchema } from "../transparency/audits.ts";
+import { parseJson } from "../lib/read-json.ts";
 
 export const FAC_FILE = "data/transparency/fac-single-audit.json";
 
@@ -73,14 +75,6 @@ export const STATE_CAPITALS: ReadonlySet<string> = new Set([
   "5613900", // Cheyenne
 ]);
 
-interface FacEntry {
-  placeKind: string;
-  state?: string;
-  cityName?: string;
-  auditeeName: string;
-  uei: string;
-}
-
 export interface FacUeis {
   /** "<postal>|<city name as FAC lists it>" -> the city government's UEIs and auditee names */
   byCity: Map<string, { ueis: string[]; names: string[] }>;
@@ -90,7 +84,7 @@ export interface FacUeis {
 
 export function readFacUeis(path = join(ROOT, FAC_FILE)): FacUeis {
   const bytes = readFileSync(path);
-  const parsed = JSON.parse(bytes.toString("utf8")) as { retrieved: string; entries: FacEntry[] };
+  const parsed = parseJson(bytes.toString("utf8"), facFileSchema, path);
   const byCity = new Map<string, { ueis: string[]; names: string[] }>();
   for (const e of parsed.entries) {
     if (e.placeKind !== "city" || !e.state || !e.cityName) continue;

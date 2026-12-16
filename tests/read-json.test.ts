@@ -26,7 +26,7 @@ describe("readJson", () => {
 
   it("names the file when the text isn't JSON", () => {
     expect(() => parseJsonText("<html>", "data/raw/x.json")).toThrow(
-      /^data\/raw\/x\.json is not valid JSON: /,
+      /^data\/raw\/x\.json is not JSON: /,
     );
   });
 

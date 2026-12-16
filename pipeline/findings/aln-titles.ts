@@ -11,19 +11,19 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeJsonIfChanged } from "../lib/json.ts";
+import { z } from "zod";
+import { readJson } from "../lib/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 export const ALN_TITLES_PATH = join(import.meta.dirname, "aln-titles.json");
 
-export interface AlnTitles {
-  about: string;
-  titles: Record<string, string>;
-}
+const alnTitles = z.object({ about: z.string(), titles: z.record(z.string(), z.string()) });
+export type AlnTitles = z.infer<typeof alnTitles>;
 
 /** The committed table: ALN -> USAspending's Assistance Listing title. */
 export function readAlnTitles(): Readonly<Record<string, string>> {
   if (!existsSync(ALN_TITLES_PATH)) return {};
-  return (JSON.parse(readFileSync(ALN_TITLES_PATH, "utf8")) as AlnTitles).titles;
+  return readJson(ALN_TITLES_PATH, alnTitles).titles;
 }
 
 /** Every ALN title in the cached cfda responses; the most frequent where a code has several. */

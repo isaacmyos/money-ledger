@@ -28,6 +28,8 @@ import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import { collapse } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { z } from "zod";
+import { parseJson } from "../../lib/read-json.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -260,7 +262,9 @@ export function rowFigure(
 // (an independent reading); the lines must still add up to the grand total, and the pipeline's
 // second reading confirms each figure on its page.
 
-type Word = [x0: number, x1: number, top: number, bottom: number, text: string];
+/** A word as books.py prints it: [x0, x1, top, bottom, text]. */
+const word = z.tuple([z.number(), z.number(), z.number(), z.number(), z.string()]);
+type Word = z.infer<typeof word>;
 
 const WORD_FIGURE = /^(\(?-?\d[\d,]*\)?|-)$/;
 
@@ -273,7 +277,7 @@ export function pageWords(absPath: string, pages: number[]): Map<number, Word[]>
       maxBuffer: 64 * 1024 * 1024,
     },
   );
-  const parsed = JSON.parse(out) as Record<string, Word[]>;
+  const parsed = parseJson(out, z.record(z.string(), z.array(word)), `words of ${absPath}`);
   return new Map(Object.entries(parsed).map(([p, w]) => [Number(p), w]));
 }
 

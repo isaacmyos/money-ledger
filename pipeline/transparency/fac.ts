@@ -12,8 +12,22 @@ import { sha256Hex } from "../lib/hash.ts";
 import { robotsFetch } from "../lib/robots.ts";
 import { requestHeaders, facApiKey } from "../lib/useragent.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
-import { type Manifest, type RawFileEntry, readManifest, sortedManifest } from "../lib/manifest.ts";
-import { cityRows, RESUBMITTED, stateRows as ownStateRows, type FacRow } from "./auditee.ts";
+import {
+  type Manifest,
+  type RawFileEntry,
+  readManifest,
+  sortedManifest,
+  upsertEntry,
+} from "../lib/manifest.ts";
+import {
+  cityRows,
+  facRow,
+  RESUBMITTED,
+  stateRows as ownStateRows,
+  type FacRow,
+} from "./auditee.ts";
+import { z } from "zod";
+import { parseJson } from "../lib/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MANIFEST = join(ROOT, "data/raw-manifests/transparency.json");
@@ -115,6 +129,7 @@ const CITIES: [string, string, string, RegExp][] = [
 ];
 
 type Row = FacRow;
+const rows = z.array(facRow);
 
 interface Result {
   placeKind: "state" | "city";
@@ -153,7 +168,7 @@ async function cached(url: string, relPath: string, label: string): Promise<Row[
   const known = manifest.entries.find((e) => e.url === url);
   if (known && existsSync(abs)) {
     const body = readFileSync(abs);
-    if (sha256Hex(body) === known.sha256) return JSON.parse(body.toString("utf8")) as Row[];
+    if (sha256Hex(body) === known.sha256) return parseJson(body.toString("utf8"), rows, relPath);
   }
   if (!known && existsSync(abs) && sha256Hex(readFileSync(abs)) !== "") {
     // A response saved by hand from this exact URL (curl with the same header) is adopted.
@@ -166,7 +181,7 @@ async function cached(url: string, relPath: string, label: string): Promise<Row[
       sha256: sha256Hex(body),
       bytes: body.length,
     });
-    return JSON.parse(body.toString("utf8")) as Row[];
+    return parseJson(body.toString("utf8"), rows, relPath);
   }
   if (offline) throw new Error(`Offline and no verified cached copy of ${url}`);
   const response = await robotsFetch(url, {
@@ -185,9 +200,8 @@ async function cached(url: string, relPath: string, label: string): Promise<Row[
     sha256: sha256Hex(body),
     bytes: body.length,
   };
-  if (known) manifest.entries.splice(manifest.entries.indexOf(known), 1, entry);
-  else manifest.entries.push(entry);
-  return JSON.parse(body.toString("utf8")) as Row[];
+  upsertEntry(manifest, entry);
+  return parseJson(body.toString("utf8"), rows, url);
 }
 
 const days = (a: string, b: string): number =>

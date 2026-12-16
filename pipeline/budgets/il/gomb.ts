@@ -18,6 +18,8 @@ import { fileURLToPath } from "node:url";
 import type { BudgetLine, BudgetReceipt, BudgetTable } from "../../../schema/budgets.ts";
 import { figureValue } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
+import { z } from "zod";
+import { parseJson } from "../../lib/read-json.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -167,7 +169,11 @@ export function readSheet(path: string): { sheet: string; rows: SheetRows } {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   });
-  return JSON.parse(out) as { sheet: string; rows: SheetRows };
+  return parseJson(
+    out,
+    z.object({ sheet: z.string(), rows: z.array(z.array(z.union([z.string(), z.number()]))) }),
+    `cells of ${path}`,
+  );
 }
 
 /**

@@ -18,6 +18,10 @@ import { readManifest, sortedManifest } from "../lib/manifest.ts";
 import { robotsFetch } from "../lib/robots.ts";
 import { requestHeaders } from "../lib/useragent.ts";
 import type { Source } from "../../schema/types.ts";
+import { z } from "zod";
+import { parseJsonText, readJsonKeepingKeys } from "../lib/read-json.ts";
+import { validateSources } from "../../schema/validate.ts";
+import { evidenceSchema, type Evidence } from "./evidence.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MANIFEST = join(ROOT, "data/raw-manifests/transparency.json");
@@ -96,14 +100,6 @@ async function fetchRaw(offline: boolean): Promise<Buffer> {
   return buf;
 }
 
-interface Evidence {
-  criterion: number;
-  value: string;
-  url: string;
-  checked: string;
-  note: string;
-}
-
 async function main() {
   const buf = await fetchRaw(process.argv.includes("--offline"));
   const sha = sha256Hex(buf);
@@ -160,7 +156,7 @@ async function main() {
     }
     const path = join(ROOT, `data/transparency/${fips}.json`);
     if (!existsSync(path)) continue;
-    const rows = JSON.parse(readFileSync(path, "utf8")) as Evidence[];
+    const rows: Evidence[] = readJsonKeepingKeys(path, z.array(evidenceSchema));
     for (const e of found) {
       const i = rows.findIndex((x) => x.criterion === e.criterion);
       if (i >= 0) rows[i] = e;
@@ -171,7 +167,9 @@ async function main() {
   }
 
   // Merge into the pending file without losing the ACFR findings another step may have added.
-  const prior = existsSync(PENDING) ? JSON.parse(readFileSync(PENDING, "utf8")) : {};
+  const prior = existsSync(PENDING)
+    ? readJsonKeepingKeys(PENDING, z.record(z.string(), z.array(evidenceSchema)))
+    : {};
   const merged: Record<string, Evidence[]> = { ...prior };
   for (const [fips, ev] of Object.entries(pending)) {
     const keep = (merged[fips] ?? []).filter((x) => x.criterion < 13 || x.criterion > 16);
@@ -202,7 +200,9 @@ async function main() {
     terms:
       "Published by the Volcker Alliance; cited with attribution, indicator results restated in our own words",
   };
-  const sources: Source[] = existsSync(SOURCES) ? JSON.parse(readFileSync(SOURCES, "utf8")) : [];
+  const sources: Source[] = existsSync(SOURCES)
+    ? validateSources(parseJsonText(readFileSync(SOURCES, "utf8"), SOURCES), SOURCES)
+    : [];
   await writeJsonIfChanged(SOURCES, [...sources.filter((s) => s.id !== source.id), source]);
   console.log(
     `volcker: ${changed} state files updated, ${Object.keys(pending).length} pending, sha256 ${sha}`,

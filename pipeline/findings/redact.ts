@@ -4,9 +4,11 @@
 // in pipeline/findings/redactions.json (by finding, rule and a hash of the words taken out, not
 // the words themselves) so it can be checked against the FAC text.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { writeJsonIfChanged } from "../lib/json.ts";
+import { z } from "zod";
+import { readJsonKeepingKeys } from "../lib/read-json.ts";
 
 export const REDACTIONS_PATH = join(import.meta.dirname, "redactions.json");
 
@@ -136,6 +138,20 @@ export interface RedactionEntry extends Hit {
   key: string;
 }
 
+const redactionEntry = z.object({
+  key: z.string(),
+  rule: z.enum(["firm-suffix", "firm-word", "firm-alias", "title-name", "contact-name"]),
+  at: z.number(),
+  length: z.number(),
+  sha256: z.string(),
+  replacement: z.string(),
+});
+const redactionLog = z.object({
+  about: z.string(),
+  summaries: z.array(redactionEntry),
+  excerpts: z.array(redactionEntry),
+});
+
 export interface RedactionLog {
   about: string;
   summaries: RedactionEntry[];
@@ -150,7 +166,7 @@ export async function writeRedactions(
   part: Partial<Pick<RedactionLog, "summaries" | "excerpts">>,
 ): Promise<void> {
   const old: Partial<RedactionLog> = existsSync(REDACTIONS_PATH)
-    ? (JSON.parse(readFileSync(REDACTIONS_PATH, "utf8")) as RedactionLog)
+    ? readJsonKeepingKeys(REDACTIONS_PATH, redactionLog)
     : {};
   const byKey = (a: RedactionEntry, b: RedactionEntry) => a.key.localeCompare(b.key) || a.at - b.at;
   const log: RedactionLog = {

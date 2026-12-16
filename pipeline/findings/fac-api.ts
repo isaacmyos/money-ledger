@@ -10,6 +10,8 @@ import { formatJson } from "../lib/json.ts";
 import { type Manifest, readManifest, sortedManifest, upsertEntry } from "../lib/manifest.ts";
 import { robotsFetch } from "../lib/robots.ts";
 import { facApiKey, requestHeaders } from "../lib/useragent.ts";
+import { z } from "zod";
+import { parseJson } from "../lib/read-json.ts";
 
 export const ROOT = join(import.meta.dirname, "..", "..");
 export const MANIFEST_PATH = join(ROOT, "data/raw-manifests/findings.json");
@@ -39,40 +41,44 @@ export function reportUrl(
 }
 
 /** Every page of a read, one request per page, until a page comes back short. */
-export async function cachedPages<T>(
+export async function cachedPages<S extends z.ZodType>(
   manifest: Manifest,
   urlForPage: (page: number) => string,
   relBase: string,
   label: string,
   offline: boolean,
-): Promise<T[]> {
-  const rows: T[] = [];
+  row: S,
+): Promise<z.output<S>[]> {
+  const rows: z.output<S>[] = [];
   for (let page = 0; ; page++) {
-    const part = await cachedGet<T>(
+    const part = await cachedGet(
       manifest,
       urlForPage(page),
       `${relBase}-p${page + 1}.json`,
       `${label} (page ${page + 1})`,
       offline,
+      row,
     );
     rows.push(...part);
     if (part.length < PAGE) return rows;
   }
 }
 
-export async function cachedGet<T>(
+/** One FAC read, served from the cache when made before; every row is checked against `row`. */
+export async function cachedGet<S extends z.ZodType>(
   manifest: Manifest,
   url: string,
   relPath: string,
   label: string,
   offline: boolean,
-): Promise<T[]> {
+  row: S,
+): Promise<z.output<S>[]> {
   const abs = join(ROOT, relPath);
   const known = manifest.entries.find((e) => e.url === url);
   if (known && existsSync(abs)) {
     const body = readFileSync(abs);
     if (sha256Hex(body) !== known.sha256) throw new Error(`${relPath} does not match its sha256`);
-    return JSON.parse(body.toString("utf8")) as T[];
+    return parseJson(body.toString("utf8"), z.array(row), relPath);
   }
   if (offline) throw new Error(`Offline and no cached copy of ${label}`);
   const response = await robotsFetch(url, {
@@ -84,7 +90,7 @@ export async function cachedGet<T>(
   if (!response.ok)
     throw new Error(`HTTP ${response.status} for ${label}: ${await response.text()}`);
   const body = Buffer.from(await response.arrayBuffer());
-  const rows = JSON.parse(body.toString("utf8")) as T[];
+  const rows = parseJson(body.toString("utf8"), z.array(row), url);
   mkdirSync(dirname(abs), { recursive: true });
   writeFileSync(abs, body);
   // Replace, never add: a fresh checkout has the manifest but not data/raw/, so every URL in it is

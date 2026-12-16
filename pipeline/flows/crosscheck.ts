@@ -5,7 +5,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { validateFlowsPlaceFile } from "../../schema/flows.ts";
-import type { PlaceFile } from "../../schema/types.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
 import { MONTHS } from "../lib/months.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
@@ -15,6 +14,8 @@ import { FISCAL_YEAR, FLOWS_DIR, MANIFEST_FILE, PLACES_DIR, ROOT } from "./confi
 import type { FlowsContext } from "./fetcher.ts";
 import { readPlaces } from "./places.ts";
 import { centsToDollars } from "./rounding.ts";
+import { validatePlaceFile } from "../../schema/validate.ts";
+import { parseJsonText } from "../lib/read-json.ts";
 
 const CENSUS_YEAR = 2024;
 const PRIOR = { start: "2023-10-01", end: "2024-09-30" };
@@ -47,9 +48,11 @@ async function main(): Promise<void> {
   const lines: string[] = [];
   const ratios: number[] = [];
   for (const state of readPlaces("state")) {
-    const censusFile = JSON.parse(
-      readFileSync(join(PLACES_DIR, `${state.id}.json`), "utf8"),
-    ) as PlaceFile;
+    const censusPath = join(PLACES_DIR, `${state.id}.json`);
+    const censusFile = validatePlaceFile(
+      parseJsonText(readFileSync(censusPath, "utf8"), censusPath),
+      censusPath,
+    );
     const record = censusFile.records.find(
       (r) => r.fiscalYear === CENSUS_YEAR && r.scope === "state_and_local",
     );

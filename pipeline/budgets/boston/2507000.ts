@@ -55,6 +55,9 @@ import {
   type DepartmentPageBounds,
   type SummaryTableSpec,
 } from "./books.ts";
+import { fileURLToPath } from "node:url";
+import { validatePlaceFile } from "../../../schema/validate.ts";
+import { parseJsonText } from "../../lib/read-json.ts";
 
 const OBM = "City of Boston, Office of Budget Management";
 const TERMS =
@@ -829,19 +832,12 @@ const CENSUS_YEAR = 2024;
  * expenditure for the same year, both read from their files.
  */
 function censusScaleNote(adopted: BudgetSnapshot): string {
-  const place = JSON.parse(
-    readFileSync(new URL("../../../data/places/2507000.json", import.meta.url), "utf8"),
-  ) as {
-    records: {
-      fiscalYear: number;
-      basis: string;
-      spending: { total: { kind: string; amount?: number } };
-    }[];
-  };
-  const record = place.records.find(
+  const path = fileURLToPath(new URL("../../../data/places/2507000.json", import.meta.url));
+  const place = validatePlaceFile(parseJsonText(readFileSync(path, "utf8"), path), path);
+  const total = place.records.find(
     (r) => r.fiscalYear === CENSUS_YEAR && r.basis === "census_general",
-  );
-  const census = record?.spending.total.amount;
+  )?.spending.total;
+  const census = total?.kind === "value" ? total.amount : undefined;
   const budget = adopted.totals.find((t) => t.basisKey === BASIS.operating)?.value.amount;
   if (census === undefined || budget === undefined)
     throw new Error("Census scale note: missing figure");

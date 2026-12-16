@@ -11,6 +11,8 @@ const entrySchema = z.object({
   cityName: z.string().optional(),
   state: z.string().optional(),
   auditeeName: z.string(),
+  /** The auditee's Unique Entity ID, which flows/recipients.ts matches award recipients by. */
+  uei: z.string().min(1),
   auditYear: z.number().int(),
   latest: z.boolean(),
   fyEnd: z.string().regex(DATE),

@@ -3,6 +3,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { validateFacFile, type FacEntry } from "../transparency/audits.ts";
+import { z } from "zod";
+import { readJson } from "../lib/read-json.ts";
+import { cityList } from "../cities/list.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -75,9 +78,10 @@ function states(): [string, string][] {
   return readdirSync(join(ROOT, "data/places"))
     .filter((f) => /^\d{2}\.json$/.test(f))
     .map((f) => {
-      const p = JSON.parse(readFileSync(join(ROOT, "data/places", f), "utf8")) as {
-        place: { id: string; name: string };
-      };
+      const p = readJson(
+        join(ROOT, "data/places", f),
+        z.object({ place: z.object({ id: z.string(), name: z.string() }) }),
+      );
       return [p.place.id, p.place.name] as [string, string];
     })
     .sort((a, b) => a[0].localeCompare(b[0]));
@@ -88,9 +92,7 @@ export function placeAudits(): PlaceAudits[] {
     JSON.parse(readFileSync(join(ROOT, "data/transparency/fac-single-audit.json"), "utf8")),
     "fac-single-audit.json",
   );
-  const cities = (
-    JSON.parse(readFileSync(join(ROOT, "data/cities.json"), "utf8")) as { cities: CityRow[] }
-  ).cities;
+  const cities: CityRow[] = readJson(join(ROOT, "data/cities.json"), cityList).cities;
   const byYear = (a: FacEntry, b: FacEntry): number => b.auditYear - a.auditYear;
   const out: PlaceAudits[] = [];
   for (const [fips, name] of states()) {

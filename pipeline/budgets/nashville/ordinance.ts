@@ -14,23 +14,24 @@
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { z } from "zod";
+import { parseJson } from "../../lib/read-json.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-export interface MarkedWord {
-  text: string;
-  x0: number;
-  x1: number;
-  top: number;
-  bottom: number;
-  struck: boolean;
-  under: boolean;
-}
+const markedWord = z.object({
+  text: z.string(),
+  x0: z.number(),
+  x1: z.number(),
+  top: z.number(),
+  bottom: z.number(),
+  struck: z.boolean(),
+  under: z.boolean(),
+});
+export type MarkedWord = z.infer<typeof markedWord>;
 
-export interface MarkedPage {
-  width: number;
-  words: MarkedWord[];
-}
+const markedPage = z.object({ width: z.number(), words: z.array(markedWord) });
+export type MarkedPage = z.infer<typeof markedPage>;
 
 const pageCache = new Map<string, MarkedPage>();
 
@@ -43,7 +44,7 @@ export function markedPages(absPath: string, pages: number[]): Map<number, Marke
       ["-I", join(HERE, "marks.py"), absPath, ...missing.map(String)],
       { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 },
     );
-    const parsed = JSON.parse(out) as Record<string, MarkedPage>;
+    const parsed = parseJson(out, z.record(z.string(), markedPage), `marks of ${absPath}`);
     for (const [page, value] of Object.entries(parsed)) pageCache.set(`${absPath}#${page}`, value);
   }
   return new Map(pages.map((p) => [p, pageCache.get(`${absPath}#${p}`) as MarkedPage]));

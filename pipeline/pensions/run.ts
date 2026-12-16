@@ -8,7 +8,6 @@
 // are rewritten only when their content changes. The run fails unless the unit files add up to
 // Census's state totals to the dollar (2017-2025) and the totals equal Census's summary tables
 // (2012, 2017, 2021).
-import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -53,6 +52,8 @@ import { buildStateYears } from "./state-years.ts";
 import { parseSummary, type SummaryYear } from "./summary.ts";
 import { buildSystem, type BuiltSystem } from "./systems.ts";
 import { parseUnitFile, type UnitSystem } from "./units.ts";
+import { cityList } from "../cities/list.ts";
+import { readJson } from "../lib/read-json.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const MANIFEST_PATH = join(REPO, "data/raw-manifests/pensions.json");
@@ -289,9 +290,7 @@ async function main() {
   const names = new Map<string, string[]>(
     [...byPid].map(([pid, us]) => [pid, [...new Set(us.map((u) => u.name))]]),
   );
-  const cities = (
-    JSON.parse(readFileSync(join(REPO, "data/cities.json"), "utf8")) as { cities: CityEntry[] }
-  ).cities;
+  const cities: CityEntry[] = readJson(join(REPO, "data/cities.json"), cityList).cities;
   let attributed = 0;
   for (const c of cities) {
     const gov = findCityGovernment(directory, c.id, c.financeUnit.name);

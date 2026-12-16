@@ -11,7 +11,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { BudgetStage } from "../../../schema/budgets.ts";
+import { BUDGET_STAGES, type BudgetStage } from "../../../schema/budgets.ts";
+import { z } from "zod";
+import { parseJson } from "../../lib/read-json.ts";
 
 export interface StageAlias {
   /** Matches the whole column header, as printed. */
@@ -55,15 +57,25 @@ function checkAlias(a: unknown, where: string): StageAlias {
 
 function pythonAliases(file: string): StageAlias[] {
   const out = execFileSync("python3", ["-I", file], { encoding: "utf8" });
-  const list = JSON.parse(out) as {
-    pattern: string;
-    flags?: string;
-    stage: BudgetStage;
-    publisher: string;
-    meaning: string;
-    approved?: string;
-  }[];
-  return list.map((a) => ({ ...a, pattern: new RegExp(a.pattern, a.flags ?? "") }));
+  const list = parseJson(
+    out,
+    z.array(
+      z.object({
+        pattern: z.string(),
+        flags: z.string().optional(),
+        stage: z.enum(BUDGET_STAGES),
+        publisher: z.string(),
+        meaning: z.string(),
+        approved: z.string().optional(),
+      }),
+    ),
+    file,
+  );
+  return list.map(({ pattern, flags, approved, ...a }) => ({
+    ...a,
+    pattern: new RegExp(pattern, flags ?? ""),
+    ...(approved === undefined ? {} : { approved }),
+  }));
 }
 
 /** Every place's aliases under `budgetsDir` (pipeline/budgets), places in code order. */

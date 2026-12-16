@@ -30,6 +30,8 @@ import {
   type Ruling,
 } from "./rulings.ts";
 import { changeLog } from "./changelog.ts";
+import { geoFileSchema } from "../../schema/geo.ts";
+import { readJson } from "../lib/read-json.ts";
 
 export interface Change {
   fips: string;
@@ -236,11 +238,10 @@ async function main(): Promise<void> {
   for (const [fips, list] of result.evidence)
     await writeJsonIfChanged(join(dir, `${fips}.json`), list);
   const names = new Map(
-    (
-      JSON.parse(readFileSync(join(root, "data", "geo", "states.json"), "utf8")) as {
-        states: { fips: string; name: string }[];
-      }
-    ).states.map((s) => [s.fips, s.name]),
+    readJson(join(root, "data", "geo", "states.json"), geoFileSchema).states.map((s) => [
+      s.fips,
+      s.name,
+    ]),
   );
   writeFileSync(
     join(root, "docs", "transparency-normalization.md"),

@@ -22,6 +22,8 @@ import {
   type PlaceFile,
   type Scope,
 } from "../../schema/types.ts";
+import { validatePlaceFile } from "../../schema/validate.ts";
+import { parseJsonText } from "../lib/read-json.ts";
 
 export const THRESHOLDS = {
   /** A change must exceed this share of the earlier year's value... */
@@ -174,7 +176,10 @@ export function readPlaceFiles(placesDir: string): PlaceFile[] {
   return readdirSync(placesDir)
     .filter((f) => f.endsWith(".json"))
     .sort()
-    .map((f) => JSON.parse(readFileSync(join(placesDir, f), "utf8")) as PlaceFile);
+    .map((f) => {
+      const path = join(placesDir, f);
+      return validatePlaceFile(parseJsonText(readFileSync(path, "utf8"), path), path);
+    });
 }
 
 // The allowlist: every known case, grouped by explanation.

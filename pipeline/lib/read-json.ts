@@ -27,7 +27,7 @@ export function parseJsonText(text: string, where: string): unknown {
     return JSON.parse(text) as unknown;
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
-    throw new Error(`${where} is not valid JSON: ${reason}`, { cause: error });
+    throw new Error(`${where} is not JSON: ${reason}`, { cause: error });
   }
 }
 
