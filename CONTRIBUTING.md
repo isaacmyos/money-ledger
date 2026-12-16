@@ -1,6 +1,13 @@
 # Contributing
 
-Read [docs/PROJECT.md](docs/PROJECT.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first. Work on a branch; every change goes through `npm run check`, `npm test`, `npm run build` and `npm run e2e`, then an independent review.
+Read [docs/PROJECT.md](docs/PROJECT.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first ("Start here" there says which files to read for each kind of change). Work on a branch and open a pull request; every change goes through `npm run check`, `npm test`, `npm run build` and `npm run e2e` (CI runs all four on every pull request and push to `main`), then an independent review.
+
+## Setup
+
+- Node 22 (`.nvmrc`), then `npm ci`.
+- For the budget tests and pipelines: `pdftotext` (poppler-utils), `python3`, and for the pipelines pdfplumber (`pip install pdfplumber`).
+- `npm run e2e` uses `/usr/bin/google-chrome` locally; CI installs Playwright's Chromium.
+- The full test suite is large. On a machine with little memory, run `npx vitest run --pool=forks --maxWorkers=1`, or run one folder (`npx vitest run tests/checkbooks`).
 
 ## Code standards
 
@@ -10,10 +17,12 @@ Read [docs/PROJECT.md](docs/PROJECT.md) and [docs/ARCHITECTURE.md](docs/ARCHITEC
 - Money is whole dollars as integers. Per-person figures use the same fiscal year's population.
 - Every number has a receipt: source, table, year and link.
 - Pipeline totals must equal the source's published totals, or the pipeline run and the tests fail (raw-file tests run where `data/raw/` exists; see `docs/ARCHITECTURE.md`, "Checks").
-- Fewer than 10 runtime dependencies. Ask in `docs/requests.md` before adding one.
+- Fewer than 10 runtime dependencies. Ask in `docs/requests.md` before adding one. Dependabot proposes updates weekly (`.github/dependabot.yml`).
+- Put shared code in the dataset's `lib/` (for example `pipeline/checkbooks/lib/`) rather than copying it into another place's folder.
 - Under 50 KB of JavaScript per page, and a full build under 5 seconds.
 - WCAG 2.1 AA. Every chart has an equivalent table.
 - No third-party trackers, outside fonts or external scripts.
+- Commit messages start with the area ("Checkbooks: ...", "Budgets: Ohio ...", "CI: ...") and say what changed and why.
 - Stay in the folders you own. For anything outside them, add a line to `docs/requests.md`.
 - Build for review or deploy only from a clean checkout. `dist/build-info.json` records the commit and any uncommitted inputs; CI refuses to build with uncommitted inputs, and a local build warns. While others are editing the working tree, build a clean copy: `git worktree add ../ml-clean HEAD`, then `npm ci && npm run build` there.
 

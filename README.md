@@ -1,5 +1,7 @@
 # Every Tax Dollar
 
+[![CI](https://github.com/isaacmyos/money-ledger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/isaacmyos/money-ledger/actions/workflows/ci.yml)
+
 Every Tax Dollar is a nonpartisan record of how the federal government, every US state and the largest cities raise and spend public money. Every number links to the official source it came from, with the table, year and retrieval date.
 
 ![Minnesota's page: spending per resident, what it is made of, and the source for each figure](docs/screenshots/pages/minnesota-1280-top.png)
@@ -35,33 +37,37 @@ All data comes from official sources. Each source's record (URL, year, retrieval
 
 ## Run it
 
-Requires Node 22.
+Requires Node 22, plus `pdftotext` (poppler-utils) and `python3` for the budget tests. The budget pipelines also need pdfplumber (`pip install pdfplumber`).
 
 ```sh
 npm ci            # install
 npm run build     # build the static site into dist/
-npm test          # unit and reconciliation tests
+npm test          # unit and reconciliation tests (low memory: npx vitest run --pool=forks --maxWorkers=1)
 npm run check     # types, lint, format
 npm run e2e       # Playwright: accessibility, keyboard, CSP (uses /usr/bin/google-chrome locally)
 ```
 
-Serve `dist/` with any static file server. To refresh data, run `npm run pipeline:census`, `pipeline:cities`, `pipeline:federal`, `pipeline:flows`, `pipeline:prices`, `pipeline:geo`, `pipeline:transparency` or `pipeline:findings` (what each reads and writes: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#pipelines)); a scheduled workflow does this too ([`docs/operations.md`](docs/operations.md)). Link-preview images are drawn at build time and cached in `node_modules/.cache/`. Set `SITE_URL` to build for another domain.
+Serve `dist/` with any static file server. Link-preview images are drawn at build time and cached in `node_modules/.cache/`. Set `SITE_URL` to build for another domain.
+
+To refresh data, run `npm run pipeline:<name>` for the national datasets (`census`, `cities`, `workforce`, `pensions`, `federal`, `flows`, `prices`, `geo`, `transparency`, `findings`), or a place's own pipeline for budgets, checkbooks and payroll; what each reads and writes is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#pipelines). A scheduled workflow refreshes the monthly and weekly sources ([`docs/operations.md`](docs/operations.md)); the yearly steps, in order, are in [`docs/REFRESH.md`](docs/REFRESH.md).
 
 ## Layout
 
 | Folder           | Holds                                                                |
 | ---------------- | -------------------------------------------------------------------- |
-| `pipeline/`      | Downloaders and converters, one folder per source                    |
+| `pipeline/`      | Downloaders and converters, one folder per source (and per place)    |
 | `data/`          | Validated JSON the site reads, and raw-file manifests with checksums |
 | `schema/`        | Types and validation: the contract between pipeline and site         |
 | `site/`          | The static build, page templates and the design system (`site/ui/`)  |
+| `api/`           | The Ask AI function on Vercel (the code is in `site/ask/`)           |
 | `tests/`, `e2e/` | Unit, reconciliation, page and browser tests                         |
 | `docs/`          | Project goals, architecture, methods, spot checks and reviews        |
-| `.github/`       | CI and the scheduled data refresh                                    |
+| `scripts/`       | Repository chores, such as the per-place build queue                 |
+| `.github/`       | CI, the scheduled data refresh, Dependabot and issue templates       |
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [docs/PROJECT.md](docs/PROJECT.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first. Found a wrong number? Open an issue with the page and the source you compared it with. Security reports: [SECURITY.md](SECURITY.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [docs/PROJECT.md](docs/PROJECT.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first; the last has a map of where to start for each kind of change. Found a wrong number? Open an issue with the page and the source you compared it with. Security reports: [SECURITY.md](SECURITY.md).
 
 ## License
 

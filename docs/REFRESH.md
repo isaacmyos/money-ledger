@@ -1,0 +1,63 @@
+# Yearly refresh runbook
+
+Most monthly and weekly data refreshes itself (`.github/workflows/refresh.yml`, `docs/operations.md`). Once a year, when new releases come out and fiscal years close, someone has to tell the pipelines about the new year. This page says what to change, in what order, how to check the result and what usually breaks.
+
+The rule that governs every step: **a new year must reconcile to the source's own published totals, exactly as the old years do.** If a check fails, find out why; never loosen a tolerance or a band to make a new year pass.
+
+## What refreshes by itself, and what doesn't
+
+| Data | Automatic | What needs a person each year |
+| --- | --- | --- |
+| Federal (Treasury MTS, public debt) | Monthly; picks up new months and fiscal years | The population vintage (`CENSUS_2025_URL` in `pipeline/federal/config.ts`) when Census publishes a new one |
+| Transparency (FAC dates) and audit findings | Weekly | Nothing, unless FAC changes its API |
+| Federal awards (USAspending) | Monthly, for one fiscal year | Move `FISCAL_YEAR` and `PERIOD` in `pipeline/flows/config.ts` once the next year's submissions are certified and its population estimate exists (the comment there explains the timing) |
+| Prices (CPI-U) | Paused (`REFRESH_PAUSED`, `docs/operations.md`) | Resume only through an allowed source |
+| Census state and local finances, cities | Quarterly run, but only for the years listed | Add the new survey year to `pipeline/census/years.ts` (and `FINANCE_YEARS` in `pipeline/cities/config.ts`) |
+| Workforce (Census employment and payroll) | No | `LAST_YEAR` in `pipeline/workforce/config.ts` |
+| Pensions | No | `LATEST_YEAR` in `pipeline/pensions/sources.ts` |
+| Population estimates | No | The vintage URLs and year lists in `pipeline/census/years.ts`, `pipeline/cities/config.ts` and `pipeline/federal/config.ts` (three places; keep them in step) |
+| Checkbooks (41 places) | No | `lastYear` (the latest complete fiscal year) in each `pipeline/checkbooks/<place>/config.ts` |
+| Payroll (about 40 places) | No | `lastYear` (or the year list) in each `pipeline/payroll/<place>/config.ts` |
+| Budgets (about 100 places) | No | A new cycle in each place file: the proposed book when it is released, the adopted book after passage |
+
+## Before you start
+
+1. Work on a branch in a clean checkout: `git worktree add ../ml-refresh main`, then `npm ci` there.
+2. Install the system tools the pipelines need: `pdftotext` (poppler-utils), `python3` and `pip install pdfplumber`.
+3. Behind an HTTPS proxy, prefix network runs with `NODE_USE_ENV_PROXY=1`. Set `FAC_API_KEY` if you have one (the public `DEMO_KEY` allows about ten requests an hour).
+4. Run `npm run check && npm test && npm run build` once before changing anything, so you know the starting point is green.
+
+## Order
+
+Earlier steps feed later ones: per-person figures need population, city records need the Census year, and checkbook and payroll reconciliations compare against Census and workforce figures.
+
+1. **Population.** When Census publishes a new vintage (each spring for states, early summer for cities), update the URLs and year lists named above, then rerun the pipelines that use them (steps 2 and 3, and `npm run pipeline:federal`).
+2. **Census finances.** Census publishes state and local finances about two years after each fiscal year. Add the survey year to `pipeline/census/years.ts` (its Individual Unit File zip; from 2022 on the published totals come from the GS00LOCALFIN bulk table). Run `npm run pipeline:census`, then `npm run pipeline:cities`. Census revises recent years when it adds one: revised records get a "Census revised this figure" note automatically (`docs/census-mapping.md`, "Revisions").
+3. **Workforce and pensions.** Bump `LAST_YEAR` / `LATEST_YEAR`, then `npm run pipeline:workforce` and `npm run pipeline:pensions`. Both fail unless the new year equals Census's published tables.
+4. **Federal awards.** When the comment in `pipeline/flows/config.ts` says the next fiscal year is ready, move `FISCAL_YEAR` and `PERIOD`, then `npm run pipeline:flows`.
+5. **Checkbooks.** For each place whose fiscal year has closed (the year each `config.ts` names; most end June 30 or September 30), bump `lastYear` and run `npx tsx pipeline/checkbooks/<place>/run.ts`. Read the run's reconciliation lines: the year's total against the portal's own total, against Census, and against the audited financial report where the place has one. A year that is still being posted belongs in the next refresh.
+6. **Payroll.** Same pattern: bump the year in `pipeline/payroll/<place>/config.ts`, run `npx tsx pipeline/payroll/<place>/run.ts`. Watch the size budgets in `docs/agents/payroll-place.md`.
+7. **Budgets.** Budgets come out on each government's own calendar, not once a year for everyone. When a place releases a proposed or adopted book, add the document and the cycle to its place file (`docs/budgets-adding-a-place.md`, "Write the place file") and run `npm run pipeline:budgets -- --place <id>`. `docs/agents/budget-place.md` is the step-by-step version.
+8. **Regenerate derived files and docs.** `npx tsx pipeline/census/anomalies-run.ts` (then review `tests/anomalies/allowlist.json`), `npx tsx scripts/queue.ts`, and the spot checks for any dataset whose method changed (`docs/*-spotchecks.md`).
+
+Each pipeline is idempotent: rerunning with `--offline` rebuilds from the cached files, and an output is rewritten only when its content changes. So after the first online run, iterate with `--offline`.
+
+## How to verify
+
+1. `npm run check`, then the full tests with the raw files present: `npx vitest run --pool=forks --maxWorkers=1`. With `data/raw/` in place the reconciliation tests that CI skips also run.
+2. `npm run build` and `npm run e2e`.
+3. Read `git diff --stat -- data/`. Expect new years added and a handful of revised records; a rewrite of many old years means a source changed format or the pipeline read the wrong vintage.
+4. Open three pages in the built site (one state, one city, the federal page) and compare one new figure on each with the source document by hand.
+5. Say what changed in the pull request: new years, revised records and anything readers would notice. The Corrections page (`corrections()` in `site/pages/info.ts`) has no log yet; it says corrections will be listed from launch, so once the site is launched, add the update there too.
+6. Open a pull request. CI runs everything again, including the browser tests.
+
+## What usually breaks
+
+- **The source moved or renamed a file.** New years often live at a new URL pattern, or a column is renamed (Census's state codes changed scheme in 2017; Minnesota's payroll columns changed in 2016). Fix the config or reader; keep the old years reading as before, with a test for each.
+- **A bot block or a new robots.txt rule.** A 403 from CloudFront, Akamai or Cloudflare, or a challenge page, stops the run by design. Never route around it: record it in `data/inventory/<id>.json` and, for readers, in `data/gaps.json`.
+- **Reconciliation bands.** Checkbook and payroll runs compare each year with Census and with audited reports within a band. A new year outside the band is a finding to explain (a one-off transfer, a reorganization), recorded with the explanation the config already supports, never a wider band.
+- **Census revisions.** Adding a year can change the last two or three years. The notes are automatic, but read the diff: a revision larger than a few percent deserves a line in `docs/data-anomalies.md`.
+- **Fresh checkouts re-fetch everything.** A checkout without `data/raw/` downloads every file again. Manifests must replace an entry, never add a second one for the same file (`upsertEntry` in `pipeline/lib/manifest.ts`; `tests/manifest.test.ts` checks the committed manifests).
+- **Size budgets.** Payee ledgers and payroll files have size limits (`docs/agents/payroll-place.md`, `pipeline/checkbooks/lib/ledger.ts`); a new year can push a large place over. The build also fails past 50 KB of JavaScript per page or 8 s of build time.
+- **Formatting.** Regenerated JSON must pass `prettier --check`; pipelines write through `writeJsonIfChanged`, which formats it, so a failure here usually means a file was written another way.
+- **Rate limits and outages.** FAC's `DEMO_KEY` allows about ten requests an hour; USAspending and Census occasionally time out. Rerun later; cached files are reused.
