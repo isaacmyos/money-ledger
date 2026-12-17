@@ -11,6 +11,7 @@ import { fontPreloads } from "../fonts.ts";
 import { icon } from "../icons.ts";
 import { liftPopovers } from "../popover.ts";
 import { askParts, type AskWhere } from "../../ask/mount.ts";
+import { feedbackForm } from "../../feedback/form.ts";
 
 /** Working name; the final name is still to be decided, so it lives in one place. */
 export const SITE_NAME = "Every Tax Dollar";
@@ -47,6 +48,8 @@ export const PART_SHEETS = [
   { href: "/payees.css", part: "payees", markers: ['class="pe"'] },
   // The Local tab's table of every local government (pages/local.ts), on top of payees.css.
   { href: "/local.css", part: "local", markers: ['class="lg"'] },
+  // The feedback inbox (site/feedback/inbox-page.ts).
+  { href: "/inbox.css", part: "inbox", markers: ['class="inbox"'] },
 ] as const;
 
 const MARKERS = new RegExp(
@@ -135,18 +138,20 @@ ${ask}<button class="ibtn share js-only" type="button" aria-label="Share this pa
 export interface FooterProps {
   /** Trusted HTML, usually dataStamp(). */
   stamp?: string | undefined;
+  /** Trusted HTML: the feedback form (site/feedback/form.ts), or "" when the build has none. */
+  feedback?: string | undefined;
 }
 
-export function siteFooter({ stamp }: FooterProps = {}): string {
+export function siteFooter({ stamp, feedback = "" }: FooterProps = {}): string {
   const links = FOOTER_LINKS.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join("");
   return `<footer class="site-foot">
-<div class="wrap foot-grid">
+<div class="wrap foot-grid${feedback === "" ? "" : " foot-grid--fb"}">
 <div class="foot-about">
 <p class="foot-brand">${TILE}<span>${SITE_NAME}</span></p>
 <p class="foot-text">A nonpartisan record of how governments raise and spend public money. We show what governments reported, say where Census estimated a figure instead, and link every number to its source.</p>
 ${stamp ?? ""}
 </div>
-<nav class="foot-nav" aria-label="Footer"><ul>${links}</ul></nav>
+<nav class="foot-nav" aria-label="Footer"><ul>${links}</ul></nav>${feedback === "" ? "" : `\n${feedback}`}
 </div>
 </footer>`;
 }
@@ -170,6 +175,11 @@ export interface PageProps {
    * without this the kind is read from the page: a place's tab bar, or its section.
    */
   ask?: AskWhere | undefined;
+  /**
+   * False leaves out the footer's feedback form (the inbox page). Otherwise every page has it
+   * when the build has an inbox token (site/feedback/config.ts).
+   */
+  feedback?: boolean | undefined;
 }
 
 /** The kind of page for Ask's suggestions, when the page doesn't say. */
@@ -225,7 +235,7 @@ ${hasTabs ? p.tabs : ""}
 <main id="main" class="${cx("wrap", "main", p.mainClass)}" tabindex="-1">
 ${body}
 </main>
-${siteFooter({ stamp: p.stamp })}${popovers === "" ? "" : `\n<div class="pops">${popovers}</div>`}${ask.drawer}
+${siteFooter({ stamp: p.stamp, feedback: p.feedback === false ? "" : feedbackForm() })}${popovers === "" ? "" : `\n<div class="pops">${popovers}</div>`}${ask.drawer}
 <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

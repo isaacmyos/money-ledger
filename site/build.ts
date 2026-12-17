@@ -21,6 +21,9 @@ import { renderTransparency } from "./pages/transparency.ts";
 import { FINDINGS_CSS_PATH, findingsStyles } from "./pages/findings-parts.ts";
 import { finishSite } from "./seo/index.ts";
 import { writeAsk } from "./ask/build.ts";
+import { writeFeedback } from "./feedback/build.ts";
+import { INBOX_PATH } from "./feedback/config.ts";
+import { renderInbox } from "./feedback/inbox-page.ts";
 import { buildTimeLines, buildTimeReport } from "./build-time.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -180,6 +183,9 @@ async function build(): Promise<void> {
   // Ask AI's files (site/ask/build.ts): its stylesheet and script, and the function's data.
   const ask = writeAsk(data, DIST);
   ask.catch(() => undefined);
+  // The feedback functions and the inbox's script (site/feedback/build.ts).
+  const feedback = writeFeedback(DIST);
+  feedback.catch(() => undefined);
 
   // The national index is derived here from the place files; no pipeline writes it.
   const index = validateIndex(deriveIndex(data.places), "derived index");
@@ -190,6 +196,7 @@ async function build(): Promise<void> {
     ...renderSite(data, index),
     ...(transparency === null ? [] : renderTransparency(data, transparency)),
     { path: "styleguide", html: renderStyleguide() },
+    { path: INBOX_PATH, html: renderInbox() },
   ];
   const seen = new Set<string>();
   for (const p of rendered) {
@@ -208,6 +215,7 @@ async function build(): Promise<void> {
     await writeFile(join(DIST, extra.path), extra.body);
   }
   await ask;
+  await feedback;
   await checkPageWeight(pages.map((file, i) => ({ file, html: finished.pages[i]?.html ?? "" })));
   await writeFile(
     join(DIST, "build-info.json"),

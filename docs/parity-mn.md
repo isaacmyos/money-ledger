@@ -486,7 +486,7 @@ Every row leads to a page the build writes: the build fails on any that doesn't 
 - **Every Tax Dollar:**
   - share and the theme match;
   - downloads are on `/data/`;
-  - feedback is a "Report a problem" link to GitHub issues, with no form or inbox. That's a barrier for citizens and for named organizations that want to respond.
+  - **feedback: built December 17, 2026** (gap 16). A "Send feedback" form in the footer of every page (a labelled message box with a live character count, an optional email for a reply, and a status line read aloud), posting to `api/feedback.js`, and a private inbox at `/inbox/` (`api/feedback-admin.js`, a bearer token compared in constant time) to list, mark read and delete messages. It's off until the owner sets `FEEDBACK_ADMIN_TOKEN` in Vercel (`docs/operations.md`). Messages are kept 180 days in Ask's Upstash database (newest 500), without IP addresses; the form says so and links the public GitHub issue forms. Ahead of the Minnesota site: limits per hour as well as per day, a links-only check, messages that expire, read and unread, and a token never saved in the browser (Minnesota's inbox keeps its key in sessionStorage). Behind it: no "kind" picker (error, response from a named organization, missing explanation); the label names those cases instead.
 
 ### Parity matrix (Minnesota on Every Tax Dollar)
 
@@ -517,7 +517,7 @@ Every row leads to a page the build writes: the build fails on any that doesn't 
 | Federal grants trend and fund share | `/mn/federal-money/` (FFY2025 by program; every year FFY2019–2025, FFY2026 marked as still reported) | Ahead on programs and the trend; fund share missing | All |
 | Search | places, and on a place's pages its agencies, payees, job titles, local governments and tabs | Match, except reports, programs and grants | All |
 | Ask | built, off without a key | Shallower toolset | All |
-| Feedback form | GitHub link | Missing | All |
+| Feedback form | Footer form on every page and `/inbox/`, off until the owner sets the token | Match (built December 17, 2026); no "kind" picker | All |
 | Sources and gaps | `/mn/sources/` and more | Ahead (receipts); gaps list narrower | All |
 | Transparency, compare, rankings | national pages | National only | All |
 
@@ -548,7 +548,7 @@ Ranked by what a resident, reporter or skeptic loses today, weighted by how many
 | 13 | **Capital and bonding projects** | **(some)** Capital budgets and CIPs: `capital_debt` machine-readable in 24 places by the latest inventory | Yes, `capital_debt`; **triaged December 17, 2026** (`docs/capital-method.md`; 9 reasons in `data/gaps.json`, dataset `capital`) | **Built December 17, 2026** for New York City, San Diego, San Francisco, Boston, Austin, Mesa and Oklahoma City (`docs/capital-method.md`); every other candidate held with a reason | `schema/capital.ts`, `pipeline/capital/` |
 | 14 | **Workforce extras:** by county, by union, area tier, FY2011–2015 | **(some)** Fields vary by payroll file; Minnesota's files have them | `payroll` | **S** (MN) | Extend `schema/payroll.ts` with optional breakdowns |
 | 15 | **Business subsidies** | **(some)** State-specific reports (DEED); the national trackers aren't official | No: **needs triage** | **M** per state | No; per place if at all |
-| 16 | **Feedback form and inbox** | n/a | n/a | **S** | One shared API route (Upstash is already used by Ask) |
+| 16 | **Feedback form and inbox.** **Built December 17, 2026:** a footer form on every page and the owner's `/inbox/`, off until `FEEDBACK_ADMIN_TOKEN` is set (`docs/operations.md`) | n/a | n/a | **Built** | `site/feedback/`, `api/feedback.js`, `api/feedback-admin.js`; messages in Ask's Upstash under `feedback:` |
 | 17 | **Ask toolset parity** (payee search, agency payees, local, reports, grants, charts) | Follows gaps 1–7 | n/a | **M** | Yes: Ask tools read the same files |
 | 18 | **Freshness:** FY2012–2014 and FY2027 to date for Minnesota's checkbook; a fresher headline where a checkbook exists | **(some)** Checkbook places | n/a | **S** | Checkbook v2 option |
 

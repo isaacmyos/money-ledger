@@ -119,3 +119,28 @@ Settings are environment variables in Vercel (Project → Settings → Environme
 | `ASK_CACHE_HOURS` | optional | Default 24 |
 
 Setting or removing the key needs a new deploy for the button to appear or go away. The accuracy set (`tests/ask/accuracy.test.ts`) runs the tools against the data with no model; `e2e/ask.spec.ts` builds with a placeholder key and mocks `/api/ask`.
+
+## Feedback form and inbox
+
+A "Send feedback" form sits in the footer of every page (`site/feedback/`), and the owner reads what readers send at `/inbox/`, a page that is noindex, left out of the sitemap and linked from nowhere. It's off until the owner turns it on, like Ask AI: without an inbox token at build time no page shows the form, and both functions (`api/feedback.js`, `api/feedback-admin.js`) answer 503.
+
+**Turning it on** (in Vercel: Project → Settings → Environment Variables; never put the token in the repo):
+
+1. Make a long random token, for example with `openssl rand -hex 24`. It must be at least 16 characters, or the form stays off.
+2. Add it as `FEEDBACK_ADMIN_TOKEN` for Production (and Preview, if previews should take messages).
+3. Check that the Upstash variables Ask AI uses are set (`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, or `KV_REST_API_URL` and `KV_REST_API_TOKEN`). Without them the form's function answers 503 ("no storage").
+4. Redeploy. The build reads the token, so the form appears on the next deploy; removing the token and redeploying takes it away.
+5. Open `/inbox/` on the site, paste the token and press Open. The page keeps the token in memory only (not in localStorage, sessionStorage or a cookie), so reloading or closing the tab forgets it; Lock forgets it at once. Each message shows when it was sent, the page, the reader's email if they gave one, and buttons to mark it read or unread and to delete it (press Delete twice).
+
+| Name | Needed | What it is |
+| --- | --- | --- |
+| `FEEDBACK_ADMIN_TOKEN` | yes | The inbox token, 16 characters or more. Read at build time (no token: no form) and by both functions; the inbox page sends it as a bearer token, compared in constant time |
+| Upstash variables | yes | The ones Ask AI uses. Feedback keys all start with `feedback:` |
+| `FEEDBACK_PER_IP_HOUR`, `FEEDBACK_PER_IP_DAY`, `FEEDBACK_PER_DAY` | optional | Defaults 3, 10 and 200 messages |
+| `FEEDBACK_SALT` | optional | The salt for hashing readers' addresses for the limits; defaults to one derived from the token |
+
+**What is kept.** Each message is a key (`feedback:msg:<id>`) with a 180-day lifetime, so Upstash deletes it on time whether or not anyone opens the inbox; a list of ids (`feedback:ids`) keeps the newest 500 and deletes older ones. A message holds the text (up to 2,000 characters), the page's path, the email if the reader gave one, the time, and whether it was read. The reader's IP address is never stored: a salted hash of it names the hourly and daily counters, which expire after an hour and a day. The form says this, asks readers not to include personal information, and links the public alternative, the repository's issue forms (`.github/ISSUE_TEMPLATE/`).
+
+**What is refused.** Anything but JSON from the site's own pages; a message under 10 or over 2,000 characters; a malformed email; a page that isn't a path on the site; a message that is mostly links (more than 3, or fewer than 10 letters besides them). A filled honeypot field (hidden from people) gets a 200 and is not kept. Ten wrong inbox tokens from one address lock it out for an hour, even with the right token.
+
+Tests: `tests/feedback/` (the functions against a mocked Upstash, the form and inbox markup) and `e2e/feedback.spec.ts` (a build with a placeholder token; both APIs mocked, as `e2e/ask.spec.ts` mocks Ask).

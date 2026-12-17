@@ -541,9 +541,10 @@ describe("Content-Security-Policy and budgets", () => {
   });
   // 14 KB since the ranked list's sort, the map's top layer and its tooltip (December 2026
   // audit); 17 KB since search groups a place's agencies, payees, jobs and local governments
-  // (search-rank.ts). The page budget is 50 KB.
-  it("keep the script under 17 KB and ship the tokens with the styles", () => {
-    expect(Buffer.byteLength(uiJs())).toBeLessThan(17 * 1024);
+  // (search-rank.ts); 19 KB since the footer's feedback form (site/feedback/form-client.ts, about
+  // 1.7 KB). The page budget is 50 KB.
+  it("keep the script under 19 KB and ship the tokens with the styles", () => {
+    expect(Buffer.byteLength(uiJs())).toBeLessThan(19 * 1024);
     expect(uiCss()).toContain("--accent:");
     expect(uiCss()).toContain(".card {");
   });

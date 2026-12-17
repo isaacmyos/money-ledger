@@ -7,6 +7,7 @@ Read `docs/PROJECT.md` first, for what we're building and why. This file is how 
 ```
 official sources -> pipeline/<source>/ -> data/ (validated JSON) -> site/build.ts -> dist/ (static HTML, CSS, JS)
                                                                          \-> dist/_ask/ -> api/ask.js (Vercel function)
+                                                                         \-> dist/_feedback/ -> api/feedback.js, api/feedback-admin.js
 ```
 
 - **One language:** TypeScript (strict), run with Node 22. No framework. HTML is rendered by plain functions that return strings. A few budget readers call small Python helpers (`python3 -I`, pdfplumber) and `pdftotext` (poppler-utils) for a second, independent reading of PDF budget books.
@@ -26,6 +27,7 @@ official sources -> pipeline/<source>/ -> data/ (validated JSON) -> site/build.t
 | Refresh the data for a new year | `docs/REFRESH.md` | `docs/operations.md` (the scheduled refresh) |
 | Change a page or the design system | `site/ui/styleguide.ts` (built to `/styleguide/`); `docs/redesign-2026-12.md` for the history of its decisions | `site/pages/`, `site/ui/components/` |
 | Change Ask AI | `docs/operations.md`, "Ask AI" | `site/ask/` (handler, tools, number check) and `api/ask.js` |
+| Change the feedback form or inbox | `docs/operations.md`, "Feedback form and inbox" | `site/feedback/` (form, functions, inbox page) and `api/feedback.js`, `api/feedback-admin.js` |
 | Know why a figure looks odd | `docs/data-anomalies.md` (open cases; explained ones in `docs/archive/`), the `docs/*-method.md` for its dataset | the record's `notes` in `data/` |
 | Know what is still open | the "Open items" index at the top of each `docs/*-requests.md` (answered entries are in `docs/archive/`), `docs/agents/queue.md` | `docs/code-review.md` (code-quality backlog) |
 
@@ -98,6 +100,7 @@ Parallel workers stay inside the folders they own. To change something outside t
 | `site/ui/` | Design tokens, components, charts, number formatting, style guide | Design system worker |
 | `site/pages/` | Page templates: home, states, cities, federal, compare, places, transparency, audit findings, methods, glossary, corrections, about, data | Pages worker |
 | `site/ask/`, `api/ask.js` | Ask AI: the tools, the number check, the drawer, and the Vercel function that re-exports the built handler | Ask AI worker |
+| `site/feedback/`, `api/feedback.js`, `api/feedback-admin.js` | The footer's feedback form (its script is in `ui.js`), the two functions the build bundles into `dist/_feedback/` (messages in Ask's Upstash under `feedback:`), and the owner's `/inbox/` page | Ask AI worker |
 | `site/seo/` | Head tags, link-preview images, sitemap, robots, 404, launch switch (`LAUNCHED`, `SITE_URL`) | Scaffold worker |
 | `site/build.ts`, `load.ts`, `provenance.ts` | Reads and validates `data/`, renders `dist/`, records `dist/build-info.json` | Scaffold worker |
 | `tests/` | Unit, reconciliation and page tests, and screenshot scripts | Each worker adds tests for their own folder |
@@ -156,3 +159,4 @@ Parallel workers stay inside the folders they own. To change something outside t
 - **Census's numbers are never changed.** Where Census coded or estimated something oddly, the record says so in a note (`pipeline/census/data-notes.ts`). A city record mostly estimated by Census (`imputedShare.mostlyEstimated`) or known to be understated (`understates`) gets a notice next to its headline, and its page doesn't lead with a change from the year before.
 - **Transparency scores.** Until the criteria are approved, the site publishes the evidence without scores, ranks or bands (`PUBLISH_TRANSPARENCY_SCORES` in `site/pages/transparency-publish.ts`; `docs/operations.md`).
 - **Launch.** The site stays closed to search engines (`LAUNCHED = false`, the `X-Robots-Tag` header) until the launch steps in `docs/operations.md`.
+- **Feedback.** The footer's "Send feedback" form (`site/feedback/form.ts`) is on every page when the build has `FEEDBACK_ADMIN_TOKEN`, and on none without it; the functions answer 503 without it too. Messages go to Ask AI's Upstash database under `feedback:`, each with a 180-day lifetime, never with the reader's IP address (only a salted hash names the rate-limit counters). The owner reads them at `/inbox/` (unlisted, noindex), whose token stays in the page's memory. `docs/operations.md` says how to turn it on.

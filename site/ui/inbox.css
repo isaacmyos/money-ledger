@@ -1,0 +1,50 @@
+/* The feedback inbox (/inbox/, site/feedback/inbox-page.ts), on top of the footer form's field
+   and button rules in frame.css. One message a row; read ones dimmed. */
+.inbox-login {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 30rem;
+  margin-block: var(--space-16) var(--space-8);
+}
+
+.inbox-bar,
+.inbox-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.inbox-bar .fb-h {
+  margin: 0 auto 0 0;
+}
+
+.inbox-list {
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inbox-item {
+  padding-block: var(--space-12);
+  border-top: 1px solid var(--line);
+}
+
+.inbox-item.is-read .inbox-msg {
+  color: var(--ink-2);
+}
+
+.inbox-meta {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.inbox-state {
+  font-weight: var(--weight-semibold);
+}
+
+.inbox-msg {
+  margin-block: var(--space-4) var(--space-8);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

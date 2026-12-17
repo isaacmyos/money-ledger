@@ -2,7 +2,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/ask.js": { "maxDuration": 60, "includeFiles": "dist/_ask/**" }
+    "api/ask.js": { "maxDuration": 60, "includeFiles": "dist/_ask/**" },
+    "api/feedback.js": { "maxDuration": 10, "includeFiles": "dist/_feedback/feedback.mjs" },
+    "api/feedback-admin.js": { "maxDuration": 10, "includeFiles": "dist/_feedback/admin.mjs" }
   },
   "redirects": [
     {

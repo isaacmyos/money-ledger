@@ -36,8 +36,12 @@ export function redisConfig(env: Env): { url: string; token: string } | null {
   return url !== "" && token !== "" ? { url: url.replace(/\/$/, ""), token } : null;
 }
 
-function redisStore(url: string, token: string, fetchFn: typeof fetch): Store {
-  const run = async (commands: string[][]): Promise<unknown[]> => {
+/** Runs Redis commands in one Upstash REST pipeline request; each command's result, in order. */
+export type RedisRun = (commands: string[][]) => Promise<unknown[]>;
+
+/** The pipeline runner Ask's store uses; the feedback form's store (site/feedback/) shares it. */
+export function redisRunner(url: string, token: string, fetchFn: typeof fetch): RedisRun {
+  return async (commands) => {
     const r = await fetchFn(`${url}/pipeline`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
@@ -50,6 +54,10 @@ function redisStore(url: string, token: string, fetchFn: typeof fetch): Store {
       return x.result;
     });
   };
+}
+
+function redisStore(url: string, token: string, fetchFn: typeof fetch): Store {
+  const run = redisRunner(url, token, fetchFn);
   const getMany = async (keys: readonly string[]): Promise<(string | null)[]> => {
     const [vals] = await run([["MGET", ...keys]]);
     return (Array.isArray(vals) ? vals : []).map((v) => (v == null ? null : String(v)));

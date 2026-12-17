@@ -662,6 +662,107 @@ html:has(.tabs) {
   }
 }
 
+/* The feedback form (site/feedback/form.ts), a third column on wide screens; the inbox page
+   (/inbox/, inbox.css) uses its fields and buttons too. */
+.fb-h {
+  margin: 0 0 var(--space-8);
+  color: var(--ink);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+
+.fb-form {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.fb-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.fb-count {
+  flex: none;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.fb-count.is-near,
+.fb-status.is-bad {
+  color: var(--attention);
+  font-weight: var(--weight-semibold);
+}
+
+.fb textarea,
+.fb-row input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-8);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  /* 16px keeps phones from zooming into the field. */
+  font-size: var(--text-16);
+}
+
+.fb textarea {
+  resize: vertical;
+}
+
+.fb-row {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.fb-send,
+.fb-btn {
+  flex: none;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.fb-send {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.fb-send[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.fb-status:empty {
+  display: none;
+}
+
+.fb-note {
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+.fb-hp {
+  position: absolute;
+  left: -10000px;
+}
+
+@media (min-width: 1024px) {
+  .foot-grid--fb {
+    grid-template-columns: minmax(0, 1fr) auto minmax(18rem, 22rem);
+  }
+}
+
 /* The menu's own theme buttons show only where the header's are hidden. */
 .theme--menu {
   display: none;

@@ -14,6 +14,7 @@ import {
   type Row,
   type SiteEntry,
 } from "./search-rank.ts";
+import { initFeedback } from "../feedback/form-client.ts";
 
 const THEME_KEY = "ml-theme";
 type Theme = "auto" | "light" | "dark";
@@ -741,6 +742,8 @@ document.addEventListener("DOMContentLoaded", () => {
   openTarget();
   addEventListener("hashchange", openTarget);
   for (const form of document.querySelectorAll<HTMLFormElement>("form.calc")) initCalc(form);
+  for (const form of document.querySelectorAll<HTMLFormElement>("form[data-feedback]"))
+    initFeedback(form);
   initTheme();
   initShare();
   for (const input of document.querySelectorAll<HTMLInputElement>("input[role=combobox]"))

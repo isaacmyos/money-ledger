@@ -23,7 +23,7 @@ export function uiCss(): string {
 export const UI_CSS_BUDGET = 60_000;
 
 export type CssPart =
-  "compare" | "extra" | "go-deeper" | "local" | "payees" | "payroll" | "styleguide";
+  "compare" | "extra" | "go-deeper" | "inbox" | "local" | "payees" | "payroll" | "styleguide";
 
 /** A part some pages add after ui.css. */
 export function cssPart(name: CssPart): string {
@@ -34,9 +34,18 @@ export function cssPart(name: CssPart): string {
 export function styleguideCss(): string {
   return [
     uiCss(),
-    ...(["extra", "compare", "go-deeper", "payroll", "payees", "local", "styleguide"] as const).map(
-      cssPart,
-    ),
+    ...(
+      [
+        "extra",
+        "compare",
+        "go-deeper",
+        "payroll",
+        "payees",
+        "local",
+        "inbox",
+        "styleguide",
+      ] as const
+    ).map(cssPart),
   ].join("\n");
 }
 
