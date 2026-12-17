@@ -176,6 +176,51 @@ const jobTitle = z.strictObject({
 });
 export type PayrollJobTitle = z.infer<typeof jobTitle>;
 
+/**
+ * Breakdowns of the latest year's people by a field the file has beside the org tree: the county
+ * they work in, their bargaining unit, and a tier above the agency (Minnesota's branch of
+ * government, San Francisco's organization group). Each person counts once, in their primary
+ * position's value; groups under MIN_GROUP are folded into `other`, and a remainder of fewer than
+ * MIN_GROUP people (folded or with no value) shows no wages.
+ */
+export const BREAKDOWN_KINDS = ["county", "union", "tier"] as const;
+export type BreakdownKind = (typeof BREAKDOWN_KINDS)[number];
+
+const breakdownRow = z.strictObject({
+  /** The publisher's own value, as written. */
+  name: z.string().min(1),
+  n: z.number().int().min(MIN_GROUP),
+  /** Wages paid in the year to these people (0 when the file has no wages). */
+  wages: dollars,
+  /** Median full-time salary of the positions with this value; null without one. */
+  medianSalary: whole.nullable(),
+});
+export type PayrollBreakdownRow = z.infer<typeof breakdownRow>;
+
+/** People counted together: values with fewer than MIN_GROUP people, or with no value at all. */
+const breakdownRest = z.strictObject({
+  /** How many values were folded (0 for the people with no value). */
+  groups: whole,
+  n: z.number().int().positive(),
+  /** null when fewer than MIN_GROUP people: a sum over one or two people would be theirs. */
+  wages: dollars.nullable(),
+});
+export type PayrollBreakdownRest = z.infer<typeof breakdownRest>;
+
+const breakdown = z.strictObject({
+  /** What a value is, singular and plural: "work-location county", "bargaining unit". */
+  label: z.strictObject({ one: z.string().min(1), many: z.string().min(1) }),
+  /** The file's own column, for the receipt: "LOCATION_COUNTY_NAME". */
+  field: z.string().min(1),
+  /** What a reader needs to read the values (codes that aren't unions, and so on). */
+  note: words.optional(),
+  rows: z.array(breakdownRow).min(1),
+  other: breakdownRest.nullable(),
+  /** People whose position has no value in the field. */
+  unknown: breakdownRest.nullable(),
+});
+export type PayrollBreakdown = z.infer<typeof breakdown>;
+
 const receipt = z.strictObject({
   sourceId: z.string().regex(/^[a-z0-9-]+$/),
   /** The file and sheet or column read, precisely enough to reproduce the figure. */
@@ -443,6 +488,14 @@ export const payrollFileSchema = z
       otherAgencies: folded.nullable(),
       jobs: z.array(jobTitle),
       otherJobs: folded.nullable(),
+      /** Optional breakdowns (BREAKDOWN_KINDS), where the file has the field. */
+      breakdowns: z
+        .strictObject({
+          county: breakdown.optional(),
+          union: breakdown.optional(),
+          tier: breakdown.optional(),
+        })
+        .optional(),
     }),
     reconciliation: z.array(reconciliation),
     notes: z.array(words),
@@ -531,6 +584,29 @@ export const payrollFileSchema = z
     for (const a of f.latest.agencies)
       if (a.divisions !== null && sumN(a.divisions, a.otherDivisions) !== a.n)
         issue(`${a.name}: its divisions must add up`);
+    for (const kind of BREAKDOWN_KINDS) {
+      const b = f.latest.breakdowns?.[kind];
+      if (b === undefined) continue;
+      const rests = [b.other, b.unknown].filter((r) => r !== null);
+      if (sumN(b.rows, null) + rests.reduce((s, r) => s + r.n, 0) !== last.headcount)
+        issue(`breakdowns.${kind}: rows, other and unknown must add up to the headcount`);
+      if (new Set(b.rows.map((r) => r.name)).size !== b.rows.length)
+        issue(`breakdowns.${kind}: names must be unique`);
+      if (b.rows.some((r, i) => i > 0 && r.n > b.rows[i - 1]!.n))
+        issue(`breakdowns.${kind}: rows must be largest first`);
+      if (rests.some((r) => r.n < MIN_GROUP !== (r.wages === null)))
+        issue(
+          `breakdowns.${kind}: a remainder shows wages exactly when it has ${MIN_GROUP} or more people`,
+        );
+      if (b.other !== null && b.other.groups === 0)
+        issue(`breakdowns.${kind}: other must count the values folded into it`);
+      if (b.unknown !== null && b.unknown.groups !== 0)
+        issue(`breakdowns.${kind}: unknown has no values to count`);
+      if (!f.fields.payRates && b.rows.some((r) => r.medianSalary !== null))
+        issue(`breakdowns.${kind}: fields.payRates is false, but a salary is recorded`);
+      if (!f.fields.wages && [...b.rows, ...rests].some((r) => (r.wages ?? 0) !== 0))
+        issue(`breakdowns.${kind}: fields.wages is false, but wages are recorded`);
+    }
     for (const y of f.years) {
       const w = y.wages;
       if (Math.abs(w.regular + w.overtime + w.other - w.total) > 3)

@@ -870,6 +870,14 @@ const countText = (n: number): string => n.toLocaleString("en-US");
 const pctChange = (a: number, b: number): number | null =>
   b > 0 ? round1(((a - b) / b) * 100) : null;
 
+const WORKFORCE_BREAKDOWNS = ["county", "union", "tier"] as const;
+/** What each breakdown is, for a file that doesn't have it. */
+const BREAKDOWN_WORDS: Record<(typeof WORKFORCE_BREAKDOWNS)[number], string> = {
+  county: "work-location county",
+  union: "bargaining unit",
+  tier: "branch of government or similar grouping of agencies",
+};
+
 const WORKFORCE_LISTS = [
   "agencies_by_employees",
   "agencies_by_overtime",
@@ -1087,6 +1095,48 @@ export function getWorkforce(facts: Facts, input: Record<string, unknown>): Tool
       summary.push(
         `${list.startsWith("agencies") ? "Agency" : "Job title"} with the most ${list.endsWith("overtime") ? "overtime" : list.endsWith("salary") ? "pay (median full-time salary, 5 or more people)" : unit} in ${latest.label}: ${first.name} (${list.endsWith("overtime") ? dollars(first.overtime) : list.endsWith("salary") ? salaryText(first.medianSalary) : `${countText(first.employees)} ${unit}`}).`,
       );
+  }
+  const breakdowns = p.breakdowns ?? [];
+  if (breakdowns.length > 0)
+    out["breakdowns_available"] = breakdowns.map((b) => ({ breakdown: b.kind, is: b.label }));
+  const kind = str(input["breakdown"]);
+  if ((WORKFORCE_BREAKDOWNS as readonly string[]).includes(kind)) {
+    const b = breakdowns.find((x) => x.kind === kind);
+    if (b === undefined)
+      summary.push(
+        `${place.name}'s payroll file has no ${BREAKDOWN_WORDS[kind as (typeof WORKFORCE_BREAKDOWNS)[number]]} field, so the site can't break its ${unit} down that way.`,
+      );
+    else {
+      // "Hennepin County" names the county Hennepin, as the file writes it.
+      const raw = str(input["breakdown_value"]);
+      const valueQ = (kind === "county" ? raw.replace(/\s+county$/i, "") : raw).trim();
+      const found = valueQ === "" ? [] : best(b.rows, valueQ);
+      const rows = valueQ === "" ? b.rows.slice(0, limit) : found;
+      out["breakdown"] = {
+        kind: b.kind,
+        is: b.label,
+        year: latest.year,
+        column: b.field,
+        values_listed: b.rows.length,
+        rows,
+        fewer_than_3_each: b.other,
+        no_value_in_file: b.noValue,
+        note: b.note,
+      };
+      const row = (r: (typeof b.rows)[number]) =>
+        `${r.name}: ${countText(r.employees)} ${unit}${pub.wages ? `, ${dollars(r.wages)} in ${pub.payThrough === undefined ? "wages" : "pay so far"}` : ""}${r.medianSalary === null ? "" : `, median full-time salary ${salaryText(r.medianSalary)}`}`;
+      if (valueQ !== "" && found.length === 0)
+        summary.push(
+          `No ${b.label} with 3 or more ${unit} matches "${valueQ}" in ${latest.label}; ${b.label}s with fewer are counted together and never named.`,
+        );
+      else
+        summary.push(
+          `By ${b.label}, ${latest.label} (each person once, in their main position's ${b.label}): ${rows.map(row).join("; ")}.`,
+        );
+      if (b.noValue !== null)
+        summary.push(`${countText(b.noValue.employees)} ${unit} have no ${b.label} in the file.`);
+      if (b.note !== null) summary.push(b.note);
+    }
   }
   out["census_comparison"] =
     p.census === null
@@ -1589,7 +1639,7 @@ export const TOOL_DEFS: readonly ToolDef[] = [
   {
     name: "get_workforce",
     description:
-      "Who works for a state or city and what they're paid, from its own payroll file where the site has one: employees, wages (regular, overtime, other), median full-time salary and changes by year; one agency or job title by name (titles are the publisher's own, often abbreviated); or a ranked list of agencies or job titles by employees, overtime or salary. No person is ever named. Without a payroll file it says why and gives Census's count.",
+      "Who works for a state or city and what they're paid, from its own payroll file where the site has one: employees, wages (regular, overtime, other), median full-time salary and changes by year; one agency or job title by name (titles are the publisher's own, often abbreviated); a ranked list of agencies or job titles by employees, overtime or salary; or, where the file has the field, employees and pay by work-location county, bargaining unit (union) or tier (Minnesota's branch of government, San Francisco's organization group), with breakdown_value for one county or unit. No person is ever named. Without a payroll file it says why and gives Census's count.",
     input_schema: {
       type: "object",
       properties: {
@@ -1601,6 +1651,16 @@ export const TOOL_DEFS: readonly ToolDef[] = [
           description: 'Job title words: "corrections officer", "nurse".',
         },
         list: { type: "string", enum: [...WORKFORCE_LISTS] },
+        breakdown: {
+          type: "string",
+          enum: [...WORKFORCE_BREAKDOWNS],
+          description:
+            "county: work-location county; union: bargaining unit; tier: branch of government or the publisher's grouping of agencies.",
+        },
+        breakdown_value: {
+          type: "string",
+          description: 'One county or unit by name: "Hennepin", "nurses".',
+        },
         limit: { type: "integer" },
       },
       required: ["place"],

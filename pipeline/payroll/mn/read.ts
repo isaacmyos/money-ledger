@@ -34,6 +34,16 @@ const HR_COLUMNS = [
   "COMP_FREQUENCY_DESC",
   "POSITION_FTE",
 ] as const;
+/**
+ * Columns for the breakdowns (schema/payroll.ts BREAKDOWN_KINDS), read where a year has them:
+ * fiscal 2016's file has a postal code instead of the county. "-" or blank is no value.
+ */
+export const MN_FACET_COLUMNS = {
+  county: "LOCATION_COUNTY_NAME",
+  union: "BARGAINING_UNIT_NAME",
+  tier: "BRANCH_NAME",
+} as const;
+
 const EARN_COLUMNS = [
   "TEMPORARY_ID",
   "REGULAR_WAGES",
@@ -94,6 +104,7 @@ export async function readMnYear(path: string, fy: number): Promise<MnYearRows> 
     branches: new Map(),
   };
   let hr: Record<(typeof HR_COLUMNS)[number], number> | null = null;
+  let facetAt: [keyof typeof MN_FACET_COLUMNS, number][] = [];
   let active = -1;
   let earn: Record<(typeof EARN_COLUMNS)[number], number> | null = null;
   for await (const row of xlsxRows(path)) {
@@ -106,6 +117,9 @@ export async function readMnYear(path: string, fy: number): Promise<MnYearRows> 
         active = c.findIndex((h) => /^ACTIVE_ON_/.test(h));
         if (active < 0) throw new Error(`FY${fy}: no ACTIVE_ON_ column`);
         out.activeColumn = c[active]!;
+        facetAt = (Object.entries(MN_FACET_COLUMNS) as [keyof typeof MN_FACET_COLUMNS, string][])
+          .map(([kind, name]): [keyof typeof MN_FACET_COLUMNS, number] => [kind, c.indexOf(name)])
+          .filter(([, i]) => i >= 0);
         continue;
       }
       if (hr === null) throw new Error(`FY${fy}: HR rows before the header`);
@@ -134,6 +148,9 @@ export async function readMnYear(path: string, fy: number): Promise<MnYearRows> 
         annualRate: mnAnnualRate(cell(hr.COMPENSATION_RATE), cell(hr.COMP_FREQUENCY_DESC)),
         fte: cell(hr.POSITION_FTE) === "" || !Number.isFinite(fte) ? null : fte,
         hired: dateOf(cell(hr.LAST_HIRE_DATE)) ?? dateOf(cell(hr.ORIGINAL_HIRE_DATE)),
+        facets: Object.fromEntries(
+          facetAt.map(([kind, i]) => [kind, cell(i) === "" || cell(i) === "-" ? null : cell(i)]),
+        ),
       });
     } else if (/EARNINGS/i.test(row.sheet)) {
       if (row.row === 1) {

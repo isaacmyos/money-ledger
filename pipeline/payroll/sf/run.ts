@@ -189,6 +189,13 @@ async function main(): Promise<void> {
       },
       labels: { division: { one: "job family", many: "job families" } },
       notes,
+      breakdowns: {
+        tier: {
+          label: { one: "organization group", many: "organization groups" },
+          field: "organization_group",
+          note: "The City's grouping of its departments by area of service.",
+        },
+      },
     },
     years,
     (y) => ({

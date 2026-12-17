@@ -356,9 +356,9 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
   - "what the files can't show";
   - "how these figures were checked";
   - static pages.
+- **Built December 17, 2026** (gap 14): by work-location county, by bargaining unit and by branch of government, side by side on `/mn/workforce/` (people, median full-time salary and wages for each; counties and units under 3 people counted together), and in Ask's `get_workforce` (`breakdown`, `breakdown_value`). Counts agree with the Minnesota site's within the two sites' rules for people with two positions (`docs/workforce-method.md`).
 - **What's missing:**
-  - the county and bargaining-unit breakdowns;
-  - the area-of-government tier;
+  - the area-of-government tier as the Minnesota site groups agencies (its own grouping, not a payroll field; the branch is shown instead);
   - FY2011–2015;
   - the people-paid-$150K-or-more and real-wage-change KPIs. The state node shows "paid $150,000 or more", but not the KPI row.
 - **Coverage:** the payroll-file layer is Minnesota only (29 buildable, 12 partial per `docs/agents/payroll-triage.md`). The Census survey (ASPEP) layer covers all places.
@@ -512,7 +512,7 @@ Every row leads to a page the build writes: the build fails on any that doesn't 
 | Legislative Auditor reports | none | Missing | none |
 | Single-audit findings | `/mn/audit-findings/` | Ahead | All (own government only) |
 | Closer look | none | Missing | none |
-| Workforce drill-down | `/mn/workforce/**` | Match or ahead; county and union missing | Payroll file MN only; Census all |
+| Workforce drill-down | `/mn/workforce/**` | Match or ahead; county, union and branch built December 17, 2026 | Payroll file MN only; Census all; San Francisco's organization groups |
 | Local: cities, counties, schools, towns | `/mn/cities/` (Minneapolis only) | Missing | 64 cities nationally |
 | Federal grants trend and fund share | `/mn/federal-money/` (FFY2025 by program; every year FFY2019–2025, FFY2026 marked as still reported) | Ahead on programs and the trend; fund share missing | All |
 | Search | places, and on a place's pages its agencies, payees, job titles, local governments and tabs | Match, except reports, programs and grants | All |
@@ -546,7 +546,7 @@ Ranked by what a resident, reporter or skeptic loses today, weighted by how many
 | 11 | **Contracts and purchase orders** | **(some)** Contracts machine-readable in 24 places by the inventory (Sacramento, San Diego, San Francisco, Delaware, DC, Chicago, Louisiana, New Jersey, NYC, Oregon, Washington, Wisconsin and others) | Yes, `contracts`; **triaged December 17, 2026** (`pipeline/contracts/triage.ts`, a dated note in each candidate's inventory item; 37 reasons for readers in `data/gaps.json`, dataset `contracts`) | **Built December 17, 2026** for New Jersey (purchasing), Oregon (purchases), Louisiana, Chicago, Austin, San Diego (after the owner accepted terms that bind by use), San Francisco, Boston and Detroit (`docs/contracts-method.md`). Vermont and Wisconsin refused by robots.txt; DC, NYC, Delaware, Las Vegas, Kansas City, Mesa, Washington, Sacramento, Philadelphia, Baltimore and Providence not usable as published, each with its reason; Houston and Burlington not built | `schema/contracts.ts`, `pipeline/contracts/` |
 | 12 | **Tax breaks** (tax expenditure reports) | **(most states)** Transparency criterion 16 records who publishes one; mostly PDF | Partly (`data/transparency`); **triaged December 17, 2026** (`docs/tax-breaks-method.md`; 5 reasons in `data/gaps.json`, dataset `tax_breaks`) | **Built December 17, 2026** for Minnesota (spreadsheet), New York (web tables), North Carolina (PDF), then Texas, Ohio and California (PDF) and Massachusetts (the budget site's data), each checked against the report's printed totals (`docs/tax-breaks-method.md`); 11 states held with reasons | `schema/tax-breaks.ts`, `pipeline/tax-breaks/`; never added across states |
 | 13 | **Capital and bonding projects** | **(some)** Capital budgets and CIPs: `capital_debt` machine-readable in 24 places by the latest inventory | Yes, `capital_debt`; **triaged December 17, 2026** (`docs/capital-method.md`; 9 reasons in `data/gaps.json`, dataset `capital`) | **Built December 17, 2026** for New York City, San Diego, San Francisco, Boston, Austin, Mesa and Oklahoma City (`docs/capital-method.md`); every other candidate held with a reason | `schema/capital.ts`, `pipeline/capital/` |
-| 14 | **Workforce extras:** by county, by union, area tier, FY2011–2015 | **(some)** Fields vary by payroll file; Minnesota's files have them | `payroll` | **S** (MN) | Extend `schema/payroll.ts` with optional breakdowns |
+| 14 | **Workforce extras:** by county, by union, area tier, FY2011–2015. **Built December 17, 2026** for county, bargaining unit and branch (Minnesota) and organization group (San Francisco); FY2011–2015 not built | **(some)** Fields vary by payroll file; Minnesota's files have them, San Francisco's has an organization group, no other file read has a county or union column | `payroll` | **Built** (breakdowns) | `schema/payroll.ts` `latest.breakdowns`, `PositionRow.facets` |
 | 15 | **Business subsidies** | **(some)** State-specific reports (DEED); the national trackers aren't official | No: **needs triage** | **M** per state | No; per place if at all |
 | 16 | **Feedback form and inbox.** **Built December 17, 2026:** a footer form on every page and the owner's `/inbox/`, off until `FEEDBACK_ADMIN_TOKEN` is set (`docs/operations.md`) | n/a | n/a | **Built** | `site/feedback/`, `api/feedback.js`, `api/feedback-admin.js`; messages in Ask's Upstash under `feedback:` |
 | 17 | **Ask toolset parity** (payee search, agency payees, local, reports, grants, charts) | Follows gaps 1–7 | n/a | **M** | Yes: Ask tools read the same files |

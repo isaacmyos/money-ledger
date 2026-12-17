@@ -8,6 +8,7 @@ import { REVENUE_SOURCES, SPENDING_FUNCTIONS } from "../../schema/types.ts";
 import { CHECKBOOK_CATEGORY_LABELS, INDIVIDUALS_LABEL } from "../../schema/checkbook.ts";
 import { GAP_REASON_LABELS } from "../../schema/gaps.ts";
 import { MEASURE_LABELS, type BudgetCycleFile } from "../../schema/budgets.ts";
+import { BREAKDOWN_KINDS } from "../../schema/payroll.ts";
 import { executionOf, type AskExecution } from "./execution-facts.ts";
 import type { SiteData } from "../pages/data.ts";
 import { agencyWords } from "../pages/agency-words.ts";
@@ -239,6 +240,21 @@ export interface AskPayroll {
     agencyCount: number;
   }[];
   averageYearsSinceHire: number | null;
+  /**
+   * The latest year by work-location county, bargaining unit or tier (branch of government,
+   * organization group), where the file has the field: values with 3 or more people, largest
+   * first, and the rest counted together (wages null under 3 people).
+   */
+  breakdowns?: {
+    kind: "county" | "union" | "tier";
+    /** What a value is: "work-location county", "bargaining unit", "branch of government". */
+    label: string;
+    field: string;
+    note: string | null;
+    rows: { name: string; employees: number; wages: number; medianSalary: number | null }[];
+    other: { values: number; employees: number; wages: number | null } | null;
+    noValue: { employees: number; wages: number | null } | null;
+  }[];
   /** Census's count for the same government and year, when both have one. */
   census: { year: number; payroll: number; census: number; ratio: number } | null;
   includes: string[];
@@ -782,6 +798,31 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
         agencyCount: j.agencyCount,
       })),
     averageYearsSinceHire: L.place.averageTenure,
+    breakdowns: BREAKDOWN_KINDS.flatMap((kind) => {
+      const b = L.breakdowns?.[kind];
+      return b === undefined
+        ? []
+        : [
+            {
+              kind,
+              label: b.label.one,
+              field: b.field,
+              note: b.note ?? null,
+              rows: b.rows.map((r) => ({
+                name: r.name,
+                employees: r.n,
+                wages: r.wages,
+                medianSalary: r.medianSalary,
+              })),
+              other:
+                b.other === null
+                  ? null
+                  : { values: b.other.groups, employees: b.other.n, wages: b.other.wages },
+              noValue:
+                b.unknown === null ? null : { employees: b.unknown.n, wages: b.unknown.wages },
+            },
+          ];
+    }),
     census:
       census === undefined
         ? null

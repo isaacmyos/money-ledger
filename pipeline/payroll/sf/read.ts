@@ -207,6 +207,8 @@ export function sfYearRows(file: SfYearFile, names: ReadonlyMap<string, string>)
         fte: null,
         // No hire date is published.
         hired: null,
+        // The City's organization group, the tier above a department (Public Protection and so on).
+        facets: { tier: r.group === "" ? null : r.group },
       });
       out.earnings.push({
         person,

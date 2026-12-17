@@ -26,7 +26,7 @@ import {
   MN_SITE_SOURCE,
 } from "./config.ts";
 import { fetchMn } from "./fetch.ts";
-import { readMnYear, type MnYearRows } from "./read.ts";
+import { MN_FACET_COLUMNS, readMnYear, type MnYearRows } from "./read.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 
@@ -137,6 +137,23 @@ async function main(): Promise<void> {
       gaps: MN_GAPS,
       aspepBand: MN_ASPEP_BAND,
       notes,
+      breakdowns: {
+        county: {
+          label: { one: "work-location county", many: "work-location counties" },
+          field: MN_FACET_COLUMNS.county,
+          note: "Counties are written as in the file, without a state: a few people work in counties outside Minnesota.",
+        },
+        union: {
+          label: { one: "bargaining unit", many: "bargaining units" },
+          field: MN_FACET_COLUMNS.union,
+          note: 'Not every unit is a union: some, such as "Agency Exclusion", "Excluded All Others" and "Insufficient Work Time", name groups of positions outside one.',
+        },
+        tier: {
+          label: { one: "branch of government", many: "branches of government" },
+          field: MN_FACET_COLUMNS.tier,
+          note: '"Other" is the file\'s own value.',
+        },
+      },
     },
     years,
     (y) => {

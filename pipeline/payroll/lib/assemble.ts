@@ -10,6 +10,9 @@ import {
   SALARY_BINS,
   TENURE_BINS,
   validatePayrollFile,
+  BREAKDOWN_KINDS,
+  type BreakdownKind,
+  type PayrollBreakdown,
   type PayrollFields,
   type PayrollFile,
   type PayrollScheduleField,
@@ -22,7 +25,7 @@ import type { Source } from "../../../schema/types.ts";
 import { validateSources } from "../../../schema/validate.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { parseJsonText } from "../../lib/read-json.ts";
-import { uniqueIds, type YearResult } from "./aggregate.ts";
+import { uniqueIds, type YearDetail, type YearResult } from "./aggregate.ts";
 import type { YearBasis } from "./types.ts";
 
 /** The suppression rule in words, naming the file's own levels ("Job categories, divisions..."). */
@@ -78,6 +81,32 @@ export interface PlaceMeta {
   labels?: Partial<PayrollFile["labels"]>;
   /** The publisher's own groupings among the agencies (agency ids), each with a note. */
   groupings?: PayrollFile["groupings"];
+  /**
+   * The breakdowns the rows carry facets for (PositionRow.facets): what each value is called, the
+   * column read, and any note. A kind here needs facets on the rows, and the other way round.
+   */
+  breakdowns?: Partial<Record<BreakdownKind, Omit<PayrollBreakdown, "rows" | "other" | "unknown">>>;
+}
+
+/** The latest year's breakdowns with their labels; undefined when the place has none. */
+function breakdownsOf(
+  meta: PlaceMeta,
+  d: YearDetail,
+): NonNullable<PayrollFile["latest"]["breakdowns"]> | undefined {
+  const out: NonNullable<PayrollFile["latest"]["breakdowns"]> = {};
+  for (const kind of BREAKDOWN_KINDS) {
+    const m = meta.breakdowns?.[kind];
+    const agg = d.breakdowns[kind];
+    if ((m === undefined) !== (agg === undefined))
+      throw new Error(
+        `breakdown ${kind}: ${m === undefined ? "the rows carry it but the place doesn't label it" : "labelled, but no row carries it"}`,
+      );
+    if (m === undefined || agg === undefined) continue;
+    if (agg.rows.length === 0)
+      throw new Error(`breakdown ${kind}: no value has ${MIN_GROUP} people`);
+    out[kind] = { ...m, ...agg };
+  }
+  return Object.keys(out).length === 0 ? undefined : out;
 }
 
 /** Every `temporary` count in a year or tree set to 0: for a file with no appointment type. */
@@ -203,6 +232,7 @@ export function assemblePayroll(
       otherAgencies: d.otherAgencies,
       jobs: noJobs ? [] : d.jobs,
       otherJobs: noJobs ? null : d.otherJobs,
+      ...((b) => (b === undefined ? {} : { breakdowns: b }))(breakdownsOf(meta, d)),
     },
     reconciliation,
     notes: meta.notes,

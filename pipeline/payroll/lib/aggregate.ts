@@ -9,6 +9,8 @@
 //   current staff's.
 // - Any group (agency, division, job title) with fewer than MIN_GROUP people is folded into
 //   "Other". Names and the person keys never leave this module.
+// - Breakdowns (county, bargaining unit, tier) follow the same rules: each person in their
+//   primary position's value, salaries by position, values under MIN_GROUP people folded.
 import {
   binIndex,
   MIN_DIVISION,
@@ -22,6 +24,10 @@ import {
   type PayrollJobTitle,
   type PayrollLeaf,
   type SalaryStats,
+  BREAKDOWN_KINDS,
+  type BreakdownKind,
+  type PayrollBreakdownRest,
+  type PayrollBreakdownRow,
 } from "../../../schema/payroll.ts";
 import type {
   EarningsDedupe,
@@ -355,7 +361,16 @@ export interface YearAgencyAgg {
   medianSalary: number | null;
 }
 
+/** One breakdown before it gets its labels (assemble.ts): rows largest first, and the rest. */
+export interface BreakdownAgg {
+  rows: PayrollBreakdownRow[];
+  other: PayrollBreakdownRest | null;
+  unknown: PayrollBreakdownRest | null;
+}
+
 export interface YearDetail {
+  /** By the facets the rows carry (PositionRow.facets); a kind no row has is left out. */
+  breakdowns: Partial<Record<BreakdownKind, BreakdownAgg>>;
   place: PayrollGroup;
   /** Agencies, with the key the year summaries use (code, or name when there is none). */
   agencies: (PayrollAgency & { key: string })[];
@@ -440,6 +455,18 @@ export function aggregateYear(input: YearInput): YearResult {
       : at(a.divisions, p.division, () => ({ acc: new Acc(p.division!), jobs: new Map() }));
   const jobOf = (p: PositionRow) =>
     at(jobs, p.job, () => ({ acc: new Acc(p.job), agencies: new Map<string, number>() }));
+  // Each breakdown's values; "" is the people with no value.
+  const facets = new Map<BreakdownKind, Map<string, Acc>>();
+  const facetOf = (kind: BreakdownKind, p: PositionRow): Acc | null => {
+    const value = p.facets?.[kind];
+    if (value === undefined) return null;
+    const name = (value ?? "").trim();
+    return at(
+      at(facets, kind, () => new Map<string, Acc>()),
+      name,
+      () => new Acc(name),
+    );
+  };
 
   let activeWithoutPay = 0;
   let fte = 0;
@@ -456,6 +483,9 @@ export function aggregateYear(input: YearInput): YearResult {
     place.addPerson(p);
     const a = agencyOf(primary);
     a.acc.addPerson(p);
+    if (input.detail)
+      for (const kind of BREAKDOWN_KINDS)
+        if (primary.facets?.[kind] !== undefined) facetOf(kind, primary)!.addPerson(p);
     if (input.detail) {
       const d = divisionOf(a, primary);
       if (d !== null) {
@@ -475,6 +505,9 @@ export function aggregateYear(input: YearInput): YearResult {
       if (pos.schedule !== "full_time" || pos.annualRate === null || pos.annualRate <= 0) continue;
       const r = pos.annualRate;
       place.rates.push(r);
+      if (input.detail)
+        for (const kind of BREAKDOWN_KINDS)
+          if (pos.facets?.[kind] !== undefined) facetOf(kind, pos)!.rates.push(r);
       const pa = agencyOf(pos);
       pa.acc.rates.push(r);
       if (input.detail) {
@@ -599,6 +632,7 @@ export function aggregateYear(input: YearInput): YearResult {
     };
   });
   result.detail = {
+    breakdowns: Object.fromEntries([...facets].map(([kind, m]) => [kind, breakdownOf(m)])),
     place: place.group("all"),
     agencies: detailAgencies,
     otherAgencies: agencySplit.folded,
@@ -606,4 +640,32 @@ export function aggregateYear(input: YearInput): YearResult {
     otherJobs: jobSplit.folded,
   };
   return result;
+}
+
+/** A remainder in a breakdown: its wages only when it has MIN_GROUP people or more. */
+function rest(groups: number, accs: readonly Acc[]): PayrollBreakdownRest | null {
+  const n = accs.reduce((t, a) => t + a.n, 0);
+  if (n === 0) return null;
+  const wages = Math.round(accs.reduce((t, a) => t + a.wages, 0) / 100);
+  return { groups, n, wages: n < MIN_GROUP ? null : wages };
+}
+
+/** One breakdown's values: listed from MIN_GROUP people up, largest first; the rest counted together. */
+function breakdownOf(values: ReadonlyMap<string, Acc>): BreakdownAgg {
+  const named = [...values].filter(([name, a]) => name !== "" && a.n > 0).map(([, a]) => a);
+  const kept = named
+    .filter((a) => a.n >= MIN_GROUP)
+    .sort((a, b) => b.n - a.n || (a.name < b.name ? -1 : 1));
+  const small = named.filter((a) => a.n < MIN_GROUP);
+  const blank = values.get("");
+  return {
+    rows: kept.map((a) => ({
+      name: a.name,
+      n: a.n,
+      wages: Math.round(a.wages / 100),
+      medianSalary: salaryStats(a.rates)?.median ?? null,
+    })),
+    other: rest(small.length, small),
+    unknown: blank === undefined ? null : rest(0, [blank]),
+  };
 }

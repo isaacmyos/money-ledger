@@ -10,9 +10,13 @@
 // "Other" by the pipeline; nothing here can name a person.
 import {
   MIN_DIVISION,
+  MIN_GROUP,
   SALARY_BIN_LABELS,
   TENURE_BIN_LABELS,
+  type BreakdownKind,
   type PayrollAgency,
+  type PayrollBreakdown,
+  type PayrollBreakdownRest,
   type PayrollDivision,
   type PayrollFile,
   type PayrollFolded,
@@ -1202,6 +1206,78 @@ function overtimeCards(c: Context, p: PayrollFile): string {
   return grid(2, agencies, titles);
 }
 
+// ---------- Breakdowns: county, bargaining unit, tier ----------
+
+/** One breakdown's card: its values largest first, then the people counted together. */
+function breakdownCard(
+  c: Context,
+  p: PayrollFile,
+  kind: BreakdownKind,
+  b: PayrollBreakdown,
+): string {
+  const y = p.years.at(-1)!;
+  const unit = unitOf(p);
+  const rows = plainTable({
+    caption: `${capital(unit[1])} by ${b.label.one}, ${yr(p, y.year)}`,
+    heads: [
+      capital(b.label.one),
+      headWord(p),
+      ...payHeads(p),
+      ...(hasWages(p) ? [wagesHead(p)] : []),
+    ],
+    rows: b.rows.map((r) => {
+      const g = {
+        n: r.n,
+        wages: r.wages,
+        salary: r.medianSalary === null ? null : { median: r.medianSalary },
+      };
+      return [
+        esc(r.name),
+        esc(count(r.n)),
+        ...payCells(p, g),
+        ...(hasWages(p) ? [esc(money(r.wages))] : []),
+      ];
+    }),
+    fold: 12,
+    noun: b.label.many,
+  });
+  const restLine = (r: PayrollBreakdownRest | null, what: string): string =>
+    r === null
+      ? ""
+      : `<p class="cap">${what} (${esc(nOf(r.n, ...unit))})${!hasWages(p) ? "" : r.wages === null ? `; their ${toDate(p) ? "pay" : "wages"} aren't shown, as they are fewer than ${MIN_GROUP}` : `, ${esc(money(r.wages))} in ${toDate(p) ? "pay so far" : "wages"}`}.</p>`;
+  const other =
+    b.other === null
+      ? ""
+      : restLine(
+          b.other,
+          `Plus ${esc(nOf(b.other.groups, b.label.one, b.label.many))} with fewer than ${MIN_GROUP} ${unit[1]} each, counted together and not listed by name`,
+        );
+  const unknown = restLine(b.unknown, `No ${esc(b.label.one)} in the file`);
+  // Without pay rates the pay column is the average paid: say what it averages.
+  const pay =
+    missingFields(p).rates && hasWages(p) ? " Average paid is wages for each person." : "";
+  return card({
+    id: `pr-by-${kind}`,
+    title: `By ${b.label.one}`,
+    cap: `${esc(capital(unit[1]))} ${esc(when(p, y))} by their main position's ${esc(b.label.one)} (the file's ${esc(b.field)} column).${pay}${b.note === undefined ? "" : ` ${esc(b.note)}`}`,
+    body: `${rows}${other}${unknown}`,
+    foot: sourceChips(c, p, y),
+  });
+}
+
+/** The latest year by county, bargaining unit and tier, side by side, where the file has them. */
+function breakdownCards(c: Context, p: PayrollFile): string {
+  const b = p.latest.breakdowns;
+  if (b === undefined) return "";
+  const one = (k: BreakdownKind): string => {
+    const x = b[k];
+    return x === undefined ? "" : breakdownCard(c, p, k, x);
+  };
+  // Two columns, so each table keeps its four columns: the short tier above the county list,
+  // beside the bargaining units.
+  return grid(2, stack(one("tier"), one("county")), one("union"));
+}
+
 function jobsSearch(c: Context, p: PayrollFile): string {
   return searchField({
     id: "pr-find",
@@ -1546,6 +1622,7 @@ export function payrollTab(c: Context, p: PayrollFile, census: string): string {
         ? grid(2, org, trend)
         : `${org}${trend}`)(trendCards(c, p)),
     agencyCard(c, p),
+    breakdownCards(c, p),
     overtimeCards(c, p),
     topJobsCard(c, p),
     byYearTable(c, p),

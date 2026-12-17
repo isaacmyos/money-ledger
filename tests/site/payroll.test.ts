@@ -518,6 +518,80 @@ describe("a Workforce tab without a payroll file", () => {
   });
 });
 
+describe("breakdowns by county, bargaining unit and tier", () => {
+  it("puts Minnesota's three side by side on the Workforce tab, with what isn't listed said", () => {
+    const html = pages.get("mn/workforce")!;
+    const t = text(html);
+    // Two columns: branch above county, beside the bargaining units.
+    expect(html).toMatch(
+      /<div class="g2"><div class="stack"><section class="card kcard" id="pr-by-tier"[\s\S]*?id="pr-by-county"[\s\S]*?<\/div><section class="card kcard" id="pr-by-union"/,
+    );
+    for (const title of [
+      "By branch of government",
+      "By work-location county",
+      "By bargaining unit",
+    ])
+      expect(t).toContain(title);
+    const b = file.latest.breakdowns!;
+    const ramsey = b.county!.rows[0]!;
+    expect(t).toMatch(new RegExp(`Ramsey\\s+${ramsey.n.toLocaleString("en-US")}`));
+    expect(t).toContain("(the file's LOCATION_COUNTY_NAME column)");
+    expect(t).toContain(`Show all ${b.county!.rows.length} work-location counties`);
+    expect(t).toMatch(/Plus 8 work-location counties with fewer than 3 employees each/);
+    expect(t).toContain(
+      `No work-location county in the file (${b.county!.unknown!.n.toLocaleString("en-US")} employees)`,
+    );
+    expect(t).toContain("Not every unit is a union");
+    // Folded out-of-state counties of one person are never named.
+    expect(t).not.toMatch(/\bWake\b|San Diego|Bernalillo/);
+    // Labelled, scrollable tables, and no inline style.
+    expect(html).toContain('aria-label="Employees by work-location county, fiscal 2026"');
+    expect(html).not.toMatch(/\sstyle=/);
+  });
+
+  it("shows San Francisco's organization groups alone, with average pay, and no card where a file has none", () => {
+    const tab = (id: string) => workforceOf(id).find(([path]) => path.endsWith("/workforce"))![1];
+    const sf = tab("0667000");
+    expect(text(sf)).toContain("By organization group");
+    expect(sf).toContain('id="pr-by-tier"');
+    expect(sf).not.toContain('id="pr-by-county"');
+    expect(text(sf)).toContain("Average paid is wages for each person.");
+    for (const id of data.extras?.payroll?.keys() ?? []) {
+      if (id === "27" || id === "0667000") continue;
+      expect(tab(id), id).not.toContain('id="pr-by-');
+    }
+  });
+
+  it("answers get_workforce by county or unit, with numbers that pass the check", () => {
+    const out = runTool(facts, "get_workforce", {
+      place: "Minnesota",
+      breakdown: "county",
+      breakdown_value: "Hennepin County",
+    });
+    if (isError(out)) throw new Error(out.error);
+    const b = out["breakdown"] as { is: string; rows: { name: string; employees: number }[] };
+    expect(b.is).toBe("work-location county");
+    expect(b.rows.map((r) => r.name)).toEqual(["Hennepin"]);
+    const said = out.summary.join(" ");
+    expect(said).toContain("By work-location county, fiscal 2026");
+    expect(said).toContain("Hennepin: 4,455 employees");
+    expect(checkNumbers(said, allowedFrom([out])).unsupported).toEqual([]);
+    const units = runTool(facts, "get_workforce", {
+      place: "Minnesota",
+      breakdown: "union",
+      limit: 3,
+    });
+    if (isError(units)) throw new Error(units.error);
+    expect((units["breakdown"] as { rows: unknown[] }).rows).toHaveLength(3);
+    expect(checkNumbers(units.summary.join(" "), allowedFrom([units])).unsupported).toEqual([]);
+    // A file without the field says so.
+    const sf = runTool(facts, "get_workforce", { place: "San Francisco", breakdown: "union" });
+    if (isError(sf)) throw new Error(sf.error);
+    expect(sf.summary.join(" ")).toContain("has no bargaining unit field");
+    expect(sf["breakdowns_available"]).toEqual([{ breakdown: "tier", is: "organization group" }]);
+  });
+});
+
 describe("Ask AI: get_workforce", () => {
   it("answers from the payroll file, with summary numbers that pass the number check", () => {
     const out = runTool(facts, "get_workforce", {

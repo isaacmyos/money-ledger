@@ -4,6 +4,7 @@
 // `person` is an opaque key that ties a person's positions to their earnings within one year (MMB's
 // TEMPORARY_ID, a hash of a name, a row number). It is used for deduplication in memory only and
 // never reaches the output. Names are never read into these records at all.
+import type { BreakdownKind } from "../../../schema/payroll.ts";
 
 export type Schedule = "full_time" | "part_time" | "other";
 
@@ -26,6 +27,11 @@ export interface PositionRow {
   fte: number | null;
   /** ISO date tenure counts from; null when unknown. */
   hired: string | null;
+  /**
+   * Values for the breakdowns (schema/payroll.ts BREAKDOWN_KINDS) where the file has the field:
+   * the work-location county, bargaining unit or tier. null or "" is a position with no value.
+   */
+  facets?: Partial<Record<BreakdownKind, string | null>>;
 }
 
 /** What a person was paid in the year, in dollars, all positions together. */

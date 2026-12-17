@@ -51,6 +51,7 @@ const PAGES = {
   "washington, 2011 to 2013": "/wa/workforce/",
   "maryland, budgeted positions": "/md/workforce/",
   "texas, yearly average full-time equivalents": "/tx/workforce/",
+  "san francisco, organization groups": "/ca/san-francisco/workforce/",
 } as const;
 
 function watchErrors(page: Page): string[] {
@@ -118,6 +119,28 @@ test.describe("the payroll layer", () => {
     await expect(page.locator("#pr-jobs-table tbody tr:not([hidden])").first()).toContainText(
       /nurse/i,
     );
+  });
+
+  test("sets county, bargaining unit and branch side by side, and shows every county on request", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/mn/workforce/");
+    const tier = await page.locator("#pr-by-tier").boundingBox();
+    const union = await page.locator("#pr-by-union").boundingBox();
+    const county = await page.locator("#pr-by-county").boundingBox();
+    // Branch and units share a row; counties sit under the branch.
+    expect(Math.abs((tier?.y ?? 0) - (union?.y ?? 1))).toBeLessThan(2);
+    expect(union?.x ?? 0).toBeGreaterThan((tier?.x ?? 0) + (tier?.width ?? 0) - 1);
+    expect(Math.abs((county?.x ?? 0) - (tier?.x ?? 1))).toBeLessThan(2);
+    const rows = page.locator("#pr-by-county tbody tr");
+    const counties = file.latest.breakdowns!.county!.rows.length;
+    await expect(rows.filter({ visible: true })).toHaveCount(12);
+    const more = page.locator("#pr-by-county .st-more-in");
+    await more.focus();
+    await page.keyboard.press("Space");
+    await expect(rows.filter({ visible: true })).toHaveCount(counties);
+    expect(await axeProblems(page)).toEqual([]);
   });
 
   test("drills down from the tab to an agency and to a job title", async ({ page }) => {

@@ -119933,7 +119933,283 @@
         "otherAgencies": 0
       }
     ],
-    "otherJobs": { "groups": 651, "n": 825, "wages": 98538377, "under": 3 }
+    "otherJobs": { "groups": 651, "n": 825, "wages": 98538377, "under": 3 },
+    "breakdowns": {
+      "county": {
+        "label": { "one": "work-location county", "many": "work-location counties" },
+        "field": "LOCATION_COUNTY_NAME",
+        "note": "Counties are written as in the file, without a state: a few people work in counties outside Minnesota.",
+        "rows": [
+          { "name": "Ramsey", "n": 23968, "wages": 2198012538, "medianSalary": 96361 },
+          { "name": "Hennepin", "n": 4455, "wages": 371031982, "medianSalary": 80179 },
+          { "name": "Anoka", "n": 2173, "wages": 179325147, "medianSalary": 77799 },
+          { "name": "Blue Earth", "n": 2162, "wages": 184600873, "medianSalary": 83938 },
+          { "name": "St Louis", "n": 1946, "wages": 140891503, "medianSalary": 80492 },
+          { "name": "Stearns", "n": 1767, "wages": 151475537, "medianSalary": 82448 },
+          { "name": "Nicollet", "n": 1621, "wages": 138650940, "medianSalary": 72433 },
+          { "name": "Dakota", "n": 1430, "wages": 101918693, "medianSalary": 73435 },
+          { "name": "Beltrami", "n": 1206, "wages": 97434807, "medianSalary": 81390 },
+          { "name": "Olmsted", "n": 1181, "wages": 94673312, "medianSalary": 83374 },
+          { "name": "Carlton", "n": 1175, "wages": 87458332, "medianSalary": 72913 },
+          { "name": "Washington", "n": 1154, "wages": 95615885, "medianSalary": 80179 },
+          { "name": "Rice", "n": 1092, "wages": 78297799, "medianSalary": 76567 },
+          { "name": "Crow Wing", "n": 1035, "wages": 81094873, "medianSalary": 77799 },
+          { "name": "Winona", "n": 931, "wages": 79266099, "medianSalary": 83109 },
+          { "name": "Clay", "n": 908, "wages": 70491252, "medianSalary": 76970 },
+          { "name": "Kandiyohi", "n": 693, "wages": 50704935, "medianSalary": 80221 },
+          { "name": "Otter Tail", "n": 612, "wages": 41486129, "medianSalary": 72433 },
+          { "name": "Lyon", "n": 572, "wages": 47380555, "medianSalary": 82321 },
+          { "name": "Sherburne", "n": 482, "wages": 37894238, "medianSalary": 74792 },
+          { "name": "Chisago", "n": 459, "wages": 33440471, "medianSalary": 72328 },
+          { "name": "Itasca", "n": 456, "wages": 34774904, "medianSalary": 77799 },
+          { "name": "Douglas", "n": 455, "wages": 26418907, "medianSalary": 76092 },
+          { "name": "Mower", "n": 380, "wages": 23488927, "medianSalary": 75606 },
+          { "name": "Becker", "n": 372, "wages": 31466837, "medianSalary": 85900 },
+          { "name": "Scott", "n": 366, "wages": 28455186, "medianSalary": 74479 },
+          { "name": "Goodhue", "n": 341, "wages": 25906191, "medianSalary": 78738 },
+          { "name": "Pine", "n": 315, "wages": 20284151, "medianSalary": 72913 },
+          { "name": "Morrison", "n": 312, "wages": 22895923, "medianSalary": 70094 },
+          { "name": "Mcleod", "n": 277, "wages": 13257600, "medianSalary": 69906 },
+          { "name": "Lake", "n": 246, "wages": 15437446, "medianSalary": 69489 },
+          { "name": "Hubbard", "n": 239, "wages": 10423057, "medianSalary": 65480 },
+          { "name": "Isanti", "n": 239, "wages": 17517276, "medianSalary": 74472 },
+          { "name": "Pennington", "n": 208, "wages": 16651369, "medianSalary": 80179 },
+          { "name": "Rock", "n": 193, "wages": 10148640, "medianSalary": 69938 },
+          { "name": "Polk", "n": 191, "wages": 13358376, "medianSalary": 72495 },
+          { "name": "Fillmore", "n": 188, "wages": 9903647, "medianSalary": 67620 },
+          { "name": "Wright", "n": 183, "wages": 15374720, "medianSalary": 70345 },
+          { "name": "Chippewa", "n": 166, "wages": 9779248, "medianSalary": 64498 },
+          { "name": "Steele", "n": 156, "wages": 11101547, "medianSalary": 72015 },
+          { "name": "Nobles", "n": 136, "wages": 9012353, "medianSalary": 71799 },
+          { "name": "Cass", "n": 113, "wages": 7927758, "medianSalary": 64853 },
+          { "name": "Wadena", "n": 107, "wages": 7709318, "medianSalary": 72015 },
+          { "name": "Brown", "n": 101, "wages": 7693419, "medianSalary": 84637 },
+          { "name": "Cottonwood", "n": 100, "wages": 7273014, "medianSalary": 72015 },
+          { "name": "Yellow Medicine", "n": 95, "wages": 5650755, "medianSalary": 77799 },
+          { "name": "Freeborn", "n": 93, "wages": 5958323, "medianSalary": 67651 },
+          { "name": "Mille Lacs", "n": 80, "wages": 5401714, "medianSalary": 73999 },
+          { "name": "Koochiching", "n": 74, "wages": 5215323, "medianSalary": 69071 },
+          { "name": "Carver", "n": 72, "wages": 5064127, "medianSalary": 67589 },
+          { "name": "Todd", "n": 71, "wages": 4513257, "medianSalary": 64853 },
+          { "name": "Benton", "n": 66, "wages": 4675810, "medianSalary": 73205 },
+          { "name": "Le Sueur", "n": 62, "wages": 3861716, "medianSalary": 69906 },
+          { "name": "Roseau", "n": 59, "wages": 4122159, "medianSalary": 69489 },
+          { "name": "Pipestone", "n": 57, "wages": 3696581, "medianSalary": 76092 },
+          { "name": "Aitkin", "n": 54, "wages": 3825243, "medianSalary": 68236 },
+          { "name": "Jackson", "n": 48, "wages": 4012261, "medianSalary": 81578 },
+          { "name": "Stevens", "n": 47, "wages": 3467964, "medianSalary": 76170 },
+          { "name": "Martin", "n": 46, "wages": 3307056, "medianSalary": 76859 },
+          { "name": "Dodge", "n": 44, "wages": 2614455, "medianSalary": 64853 },
+          { "name": "Redwood", "n": 41, "wages": 2893886, "medianSalary": 68111 },
+          { "name": "Pope", "n": 40, "wages": 2748507, "medianSalary": 77799 },
+          { "name": "Lake Of Woods", "n": 38, "wages": 2279786, "medianSalary": 64853 },
+          { "name": "Cook", "n": 34, "wages": 1931872, "medianSalary": 64853 },
+          { "name": "Wabasha", "n": 33, "wages": 2751702, "medianSalary": 83144 },
+          { "name": "Watonwan", "n": 28, "wages": 1924283, "medianSalary": 67442 },
+          { "name": "Houston", "n": 27, "wages": 1862704, "medianSalary": 67651 },
+          { "name": "Mahnomen", "n": 25, "wages": 1708716, "medianSalary": 62055 },
+          { "name": "Marshall", "n": 25, "wages": 1556723, "medianSalary": 64853 },
+          { "name": "Faribault", "n": 23, "wages": 1666050, "medianSalary": 64853 },
+          { "name": "Meeker", "n": 22, "wages": 1802930, "medianSalary": 70961 },
+          { "name": "Renville", "n": 22, "wages": 1531692, "medianSalary": 70470 },
+          { "name": "Kanabec", "n": 21, "wages": 1533698, "medianSalary": 66357 },
+          { "name": "Kittson", "n": 21, "wages": 1144439, "medianSalary": 70032 },
+          { "name": "Clearwater", "n": 16, "wages": 1236617, "medianSalary": 64853 },
+          { "name": "Murray", "n": 16, "wages": 589512, "medianSalary": 64853 },
+          { "name": "Big Stone", "n": 15, "wages": 862157, "medianSalary": 64853 },
+          { "name": "Sibley", "n": 15, "wages": 1205157, "medianSalary": 64853 },
+          { "name": "Swift", "n": 15, "wages": 858845, "medianSalary": 64853 },
+          { "name": "Waseca", "n": 13, "wages": 1007742, "medianSalary": 64853 },
+          { "name": "Grant", "n": 10, "wages": 772261, "medianSalary": 67735 },
+          { "name": "Traverse", "n": 8, "wages": 471347, "medianSalary": 61805 },
+          { "name": "Wilkin", "n": 8, "wages": 552566, "medianSalary": 66701 },
+          { "name": "Lac Qui Parle", "n": 6, "wages": 386799, "medianSalary": 64853 },
+          { "name": "Norman", "n": 6, "wages": 391069, "medianSalary": 64853 },
+          { "name": "Lincoln", "n": 4, "wages": 263255, "medianSalary": 58109 },
+          { "name": "Red Lake", "n": 4, "wages": 149941, "medianSalary": 49538 }
+        ],
+        "other": { "groups": 8, "n": 8, "wages": 1052034 },
+        "unknown": { "groups": 0, "n": 1999, "wages": 150904806 }
+      },
+      "union": {
+        "label": { "one": "bargaining unit", "many": "bargaining units" },
+        "field": "BARGAINING_UNIT_NAME",
+        "note": "Not every unit is a union: some, such as \"Agency Exclusion\", \"Excluded All Others\" and \"Insufficient Work Time\", name groups of positions outside one.",
+        "rows": [
+          {
+            "name": "MN Assoc of Professional Empl",
+            "n": 18902,
+            "wages": 1658421823,
+            "medianSalary": 89659
+          },
+          {
+            "name": "Middle Management Association",
+            "n": 3873,
+            "wages": 416619655,
+            "medianSalary": 109202
+          },
+          {
+            "name": "MN State College Faculty",
+            "n": 3703,
+            "wages": 314087287,
+            "medianSalary": 86996
+          },
+          {
+            "name": "Health Care Non Professional",
+            "n": 3395,
+            "wages": 211758488,
+            "medianSalary": 64498
+          },
+          { "name": "Clerical", "n": 3316, "wages": 175267112, "medianSalary": 57483 },
+          { "name": "Technical", "n": 3209, "wages": 193449850, "medianSalary": 67589 },
+          { "name": "Manager", "n": 2833, "wages": 407932569, "medianSalary": 142026 },
+          {
+            "name": "Craft, Maintenance, Labor",
+            "n": 2355,
+            "wages": 155720343,
+            "medianSalary": 64853
+          },
+          {
+            "name": "Inter Faculty Organization",
+            "n": 2333,
+            "wages": 226607002,
+            "medianSalary": 97539
+          },
+          { "name": "Service", "n": 2101, "wages": 89119559, "medianSalary": 53098 },
+          { "name": "Agency Exclusion", "n": 2011, "wages": 201905110, "medianSalary": 89032 },
+          { "name": "Insufficient Work Time", "n": 1871, "wages": 14617350, "medianSalary": 44652 },
+          { "name": "Corrections Officers", "n": 1776, "wages": 136914848, "medianSalary": 72913 },
+          {
+            "name": "MN Govt Engineers Council",
+            "n": 1260,
+            "wages": 134937496,
+            "medianSalary": 109140
+          },
+          {
+            "name": "MN Nurses Association",
+            "n": 1005,
+            "wages": 113709714,
+            "medianSalary": 118536
+          },
+          { "name": "Confidential", "n": 865, "wages": 71772149, "medianSalary": 86506 },
+          {
+            "name": "State Univ Assc Admin Serv Fac",
+            "n": 748,
+            "wages": 53219082,
+            "medianSalary": 69468
+          },
+          {
+            "name": "MN Law Enforcement Assn",
+            "n": 732,
+            "wages": 88148256,
+            "medianSalary": 108701
+          },
+          { "name": "Excluded All Others", "n": 652, "wages": 65845299, "medianSalary": 105726 },
+          {
+            "name": "Courts: AFSCME MN Council 5",
+            "n": 569,
+            "wages": 29342023,
+            "medianSalary": 52806
+          },
+          {
+            "name": "Public Defense - Asst Attorney",
+            "n": 549,
+            "wages": 62218854,
+            "medianSalary": 114130
+          },
+          { "name": "Non-Employee", "n": 349, "wages": 32700341, "medianSalary": 90679 },
+          {
+            "name": "Courts: AFSCME65 Adm/Cler/Tech",
+            "n": 271,
+            "wages": 13797405,
+            "medianSalary": 50112
+          },
+          {
+            "name": "Courts:Teamsters320/CrtRpters",
+            "n": 268,
+            "wages": 19950957,
+            "medianSalary": 75606
+          },
+          {
+            "name": "Public Defense-Support Staff",
+            "n": 267,
+            "wages": 21757139,
+            "medianSalary": 82142
+          },
+          {
+            "name": "Courts:Teamsters Adm/Clr/Tech",
+            "n": 262,
+            "wages": 13472033,
+            "medianSalary": 52471
+          },
+          { "name": "Courts: AFSCME GAL", "n": 192, "wages": 9768543, "medianSalary": 50216 },
+          {
+            "name": "Health Treatment Professional",
+            "n": 159,
+            "wages": 19913358,
+            "medianSalary": 137766
+          },
+          {
+            "name": "Residential Schools Education",
+            "n": 154,
+            "wages": 14003211,
+            "medianSalary": 105945
+          },
+          {
+            "name": "Public Defense-Unrep Personnel",
+            "n": 153,
+            "wages": 14956488,
+            "medianSalary": 151818
+          },
+          {
+            "name": "LELS U18 Lic Pce Officer Specl",
+            "n": 82,
+            "wages": 13076088,
+            "medianSalary": 137223
+          },
+          {
+            "name": "LELS U17 Public Safety RCO",
+            "n": 66,
+            "wages": 4664424,
+            "medianSalary": 72182
+          },
+          {
+            "name": "Courts: Tmstrs Guard ad Litem",
+            "n": 35,
+            "wages": 2380692,
+            "medianSalary": 65668
+          },
+          {
+            "name": "LELS U19 Lic Pce Officer Leadr",
+            "n": 26,
+            "wages": 4392767,
+            "medianSalary": 155410
+          },
+          { "name": "Severed", "n": 19, "wages": 1843652, "medianSalary": 80430 },
+          {
+            "name": "Public Defense-Unrep Managers",
+            "n": 12,
+            "wages": 2542584,
+            "medianSalary": 200448
+          }
+        ],
+        "other": null,
+        "unknown": null
+      },
+      "tier": {
+        "label": { "one": "branch of government", "many": "branches of government" },
+        "field": "BRANCH_NAME",
+        "note": "\"Other\" is the file's own value.",
+        "rows": [
+          { "name": "Executive", "n": 54978, "wages": 4544560746, "medianSalary": 86506 },
+          { "name": "Judicial", "n": 4589, "wages": 392091829, "medianSalary": 77256 },
+          { "name": "Legislative", "n": 425, "wages": 40790516, "medianSalary": 94690 },
+          { "name": "Other", "n": 381, "wages": 33390461, "medianSalary": 89659 }
+        ],
+        "other": null,
+        "unknown": null
+      }
+    }
   },
   "reconciliation": [
     {
