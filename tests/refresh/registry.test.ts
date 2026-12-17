@@ -5,21 +5,20 @@ import { existsSync, globSync, readFileSync, readdirSync } from "node:fs";
 import { join, matchesGlob } from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import {
-  CHECKBOOK_FOLDERS,
-  GROUPS,
-  LAYERS,
-  PAYROLL_FOLDERS,
-  SHARED_OUTPUTS,
-  unattended,
-  type Layer,
-} from "../../pipeline/layers.ts";
-import { loadPlaces, placeFolder } from "../../pipeline/lib/places.ts";
+import { GROUPS, LAYERS, SHARED_OUTPUTS, unattended, type Layer } from "../../pipeline/layers.ts";
+import { folderOf, loadPlaces, placeFolder } from "../../pipeline/lib/places.ts";
 import { orderLayers } from "../../pipeline/refresh/plan.ts";
 import { expand } from "../../pipeline/refresh/snapshot.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const files = (pattern: string) => globSync(pattern, { cwd: ROOT }).sort();
+/** A layer's entry points: its script, or one per place for a layer with a script per place. */
+const entryPoints = (l: Layer): string[] =>
+  l.run === undefined
+    ? []
+    : l.run.place === "folder"
+      ? (l.places?.() ?? []).map((id) => l.run!.script.replace("{folder}", folderOf(ROOT, id)))
+      : [l.run.script];
 const owners = (path: string, globsOf: (l: Layer) => readonly string[]) =>
   LAYERS.filter((l) => globsOf(l).some((g) => matchesGlob(path, g))).map((l) => l.id);
 
@@ -87,14 +86,7 @@ describe("the registry", () => {
   });
 
   it("makes every pipeline entry point some dataset's", () => {
-    const scripts = new Set(
-      LAYERS.flatMap((l) => {
-        const run = l.run;
-        if (run === undefined) return [];
-        if (run.folders === undefined) return [run.script];
-        return Object.values(run.folders).map((f) => run.script.replace("{folder}", f));
-      }),
-    );
+    const scripts = new Set(LAYERS.flatMap(entryPoints));
     const entries = files("pipeline/{*,*/*}/run*.ts").filter(
       (p) => !p.startsWith("pipeline/refresh/"),
     );
@@ -103,31 +95,29 @@ describe("the registry", () => {
 
   it("names scripts that exist", () => {
     const named = LAYERS.flatMap((l) => [
-      ...(l.run === undefined
-        ? []
-        : l.run.folders === undefined
-          ? [l.run.script]
-          : Object.values(l.run.folders).map((f) => l.run!.script.replace("{folder}", f))),
+      ...entryPoints(l),
       ...(l.checks ?? []).map((c) => c.script),
       ...(l.tools ?? []).map((t) => t.script),
     ]);
     expect(named.filter((p) => !existsSync(join(ROOT, p)))).toEqual([]);
   });
 
-  it.each([
-    ["checkbooks", CHECKBOOK_FOLDERS],
-    ["payroll", PAYROLL_FOLDERS],
-  ] as const)("maps every %s folder to the place its config names", (layer, folders) => {
-    const onDisk = readdirSync(join(ROOT, "pipeline", layer), { withFileTypes: true })
-      .filter((d) => d.isDirectory() && d.name !== "lib")
-      .map((d) => d.name)
-      .sort();
-    expect(Object.values(folders).sort()).toEqual(onDisk);
-    for (const [id, folder] of Object.entries(folders)) {
-      const config = readFileSync(join(ROOT, "pipeline", layer, folder, "config.ts"), "utf8");
-      expect(config, `${folder}/config.ts`).toMatch(new RegExp(`(placeId|fips): "${id}"`));
-    }
-  });
+  it.each(["checkbooks", "payroll"])(
+    "has a %s folder for every place it lists, whose config names that place",
+    (layer) => {
+      const onDisk = readdirSync(join(ROOT, "pipeline", layer), { withFileTypes: true })
+        .filter((d) => d.isDirectory() && d.name !== "lib")
+        .map((d) => d.name)
+        .sort();
+      const ids = LAYERS.find((l) => l.id === layer)?.places?.() ?? [];
+      expect(ids.map((id) => folderOf(ROOT, id)).sort()).toEqual(onDisk);
+      for (const id of ids) {
+        const folder = folderOf(ROOT, id);
+        const config = readFileSync(join(ROOT, "pipeline", layer, folder, "config.ts"), "utf8");
+        expect(config, `${folder}/config.ts`).toMatch(new RegExp(`(placeId|fips): "${id}"`));
+      }
+    },
+  );
 
   // Code review 3, N1: a per-place folder is its place's slug with "/" as "-" ("mn",
   // "ca-san-francisco"), so no folder name can mean two places ("la" is Louisiana).

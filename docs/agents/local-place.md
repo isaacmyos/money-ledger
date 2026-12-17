@@ -43,8 +43,9 @@ A state's own data (a state auditor's local-government files) is enrichment only
 ## Build
 
 ```
-npx tsx pipeline/local/run.ts WI            # one state
-npx tsx pipeline/local/run.ts WI IA --offline
+npx tsx pipeline/local/run.ts --place WI                 # one state
+npx tsx pipeline/local/run.ts --place WI --place IA --offline
+npx tsx pipeline/local/run.ts --offline                  # every state already built
 ```
 
 The run, per state:

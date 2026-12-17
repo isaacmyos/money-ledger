@@ -18,6 +18,7 @@ import { FETCH_MODE_ENV, fetchModeEnv, type FetchMode } from "../lib/fetch/mode.
 import { commandLine, type Invocation } from "./plan.ts";
 import { expand, hashFile, readOutput, takeSnapshot } from "./snapshot.ts";
 import { compare, type LayerReport, type TestResult } from "./summary.ts";
+import { folderOf } from "../lib/places.ts";
 
 /**
  * Set for the tests run after a layer's pipeline: its raw-file reconciliation tests should run
@@ -173,7 +174,7 @@ const vitestJson = z.looseObject({
 export function testFiles(root: string, layer: Layer, places: readonly string[]): string[] {
   const globs =
     places.length > 0 && layer.placeTests !== undefined
-      ? places.flatMap((id) => layer.placeTests!(id, layer.run?.folders?.[id]))
+      ? places.flatMap((id) => layer.placeTests!(id, folderOf(root, id)))
       : layer.tests;
   return expand(root, [...globs, ...SHARED_TESTS]);
 }

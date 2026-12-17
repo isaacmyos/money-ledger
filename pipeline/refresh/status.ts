@@ -7,6 +7,7 @@ import { GROUPS, LAYERS, type Layer } from "../layers.ts";
 import { builtPlaces } from "./plan.ts";
 import { expand, takeSnapshot } from "./snapshot.ts";
 import type { Series } from "./series.ts";
+import { folderOf } from "../lib/places.ts";
 
 export type State = "ok" | "due" | "paused" | "unknown";
 
@@ -66,8 +67,7 @@ function newest(series: readonly Series[]): { period: string; year: number; ends
 export function knobsFor(root: string, layer: Layer, placeId: string): string[] {
   return (layer.knobs ?? []).map((k) => {
     let file = k.file.replace("{id}", placeId);
-    const folder = layer.run?.folders?.[placeId];
-    if (folder !== undefined) file = file.replace("{folder}", folder);
+    if (placeId !== "") file = file.replace("{folder}", folderOf(root, placeId));
     if (file.includes("{folder}")) {
       const candidates = expand(root, [file.replace("{folder}", "*")]);
       const mine = candidates.filter(
@@ -171,7 +171,7 @@ function readStatus(root: string, layer: Layer, today: string): LayerStatus {
     byPlace.set(s.placeId, [...(byPlace.get(s.placeId) ?? []), s]);
   const ids = byPlace.size > 0 ? [...byPlace.keys()].sort() : builtPlaces(root, layer);
   // A national layer moves all its places with one setting: it is due when its newest period is.
-  const national = layer.run?.folders === undefined && layer.run?.place === undefined;
+  const national = layer.run?.place === undefined;
   const places = national
     ? [
         {

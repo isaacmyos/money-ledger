@@ -49,9 +49,9 @@ import {
   workforceFunctionTable,
 } from "../schema/workforce.ts";
 import { validateGapsFile } from "../schema/gaps.ts";
-import { STATES } from "./census/states.ts";
 import { cityList } from "./cities/list.ts";
 import { PLACES as BUDGET_PLACES } from "./budgets/places.ts";
+import { EXECUTION_PLACES } from "./budgets/execution-places.ts";
 import { CAPITAL_PLACES } from "./capital/places.ts";
 import { CONTRACT_PLACES } from "./contracts/places.ts";
 import { TAX_BREAK_PLACES } from "./tax-breaks/places.ts";
@@ -210,21 +210,17 @@ export interface DueRule {
   basis: string;
 }
 
-/** How a layer's script names places. */
-export interface PlaceArgs {
-  args: (id: string) => readonly string[];
-  /** The script takes several places in one run (`--place a --place b`, `MN WI`). */
-  many: boolean;
-  /** Without places the script builds only a default; pass every place it has built instead. */
-  always?: boolean;
-}
-
 export interface Run {
-  /** The entry point. In a per-place layer, `{folder}` is the place's folder. */
+  /** The entry point. With `place: "folder"`, `{folder}` is the place's folder. */
   script: string;
-  place?: PlaceArgs;
-  /** Per-place layers: place id to folder, one script each. */
-  folders?: Readonly<Record<string, string>>;
+  /**
+   * How a run names its places (national layers leave it out):
+   * - "flag": the script takes `--place <id>` (repeatable; also a slug, folder, postal code or
+   *   name, pipeline/lib/cli.ts) and, without it, builds every place it covers;
+   * - "folder": one script per place, in the place's folder (pipeline/lib/places.ts: its slug with
+   *   "/" as "-"); the places are the layer's `places()`.
+   */
+  place?: "flag" | "folder";
   /** The script takes --offline (true unless said otherwise). */
   offline?: false;
 }
@@ -259,7 +255,7 @@ export interface Layer {
   /** Vitest files run after it is refreshed; a leading "!" leaves files out. */
   tests: readonly string[];
   /** For one place: its own test files, beside the layer's shared ones. */
-  placeTests?: (id: string, folder: string | undefined) => readonly string[];
+  placeTests?: (id: string, folder: string) => readonly string[];
   /** Run with --check after the pipeline: fail when a file written from code is out of step. */
   checks?: readonly Command[];
   tools?: readonly Tool[];
@@ -289,97 +285,92 @@ const STATE = "[0-9][0-9]";
 const CITY = "[0-9][0-9][0-9][0-9][0-9][0-9][0-9]";
 const PLACE = `{${STATE},${CITY}}`;
 
-// How each script names a place (finding R1: six spellings). The command takes one spelling,
-// `--place <id, slug, postal code or name>`, and turns it into the script's own here.
-const placeFlag: PlaceArgs = { args: (id) => ["--place", id], many: false };
-const placeFlags: PlaceArgs = { args: (id) => ["--place", id], many: true };
+/** The places with a checkbook pipeline: one folder (and run.ts) each, named by the slug rule. */
+export const CHECKBOOK_PLACES: readonly string[] = [
+  "04",
+  "06",
+  "09",
+  "10",
+  "11",
+  "24",
+  "25",
+  "27",
+  "29",
+  "32",
+  "34",
+  "35",
+  "36",
+  "37",
+  "38",
+  "40",
+  "41",
+  "46",
+  "50",
+  "51",
+  "53",
+  "0203000",
+  "0446000",
+  "0455000",
+  "0644000",
+  "0664000",
+  "0667000",
+  "0820000",
+  "1714000",
+  "2148003",
+  "2404000",
+  "2507000",
+  "2622000",
+  "2938000",
+  "3240000",
+  "3345140",
+  "4459000",
+  "4805000",
+  "4819000",
+  "4827000",
+  "4835000",
+];
 
-/** The checkbook pipelines: one folder (and run.ts) per place. */
-export const CHECKBOOK_FOLDERS: Readonly<Record<string, string>> = {
-  "0203000": "ak-anchorage",
-  "04": "az",
-  "0446000": "az-mesa",
-  "0455000": "az-phoenix",
-  "06": "ca",
-  "0644000": "ca-los-angeles",
-  "0664000": "ca-sacramento",
-  "0667000": "ca-san-francisco",
-  "0820000": "co-denver",
-  "09": "ct",
-  "11": "dc",
-  "10": "de",
-  "1714000": "il-chicago",
-  "2148003": "ky-louisville",
-  "25": "ma",
-  "2507000": "ma-boston",
-  "24": "md",
-  "2404000": "md-baltimore",
-  "2622000": "mi-detroit",
-  "27": "mn",
-  "29": "mo",
-  "2938000": "mo-kansas-city",
-  "37": "nc",
-  "38": "nd",
-  "3345140": "nh-manchester",
-  "34": "nj",
-  "35": "nm",
-  "32": "nv",
-  "3240000": "nv-las-vegas",
-  "36": "ny",
-  "40": "ok",
-  "41": "or",
-  "4459000": "ri-providence",
-  "46": "sd",
-  "4805000": "tx-austin",
-  "4819000": "tx-dallas",
-  "4827000": "tx-fort-worth",
-  "4835000": "tx-houston",
-  "51": "va",
-  "50": "vt",
-  "53": "wa",
-};
-
-/** The payroll pipelines: one folder (and run.ts) per place. */
-export const PAYROLL_FOLDERS: Readonly<Record<string, string>> = {
-  "0446000": "az-mesa",
-  "0455000": "az-phoenix",
-  "0644000": "ca-los-angeles",
-  "0664000": "ca-sacramento",
-  "0667000": "ca-san-francisco",
-  "09": "ct",
-  "11": "dc",
-  "10": "de",
-  "17": "il",
-  "1714000": "il-chicago",
-  "2148003": "ky-louisville",
-  "25": "ma",
-  "2507000": "ma-boston",
-  "24": "md",
-  "2404000": "md-baltimore",
-  "27": "mn",
-  "29": "mo",
-  "2938000": "mo-kansas-city",
-  "3712000": "nc-charlotte",
-  "34": "nj",
-  "35": "nm",
-  "3240000": "nv-las-vegas",
-  "36": "ny",
-  "3651000": "ny-new-york-city",
-  "40": "ok",
-  "41": "or",
-  "4260000": "pa-philadelphia",
-  "4748000": "tn-memphis",
-  "4752004": "tn-nashville",
-  "48": "tx",
-  "4805000": "tx-austin",
-  "4835000": "tx-houston",
-  "49": "ut",
-  "4967000": "ut-salt-lake-city",
-  "5182000": "va-virginia-beach",
-  "50": "vt",
-  "53": "wa",
-  "5363000": "wa-seattle",
-};
+/** The places with a payroll pipeline: one folder (and run.ts) each, named by the slug rule. */
+export const PAYROLL_PLACES: readonly string[] = [
+  "09",
+  "10",
+  "11",
+  "17",
+  "24",
+  "25",
+  "27",
+  "29",
+  "34",
+  "35",
+  "36",
+  "40",
+  "41",
+  "48",
+  "49",
+  "50",
+  "53",
+  "0446000",
+  "0455000",
+  "0644000",
+  "0664000",
+  "0667000",
+  "1714000",
+  "2148003",
+  "2404000",
+  "2507000",
+  "2938000",
+  "3240000",
+  "3651000",
+  "3712000",
+  "4260000",
+  "4748000",
+  "4752004",
+  "4805000",
+  "4835000",
+  "4967000",
+  "5182000",
+  "5363000",
+];
 
 const FETCH_NOTE =
   "Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.";
@@ -703,7 +694,7 @@ export const LAYERS: readonly Layer[] = [
     why: "each office's robots.txt and terms are reread by a person before a run",
     run: {
       script: "pipeline/auditor-reports/run.ts",
-      place: { args: (id) => [`--state=${id}`], many: false },
+      place: "flag",
     },
     outputs: [
       output("data/auditor-reports/*.json", validateAuditorReportsFile, summarizeAuditorReports),
@@ -807,7 +798,7 @@ export const LAYERS: readonly Layer[] = [
     after: ["cities", "workforce"],
     run: {
       script: "pipeline/local/run.ts",
-      place: { args: (id) => [postalOf(id)], many: true, always: true },
+      place: "flag",
     },
     outputs: [output("data/local/*.json", validateLocalFile, summarizeLocal)],
     receipts: {
@@ -835,7 +826,7 @@ export const LAYERS: readonly Layer[] = [
     runner: "local",
     why: "a person adds each new book to the place's file once it is published; reading PDFs needs pdftotext and pdfplumber",
     after: ["census"],
-    run: { script: "pipeline/budgets/run.ts", place: placeFlags },
+    run: { script: "pipeline/budgets/run.ts", place: "flag" },
     places: () => BUDGET_PLACES.map((p) => p.placeId),
     outputs: [
       output("data/budgets/*/fy*.json", validateBudgetCycle, summarizeBudgetCycle),
@@ -874,7 +865,8 @@ export const LAYERS: readonly Layer[] = [
     group: "monthly",
     runner: "ci",
     after: ["budgets", "checkbooks"],
-    run: { script: "pipeline/budgets/run-execution.ts", place: placeFlags },
+    run: { script: "pipeline/budgets/run-execution.ts", place: "flag" },
+    places: () => EXECUTION_PLACES.map((p) => p.placeId),
     outputs: [output("data/budgets/*/execution.json", validateBudgetExecution, summarizeExecution)],
     receipts: {
       sources: ["data/sources/budget-execution/*.json"],
@@ -912,8 +904,8 @@ export const LAYERS: readonly Layer[] = [
     runner: "local",
     why: "a full run downloads gigabytes behind crawl delays (Baltimore asks for 60 seconds between requests)",
     after: ["census"],
-    run: { script: "pipeline/checkbooks/{folder}/run.ts", folders: CHECKBOOK_FOLDERS },
-    places: () => Object.keys(CHECKBOOK_FOLDERS),
+    run: { script: "pipeline/checkbooks/{folder}/run.ts", place: "folder" },
+    places: () => CHECKBOOK_PLACES,
     outputs: [
       output("data/checkbooks/*.json", validateCheckbookFile, summarizeCheckbook),
       output("data/checkbooks/payees/*.json", validatePayeeLedger),
@@ -960,8 +952,8 @@ export const LAYERS: readonly Layer[] = [
     runner: "local",
     why: "it downloads large files behind crawl delays and visit hours",
     after: ["workforce"],
-    run: { script: "pipeline/payroll/{folder}/run.ts", folders: PAYROLL_FOLDERS },
-    places: () => Object.keys(PAYROLL_FOLDERS),
+    run: { script: "pipeline/payroll/{folder}/run.ts", place: "folder" },
+    places: () => PAYROLL_PLACES,
     outputs: [output("data/payroll/*.json", validatePayrollFile, summarizePayroll)],
     receipts: {
       sources: ["data/sources/payroll/*.json"],
@@ -997,7 +989,7 @@ export const LAYERS: readonly Layer[] = [
     group: "monthly",
     runner: "ci",
     after: ["checkbooks", "flows"],
-    run: { script: "pipeline/grants/run.ts", place: placeFlag },
+    run: { script: "pipeline/grants/run.ts", place: "flag" },
     outputs: [output("data/grants/*.json", validateGrantsFile, summarizeGrants)],
     receipts: {
       sources: ["data/sources/grants.json"],
@@ -1039,7 +1031,7 @@ export const LAYERS: readonly Layer[] = [
     title: "Contracts and purchasing",
     group: "monthly",
     runner: "ci",
-    run: { script: "pipeline/contracts/run.ts", place: placeFlag },
+    run: { script: "pipeline/contracts/run.ts", place: "flag" },
     places: () => CONTRACT_PLACES.map((p) => p.placeId),
     outputs: [output("data/contracts/*.json", validateContractsFile, summarizeContracts)],
     receipts: {
@@ -1074,7 +1066,7 @@ export const LAYERS: readonly Layer[] = [
     title: "Capital budgets",
     group: "monthly",
     runner: "ci",
-    run: { script: "pipeline/capital/run.ts", place: placeFlag },
+    run: { script: "pipeline/capital/run.ts", place: "flag" },
     places: () => CAPITAL_PLACES.map((p) => p.placeId),
     outputs: [output("data/capital/*.json", validateCapitalFile, summarizeCapital)],
     receipts: {
@@ -1105,7 +1097,7 @@ export const LAYERS: readonly Layer[] = [
     title: "Tax breaks (tax expenditure reports)",
     group: "release",
     runner: "ci",
-    run: { script: "pipeline/tax-breaks/run.ts", place: placeFlag },
+    run: { script: "pipeline/tax-breaks/run.ts", place: "flag" },
     places: () => TAX_BREAK_PLACES.map((p) => p.placeId),
     outputs: [output("data/tax-breaks/*.json", validateTaxBreaksFile, summarizeTaxBreaks)],
     receipts: {
@@ -1140,7 +1132,7 @@ export const LAYERS: readonly Layer[] = [
     group: "derived",
     runner: "ci",
     after: ["budgets", "checkbooks", "payroll", "findings"],
-    run: { script: "pipeline/agencies/run.ts", place: placeFlag, offline: false },
+    run: { script: "pipeline/agencies/run.ts", place: "flag", offline: false },
     outputs: [
       output("data/agencies/*.json", validateAgencyCrosswalk, summarizeAgencies),
       report("docs/agencies-report.md"),
@@ -1229,14 +1221,3 @@ export function layerById(id: string): Layer | undefined {
 /** Layers whose scripts the scheduled workflow may run unattended. */
 export const unattended = (l: Layer): boolean =>
   l.runner === "ci" && l.run !== undefined && l.paused === undefined;
-
-/** "27" -> "MN", for the local pipeline's positional states. */
-function postalOf(fips: string): string {
-  const postal = POSTAL_BY_FIPS[fips];
-  if (postal === undefined) throw new Error(`local takes states only; ${fips} is not a state`);
-  return postal;
-}
-
-const POSTAL_BY_FIPS: Readonly<Record<string, string>> = Object.fromEntries(
-  STATES.map((s) => [s.fips, s.postal]),
-);

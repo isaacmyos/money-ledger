@@ -37,7 +37,7 @@ The rule behind every step: **a new year must reconcile to the source's own publ
 
 | Option | What it does |
 | --- | --- |
-| `--place <place>` | One place, repeatable: an id (`4805000`, `27`), a slug (`tx/austin`, `mn`), a postal code (`MN`), a name (`Austin`) or the dataset's folder (`sf`) |
+| `--place <place>` | One place, repeatable: an id (`4805000`, `27`), a slug or its folder name (`tx/austin`, `tx-austin`, `mn`), a postal code (`MN`) or a name (`Austin`). Every pipeline script takes the same flag |
 | `--offline` | Rebuild from the cache under `data/raw/`; never touch the network |
 | `--fresh` | Fetch cached answers again (`ML_FETCH_MODE=fresh`), for datasets that read it; the others say so and reuse their cache |
 | `--check` | Run no pipeline: validate the files, run the checks and the tests |

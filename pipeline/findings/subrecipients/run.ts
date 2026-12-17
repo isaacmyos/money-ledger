@@ -3,7 +3,7 @@
 // Clearinghouse. Also data/sources/findings-subrecipients.json and the review report
 // docs/findings-subrecipients-report.md (every name that starts like a place's but wasn't matched).
 //
-//   NODE_USE_ENV_PROXY=1 npx tsx pipeline/findings/subrecipients/run.ts [--offline] [--years=2025,2024]
+//   NODE_USE_ENV_PROXY=1 npx tsx pipeline/findings/subrecipients/run.ts [--offline] [--year 2025]...
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Source } from "../../../schema/types.ts";
@@ -15,6 +15,7 @@ import { aggregateYear, type Unmatched } from "./aggregate.ts";
 import { fetchYear, readSubManifest, WORKER, YEARS } from "./fetch.ts";
 import { matcher, readAliases } from "./match.ts";
 import { targets } from "./targets.ts";
+import { yearArgs } from "../../lib/cli.ts";
 
 const OUT_DIR = join(ROOT, "data/subrecipients");
 const SOURCES = join(ROOT, `data/sources/${WORKER}.json`);
@@ -114,12 +115,8 @@ function reviewReport(
 
 async function main(): Promise<void> {
   const offline = process.argv.includes("--offline");
-  const only = process.argv
-    .find((a) => a.startsWith("--years="))
-    ?.slice(8)
-    .split(",")
-    .map(Number);
-  const years = YEARS.filter((y) => only === undefined || only.includes(y));
+  const only = yearArgs(process.argv);
+  const years = YEARS.filter((y) => only.length === 0 || only.includes(y));
   const all = targets();
   const m = matcher(all, readAliases());
   const ownReports = new Map(placeAudits().map((p) => [p.placeId, new Set(p.reportIds)]));

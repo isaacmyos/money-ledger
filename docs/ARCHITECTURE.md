@@ -44,8 +44,8 @@ The national datasets (Census finances, federal, flows, findings, prices) and bu
 
 | Folder | Holds |
 | --- | --- |
-| `pipeline/<dataset>/` | Each dataset's pipeline. Per-place datasets (budgets, checkbooks, payroll, capital, contracts, tax breaks) have a shared `lib/` and a small folder per place |
-| `pipeline/lib/` | Shared helpers: the fetch client (`fetch/`), receipts and manifests, the place-layer runner (`place-layer.ts`), ArcGIS, Socrata and CKAN readers, CSV, XLSX, ZIP and PDF readers, money, months, population, gaps and inventory writers |
+| `pipeline/<dataset>/` | Each dataset's pipeline. Per-place datasets (budgets, checkbooks, payroll, capital, contracts, tax breaks) have a shared `lib/` and a small folder per place, named by the place's slug with "/" as "-" (`mn`, `ca-san-francisco`; `pipeline/lib/places.ts`, checked by `tests/refresh/registry.test.ts`) |
+| `pipeline/lib/` | Shared helpers: the fetch client (`fetch/`), the place directory and folder rule (`places.ts`), the flags every script takes (`cli.ts`: `--place`, `--year`), receipts and manifests, the place-layer runner (`place-layer.ts`), ArcGIS, Socrata and CKAN readers, CSV, XLSX, ZIP and PDF readers, money, months, population, gaps and inventory writers |
 | `pipeline/refresh/` | The refresh command: plan, run, snapshot, change summary, status, generated docs |
 | `data/` | Validated outputs, receipts (`sources/`) and raw-file manifests (`raw-manifests/`); `gaps.json` says why a place lacks a dataset; `inventory/` records what each government publishes. `raw/` is the local download cache, never committed |
 | `schema/` | Types and runtime validation: the contract between pipelines and site |
@@ -99,7 +99,7 @@ The national datasets (Census finances, federal, flows, findings, prices) and bu
 
 ## Conventions
 
-- **Sources.** Every pipeline writes its receipts under `data/sources/`; the build merges them and checks every `sourceId`.
+- **Sources.** Every pipeline writes its receipts under `data/sources/` and its raw-file manifests under `data/raw-manifests/`: `<dataset>.json`, or `<dataset>/<place id>.json` where a dataset keeps one per place (budgets, budget execution, checkbooks, payroll). The build merges them and checks every `sourceId`.
 - **Per person.** Uses the same year's population only. Otherwise the value is null and labeled "estimate not yet published".
 - **Deficit.** Computed at display, never stored.
 - **Debt.** `debtKind` decides what is comparable. Federal debt is held by the public; states and cities use Census gross outstanding debt.

@@ -10,6 +10,7 @@ import { z } from "zod";
 import { readManifest, type Manifest } from "../../lib/manifest.ts";
 import { API, cachedGet, PAGE, ROOT } from "../fac-api.ts";
 import { retrievalPatterns, targets } from "./targets.ts";
+import { yearArgs } from "../../lib/cli.ts";
 
 export const WORKER = "findings-subrecipients";
 export const MANIFEST = join(ROOT, `data/raw-manifests/${WORKER}.json`);
@@ -181,8 +182,8 @@ export async function fetchYear(year: number, offline: boolean): Promise<YearDat
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const offline = process.argv.includes("--offline");
-  const only = process.argv.find((a) => /^--year=\d{4}$/.test(a))?.slice(7);
-  for (const year of YEARS.filter((y) => only === undefined || String(y) === only)) {
+  const only = yearArgs(process.argv);
+  for (const year of YEARS.filter((y) => only.length === 0 || only.includes(y))) {
     const d = await fetchYear(year, offline);
     console.log(year, d.pass.length, d.general.length, d.findings.length);
   }

@@ -37,7 +37,7 @@ It runs the dataset's pipeline, validates what it wrote, runs its checks and tes
 
 ## Adding a place or a dataset
 
-- **A place for an existing dataset** follows that dataset's guide ([budgets](docs/budgets-adding-a-place.md), [checkbooks](docs/checkbooks-adding-a-state.md), [payroll](docs/agents/payroll-place.md)) and its method doc ([docs/README.md](docs/README.md) lists them). Put shared code in the dataset's `lib/` (for example `pipeline/checkbooks/lib/`) or in `pipeline/lib/`, never in a copy in another place's folder.
+- **A place for an existing dataset** follows that dataset's guide ([budgets](docs/budgets-adding-a-place.md), [checkbooks](docs/checkbooks-adding-a-state.md), [payroll](docs/agents/payroll-place.md)) and its method doc ([docs/README.md](docs/README.md) lists them). The place's folder is its slug with "/" as "-" (`pipeline/checkbooks/mn/`, `pipeline/budgets/ca-san-francisco/`), and its receipts are named by its id (`data/sources/checkbooks/27.json`). Put shared code in the dataset's `lib/` (for example `pipeline/checkbooks/lib/`) or in `pipeline/lib/`, never in a copy in another place's folder.
 - **A new dataset** is registered in three places, each one entry:
   1. [`pipeline/layers.ts`](pipeline/layers.ts), so `npm run refresh` can run, check and test it (`tests/refresh/` fails while a data file, receipt or entry point belongs to no entry);
   2. [`site/layers.ts`](site/layers.ts), with a page module in `site/pages/`, so a place's pages read and show it;

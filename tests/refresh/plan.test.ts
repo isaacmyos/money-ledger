@@ -3,8 +3,8 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { GROUPS, LAYERS, layerById, type Layer } from "../../pipeline/layers.ts";
-import { loadPlaces } from "../../pipeline/lib/places.ts";
-import { resolvePlace } from "../../pipeline/refresh/places.ts";
+import { flagValues, placeArgs, yearArgs } from "../../pipeline/lib/cli.ts";
+import { loadPlaces, resolvePlace } from "../../pipeline/lib/places.ts";
 import {
   invocations,
   layersOf,
@@ -24,29 +24,29 @@ const layer = (id: string): Layer => {
 
 describe("--place", () => {
   it.each([
-    ["4805000", undefined, "4805000"],
-    ["tx/austin", undefined, "4805000"],
-    ["Austin", undefined, "4805000"],
-    ["MN", undefined, "27"],
-    ["mn", undefined, "27"],
-    ["Minnesota", undefined, "27"],
-    ["san-francisco", undefined, "0667000"],
-    ["San Francisco", undefined, "0667000"],
-    ["ca-san-francisco", "checkbooks", "0667000"],
-    ["ut-salt-lake-city", "payroll", "4967000"],
-    ["la", undefined, "22"],
-    ["la", "budgets", "22"],
-    ["la", "checkbooks", "22"],
-    ["la", "payroll", "22"],
-  ])("reads %s (layer %s) as %s", (text, id, expected) => {
-    expect(resolvePlace(places, text, id === undefined ? undefined : layer(id))).toBe(expected);
+    ["4805000", "4805000"],
+    ["tx/austin", "4805000"],
+    ["tx-austin", "4805000"],
+    ["Austin", "4805000"],
+    ["MN", "27"],
+    ["mn", "27"],
+    ["Minnesota", "27"],
+    ["san-francisco", "0667000"],
+    ["San Francisco", "0667000"],
+    ["ca-san-francisco", "0667000"],
+    ["ut-salt-lake-city", "4967000"],
+    // One folder name, one place: "la" is Louisiana, and Los Angeles is "ca-los-angeles".
+    ["la", "22"],
+    ["ca-los-angeles", "0644000"],
+  ])("reads %s as %s", (text, expected) => {
+    expect(resolvePlace(places, text)).toBe(expected);
   });
 
   it("refuses a spelling that means two places", () => {
-    expect(() => resolvePlace(places, "Portland", undefined)).toThrow(
+    expect(() => resolvePlace(places, "Portland")).toThrow(
       /could be [a-z]{2}\/portland \(\d+\) or [a-z]{2}\/portland/,
     );
-    expect(() => resolvePlace(places, "Atlantis", undefined)).toThrow(/No place "Atlantis"/);
+    expect(() => resolvePlace(places, "Atlantis")).toThrow(/No place "Atlantis"/);
   });
 });
 
@@ -57,24 +57,24 @@ describe("each script's own arguments", () => {
   it("passes the place the way each script takes it", () => {
     expect(run("capital", ["0667000"])).toEqual(["pipeline/capital/run.ts --place 0667000"]);
     expect(run("capital", ["0667000", "3651000"])).toEqual([
-      "pipeline/capital/run.ts --place 0667000",
-      "pipeline/capital/run.ts --place 3651000",
+      "pipeline/capital/run.ts --place 0667000 --place 3651000",
     ]);
     expect(run("budgets", ["27", "4805000"], true)).toEqual([
       "pipeline/budgets/run.ts --place 27 --place 4805000 --offline",
     ]);
-    expect(run("auditor-reports", ["27"])).toEqual(["pipeline/auditor-reports/run.ts --state=27"]);
-    expect(run("local", ["27", "55"], true)).toEqual(["pipeline/local/run.ts MN WI --offline"]);
+    expect(run("auditor-reports", ["27"])).toEqual(["pipeline/auditor-reports/run.ts --place 27"]);
+    expect(run("local", ["27", "55"], true)).toEqual([
+      "pipeline/local/run.ts --place 27 --place 55 --offline",
+    ]);
     expect(run("checkbooks", ["4805000"])).toEqual(["pipeline/checkbooks/tx-austin/run.ts"]);
     expect(run("payroll", ["27"], true)).toEqual(["pipeline/payroll/mn/run.ts --offline"]);
   });
 
-  it("runs every place of a per-place dataset, and every state local has built", () => {
-    expect(run("checkbooks", [])).toHaveLength(
-      Object.keys(layer("checkbooks").run!.folders!).length,
-    );
-    expect(run("local", [])[0]).toMatch(/^pipeline\/local\/run\.ts( [A-Z]{2})+$/);
-    expect(run("local", [])[0]).toContain(" MN ");
+  it("runs every place of a per-place dataset, one script each, in folder order", () => {
+    const scripts = run("checkbooks", []);
+    expect(scripts).toHaveLength(layer("checkbooks").places!().length);
+    expect(scripts[0]).toBe("pipeline/checkbooks/ak-anchorage/run.ts");
+    expect(run("local", [])).toEqual(["pipeline/local/run.ts"]);
   });
 
   it("refuses a place a national dataset can't take, or one it has no pipeline for", () => {
@@ -84,6 +84,20 @@ describe("each script's own arguments", () => {
 
   it("doesn't pass --offline to a script that fetches nothing", () => {
     expect(run("agencies", [], true)).toEqual(["pipeline/agencies/run.ts"]);
+  });
+});
+
+describe("the scripts' shared flags", () => {
+  it("reads every --place, in any spelling, as ids", () => {
+    const argv = ["node", "run.ts", "--place", "MN", "--place=ca-san-francisco", "--offline"];
+    expect(placeArgs(argv, ROOT)).toEqual(["27", "0667000"]);
+    expect(placeArgs(["node", "run.ts"], ROOT)).toEqual([]);
+  });
+
+  it("reads every --year, and refuses anything else", () => {
+    expect(yearArgs(["node", "run.ts", "--year", "2025", "--year=2024"])).toEqual([2025, 2024]);
+    expect(() => yearArgs(["node", "run.ts", "--year", "FY25"])).toThrow(/--year takes a year/);
+    expect(() => flagValues(["node", "run.ts", "--place"], "--place")).toThrow(/needs a value/);
   });
 });
 

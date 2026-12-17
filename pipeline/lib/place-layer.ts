@@ -17,6 +17,7 @@ import { writeJsonIfChanged } from "./json.ts";
 import { readManifest, sortedManifest } from "./manifest.ts";
 import { readJson } from "./read-json.ts";
 import { z } from "zod";
+import { placeArgs } from "./cli.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -54,9 +55,10 @@ export async function runPlaceLayer<P extends LayerPlace, F>(
   layer: PlaceLayer<P, F>,
   argv: readonly string[] = process.argv,
 ): Promise<void> {
-  const only = argv.includes("--place") ? argv[argv.indexOf("--place") + 1] : undefined;
-  const places = layer.places.filter((p) => only === undefined || p.placeId === only);
-  if (places.length === 0) throw new Error(`No ${layer.id} place ${only ?? ""}`.trim());
+  const wanted = placeArgs(argv);
+  const missing = wanted.filter((id) => !layer.places.some((p) => p.placeId === id));
+  if (missing.length > 0) throw new Error(`No ${layer.id} place ${missing.join(", ")}`);
+  const places = layer.places.filter((p) => wanted.length === 0 || wanted.includes(p.placeId));
   const manifestFile = join(ROOT, "data", "raw-manifests", `${layer.id}.json`);
   const sourcesFile = join(ROOT, "data", "sources", `${layer.id}.json`);
   const ctx: PlaceContext = {
@@ -76,7 +78,7 @@ export async function runPlaceLayer<P extends LayerPlace, F>(
     await writeJsonIfChanged(manifestFile, sortedManifest(ctx.manifest));
     for (const line of layer.describe(place, file)) console.log(line);
   }
-  if (only !== undefined && existsSync(sourcesFile)) {
+  if (wanted.length > 0 && existsSync(sourcesFile)) {
     const ids = new Set(sources.map((s) => s.id));
     const others = readJson(sourcesFile, z.array(z.unknown()));
     sources.push(...validateSources(others, sourcesFile).filter((s) => !ids.has(s.id)));

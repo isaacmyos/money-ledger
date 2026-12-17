@@ -18,8 +18,7 @@ const code = (text: string) => `\`${text}\``;
 
 function command(layer: Layer): string {
   if (layer.run === undefined) return "none: checked only";
-  const place =
-    layer.run.folders !== undefined || layer.run.place !== undefined ? " [--place <place>]" : "";
+  const place = layer.run.place !== undefined ? " [--place <place>]" : "";
   return code(`npm run refresh -- ${layer.id}${place}`);
 }
 

@@ -24,6 +24,7 @@ import {
   type ExecutionPlaceSpec,
 } from "./lib/execution.ts";
 import { EXECUTION_PLACES } from "./execution-places.ts";
+import { placeArgs } from "../lib/cli.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const log = (line: string) => console.log(line);
@@ -59,7 +60,7 @@ async function runPlace(spec: ExecutionPlaceSpec, offline: boolean, today: strin
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const offline = args.includes("--offline");
-  const wanted = args.flatMap((a, i) => (args[i - 1] === "--place" ? [a] : []));
+  const wanted = placeArgs(process.argv);
   const today = new Date().toISOString().slice(0, 10);
   const missing = wanted.filter((id) => !EXECUTION_PLACES.some((p) => p.placeId === id));
   if (missing.length > 0) throw new Error(`No execution spec for ${missing.join(", ")}`);

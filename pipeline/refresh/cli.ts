@@ -10,7 +10,7 @@
 //   plan [--schedule <cron>] [--group <name>]   the workflow's targets, as JSON
 //
 // Options for a refresh:
-//   --place <place>   one place (repeatable): an id, slug, postal code, name or the layer's folder
+//   --place <place>   one place (repeatable): an id, a slug or folder, a postal code or a name
 //   --offline         rebuild from the cache; never touch the network
 //   --fresh           fetch cached answers again (ML_FETCH_MODE=fresh)
 //   --check           run no pipeline: validate the files, run the checks and the tests
@@ -24,8 +24,7 @@ import { parseArgs } from "node:util";
 import { LAYERS, layerById, type Layer } from "../layers.ts";
 import { writeDocs } from "./docs.ts";
 import type { FetchMode } from "../lib/fetch/mode.ts";
-import { loadPlaces, type Place } from "../lib/places.ts";
-import { placeLabel, resolvePlace } from "./places.ts";
+import { folderOf, loadPlaces, placeLabel, resolvePlace, type Place } from "../lib/places.ts";
 import {
   builtPlaces,
   commandLine,
@@ -125,7 +124,7 @@ async function refresh(
 
   const named = [...new Map(targets.flatMap(layersOf).map((l) => [l.id, l])).values()];
   const steps = orderLayers(named, flags.only === true).map(({ layer, reason }) => {
-    const ids = (flags.place ?? []).map((p) => resolvePlace(directory, p, layer));
+    const ids = (flags.place ?? []).map((p) => resolvePlace(directory, p));
     // A derived layer that can't take the places rebuilds whole; one that can takes the same ones.
     const places = reason !== undefined && layer.run?.place === undefined ? [] : ids;
     const calls = checkOnly ? [] : invocations(ROOT, layer, places, mode === "offline");
@@ -250,7 +249,7 @@ function listOne(layer: Layer, labelOf: (id: string) => string): string {
     ...(layer.run === undefined ? [] : [`  runs: ${layer.run.script}`]),
     `  places (${ids.length}):${ids.length === 0 ? " national" : ""}`,
     ...ids.map((id) => {
-      const folder = layer.run?.folders?.[id];
+      const folder = layer.run?.place === "folder" ? folderOf(ROOT, id) : undefined;
       return `    ${labelOf(id)}${folder === undefined ? "" : `  (folder ${folder})`}`;
     }),
     ...(layer.knobs ?? []).map((k) => `  setting: ${k.name} in ${k.file}: ${k.says}`),
@@ -265,7 +264,7 @@ function usage(): string {
   npm run refresh -- <dataset> [options]       refresh one dataset and summarize the change
   npm run refresh -- list [<dataset>]          every dataset, or one in detail
 
-  --place <place>   one place, repeatable: 4805000, tx/austin, MN, Austin
+  --place <place>   one place, repeatable: 4805000, tx/austin, tx-austin, MN, Austin
   --offline         rebuild from the cache          --fresh     fetch cached answers again
   --check           validate, check and test only   --only      skip the derived datasets
   --no-tests        skip the tests                  --plan      show what would run

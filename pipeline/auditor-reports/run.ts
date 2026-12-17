@@ -2,7 +2,7 @@
 // may read (offices.ts), and data/sources/auditor-reports.json. Every response is cached under
 // data/raw/auditor-reports/ with its sha256 in data/raw-manifests/auditor-reports.json.
 //
-//   NODE_USE_ENV_PROXY=1 npx tsx pipeline/auditor-reports/run.ts [--offline] [--state=27]
+//   NODE_USE_ENV_PROXY=1 npx tsx pipeline/auditor-reports/run.ts [--offline] [--place 27]...
 import { join } from "node:path";
 import { validateAuditorReportsFile } from "../../schema/auditor-reports.ts";
 import type { Source } from "../../schema/types.ts";
@@ -12,6 +12,7 @@ import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest, type Manifest } from "../lib/manifest.ts";
 import { OFFICES, type Office } from "./offices.ts";
 import { READERS, type Get } from "./readers.ts";
+import { placeArgs } from "../lib/cli.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const WORKER = "auditor-reports";
@@ -96,15 +97,15 @@ async function build(office: Office, manifest: Manifest, offline: boolean): Prom
 
 async function main(): Promise<void> {
   const offline = process.argv.includes("--offline");
-  const only = process.argv.find((a) => a.startsWith("--state="))?.slice(8);
+  const wanted = placeArgs(process.argv);
   const manifest = readManifest(MANIFEST, WORKER);
   const sources: Source[] = [];
   for (const office of OFFICES.filter((o) => o.reader !== undefined)) {
-    if (only !== undefined && office.fips !== only) continue;
+    if (wanted.length > 0 && !wanted.includes(office.fips)) continue;
     sources.push(...(await build(office, manifest, offline)));
     await writeJsonIfChanged(MANIFEST, sortedManifest(manifest));
   }
-  if (only === undefined)
+  if (wanted.length === 0)
     await writeJsonIfChanged(
       SOURCES,
       sources.sort((a, b) => a.id.localeCompare(b.id)),

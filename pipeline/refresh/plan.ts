@@ -1,7 +1,8 @@
 // What a refresh runs: which layers, in what order, and each script's own command line. Pure,
-// apart from reading which places a layer has built, so the tests and `--plan` show the same plan
-// the command carries out.
+// apart from reading the place directory and which places a layer has built, so the tests and
+// `--plan` show the same plan the command carries out.
 import { GROUPS, LAYERS, layerById, unattended, type Group, type Layer } from "../layers.ts";
+import { folderOf } from "../lib/places.ts";
 import { expand } from "./snapshot.ts";
 
 export interface Invocation {
@@ -101,28 +102,21 @@ export function invocations(
   const run = layer.run;
   if (run === undefined) return [];
   const extra = offline && run.offline !== false ? ["--offline"] : [];
-  if (run.folders !== undefined) {
-    const folders = run.folders;
-    const ids =
-      places.length > 0
-        ? places
-        : Object.keys(folders).sort((a, b) => folders[a]!.localeCompare(folders[b]!));
+  if (run.place === "folder") {
+    const covered = layer.places?.() ?? [];
+    const byFolder = (a: string, b: string) => folderOf(root, a).localeCompare(folderOf(root, b));
+    const ids = places.length > 0 ? places : [...covered].sort(byFolder);
     return ids.map((id) => {
-      const folder = folders[id];
-      if (folder === undefined)
+      if (!covered.includes(id))
         throw new Error(
-          `${layer.id} has no pipeline for ${id}; it has ${Object.keys(folders).length} places (npm run refresh -- list ${layer.id})`,
+          `${layer.id} has no pipeline for ${id}; it has ${covered.length} places (npm run refresh -- list ${layer.id})`,
         );
-      return { script: run.script.replace("{folder}", folder), args: extra };
+      return { script: run.script.replace("{folder}", folderOf(root, id)), args: extra };
     });
   }
-  const place = run.place;
-  if (places.length > 0 && place === undefined)
+  if (places.length > 0 && run.place === undefined)
     throw new Error(`${layer.id} covers every place in one run; it takes no --place`);
-  const ids = places.length > 0 ? places : place?.always === true ? builtPlaces(root, layer) : [];
-  if (place === undefined || ids.length === 0) return [{ script: run.script, args: extra }];
-  if (place.many) return [{ script: run.script, args: [...ids.flatMap(place.args), ...extra] }];
-  return ids.map((id) => ({ script: run.script, args: [...place.args(id), ...extra] }));
+  return [{ script: run.script, args: [...places.flatMap((id) => ["--place", id]), ...extra] }];
 }
 
 /** A command line as a person would type it. */

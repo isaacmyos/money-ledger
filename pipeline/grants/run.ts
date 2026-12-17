@@ -1,4 +1,4 @@
-// Grants pipeline: npx tsx pipeline/grants/run.ts [--offline] [--place <id>]
+// Grants pipeline: npx tsx pipeline/grants/run.ts [--offline] [--place <place>]...
 // Writes data/grants/<place id>.json for every state and city (schema/grants.ts), its sources
 // data/sources/grants.json and the raw-file manifest data/raw-manifests/grants.json. Three
 // feeders, kept apart (docs/grants-method.md): the place's checkbook under its own grant codes
@@ -31,6 +31,7 @@ import {
 import { paced, type RecordedContext } from "../lib/fetch/index.ts";
 import { portalsFor, portalSources } from "./portals.ts";
 import { citySubawards, stateSubawards } from "./subawards.ts";
+import { placeArgs } from "../lib/cli.ts";
 
 /** A pause before each live request, to keep the load on USAspending's API light. */
 const API_PAUSE_MS = 250;
@@ -127,7 +128,7 @@ async function buildPlace(
 
 async function main(): Promise<void> {
   const argv = process.argv;
-  const only = argv.includes("--place") ? argv[argv.indexOf("--place") + 1] : undefined;
+  const wanted = placeArgs(argv);
   const manifest = readManifest(MANIFEST_FILE, "grants");
   const ctx: RecordedContext & { used: Set<string> } = {
     repoRoot: ROOT,
@@ -140,7 +141,8 @@ async function main(): Promise<void> {
   };
   const kind = argv.includes("--kind") ? argv[argv.indexOf("--kind") + 1] : undefined;
   const places = [...readPlaces("state"), ...readPlaces("city")].filter(
-    (p) => (only === undefined || p.id === only) && (kind === undefined || p.kind === kind),
+    (p) =>
+      (wanted.length === 0 || wanted.includes(p.id)) && (kind === undefined || p.kind === kind),
   );
   const sources: Source[] = [];
   const allUsed = new Set<string>();
@@ -157,7 +159,7 @@ async function main(): Promise<void> {
       `${place.id} ${place.name}: checkbook ${file.checkbook?.status ?? "none"}${c ? ` FY${c.fiscalYear} $${c.total.toLocaleString("en-US")}` : ""}; subawards FY2025 ${s ? `$${s.total.toLocaleString("en-US")} (${s.count ?? "?"})` : "none"}; portals ${file.portals.length}`,
     );
   }
-  if (only !== undefined || kind !== undefined) return;
+  if (wanted.length > 0 || kind !== undefined) return;
   sources.push(...(await portalSources(ctx)));
   // Drop manifest entries no request of this run used.
   manifest.entries = manifest.entries.filter(

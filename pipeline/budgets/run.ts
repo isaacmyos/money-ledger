@@ -1,7 +1,7 @@
 // Budgets pipeline: each place's proposed and adopted budgets, read from its own budget books.
 //
 //   npx tsx pipeline/budgets/run.ts                      every place in places.ts
-//   npx tsx pipeline/budgets/run.ts --place 4824000      one place (repeatable)
+//   npx tsx pipeline/budgets/run.ts --place 4824000      one place (repeatable; or tx/el-paso)
 //   npx tsx pipeline/budgets/run.ts --offline            build from cached raw files only
 //
 // For each place: download its documents (data/raw/budgets/<placeId>/, manifest in
@@ -24,6 +24,7 @@ import { contextFor, loadDocuments } from "./lib/context.ts";
 import { hasPdfplumber } from "../lib/pdf.ts";
 import type { PlaceBudgetSpec } from "./lib/place.ts";
 import { PLACES } from "./places.ts";
+import { placeArgs } from "../lib/cli.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const log = (line: string) => console.log(line);
@@ -68,7 +69,7 @@ async function runPlace(spec: PlaceBudgetSpec, offline: boolean, today: string):
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const offline = args.includes("--offline");
-  const wanted = args.flatMap((a, i) => (args[i - 1] === "--place" ? [a] : []));
+  const wanted = placeArgs(process.argv);
   const today = new Date().toISOString().slice(0, 10);
   const places = wanted.length > 0 ? PLACES.filter((p) => wanted.includes(p.placeId)) : PLACES;
   const missing = wanted.filter((id) => !PLACES.some((p) => p.placeId === id));

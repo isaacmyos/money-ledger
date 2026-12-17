@@ -3,7 +3,7 @@
 // per place, what matched and every name still unmatched. Reads only validated data files; fetches
 // nothing. Fails when an alias names something its layer doesn't have.
 //
-//   npx tsx pipeline/agencies/run.ts [--place <id>]
+//   npx tsx pipeline/agencies/run.ts [--place <place>]...
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import {
@@ -15,6 +15,7 @@ import { writeJsonIfChanged } from "../lib/json.ts";
 import { parseJsonText, readJson } from "../lib/read-json.ts";
 import { layerCount, readLayers } from "./layers.ts";
 import { buildCrosswalk } from "./match.ts";
+import { placeArgs } from "../lib/cli.ts";
 
 const ROOT = resolve(import.meta.dirname, "..", "..");
 const DATA = join(ROOT, "data");
@@ -81,15 +82,14 @@ function report(all: AgencyCrosswalk[]): string {
 }
 
 async function main(): Promise<void> {
-  const args = process.argv.slice(2);
-  const only = args.includes("--place") ? args[args.indexOf("--place") + 1] : undefined;
+  const wanted = placeArgs(process.argv);
   const results: AgencyCrosswalk[] = [];
   const problems: string[] = [];
   for (const id of candidatePlaces(DATA)) {
     const layers = readLayers(DATA, id);
     if (layerCount(layers) < 2) continue;
     const outPath = join(OUT, `${id}.json`);
-    if (only !== undefined && only !== id) {
+    if (wanted.length > 0 && !wanted.includes(id)) {
       if (existsSync(outPath))
         results.push(
           validateAgencyCrosswalk(parseJsonText(readFileSync(outPath, "utf8"), outPath)),

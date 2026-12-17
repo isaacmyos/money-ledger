@@ -2,14 +2,15 @@
 // district Census lists in a state, with revenue, spending, debt, employees and (for schools)
 // enrollment by year, reconciled against Census's own state totals for local governments.
 //
-//   npx tsx pipeline/local/run.ts MN            build Minnesota (fetch the F-33 files if missing)
-//   npx tsx pipeline/local/run.ts MN WI --offline
+//   npx tsx pipeline/local/run.ts --place MN               build Minnesota (fetch the F-33 files if missing)
+//   npx tsx pipeline/local/run.ts --place MN --place WI --offline
+//   npx tsx pipeline/local/run.ts --offline                every state already built (data/local/)
 //
 // Reads the finance and ASPEP unit files from the cities and workforce pipelines' caches (never
 // downloading them again), and caches the F-33 files itself. Writes data/local/<fips>.json, which
 // must validate (schema/local.ts), data/sources/local.json and data/raw-manifests/local.json.
 // Idempotent: output is rewritten only when it changes. docs/agents/local-place.md is the recipe.
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -68,6 +69,7 @@ import { listOf as listWords } from "../cities/names.ts";
 import { Crosswalk, displayName } from "./identity.ts";
 import { employeeCheck, netMeasures, yearChecks } from "./reconcile.ts";
 import { financeRow } from "./rows.ts";
+import { placeArgs } from "../lib/cli.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const log = (line: string) => console.log(`[local] ${line}`);
@@ -115,10 +117,16 @@ const sumRows = (rows: readonly number[][], at: number) => rows.reduce((a, r) =>
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const offline = args.includes("--offline");
-  const wanted = args.filter((a) => !a.startsWith("--")).map((a) => a.toUpperCase());
-  const states: StateInfo[] = (wanted.length === 0 ? ["MN"] : wanted).map((p) => {
-    const s = STATES.find((x) => x.postal === p);
-    if (s === undefined) throw new Error(`Unknown state ${p}`);
+  const wanted = placeArgs(process.argv);
+  // Without --place: every state already built, or Minnesota on a first run.
+  const builtDir = join(REPO, "data", "local");
+  const built = existsSync(builtDir)
+    ? readdirSync(builtDir).flatMap((n) => /^(\d{2})\.json$/.exec(n)?.slice(1) ?? [])
+    : [];
+  const ids = wanted.length > 0 ? wanted : built.length > 0 ? built : ["27"];
+  const states: StateInfo[] = ids.map((id) => {
+    const s = STATES.find((x) => x.fips === id);
+    if (s === undefined) throw new Error(`local builds states only; ${id} is not a state`);
     return s;
   });
   const fips = new Set(states.map((s) => s.fips));
