@@ -6,10 +6,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
 
-const SCRIPT = join(
-  dirname(fileURLToPath(import.meta.url)),
-  "../../pipeline/lib/pdf_numbers.py",
-);
+const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "../../pipeline/lib/pdf_numbers.py");
 
 /** Run closed() and numbers() from pdf_numbers.py on each line (no pdfplumber needed). */
 function read(lines: string[]): { closed: string; numbers: number[]; closedNumbers: number[] }[] {
