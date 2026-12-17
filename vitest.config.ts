@@ -33,6 +33,9 @@ export default defineConfig({
           // 1152 MB was too tight: payroll.test.ts ran out of heap on GitHub's runner once the
           // local layer grew. The data keeps growing with each state's local files.
           execArgv: ["--max-old-space-size=1792"],
+          // These tests walk every rendered page (14,000 and growing), so 5 s per test was too
+          // tight on GitHub's runner; single tests had been raised one at a time.
+          testTimeout: 60_000,
           // A folder per run for the rendered pages, shared by the site tests (site-pages.ts).
           globalSetup: ["tests/setup/site-pages-dir.ts"],
         },
