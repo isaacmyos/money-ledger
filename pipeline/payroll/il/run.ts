@@ -43,26 +43,13 @@ import {
   readIlTotals,
   type IlRow,
 } from "./read.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
 const millions = (cents: number) =>
   cents >= 1e11 ? `$${(cents / 1e11).toFixed(2)} billion` : `$${(cents / 1e8).toFixed(1)} million`;
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
 const pct = (a: number, b: number) => Math.round((a / b) * 100);
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const words = (iso: string) => {
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
   return `${MONTHS[m! - 1]} ${d}, ${y}`;

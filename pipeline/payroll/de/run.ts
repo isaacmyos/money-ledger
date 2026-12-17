@@ -53,6 +53,7 @@ import {
 import { z } from "zod";
 import { readJson } from "../../lib/read-json.ts";
 import { sodaMeta } from "../../lib/soda.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -63,20 +64,6 @@ const r2 = (n: number) => Math.round(n * 100) / 100;
 /** Thousands of dollars to words: 146294.6 to "$146.3 million". */
 const millions = (thousands: number) => `$${(thousands / 1000).toFixed(1)} million`;
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const words = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return `${MONTHS[m! - 1]} ${d}, ${y}`;

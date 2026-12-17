@@ -11,12 +11,13 @@
 //   npx tsx pipeline/payroll/gaps.ts          # rewrite the payroll entries
 //   npx tsx pipeline/payroll/gaps.ts --check  # fail if data/gaps.json is out of step, or if
 //                                             # payrollDrift() finds any disagreement
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import prettier from "prettier";
-import { orderGaps, validateGapsFile, type Gap, type GapReason } from "../../schema/gaps.ts";
+import { validateGapsFile, type Gap, type GapReason } from "../../schema/gaps.ts";
 import { inventoryFileSchema } from "../../schema/inventory.ts";
 import { readJson } from "../lib/read-json.ts";
+import { writeDatasetGaps } from "../lib/gaps-file.ts";
+import { checkOnly } from "../lib/generated.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const INVENTORY = join(ROOT, "data", "inventory");
@@ -528,32 +529,14 @@ export function payrollDrift(): string[] {
 }
 
 async function main(): Promise<void> {
-  const current = validateGapsFile(JSON.parse(readFileSync(GAPS, "utf8")));
-  const next = validateGapsFile({
-    about: ABOUT,
-    gaps: orderGaps([...current.gaps.filter((g) => g.dataset !== "payroll"), ...payrollGaps()]),
-  });
-  const text = await prettier.format(JSON.stringify(next, null, 2), {
-    parser: "json",
-    filepath: GAPS,
-  });
-  if (process.argv.includes("--check")) {
-    let ok = true;
-    if (text !== readFileSync(GAPS, "utf8")) {
-      console.error("data/gaps.json is out of step: run npx tsx pipeline/payroll/gaps.ts");
-      ok = false;
-    }
-    for (const d of payrollDrift()) {
-      console.error(d);
-      ok = false;
-    }
-    if (!ok) process.exit(1);
-    return;
+  const check = checkOnly();
+  const entries = payrollGaps();
+  await writeDatasetGaps("payroll", entries, check, ABOUT);
+  if (!check) console.log(`data/gaps.json: ${entries.length} payroll entries`);
+  for (const d of payrollDrift()) {
+    console.error(d);
+    process.exitCode = 1;
   }
-  writeFileSync(GAPS, text);
-  console.log(
-    `data/gaps.json: ${next.gaps.filter((g) => g.dataset === "payroll").length} payroll entries`,
-  );
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();

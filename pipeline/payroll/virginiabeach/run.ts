@@ -27,6 +27,7 @@ import { readVbPages, vbPositions, type VbRow } from "./read.ts";
 import { z } from "zod";
 import { arcgisLayer, readArcgisRows } from "../../lib/arcgis.ts";
 import { readJson } from "../../lib/read-json.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const titleCase = (s: string) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
@@ -34,20 +35,6 @@ const listWords = (xs: readonly string[]) =>
   xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
 const pct = (a: number, b: number) => Math.round((a / b) * 100);
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const words = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return `${MONTHS[m! - 1]} ${d}, ${y}`;

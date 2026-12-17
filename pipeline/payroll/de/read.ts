@@ -10,12 +10,12 @@
 // from the year and a running number, which stays in memory. Columns are found by header name; a
 // missing or extra column, a count that isn't a non-negative number, a fund outside the five, or a
 // program unit and fund listed twice in a year stops the run.
-import { execFileSync } from "node:child_process";
 import { createReadStream } from "node:fs";
 import { readSection1, type Section1 } from "../../budgets/de/act.ts";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { FUNDS, ROW_COLUMNS } from "./config.ts";
+import { pdfLayoutText } from "../../lib/pdf.ts";
 
 export interface DeRow {
   year: number;
@@ -203,10 +203,7 @@ export function dePositions(
  * poppler's pdftotext -layout and split into pages at form feeds.
  */
 export function actSection1(path: string): Section1 {
-  const pages = execFileSync("pdftotext", ["-layout", path, "-"], {
-    encoding: "utf8",
-    maxBuffer: 256 * 1024 * 1024,
-  }).split("\f");
+  const pages = pdfLayoutText(path).split("\f");
   return readSection1((p) => pages[p - 1] ?? "", pages.length);
 }
 

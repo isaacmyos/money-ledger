@@ -9,11 +9,11 @@
 // becomes one row with no pay, rate, hire date or schedule, under a key made from the year and a
 // running number, which stays in memory. Columns are found by header name; a missing or extra column, a count that isn't a
 // non-negative number, or an organization code listed twice in a year stops the run.
-import { execFileSync } from "node:child_process";
 import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { ROW_COLUMNS } from "./config.ts";
+import { pdfLayoutText } from "../../lib/pdf.ts";
 
 export interface MdRow {
   year: number;
@@ -219,10 +219,7 @@ const LINE = new RegExp(
 
 /** The book's text, columns kept in place (poppler's pdftotext -layout). */
 export function bookText(path: string): string {
-  return execFileSync("pdftotext", ["-layout", path, "-"], {
-    encoding: "utf8",
-    maxBuffer: 256 * 1024 * 1024,
-  });
+  return pdfLayoutText(path);
 }
 
 /**

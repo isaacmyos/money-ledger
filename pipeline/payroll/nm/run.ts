@@ -29,6 +29,7 @@ import {
 } from "./config.ts";
 import { fetchNm } from "./fetch.ts";
 import { readNmBranches, readNmYear, type NmBranchRow, type NmYearRows } from "./read.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 export const NM_BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 
@@ -36,20 +37,6 @@ const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 const num = (n: number) => n.toLocaleString("en-US");
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
 const pct = (a: number, b: number) => `${Math.round((a / b) * 100)} percent`;
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 /** "2026-07-13" to "July 13, 2026". */
 const inWords = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);

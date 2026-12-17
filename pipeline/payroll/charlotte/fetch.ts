@@ -7,8 +7,6 @@
 // exceededTransferLimit) is asked again in two halves of its span of annual rates, until every
 // answer is whole. Two seconds between requests; an answer that is the server's "Error performing
 // query operation" is dropped and asked again after twenty seconds.
-import { existsSync, unlinkSync } from "node:fs";
-import { join } from "node:path";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { slugify } from "../lib/aggregate.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
@@ -25,7 +23,7 @@ import {
   underUrl,
   type Span,
 } from "./config.ts";
-import { arcgisAnswer, type ArcgisAnswer } from "../../lib/arcgis.ts";
+import { arcgisAnswer, type ArcgisAnswer, refuseArcgisError } from "../../lib/arcgis.ts";
 import { readJson } from "../../lib/read-json.ts";
 
 export type Cached = { path: string; entry: RawFileEntry };
@@ -79,41 +77,22 @@ export function readCounts(path: string, keys: readonly string[]): Map<string, n
   return out;
 }
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
 /**
- * cachePayrollFile, asked again when the server answers with a gateway error or with its own
- * query error (which comes as HTTP 200): the bad answer is dropped from the cache and the manifest.
+ * cachePayrollFile, asked again (six tries, twenty seconds apart) when the server answers with a
+ * gateway error or with its own query error, which comes as HTTP 200 and is never cached.
  */
-async function cache(
+const cache = (
   o: PayrollFetchOptions,
   url: string,
   relPath: string,
   label: string,
   json = true,
-): Promise<Cached> {
-  for (let attempt = 1; ; attempt++) {
-    let got: Cached | null = null;
-    let problem = "";
-    try {
-      got = await cachePayrollFile(o, url, relPath, label);
-      if (json && readAnswerFile(got.path).error !== undefined)
-        problem = `server error ${JSON.stringify(readAnswerFile(got.path).error).slice(0, 80)}`;
-    } catch (error) {
-      const gateway = error instanceof Error && /^HTTP 50[234] /.test(error.message);
-      if (!gateway || o.offline) throw error;
-      problem = (error as Error).message.slice(0, 12);
-    }
-    if (problem === "" && got !== null) return got;
-    if (o.offline || attempt === 6) throw new Error(`${url}: ${problem}`);
-    const i = o.manifest.entries.findIndex((e) => e.url === url);
-    if (i >= 0) o.manifest.entries.splice(i, 1);
-    const abs = join(o.repoRoot, relPath);
-    if (existsSync(abs)) unlinkSync(abs);
-    o.log(`${problem}; asking again in twenty seconds`);
-    await sleep(20_000);
-  }
-}
+): Promise<Cached> =>
+  cachePayrollFile(o, url, relPath, label, {
+    attempts: 6,
+    retryDelayMs: 20_000,
+    ...(json ? { verify: refuseArcgisError } : {}),
+  });
 
 const NAME = "City of Charlotte Salary Data";
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;

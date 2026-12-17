@@ -10,11 +10,10 @@
 // give on a server). The names live only in one map in memory while a file streams, and are gone
 // when it ends. The cached file, the manifest's sha256 and everything after are of the rewritten
 // file; no name is written to disk. (Phoenix's adapter does the same with its CSV files.)
-import { spawn } from "node:child_process";
 import type { RawFileEntry } from "../../lib/manifest.ts";
-import { userAgent } from "../../lib/useragent.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { entitiesUrl, fileUrl, UT, UT_COLUMNS, UT_YEARS } from "./config.ts";
+import { curl, textTransform } from "../../lib/fetch/index.ts";
 
 /** The key every pay line carries that names the person, and the columns put in its place. */
 export const NAME_KEY = "employee_name";
@@ -133,67 +132,15 @@ export async function* withoutNames(chunks: AsyncIterable<string>): AsyncGenerat
   }
 }
 
-/** curl's output as text chunks (honest User-Agent, HTTP errors fail the stream). */
-function curlText(url: string): { text: () => AsyncGenerator<string>; kill: () => void } {
-  const child = spawn(
-    "curl",
-    ["--silent", "--show-error", "--location", "--fail", "--user-agent", userAgent(), url],
-    { stdio: ["ignore", "pipe", "pipe"] },
-  );
-  let stderr = "";
-  child.stderr.on("data", (d: Buffer) => (stderr += d.toString()));
-  const exited = new Promise<number>((resolve) => child.on("close", (code) => resolve(code ?? 1)));
-  async function* text(): AsyncGenerator<string> {
-    const decoder = new TextDecoder("utf-8", { fatal: true });
-    for await (const chunk of child.stdout) yield decoder.decode(chunk as Buffer, { stream: true });
-    yield decoder.decode();
-    const code = await exited;
-    if (code !== 0) throw new Error(`curl exited ${code} for ${url}: ${stderr.trim()}`);
-  }
-  return { text, kill: () => child.kill() };
-}
-
-/** A fetch-shaped download through curl whose body is `transform` of the text. */
-function curlFetch(transform: (t: AsyncIterable<string>) => AsyncGenerator<string>): typeof fetch {
-  return async (input) => {
-    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-    const curl = curlText(url);
-    const encoder = new TextEncoder();
-    const lines = transform(curl.text());
-    const body = new ReadableStream<Uint8Array>({
-      async pull(controller) {
-        try {
-          let batch = "";
-          for (let i = 0; i < 2000; i++) {
-            const next = await lines.next();
-            if (next.done) {
-              if (batch !== "") controller.enqueue(encoder.encode(batch));
-              controller.close();
-              return;
-            }
-            batch += next.value;
-          }
-          controller.enqueue(encoder.encode(batch));
-        } catch (error) {
-          curl.kill();
-          controller.error(error);
-        }
-      },
-    });
-    return new Response(body, { status: 200 });
-  };
-}
-
 /**
- * A fetch-shaped download through curl whose body is the file without names (`withoutNames`). The
- * body errors if curl fails or the JSON ends early, so a cut file is never cached.
+ * A download through curl whose body is the answer without names (`withoutNames`): the names never
+ * reach the disk. The body errors if curl fails or the JSON ends early, so a cut answer is never
+ * cached.
  */
-export const strippingFetch: typeof fetch = curlFetch(withoutNames);
+export const strippingFetch = curl({ transform: textTransform(withoutNames) });
 
-/** The same through curl, the text as it comes (the entity list, which holds no names). */
-export const plainFetch: typeof fetch = curlFetch(async function* (t) {
-  yield* t;
-});
+/** The same through curl, as it comes (the entity list, which holds no names). */
+export const plainFetch = curl();
 
 export interface UtRaw {
   years: { year: number; path: string; entry: RawFileEntry }[];
@@ -210,7 +157,7 @@ export async function fetchUtah(
   const opts: PayrollFetchOptions = {
     ...o,
     pauseMs: UT.pauseMs,
-    fetchImpl: o.fetchImpl ?? strippingFetch,
+    transport: o.transport ?? strippingFetch,
   };
   const out: UtRaw["years"] = [];
   for (const y of years) {
@@ -223,7 +170,7 @@ export async function fetchUtah(
     out.push({ year: y, path, entry });
   }
   const entities = await cachePayrollFile(
-    { ...opts, fetchImpl: o.fetchImpl ?? plainFetch },
+    { ...opts, transport: o.transport ?? plainFetch },
     entitiesUrl,
     entitiesPath,
     "Transparent Utah's list of entities and the fiscal years each has compensation for",

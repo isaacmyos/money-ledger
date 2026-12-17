@@ -38,21 +38,8 @@ import type {
   Schedule,
   YearBasis,
 } from "./types.ts";
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
+import { MONTHS } from "../../lib/months.ts";
+import { dollarsToCents } from "../../lib/money.ts";
 
 // ---------- Years ----------
 
@@ -109,8 +96,6 @@ export interface PersonPay {
   published: boolean;
 }
 
-const cents = (dollars: number) => Math.round(dollars * 100);
-
 /**
  * One pay record per person. With "identical-repeats" an exact copy of a person's row is dropped
  * (counted in `repeats`) and a row that differs is added (counted in `merged`); with "sum" every
@@ -125,11 +110,15 @@ export function personEarnings(
   let repeats = 0;
   let merged = 0;
   for (const r of rows) {
-    const parts = { regular: cents(r.regular), overtime: cents(r.overtime), other: cents(r.other) };
+    const parts = {
+      regular: dollarsToCents(r.regular),
+      overtime: dollarsToCents(r.overtime),
+      other: dollarsToCents(r.other),
+    };
     const sum = parts.regular + parts.overtime + parts.other;
     const next: PersonPay = {
       ...parts,
-      total: r.total === null ? sum : cents(r.total),
+      total: r.total === null ? sum : dollarsToCents(r.total),
       published: r.total !== null,
     };
     const prev = pay.get(r.person);

@@ -10,12 +10,11 @@
 // `min(row) OVER (PARTITION BY name)` would give on a server). The names live only in one map in
 // memory while a file streams, and are gone when it ends. The cached file, the manifest's sha256
 // and everything after are of the rewritten file; no name is written to disk.
-import { spawn } from "node:child_process";
 import type { RawFileEntry } from "../../lib/manifest.ts";
-import { userAgent } from "../../lib/useragent.ts";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { PHX, PHX_RESOURCES, resourceUrl } from "./config.ts";
+import { curl, textTransform } from "../../lib/fetch/index.ts";
 
 /** The name column the City's files open with, and the two columns put in its place. */
 export const NAME_COLUMN = "Name";
@@ -62,52 +61,12 @@ export async function* withoutNames(chunks: AsyncIterable<string>): AsyncGenerat
 }
 
 /**
- * A fetch-shaped download through curl (honest User-Agent, redirects followed, HTTP errors fail)
- * whose body is the file without names (`withoutNames`). Node's fetch through the workspace proxy
- * crashed between crawl-delayed requests on this portal (pipeline/checkbooks/phoenix/fetch.ts), so
- * curl reads the file. The body errors if curl fails, so a cut file is never cached.
+ * A download through curl whose body is the file without names (`withoutNames`): the names never
+ * reach the disk. Node's fetch through the workspace proxy crashed between crawl-delayed requests on
+ * this portal (pipeline/checkbooks/phoenix/fetch.ts). The body errors if curl fails, so a cut file
+ * is never cached.
  */
-export const strippingFetch: typeof fetch = async (input) => {
-  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-  const child = spawn(
-    "curl",
-    ["--silent", "--show-error", "--location", "--fail", "--user-agent", userAgent(), url],
-    { stdio: ["ignore", "pipe", "pipe"] },
-  );
-  let stderr = "";
-  child.stderr.on("data", (d: Buffer) => (stderr += d.toString()));
-  const exited = new Promise<number>((resolve) => child.on("close", (code) => resolve(code ?? 1)));
-  async function* text(): AsyncGenerator<string> {
-    const decoder = new TextDecoder("utf-8", { fatal: true });
-    for await (const chunk of child.stdout) yield decoder.decode(chunk as Buffer, { stream: true });
-    yield decoder.decode();
-    const code = await exited;
-    if (code !== 0) throw new Error(`curl exited ${code} for ${url}: ${stderr.trim()}`);
-  }
-  const encoder = new TextEncoder();
-  const lines = withoutNames(text());
-  const body = new ReadableStream<Uint8Array>({
-    async pull(controller) {
-      try {
-        let batch = "";
-        for (let i = 0; i < 2000; i++) {
-          const next = await lines.next();
-          if (next.done) {
-            if (batch !== "") controller.enqueue(encoder.encode(batch));
-            controller.close();
-            return;
-          }
-          batch += next.value;
-        }
-        controller.enqueue(encoder.encode(batch));
-      } catch (error) {
-        child.kill();
-        controller.error(error);
-      }
-    },
-  });
-  return new Response(body, { status: 200 });
-};
+export const strippingFetch = curl({ transform: textTransform(withoutNames) });
 
 export interface PhxRaw {
   years: { year: number; path: string; entry: RawFileEntry }[];
@@ -122,7 +81,7 @@ export async function fetchPhoenix(
   const opts: PayrollFetchOptions = {
     ...o,
     pauseMs: PHX.pauseMs,
-    fetchImpl: o.fetchImpl ?? strippingFetch,
+    transport: o.transport ?? strippingFetch,
   };
   const out: PhxRaw["years"] = [];
   for (const y of years) {

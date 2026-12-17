@@ -28,6 +28,7 @@ import { fetchMemphis, readCount, readCountsBy } from "./fetch.ts";
 import { memPositions, readMemGroups, type MemGroup } from "./read.ts";
 import { arcgisItem, arcgisLayer } from "../../lib/arcgis.ts";
 import { readJson } from "../../lib/read-json.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const usd = (n: number) =>
@@ -35,20 +36,6 @@ const usd = (n: number) =>
 const millions = (n: number) => `$${(n / 1e6).toFixed(1)} million`;
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
 const pct = (a: number, b: number) => Math.round((a / b) * 100);
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const words = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return `${MONTHS[m! - 1]} ${d}, ${y}`;

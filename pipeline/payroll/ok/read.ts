@@ -1,10 +1,10 @@
 // Reading Oklahoma's cached DataStore answers (fetch.ts) into the sums run.ts checks and the rows
 // the shared aggregation takes. Every amount is read as exact cents.
-import { parseCents } from "../../checkbooks/lib/normalize.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { OK_CATEGORIES, okPayKind } from "./config.ts";
 import { PERSON_COLUMNS, records } from "./fetch.ts";
 import { z } from "zod";
+import { parseCents } from "../../lib/money.ts";
 
 /** The agency number as five digits: the files write "01000", "1000" or "\"01000\"". */
 export function agencyCode(raw: string | null): string {

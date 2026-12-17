@@ -27,24 +27,11 @@ import { agencyName, count, nyPositions, readGroups, text } from "./read.ts";
 import { z } from "zod";
 import { readJson } from "../../lib/read-json.ts";
 import { sodaMeta } from "../../lib/soda.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
 const pct = (a: number, b: number) => Math.round((a / b) * 100);
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const words = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return `${MONTHS[m! - 1]} ${d}, ${y}`;

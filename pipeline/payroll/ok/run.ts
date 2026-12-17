@@ -52,24 +52,13 @@ import {
   type PanelRow,
   type PersonRow,
 } from "./read.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
-const MONTHS = [
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-];
+/** The fiscal year's months, July first. */
+const FISCAL_MONTHS = [...MONTHS.slice(6), ...MONTHS.slice(0, 6)];
 /** "June 2026" for month index 11 of fiscal 2026. */
-const monthName = (fy: number, i: number) => `${MONTHS[i]} ${i < 6 ? fy - 1 : fy}`;
+const monthName = (fy: number, i: number) => `${FISCAL_MONTHS[i]} ${i < 6 ? fy - 1 : fy}`;
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
 const millions = (cents: number) => `$${f(cents / 1e8)} million`;
 const pct = (x: number, digits = 1) => `${(x * 100).toFixed(digits)} percent`;

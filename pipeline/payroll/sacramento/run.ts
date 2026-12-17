@@ -44,25 +44,12 @@ import {
 } from "./read.ts";
 import { arcgisLayer } from "../../lib/arcgis.ts";
 import { readJson } from "../../lib/read-json.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Sacramento, HR Payroll Dataset";
 const f = (n: number) => n.toLocaleString("en-US");
 const millions = (dollars: number) => `$${(dollars / 1e6).toFixed(1)} million`;
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const inWords = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return `${MONTHS[m! - 1]} ${d}, ${y}`;

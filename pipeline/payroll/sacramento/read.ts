@@ -7,6 +7,7 @@ import { earningsFromPayLines } from "../lib/aggregate.ts";
 import type { EarningsRow, PayKind, PayLine, PositionRow } from "../lib/types.ts";
 import { GROUP_FIELDS, SAC, sacPayKind } from "./config.ts";
 import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
+import { dollarsToCents } from "../../lib/money.ts";
 
 /** One group of the file: a person's pay under one department, division, title and code. */
 export interface SacGroup {
@@ -95,8 +96,6 @@ export interface SacYear {
   pensionAlsoEmployees: number;
 }
 
-const cents = (d: number) => Math.round(d * 100);
-
 /**
  * A year's groups to positions and earnings. The pension payroll is left out. A person's positions
  * are the department, division and title they were paid under; the one that paid them regular pay
@@ -124,7 +123,7 @@ export function toShared(groups: readonly SacGroup[]): SacYear {
     if (g.department === SAC.pensionDepartment) {
       if (sacPayKind(g.code) !== null)
         throw new Error(`The pension payroll has a pay code: ${g.code}`);
-      c.pension += cents(g.paid);
+      c.pension += dollarsToCents(g.paid);
       pensionKeys.add(g.person);
       continue;
     }
@@ -133,8 +132,8 @@ export function toShared(groups: readonly SacGroup[]): SacYear {
       unknown.add(g.code);
       continue;
     }
-    if (kind === null) c.notPay += cents(g.paid);
-    else c[kind] += cents(g.paid);
+    if (kind === null) c.notPay += dollarsToCents(g.paid);
+    else c[kind] += dollarsToCents(g.paid);
     lineList.push({ person: g.person, payType: g.code, amount: g.paid });
     const positions = byPerson.get(g.person) ?? new Map<string, Pos>();
     byPerson.set(g.person, positions);
@@ -150,8 +149,8 @@ export function toShared(groups: readonly SacGroup[]): SacYear {
     positions.set(pk, pos);
     if (g.lastPaid > pos.last) pos.last = g.lastPaid;
     if (kind === "regular") {
-      pos.regular += cents(g.paid);
-      regular.set(g.person, (regular.get(g.person) ?? 0) + cents(g.paid));
+      pos.regular += dollarsToCents(g.paid);
+      regular.set(g.person, (regular.get(g.person) ?? 0) + dollarsToCents(g.paid));
       if (g.paid > 0 && g.lastPaid > pos.lastRegular) pos.lastRegular = g.lastPaid;
     }
   }
@@ -220,7 +219,7 @@ export function readCodeTotals(path: string): CodeTotal[] {
     code: text(a.Earning_Code, `${path} ${i}`),
     description: text(a.Description, `${path} ${i}`),
     lines: num(a.lines, `${path} ${i}`),
-    cents: cents(num(a.paid, `${path} ${i}`)),
+    cents: dollarsToCents(num(a.paid, `${path} ${i}`)),
   }));
 }
 
@@ -232,7 +231,7 @@ export function readDepartmentTotals(
     year: Number(text(a.Year, `${path} ${i}`)),
     department: text(a.Department_Name, `${path} ${i}`),
     lines: num(a.lines, `${path} ${i}`),
-    cents: cents(num(a.paid, `${path} ${i}`)),
+    cents: dollarsToCents(num(a.paid, `${path} ${i}`)),
   }));
 }
 
@@ -244,6 +243,6 @@ export function readPeriodTotals(
     year: Number(text(a.Year, `${path} ${i}`)),
     end: isoDay(num(a.Pay_End_Date, `${path} ${i}`)),
     lines: num(a.lines, `${path} ${i}`),
-    cents: cents(num(a.paid, `${path} ${i}`)),
+    cents: dollarsToCents(num(a.paid, `${path} ${i}`)),
   }));
 }

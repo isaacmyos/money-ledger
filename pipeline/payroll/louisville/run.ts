@@ -36,6 +36,7 @@ import {
 import { fetchLouisville, readCount } from "./fetch.ts";
 import { readAllRows, readBlankNames, toShared, unlabeled, type LouRow } from "./read.ts";
 import { arcgisNumberRows, readArcgis } from "../../lib/arcgis.ts";
+import { dollarsToCents } from "../../lib/money.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME =
@@ -43,7 +44,6 @@ const NAME =
 const f = (n: number) => n.toLocaleString("en-US");
 const millions = (dollars: number) => `$${f(Math.round(dollars / 1e6))} million`;
 const millions1 = (dollars: number) => `$${(dollars / 1e6).toFixed(1)} million`;
-const cents = (x: number) => Math.round(x * 100);
 
 type ServerTotals = Map<number, { rows: number } & Record<(typeof SUM_FIELDS)[number], number>>;
 
@@ -143,8 +143,8 @@ async function main(): Promise<void> {
       multi: rows.length - shared.people,
       unpaid: rows.filter((r) => r.total === 0).length,
       settlement: rows.filter((r) => r.job === "Fire Settlement").length,
-      incentive: rows.reduce((s, r) => s + cents(r.incentive), 0) / 100,
-      unlabeled: rows.reduce((s, r) => s + cents(unlabeled(r)), 0) / 100,
+      incentive: rows.reduce((s, r) => s + dollarsToCents(r.incentive), 0) / 100,
+      unlabeled: rows.reduce((s, r) => s + dollarsToCents(unlabeled(r)), 0) / 100,
       unlabeledRows: rows.filter((r) => Math.abs(unlabeled(r)) >= 0.005).length,
       parks: y.agencies.find((a) => a.code === "PARKS")?.n ?? 0,
     };
@@ -172,7 +172,7 @@ async function main(): Promise<void> {
       publishedCheck(
         yr,
         y.wages.regular,
-        Math.round(cents(t.Regular_Rate) / 100),
+        Math.round(dollarsToCents(t.Regular_Rate) / 100),
         1,
         "Regular pay against Metro's figure for the Regular_Rate column, summed on its server",
         LOU.totalsSourceId,
@@ -180,7 +180,7 @@ async function main(): Promise<void> {
       publishedCheck(
         yr,
         y.wages.overtime,
-        Math.round(cents(t.Overtime_Rate) / 100),
+        Math.round(dollarsToCents(t.Overtime_Rate) / 100),
         1,
         "Overtime against Metro's figure for the Overtime_Rate column, summed on its server",
         LOU.totalsSourceId,
@@ -188,7 +188,7 @@ async function main(): Promise<void> {
       publishedCheck(
         yr,
         Math.round(e.incentive),
-        Math.round(cents(t.Incentive_Allowance) / 100),
+        Math.round(dollarsToCents(t.Incentive_Allowance) / 100),
         1,
         "Incentive and allowance pay (part of other pay) against Metro's figure for the Incentive_Allowance column, summed on its server",
         LOU.totalsSourceId,
@@ -274,7 +274,7 @@ async function main(): Promise<void> {
   const police2022 =
     (byYear.get(2022) ?? [])
       .filter((r) => r.department === "Louisville Metro Police Department")
-      .reduce((s, r) => s + cents(unlabeled(r)), 0) / 100;
+      .reduce((s, r) => s + dollarsToCents(unlabeled(r)), 0) / 100;
   const notes = [
     "Louisville and Jefferson County merged their governments into Louisville/Jefferson County Metro Government, which serves the whole county. Census files the merged government as one municipal government, a city government (its unit is \"Louisville-Jefferson County\", of the municipal type), not as a county, so this file is compared with Census's city government count for Louisville; the county offices on Metro's payroll, such as the County Attorney and the Coroner, are in both.",
     ...(a25 === undefined

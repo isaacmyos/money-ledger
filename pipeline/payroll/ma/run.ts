@@ -32,25 +32,12 @@ import {
 } from "./config.ts";
 import { fetchMa } from "./fetch.ts";
 import { readMaDepartments, readMaTotals, readMaYear, type MaYearRows } from "./read.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "Massachusetts Office of the Comptroller, CTHRU Commonwealth of Massachusetts Payroll";
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 const f = (n: number) => n.toLocaleString("en-US");
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 /** "20251213" to "December 13, 2025". */
 const inWords = (ymd: string) =>
   `${MONTHS[Number(ymd.slice(4, 6)) - 1]} ${Number(ymd.slice(6, 8))}, ${ymd.slice(0, 4)}`;

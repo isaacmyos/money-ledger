@@ -35,6 +35,7 @@ import {
 import { fetchLasVegas, readCount } from "./fetch.ts";
 import { readAllRows, toShared, yearOf, type LvRow } from "./read.ts";
 import { arcgisNumberRows, readArcgis } from "../../lib/arcgis.ts";
+import { dollarsToCents } from "../../lib/money.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Las Vegas, Employee Compensation";
@@ -55,8 +56,6 @@ export function readTotals(path: string): ServerTotals {
   }
   return out;
 }
-
-const cents = (x: number) => Math.round(x * 100);
 
 async function main(): Promise<void> {
   const o = payrollRunOptions(LV.code);
@@ -99,7 +98,11 @@ async function main(): Promise<void> {
       }),
     );
     if (sig.size !== rows.length) throw new Error(`${y}: ${rows.length - sig.size} repeated rows`);
-    if (Math.abs(cents(rows.reduce((s, r) => s + r.gross, 0)) - cents(t.Gross_Wages)) > 1)
+    if (
+      Math.abs(
+        dollarsToCents(rows.reduce((s, r) => s + r.gross, 0)) - dollarsToCents(t.Gross_Wages),
+      ) > 1
+    )
       throw new Error(`${y}: Gross_Wages read differ from the server's sum`);
   }
 

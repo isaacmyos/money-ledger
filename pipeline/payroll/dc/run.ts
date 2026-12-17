@@ -35,6 +35,7 @@ import {
   type DcGroup,
   type RateForm,
 } from "./read.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const usd = (cents: number) =>
@@ -43,20 +44,6 @@ const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
 const pct = (a: number, b: number) => Math.round((a / b) * 100);
 const listWords = (xs: readonly string[]) =>
   xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const words = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return `${MONTHS[m! - 1]} ${d}, ${y}`;

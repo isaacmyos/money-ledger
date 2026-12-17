@@ -15,9 +15,9 @@
 // sha256 and everything after are of that masked copy), and the manifest records the person-list
 // URLs the same way; a year's pages are reused only together, and fetched again together.
 import { randomBytes } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { sha256OfFile } from "../../checkbooks/lib/stream-download.ts";
+import { hashFile, nodeFetch, type Transport } from "../../lib/fetch/index.ts";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import {
@@ -185,17 +185,17 @@ export function records<R extends z.ZodType>(path: string, record: R): Promise<z
 }
 
 /**
- * Write the salt as SALT in a cached person-list page (the portal echoes the query) and return
- * the masked copy's sha256 and size.
+ * Requests whose answers are cached with the salt written as SALT (the portal echoes the query),
+ * so the salt never reaches the disk.
  */
-export async function maskSalt(
-  path: string,
-  salt: string,
-): Promise<{ sha256: string; bytes: number }> {
-  const text = readFileSync(path, "utf8");
+function maskingSalt(salt: string): Transport {
   if (!/^[0-9a-f]{32}$/.test(salt)) throw new Error("Not a salt");
-  writeFileSync(path, text.split(salt).join(SALT_PLACEHOLDER));
-  return sha256OfFile(path);
+  return async (url, init) => {
+    const response = await nodeFetch(url, init);
+    if (!response.ok) return response;
+    const text = (await response.text()).split(salt).join(SALT_PLACEHOLDER);
+    return new Response(text, { status: response.status, headers: response.headers });
+  };
 }
 
 /** A year's person-list pages, reused when every page is cached and verified, else fetched. */
@@ -212,7 +212,7 @@ async function cachePersons(
     const entry = o.manifest.entries.find((e) => e.url === masked(page));
     const path = join(o.repoRoot, personPath(y.fy, page));
     if (entry === undefined || !existsSync(path)) break;
-    if ((await sha256OfFile(path)).sha256 !== entry.sha256) break;
+    if ((await hashFile(path)).sha256 !== entry.sha256) break;
     cached.push({ entry: { ...entry, label: label(page), path: personPath(y.fy, page) }, path });
     if ((await records(path, z.unknown())).length < OK.pageRows) {
       const extra = o.manifest.entries.find((e) => e.url === masked(page + 1));
@@ -230,19 +230,14 @@ async function cachePersons(
   for (let page = 0; ; page++) {
     const real = sqlUrl(personSql(y, salt, page));
     const got = await cachePayrollFile(
-      { ...o, pauseMs: OK.pauseMs },
+      { ...o, pauseMs: OK.pauseMs, transport: maskingSalt(salt) },
       real,
       personPath(y.fy, page),
       label(page),
     );
-    // The cached page and the manifest keep the query with the salt masked.
-    const i = o.manifest.entries.findIndex((e) => e.url === real);
-    const entry = {
-      ...o.manifest.entries[i]!,
-      url: masked(page),
-      ...(await maskSalt(got.path, salt)),
-    };
-    o.manifest.entries.splice(i, 1, entry);
+    // The manifest keeps the query with the salt masked too.
+    const entry = { ...got.entry, url: masked(page) };
+    o.manifest.entries.splice(o.manifest.entries.indexOf(got.entry), 1, entry);
     out.push({ entry, path: got.path });
     const n = (await records(got.path, z.unknown())).length;
     if (n < OK.pageRows) break;

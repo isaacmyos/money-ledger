@@ -52,6 +52,7 @@ import {
 import { z } from "zod";
 import { readJson } from "../../lib/read-json.ts";
 import { sodaMeta } from "../../lib/soda.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -60,20 +61,6 @@ const f2 = (n: number) =>
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const words = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return `${MONTHS[m! - 1]} ${d}, ${y}`;

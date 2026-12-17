@@ -8,6 +8,7 @@ import type { EarningsRow, PositionRow, Schedule } from "../lib/types.ts";
 import { BAL_COLUMNS, HOURLY_BELOW, ROW_FIELDS } from "./config.ts";
 import { arcgisAnswer, arcgisCount, arcgisLayer, readArcgis } from "../../lib/arcgis.ts";
 import { readJson } from "../../lib/read-json.ts";
+import { dollarsToCents } from "../../lib/money.ts";
 
 /** One group of the statistics answer. */
 export interface BalGroup {
@@ -125,8 +126,6 @@ export interface BalYearRows {
   noTitlePaid40k: number;
 }
 
-const cents = (d: number) => Math.round(d * 100);
-
 export function readBalYear(
   groups: readonly BalGroup[],
   year: number,
@@ -152,7 +151,7 @@ export function readBalYear(
   groups.forEach((g, gi) => {
     out.rows += g.people;
     const gross = g.GrossPay;
-    if (gross !== null) out.allCents += cents(gross) * g.people;
+    if (gross !== null) out.allCents += dollarsToCents(gross) * g.people;
     const title = clean(g.JobTitle);
     if ((title === "" || title === "NA") && gross !== null && gross >= 40_000)
       out.noTitlePaid40k += g.people;
@@ -198,7 +197,7 @@ export function readBalYear(
         hired,
       });
       if (gross !== null) {
-        out.rosterCents += cents(gross);
+        out.rosterCents += dollarsToCents(gross);
         // Gross pay is one figure: the file doesn't split overtime or other pay from it.
         out.earnings.push({ person, regular: gross, overtime: 0, other: 0, total: null });
       }

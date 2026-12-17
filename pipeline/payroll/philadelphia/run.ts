@@ -39,7 +39,7 @@ import {
 } from "./read.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
-const MONTHS = ["January", "April", "July", "October"];
+const QUARTER_START = ["January", "April", "July", "October"];
 const QUARTER_END = ["March", "June", "September", "December"];
 const ORDINAL = ["first", "second", "third", "fourth"];
 
@@ -120,7 +120,7 @@ async function main(): Promise<void> {
   const first = quarters[0]!;
   const end = quarters.at(-1)!;
   notes.push(
-    `The City's file gives each employee's pay quarter by quarter; a year here is its four quarters added up. The file starts in the ${ORDINAL[first.quarter - 1]} quarter of ${first.year} (${MONTHS[first.quarter - 1]} to ${QUARTER_END[first.quarter - 1]}) and runs to the ${ORDINAL[end.quarter - 1]} quarter of ${end.year} (${MONTHS[end.quarter - 1]} to ${QUARTER_END[end.quarter - 1]}), so ${first.year} and ${end.year}, which it holds only in part, are not shown.`,
+    `The City's file gives each employee's pay quarter by quarter; a year here is its four quarters added up. The file starts in the ${ORDINAL[first.quarter - 1]} quarter of ${first.year} (${QUARTER_START[first.quarter - 1]} to ${QUARTER_END[first.quarter - 1]}) and runs to the ${ORDINAL[end.quarter - 1]} quarter of ${end.year} (${QUARTER_START[end.quarter - 1]} to ${QUARTER_END[end.quarter - 1]}), so ${first.year} and ${end.year}, which it holds only in part, are not shown.`,
   );
 
   for (const h of [...PHL_HELD_BACK].sort()) {
