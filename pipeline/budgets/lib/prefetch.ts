@@ -81,7 +81,7 @@ export async function prefetchDocuments(
   const { placeId, delayMs, refreshLabels = true, spaceRobots = false, retry } = options;
   const request = options.request ?? {};
   const only = new Set(options.only ?? process.argv.slice(2));
-  const manifestPath = join(d.repoRoot, "data", "raw-manifests", `budgets-${placeId}.json`);
+  const manifestPath = join(d.repoRoot, "data", "raw-manifests", "budgets", `${placeId}.json`);
   const manifest = readManifest(manifestPath, `budgets-${placeId}`);
   const fetchOptions: BudgetFetchOptions = {
     repoRoot: d.repoRoot,

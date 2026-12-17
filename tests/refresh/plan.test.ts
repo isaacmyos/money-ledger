@@ -163,6 +163,6 @@ describe("status", () => {
       checkbook([2020]),
       "2026-12-31",
     );
-    expect(s.change).toEqual(["YEARS in pipeline/budgets/austin/execution.ts"]);
+    expect(s.change).toEqual(["YEARS in pipeline/budgets/tx-austin/execution.ts"]);
   });
 });

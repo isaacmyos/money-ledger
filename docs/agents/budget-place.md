@@ -46,10 +46,10 @@ If a host answers the workspace with a bot block (a CloudFront, Akamai or Cloudf
 Every number needs a receipt: URL, sha256 and page. Every arithmetic check must pass, or the place is blocked with an explanation. Never estimate a number. Never mix proposed and adopted figures.
 
 ## Registering the place
-pipeline/budgets/places/index.ts is shared, and other agents' uncommitted lines may be in it. To commit only your line: copy the file aside, remove every uncommitted line that isn't yours (`git diff` shows them), run `git commit -m "..." -- pipeline/budgets/places/index.ts`, then restore the full copy so the others' lines stay in the working tree. Never commit another agent's line.
+pipeline/budgets/places.ts is shared, and other agents' uncommitted lines may be in it. To commit only your line: copy the file aside, remove every uncommitted line that isn't yours (`git diff` shows them), run `git commit -m "..." -- pipeline/budgets/places.ts`, then restore the full copy so the others' lines stay in the working tree. Never commit another agent's line.
 
 ## Rules
-- Other workers commit in this repo at the same time. Touch only pipeline/budgets/<code>/, data/budgets/<placeId>/, data/raw/budgets/<placeId>/ (gitignored), data/raw-manifests/budgets-<code>.json, data/sources/budgets-<code>.json and tests/budgets/<code>*.
+- Other workers commit in this repo at the same time. Touch only pipeline/budgets/<folder>/, data/budgets/<placeId>/, data/raw/budgets/<placeId>/ (gitignored), data/raw-manifests/budgets/<placeId>.json, data/sources/budgets/<placeId>.json and tests/budgets/<folder>*.
 - If the shared lib needs a change, don't edit it. Write the request to docs/budgets-requests.md.
 - Commit ONLY your files, by naming them in the commit command: `git commit -m "..." -- <your paths>`. That commits just those paths even if other agents staged files. Never run `git add -A`, `git commit -a` or a bare `git commit`. Messages end with:
   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

@@ -11,7 +11,10 @@ import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { htmlToText } from "../../pipeline/budgets/lib/html.ts";
 import { figureValue, parseLayoutTable } from "../../pipeline/budgets/lib/layout.ts";
 import { nameKey, normalizeLabel, tidyName } from "../../pipeline/budgets/lib/normalize.ts";
-import { parseScheduleA, parseScheduleB } from "../../pipeline/budgets/places/el-paso-changes.ts";
+import {
+  parseScheduleA,
+  parseScheduleB,
+} from "../../pipeline/budgets/tx-el-paso/el-paso-changes.ts";
 
 describe("layout tables", () => {
   const page = [

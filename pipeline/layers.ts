@@ -51,7 +51,7 @@ import {
 import { validateGapsFile } from "../schema/gaps.ts";
 import { STATES } from "./census/states.ts";
 import { cityList } from "./cities/list.ts";
-import { PLACES as BUDGET_PLACES } from "./budgets/places/index.ts";
+import { PLACES as BUDGET_PLACES } from "./budgets/places.ts";
 import { checkJson } from "./lib/read-json.ts";
 import { validateCpi } from "./prices/schema.ts";
 import { checkedDates } from "./refresh/checked.ts";
@@ -839,8 +839,8 @@ export const LAYERS: readonly Layer[] = [
       output("data/budgets/*/census-crosscheck.json", validateBudgetCrosscheck),
     ],
     receipts: {
-      sources: [`data/sources/budgets-${PLACE}.json`],
-      manifests: [`data/raw-manifests/budgets-${PLACE}.json`],
+      sources: ["data/sources/budgets/*.json"],
+      manifests: ["data/raw-manifests/budgets/*.json"],
     },
     gaps: ["budget"],
     raw: ["data/raw/budgets/"],
@@ -874,8 +874,8 @@ export const LAYERS: readonly Layer[] = [
     run: { script: "pipeline/budgets/run-execution.ts", place: placeFlags },
     outputs: [output("data/budgets/*/execution.json", validateBudgetExecution, summarizeExecution)],
     receipts: {
-      sources: ["data/sources/budgets-execution-*.json"],
-      manifests: ["data/raw-manifests/budget-execution-*.json"],
+      sources: ["data/sources/budget-execution/*.json"],
+      manifests: ["data/raw-manifests/budget-execution/*.json"],
     },
     raw: ["data/raw/budgets/*/execution/"],
     tests: ["tests/budgets/execution*.test.ts"],

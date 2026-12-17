@@ -90,13 +90,13 @@ export interface BudgetDocument {
   /** The exact file (https). */
   url: string;
   format: "pdf" | "json" | "html" | "csv" | "xlsx" | "xls";
-  /** Fingerprint of the bytes the figures were read from (also in data/raw-manifests/budgets-<placeId>.json). */
+  /** Fingerprint of the bytes the figures were read from (also in data/raw-manifests/budgets/<placeId>.json). */
   sha256: string;
   bytes: number;
   retrieved: string;
   /** Page count of a PDF; null for other formats. */
   pages: number | null;
-  /** The matching entry in data/sources/budgets-<placeId>.json. */
+  /** The matching entry in data/sources/budgets/<placeId>.json. */
   sourceId: string;
 }
 

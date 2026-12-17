@@ -1,4 +1,4 @@
-// What a place file (pipeline/budgets/places/<placeId>.ts) declares, and what the runner hands it.
+// What a place file (pipeline/budgets/<folder>/<placeId>.ts) declares, and what the runner hands it.
 // A place file lists the documents to download and, for each budget cycle, which page and table
 // holds which figure: that is the judgment a per-place agent makes and records. Everything else
 // (downloading, parsing, receipts, checks, writing) is shared.

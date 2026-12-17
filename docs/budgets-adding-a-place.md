@@ -1,12 +1,12 @@
 # Budgets: adding a place
 
-A recipe for an agent adding one place's budgets. Read [budgets-method.md](budgets-method.md) first: it defines stages, roles, bases, receipts and the checks. The two pilots are worked examples: `pipeline/budgets/places/4824000.ts` (El Paso, PDF books) and `pipeline/budgets/places/2743000.ts` (Minneapolis, a ClearGov book read through its data API).
+A recipe for an agent adding one place's budgets. Read [budgets-method.md](budgets-method.md) first: it defines stages, roles, bases, receipts and the checks. The two pilots are worked examples: `pipeline/budgets/tx-el-paso/4824000.ts` (El Paso, PDF books) and `pipeline/budgets/mn-minneapolis/2743000.ts` (Minneapolis, a ClearGov book read through its data API).
 
 You make the judgments (which document, which table, which column, which basis). The code does the reading, the receipts and the arithmetic. Never type a figure by hand.
 
 ## Rules
 
-- Touch only `pipeline/budgets/places/<placeId>.ts` (plus a helper file next to it if the place needs a parser, like `el-paso-changes.ts`), or, for a state, your own folder `pipeline/budgets/<code>/` (place file, readers and your `aliases.ts`, see "Stage aliases" below); `pipeline/budgets/places/index.ts`; and the outputs the runner writes: `data/budgets/<placeId>/`, `data/sources/budgets-<placeId>.json`, `data/raw-manifests/budgets-<placeId>.json`. Shared code changes go through the budgets owner.
+- Touch only your place's folder `pipeline/budgets/<folder>/`, named by its slug with "/" as "-" (`mn`, `tx-el-paso`; `tests/refresh/registry.test.ts` fails on any other name): the place file `<placeId>.ts`, readers, a helper if the place needs a parser (like `tx-el-paso/el-paso-changes.ts`) and your `aliases.ts` (see "Stage aliases" below); `pipeline/budgets/places.ts`; and the outputs the runner writes: `data/budgets/<placeId>/`, `data/sources/budgets/<placeId>.json`, `data/raw-manifests/budgets/<placeId>.json`. Shared code changes go through the budgets owner.
 - Fetch only with curl or the runner (both send the shared User-Agent from `pipeline/lib/useragent.ts`). No page-by-page web tools, no added headers (Referer, cookies), no CAPTCHA or login workarounds. A site that refuses (403, a login page) is recorded as unavailable in the place file's notes, with the URL and the status you saw.
 - Downloads are untrusted: put scratch copies in a new empty folder (for example `/tmp/budgets-<placeId>/`), and run Python on them only with `python3 -I`.
 
@@ -76,7 +76,7 @@ If the all-funds table is split by fund rather than department (Boise prints all
 
 ## 3. Write the place file
 
-Copy the shape of `places/4824000.ts`:
+Copy the shape of `tx-el-paso/4824000.ts`:
 
 ```ts
 export const PLACE: PlaceBudgetSpec = {
@@ -125,14 +125,14 @@ If Census's year has no readable adopted book, set `comparisons: []` and say why
 
 The stage check reads a column header for a stage word ("Proposed", "Enacted"...). When a publisher's own shorthand names its stage but the general words do not recognise it (`Governor's Rec 2026`, `EOS 25 Fcst 2026`), the budgets lead may approve an alias (ask in `docs/budgets-requests.md`; never add one unapproved; an alias the lead approved on request may carry `approved: "YYYY-MM-DD"`). Each place declares its approved aliases in its own folder, so places never edit a shared table:
 
-- `pipeline/budgets/<code>/aliases.ts`, exporting `ALIASES: readonly StageAlias[]` (`import type { StageAlias } from "../lib/stage-aliases.ts"`), or
-- `pipeline/budgets/<code>/aliases.py`, which prints a JSON list of `{pattern, flags?, stage, publisher, meaning}` when run as `python3 -I aliases.py` (`pattern` is JavaScript regular-expression source).
+- `pipeline/budgets/<folder>/aliases.ts`, exporting `ALIASES: readonly StageAlias[]` (`import type { StageAlias } from "../lib/stage-aliases.ts"`), or
+- `pipeline/budgets/<folder>/aliases.py`, which prints a JSON list of `{pattern, flags?, stage, publisher, meaning}` when run as `python3 -I aliases.py` (`pattern` is JavaScript regular-expression source).
 
 `lib/stage-aliases.ts` finds and loads every such file when it starts; you register nothing. Each entry names a `pattern` that matches a **whole** column header as your place file records it (it must start with `^` and end with `$`), the `stage` (`proposed` or `adopted`), the `publisher` whose shorthand it is and what it `meaning`s. A header matching an alias names that stage and only that stage; the general "not a budget" words (estimate, forecast...) are not applied to it. The loader refuses an unanchored pattern, a missing field, or the same pattern declared twice. Aliases apply to every place's headers, so keep each pattern specific to its publisher's wording. Cover each alias with a case in `tests/budgets/stage-aliases.test.ts` (or your own test file) including a header it must not match. Only an alias that would serve every place belongs in `GENERIC_ALIASES` in the lib, and that goes through the budgets owner.
 
 ## 4. Run and fix
 
-Register the place in `places/index.ts`, then:
+Register the place in `places.ts`, then:
 
 ```sh
 npx tsx pipeline/budgets/run.ts --place <placeId>

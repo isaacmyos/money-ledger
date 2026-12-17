@@ -8,7 +8,7 @@
 // mylrc.sdlegislature.gov answers with "Content-Encoding: gzip" whether or not the client asks for
 // it, so the bytes curl receives are the gzip transfer encoding of the PDF. Those bytes are decoded
 // (zlib, decompression only; nothing is run), the result must be a PDF, and the PDF is what is
-// cached and hashed in the manifest (data/raw-manifests/budgets-46.json). Pass document ids to
+// cached and hashed in the manifest (data/raw-manifests/budgets/46.json). Pass document ids to
 // fetch only those.
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";

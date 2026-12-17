@@ -1,13 +1,13 @@
 // Budget execution pipeline: how much of each budget has been spent, by agency or fund and fiscal
 // year, for the places that publish budget and actual spending side by side in one dataset
-// (places/execution.ts; docs/budgets-method.md, "Budget and spending so far").
+// (execution-places.ts; docs/budgets-method.md, "Budget and spending so far").
 //
 //   npx tsx pipeline/budgets/run-execution.ts                    every place
 //   npx tsx pipeline/budgets/run-execution.ts --place 0644000    one place (repeatable)
 //   npx tsx pipeline/budgets/run-execution.ts --offline          from cached queries only
 //
-// Writes data/budgets/<placeId>/execution.json, data/sources/budgets-execution-<placeId>.json and
-// data/raw-manifests/budget-execution-<placeId>.json. A failed check writes nothing for the place.
+// Writes data/budgets/<placeId>/execution.json, data/sources/budget-execution/<placeId>.json and
+// data/raw-manifests/budget-execution/<placeId>.json. A failed check writes nothing for the place.
 // Cached queries are reused while their sha256 matches; to refresh a place, delete
 // data/raw/budgets/<placeId>/execution/ and run it online.
 import { dirname, join } from "node:path";
@@ -23,7 +23,7 @@ import {
   loadExecutionDocuments,
   type ExecutionPlaceSpec,
 } from "./lib/execution.ts";
-import { EXECUTION_PLACES } from "./places/execution.ts";
+import { EXECUTION_PLACES } from "./execution-places.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const log = (line: string) => console.log(line);
@@ -51,7 +51,7 @@ async function runPlace(spec: ExecutionPlaceSpec, offline: boolean, today: strin
     );
   await writeJsonIfChanged(join(ROOT, "data", "budgets", spec.placeId, "execution.json"), file);
   await writeJsonIfChanged(
-    join(ROOT, "data", "sources", `budgets-execution-${spec.placeId}.json`),
+    join(ROOT, "data", "sources", "budget-execution", `${spec.placeId}.json`),
     validateSources(executionSources(spec, docs), `budget-execution-${spec.placeId} sources`),
   );
 }

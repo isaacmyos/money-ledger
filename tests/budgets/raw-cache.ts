@@ -18,7 +18,7 @@ export function hasPdftotext(): boolean {
 }
 
 export function rawCached(placeId: string): boolean {
-  const path = join(ROOT, "data", "raw-manifests", `budgets-${placeId}.json`);
+  const path = join(ROOT, "data", "raw-manifests", "budgets", `${placeId}.json`);
   if (!existsSync(path)) return false;
   const manifest = JSON.parse(readFileSync(path, "utf8")) as Manifest;
   return manifest.entries.every((e) => existsSync(join(ROOT, e.path)));

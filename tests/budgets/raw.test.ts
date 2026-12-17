@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { assembleCycles } from "../../pipeline/budgets/lib/assemble.ts";
 import { contextFor, loadDocuments } from "../../pipeline/budgets/lib/context.ts";
 import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
-import { PLACES } from "../../pipeline/budgets/places/index.ts";
+import { PLACES } from "../../pipeline/budgets/places.ts";
 import {
   ROOT,
   committedCycle,

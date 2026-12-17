@@ -338,7 +338,7 @@ Budgets (budget books).
 - **Run.** `npm run refresh -- budgets [--place <place>]`: by hand, because a person adds each new book to the place's file once it is published; reading PDFs needs pdftotext and pdfplumber
 - **Entry point.** `pipeline/budgets/run.ts`
 - **Writes.** `data/budgets/*/fy*.json`, `data/budgets/*/census-crosscheck.json`
-- **Receipts.** `data/sources/budgets-<id>.json`, `data/raw-manifests/budgets-<id>.json`
+- **Receipts.** `data/sources/budgets/*.json`, `data/raw-manifests/budgets/*.json`
 - **Gaps.** its `budget` entries in `data/gaps.json`
 - **Setting.** `cycles` in `pipeline/budgets/{folder}/{id}.ts`: add the proposed book when it is released and the adopted book after passage (docs/budgets-adding-a-place.md, "Write the place file")
 - **Due.** 0 months after the next year begins, our allowance because a fiscal year's adopted budget is passed before the year begins
@@ -354,7 +354,7 @@ Budget and spending so far.
 - **Run.** `npm run refresh -- budget-execution [--place <place>]`: scheduled monthly
 - **Entry point.** `pipeline/budgets/run-execution.ts`
 - **Writes.** `data/budgets/*/execution.json`
-- **Receipts.** `data/sources/budgets-execution-*.json`, `data/raw-manifests/budget-execution-*.json`
+- **Receipts.** `data/sources/budget-execution/*.json`, `data/raw-manifests/budget-execution/*.json`
 - **Setting.** `YEARS` in `pipeline/budgets/{folder}/execution.ts`: add the new fiscal year when the dataset has it (Austin: FY and QUARTER; Boston: FY and the quoted definition; San Diego: FIRST, LAST and NOT_IN_ACTUALS)
 - **Due.** 2 months after the next year begins, our allowance because a dataset usually adds the new fiscal year within its first months
 - **Note.** Read each comparison line the run prints: a difference that grows needs a reason in the place's spec before merging, and a newer annual report can move a comparison year.

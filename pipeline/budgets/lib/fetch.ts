@@ -1,6 +1,6 @@
 // Budget books through the shared fetch client (pipeline/lib/fetch/), kept under
 // data/raw/budgets/<placeId>/ with their sha256 in the place's manifest
-// (data/raw-manifests/budgets-<placeId>.json). Books are read with curl, robots.txt included,
+// (data/raw-manifests/budgets/<placeId>.json). Books are read with curl, robots.txt included,
 // sending only the honest User-Agent: several cities' servers answer Node's fetch with TLS
 // errors. Downloads are untrusted bytes: hashed and handed to pdftotext or JSON.parse, never
 // executed or unpacked.

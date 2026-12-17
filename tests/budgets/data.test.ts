@@ -14,7 +14,7 @@ import {
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { checkCycle, failures } from "../../pipeline/budgets/lib/checks.ts";
 import { figureFingerprint } from "../../pipeline/budgets/lib/fingerprint.ts";
-import { PLACES } from "../../pipeline/budgets/places/index.ts";
+import { PLACES } from "../../pipeline/budgets/places.ts";
 import type { Manifest } from "../../pipeline/lib/manifest.ts";
 
 const DATA = join(import.meta.dirname, "..", "..", "data");
@@ -37,8 +37,12 @@ describe("budget data", () => {
   for (const placeId of placeIds) {
     describe(placeId, () => {
       const files = cycles(placeId);
-      const sources = validateSources(readJson(join(DATA, "sources", `budgets-${placeId}.json`)));
-      const manifest = readJson(join(DATA, "raw-manifests", `budgets-${placeId}.json`)) as Manifest;
+      const sources = validateSources(
+        readJson(join(DATA, "sources", "budgets", `${placeId}.json`)),
+      );
+      const manifest = readJson(
+        join(DATA, "raw-manifests", "budgets", `${placeId}.json`),
+      ) as Manifest;
 
       it("has at least one cycle, each named for its file", () => {
         expect(files.length).toBeGreaterThan(0);

@@ -18,7 +18,7 @@ export async function loadDocuments(
   manifestPath: string;
   manifest: ReturnType<typeof readManifest>;
 }> {
-  const manifestPath = join(root, "data", "raw-manifests", `budgets-${spec.placeId}.json`);
+  const manifestPath = join(root, "data", "raw-manifests", "budgets", `${spec.placeId}.json`);
   const manifest = readManifest(manifestPath, `budgets-${spec.placeId}`);
   const docs = new Map<string, LoadedDocument>();
   for (const d of spec.documents) {

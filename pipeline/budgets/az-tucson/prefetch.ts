@@ -1,0 +1,17 @@
+// Download Tucson's budget documents one at a time before the runner reads them from the cache:
+//
+//   npx tsx pipeline/budgets/az-tucson/prefetch.ts && npx tsx pipeline/budgets/run.ts --place 0477000 --offline
+//
+// Neither host sets a Crawl-delay (see ./documents.ts), but downloads are still spaced delayMs
+// apart. The shared downloader (lib/fetch.ts: honest User-Agent, robots.txt guard, sha256 manifest)
+// does each download. Documents already cached and matching the manifest are not fetched again.
+// Pass document ids to fetch only those.
+import { prefetchDocuments } from "../lib/prefetch.ts";
+import { DOCUMENTS } from "./documents.ts";
+
+await prefetchDocuments({
+  placeId: "0477000",
+  documents: DOCUMENTS,
+  delayMs: 5_000,
+  refreshLabels: false,
+});

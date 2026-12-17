@@ -4,7 +4,7 @@
 //
 // A place declares its tables (./execution-soda.ts builds them from Socrata queries); this file
 // downloads the queries (data/raw/budgets/<placeId>/execution/, manifest
-// data/raw-manifests/budget-execution-<placeId>.json), runs the checks, and assembles the file.
+// data/raw-manifests/budget-execution/<placeId>.json), runs the checks, and assembles the file.
 // Every figure is a sum the publisher's own portal computed, so each has one URL as its receipt.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -21,7 +21,8 @@ import {
 } from "../../../schema/budgets.ts";
 import type { Source } from "../../../schema/types.ts";
 import { adoptCached } from "../../lib/fetch/index.ts";
-import { readManifest, type Manifest } from "../../lib/manifest.ts";
+import { manifestSchema, readManifest, type Manifest } from "../../lib/manifest.ts";
+import { readJson } from "../../lib/read-json.ts";
 import { fetchBudgetFile } from "./fetch.ts";
 import { pdfPageCount, pdfPageText } from "../../lib/pdf.ts";
 
@@ -38,7 +39,8 @@ export interface ExecutionDocSpec {
   publisher?: string;
   terms?: string;
   /**
-   * Another pipeline's manifest (data/raw-manifests/<name>.json) that already holds this URL: its
+   * Another pipeline's manifest (data/raw-manifests/<name>.json, so "checkbooks/0644000") that
+   * already holds this URL: its
    * cached bytes are reused, with their sha256 and retrieval date, instead of downloading again.
    */
   seedFrom?: string;
@@ -82,7 +84,13 @@ export async function loadExecutionDocuments(
   manifestPath: string;
   manifest: Manifest;
 }> {
-  const manifestPath = join(root, "data", "raw-manifests", `budget-execution-${spec.placeId}.json`);
+  const manifestPath = join(
+    root,
+    "data",
+    "raw-manifests",
+    "budget-execution",
+    `${spec.placeId}.json`,
+  );
   const manifest = readManifest(manifestPath, `budget-execution-${spec.placeId}`);
   const docs = new Map<
     string,
@@ -93,9 +101,9 @@ export async function loadExecutionDocuments(
     const relPath = `data/raw/budgets/${spec.placeId}/execution/${d.file}`;
     const ctx = { repoRoot: root, manifest, ...opts };
     if (d.seedFrom !== undefined) {
-      const from = readManifest(
+      const from = readJson(
         join(root, "data", "raw-manifests", `${d.seedFrom}.json`),
-        d.seedFrom,
+        manifestSchema,
       );
       await adoptCached(ctx, from, d.url, relPath, d.title);
     }
@@ -271,7 +279,7 @@ export function assembleExecution(
   };
 }
 
-/** One source per downloaded document, for data/sources/budgets-execution-<placeId>.json. */
+/** One source per downloaded document, for data/sources/budget-execution/<placeId>.json. */
 export function executionSources(
   spec: ExecutionPlaceSpec,
   docs: ReadonlyMap<string, { spec: ExecutionDocSpec; document: BudgetDocument }>,

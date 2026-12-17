@@ -11,12 +11,12 @@ Budget figures are plans. They are not what was spent (Census and the audited re
 | `schema/budgets.ts` | Types and runtime validation (the contract) |
 | `pipeline/budgets/run.ts` | The runner: `npx tsx pipeline/budgets/run.ts [--place <placeId>] [--offline]` |
 | `pipeline/budgets/lib/` | Shared code: download (`fetch.ts`), PDF text (`pdf.ts`, `pdf_numbers.py`), layout tables (`layout.ts`), names (`normalize.ts`), tables and receipts (`build.ts`), checks (`checks.ts`), assembly (`assemble.ts`), Census cross-check (`census.ts`) |
-| `pipeline/budgets/places/<placeId>.ts` | One file per place: its documents and which page and table holds which figure. Registered in `places/index.ts` |
+| `pipeline/budgets/<folder>/<placeId>.ts` | One file per place: its documents and which page and table holds which figure. Registered in `places.ts` |
 | `data/budgets/<placeId>/<cycle>.json` | One budget cycle (`fy2027`, or `fy2026-2027` for a biennium) |
 | `data/budgets/<placeId>/census-crosscheck.json` | Adopted all-funds budget against Census general expenditure, or why that comparison cannot be made |
 | `data/raw/budgets/<placeId>/` | The downloaded books (not committed) |
-| `data/raw-manifests/budgets-<placeId>.json` | URL, sha256, bytes and retrieval date of each downloaded file |
-| `data/sources/budgets-<placeId>.json` | One `Source` per document, merged by the site build with every other pipeline's sources |
+| `data/raw-manifests/budgets/<placeId>.json` | URL, sha256, bytes and retrieval date of each downloaded file |
+| `data/sources/budgets/<placeId>.json` | One `Source` per document, merged by the site build with every other pipeline's sources |
 | `tests/budgets/` | Unit tests, data tests (CI), re-extraction from the raw books (local), the Minneapolis port check (local) |
 
 ## The record
@@ -133,7 +133,7 @@ Minneapolis has no comparison: Census's latest year is 2023, and the City's adop
 
 ### Minneapolis (2743000)
 
-Ported from the Minneapolis ledger (`source/scripts/build_data.py`), which read the 2027-28 Mayor's Recommended Budget from ClearGov's dynamic tables. Those tables are read here from ClearGov's public API (`gw.cleargov.com/api/cleardocs/26434/pages/<page>/...`), the data behind the book's pages, so each figure has a URL and sha256. `tests/budgets/minneapolis-port.test.ts` confirms every figure equals the table the ledger saved, and that the API still serves the same tables.
+Ported from the Minneapolis ledger (`source/scripts/build_data.py`), which read the 2027-28 Mayor's Recommended Budget from ClearGov's dynamic tables. Those tables are read here from ClearGov's public API (`gw.cleargov.com/api/cleardocs/26434/pages/<page>/...`), the data behind the book's pages, so each figure has a URL and sha256. `tests/budgets/mn-minneapolis-port.test.ts` confirms every figure equals the table the ledger saved, and that the API still serves the same tables.
 
 | Table | ClearGov page | Used for |
 | --- | --- | --- |
@@ -175,11 +175,11 @@ How much of a year's budget has been spent, and budgets by program, for the plac
 | `pipeline/budgets/lib/execution.ts` | Download (through `fetch.ts`, so robots.txt and the cache rules are the budget books'), the shared checks, assembly, sources |
 | `pipeline/budgets/lib/execution-soda.ts` | A table from two SoQL queries (`pipeline/lib/soda.ts`): sums grouped by agency (or by agency and program), and the same sums over all the rows; `tableFromSums`, the shared reader the other portals' answers are turned into; a `scale` for a dataset kept in thousands; definitions from an attached data dictionary where the dataset's columns have none |
 | `pipeline/budgets/lib/execution-arcgis.ts`, `execution-ckan.ts` | The same two queries on an ArcGIS layer (statistics queries; definitions from the layer's field descriptions; as-of from its last data edit) and on a CKAN DataStore resource (`datastore_search_sql`; definitions quoted from the dataset's description; as-of from the resource's last change) |
-| `pipeline/budgets/sandiego/execution.ts` | San Diego's two CSV files (budget, actuals) read as text (`ctx.text`), summed in cents by year, scope and department; the only place whose budget and spending are two datasets, matched on the same department, fund and account columns |
+| `pipeline/budgets/ca-san-diego/execution.ts` | San Diego's two CSV files (budget, actuals) read as text (`ctx.text`), summed in cents by year, scope and department; the only place whose budget and spending are two datasets, matched on the same department, fund and account columns |
 | `pipeline/budgets/lib/execution-acfr.ts`, `execution-checkbook.ts`, `execution-book.ts` | The second figures: a printed cell of an annual report's budgetary comparison schedule, a checkbook's year total (`data/checkbooks/`), a budget book's adopted total (`data/budgets/<id>/<cycle>.json`) |
-| `pipeline/budgets/<place>/execution.ts` | One spec per place: the dataset, the columns and their definitions, the years and scopes, and the comparisons. Registered in `pipeline/budgets/places/execution.ts` |
+| `pipeline/budgets/<place>/execution.ts` | One spec per place: the dataset, the columns and their definitions, the years and scopes, and the comparisons. Registered in `pipeline/budgets/execution-places.ts` |
 | `data/budgets/<placeId>/execution.json` | The record |
-| `data/sources/budgets-execution-<placeId>.json`, `data/raw-manifests/budget-execution-<placeId>.json` | One source per query or report; the downloads' URLs and sha256 |
+| `data/sources/budget-execution/<placeId>.json`, `data/raw-manifests/budget-execution/<placeId>.json` | One source per query or report; the downloads' URLs and sha256 |
 | `data/raw/budgets/<placeId>/execution/` | The cached query answers and reports (not committed) |
 | `site/pages/budget-execution.ts` | The Budget tab's section; `site/pages/agencies.ts` (`executionCard`) the agency pages' card; `site/ask/execution-facts.ts` what `get_budget` returns |
 | `tests/budgets/execution.test.ts`, `execution-data.test.ts`, `tests/site/budget-execution.test.ts`, `e2e/budget-execution.spec.ts` | Schema, reader and checks on samples; committed data, comparisons and a rebuild from the cache (local); pages and Ask; the browser at 390 and 1280 px with axe |

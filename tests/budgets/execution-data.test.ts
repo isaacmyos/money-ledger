@@ -15,7 +15,7 @@ import {
   executionContext,
   loadExecutionDocuments,
 } from "../../pipeline/budgets/lib/execution.ts";
-import { EXECUTION_PLACES } from "../../pipeline/budgets/places/execution.ts";
+import { EXECUTION_PLACES } from "../../pipeline/budgets/execution-places.ts";
 import type { Manifest } from "../../pipeline/lib/manifest.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -45,10 +45,10 @@ describe("budget execution data", () => {
     describe(id, () => {
       const file = fileOf(id);
       const sources = validateSources(
-        readJson(join(DATA, "sources", `budgets-execution-${id}.json`)),
+        readJson(join(DATA, "sources", "budget-execution", `${id}.json`)),
       );
       const manifest = readJson(
-        join(DATA, "raw-manifests", `budget-execution-${id}.json`),
+        join(DATA, "raw-manifests", "budget-execution", `${id}.json`),
       ) as Manifest;
 
       it("passes the shared checks again", () => {

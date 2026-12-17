@@ -1,14 +1,14 @@
 // Budgets pipeline: each place's proposed and adopted budgets, read from its own budget books.
 //
-//   npx tsx pipeline/budgets/run.ts                      every place in places/index.ts
+//   npx tsx pipeline/budgets/run.ts                      every place in places.ts
 //   npx tsx pipeline/budgets/run.ts --place 4824000      one place (repeatable)
 //   npx tsx pipeline/budgets/run.ts --offline            build from cached raw files only
 //
 // For each place: download its documents (data/raw/budgets/<placeId>/, manifest in
-// data/raw-manifests/budgets-<placeId>.json), read the tables its place file points at, run the
+// data/raw-manifests/budgets/<placeId>.json), read the tables its place file points at, run the
 // arithmetic and labeling checks (any failure blocks the place and nothing of it is written),
 // confirm every PDF figure with a second extractor (pdfplumber) when installed, and write
-// data/budgets/<placeId>/<cycle>.json, census-crosscheck.json and data/sources/budgets-<placeId>.json.
+// data/budgets/<placeId>/<cycle>.json, census-crosscheck.json and data/sources/budgets/<placeId>.json.
 // Idempotent: cached files are reused while their sha256 matches, and outputs are rewritten only
 // when their content changes.
 import { dirname, join } from "node:path";
@@ -23,7 +23,7 @@ import { assembleCycles } from "./lib/assemble.ts";
 import { contextFor, loadDocuments } from "./lib/context.ts";
 import { hasPdfplumber } from "../lib/pdf.ts";
 import type { PlaceBudgetSpec } from "./lib/place.ts";
-import { PLACES } from "./places/index.ts";
+import { PLACES } from "./places.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const log = (line: string) => console.log(line);
@@ -60,7 +60,7 @@ async function runPlace(spec: PlaceBudgetSpec, offline: boolean, today: string):
     terms: d.spec.terms,
   }));
   await writeJsonIfChanged(
-    join(ROOT, "data", "sources", `budgets-${spec.placeId}.json`),
+    join(ROOT, "data", "sources", "budgets", `${spec.placeId}.json`),
     validateSources(sources, `budgets-${spec.placeId} sources`),
   );
 }

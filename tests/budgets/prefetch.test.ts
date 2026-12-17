@@ -20,7 +20,7 @@ const docs: PrefetchDocument[] = [
 let root: string;
 let events: string[];
 
-const manifestPath = () => join(root, "data", "raw-manifests", `budgets-${PLACE}.json`);
+const manifestPath = () => join(root, "data", "raw-manifests", "budgets", `${PLACE}.json`);
 const readManifestFile = (): Manifest => JSON.parse(readFileSync(manifestPath(), "utf8"));
 
 function cache(doc: PrefetchDocument, label: string): void {
@@ -41,7 +41,7 @@ function cache(doc: PrefetchDocument, label: string): void {
     sha256: sha256Hex(bytes),
     bytes: bytes.length,
   });
-  mkdirSync(join(root, "data", "raw-manifests"), { recursive: true });
+  mkdirSync(join(root, "data", "raw-manifests", "budgets"), { recursive: true });
   writeFileSync(manifestPath(), JSON.stringify(manifest));
 }
 
