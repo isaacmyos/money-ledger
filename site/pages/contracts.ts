@@ -11,7 +11,8 @@
 import type { ContractDataset, ContractPeriod } from "../../schema/contracts.ts";
 import { card, grid, note, pageHead, stack } from "../ui/components/kit.ts";
 import { count, money } from "../ui/format.ts";
-import { esc as escape } from "../ui/html.ts";
+import { dataRow, dataTable, linkOr, muted } from "../ui/components/data-table.ts";
+import { esc, escText } from "../ui/html.ts";
 import { agencyPageHref } from "./agencies-paths.ts";
 import { pagedAgencies } from "./agencies.ts";
 import type { AgencyContracts } from "./contracts-data.ts";
@@ -25,15 +26,12 @@ import {
   recordWord,
   valueWord,
 } from "./contracts-data.ts";
-import { reportDateWords } from "./findings-depth-data.ts";
 import { seeIt } from "./gap-tabs.ts";
-import { payeeHrefs } from "./grants.ts";
 import { extraData } from "./extras-data.ts";
+import { reportDateWords } from "./findings-depth-data.ts";
+import { payeeHrefs } from "./payees.ts";
 import type { Context } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
-
-/** Sources pad names with runs of spaces; a browser shows one. */
-const esc = (text: string): string => escape(text.replace(/ {2,}/g, " "));
 
 /** Agencies shown by name in the lead year; the rest are one line. */
 const AGENCY_ROWS = 15;
@@ -41,21 +39,8 @@ const AGENCY_ROWS = 15;
 const NOT_PAYMENTS =
   "Contract values are what a contract allows or awards, not money paid. They are never added to the checkbook's payments, and the datasets here are never added to each other.";
 
-function table(caption: string, heads: readonly string[], rows: readonly string[]): string {
-  return `<div class="st-wrap" tabindex="0" role="region" aria-label="${esc(caption)}"><table class="st-table gr-table"><caption class="sr">${esc(caption)}</caption><thead><tr>${heads
-    .map((h, i) => `<th scope="col"${i > 0 ? ' class="st-num"' : ""}>${esc(h)}</th>`)
-    .join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
-}
-
-const row = (head: string, ...cells: string[]): string =>
-  `<tr><th scope="row">${head}</th>${cells.map((x) => `<td>${x}</td>`).join("")}</tr>`;
-
-const muted = (s: string) => `<span class="muted">${esc(s)}</span>`;
-const link = (name: string, href: string | null) =>
-  href === null ? esc(name) : `<a href="${esc(href)}">${esc(name)}</a>`;
-
 /** "Fiscal year 2026 (July 2025 to June 2026)" → "Fiscal 2026"; "Calendar year 2026" → "2026". */
-const shortLabel = (p: ContractPeriod): string =>
+const shortLabel = (p: Pick<ContractPeriod, "label" | "year">): string =>
   /^Active on /.test(p.label)
     ? p.label
     : /^Fiscal year (\d{4})/.test(p.label)
@@ -66,8 +51,8 @@ function yearsCard(c: Context, d: ContractDataset): string {
   const rows = [...d.periods]
     .reverse()
     .map((p) =>
-      row(
-        `${esc(shortLabel(p))}${p.complete ? "" : `<span class="st-sub">${d.basis === "committed" ? "Not final" : "So far"}</span>`}`,
+      dataRow(
+        `${escText(shortLabel(p))}${p.complete ? "" : `<span class="st-sub">${d.basis === "committed" ? "Not final" : "So far"}</span>`}`,
         esc(count(p.count)),
         esc(money(p.total)),
       ),
@@ -77,8 +62,13 @@ function yearsCard(c: Context, d: ContractDataset): string {
   return card({
     title: d.basis === "active" ? "The list" : "By year",
     level: 3,
-    cap: esc(d.yearDefinition),
-    body: table(`${d.name} by year`, ["Year", unit, valueWord(d)], rows),
+    cap: escText(d.yearDefinition),
+    body: dataTable({
+      caption: `${d.name} by year`,
+      heads: ["Year", unit, valueWord(d)],
+      rows,
+      className: "gr-table",
+    }),
     foot: chips(
       ...d.sourceIds.map((id) =>
         sourceChip(c.data, id, `${d.name}, every year`, [], undefined, "contracts"),
@@ -90,17 +80,17 @@ function yearsCard(c: Context, d: ContractDataset): string {
 function vendorsCard(d: ContractDataset, p: ContractPeriod, hrefOf: (n: string) => string | null) {
   const v = p.vendors;
   const lines = v.rows.map((x) =>
-    row(
-      `${link(x.name, hrefOf(x.name))}${x.kind === "g" ? `<span class="st-sub">Government</span>` : ""}`,
+    dataRow(
+      `${linkOr(x.name, hrefOf(x.name))}${x.kind === "g" ? `<span class="st-sub">Government</span>` : ""}`,
       esc(count(x.count)),
       esc(money(x.amount)),
     ),
   );
   if (v.otherNamed !== 0)
-    lines.push(row(muted("Every other organization"), "", esc(money(v.otherNamed))));
+    lines.push(dataRow(muted("Every other organization"), "", esc(money(v.otherNamed))));
   if (v.notNamed !== 0 || v.notNamedCount > 0)
     lines.push(
-      row(
+      dataRow(
         muted("Not named: people, names not confirmed as organizations, and rows with no vendor"),
         esc(count(v.notNamedCount)),
         esc(money(v.notNamed)),
@@ -109,8 +99,13 @@ function vendorsCard(d: ContractDataset, p: ContractPeriod, hrefOf: (n: string) 
   return card({
     title: "Largest vendors",
     level: 3,
-    cap: `${esc(p.label)}. Organizations only; people are never named.`,
-    body: table(`Largest vendors, ${d.name}, ${p.label}`, ["Vendor", "Count", valueWord(d)], lines),
+    cap: `${escText(p.label)}. Organizations only; people are never named.`,
+    body: dataTable({
+      caption: `Largest vendors, ${d.name}, ${p.label}`,
+      heads: ["Vendor", "Count", valueWord(d)],
+      rows: lines,
+      className: "gr-table",
+    }),
   });
 }
 
@@ -128,15 +123,15 @@ function agenciesCard(
   const shown = p.byAgency.slice(0, AGENCY_ROWS);
   const rest = p.byAgency.slice(AGENCY_ROWS);
   const lines = shown.map((a) =>
-    row(
-      link(a.name, a.name === "Not recorded" ? null : agencyHref(a.name)),
+    dataRow(
+      linkOr(a.name, a.name === "Not recorded" ? null : agencyHref(a.name)),
       esc(count(a.count)),
       esc(money(a.amount)),
     ),
   );
   if (rest.length > 0)
     lines.push(
-      row(
+      dataRow(
         muted(`Every other (${count(rest.length)})`),
         esc(count(rest.reduce((s, a) => s + a.count, 0))),
         esc(money(rest.reduce((s, a) => s + a.amount, 0))),
@@ -145,30 +140,34 @@ function agenciesCard(
   return card({
     title: `By ${(d.agencyField ?? "agency").toLowerCase()}`,
     level: 3,
-    cap: esc(p.label),
-    body: table(
-      `${d.name} by ${d.agencyField ?? "agency"}, ${p.label}`,
-      [d.agencyField ?? "Agency", "Count", valueWord(d)],
-      lines,
-    ),
+    cap: escText(p.label),
+    body: dataTable({
+      caption: `${d.name} by ${d.agencyField ?? "agency"}, ${p.label}`,
+      heads: [d.agencyField ?? "Agency", "Count", valueWord(d)],
+      rows: lines,
+      className: "gr-table",
+    }),
   });
 }
 
 function methodsCard(d: ContractDataset, p: ContractPeriod): string {
   if (p.byMethod === null || d.methodField === null) return "";
   const m = p.byMethod;
-  const lines = m.rows.map((x) => row(esc(x.name), esc(count(x.count)), esc(money(x.amount))));
+  const lines = m.rows.map((x) =>
+    dataRow(escText(x.name), esc(count(x.count)), esc(money(x.amount))),
+  );
   if (m.other !== 0 || m.otherCount > 0)
-    lines.push(row(muted("Every other"), esc(count(m.otherCount)), esc(money(m.other))));
+    lines.push(dataRow(muted("Every other"), esc(count(m.otherCount)), esc(money(m.other))));
   return card({
     title: `By ${d.methodField.toLowerCase()}`,
     level: 3,
-    cap: esc(p.label),
-    body: table(
-      `${d.name} by ${d.methodField}, ${p.label}`,
-      [d.methodField, "Count", valueWord(d)],
-      lines,
-    ),
+    cap: escText(p.label),
+    body: dataTable({
+      caption: `${d.name} by ${d.methodField}, ${p.label}`,
+      heads: [d.methodField, "Count", valueWord(d)],
+      rows: lines,
+      className: "gr-table",
+    }),
   });
 }
 
@@ -182,17 +181,17 @@ function datasetSection(
   return stack(
     // One line of source, then the tables; what's counted and what the amounts mean fold under
     // it, so the first table is on the first screen on desktop (the definitions run to 100 words).
-    `<h2 class="gr-h2" id="ct-${esc(d.id)}">${esc(d.name)}</h2>
-<p class="cap">Published by the ${esc(d.publisher)}; the data as of ${esc(reportDateWords(d.asOf))}.</p>
-<details class="note-more"><summary>What's counted and what the amounts are</summary><div class="note-more-body"><p class="cap">${esc(d.coverage)}</p>
-<p class="cap"><strong>What the amounts are:</strong> ${esc(d.valueDefinition)}</p></div></details>`,
+    `<h2 class="gr-h2" id="ct-${escText(d.id)}">${escText(d.name)}</h2>
+<p class="cap">Published by the ${escText(d.publisher)}; the data as of ${escText(reportDateWords(d.asOf))}.</p>
+<details class="note-more"><summary>What's counted and what the amounts are</summary><div class="note-more-body"><p class="cap">${escText(d.coverage)}</p>
+<p class="cap"><strong>What the amounts are:</strong> ${escText(d.valueDefinition)}</p></div></details>`,
     // Shorter lists beside each other first, then the long vendor list beside the methods.
     grid(2, yearsCard(c, d), agenciesCard(d, p, agencyHref)),
     grid(2, vendorsCard(d, p, hrefOf), methodsCard(d, p)),
     d.notes.length === 0
       ? ""
       : note(
-          `<ul>${d.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`,
+          `<ul>${d.notes.map((n) => `<li>${escText(n)}</li>`).join("")}</ul>`,
           "Notes on this dataset",
         ),
   );
@@ -223,7 +222,7 @@ export function contractsPage(c: Context): ContractsPage | null {
   const crumbs = `<nav class="pe-crumbs" aria-label="Breadcrumb"><ol><li><a href="/${esc(c.file.place.slug)}/agencies/">Payees</a></li><li><span aria-current="page">${title}</span></li></ol></nav>`;
   const head = pageHead({
     title,
-    sub: `What ${esc(govWords(c))} agreed to buy and from whom, from ${f.datasets.length === 1 ? "its own dataset" : "its own datasets"}: by year, agency, vendor and method. ${esc(NOT_PAYMENTS)}`,
+    sub: `What ${esc(govWords(c))} agreed to buy and from whom, from ${f.datasets.length === 1 ? "its own dataset" : "its own datasets"}: by year, agency, vendor and method. ${escText(NOT_PAYMENTS)}`,
   });
   const body = `<div class="pe"><div class="gr">${crumbs}${head}${stack(
     ...f.datasets.map((d) => datasetSection(c, d, hrefOf, agencyHref)),
@@ -256,11 +255,11 @@ export function contractsLine(c: Pick<Context, "data" | "file">): string {
       d.basis === "active"
         ? `one list of open ${recordWord(d)}${d.agencyField === null ? ", by vendor" : ", by agency and vendor"}`
         : `${recordWord(d)} by year, ${d.agencyField === null ? "" : "agency, "}vendor${d.methodField === null ? "" : " and type"}`;
-    return `<p class="cap gr-link"><a href="${esc(contractsHref(c))}">${esc(contractsTitle(f))}</a>: ${esc(by)}, from the ${esc(d.publisher)} (${esc(d.name)}). ${esc(p.label)}: ${esc(money(p.total))}, ${esc(valuePhrase(d))}, not money paid.</p>`;
+    return `<p class="cap gr-link"><a href="${escText(contractsHref(c))}">${escText(contractsTitle(f))}</a>: ${escText(by)}, from the ${escText(d.publisher)} (${escText(d.name)}). ${escText(p.label)}: ${esc(money(p.total))}, ${escText(valuePhrase(d))}, not money paid.</p>`;
   }
   const gap = contractsGap(c.data, c.file.place.id);
   if (gap === undefined) return "";
-  return `<p class="cap gr-link">Contracts aren't on this site: ${esc(gap.text)}${gap.links.length === 0 ? "" : ` ${seeIt(gap).replace(/^<p>|<\/p>$/g, "")}`}</p>`;
+  return `<p class="cap gr-link">Contracts aren't on this site: ${escText(gap.text)}${gap.links.length === 0 ? "" : ` ${seeIt(gap).replace(/^<p>|<\/p>$/g, "")}`}</p>`;
 }
 
 /** An agency page's card: the agency's contracts in each dataset, by year. */
@@ -272,19 +271,25 @@ export function agencyContractsCard(c: Context, rows: readonly AgencyContracts[]
       const lines = [...a.years]
         .reverse()
         .map((y) =>
-          row(
-            `${esc(/^Fiscal year (\d{4})/.test(y.label) ? `Fiscal ${y.year}` : /^Active on/.test(y.label) ? y.label : String(y.year))}${y.complete ? "" : `<span class="st-sub">So far</span>`}`,
+          dataRow(
+            `${escText(shortLabel(y))}${y.complete ? "" : `<span class="st-sub">So far</span>`}`,
             esc(count(y.count)),
             esc(money(y.amount)),
           ),
         );
-      return `<p class="cap">${esc(d.name)}, as ${esc(a.names.map((n) => `“${n}”`).join(" and "))}. ${esc(d.valueDefinition)}</p>${table(`${d.name} by year`, ["Year", "Count", valueWord(d)], lines)}`;
+      const table = dataTable({
+        caption: `${d.name} by year`,
+        heads: ["Year", "Count", valueWord(d)],
+        rows: lines,
+        className: "gr-table",
+      });
+      return `<p class="cap">${escText(d.name)}, as ${escText(a.names.map((n) => `“${n}”`).join(" and "))}. ${escText(d.valueDefinition)}</p>${table}`;
     })
     .join("");
   return card({
     id: "contracts",
     title: "Contracts",
-    cap: `${esc(NOT_PAYMENTS)} <a href="${esc(contractsHref(c))}">Every agency's contracts</a>.`,
+    cap: `${escText(NOT_PAYMENTS)} <a href="${escText(contractsHref(c))}">Every agency's contracts</a>.`,
     body,
   });
 }

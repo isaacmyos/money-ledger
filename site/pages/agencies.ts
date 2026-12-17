@@ -11,7 +11,8 @@ import type { Amount } from "../../schema/types.ts";
 import { card, grid, kpis, note, nstats, pageHead, stack, type Kpi } from "../ui/components/kit.ts";
 import { figure } from "../ui/figure.ts";
 import { count, date, money, percent, show, wholeChange } from "../ui/format.ts";
-import { esc as escape } from "../ui/html.ts";
+import { dataTable } from "../ui/components/data-table.ts";
+import { esc, escText } from "../ui/html.ts";
 import { agencyWords, capitalWord } from "./agency-words.ts";
 import { layersWithData, placeAgencies, type AgencyFacts } from "./agency-join.ts";
 import { agencyCrosswalk, agencyPageHref } from "./agencies-paths.ts";
@@ -27,8 +28,6 @@ import type { Context } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
 import { REPO_URL } from "../repo.ts";
 
-/** Sources pad names with runs of spaces; a browser shows one. */
-const esc = (text: string): string => escape(text.replace(/ {2,}/g, " "));
 const v = (amount: number): Amount => ({ kind: "value", amount });
 const fy = (y: number) => `fiscal ${y}`;
 const and = (xs: readonly string[]) =>
@@ -51,7 +50,7 @@ export function pagedAgencies(c: Pick<Context, "data" | "file">): AgencyFacts[] 
 }
 
 function crumbs(c: Context, unitMany: string, name: string): string {
-  return `<nav class="pe-crumbs" aria-label="Breadcrumb"><ol><li><a href="/${esc(c.file.place.slug)}/agencies/">Payees</a></li><li><span>${esc(capitalWord(unitMany))}</span></li><li><span aria-current="page">${esc(name)}</span></li></ol></nav>`;
+  return `<nav class="pe-crumbs" aria-label="Breadcrumb"><ol><li><a href="/${esc(c.file.place.slug)}/agencies/">Payees</a></li><li><span>${escText(capitalWord(unitMany))}</span></li><li><span aria-current="page">${escText(name)}</span></li></ol></nav>`;
 }
 
 /** Who the place's government is, in a sentence: "Minnesota's state government", "the city government". */
@@ -59,11 +58,6 @@ const govWho = (c: Context) =>
   c.file.place.kind === "city" ? `the ${c.govNoun}` : `${c.name}'s state government`;
 
 // ---------- Blocks ----------
-
-/** A small table: no figure buttons, so a page of many years and payees stays light. */
-function table(label: string, heads: readonly string[], rows: readonly string[]): string {
-  return `<div class="st-wrap" tabindex="0" role="region" aria-label="${esc(label)}"><table class="st-table"><caption class="sr">${esc(label)}</caption><thead><tr>${heads.map((h, i) => `<th scope="col"${i === 0 ? "" : ' class="st-num"'}>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
-}
 
 function paidCard(c: Context, a: AgencyFacts): string {
   const cb = a.checkbook!;
@@ -75,7 +69,7 @@ function paidCard(c: Context, a: AgencyFacts): string {
       before === undefined || !y.complete || !before.complete || before.amount <= 0
         ? "–"
         : wholeChange(y.amount / before.amount - 1);
-    return `<tr><th scope="row">${esc(y.complete ? `Fiscal ${y.fiscalYear}` : `Fiscal ${y.fiscalYear} so far`)}</th><td class="st-num">${esc(money(y.amount))}</td><td class="st-num">${esc(change)}</td></tr>`;
+    return `<tr><th scope="row">${escText(y.complete ? `Fiscal ${y.fiscalYear}` : `Fiscal ${y.fiscalYear} so far`)}</th><td class="st-num">${esc(money(y.amount))}</td><td class="st-num">${escText(change)}</td></tr>`;
   });
   const names = a.entry.checkbook?.names ?? [];
   const precision =
@@ -85,8 +79,12 @@ function paidCard(c: Context, a: AgencyFacts): string {
   return card({
     id: "ag-paid",
     title: "Paid, by year",
-    cap: `What the checkbook records as paid by the ${esc(words.one)} ${esc(quoted(names))}, each ${c.file.place.kind === "city" ? "" : "state "}fiscal year. Change is before inflation, between complete years.${precision}`,
-    body: table(`${a.entry.name}: paid by year`, ["Year", "Paid", "Change"], rows),
+    cap: `What the checkbook records as paid by the ${escText(words.one)} ${escText(quoted(names))}, each ${c.file.place.kind === "city" ? "" : "state "}fiscal year. Change is before inflation, between complete years.${precision}`,
+    body: dataTable({
+      caption: `${a.entry.name}: paid by year`,
+      heads: ["Year", "Paid", "Change"],
+      rows,
+    }),
     foot: chips(
       checkbookChip(
         c.data,
@@ -104,13 +102,13 @@ function payeesCard(c: Context, a: AgencyFacts): string {
   const p = cb.payees;
   if (p === null)
     return note(
-      `<p>The checkbook doesn't say which ${esc(words.one)} paid each payee in a form this site reads, so there's no list of whom this one paid.</p>`,
+      `<p>The checkbook doesn't say which ${escText(words.one)} paid each payee in a form this site reads, so there's no list of whom this one paid.</p>`,
       "Whom it paid",
     );
   const links = payeeLinks(c);
   const rows = p.top.map(
     (t) =>
-      `<tr><th scope="row">${links === null ? esc(t.name) : `<a href="${esc(links.payee(t.name))}">${esc(t.name)}</a>`}</th><td class="st-num">${esc(money(t.amount))}</td></tr>`,
+      `<tr><th scope="row">${links === null ? escText(t.name) : `<a href="${escText(links.payee(t.name))}">${escText(t.name)}</a>`}</th><td class="st-num">${esc(money(t.amount))}</td></tr>`,
   );
   const lines = [
     { label: INDIVIDUALS_LABEL, amount: p.individuals },
@@ -121,14 +119,19 @@ function payeesCard(c: Context, a: AgencyFacts): string {
     .filter((l) => l.amount !== 0)
     .map(
       (l) =>
-        `<tr><th scope="row">${esc(l.label)}</th><td class="st-num">${esc(money(l.amount))}</td></tr>`,
+        `<tr><th scope="row">${escText(l.label)}</th><td class="st-num">${esc(money(l.amount))}</td></tr>`,
     );
   const filter = p.ledgerIds.length === 1 ? agencyFilterHref(c, p.ledgerIds[0]!) : null;
+  const table = dataTable({
+    caption: `Whom ${a.entry.name} paid, ${fy(p.fiscalYear)}`,
+    heads: ["Payee", "Paid"],
+    rows: [...rows, ...lines],
+  });
   return card({
     id: "ag-payees",
     title: "Whom it paid",
     cap: `${p.listed === 0 ? `No organization it paid in ${esc(fy(p.fiscalYear))} is listed by name` : `The largest of the ${esc(count(p.listed))} organizations it paid in ${esc(fy(p.fiscalYear))}`}, from the checkbook's payee records: ${esc(money(p.total))} in all. People are never named.`,
-    body: `${table(`Whom ${a.entry.name} paid, ${fy(p.fiscalYear)}`, ["Payee", "Paid"], [...rows, ...lines])}${filter === null ? "" : `<p class="cap"><a href="${esc(filter)}">Every payee it paid</a>, in the table of every payee.</p>`}`,
+    body: `${table}${filter === null ? "" : `<p class="cap"><a href="${escText(filter)}">Every payee it paid</a>, in the table of every payee.</p>`}`,
     foot: chips(
       checkbookChip(
         c.data,
@@ -161,20 +164,20 @@ function budgetCard(c: Context, a: AgencyFacts): string {
   const rows = b.rows
     .map(
       (r) =>
-        `<tr><th scope="row">${esc(r.name)}<span class="st-sub">${esc(capitalWord(SCOPE[r.scope]))}${r.original.toLowerCase() === r.name.toLowerCase() ? "" : ` · printed as “${esc(r.original)}”`}</span></th>${pl === null ? "" : `<td class="st-num">${cell(r.proposed, "proposed")}</td>`}${al === null ? "" : `<td class="st-num">${cell(r.adopted, "adopted")}</td>`}${pl !== null && al !== null ? `<td class="st-num">${r.change === null ? `<span class="muted">—</span>` : r.change === 0 ? "No change" : esc(`${r.change > 0 ? "+" : "−"}${money(Math.abs(r.change))}`)}</td>` : ""}</tr>`,
+        `<tr><th scope="row">${escText(r.name)}<span class="st-sub">${escText(capitalWord(SCOPE[r.scope]))}${r.original.toLowerCase() === r.name.toLowerCase() ? "" : ` · printed as “${escText(r.original)}”`}</span></th>${pl === null ? "" : `<td class="st-num">${cell(r.proposed, "proposed")}</td>`}${al === null ? "" : `<td class="st-num">${cell(r.adopted, "adopted")}</td>`}${pl !== null && al !== null ? `<td class="st-num">${r.change === null ? `<span class="muted">—</span>` : r.change === 0 ? "No change" : escText(`${r.change > 0 ? "+" : "−"}${money(Math.abs(r.change))}`)}</td>` : ""}</tr>`,
     )
     .join("");
   const heads = [
-    pl === null ? null : esc(pl),
-    al === null ? null : esc(al),
+    pl === null ? null : escText(pl),
+    al === null ? null : escText(al),
     pl !== null && al !== null ? "Adopted minus proposed" : null,
   ].filter((h) => h !== null);
   const notYet = al === null ? " The adopted budget isn't recorded yet." : "";
   return card({
     id: "ag-budget",
     title: "Budget",
-    cap: `Its line${b.rows.length === 1 ? "" : "s"} in ${esc(c.file.place.kind === "city" ? `the ${c.govNoun}` : c.name)}'s budget for ${esc(b.when)}, as each version of the budget prints ${b.rows.length === 1 ? "it" : "them"}: ${esc(b.cycle.cycleLabel)}.${notYet} A difference is shown only between tables on the same basis.`,
-    body: `<div class="st-wrap" tabindex="0" role="region" aria-label="${esc(`${a.entry.name}: budget`)}"><table class="st-table"><caption class="sr">${esc(`${a.entry.name} in the budget, ${b.when}`)}</caption><thead><tr><th scope="col">Line</th>${heads.map((h) => `<th scope="col" class="st-num">${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><p class="cap"><a href="/${esc(c.file.place.slug)}/budget/">The whole budget</a>, on the Budget tab.</p>`,
+    cap: `Its line${b.rows.length === 1 ? "" : "s"} in ${escText(c.file.place.kind === "city" ? `the ${c.govNoun}` : c.name)}'s budget for ${escText(b.when)}, as each version of the budget prints ${b.rows.length === 1 ? "it" : "them"}: ${escText(b.cycle.cycleLabel)}.${notYet} A difference is shown only between tables on the same basis.`,
+    body: `<div class="st-wrap" tabindex="0" role="region" aria-label="${escText(`${a.entry.name}: budget`)}"><table class="st-table"><caption class="sr">${escText(`${a.entry.name} in the budget, ${b.when}`)}</caption><thead><tr><th scope="col">Line</th>${heads.map((h) => `<th scope="col" class="st-num">${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><p class="cap"><a href="/${esc(c.file.place.slug)}/budget/">The whole budget</a>, on the Budget tab.</p>`,
   });
 }
 
@@ -196,7 +199,7 @@ function executionCard(c: Context, a: AgencyFacts): string {
     .map(({ t, l }) => {
       const head = `<th scope="row">Fiscal ${t.fiscalYear}${t.status === "in_progress" ? `<span class="st-sub">In progress, as of ${esc(date(t.asOf, "short"))}</span>` : ""}</th>`;
       if (l === null)
-        return `<tr>${head}<td class="st-note" colspan="${enc ? 4 : 3}"><span class="muted">No line in this year's data matches this ${esc(a.crosswalk.unit.one)} exactly; left out, not zero.</span></td></tr>`;
+        return `<tr>${head}<td class="st-note" colspan="${enc ? 4 : 3}"><span class="muted">No line in this year's data matches this ${escText(a.crosswalk.unit.one)} exactly; left out, not zero.</span></td></tr>`;
       return `<tr>${head}<td class="st-num">${amount(l.budget)}</td><td class="st-num">${amount(l.spent)}</td>${enc ? `<td class="st-num">${t.columns.encumbered === null ? `<span class="muted">—</span>` : amount(l.encumbered)}</td>` : ""}<td class="st-num">${l.share === null ? `<span class="muted">Not computed</span>` : esc(percent(l.share))}</td></tr>`;
     })
     .join("");
@@ -205,8 +208,8 @@ function executionCard(c: Context, a: AgencyFacts): string {
   return card({
     id: "ag-spending",
     title: "Budget and spending so far",
-    cap: `${esc(capitalWord(funds))}, from ${esc(e.file.publisher)}'s ${esc(e.file.dataset.title)}, where its line is “${esc(lead.line.original)}”: ${esc(BUDGET_KIND_WORDS[lead.table.budgetKind])} (“${esc(lead.table.columns.budget.label)}”) beside what was spent (“${esc(lead.table.columns.spent?.label ?? "")}”). A year in progress counts spending so far.`,
-    body: `<div class="st-wrap" tabindex="0" role="region" aria-label="${esc(`${a.entry.name}: budget and spending`)}"><table class="st-table"><caption class="sr">${esc(`${a.entry.name}: budget and spending by year, ${funds}`)}</caption><thead><tr><th scope="col">Year</th><th scope="col" class="st-num">Budget</th><th scope="col" class="st-num">Spent</th>${enc ? `<th scope="col" class="st-num">Encumbered</th>` : ""}<th scope="col" class="st-num">% spent</th></tr></thead><tbody>${rows}</tbody></table></div><p class="cap"><a href="/${esc(c.file.place.slug)}/budget/#spending-so-far">Every ${esc(a.crosswalk.unit.one)}'s spending so far</a>${scope === "all_funds" && e.rows.some((r) => r.table.scope === "general_fund") ? ", and the General Fund's," : ""} with the definitions and sources, on the Budget tab.</p>`,
+    cap: `${escText(capitalWord(funds))}, from ${escText(e.file.publisher)}'s ${escText(e.file.dataset.title)}, where its line is “${escText(lead.line.original)}”: ${escText(BUDGET_KIND_WORDS[lead.table.budgetKind])} (“${escText(lead.table.columns.budget.label)}”) beside what was spent (“${escText(lead.table.columns.spent?.label ?? "")}”). A year in progress counts spending so far.`,
+    body: `<div class="st-wrap" tabindex="0" role="region" aria-label="${escText(`${a.entry.name}: budget and spending`)}"><table class="st-table"><caption class="sr">${escText(`${a.entry.name}: budget and spending by year, ${funds}`)}</caption><thead><tr><th scope="col">Year</th><th scope="col" class="st-num">Budget</th><th scope="col" class="st-num">Spent</th>${enc ? `<th scope="col" class="st-num">Encumbered</th>` : ""}<th scope="col" class="st-num">% spent</th></tr></thead><tbody>${rows}</tbody></table></div><p class="cap"><a href="/${esc(c.file.place.slug)}/budget/#spending-so-far">Every ${escText(a.crosswalk.unit.one)}'s spending so far</a>${scope === "all_funds" && e.rows.some((r) => r.table.scope === "general_fund") ? ", and the General Fund's," : ""} with the definitions and sources, on the Budget tab.</p>`,
     foot: chips(
       sourceChip(
         c.data,
@@ -242,8 +245,8 @@ function staffCard(c: Context, a: AgencyFacts): string {
     return card({
       id: "ag-staff",
       title,
-      cap: `${esc(g.line)} Recorded there as “${esc(first.name)}”.`,
-      body: `${stats}<p class="cap"><a href="${esc(agencyHref(at, first))}">${esc(first.name)} on the Workforce tab</a>: its ${p.file.fields.jobs === false ? "count by year" : "job titles, divisions and years"}.</p>`,
+      cap: `${escText(g.line)} Recorded there as “${escText(first.name)}”.`,
+      body: `${stats}<p class="cap"><a href="${escText(agencyHref(at, first))}">${escText(first.name)} on the Workforce tab</a>: its ${p.file.fields.jobs === false ? "count by year" : "job titles, divisions and years"}.</p>`,
       foot: payrollChips({ ...c, scope }, p.file),
     });
   }
@@ -254,17 +257,17 @@ function staffCard(c: Context, a: AgencyFacts): string {
   const wages = p.file.fields.wages;
   const rows = p.agencies.map(
     (x) =>
-      `<tr><th scope="row"><a href="${esc(agencyHref(at, x))}">${esc(x.name)}</a></th><td class="st-num">${esc(count(x.n))}</td>${wages ? `<td class="st-num">${esc(money(x.wages))}</td>` : ""}</tr>`,
+      `<tr><th scope="row"><a href="${escText(agencyHref(at, x))}">${escText(x.name)}</a></th><td class="st-num">${esc(count(x.n))}</td>${wages ? `<td class="st-num">${esc(money(x.wages))}</td>` : ""}</tr>`,
   );
   return card({
     id: "ag-staff",
     title,
-    cap: `The payroll file published by ${esc(p.file.publisher)} lists this ${esc(a.crosswalk.unit.one)}'s staff under ${esc(count(p.agencies.length))} groupings, each with its own page on the Workforce tab.`,
-    body: table(
-      `${a.entry.name}: staff by payroll grouping`,
-      ["Payroll grouping", head, ...(wages ? ["Wages"] : [])],
+    cap: `The payroll file published by ${escText(p.file.publisher)} lists this ${escText(a.crosswalk.unit.one)}'s staff under ${esc(count(p.agencies.length))} groupings, each with its own page on the Workforce tab.`,
+    body: dataTable({
+      caption: `${a.entry.name}: staff by payroll grouping`,
+      heads: ["Payroll grouping", head, ...(wages ? ["Wages"] : [])],
       rows,
-    ),
+    }),
     foot: payrollChips({ ...c, scope }, p.file),
   });
 }
@@ -281,14 +284,14 @@ function findingsCard(c: Context, a: AgencyFacts): string {
         finding.types.repeatFinding ? "repeat finding" : null,
       ].filter((t) => t !== null);
       const text = finding.summary ?? finding.excerpt.replace(/^Condition:\s*/, "");
-      return `<li><p><strong>${esc(finding.referenceNumber)}</strong> · ${esc(finding.program)}${types.length === 0 ? "" : ` · ${esc(and(types))}`}</p><p class="cap">${esc(text)}</p><p class="cap">Names it as “${esc(phrase)}”, in the audit of ${esc(fy(audit.auditYear))}. <a href="${esc(audit.reportUrl)}">The audit at the Federal Audit Clearinghouse</a>.</p></li>`;
+      return `<li><p><strong>${escText(finding.referenceNumber)}</strong> · ${escText(finding.program)}${types.length === 0 ? "" : ` · ${escText(and(types))}`}</p><p class="cap">${escText(text)}</p><p class="cap">Names it as “${escText(phrase)}”, in the audit of ${esc(fy(audit.auditYear))}. <a href="${escText(audit.reportUrl)}">The audit at the Federal Audit Clearinghouse</a>.</p></li>`;
     })
     .join("");
   return card({
     id: "ag-findings",
     title: "Audit findings",
-    cap: `Findings in ${esc(c.file.place.kind === "city" ? "the city's" : `${c.name}'s`)} federal single audits whose auditor's text names this ${esc(a.crosswalk.unit.one)}, from the Federal Audit Clearinghouse. A finding can name more than one.`,
-    body: `<ul>${items}</ul><p class="cap">${a.findings.length > FINDINGS_SHOWN ? `${esc(count(a.findings.length - FINDINGS_SHOWN))} more name it. ` : ""}<a href="${esc(href)}">Every finding</a>, on the Audits tab.</p>`,
+    cap: `Findings in ${escText(c.file.place.kind === "city" ? "the city's" : `${c.name}'s`)} federal single audits whose auditor's text names this ${escText(a.crosswalk.unit.one)}, from the Federal Audit Clearinghouse. A finding can name more than one.`,
+    body: `<ul>${items}</ul><p class="cap">${a.findings.length > FINDINGS_SHOWN ? `${esc(count(a.findings.length - FINDINGS_SHOWN))} more name it. ` : ""}<a href="${escText(href)}">Every finding</a>, on the Audits tab.</p>`,
     foot: chips(
       ...(c.data.findings.byPlace.get(c.file.place.id)?.sourceIds.slice(0, 1) ?? []).map((id) =>
         sourceChip(c.data, id, "Single audit findings"),
@@ -307,25 +310,25 @@ function missingLines(c: Context, a: AgencyFacts): string[] {
       x.checkbook === null
         ? `<strong>Payments:</strong> there's no checkbook for ${esc(c.inName)} on this site. <a href="/${esc(c.file.place.slug)}/agencies/">Why</a>.`
         : a.crosswalk.layers.checkbook === null
-          ? `<strong>Payments:</strong> ${esc(a.crosswalk.notes[0] ?? "the checkbook isn't joined to this list.")} <a href="/${esc(c.file.place.slug)}/agencies/">The checkbook</a>.`
-          : `<strong>Payments:</strong> the checkbook has no row this site matches to this ${esc(unit)}.`,
+          ? `<strong>Payments:</strong> ${escText(a.crosswalk.notes[0] ?? "the checkbook isn't joined to this list.")} <a href="/${esc(c.file.place.slug)}/agencies/">The checkbook</a>.`
+          : `<strong>Payments:</strong> the checkbook has no row this site matches to this ${escText(unit)}.`,
     );
   if (a.budget === null)
     lines.push(
       x.budgets.length === 0
         ? `<strong>Budget:</strong> there's no budget for ${esc(c.inName)} on this site. <a href="/${esc(c.file.place.slug)}/budget/">Why</a>.`
-        : `<strong>Budget:</strong> the latest budget on this site (${esc(x.budgets.at(-1)!.cycleLabel)}) has no line this site matches to this ${esc(unit)}.`,
+        : `<strong>Budget:</strong> the latest budget on this site (${escText(x.budgets.at(-1)!.cycleLabel)}) has no line this site matches to this ${escText(unit)}.`,
     );
   // Said only where the place publishes budget against actual; elsewhere the Budget tab says so.
   if (a.execution === null && x.execution !== null && a.budget !== null)
     lines.push(
-      `<strong>Budget and spending so far:</strong> no line in ${esc(x.execution.dataset.title)} matches this ${esc(unit)}'s budget name exactly, so its spending isn't shown. <a href="/${esc(c.file.place.slug)}/budget/#spending-so-far">Every line</a>.`,
+      `<strong>Budget and spending so far:</strong> no line in ${escText(x.execution.dataset.title)} matches this ${escText(unit)}'s budget name exactly, so its spending isn't shown. <a href="/${esc(c.file.place.slug)}/budget/#spending-so-far">Every line</a>.`,
     );
   if (a.payroll === null)
     lines.push(
       x.payrollFor(payrollScope(c.file)) === null
         ? `<strong>Staff:</strong> there's no payroll file for ${esc(c.inName)} on this site.`
-        : `<strong>Staff:</strong> the payroll file has no ${esc(unit)} this site matches to this one.`,
+        : `<strong>Staff:</strong> the payroll file has no ${escText(unit)} this site matches to this one.`,
     );
   if (a.findings.length === 0) {
     const f = c.data.findings.byPlace.get(c.file.place.id);
@@ -333,7 +336,7 @@ function missingLines(c: Context, a: AgencyFacts): string[] {
     lines.push(
       n === 0
         ? `<strong>Audit findings:</strong> none on this site for ${esc(c.inName)}.`
-        : `<strong>Audit findings:</strong> none of the ${esc(count(n))} findings in its latest single audits names this ${esc(unit)} in the text this site holds.`,
+        : `<strong>Audit findings:</strong> none of the ${esc(count(n))} findings in its latest single audits names this ${escText(unit)} in the text this site holds.`,
     );
   }
   return lines;
@@ -362,7 +365,7 @@ function tiles(c: Context, a: AgencyFacts): string {
       display: show(v(at.amount)),
       label: `${stage}, ${SCOPE[lead.scope]}, ${b.when}`,
       exactLabel: `${a.entry.name}, ${stage.toLowerCase()} budget, ${SCOPE[lead.scope]}, ${b.when}`,
-      sub: b.rows.length > 1 ? `Budget · ${esc(lead.name)}` : "Budget",
+      sub: b.rows.length > 1 ? `Budget · ${escText(lead.name)}` : "Budget",
     });
   }
   const p = a.payroll;
@@ -416,7 +419,7 @@ function agencyPage(c: Context, x: AgencyCrosswalk, a: AgencyFacts): AgencyPage 
     rows.push(blocks[i + 1] === undefined ? blocks[i]! : grid(2, blocks[i]!, blocks[i + 1]!));
   const body = `<div class="pe">${crumbs(c, unit.many, a.entry.name)}${pageHead({
     title: a.entry.name.replace(/\s+/g, " "),
-    sub: `${esc(capitalWord(`${/^[aeiou]/i.test(unit.one) ? "an" : "a"} ${unit.one}`))} of ${esc(govWho(c))}: ${esc(
+    sub: `${escText(capitalWord(`${/^[aeiou]/i.test(unit.one) ? "an" : "a"} ${unit.one}`))} of ${esc(govWho(c))}: ${escText(
       and(
         [
           a.checkbook === null ? null : "what the checkbook paid it and whom it paid",
@@ -438,7 +441,7 @@ function agencyPage(c: Context, x: AgencyCrosswalk, a: AgencyFacts): AgencyPage 
       ? ""
       : note(`<ul>${missing.map((m) => `<li>${m}</li>`).join("")}</ul>`, "Not in every record"),
     note(
-      `<p>The names are matched by the site's ${esc(unit.one)} crosswalk: exactly, once case, punctuation and words like “Department” are set aside, or by a hand-checked list. <a href="${REPO_URL}/blob/main/docs/agencies-method.md">How the matching works</a>.</p>`,
+      `<p>The names are matched by the site's ${escText(unit.one)} crosswalk: exactly, once case, punctuation and words like “Department” are set aside, or by a hand-checked list. <a href="${REPO_URL}/blob/main/docs/agencies-method.md">How the matching works</a>.</p>`,
       "How these records are joined",
     ),
   )}</div>`;

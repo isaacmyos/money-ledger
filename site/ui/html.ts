@@ -16,6 +16,16 @@ export function esc(value: string | number): string {
   return String(value).replace(/[&<>"']/g, (c) => ESCAPES[c] ?? c);
 }
 
+/** Sources pad names with runs of spaces; a browser shows one, and so does a title or a label. */
+export function cleanText(text: string): string {
+  return text.replace(/ {2,}/g, " ");
+}
+
+/** esc() for text read from a source file: its runs of spaces collapsed first. */
+export function escText(text: string): string {
+  return esc(cleanText(text));
+}
+
 /** Joins class names, skipping empty ones. */
 export function cx(...names: (string | false | null | undefined)[]): string {
   return names.filter((n): n is string => typeof n === "string" && n !== "").join(" ");

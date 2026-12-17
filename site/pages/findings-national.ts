@@ -89,7 +89,7 @@ function state(data: SiteData, place: PlaceFile): string {
   return data.places.find((p) => p.place.id === place.place.stateId)?.place.name ?? "";
 }
 
-function table(data: SiteData, kind: "state" | "city", summary: FindingsSummary): string {
+function placesTable(data: SiteData, kind: "state" | "city", summary: FindingsSummary): string {
   const entries = summary.places.filter((p) => p.placeKind === kind);
   const word = kind === "state" ? "State" : "City";
   return sortTable({
@@ -167,12 +167,12 @@ export function renderFindingsNational(data: SiteData, summary: FindingsSummary)
 ${section({
   id: "states",
   title: "States and DC",
-  body: `<p class="section-intro">The state government's latest audit. Tap a state for every finding, with the ${t("material-weakness", "material weaknesses")}, ${t("significant-deficiency", "significant deficiencies")} and ${t("questioned-costs", "questioned costs")} marked.</p>${table(data, "state", summary)}`,
+  body: `<p class="section-intro">The state government's latest audit. Tap a state for every finding, with the ${t("material-weakness", "material weaknesses")}, ${t("significant-deficiency", "significant deficiencies")} and ${t("questioned-costs", "questioned costs")} marked.</p>${placesTable(data, "state", summary)}`,
 })}
 ${section({
   id: "cities",
   title: "Cities",
-  body: `<p class="section-intro">The city government's latest audit. For ${clean} of the ${cityAudits.length} cities, it reported no findings.</p>${table(data, "city", summary)}`,
+  body: `<p class="section-intro">The city government's latest audit. For ${clean} of the ${cityAudits.length} cities, it reported no findings.</p>${placesTable(data, "city", summary)}`,
 })}
 <p class="block-note">${icon("info", "icon")}<span>${esc(summary.note)}</span></p>
 ${chip === "" ? "" : `<div class="row">${chip}</div>`}`;

@@ -8,6 +8,7 @@ import type { SubrecipientsFile, SubrecipientYear } from "../../schema/subrecipi
 import type { PlaceFile } from "../../schema/types.ts";
 import { OFFICES } from "../../pipeline/auditor-reports/offices.ts";
 import { card, grid, jump } from "../ui/components/kit.ts";
+import { dataTable } from "../ui/components/data-table.ts";
 import { money } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
@@ -56,20 +57,6 @@ function yearRow(y: SubrecipientYear): string {
   return `<tr><th scope="row">${y.auditYear}</th>${cell(y.subrecipients)}${cell(y.withFindings)}${cell(c.findings)}${cell(c.materialWeaknesses)}${cell(c.questionedCosts)}</tr>`;
 }
 
-function table(
-  caption: string,
-  heads: readonly string[],
-  rows: readonly string[],
-  cls = "",
-): string {
-  return `<div class="st-wrap" tabindex="0" role="region" aria-label="${esc(caption)}"><table class="st-table af-table${cls}"><caption class="sr">${esc(caption)}</caption><thead><tr>${heads
-    .map(
-      (h, i) =>
-        `<th scope="col"${i > 0 && !h.startsWith("~") ? ' class="st-num"' : ""}>${esc(h.replace(/^~/, ""))}</th>`,
-    )
-    .join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
-}
-
 function largest(file: PlaceFile, y: SubrecipientYear): string {
   if (y.largest.length === 0) return "";
   const rows = y.largest.map((s) => {
@@ -89,30 +76,32 @@ function largest(file: PlaceFile, y: SubrecipientYear): string {
     y.notListed === 0
       ? ""
       : `<p class="cap">${n(y.notListed)} more with findings aren't listed: state governments, whose single audits cover all their federal spending, and any whose data the Clearinghouse doesn't publish.</p>`;
-  return `<h3 class="block-title">Largest with findings, audit year ${y.auditYear}</h3>${table(
-    `Subrecipients with findings, audit year ${y.auditYear}, largest federal spending first`,
-    ["~Organization", "Federal spending in its audit", "Findings"],
+  const table = dataTable({
+    caption: `Subrecipients with findings, audit year ${y.auditYear}, largest federal spending first`,
+    heads: ["Organization", "Federal spending in its audit", "Findings"],
     rows,
-  )}${more}`;
+    className: "af-table",
+  });
+  return `<h3 class="block-title">Largest with findings, audit year ${y.auditYear}</h3>${table}${more}`;
 }
 
 /** The organizations a place passed federal money to and what their single audits found. */
 export function subrecipientsCard(data: SiteData, file: PlaceFile, sub: SubrecipientsFile): string {
   const latest = sub.years[0]!;
   const who = passer(file);
-  const head = table(
-    `Subrecipients of ${who} by audit year`,
-    [
-      "~Audit year",
+  const head = dataTable({
+    caption: `Subrecipients of ${who} by audit year`,
+    heads: [
+      "Audit year",
       "With a single audit",
       "With findings",
       "Findings",
       "Material weaknesses",
       "With questioned costs",
     ],
-    sub.years.map(yearRow),
-    " af-years",
-  );
+    rows: sub.years.map(yearRow),
+    className: "af-table af-years",
+  });
   const chipId =
     sub.sourceIds.find((id) => id.includes(`passthrough-${latest.auditYear}`)) ?? sub.sourceIds[0]!;
   const covers = `<p class="cap af-sub-covers">Only subrecipients big enough to need a single audit, and only federal money: smaller subrecipients, and state or city money given to the same organizations, aren't here.</p>`;
@@ -195,14 +184,16 @@ export function agencyDepthCard(
   const passed =
     depth.passThrough.length === 0
       ? ""
-      : `<h3 class="block-title">Organizations it passed federal money to</h3>${table(
-          `Subrecipients' single audits naming this ${unit} as the source of an award`,
-          ["~Audit year", "~Filed as", "With a single audit", "With findings", "Findings"],
-          depth.passThrough.map(
+      : `<h3 class="block-title">Organizations it passed federal money to</h3>${dataTable({
+          caption: `Subrecipients' single audits naming this ${unit} as the source of an award`,
+          heads: ["Audit year", "Filed as", "With a single audit", "With findings", "Findings"],
+          rows: depth.passThrough.map(
             (p) =>
               `<tr><th scope="row">${p.auditYear}</th><td>${esc(p.name.name)}</td><td class="st-num">${n(p.name.subrecipients)}</td><td class="st-num">${n(p.name.withFindings)}</td><td class="st-num">${n(p.name.counts.findings)}</td></tr>`,
           ),
-        )}<p class="cap">From the Federal Audit Clearinghouse: subrecipients whose audits name this ${esc(unit)} as the pass-through source. <a href="${esc(audits)}#${SUBRECIPIENTS_ID}">Every subrecipient</a>, on the Audits tab.</p>`;
+          className: "af-table",
+          textColumns: 2,
+        })}<p class="cap">From the Federal Audit Clearinghouse: subrecipients whose audits name this ${esc(unit)} as the pass-through source. <a href="${esc(audits)}#${SUBRECIPIENTS_ID}">Every subrecipient</a>, on the Audits tab.</p>`;
   const reports =
     depth.reports.length === 0
       ? ""
