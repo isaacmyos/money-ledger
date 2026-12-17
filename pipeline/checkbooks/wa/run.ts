@@ -13,6 +13,7 @@ import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { internalChecks, ratioChecks, type RatioBand } from "../lib/reconcile.ts";
@@ -77,6 +78,8 @@ interface YearData {
       cents: number;
     }
   >;
+  /** The ledger's grant rows by agency and payee (data/checkbooks/grants/). */
+  grants: GrantPayees;
   /** Keyed by the state type the row gives the vendor and the vendor as written. */
   payees: Map<string, { name: string; stateType: string | null; cents: number }>;
   /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
@@ -92,10 +95,39 @@ function emptyYear(fy: number): YearData {
     negativeLines: 0,
     agencies: new Map(),
     ledger: new Map(),
+    grants: new GrantPayees(),
     payees: new Map(),
     pairs: new Map(),
     months: new Map(),
   };
+}
+
+function waCategory(code: string, name: string, agencyCode: string, object: string, type: string) {
+  return mapCategory(WA_CATEGORY_RULES, {
+    code,
+    name,
+    agency: agencyCode,
+    program: object,
+    payeeType: type,
+  });
+}
+
+const grantKeys = new Map<string, boolean>();
+/** Whether a ledger row maps to Grants to organizations, asked once per row key. */
+function isGrant(
+  key: string,
+  code: string,
+  name: string,
+  agencyCode: string,
+  object: string,
+  type: string,
+): boolean {
+  let g = grantKeys.get(key);
+  if (g === undefined) {
+    g = waCategory(code, name, agencyCode, object, type).category === "grants_to_organizations";
+    grantKeys.set(key, g);
+  }
+  return g;
 }
 
 /** Read one biennium's workbook into its two fiscal years. */
@@ -146,6 +178,8 @@ async function readBiennium(
         type,
         cents: r.cents,
       });
+    if (isGrant(key, r.subobject, r.subobjectName, r.agencyCode, r.object, type))
+      d.grants.add(key, r.agency, r.vendor, r.cents);
 
     const pkey = `${stateType ?? ""}|${r.vendor}`;
     const p = d.payees.get(pkey);
@@ -162,16 +196,17 @@ function buildYear(d: YearData): {
   redaction: ReturnType<typeof assembleYear>["redaction"];
 } {
   const fy = d.fiscalYear;
-  const categories: CategoryInput[] = [...d.ledger.values()].map((r) => {
-    const mapped = mapCategory(WA_CATEGORY_RULES, {
-      code: r.code,
-      name: r.name,
-      agency: r.agencyCode,
-      program: r.object,
-      payeeType: r.type,
-    });
-    return { code: r.code, name: r.name, ...mapped, cents: r.cents };
-  });
+  const categories: CategoryInput[] = d.grants.split(
+    [...d.ledger].map(([key, r]) => ({
+      key,
+      row: {
+        code: r.code,
+        name: r.name,
+        ...waCategory(r.code, r.name, r.agencyCode, r.object, r.type),
+        cents: r.cents,
+      },
+    })),
+  );
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)
     .reduce((s, c) => s + Math.abs(c.cents), 0);

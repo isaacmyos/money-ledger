@@ -6,9 +6,11 @@
 import { execFileSync, spawn } from "node:child_process";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import type { RawFileEntry } from "../../lib/manifest.ts";
+import { isVaGrant } from "./categories.ts";
 import { VA, vaCleanName, vaPayeeKind, type PayeeKind } from "./config.ts";
 import { z } from "zod";
 import { readJson } from "../../lib/read-json.ts";
@@ -350,6 +352,8 @@ export async function* vaRows(
 
 /** Ledger key: agency, expense category and object, and the kind of payee. */
 export interface VaLedgerRow {
+  /** The row's key in the year's ledger (raw agency, category, expense and payee kind). */
+  key: string;
   agency: string;
   category: string;
   expense: string;
@@ -364,6 +368,8 @@ export interface VaYearData {
   payments: number;
   totalCents: number;
   ledger: VaLedgerRow[];
+  /** The ledger's grant rows by agency and payee (data/checkbooks/grants/). */
+  grants: GrantPayees;
   payees: { name: string; kind: PayeeKind; cents: number }[];
   monthly: { month: string; cents: number }[];
 }
@@ -377,6 +383,7 @@ const own = (s: string) => Buffer.from(s, "utf8").toString("utf8");
 export async function readVaYear(repoRoot: string, fy: number): Promise<VaYearData> {
   const stats: VaFileStats = { format: "legacy", files: [], fixedWidthFiles: 0, skippedLines: 0 };
   const ledger = new Map<string, VaLedgerRow>();
+  const grants = new GrantPayees();
   const payees = new Map<string, { name: string; kind: PayeeKind; cents: number }>();
   const months = new Map<string, number>();
   let payments = 0;
@@ -390,19 +397,24 @@ export async function readVaYear(repoRoot: string, fy: number): Promise<VaYearDa
     }
     p.cents += r.cents;
     const lk = `${r.agency}\u0000${r.category}\u0000${r.expense}\u0000${p.kind}`;
-    const l = ledger.get(lk);
+    let l = ledger.get(lk);
     if (l) {
       l.cents += r.cents;
       l.payments += 1;
-    } else
-      ledger.set(own(lk), {
+    } else {
+      const key = own(lk);
+      l = {
+        key,
         agency: own(clean(r.agency)),
         category: own(clean(r.category)),
         expense: own(clean(r.expense)),
         payeeKind: p.kind,
         cents: r.cents,
         payments: 1,
-      });
+      };
+      ledger.set(key, l);
+    }
+    if (isVaGrant(l)) grants.add(l.key, l.agency, p.name, r.cents);
     const m = months.get(r.month);
     if (m === undefined) months.set(own(r.month), r.cents);
     else months.set(r.month, m + r.cents);
@@ -422,6 +434,7 @@ export async function readVaYear(repoRoot: string, fy: number): Promise<VaYearDa
     payments,
     totalCents,
     ledger: [...ledger.values()],
+    grants,
     payees: [...byName.values()],
     monthly: [...months.entries()].map(([month, cents]) => ({ month, cents })),
   };

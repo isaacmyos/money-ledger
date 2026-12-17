@@ -15,6 +15,7 @@ import { censusStateSpending } from "../lib/census.ts";
 import { nameKey } from "../lib/normalize.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { classifyName } from "../lib/person.ts";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
@@ -109,6 +110,8 @@ function buildYear(d: OrYearData) {
 
   const agencies = new Map<string, number>();
   const categories = new Map<string, CategoryInput>();
+  // The grant rows by agency and payee (data/checkbooks/grants/).
+  const grants = new GrantPayees();
   const payees = new Map<string, PayeeInput>();
   const pairs = new Map<string, number>();
   let unmapped = 0;
@@ -138,6 +141,7 @@ function buildYear(d: OrYearData) {
     payees.set(pk, p);
     const pair = `${r.agency}\u0000${vendor}`;
     pairs.set(pair, (pairs.get(pair) ?? 0) + r.cents);
+    if (mapped.category === "grants_to_organizations") grants.add(ck, r.agency, vendor, r.cents);
   }
   if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
     throw new Error(
@@ -192,7 +196,7 @@ function buildYear(d: OrYearData) {
       count: null,
     })),
     agencyName,
-    categories: [...categories.values()],
+    categories: grants.split([...categories].map(([key, row]) => ({ key, row }))),
     payees: payeeTotals,
     monthly: { note: MONTHS_NOTE },
     receipts: {

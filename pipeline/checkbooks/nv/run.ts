@@ -123,7 +123,7 @@ function buildYear(d: NvYearData) {
     paymentCount: null,
     agencies: [...d.agencies.entries()].map(([name, cents]) => ({ name, cents, count: null })),
     agencyName: nvAgencyName,
-    categories,
+    categories: d.grants.split([...d.categories].map(([key, row]) => ({ key, row }))),
     payees,
     monthly: {
       note: "Not published: the expenditure files give each vendor's total for the fiscal year by budget account, category and object code, with no payment dates.",

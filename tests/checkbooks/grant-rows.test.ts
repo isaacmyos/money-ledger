@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { validateCheckbookGrants } from "../../schema/checkbook-grants.ts";
 import { validatePayeeLedger, type PayeeLedgerFile } from "../../schema/checkbook-payees.ts";
 import { validateCheckbookFile, type CheckbookFile } from "../../schema/checkbook.ts";
-import { buildGrantRowsFile } from "../../pipeline/checkbooks/lib/grant-rows.ts";
+import { buildGrantRowsFile, GrantPayees } from "../../pipeline/checkbooks/lib/grant-rows.ts";
 import { nameKey } from "../../pipeline/checkbooks/lib/normalize.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 
@@ -68,6 +68,45 @@ describe("buildGrantRowsFile", () => {
     const f = buildGrantRowsFile(file, null, new Map([[2025, rows]]))!;
     expect(f.payees).toEqual([]);
     expect(f.years[0]!.rows.every((r) => r[2] === -1)).toBe(true);
+  });
+});
+
+describe("GrantPayees", () => {
+  const grant = {
+    code: "550",
+    name: "Grants",
+    category: "grants_to_organizations",
+    rule: "r",
+  } as const;
+  const other = { code: "100", name: "Rent", category: "agency_operations", rule: "s" } as const;
+
+  it("splits each grant row by agency and payee, and leaves the other rows as they are", () => {
+    const g = new GrantPayees();
+    g.add("k1", "HEALTH", "ACME INC", 700);
+    g.add("k1", "HEALTH", "ACME INC", 50);
+    g.add("k1", "PARKS", "SMITH JOHN", 250);
+    const out = g.split([
+      { key: "k1", row: { ...grant, cents: 1_000 } },
+      { key: "k2", row: { ...other, cents: 9_000 } },
+      { key: "k3", row: { ...grant, cents: 0 } },
+    ]);
+    expect(out).toEqual([
+      { ...grant, agency: "HEALTH", payee: "ACME INC", cents: 750 },
+      { ...grant, agency: "PARKS", payee: "SMITH JOHN", cents: 250 },
+      { ...other, cents: 9_000 },
+      { ...grant, payee: "", cents: 0 },
+    ]);
+  });
+
+  it("fails when a grant row's payees don't add up to it, or a summed key isn't a grant row", () => {
+    const short = new GrantPayees();
+    short.add("k1", "HEALTH", "ACME INC", 700);
+    expect(() => short.split([{ key: "k1", row: { ...grant, cents: 701 } }])).toThrow(/sum to/);
+    const stray = new GrantPayees();
+    stray.add("k2", "HEALTH", "ACME INC", 700);
+    expect(() => stray.split([{ key: "k2", row: { ...other, cents: 700 } }])).toThrow(
+      /isn't a grant row/,
+    );
   });
 });
 

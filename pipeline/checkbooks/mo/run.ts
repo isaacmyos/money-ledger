@@ -16,6 +16,7 @@ import { centsToDollars } from "../lib/apportion.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
@@ -63,10 +64,33 @@ interface YearData {
     string,
     { agency: string; category: string; detail: string; type: string; cents: number }
   >;
+  /** The ledger's grant rows by vendor (data/checkbooks/grants/). */
+  grants: GrantPayees;
   payees: Map<string, number>;
   /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
   pairs: Map<string, number>;
   page: { asOf: string; agencies: { name: string; cents: number }[] };
+}
+
+function moCategory(agency: string, category: string, detail: string, type: string) {
+  return mapCategory(MO_CATEGORY_RULES, {
+    code: detail,
+    name: `${category}: ${detail}`,
+    agency,
+    payeeType: type,
+  });
+}
+
+const grantKeys = new Map<string, boolean>();
+/** Whether a ledger row maps to Grants to organizations, asked once per row key. */
+function isGrant(agency: string, category: string, detail: string, type: string): boolean {
+  const key = `${agency}|${category}|${detail}|${type}`;
+  let g = grantKeys.get(key);
+  if (g === undefined) {
+    g = moCategory(agency, category, detail, type).category === "grants_to_organizations";
+    grantKeys.set(key, g);
+  }
+  return g;
 }
 
 async function readYear(
@@ -81,6 +105,7 @@ async function readYear(
     lines: 0,
     agencies: new Map(),
     ledger: new Map(),
+    grants: new GrantPayees(),
     payees: new Map(),
     pairs: new Map(),
     page: parseAgencyPage(readFileSync(join(REPO_ROOT, agencyPagePath(fy)), "utf8"), fy),
@@ -106,6 +131,8 @@ async function readYear(
         type,
         cents: r.cents,
       });
+    if (isGrant(r.agency, r.category, r.detail, type))
+      d.grants.add(key, r.agency, r.vendor, r.cents);
     d.payees.set(r.vendor, (d.payees.get(r.vendor) ?? 0) + r.cents);
     const pair = `${r.agency}\u0000${r.vendor}`;
     d.pairs.set(pair, (d.pairs.get(pair) ?? 0) + r.cents);
@@ -133,16 +160,13 @@ function buildYear(d: YearData): {
 } {
   const fy = d.fiscalYear;
   const independent = pageCents(d);
-  const categories: CategoryInput[] = [...d.ledger.values()].map((r) => {
-    const name = `${r.category}: ${r.detail}`;
-    const mapped = mapCategory(MO_CATEGORY_RULES, {
-      code: r.detail,
-      name,
-      agency: r.agency,
-      payeeType: r.type,
-    });
-    return { code: r.detail, name, ...mapped, cents: r.cents };
-  });
+  const categories: CategoryInput[] = d.grants.split(
+    [...d.ledger].map(([key, r]) => {
+      const name = `${r.category}: ${r.detail}`;
+      const mapped = moCategory(r.agency, r.category, r.detail, r.type);
+      return { key, row: { code: r.detail, name, ...mapped, cents: r.cents } };
+    }),
+  );
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)
     .reduce((s, c) => s + Math.abs(c.cents), 0);

@@ -12,6 +12,7 @@ import {
 } from "../../../schema/checkbook-grants.ts";
 import type { CheckbookFile } from "../../../schema/checkbook.ts";
 import { apportion } from "./apportion.ts";
+import type { CategoryInput } from "./assemble.ts";
 import { nameKey } from "./normalize.ts";
 
 export interface GrantRowInput {
@@ -41,6 +42,58 @@ export function takeGrantRows(): Map<number, GrantRowInput[]> {
 }
 
 const SEP = "\u0000";
+
+/**
+ * For a run that sums its source by code without payees: the same rows summed by agency and payee
+ * as well, for the summed rows the run maps to Grants to organizations (the run calls add only for
+ * those). split() then hands assembleYear one category row per agency and payee, so the grant rows
+ * reach this file while the checkbook's own categories, which sum the rows by code, stay exactly
+ * as they were.
+ */
+export class GrantPayees {
+  readonly #byKey = new Map<string, Map<string, number>>();
+
+  /** One source row of a grant row: its key, the agency label and payee as the run reads them. */
+  add(key: string, agency: string, payee: string, cents: number): void {
+    const m = this.#byKey.get(key) ?? new Map<string, number>();
+    const k = `${agency}${SEP}${payee}`;
+    m.set(k, (m.get(k) ?? 0) + cents);
+    this.#byKey.set(key, m);
+  }
+
+  /**
+   * The run's category rows, each Grants to organizations row split into one row per agency and
+   * payee. Fails unless every grant row's parts add up to it, to the cent, and every summed key is
+   * a grant row.
+   */
+  split(rows: readonly { key: string; row: CategoryInput }[]): CategoryInput[] {
+    const out: CategoryInput[] = [];
+    const used = new Set<string>();
+    for (const { key, row } of rows) {
+      if (row.category !== "grants_to_organizations") {
+        out.push(row);
+        continue;
+      }
+      if (used.has(key)) throw new Error(`grant row ${key} twice`);
+      used.add(key);
+      const parts = this.#byKey.get(key) ?? new Map<string, number>();
+      const sum = [...parts.values()].reduce((s, c) => s + c, 0);
+      if (sum !== row.cents)
+        throw new Error(
+          `grant row ${key}: its payees sum to ${sum} cents, the row to ${row.cents}`,
+        );
+      // A row of zero cents with nothing summed is kept as it is, so its code stays listed.
+      if (parts.size === 0) out.push({ ...row, payee: "" });
+      for (const [k, cents] of parts) {
+        const [agency = "", payee = ""] = k.split(SEP);
+        out.push({ ...row, agency, payee, cents });
+      }
+    }
+    for (const key of this.#byKey.keys())
+      if (!used.has(key)) throw new Error(`grant payees for ${key}, which isn't a grant row`);
+    return out;
+  }
+}
 
 /**
  * The grants file for a checkbook, from the collected rows; null when no year has any. Each

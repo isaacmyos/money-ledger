@@ -18,6 +18,7 @@ import { centsToDollars } from "../lib/apportion.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
@@ -80,6 +81,8 @@ interface YearData {
     string,
     { account: string; accountName: string; agency: string; type: string; cents: number }
   >;
+  /** The ledger's grant rows by agency and payee (data/checkbooks/grants/). */
+  grants: GrantPayees;
   payees: Map<string, number>;
   /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
   pairs: Map<string, number>;
@@ -96,6 +99,32 @@ function inFiscalYear(month: string, fy: number): boolean {
   return mm >= 7 ? y + 1 === fy : y === fy && mm >= 1;
 }
 
+function okCategory(account: string, accountName: string, agency: string, type: string) {
+  return mapCategory(OK_CATEGORY_RULES, {
+    code: account,
+    name: accountName,
+    agency,
+    payeeType: type,
+  });
+}
+
+const grantKeys = new Map<string, boolean>();
+/** Whether a ledger row maps to Grants to organizations, asked once per row key. */
+function isGrant(
+  key: string,
+  account: string,
+  accountName: string,
+  agency: string,
+  type: string,
+): boolean {
+  let g = grantKeys.get(key);
+  if (g === undefined) {
+    g = okCategory(account, accountName, agency, type).category === "grants_to_organizations";
+    grantKeys.set(key, g);
+  }
+  return g;
+}
+
 async function readYear(
   options: CacheOptions,
   src: OkYearSource,
@@ -109,6 +138,7 @@ async function readYear(
     lines: 0,
     agencies: new Map(),
     ledger: new Map(),
+    grants: new GrantPayees(),
     payees: new Map(),
     pairs: new Map(),
     months: new Map(),
@@ -142,6 +172,8 @@ async function readYear(
           type,
           cents: row.cents,
         });
+      if (isGrant(key, row.account, row.accountName, row.agency, type))
+        d.grants.add(key, row.agency, row.vendor, row.cents);
       d.payees.set(row.vendor, (d.payees.get(row.vendor) ?? 0) + row.cents);
       const pair = `${row.agency}\u0000${row.vendor}`;
       d.pairs.set(pair, (d.pairs.get(pair) ?? 0) + row.cents);
@@ -165,15 +197,17 @@ async function readYear(
 
 function buildYear(src: OkYearSource, d: YearData) {
   const fy = d.fiscalYear;
-  const categories: CategoryInput[] = [...d.ledger.values()].map((r) => {
-    const mapped = mapCategory(OK_CATEGORY_RULES, {
-      code: r.account,
-      name: r.accountName,
-      agency: r.agency,
-      payeeType: r.type,
-    });
-    return { code: r.account, name: r.accountName, ...mapped, cents: r.cents };
-  });
+  const categories: CategoryInput[] = d.grants.split(
+    [...d.ledger].map(([key, r]) => ({
+      key,
+      row: {
+        code: r.account,
+        name: r.accountName,
+        ...okCategory(r.account, r.accountName, r.agency, r.type),
+        cents: r.cents,
+      },
+    })),
+  );
   const unmappedRows = categories.filter((c) => c.rule === UNMAPPED_RULE);
   const unmapped = unmappedRows.reduce((s, c) => s + Math.abs(c.cents), 0);
   if (unmapped > MAX_UNMAPPED_SHARE * d.totalCents)

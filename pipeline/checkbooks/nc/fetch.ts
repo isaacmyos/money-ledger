@@ -4,6 +4,7 @@
 import { join } from "node:path";
 import { mapCategory } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { NC_CATEGORY_RULES, ncPayeeKind } from "./categories.ts";
@@ -42,6 +43,8 @@ export interface NcYearData {
   pairs: Map<string, number>;
   /** By account title, account group and mapped category. */
   categories: Map<string, NcCategoryRow>;
+  /** The categories' grant rows by agency and payee (data/checkbooks/grants/). */
+  grants: GrantPayees;
   /** By budget code title, for the cross-check with the budget files. */
   budgetCodes: Map<string, number>;
   file: { url: string; path: string };
@@ -85,6 +88,7 @@ export async function fetchNcYear(options: CacheOptions, fy: number): Promise<Nc
     vendors: new Map(),
     pairs: new Map(),
     categories: new Map(),
+    grants: new GrantPayees(),
     budgetCodes: new Map(),
     file: { url: spec.url, path },
   };
@@ -127,6 +131,7 @@ export async function fetchNcYear(options: CacheOptions, fy: number): Promise<Nc
     const c = data.categories.get(key) ?? { code, name, category, rule, cents: 0 };
     c.cents += cents;
     data.categories.set(key, c);
+    if (category === "grants_to_organizations") data.grants.add(key, agency, vendor, cents);
   }
   return data;
 }

@@ -7,6 +7,7 @@ import { join } from "node:path";
 import type { CheckbookCategory } from "../../../schema/checkbook.ts";
 import { mapCategory } from "../lib/category-map.ts";
 import { csvRows } from "../lib/csv-stream.ts";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { NV_CATEGORY_RULES, nvPayeeKind } from "./categories.ts";
@@ -44,6 +45,8 @@ export interface NvYearData {
   pairs: Map<string, number>;
   /** By object code, object name and mapping rule. */
   categories: Map<string, NvCategoryRow>;
+  /** The categories' grant rows by agency and payee (data/checkbooks/grants/). */
+  grants: GrantPayees;
   /** The Statewide Expenditure Summary's total for the year, in cents. */
   summaryCents: number;
   csv: { url: string; path: string };
@@ -142,6 +145,7 @@ export async function fetchNvYear(options: CacheOptions, fy: number): Promise<Nv
     payees: new Map(),
     pairs: new Map(),
     categories: new Map(),
+    grants: new GrantPayees(),
     summaryCents: nvSummaryTotalCents(readFileSync(join(options.repoRoot, summaryPath), "utf8")),
     csv: { url: nvCsvUrl(fy), path: csvPath },
     summary: { url: nvSummaryUrl(fy), path: summaryPath },
@@ -187,6 +191,7 @@ export async function fetchNvYear(options: CacheOptions, fy: number): Promise<Nv
     const c = data.categories.get(key) ?? { code, name: glName, category, rule, cents: 0 };
     c.cents += cents;
     data.categories.set(key, c);
+    if (category === "grants_to_organizations") data.grants.add(key, dept, name, cents);
   }
   return data;
 }

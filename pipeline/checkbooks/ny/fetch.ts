@@ -12,9 +12,11 @@ import { execFileSync, spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import type { RawFileEntry } from "../../lib/manifest.ts";
+import { isNyGrant } from "./categories.ts";
 import { NY, nyAcfrUrl, nyPayeeKind, PAYEE_KINDS, type PayeeKind } from "./config.ts";
 
 /** "Fiscal Year 2025 - 2026.txt.zip" for fiscal year 2026 (April 2025 to March 2026). */
@@ -169,6 +171,8 @@ export interface NyYearData {
   payments: number;
   totalCents: number;
   ledger: NyLedgerRow[];
+  /** The ledger's grant rows by payee (data/checkbooks/grants/). */
+  grants: GrantPayees;
   payees: NyPayeeRow[];
   monthly: { month: string; cents: number }[];
   pooledNames: string[];
@@ -178,6 +182,7 @@ export interface NyYearData {
 /** Sum one year's export by agency, purpose and payee kind; by payee; and by month of payment. */
 export async function readNyYear(repoRoot: string, fy: number): Promise<NyYearData> {
   const ledger = new Map<string, NyLedgerRow>();
+  const grants = new GrantPayees();
   const payees = new Map<string, NyPayeeRow>();
   const months = new Map<string, number>();
   const kinds = new Map<string, PayeeKind>();
@@ -228,6 +233,7 @@ export async function readNyYear(repoRoot: string, fy: number): Promise<NyYearDa
       l.cents += cents;
       l.payments += 1;
     } else ledger.set(lk, { agency, purpose, payeeKind: kind, cents, payments: 1 });
+    if (isNyGrant(lk, agency, purpose, kind)) grants.add(lk, agency, name, cents);
     const p = payees.get(kindKey);
     if (p) p.cents += cents;
     else payees.set(kindKey, { name, kind, cents });
@@ -244,6 +250,7 @@ export async function readNyYear(repoRoot: string, fy: number): Promise<NyYearDa
     payments,
     totalCents,
     ledger: [...ledger.values()],
+    grants,
     payees: [...payees.values()],
     monthly: [...months.entries()].map(([month, c]) => ({ month, cents: c })),
     pooledNames: [...pooled].sort(),

@@ -12,7 +12,7 @@
 import type { CategoryInput } from "../lib/assemble.ts";
 import { mapCategory, type CategoryRule } from "../lib/category-map.ts";
 import { PAYEE_KINDS } from "./config.ts";
-import type { VaYearData } from "./fetch.ts";
+import type { VaLedgerRow, VaYearData } from "./fetch.ts";
 
 const DMAS = /Med(ical)? Assistance|^DMAS\b/i;
 const K12 =
@@ -181,15 +181,37 @@ export function vaLabel(category: string, expense: string): string {
   return category ? `${category}: ${expense}` : expense;
 }
 
-export function vaCategories(d: VaYearData): CategoryInput[] {
-  return d.ledger.map((r) => {
-    const name = vaLabel(r.category, r.expense);
-    const mapped = mapCategory(VA_CATEGORY_RULES, {
-      code: r.expense || "(none)",
-      name,
-      agency: r.agency,
-      payeeType: r.payeeKind,
-    });
-    return { code: r.expense || "(none)", name, ...mapped, cents: r.cents };
+function vaMapped(r: VaLedgerRow) {
+  return mapCategory(VA_CATEGORY_RULES, {
+    code: r.expense || "(none)",
+    name: vaLabel(r.category, r.expense),
+    agency: r.agency,
+    payeeType: r.payeeKind,
   });
+}
+
+const grantKeys = new WeakMap<VaLedgerRow, boolean>();
+/** Whether a ledger row maps to Grants to organizations, asked once per row. */
+export function isVaGrant(r: VaLedgerRow): boolean {
+  let g = grantKeys.get(r);
+  if (g === undefined) {
+    g = vaMapped(r).category === "grants_to_organizations";
+    grantKeys.set(r, g);
+  }
+  return g;
+}
+
+/** The ledger's rows by expense object, its grant rows split by payee (lib/grant-rows.ts). */
+export function vaCategories(d: VaYearData): CategoryInput[] {
+  return d.grants.split(
+    d.ledger.map((r) => ({
+      key: r.key,
+      row: {
+        code: r.expense || "(none)",
+        name: vaLabel(r.category, r.expense),
+        ...vaMapped(r),
+        cents: r.cents,
+      },
+    })),
+  );
 }

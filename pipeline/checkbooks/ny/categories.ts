@@ -214,14 +214,42 @@ export function nyStateCategory(purpose: string): { code: string; name: string }
     : { code: purpose, name: purpose };
 }
 
-export function nyCategories(d: NyYearData): CategoryInput[] {
-  return d.ledger.map((r) => {
-    const mapped = mapCategory(NY_CATEGORY_RULES, {
-      code: r.purpose,
-      name: r.purpose,
-      agency: r.agency,
-      payeeType: r.payeeKind,
-    });
-    return { ...nyStateCategory(r.purpose), ...mapped, cents: r.cents };
+function nyMapped(agency: string, purpose: string, payeeKind: string) {
+  return mapCategory(NY_CATEGORY_RULES, {
+    code: purpose,
+    name: purpose,
+    agency,
+    payeeType: payeeKind,
   });
+}
+
+const grantKeys = new Map<string, boolean>();
+/** Whether a ledger row (agency, purpose, payee kind) maps to Grants to organizations, asked
+ *  once per row key. */
+export function isNyGrant(
+  key: string,
+  agency: string,
+  purpose: string,
+  payeeKind: string,
+): boolean {
+  let g = grantKeys.get(key);
+  if (g === undefined) {
+    g = nyMapped(agency, purpose, payeeKind).category === "grants_to_organizations";
+    grantKeys.set(key, g);
+  }
+  return g;
+}
+
+/** The ledger's rows by purpose, its grant rows split by payee (lib/grant-rows.ts). */
+export function nyCategories(d: NyYearData): CategoryInput[] {
+  return d.grants.split(
+    d.ledger.map((r) => ({
+      key: `${r.agency}\u0000${r.purpose}\u0000${r.payeeKind}`,
+      row: {
+        ...nyStateCategory(r.purpose),
+        ...nyMapped(r.agency, r.purpose, r.payeeKind),
+        cents: r.cents,
+      },
+    })),
+  );
 }

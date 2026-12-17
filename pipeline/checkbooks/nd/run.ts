@@ -12,6 +12,7 @@ import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { internalChecks, ratioChecks, type RatioBand } from "../lib/reconcile.ts";
@@ -70,6 +71,8 @@ interface YearData {
     string,
     { code: string; category: string; detail: string; agency: string; type: string; cents: number }
   >;
+  /** The ledger's grant rows by agency and payee (data/checkbooks/grants/). */
+  grants: GrantPayees;
   /** Keyed by vendor and the state type the line gives it. */
   payees: Map<string, { name: string; stateType: string | null; cents: number }>;
   /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
@@ -77,6 +80,34 @@ interface YearData {
   withheld: Set<string>;
   months: Map<string, number>;
   ledgerEntries: { lines: number; cents: number };
+}
+
+function ndCategory(code: string, category: string, detail: string, agency: string, type: string) {
+  return mapCategory(ND_CATEGORY_RULES, {
+    code,
+    name: detail,
+    agency,
+    program: category,
+    payeeType: type,
+  });
+}
+
+const grantKeys = new Map<string, boolean>();
+/** Whether a ledger row maps to Grants to organizations, asked once per row key. */
+function isGrant(
+  key: string,
+  code: string,
+  category: string,
+  detail: string,
+  agency: string,
+  type: string,
+): boolean {
+  let g = grantKeys.get(key);
+  if (g === undefined) {
+    g = ndCategory(code, category, detail, agency, type).category === "grants_to_organizations";
+    grantKeys.set(key, g);
+  }
+  return g;
 }
 
 async function readYear(
@@ -91,6 +122,7 @@ async function readYear(
     lines: 0,
     agencies: new Map(),
     ledger: new Map(),
+    grants: new GrantPayees(),
     payees: new Map(),
     pairs: new Map(),
     withheld: new Set(),
@@ -131,6 +163,8 @@ async function readYear(
         type,
         cents: r.cents,
       });
+    if (isGrant(key, code, name, r.detail, r.agency, type))
+      d.grants.add(key, r.agency, vendor, r.cents);
 
     const stateType =
       r.city === EXEMPT_CITY
@@ -155,16 +189,17 @@ function buildYear(d: YearData): {
   redaction: ReturnType<typeof assembleYear>["redaction"];
 } {
   const fy = d.fiscalYear;
-  const categories: CategoryInput[] = [...d.ledger.values()].map((r) => {
-    const mapped = mapCategory(ND_CATEGORY_RULES, {
-      code: r.code,
-      name: r.detail,
-      agency: r.agency,
-      program: r.category,
-      payeeType: r.type,
-    });
-    return { code: r.code, name: `${r.category}: ${r.detail}`, ...mapped, cents: r.cents };
-  });
+  const categories: CategoryInput[] = d.grants.split(
+    [...d.ledger].map(([key, r]) => ({
+      key,
+      row: {
+        code: r.code,
+        name: `${r.category}: ${r.detail}`,
+        ...ndCategory(r.code, r.category, r.detail, r.agency, r.type),
+        cents: r.cents,
+      },
+    })),
+  );
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)
     .reduce((s, c) => s + Math.abs(c.cents), 0);

@@ -125,13 +125,12 @@ function buildYear(d: NcYearData) {
     paymentCount: null,
     agencies: [...d.agencies.entries()].map(([name, cents]) => ({ name, cents, count: null })),
     agencyName: ncAgencyName,
-    categories: categories.map((c) => ({
-      code: c.code,
-      name: c.name,
-      category: c.category,
-      rule: c.rule,
-      cents: c.cents,
-    })),
+    categories: d.grants.split(
+      [...d.categories].map(([key, c]) => ({
+        key,
+        row: { code: c.code, name: c.name, category: c.category, rule: c.rule, cents: c.cents },
+      })),
+    ),
     payees,
     monthly: {
       note: "Not published: the vendor payment files give each vendor's total for the fiscal year by budget code, fund and account, with no payment dates.",
