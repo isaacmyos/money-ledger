@@ -20,7 +20,7 @@ const sources = validateSources(
 
 describe("tax breaks files", () => {
   it("exist for the states the pipeline builds", () => {
-    expect(files.map((f) => f.placeId).sort()).toEqual(["27", "36", "37"]);
+    expect(files.map((f) => f.placeId).sort()).toEqual(["06", "25", "27", "36", "37", "39", "48"]);
   });
 
   it("have receipts for every source they name", () => {
@@ -43,6 +43,12 @@ describe("tax breaks files", () => {
     expect(nc.checks.length).toBeGreaterThanOrEqual(30);
     const ny = files.find((f) => f.placeId === "36")!;
     expect(ny.checks.length).toBeGreaterThanOrEqual(100);
+    // Texas: every subtotal and total of its ten tables, Tables 1 and 5, and the overview's sums.
+    expect(files.find((f) => f.placeId === "48")!.checks.length).toBeGreaterThanOrEqual(180);
+    // Ohio: each tax's total for four years, the grand total and the count of 177 provisions.
+    expect(files.find((f) => f.placeId === "39")!.checks.length).toBe(41);
+    expect(files.find((f) => f.placeId === "06")!.checks.length).toBeGreaterThanOrEqual(25);
+    expect(files.find((f) => f.placeId === "25")!.checks.length).toBeGreaterThanOrEqual(50);
     // The report's own discrepancies are few and each is said.
     for (const f of files)
       expect(f.checks.filter((c) => c.differs !== null).length).toBeLessThanOrEqual(2);

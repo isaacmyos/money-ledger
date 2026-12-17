@@ -96,7 +96,8 @@ describe("the Revenue tab", () => {
     expect(text(pages("53").get("wa/revenue")!)).toContain(
       "Tax breaks aren't on this site: Washington's Department of Revenue",
     );
-    expect(text(pages("48").get("tx/revenue")!)).toContain("hasn't been added to this site yet");
+    expect(text(pages("41").get("or/revenue")!)).toContain("hasn't been added to this site yet");
+    expect(pages("48").get("tx/revenue")).toContain('href="/tx/revenue/tax-breaks/"');
     // Only the state government's own revenue page carries it.
     expect(pages("27").get("mn/state-and-local/revenue")).not.toContain("tax-breaks");
   });
