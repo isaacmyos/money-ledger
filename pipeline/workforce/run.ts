@@ -28,7 +28,7 @@ import {
 } from "../../schema/workforce.ts";
 import { STATES, DC_FIPS } from "../census/states.ts";
 import { cityList, type CityEntry } from "../cities/list.ts";
-import type { FetchOptions } from "../lib/download.ts";
+import type { FetchContext } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
 import { bulkKey } from "./bulk.ts";
@@ -84,7 +84,7 @@ async function main() {
   const offline = process.argv.includes("--offline");
   const manifestPath = join(REPO, MANIFEST_PATH);
   const manifest = readManifest(manifestPath, WORKER);
-  const options: FetchOptions = {
+  const options: FetchContext = {
     repoRoot: REPO,
     manifest,
     today: new Date().toISOString().slice(0, 10),

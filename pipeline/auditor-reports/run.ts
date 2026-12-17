@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { validateAuditorReportsFile } from "../../schema/auditor-reports.ts";
 import type { Source } from "../../schema/types.ts";
 import { STATES } from "../census/states.ts";
-import { fetchRaw } from "../lib/download.ts";
+import { fetchCached } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest, type Manifest } from "../lib/manifest.ts";
 import { OFFICES, type Office } from "./offices.ts";
@@ -35,7 +35,7 @@ function getter(manifest: Manifest, offline: boolean, sourceIds: string[]): Get 
   return async (url, file) => {
     const wait = last + PAUSE_MS - Date.now();
     if (!offline && wait > 0) await new Promise((r) => setTimeout(r, wait));
-    const raw = await fetchRaw(
+    const raw = await fetchCached(
       { repoRoot: ROOT, manifest, today: new Date().toISOString().slice(0, 10), offline },
       url,
       `data/raw/${WORKER}/${file}`,

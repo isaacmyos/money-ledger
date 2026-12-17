@@ -5,7 +5,7 @@
 import { readZip } from "../lib/zip.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
-import { fetchRaw } from "../lib/download.ts";
+import { fetchCached } from "../lib/fetch/index.ts";
 import * as shapefile from "shapefile";
 import type { Source } from "../../schema/types.ts";
 import {
@@ -115,7 +115,7 @@ function boundsOf(
 
 async function main(): Promise<void> {
   const manifest = readManifest(MANIFEST_FILE, "geo");
-  const raw = await fetchRaw(
+  const raw = await fetchCached(
     {
       repoRoot: ROOT,
       manifest,

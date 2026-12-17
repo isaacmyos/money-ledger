@@ -2,7 +2,7 @@
 // Shared by the run and by the reconciliation test, which reads the cache offline.
 import { basename } from "node:path";
 import type { Source } from "../../schema/types.ts";
-import { fetchRaw, type FetchOptions } from "../lib/download.ts";
+import { fetchCached, type FetchContext } from "../lib/fetch/index.ts";
 import {
   parseIntercensalStateTotals,
   parseVintageStateTotals,
@@ -24,12 +24,12 @@ export function rawPath(url: string, folder: string): string {
 }
 
 export async function loadYear(
-  options: FetchOptions,
+  options: FetchContext,
   y: CensusYear,
   gs00Text: () => Promise<string>,
   sources: Source[],
 ): Promise<Omit<YearData, "populationSourceId" | "otherRelease">> {
-  const zip = await fetchRaw(
+  const zip = await fetchCached(
     options,
     y.unitZipUrl,
     rawPath(y.unitZipUrl, String(y.year)),
@@ -57,7 +57,7 @@ export async function loadYear(
     const idFor = (part: string) =>
       `census-aslgf-table1-${y.year}${split ? `-${part.toLowerCase()}` : ""}`;
     for (const wb of y.summary.workbooks) {
-      const file = await fetchRaw(
+      const file = await fetchCached(
         options,
         wb.url,
         rawPath(wb.url, String(y.year)),
@@ -95,7 +95,7 @@ export async function loadYear(
   return { year: y, items, published, unitsSourceId, summarySourceId };
 }
 
-export async function loadPopulation(options: FetchOptions, sources: Source[]) {
+export async function loadPopulation(options: FetchContext, sources: Source[]) {
   const byYear = new Map<number, { population: StatePopulation; sourceId: string }>();
   const files = [
     {
@@ -111,7 +111,7 @@ export async function loadPopulation(options: FetchOptions, sources: Source[]) {
     },
   ];
   for (const f of files) {
-    const file = await fetchRaw(options, f.url, rawPath(f.url, "popest"), f.label);
+    const file = await fetchCached(options, f.url, rawPath(f.url, "popest"), f.label);
     const population = f.parse(file.bytes.toString("utf8"));
     for (const year of f.years) {
       const sourceId = `census-popest-state-${year}`;
@@ -132,11 +132,11 @@ export async function loadPopulation(options: FetchOptions, sources: Source[]) {
 }
 
 /** The GS00LOCALFIN.dat text, fetched and unzipped once per run. */
-export function gs00Loader(options: FetchOptions): () => Promise<string> {
+export function gs00Loader(options: FetchContext): () => Promise<string> {
   let text: string | null = null;
   return async () => {
     if (text === null) {
-      const zip = await fetchRaw(
+      const zip = await fetchCached(
         options,
         GS00_URL,
         rawPath(GS00_URL, "gs00"),
@@ -155,7 +155,7 @@ export function gs00Loader(options: FetchOptions): () => Promise<string> {
  * the newer GS00 time series for 2017-2021, the older 2023 State Government Finances table for 2023.
  */
 export async function loadOtherRelease(
-  options: FetchOptions,
+  options: FetchContext,
   y: CensusYear,
   gs00Text: () => Promise<string>,
   sources: Source[],
@@ -171,7 +171,7 @@ export async function loadOtherRelease(
     };
   }
   if (y.year === 2023) {
-    const file = await fetchRaw(
+    const file = await fetchCached(
       options,
       ASFIN_2023_URL,
       rawPath(ASFIN_2023_URL, "2023"),

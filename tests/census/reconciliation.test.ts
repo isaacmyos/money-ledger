@@ -19,7 +19,7 @@ import type { PublishedExtract } from "../../pipeline/census/published.ts";
 import { DC_FIPS, STATES } from "../../pipeline/census/states.ts";
 import { itemKey } from "../../pipeline/census/statetype.ts";
 import { CENSUS_YEARS, LATEST_YEAR } from "../../pipeline/census/years.ts";
-import type { FetchOptions } from "../../pipeline/lib/download.ts";
+import type { FetchContext } from "../../pipeline/lib/fetch/index.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
 
 const REPO = join(import.meta.dirname, "../..");
@@ -197,7 +197,7 @@ describe.runIf(rawCached)("Census raw files (cached under data/raw/)", () => {
     "reproduce the published extract and reconcile item by item",
     { timeout: 120_000 },
     async () => {
-      const options: FetchOptions = {
+      const options: FetchContext = {
         repoRoot: REPO,
         manifest: structuredClone(manifest),
         today: "2000-01-01",

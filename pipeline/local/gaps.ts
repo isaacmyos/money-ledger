@@ -1,8 +1,7 @@
 // Writes data/gaps.json's local-government entries (dataset "local"): one for each state whose
 // local layer the pipeline held back because Census's own files don't agree (pipeline/local/run.ts,
 // "held back"). The Local tab then says why, instead of nothing. Entries for other datasets are
-// kept, and the file is written in the shared order (orderGaps in schema/gaps.ts), so the payroll
-// writer's check (pipeline/payroll/gaps.ts) still finds it in step.
+// kept (pipeline/lib/gaps-file.ts).
 //
 // Evidence (December 16, 2026): Census revised its 2022 Individual Unit File (item file dated
 // July 15, 2026; zip posted August 4, 2026) after making the 2022 state-by-level file inside the
@@ -21,14 +20,14 @@
 //
 //   npx tsx pipeline/local/gaps.ts           # rewrite the local entries
 //   npx tsx pipeline/local/gaps.ts --check   # fail if data/gaps.json is out of step
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
-import prettier from "prettier";
-import { orderGaps, validateGapsFile, type Gap } from "../../schema/gaps.ts";
+import type { Gap } from "../../schema/gaps.ts";
 import { STATES } from "../census/states.ts";
+import { writeDatasetGaps } from "../lib/gaps-file.ts";
+import { checkOnly } from "../lib/generated.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
-const GAPS = join(ROOT, "data", "gaps.json");
 const CHECKED = "2026-12-16";
 
 /** States held back, with what doesn't match: a kind of government, or the employee count. */
@@ -63,26 +62,5 @@ export function localGaps(): Gap[] {
   });
 }
 
-async function main(): Promise<void> {
-  const current = validateGapsFile(JSON.parse(readFileSync(GAPS, "utf8")));
-  const others = current.gaps.filter((g) => g.dataset !== "local");
-  const next = validateGapsFile({
-    about: current.about,
-    gaps: orderGaps([...others, ...localGaps()]),
-  });
-  const text = await prettier.format(JSON.stringify(next, null, 2), {
-    parser: "json",
-    filepath: GAPS,
-  });
-  if (process.argv.includes("--check")) {
-    if (text !== readFileSync(GAPS, "utf8")) {
-      console.error("data/gaps.json is out of step: run npx tsx pipeline/local/gaps.ts");
-      process.exit(1);
-    }
-    return;
-  }
-  writeFileSync(GAPS, text);
-  console.log(`data/gaps.json: ${localGaps().length} local entries`);
-}
-
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (import.meta.url === `file://${process.argv[1]}`)
+  await writeDatasetGaps("local", localGaps(), checkOnly());

@@ -12,7 +12,7 @@ import type { PlaceFile, Source } from "../../schema/types.ts";
 import { SCHEMA_VERSION } from "../../schema/types.ts";
 import { validateMapping } from "../../schema/mappings.ts";
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
-import { fetchRaw, type FetchOptions } from "../lib/download.ts";
+import { fetchCached, type FetchContext } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
 import { buildRecord, failedChecks, type Check, type YearData } from "./build.ts";
@@ -37,7 +37,7 @@ const log = (line: string) => console.log(`[census] ${line}`);
 async function main() {
   const offline = process.argv.includes("--offline");
   const manifest = readManifest(MANIFEST_PATH, "census");
-  const options: FetchOptions = {
+  const options: FetchContext = {
     repoRoot: REPO,
     manifest,
     today: new Date().toISOString().slice(0, 10),
@@ -46,7 +46,7 @@ async function main() {
   };
   const sources: Source[] = [];
 
-  const methodology = await fetchRaw(
+  const methodology = await fetchCached(
     options,
     FISCAL_YEAR_SOURCE,
     rawPath(FISCAL_YEAR_SOURCE, "docs"),

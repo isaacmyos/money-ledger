@@ -41,7 +41,7 @@ import {
   parseUnitItems,
   type Government,
 } from "../cities/units.ts";
-import { fetchRaw, type FetchOptions } from "../lib/download.ts";
+import { fetchCached, type FetchContext } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest, type Manifest } from "../lib/manifest.ts";
 import { findEntry, readZip } from "../lib/zip.ts";
@@ -100,7 +100,7 @@ const functionName = (s: string): string => {
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 
-function shared(which: keyof typeof SHARED, today: string): FetchOptions {
+function shared(which: keyof typeof SHARED, today: string): FetchContext {
   return {
     repoRoot: REPO,
     manifest: readManifest(join(REPO, SHARED[which].manifest), SHARED[which].worker),
@@ -126,7 +126,7 @@ async function main(): Promise<void> {
   const financeOpts = shared("finance", today);
   const employeeOpts = shared("employees", today);
   const manifest: Manifest = readManifest(join(REPO, MANIFEST_PATH), WORKER);
-  const localOpts: FetchOptions = { repoRoot: REPO, manifest, today, offline, log };
+  const localOpts: FetchContext = { repoRoot: REPO, manifest, today, offline, log };
   const sources: Source[] = [];
   const problems: string[] = [];
 
@@ -138,7 +138,7 @@ async function main(): Promise<void> {
   const dirs = new Map<number, Government[]>();
   const loadFinance = async (year: number) => {
     const y = CENSUS_YEARS.find((c) => c.year === year)!;
-    const file = await fetchRaw(
+    const file = await fetchCached(
       financeOpts,
       y.unitZipUrl,
       `data/raw/cities/${decodeURIComponent(basename(new URL(y.unitZipUrl).pathname))}`,
@@ -183,7 +183,7 @@ async function main(): Promise<void> {
   );
   const aspepEntries = async (year: number) => {
     const y = unitYear(year);
-    const raw = await fetchRaw(
+    const raw = await fetchCached(
       employeeOpts,
       y.url,
       rawPath(y.url, "units"),
@@ -353,7 +353,7 @@ async function main(): Promise<void> {
   // Newest first: the 6-digit IDs from 2022 on give each district its NCES ID, which then finds
   // it in the years the 14-digit ID doesn't.
   for (const year of [...SCHOOL_YEARS].reverse()) {
-    const file = await fetchRaw(
+    const file = await fetchCached(
       localOpts,
       f33Url(year),
       f33Path(year),
@@ -406,7 +406,7 @@ async function main(): Promise<void> {
     const d = drafts.get(c.financeUnit.censusId);
     if (d !== undefined) d.placeId = c.id;
   }
-  const govUnits = await fetchRaw(
+  const govUnits = await fetchCached(
     financeOpts,
     GOV_UNITS_URL,
     "data/raw/cities/gov_units_2024.zip",

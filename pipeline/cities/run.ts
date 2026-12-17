@@ -16,7 +16,7 @@ import { MAPPING_ID } from "../census/mapping.ts";
 import { STATES } from "../census/states.ts";
 import { parseStateType } from "../census/statetype.ts";
 import { CENSUS_YEARS } from "../census/years.ts";
-import { fetchRaw, type FetchOptions, type RawFile } from "../lib/download.ts";
+import { fetchCached, type FetchContext, type Fetched } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
 import { MONTHS } from "../lib/months.ts";
@@ -80,16 +80,16 @@ const log = (line: string) => console.log(`[cities] ${line}`);
 const FINANCE_NAME = "US Census Bureau, Annual Survey of State and Local Government Finances";
 
 interface YearFiles {
-  zip: RawFile;
+  zip: Fetched;
   entries: ReturnType<typeof readZip>;
   directoryName: string;
   directory: Map<string, Government>;
   dataText: string;
 }
 
-async function loadYear(options: FetchOptions, year: number): Promise<YearFiles> {
+async function loadYear(options: FetchContext, year: number): Promise<YearFiles> {
   const url = unitZipUrl(year);
-  const zip = await fetchRaw(
+  const zip = await fetchCached(
     options,
     url,
     `${RAW_DIR}/${decodeURIComponent(basename(new URL(url).pathname))}`,
@@ -150,7 +150,7 @@ function isoDate(year: number, month: number, day: number): string {
 async function main() {
   const offline = process.argv.includes("--offline");
   const manifest = readManifest(join(REPO, MANIFEST_PATH), WORKER);
-  const options: FetchOptions = {
+  const options: FetchContext = {
     repoRoot: REPO,
     manifest,
     today: new Date().toISOString().slice(0, 10),
@@ -161,7 +161,7 @@ async function main() {
   const addSource = (
     id: string,
     dataset: string,
-    file: RawFile,
+    file: Fetched,
     year: number,
     name = FINANCE_NAME,
   ) =>
@@ -177,7 +177,7 @@ async function main() {
     });
 
   // 1. The cities.
-  const popFile = await fetchRaw(
+  const popFile = await fetchCached(
     options,
     POPEST.url,
     `${RAW_DIR}/${basename(new URL(POPEST.url).pathname)}`,
@@ -195,7 +195,7 @@ async function main() {
   log(`selected ${cities.length} cities`);
 
   // The 2010s estimates, for fiscal years ending 2011-2019.
-  const pop2010sFile = await fetchRaw(
+  const pop2010sFile = await fetchCached(
     options,
     POPEST_2010S.url,
     `${RAW_DIR}/${basename(new URL(POPEST_2010S.url).pathname)}`,
@@ -342,7 +342,7 @@ async function main() {
   }
 
   // 4. Dependent school systems.
-  const goFile = await fetchRaw(
+  const goFile = await fetchCached(
     options,
     GOV_UNITS.url,
     `${RAW_DIR}/${basename(new URL(GOV_UNITS.url).pathname)}`,
@@ -588,7 +588,7 @@ async function main() {
   // 6. Our totals against Census's published totals (Census of Governments year).
   const checkYear = PUBLISHED_CHECK.year;
   const checkFiles = years.get(checkYear) ?? (await loadYear(options, checkYear));
-  const gs00Zip = await fetchRaw(
+  const gs00Zip = await fetchCached(
     options,
     PUBLISHED_CHECK.url,
     `${RAW_DIR}/${basename(new URL(PUBLISHED_CHECK.url).pathname)}`,

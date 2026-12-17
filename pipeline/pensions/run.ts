@@ -21,7 +21,7 @@ import {
 import type { Source } from "../../schema/types.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { STATES } from "../census/states.ts";
-import { fetchRaw, type FetchOptions } from "../lib/download.ts";
+import { fetchCached, type FetchContext } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
 import { parseBulk } from "./bulk.ts";
@@ -72,7 +72,7 @@ interface CityEntry {
 async function main() {
   const offline = process.argv.includes("--offline");
   const manifest = readManifest(MANIFEST_PATH, "pensions");
-  const options: FetchOptions = {
+  const options: FetchContext = {
     repoRoot: REPO,
     manifest,
     today: new Date().toISOString().slice(0, 10),
@@ -80,7 +80,7 @@ async function main() {
     log,
   };
   const sources: Source[] = [];
-  const get = async (url: string, label: string) => fetchRaw(options, url, rawPath(url), label);
+  const get = async (url: string, label: string) => fetchCached(options, url, rawPath(url), label);
   const addSource = (
     id: string,
     dataset: string,

@@ -5,6 +5,7 @@ import { z } from "zod";
 import type { AuditorReport } from "../../schema/auditor-reports.ts";
 import { parseJson } from "../lib/read-json.ts";
 import type { ReaderId } from "./offices.ts";
+import { MONTHS } from "../lib/months.ts";
 
 export type Get = (url: string, file: string) => Promise<string>;
 
@@ -30,26 +31,13 @@ export function text(html: string): string {
     .trim();
 }
 
-const MONTHS = [
-  "january",
-  "february",
-  "march",
-  "april",
-  "may",
-  "june",
-  "july",
-  "august",
-  "september",
-  "october",
-  "november",
-  "december",
-];
+const LOWER = MONTHS.map((m) => m.toLowerCase());
 
 /** "November 2026" or "NOV 2026" to "2026-11"; null when it isn't one. */
 export function monthYear(s: string): string | null {
   const m = /^([A-Za-z]{3,9})\.? (\d{4})$/.exec(s.trim());
   if (m === null) return null;
-  const i = MONTHS.findIndex((x) => x.startsWith(m[1]!.toLowerCase()) && m[1]!.length >= 3);
+  const i = LOWER.findIndex((x) => x.startsWith(m[1]!.toLowerCase()) && m[1]!.length >= 3);
   return i < 0 ? null : `${m[2]}-${String(i + 1).padStart(2, "0")}`;
 }
 
@@ -57,8 +45,7 @@ export function monthYear(s: string): string | null {
 export function monthWords(date: string): string {
   const m = /^(\d{4})-(\d{2})/.exec(date);
   if (m === null) return date;
-  const name = MONTHS[Number(m[2]) - 1]!;
-  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${m[1]}`;
+  return `${MONTHS[Number(m[2]) - 1]!} ${m[1]}`;
 }
 
 const newestFirst = (a: AuditorReport, b: AuditorReport): number =>

@@ -1,7 +1,7 @@
 // Fetch (or reuse verified cached) raw files and parse them, recording each as a source.
 import type { Source } from "../../schema/types.ts";
 import { parseSubEst, type PopRow } from "../cities/popest.ts";
-import { fetchRaw, type FetchOptions } from "../lib/download.ts";
+import { fetchCached, type FetchContext } from "../lib/fetch/index.ts";
 import { findEntry, readZip } from "../lib/zip.ts";
 import { parseBulkTable, type BulkTable } from "./bulk.ts";
 import {
@@ -23,8 +23,8 @@ import { parseUnitDirectory, parseUnitLines, type Unit, type UnitLines } from ".
 
 const NAME = "US Census Bureau, Annual Survey of Public Employment & Payroll";
 
-export async function loadMethodology(options: FetchOptions, sources: Source[]): Promise<void> {
-  const raw = await fetchRaw(
+export async function loadMethodology(options: FetchContext, sources: Source[]): Promise<void> {
+  const raw = await fetchCached(
     options,
     METHODOLOGY.url,
     rawPath(METHODOLOGY.url, "docs"),
@@ -44,7 +44,7 @@ export async function loadMethodology(options: FetchOptions, sources: Source[]):
 }
 
 export async function loadBulk(
-  options: FetchOptions,
+  options: FetchContext,
   sources: Source[],
 ): Promise<Record<PublishedScope, BulkTable>> {
   const out = {} as Record<PublishedScope, BulkTable>;
@@ -52,7 +52,7 @@ export async function loadBulk(
     PublishedScope,
     (typeof BULK_TABLES)[PublishedScope],
   ][]) {
-    const raw = await fetchRaw(
+    const raw = await fetchCached(
       options,
       t.url,
       rawPath(t.url, "tables"),
@@ -77,12 +77,12 @@ export async function loadBulk(
 }
 
 export async function loadPopulation(
-  options: FetchOptions,
+  options: FetchContext,
   sources: Source[],
 ): Promise<PopulationTable> {
   const files: { firstYear: number; lastYear: number; rows: PopRow[] }[] = [];
   for (const f of POPULATION_FILES) {
-    const raw = await fetchRaw(
+    const raw = await fetchCached(
       options,
       f.url,
       rawPath(f.url, "popest"),
@@ -126,13 +126,13 @@ export interface UnitYearData {
  * has seen the year's directory.
  */
 export async function loadUnitYear(
-  options: FetchOptions,
+  options: FetchContext,
   sources: Source[],
   year: number,
   select: (directory: ReadonlyMap<string, Unit>) => ReadonlySet<string>,
 ): Promise<UnitYearData> {
   const y = UNIT_YEARS.find((u) => u.year === year)!;
-  const raw = await fetchRaw(
+  const raw = await fetchCached(
     options,
     y.url,
     rawPath(y.url, "units"),
@@ -172,7 +172,7 @@ export interface LoadedPublishedTable {
 
 /** The per-year published state tables; the estimate files come from the unit-file zips. */
 export async function loadPublishedTables(
-  options: FetchOptions,
+  options: FetchContext,
   sources: Source[],
   unitZip: (year: number) => Buffer,
 ): Promise<LoadedPublishedTable[]> {
@@ -190,7 +190,7 @@ export async function loadPublishedTables(
       });
       continue;
     }
-    const raw = await fetchRaw(
+    const raw = await fetchCached(
       options,
       t.url,
       rawPath(t.url, "tables"),
