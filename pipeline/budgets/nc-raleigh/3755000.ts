@@ -25,7 +25,7 @@
 //   disallows /sites/, /admin/, /sessions/, /groups/, /people/ and /workspace/; nothing was
 //   requested there apart from robots.txt. Its "Budget" Hub page links only a Power BI report.
 // - services.arcgis.com answers /robots.txt with ArcGIS's own HTTP 403 "Invalid URL" (not a
-//   CDN bot block): no robots.txt, which RFC 9309 and pipeline/lib/robots.ts treat as allowed.
+//   CDN bot block): no robots.txt, which RFC 9309 and pipeline/lib/fetch/robots.ts treat as allowed.
 //   www.arcgis.com's robots.txt has no Disallow rule (used for item metadata only).
 //
 // Not recorded, and why:

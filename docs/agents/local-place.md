@@ -32,9 +32,9 @@ The finance and ASPEP files are national: once cached they serve every state. Th
 
 The only files this pipeline fetches are the F-33 files, from `www2.census.gov`. The rules in `docs/agents/checkbook-place.md` apply word for word:
 
-- Workspace only (Node's `fetch` through `pipeline/lib/download.ts`, or curl). No Chrome, ever.
+- Workspace only, through the shared fetch client (`pipeline/lib/fetch/`). No Chrome, ever.
 - The honest User-Agent, "EveryTaxDollarBot/1.0 (+https://github.com/isaacmyos/money-ledger)" (`pipeline/lib/useragent.ts`). Never spoof headers.
-- **robots.txt first**, every group that applies: `*`, EveryTaxDollarBot and any Claude-named group (ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai). `fetchRaw` checks it on every download (`pipeline/lib/robots.ts`). On December 16, 2026, `www2.census.gov/robots.txt` had no group for `*` or for any Claude agent that disallows these paths (it only names a few crawlers), and `www.census.gov` disallowed only search and system paths.
+- **robots.txt first**, every group that applies: `*`, EveryTaxDollarBot and any Claude-named group (ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai). The fetch client checks it on every download (`pipeline/lib/fetch/robots.ts`). On December 16, 2026, `www2.census.gov/robots.txt` had no group for `*` or for any Claude agent that disallows these paths (it only names a few crawlers), and `www.census.gov` disallowed only search and system paths.
 - No terms, no forms, no logins, no click-throughs. Census files are public domain.
 - Dates in words in anything a reader sees ("December 16, 2026"); data fields keep ISO dates. The schema refuses an ISO date in `notes` and check notes.
 

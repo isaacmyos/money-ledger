@@ -1,6 +1,6 @@
 // Fetches CPI-U from the BLS API (v1, no key: up to 10 years per request), caches each response
 // under data/raw/prices/ with its sha256 in data/raw-manifests/prices.json, and writes
-// data/prices/cpi-u.json plus data/sources/prices.json. Run: npm run pipeline:prices [-- --offline]
+// data/prices/cpi-u.json plus data/sources/prices.json. Run: npm run refresh -- prices [--offline]
 // A cached response is reused while its sha256 matches the manifest; the current year's chunk is
 // fetched again when it is older than today, so new months arrive.
 // While REFRESH_PAUSED (config.ts) is set, an online run makes no request: it keeps the committed

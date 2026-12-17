@@ -21,7 +21,7 @@
 //   Authority, each under its own agency number.
 //
 // Route: the CKAN Action API's datastore_search_sql, on the reviewed allowlist (docs/operations.md,
-// pipeline/lib/robots.ts API_EXEMPTIONS). data.ok.gov's robots.txt (read December 15, 2026) has
+// pipeline/lib/fetch/robots.ts API_EXEMPTIONS). data.ok.gov's robots.txt (read December 15, 2026) has
 // "User-agent: *" groups that disallow /api/ (the platform default the allowlist ruling covers)
 // and set "Crawl-delay: 10", which we keep (OK.pauseMs); no group names EveryTaxDollarBot or any of
 // Claude's agents. Nothing gates the API: no login, form, banner or terms to click. Names are never

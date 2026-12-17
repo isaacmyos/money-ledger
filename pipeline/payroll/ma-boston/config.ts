@@ -30,7 +30,7 @@
 // /dataset/activity/* and other page paths, and a second "*" group sets Crawl-delay 10; no group
 // names EveryTaxDollarBot or any of Claude's agents (ClaudeBot, Claude-User, Claude-SearchBot,
 // Claude-Web, anthropic-ai). The CKAN Action API (/api/3/action/) is on the reviewed allowlist
-// (pipeline/lib/robots.ts, docs/operations.md), so the datastore is read through
+// (pipeline/lib/fetch/robots.ts, docs/operations.md), so the datastore is read through
 // datastore_search_sql; the Crawl-delay is kept (10 seconds between requests). The yearly files
 // (/dataset/<id>/resource/<id>/download/...) are allowed and redirect to the portal's file store on
 // s3.amazonaws.com, whose robots.txt answers 403 (no robots.txt). No form, login, banner or

@@ -27,10 +27,10 @@ Newspaper and watchdog salary databases are not sources: use the government's ow
 
 - Fetch only from the workspace (curl, or Node via `pipeline/payroll/lib/fetch.ts`). Never use Chrome or the user's machine.
 - Always the honest User-Agent: "EveryTaxDollarBot/1.0 (+https://github.com/isaacmyos/money-ledger)" (`pipeline/lib/useragent.ts` sets it). Never spoof headers, never solve CAPTCHAs, never log in.
-- **robots.txt first.** Read every group that applies: `*`, EveryTaxDollarBot, and any group naming Claude's agents (ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai). A Disallow in any of them binds us. `cachePayrollFile` checks it on every download (`pipeline/lib/robots.ts`); read it yourself too, and honor non-standard lines a host adds (Minnesota's `Visit-time` window and `Request-rate` are passed as `visitHoursUtc` and `pauseMs`).
+- **robots.txt first.** Read every group that applies: `*`, EveryTaxDollarBot, and any group naming Claude's agents (ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai). A Disallow in any of them binds us. `cachePayrollFile` checks it on every download (`pipeline/lib/fetch/robots.ts`); read it yourself too, and honor non-standard lines a host adds (Minnesota's `Visit-time` window and `Request-rate` are passed as `visitHoursUtc` and `pauseMs`).
 - **No terms, no forms.** Never accept terms, a disclaimer, a license click-through or a cookie banner; never submit a form, even as a scripted POST. If the data is behind one, stop and report it. If a portal's terms say downloading means accepting obligations (indemnity, venue), stop and report: that is the owner's decision.
 - A bot block (a CloudFront, Akamai or Cloudflare 403, a challenge page) means blocked. Don't route around it.
-- Documented public APIs (Socrata `/resource/`, CKAN actions) follow the reviewed allowlist in `pipeline/lib/robots.ts`; don't add hosts to it.
+- Documented public APIs (Socrata `/resource/`, CKAN actions) follow the reviewed allowlist in `pipeline/lib/fetch/robots.ts`; don't add hosts to it.
 - Raw files are cached under `data/raw/payroll/<code>/` (gitignored), with url, sha256, size and retrieval date in `data/raw-manifests/payroll/<placeId>.json`. `cachePayrollFile` does both, streams to disk and reuses a verified cache, so `--offline` reruns touch no network and rewrite nothing.
 - Never weaken TLS verification. The one exception is a server that leaves out its intermediate certificate: see `docs/agents/checkbook-place.md`.
 

@@ -1,8 +1,9 @@
 // Census state finance pipeline: download (or reuse verified cached) raw files, build a record per
 // state, year and scope, reconcile against Census's published totals, and write data/.
 //
-//   npm run pipeline:census              fetch what is missing or changed, then build
-//   npm run pipeline:census -- --offline  build from cached raw files only
+//   npm run refresh -- census             fetch what is missing or changed, build, check and test
+//   npm run refresh -- census --offline   build from cached raw files only
+//   npx tsx pipeline/census/run.ts [--offline]   this script alone
 //
 // Idempotent: cached files are reused while their sha256 matches the manifest, manifest dates only
 // change when a file changes, and output files are rewritten only when their content changes.

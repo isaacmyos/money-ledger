@@ -15,7 +15,7 @@
 // EveryTaxDollarBot or any of Claude's agents. The resource downloads
 // (/dataset/<id>/resource/<id>/download/<file>.csv, which redirect to the portal's file store on
 // s3.amazonaws.com) are not disallowed; we keep 10 seconds between them. The CKAN Action API
-// (/api/3/action/) is on the reviewed allowlist (pipeline/lib/robots.ts) and is used only for the
+// (/api/3/action/) is on the reviewed allowlist (pipeline/lib/fetch/robots.ts) and is used only for the
 // dataset's metadata and the portal's own sums (datastore_search_sql), as Houston's checkbook does.
 //
 // Terms: the dataset's license is the Open Data Commons Attribution License 1.0, attribution "City

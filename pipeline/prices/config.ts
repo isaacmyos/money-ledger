@@ -12,8 +12,8 @@ export const OUTPUT_PATH = "data/prices/cpi-u.json";
 export const TERMS = "Public domain (US government work)";
 
 /**
- * Why the online refresh is paused, or null when it may fetch. While set, `npm run
- * pipeline:prices` makes no request at all: it keeps the committed data/prices/cpi-u.json, prints
+ * Why the online refresh is paused, or null when it may fetch. While set, `npx tsx
+ * pipeline/prices/run.ts` (`npm run refresh -- prices`) makes no request at all: it keeps the committed data/prices/cpi-u.json, prints
  * one status line and exits 0, so the scheduled refresh skips prices instead of failing.
  * `--offline` still rebuilds from a verified local cache. Every candidate was checked on
  * 2026-12-12 with our own User-Agent, reading only robots.txt and pages it allows:
