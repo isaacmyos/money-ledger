@@ -10,8 +10,6 @@ export const FEDERAL_DIR = join(DATA_DIR, "federal");
 export const PLACE_FILE = join(DATA_DIR, "places", "us.json");
 export const SOURCES_FILE = join(DATA_DIR, "sources", "federal.json");
 export const MANIFEST_FILE = join(DATA_DIR, "raw-manifests", "federal.json");
-// Raw responses are cached for offline rebuilds; they are not committed.
-export const RAW_CACHE_DIR = join(DATA_DIR, "raw", "federal");
 
 export const FISCAL_DATA_BASE =
   "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1";

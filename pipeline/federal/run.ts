@@ -24,12 +24,13 @@ import {
   MSPD_DATASET_PAGE,
   MTS_DATASET_PAGE,
   PLACE_FILE,
-  RAW_CACHE_DIR,
+  ROOT,
   SOURCES_FILE,
   TERMS,
 } from "./config.ts";
-import { type FetchContext, parseApiPage, recordedGet } from "./fetcher.ts";
-import { loadManifest, saveManifest } from "./manifest.ts";
+import type { FetchContext } from "../lib/fetch/index.ts";
+import { parseApiPage, recordedGet } from "./fetcher.ts";
+import { readFederalManifest, saveFederalManifest } from "./manifest.ts";
 import { parseCensusNational, parseDebtHeldByPublic, parseTable1, parseTable9 } from "./parse.ts";
 import {
   MSPD_T1,
@@ -56,13 +57,15 @@ const json = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
 
 async function main(): Promise<void> {
   const ctx: FetchContext = {
-    manifest: loadManifest(MANIFEST_FILE),
-    cacheDir: RAW_CACHE_DIR,
+    repoRoot: ROOT,
+    manifest: readFederalManifest(MANIFEST_FILE),
     today: new Date().toISOString().slice(0, 10),
     offline: process.argv.includes("--offline"),
+    // Treasury posts each month's statement on its own schedule: an online run always asks.
+    maxAgeDays: 0,
   };
   const rows = async (url: string, label: string, partial = false) =>
-    parseApiPage((await recordedGet(ctx, url, label)).body, url, partial).data;
+    parseApiPage(await recordedGet(ctx, url, label), url, partial).data;
   const sources: Source[] = [];
   const addSource = (
     id: string,
@@ -71,7 +74,7 @@ async function main(): Promise<void> {
     url: string,
     coversYear: number,
   ): void => {
-    const entry = ctx.manifest.get(url);
+    const entry = ctx.manifest.entries.find((e) => e.url === url);
     if (!entry) throw new Error(`No manifest entry for ${url}`);
     sources.push({
       id,
@@ -101,13 +104,11 @@ async function main(): Promise<void> {
   // at 2020 (vintage 2019's national 2019 total was 0.6% lower).
   const population = new Map<number, number>();
   const intercensal = parseIntercensalStateTotals(
-    (
-      await recordedGet(
-        ctx,
-        POPULATION_FILES.intercensal.url,
-        "Census intercensal state estimates 2010-2020 (sc-est2020int-alldata6.csv)",
-      )
-    ).body,
+    await recordedGet(
+      ctx,
+      POPULATION_FILES.intercensal.url,
+      "Census intercensal state estimates 2010-2020 (sc-est2020int-alldata6.csv)",
+    ),
   );
   if (intercensal.size !== 51) throw new Error(`Intercensal file has ${intercensal.size} states`);
   for (const byYear of intercensal.values()) {
@@ -116,8 +117,7 @@ async function main(): Promise<void> {
     }
   }
   for (const [year, count] of parseCensusNational(
-    (await recordedGet(ctx, CENSUS_2025_URL, "Census population estimates, vintage 2025, national"))
-      .body,
+    await recordedGet(ctx, CENSUS_2025_URL, "Census population estimates, vintage 2025, national"),
   )) {
     if (year >= 2020) population.set(year, count);
   }
@@ -295,7 +295,7 @@ async function main(): Promise<void> {
   );
   for (const file of functionFiles)
     writeIfChanged(join(FEDERAL_DIR, `functions-${file.fiscalYear}.json`), json(file));
-  saveManifest(MANIFEST_FILE, ctx.manifest);
+  saveFederalManifest(MANIFEST_FILE, ctx.manifest);
   console.log(
     `Federal data written: FY${FIRST_FISCAL_YEAR}-FY${lastCompleteYear}, year to date through ${ytd.dataThroughLabel}.`,
   );

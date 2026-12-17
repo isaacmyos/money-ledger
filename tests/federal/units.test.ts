@@ -1,6 +1,13 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseApiPage } from "../../pipeline/federal/fetcher.ts";
-import { type ManifestEntry, recordEntry } from "../../pipeline/federal/manifest.ts";
+import {
+  cachePathOf,
+  readFederalManifest,
+  saveFederalManifest,
+} from "../../pipeline/federal/manifest.ts";
 import { centsToDollars, millionsToDollars, parseCents } from "../../pipeline/federal/money.ts";
 import { parseCensusNational, parseTable9 } from "../../pipeline/federal/parse.ts";
 import {
@@ -62,25 +69,28 @@ describe("response checks", () => {
 });
 
 describe("manifest", () => {
-  const entry = (retrieved: string, sha256: string): ManifestEntry => ({
-    url: "u",
-    label: "l",
-    retrieved,
-    sha256,
-    bytes: 1,
-  });
-
-  it("keeps the first retrieved date when the response is unchanged", () => {
-    const manifest = new Map<string, ManifestEntry>();
-    recordEntry(manifest, entry("2026-12-01", "aa"));
-    recordEntry(manifest, entry("2026-12-12", "aa"));
-    expect(manifest.get("u")?.retrieved).toBe("2026-12-01");
-  });
-
-  it("takes the new date when the response changed", () => {
-    const manifest = new Map<string, ManifestEntry>();
-    recordEntry(manifest, entry("2026-12-01", "aa"));
-    recordEntry(manifest, entry("2026-12-12", "bb"));
-    expect(manifest.get("u")).toMatchObject({ retrieved: "2026-12-12", sha256: "bb" });
+  it("reads entries without cached paths, and writes them back byte for byte", () => {
+    const dir = mkdtempSync(join(tmpdir(), "federal-manifest-"));
+    try {
+      const path = join(dir, "federal.json");
+      const url = "https://api.fiscaldata.treasury.gov/x";
+      const text = `${JSON.stringify(
+        {
+          worker: "federal",
+          entries: [{ url, label: "l", retrieved: "2026-12-01", sha256: "a".repeat(64), bytes: 1 }],
+        },
+        null,
+        2,
+      )}\n`;
+      writeFileSync(path, text);
+      const manifest = readFederalManifest(path);
+      expect(manifest.entries[0]?.path).toBe(cachePathOf(url));
+      expect(cachePathOf(url)).toMatch(/^data\/raw\/federal\/[0-9a-f]{16}\.raw$/);
+      rmSync(path);
+      saveFederalManifest(path, manifest);
+      expect(readFileSync(path, "utf8")).toBe(text);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

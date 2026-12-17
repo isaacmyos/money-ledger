@@ -1,36 +1,40 @@
-import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+// The federal manifest keeps no cached paths: each response is cached at a name derived from its
+// URL (data/raw/federal/<16 hex of the URL's sha256>.raw), so the path is added on reading and
+// left out on writing, and the file keeps the shape it has always had.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { z } from "zod";
+import { sha256Hex } from "../lib/hash.ts";
+import { type Manifest, rawFileEntrySchema, sortedManifest } from "../lib/manifest.ts";
 import { readJson } from "../lib/read-json.ts";
-import { rawFileEntrySchema } from "../lib/manifest.ts";
 
-/** A raw-file entry without a cached path: federal responses are fingerprinted, not kept. */
+const WORKER = "federal";
 const federalEntry = rawFileEntrySchema.omit({ path: true });
-/** `retrieved` is the ISO date (UTC) the response with this fingerprint was first seen. */
-export type ManifestEntry = z.infer<typeof federalEntry>;
 
-export function loadManifest(path: string): Map<string, ManifestEntry> {
-  if (!existsSync(path)) return new Map();
-  const parsed = readJson(path, z.object({ entries: z.array(federalEntry) }));
-  return new Map(parsed.entries.map((entry) => [entry.url, entry]));
+/** Where the response to `url` is cached, repo-relative. */
+export const cachePathOf = (url: string): string =>
+  `data/raw/federal/${sha256Hex(url).slice(0, 16)}.raw`;
+
+export function readFederalManifest(path: string): Manifest {
+  if (!existsSync(path)) return { worker: WORKER, entries: [] };
+  const { entries } = readJson(path, z.object({ entries: z.array(federalEntry) }));
+  return {
+    worker: WORKER,
+    entries: entries.map((e) => ({
+      url: e.url,
+      label: e.label,
+      path: cachePathOf(e.url),
+      retrieved: e.retrieved,
+      sha256: e.sha256,
+      bytes: e.bytes,
+    })),
+  };
 }
 
-/**
- * Keep the earlier retrieved date when the response is byte-identical, so that
- * running the pipeline again on unchanged upstream data changes nothing.
- */
-export function recordEntry(
-  manifest: Map<string, ManifestEntry>,
-  next: ManifestEntry,
-): ManifestEntry {
-  const previous = manifest.get(next.url);
-  const kept = previous && previous.sha256 === next.sha256 ? previous : next;
-  manifest.set(next.url, { ...kept, label: next.label });
-  return manifest.get(next.url) as ManifestEntry;
-}
-
-export function saveManifest(path: string, manifest: Map<string, ManifestEntry>): void {
-  const entries = [...manifest.values()].sort((a, b) => a.url.localeCompare(b.url));
+export function saveFederalManifest(path: string, manifest: Manifest): void {
+  const entries = sortedManifest(manifest).entries.map(({ path: _cached, ...entry }) => entry);
+  const text = `${JSON.stringify({ worker: WORKER, entries }, null, 2)}\n`;
+  if (existsSync(path) && readFileSync(path, "utf8") === text) return;
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, `${JSON.stringify({ worker: "federal", entries }, null, 2)}\n`);
+  writeFileSync(path, text);
 }

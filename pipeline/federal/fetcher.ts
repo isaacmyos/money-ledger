@@ -1,73 +1,16 @@
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { type ManifestEntry, recordEntry } from "./manifest.ts";
-import { robotsFetch } from "../lib/robots.ts";
-import { requestHeaders } from "../lib/useragent.ts";
+// Treasury Fiscal Data and Census responses, through the shared fetch client: each cached at a
+// name derived from its URL (./manifest.ts).
 import { z } from "zod";
+import { fetchCached, type FetchContext } from "../lib/fetch/index.ts";
 import { parseJson } from "../lib/read-json.ts";
+import { cachePathOf } from "./manifest.ts";
 
-export interface FetchContext {
-  manifest: Map<string, ManifestEntry>;
-  cacheDir: string;
-  today: string;
-  offline: boolean;
-}
+/** Treasury's API answers within seconds; a minute means it is stuck. */
+const API_OPTIONS = { timeoutMs: 60_000, retryDelayMs: 500 };
 
-export interface Recorded {
-  body: string;
-  entry: ManifestEntry;
-}
-
-const RETRIES = 3;
-
-function sha256(text: string): string {
-  return createHash("sha256").update(text).digest("hex");
-}
-
-async function download(url: string): Promise<string> {
-  let lastError: unknown;
-  for (let attempt = 1; attempt <= RETRIES; attempt++) {
-    try {
-      const response = await robotsFetch(url, {
-        headers: requestHeaders(),
-        signal: AbortSignal.timeout(60_000),
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
-      return await response.text();
-    } catch (error) {
-      lastError = error;
-      await new Promise((resolve) => setTimeout(resolve, 500 * attempt));
-    }
-  }
-  throw lastError;
-}
-
-/** Fetch (or read from the offline cache), cache the raw body, and record URL, date and sha256. */
-export async function recordedGet(
-  ctx: FetchContext,
-  url: string,
-  label: string,
-): Promise<Recorded> {
-  const cachePath = join(ctx.cacheDir, `${sha256(url).slice(0, 16)}.raw`);
-  let body: string;
-  if (ctx.offline) {
-    if (!existsSync(cachePath))
-      throw new Error(`No cached response for ${url}; run without --offline`);
-    body = readFileSync(cachePath, "utf8");
-  } else {
-    body = await download(url);
-    mkdirSync(ctx.cacheDir, { recursive: true });
-    writeFileSync(cachePath, body);
-  }
-  const entry = recordEntry(ctx.manifest, {
-    url,
-    label,
-    retrieved: ctx.today,
-    sha256: sha256(body),
-    bytes: Buffer.byteLength(body),
-  });
-  return { body, entry };
+/** The response body of a GET of `url`. */
+export async function recordedGet(ctx: FetchContext, url: string, label: string): Promise<string> {
+  return (await fetchCached(ctx, url, cachePathOf(url), label, API_OPTIONS)).bytes.toString("utf8");
 }
 
 const apiPage = z.object({
