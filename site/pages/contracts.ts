@@ -180,9 +180,12 @@ function datasetSection(
 ): string {
   const p = leadPeriod(d);
   return stack(
+    // One line of source, then the tables; what's counted and what the amounts mean fold under
+    // it, so the first table is on the first screen on desktop (the definitions run to 100 words).
     `<h2 class="gr-h2" id="ct-${esc(d.id)}">${esc(d.name)}</h2>
-<p class="cap">Published by the ${esc(d.publisher)}; the data as of ${esc(reportDateWords(d.asOf))}. ${esc(d.coverage)}</p>
-<p class="cap"><strong>What the amounts are:</strong> ${esc(d.valueDefinition)}</p>`,
+<p class="cap">Published by the ${esc(d.publisher)}; the data as of ${esc(reportDateWords(d.asOf))}.</p>
+<details class="note-more"><summary>What's counted and what the amounts are</summary><div class="note-more-body"><p class="cap">${esc(d.coverage)}</p>
+<p class="cap"><strong>What the amounts are:</strong> ${esc(d.valueDefinition)}</p></div></details>`,
     // Shorter lists beside each other first, then the long vendor list beside the methods.
     grid(2, yearsCard(c, d), agenciesCard(d, p, agencyHref)),
     grid(2, vendorsCard(d, p, hrefOf), methodsCard(d, p)),

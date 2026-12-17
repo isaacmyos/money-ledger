@@ -152,9 +152,12 @@ function projectsCard(d: CapitalDataset, p: CapitalPeriod): string {
 function datasetSection(c: Context, d: CapitalDataset, agencyHref: (n: string) => string | null) {
   const p = leadCapitalPeriod(d);
   return stack(
+    // One line of source, then the tables; what's counted and the amounts' definitions fold under
+    // it, so the first table is on the first screen on desktop.
     `<h2 class="gr-h2" id="cap-${esc(d.id)}">${esc(d.name)}</h2>
-<p class="cap">Published by the ${esc(d.publisher)}; the data as of ${esc(reportDateWords(d.asOf))}. ${esc(d.coverage)}</p>
-<p class="cap"><strong>${esc(d.amountLabel)}:</strong> ${esc(d.amountDefinition)}${d.secondDefinition === null ? "" : ` <strong>${esc(d.secondLabel ?? "")}:</strong> ${esc(d.secondDefinition)}`}</p>`,
+<p class="cap">Published by the ${esc(d.publisher)}; the data as of ${esc(reportDateWords(d.asOf))}.</p>
+<details class="note-more"><summary>What's counted and what the amounts are</summary><div class="note-more-body"><p class="cap">${esc(d.coverage)}</p>
+<p class="cap"><strong>${esc(d.amountLabel)}:</strong> ${esc(d.amountDefinition)}${d.secondDefinition === null ? "" : ` <strong>${esc(d.secondLabel ?? "")}:</strong> ${esc(d.secondDefinition)}`}</p></div></details>`,
     grid(2, periodsCard(c, d), agenciesCard(d, p, agencyHref)),
     projectsCard(d, p),
     d.notes.length === 0
