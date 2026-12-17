@@ -131,7 +131,7 @@ describe("the registry", () => {
 
   // Code review 3, N1: a per-place folder is its place's slug with "/" as "-" ("mn",
   // "ca-san-francisco"), so no folder name can mean two places ("la" is Louisiana).
-  it.each(["budgets", "checkbooks", "payroll"])(
+  it.each(["budgets", "capital", "checkbooks", "contracts", "payroll", "tax-breaks"])(
     "names every pipeline/%s folder by its place's slug",
     (layer) => {
       const places = loadPlaces(ROOT);

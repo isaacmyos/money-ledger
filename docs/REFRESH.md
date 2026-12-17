@@ -420,7 +420,7 @@ Contracts and purchasing.
 - **Writes.** `data/contracts/*.json`
 - **Receipts.** `data/sources/contracts.json`, `data/raw-manifests/contracts.json`
 - **Gaps.** its `contracts` entries in `data/gaps.json`
-- **Setting.** `LA_YEARS` in `pipeline/contracts/louisiana/place.ts`: when Louisiana's Office of State Procurement posts a new year's workbook and annual report; the other datasets' years move with their data
+- **Setting.** `LA_YEARS` in `pipeline/contracts/la/place.ts`: when Louisiana's Office of State Procurement posts a new year's workbook and annual report; the other datasets' years move with their data
 - **Check.** `pipeline/contracts/record.ts --check` runs with every refresh
 - **By hand.** `npx tsx pipeline/contracts/record.ts`: after rereading the candidates' robots.txt and terms and updating triage.ts (and its date)
 - **Note.** Each run stops unless its sums equal the publisher's totals by year. Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.
@@ -437,7 +437,7 @@ Capital budgets.
 - **Writes.** `data/capital/*.json`
 - **Receipts.** `data/sources/capital.json`, `data/raw-manifests/capital.json`
 - **Gaps.** its `capital` entries in `data/gaps.json`
-- **Setting.** `resource ids` in `pipeline/capital/boston/place.ts`: Boston posts each spring's plan as a new file
+- **Setting.** `resource ids` in `pipeline/capital/ma-boston/place.ts`: Boston posts each spring's plan as a new file
 - **Check.** `pipeline/capital/gaps.ts --check` runs with every refresh
 - **Note.** The periods move with each dataset (New York City adds each July's adopted budget, San Francisco each summer's two-year budget, San Diego each adopted year), and each period must equal the portal's own sum. Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.
 - **Needs.** `pdftotext`

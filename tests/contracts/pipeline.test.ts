@@ -9,8 +9,8 @@ import { periodsOf, vendorKind, type ContractRow } from "../../pipeline/contract
 import { checkTotals, totalsOf } from "../../pipeline/contracts/lib/build.ts";
 import { toCents } from "../../pipeline/lib/money.ts";
 import { CONTRACT_PLACES } from "../../pipeline/contracts/places.ts";
-import { reportTotals, sourceRows } from "../../pipeline/contracts/louisiana/place.ts";
-import { contractRows } from "../../pipeline/contracts/austin/place.ts";
+import { reportTotals, sourceRows } from "../../pipeline/contracts/la/place.ts";
+import { contractRows } from "../../pipeline/contracts/tx-austin/place.ts";
 import type { SheetRow } from "../../pipeline/lib/xlsx.ts";
 import {
   activeLabel,

@@ -52,6 +52,9 @@ import { validateGapsFile } from "../schema/gaps.ts";
 import { STATES } from "./census/states.ts";
 import { cityList } from "./cities/list.ts";
 import { PLACES as BUDGET_PLACES } from "./budgets/places.ts";
+import { CAPITAL_PLACES } from "./capital/places.ts";
+import { CONTRACT_PLACES } from "./contracts/places.ts";
+import { TAX_BREAK_PLACES } from "./tax-breaks/places.ts";
 import { checkJson } from "./lib/read-json.ts";
 import { validateCpi } from "./prices/schema.ts";
 import { checkedDates } from "./refresh/checked.ts";
@@ -1037,6 +1040,7 @@ export const LAYERS: readonly Layer[] = [
     group: "monthly",
     runner: "ci",
     run: { script: "pipeline/contracts/run.ts", place: placeFlag },
+    places: () => CONTRACT_PLACES.map((p) => p.placeId),
     outputs: [output("data/contracts/*.json", validateContractsFile, summarizeContracts)],
     receipts: {
       sources: ["data/sources/contracts.json"],
@@ -1055,7 +1059,7 @@ export const LAYERS: readonly Layer[] = [
     method: "docs/contracts-method.md",
     knobs: [
       {
-        file: "pipeline/contracts/louisiana/place.ts",
+        file: "pipeline/contracts/la/place.ts",
         name: "LA_YEARS",
         says: "when Louisiana's Office of State Procurement posts a new year's workbook and annual report; the other datasets' years move with their data",
       },
@@ -1071,6 +1075,7 @@ export const LAYERS: readonly Layer[] = [
     group: "monthly",
     runner: "ci",
     run: { script: "pipeline/capital/run.ts", place: placeFlag },
+    places: () => CAPITAL_PLACES.map((p) => p.placeId),
     outputs: [output("data/capital/*.json", validateCapitalFile, summarizeCapital)],
     receipts: {
       sources: ["data/sources/capital.json"],
@@ -1083,7 +1088,7 @@ export const LAYERS: readonly Layer[] = [
     method: "docs/capital-method.md",
     knobs: [
       {
-        file: "pipeline/capital/boston/place.ts",
+        file: "pipeline/capital/ma-boston/place.ts",
         name: "resource ids",
         says: "Boston posts each spring's plan as a new file",
       },
@@ -1101,6 +1106,7 @@ export const LAYERS: readonly Layer[] = [
     group: "release",
     runner: "ci",
     run: { script: "pipeline/tax-breaks/run.ts", place: placeFlag },
+    places: () => TAX_BREAK_PLACES.map((p) => p.placeId),
     outputs: [output("data/tax-breaks/*.json", validateTaxBreaksFile, summarizeTaxBreaks)],
     receipts: {
       sources: ["data/sources/tax-breaks.json"],
