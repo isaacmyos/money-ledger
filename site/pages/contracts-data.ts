@@ -8,11 +8,11 @@ import type { Gap } from "../../schema/gaps.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { agencyKey } from "../../pipeline/agencies/normalize.ts";
 import type { SiteData } from "./data.ts";
-import { extraData } from "./extras-data.ts";
+import { layerFile } from "./extras-data.ts";
 import { agencyKeyOwners, agencyKeysOf, placeWords } from "./findings-depth-data.ts";
 
 export function contractsFile(data: SiteData, placeId: string): ContractsFile | null {
-  return extraData(data).contracts?.get(placeId) ?? null;
+  return layerFile(data, "contracts", placeId);
 }
 
 export function contractsGap(data: SiteData, placeId: string): Gap | undefined {

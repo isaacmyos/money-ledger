@@ -9,6 +9,7 @@ import { memoryFacts } from "../../site/ask/handler.ts";
 import { isError, runTool, type Facts } from "../../site/ask/tools.ts";
 import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
+import { layerFile } from "../../site/pages/extras-data.ts";
 import { findingsPages } from "../../site/pages/findings-place.ts";
 import { placeAgencies } from "../../site/pages/agency-join.ts";
 import { placeSearchIndex } from "../../site/pages/place-search.ts";
@@ -57,11 +58,7 @@ describe("subrecipients on the Audits page", () => {
 
   it("never lists a name that could be a person's", () => {
     for (const f of data.places) {
-      const s = (
-        data as unknown as {
-          extras: { subrecipients: Map<string, { years: { largest: { name: string }[] }[] }> };
-        }
-      ).extras.subrecipients.get(f.place.id);
+      const s = layerFile(data, "subrecipients", f.place.id);
       for (const y of s?.years ?? [])
         for (const x of y.largest) expect(looksLikePerson(x.name)).toBe(false);
     }

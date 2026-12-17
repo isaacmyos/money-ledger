@@ -93,6 +93,15 @@ export interface RenderedPage {
   html: string;
 }
 
+/** A page under one of a place's tabs, before the place's frame is put around it. */
+export interface SubPage {
+  /** URL path without slashes at either end: "mn/budget/capital". */
+  path: string;
+  title: string;
+  description: string;
+  body: string;
+}
+
 /** The scopes a place's page offers, main one first. */
 export function scopesOf(file: PlaceFile): Scope[] {
   const order: Scope[] =

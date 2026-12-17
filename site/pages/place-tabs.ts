@@ -92,6 +92,7 @@ import {
   type CityFlows,
   type Context,
   type RenderedPage,
+  type SubPage,
 } from "./place.ts";
 import { chip, chips, receiptRows, sourceRows } from "./receipts.ts";
 import { placeScopes, placeTabs, scopeBase, tabsFor, type TabKey } from "./tabs.ts";
@@ -103,14 +104,9 @@ import {
   pensionsSection,
   workforceTab,
 } from "./extra-tabs.ts";
-import { payrollPages } from "./payroll.ts";
-import { payeePages } from "./payees.ts";
-import { grantsPage } from "./grants.ts";
-import { contractsPage } from "./contracts.ts";
-import { taxBreaksLine, taxBreaksPage } from "./tax-breaks.ts";
-import { capitalPage } from "./capital.ts";
-import { agencyPages } from "./agencies.ts";
-import { localGapTab, localPages, localTab } from "./local.ts";
+import { taxBreaksLine } from "./tax-breaks.ts";
+import { localGapTab, localTab } from "./local.ts";
+import { layerPages } from "../layers.ts";
 import { agenciesGapTab, budgetGapTab, gapFor, gapSentence, seeIt } from "./gap-tabs.ts";
 
 // ---------- Frame ----------
@@ -893,17 +889,6 @@ function renderDebt(c: Context): string {
   );
 }
 
-/** A tab built from a dataset beyond Census finances, in the place's frame. */
-function renderExtra(
-  c: Context,
-  key: TabKey,
-  title: string,
-  body: string,
-  description: string,
-): string {
-  return body === "" ? "" : frame(c, key, title, description, body);
-}
-
 function renderFederalMoney(c: Context): string {
   const flows = c.data.flows.byPlace.get(c.file.place.id);
   if (flows === undefined) return "";
@@ -926,7 +911,8 @@ function renderFederalMoney(c: Context): string {
   );
 }
 
-function renderCities(c: Context): string {
+/** The state's cities on this site: its Cities tab, or a page under its Local tab. */
+function citiesPage(c: Context): SubPage {
   const list = cities(c.data).filter((p) => p.place.stateId === c.file.place.id);
   const rows = list.map((p) => {
     const h = headline(p, "city_government");
@@ -987,17 +973,12 @@ function renderCities(c: Context): string {
     title: `Cities in ${c.name}`,
     sub: "City governments only. Their budgets are part of the state-and-local figures, not the state government's.",
   });
-  // Under the Local tab where the state has one (tabs.ts): the page stays, the tab is Local.
-  const under = tabsFor(c.data, c.file, c.scope).some((t) => t.key === "local")
-    ? "local"
-    : "cities";
-  return frame(
-    c,
-    under,
-    "Cities",
-    `The cities in ${c.name} on this site, with spending per resident.`,
-    `${head}${stack(card({ id: "cities", title: "Every city", body: table }))}`,
-  );
+  return {
+    path: `${c.file.place.slug}/cities`,
+    title: "Cities",
+    description: `The cities in ${c.name} on this site, with spending per resident.`,
+    body: `${head}${stack(card({ id: "cities", title: "Every city", body: table }))}`,
+  };
 }
 
 /**
@@ -1264,136 +1245,112 @@ function renderSources(c: Context): string {
 
 // ---------- Every page of a place ----------
 
+/** A tab built from a dataset beyond Census finances, in the place's frame; "" without a body. */
+function renderExtra(
+  c: Context,
+  key: TabKey,
+  title: string,
+  body: string,
+  description: string,
+): string {
+  return body === "" ? "" : frame(c, key, title, description, body);
+}
+
+/** Each tab's own page, or "" where the place has nothing for it. */
+const TAB_PAGES: Record<TabKey, (c: Context) => string> = {
+  overview: renderOverview,
+  revenue: (c) => renderCategoryTab(c, "revenue"),
+  spending: (c) => renderCategoryTab(c, "spending"),
+  debt: renderDebt,
+  "federal-money": renderFederalMoney,
+  cities: (c) => {
+    const p = citiesPage(c);
+    return frame(c, "cities", p.title, p.description, p.body);
+  },
+  sources: renderSources,
+  // The Budget, Payees and Local tabs say why when the place has no data for them (gap-tabs.ts).
+  agencies: (c) =>
+    renderExtra(
+      c,
+      "agencies",
+      "Agencies & payees",
+      agenciesTab(c),
+      `Who ${c.name}'s government paid, by agency, category and payee, from its checkbook. People are never named.`,
+    ) ||
+    renderExtra(
+      c,
+      "agencies",
+      "Agencies & payees",
+      agenciesGapTab(c),
+      `Why there's no checkbook for ${c.inName} on this site, where to look for it, and what the site shows instead.`,
+    ),
+  workforce: (c) =>
+    renderExtra(
+      c,
+      "workforce",
+      "Workforce",
+      workforceTab(c),
+      `Employees and March payroll of ${c.who}, by function, from Census.`,
+    ),
+  budget: (c) =>
+    renderExtra(
+      c,
+      "budget",
+      "Budget",
+      budgetTab(c),
+      `What ${c.name}'s government proposed and adopted, with the timeline, departments and revenue, from its budget books.`,
+    ) ||
+    renderExtra(
+      c,
+      "budget",
+      "Budget",
+      budgetGapTab(c),
+      `Why there's no budget for ${c.inName} on this site, where to look for it, and what the site shows instead.`,
+    ),
+  local: (c) =>
+    renderExtra(
+      c,
+      "local",
+      "Local governments",
+      localTab(c),
+      `Every county, city, township, special district and school district in ${c.name}: spending, revenue, debt and employees by year, from Census.`,
+    ) ||
+    renderExtra(
+      c,
+      "local",
+      "Local governments",
+      localGapTab(c),
+      `Why ${c.name}'s local governments aren't on this site yet, and what it shows instead.`,
+    ),
+  // Written by their own modules: the Audits pages (findings-place.ts) and a state's
+  // Transparency page (transparency-state.ts).
+  audits: () => "",
+  transparency: () => "",
+};
+
+/**
+ * The pages under a tab beyond its own: the site layers' (site/layers.ts), and the Cities page,
+ * which keeps its address under the Local tab for a state that has one (tabs.ts).
+ */
+function subPages(c: Context, tab: TabKey): SubPage[] {
+  const pages = layerPages(c, tab);
+  if (tab === "local" && cities(c.data).some((x) => x.place.stateId === c.file.place.id))
+    pages.push(citiesPage(c));
+  return pages;
+}
+
 /** Every page for one place: its Overview and tabs, per scope where a tab has one. */
 export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
-  const scopes = placeScopes(file);
   const pages: RenderedPage[] = [];
-  scopes.forEach((scope, i) => {
+  placeScopes(file).forEach((scope, i) => {
     const c = makeContext(data, file, scope);
     for (const tab of tabsFor(data, file, scope)) {
       if (!tab.scoped && i > 0) continue;
-      const html =
-        tab.key === "overview"
-          ? renderOverview(c)
-          : tab.key === "revenue"
-            ? renderCategoryTab(c, "revenue")
-            : tab.key === "spending"
-              ? renderCategoryTab(c, "spending")
-              : tab.key === "debt"
-                ? renderDebt(c)
-                : tab.key === "federal-money"
-                  ? renderFederalMoney(c)
-                  : tab.key === "cities"
-                    ? renderCities(c)
-                    : tab.key === "sources"
-                      ? renderSources(c)
-                      : tab.key === "agencies"
-                        ? renderExtra(
-                            c,
-                            "agencies",
-                            "Agencies & payees",
-                            agenciesTab(c),
-                            `Who ${c.name}'s government paid, by agency, category and payee, from its checkbook. People are never named.`,
-                          ) ||
-                          renderExtra(
-                            c,
-                            "agencies",
-                            "Agencies & payees",
-                            agenciesGapTab(c),
-                            `Why there's no checkbook for ${c.inName} on this site, where to look for it, and what the site shows instead.`,
-                          )
-                        : tab.key === "workforce"
-                          ? renderExtra(
-                              c,
-                              "workforce",
-                              "Workforce",
-                              workforceTab(c),
-                              `Employees and March payroll of ${c.who}, by function, from Census.`,
-                            )
-                          : tab.key === "budget"
-                            ? renderExtra(
-                                c,
-                                "budget",
-                                "Budget",
-                                budgetTab(c),
-                                `What ${c.name}'s government proposed and adopted, with the timeline, departments and revenue, from its budget books.`,
-                              ) ||
-                              renderExtra(
-                                c,
-                                "budget",
-                                "Budget",
-                                budgetGapTab(c),
-                                `Why there's no budget for ${c.inName} on this site, where to look for it, and what the site shows instead.`,
-                              )
-                            : tab.key === "local"
-                              ? renderExtra(
-                                  c,
-                                  "local",
-                                  "Local governments",
-                                  localTab(c),
-                                  `Every county, city, township, special district and school district in ${c.name}: spending, revenue, debt and employees by year, from Census.`,
-                                ) ||
-                                renderExtra(
-                                  c,
-                                  "local",
-                                  "Local governments",
-                                  localGapTab(c),
-                                  `Why ${c.name}'s local governments aren't on this site yet, and what it shows instead.`,
-                                )
-                              : "";
-      if (html !== "") pages.push({ path: tab.path, html });
-      // The payroll layer's own pages under the Workforce tab: agencies, divisions, job titles.
-      const payroll = tab.key === "workforce" ? extras(data, file).payrollFor(scope) : null;
-      if (payroll !== null && html !== "")
-        for (const p of payrollPages(c, payroll))
-          pages.push({ path: p.path, html: frame(c, "workforce", p.title, p.description, p.body) });
-      // The Local tab's pages: the largest local governments, and the state's cities on this site.
-      if (tab.key === "local" && html !== "") {
-        for (const p of localPages(c))
-          pages.push({ path: p.path, html: frame(c, "local", p.title, p.description, p.body) });
-        if (cities(data).some((x) => x.place.stateId === file.place.id))
-          pages.push({ path: `${file.place.slug}/cities`, html: renderCities(c) });
-      }
-      // Grants to organizations, under the Payees tab: every state and city (pages/grants.ts).
-      const grants = tab.key === "agencies" && html !== "" ? grantsPage(c) : null;
-      if (grants !== null)
-        pages.push({
-          path: grants.path,
-          html: frame(c, "agencies", grants.title, grants.description, grants.body),
-        });
-      // Contracts and purchasing, under the Payees tab: places with their own data (pages/contracts.ts).
-      const contracts = tab.key === "agencies" && html !== "" ? contractsPage(c) : null;
-      if (contracts !== null)
-        pages.push({
-          path: contracts.path,
-          html: frame(c, "agencies", contracts.title, contracts.description, contracts.body),
-        });
-      // Tax breaks, under the Revenue tab: a state's tax expenditure report (pages/tax-breaks.ts).
-      const taxBreaks =
-        tab.key === "revenue" && c.scope === "state_government" && html !== ""
-          ? taxBreaksPage(c)
-          : null;
-      if (taxBreaks !== null)
-        pages.push({
-          path: taxBreaks.path,
-          html: frame(c, "revenue", taxBreaks.title, taxBreaks.description, taxBreaks.body),
-        });
-      // Capital budgets, plans and projects, under the Budget tab (pages/capital.ts).
-      const capital = tab.key === "budget" && html !== "" ? capitalPage(c) : null;
-      if (capital !== null)
-        pages.push({
-          path: capital.path,
-          html: frame(c, "budget", capital.title, capital.description, capital.body),
-        });
-      // The payee ledger's pages under the Payees tab: every payee, and the largest payees.
-      const checkbook = tab.key === "agencies" ? extras(data, file).checkbook : null;
-      if (checkbook !== null && html !== "")
-        for (const p of payeePages(c, checkbook))
-          pages.push({ path: p.path, html: frame(c, "agencies", p.title, p.description, p.body) });
-      // One page per agency the crosswalk joins (pages/agencies.ts), checkbook or not.
-      if (tab.key === "agencies" && html !== "")
-        for (const p of agencyPages(c))
-          pages.push({ path: p.path, html: frame(c, "agencies", p.title, p.description, p.body) });
+      const html = TAB_PAGES[tab.key](c);
+      if (html === "") continue;
+      pages.push({ path: tab.path, html });
+      for (const p of subPages(c, tab.key))
+        pages.push({ path: p.path, html: frame(c, tab.key, p.title, p.description, p.body) });
     }
   });
   return pages;

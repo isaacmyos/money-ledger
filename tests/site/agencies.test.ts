@@ -15,6 +15,7 @@ import type { SiteData } from "../../site/pages/data.ts";
 import { findingsPath } from "../../site/pages/findings-words.ts";
 import { placeSearchIndex } from "../../site/pages/place-search.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
+import { layerFiles } from "../../site/pages/extras-data.ts";
 
 /** Bytes per agency page (with the 2 KB of link-preview tags the build adds) and in all. */
 export const AGENCY_BUDGET = { pageBytes: 60_000, totalBytes: 85_000_000 } as const;
@@ -165,7 +166,7 @@ describe("size budget", () => {
   it(`keeps every agency page under ${AGENCY_BUDGET.pageBytes / 1000} KB, and all under ${AGENCY_BUDGET.totalBytes / 1e6} MB`, () => {
     let total = 0;
     let n = 0;
-    const ids = [...(data.extras?.agencies ?? new Map()).keys()];
+    const ids = [...layerFiles(data, "agencies").keys()];
     expect(ids.length).toBeGreaterThan(0);
     for (const id of ids) {
       const file = fileOf(id);

@@ -24,6 +24,7 @@ import {
 } from "../../site/pages/payees.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { agencyWords } from "../../site/pages/agency-words.ts";
+import { layerFiles } from "../../site/pages/extras-data.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -52,7 +53,7 @@ describe("size budget", () => {
     // Every place with a ledger, as the build renders it: the pages under the Payees tab (not
     // the tab itself, which was there before), the table's JSON and Ask AI's payee file. The build
     // adds link-preview tags to each page's head later (site/seo/), counted here as 2 KB a page.
-    const ledgers = data.extras?.payees ?? new Map();
+    const ledgers = layerFiles(data, "payees");
     expect(ledgers.size).toBeGreaterThan(0);
     const ask = new Map((askData(data).payees ?? []).map((p) => [p.id, JSON.stringify(p)]));
     let total = 0;

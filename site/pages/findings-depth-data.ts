@@ -9,14 +9,14 @@ import type { PassThroughName, SubrecipientsFile } from "../../schema/subrecipie
 import type { PlaceFile } from "../../schema/types.ts";
 import { agencyKey } from "../../pipeline/agencies/normalize.ts";
 import type { SiteData } from "./data.ts";
-import { extraData } from "./extras-data.ts";
+import { layerFile } from "./extras-data.ts";
 
 export function subrecipientsOf(data: SiteData, placeId: string): SubrecipientsFile | null {
-  return extraData(data).subrecipients?.get(placeId) ?? null;
+  return layerFile(data, "subrecipients", placeId);
 }
 
 export function auditorReportsOf(data: SiteData, placeId: string): AuditorReportsFile | null {
-  return extraData(data).auditorReports?.get(placeId) ?? null;
+  return layerFile(data, "auditor-reports", placeId);
 }
 
 /** The words the crosswalk sets aside for a place (pipeline/agencies/layers.ts). */

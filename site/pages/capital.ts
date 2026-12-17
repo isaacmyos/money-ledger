@@ -24,9 +24,9 @@ import {
   capitalTitle,
   leadCapitalPeriod,
 } from "./capital-data.ts";
-import { extraData } from "./extras-data.ts";
+import { layerFile } from "./extras-data.ts";
 import { seeIt } from "./gap-tabs.ts";
-import type { Context } from "./place.ts";
+import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
 
 /** Agencies shown by name in the lead period; the rest are one line. */
@@ -166,20 +166,13 @@ function datasetSection(c: Context, d: CapitalDataset, agencyHref: (n: string) =
   );
 }
 
-export interface CapitalPage {
-  path: string;
-  title: string;
-  description: string;
-  body: string;
-}
-
 const govWords = (c: Context): string =>
   c.file.place.kind === "city" ? `${c.name}'s ${c.govNoun}` : `${c.name}'s state government`;
 
-export function capitalPage(c: Context): CapitalPage | null {
+export function capitalPage(c: Context): SubPage | null {
   const f = capitalFile(c.data, c.file.place.id);
   if (f === null) return null;
-  const crosswalk = extraData(c.data).agencies?.get(c.file.place.id);
+  const crosswalk = layerFile(c.data, "agencies", c.file.place.id);
   const agencyHref = capitalAgencyLinks(
     c.data,
     c.file,

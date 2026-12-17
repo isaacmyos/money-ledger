@@ -24,7 +24,7 @@ import { agencyContracts, type AgencyContracts } from "./contracts-data.ts";
 import type { PayrollAgency, PayrollFile, PayrollYear } from "../../schema/payroll.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import type { SiteData } from "./data.ts";
-import { extraData, extras, payrollScope } from "./extras-data.ts";
+import { extras, layerFile, payrollScope } from "./extras-data.ts";
 
 export interface AgencyPaidYear {
   fiscalYear: number;
@@ -284,10 +284,10 @@ const cache = new WeakMap<AgencyEntry, AgencyFacts>();
 
 /** Every listed agency of a place, joined. Empty when the place has no crosswalk. */
 export function placeAgencies(data: SiteData, file: PlaceFile): AgencyFacts[] {
-  const crosswalk = extraData(data).agencies?.get(file.place.id);
-  if (crosswalk === undefined) return [];
+  const crosswalk = layerFile(data, "agencies", file.place.id);
+  if (crosswalk === null) return [];
   const x = extras(data, file);
-  const ledger = extraData(data).payees?.get(file.place.id) ?? null;
+  const ledger = layerFile(data, "payees", file.place.id);
   const cycle = x.budgets.at(-1) ?? null;
   const payroll = x.payrollFor(payrollScope(file));
   return crosswalk.agencies.map((entry) => {

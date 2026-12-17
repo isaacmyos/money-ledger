@@ -12,7 +12,7 @@ import { tabBar } from "../ui/components/tabs.ts";
 import { cities, hasFigures, series, type SiteData } from "./data.ts";
 import { findingsPath } from "./findings-words.ts";
 import { placeSearchPath } from "./place-search-path.ts";
-import { extraData, extras } from "./extras-data.ts";
+import { extras, layerFiles } from "./extras-data.ts";
 
 export type TabKey =
   | "overview"
@@ -145,7 +145,7 @@ function computeTabs(data: SiteData, file: PlaceFile, scope: Scope): Tab[] {
   // A state held back from the layer (data/gaps.json, dataset "local") has the tab too, saying why.
   const local =
     file.place.kind === "state" &&
-    (extraData(data).local?.has(file.place.id) === true ||
+    (layerFiles(data, "local").has(file.place.id) ||
       data.gaps?.has(`${file.place.id} local`) === true);
   add("local", "Local", local, `${slug}/local`);
   add(

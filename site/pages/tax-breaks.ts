@@ -11,7 +11,7 @@ import { card, grid, note, pageHead, stack } from "../ui/components/kit.ts";
 import { count, dateWords, money } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { seeIt } from "./gap-tabs.ts";
-import type { Context } from "./place.ts";
+import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
 import {
   cellText,
@@ -150,15 +150,9 @@ function definitionsCard(f: TaxBreaksFile): string {
   });
 }
 
-export interface TaxBreaksPage {
-  path: string;
-  title: string;
-  description: string;
-  body: string;
-}
-
-export function taxBreaksPage(c: Context): TaxBreaksPage | null {
-  if (c.file.place.kind !== "state") return null;
+/** The page under a state's Revenue tab, in the state government's scope, where it has a report. */
+export function taxBreaksPage(c: Context): SubPage | null {
+  if (c.file.place.kind !== "state" || c.scope !== "state_government") return null;
   const f = taxBreaksFile(c.data, c.file.place.id);
   if (f === null) return null;
   const crumbs = `<nav class="pe-crumbs" aria-label="Breadcrumb"><ol><li><a href="/${esc(c.file.place.slug)}/revenue/">Where it comes from</a></li><li><span aria-current="page">Tax breaks</span></li></ol></nav>`;

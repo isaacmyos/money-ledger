@@ -14,11 +14,11 @@ import type { Gap } from "../../schema/gaps.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { agencyKey } from "../../pipeline/agencies/normalize.ts";
 import type { SiteData } from "./data.ts";
-import { extraData } from "./extras-data.ts";
+import { layerFile } from "./extras-data.ts";
 import { agencyKeyOwners, agencyKeysOf, placeWords } from "./findings-depth-data.ts";
 
 export function capitalFile(data: SiteData, placeId: string): CapitalFile | null {
-  return extraData(data).capital?.get(placeId) ?? null;
+  return layerFile(data, "capital", placeId);
 }
 
 export function capitalGap(data: SiteData, placeId: string): Gap | undefined {

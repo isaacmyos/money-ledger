@@ -20,13 +20,13 @@ import { count, money, percent } from "../ui/format.ts";
 import { dataRow, dataTable, linkOr, muted } from "../ui/components/data-table.ts";
 import { esc, escText } from "../ui/html.ts";
 import type { SiteData } from "./data.ts";
-import { extraData } from "./extras-data.ts";
-import type { Context } from "./place.ts";
+import { layerFile } from "./extras-data.ts";
+import type { Context, SubPage } from "./place.ts";
 import { payeeHrefs } from "./payees.ts";
 import { chips, sourceChip } from "./receipts.ts";
 
 export function grantsFile(data: SiteData, id: string): GrantsFile | null {
-  return extraData(data).grants?.get(id) ?? null;
+  return layerFile(data, "grants", id);
 }
 
 export const grantsHref = (c: Pick<Context, "file">): string =>
@@ -340,14 +340,7 @@ function ownDataGap(c: Context): string {
   );
 }
 
-export interface GrantsPage {
-  path: string;
-  title: string;
-  description: string;
-  body: string;
-}
-
-export function grantsPage(c: Context): GrantsPage | null {
+export function grantsPage(c: Context): SubPage | null {
   const g = grantsFile(c.data, c.file.place.id);
   if (g === null) return null;
   const hrefOf = payeeHrefs(c);

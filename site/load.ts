@@ -32,22 +32,10 @@ import {
   validateBudgetCycle,
   validateBudgetExecution,
 } from "../schema/budgets.ts";
-import { validateCheckbookFile, type CheckbookFile } from "../schema/checkbook.ts";
-import { validatePayeeLedger, type PayeeLedgerFile } from "../schema/checkbook-payees.ts";
 import { validateGapsFile, type Gap } from "../schema/gaps.ts";
-import { validateCityPensionFile, validateStatePensionFile } from "../schema/pensions.ts";
-import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.ts";
-import { validatePayrollFile, type PayrollFile } from "../schema/payroll.ts";
-import { validateLocalFile } from "../schema/local.ts";
-import { validateGrantsFile, type GrantsFile } from "../schema/grants.ts";
-import { validateContractsFile, type ContractsFile } from "../schema/contracts.ts";
-import { validateTaxBreaksFile, type TaxBreaksFile } from "../schema/tax-breaks.ts";
-import { validateCapitalFile, type CapitalFile } from "../schema/capital.ts";
-import { validateSubrecipientsFile, type SubrecipientsFile } from "../schema/subrecipients.ts";
-import { validateAuditorReportsFile, type AuditorReportsFile } from "../schema/auditor-reports.ts";
-import { validateAgencyCrosswalk, type AgencyCrosswalk } from "../schema/agencies.ts";
-import { LocalFiles } from "./local-files.ts";
-import type { ExtraData, PensionFile, PlaceBudgets } from "./pages/extras-data.ts";
+import { LAYERS, type SiteLayer } from "./layers.ts";
+import { RereadFiles } from "./reread-files.ts";
+import type { CheckbookLicense, ExtraData, PlaceBudgets } from "./pages/extras-data.ts";
 import type { PlaceFile, Source } from "../schema/types.ts";
 import type { SiteData } from "./pages/data.ts";
 import { parseJsonText } from "../pipeline/lib/read-json.ts";
@@ -284,124 +272,77 @@ async function placeFiles(dir: string): Promise<string[]> {
   return (await jsonNames(dir)).filter((n) => /^(\d{2}|\d{7})\.json$/.test(n));
 }
 
-/** A license a checkbook publisher attached, from data/checkbooks/LICENSES.md's table. */
-export interface CheckbookLicense {
-  name: string;
-  url: string;
-  attribution: string;
+/**
+ * A site layer's files (site/layers.ts), each checked against its schema, by place id. A layer
+ * read again on each use is checked one file at a time and then let go.
+ */
+async function loadLayer(
+  DATA: string,
+  layer: SiteLayer<unknown> & { dir: string },
+): Promise<ReadonlyMap<string, unknown>> {
+  const { dir } = layer;
+  const names = await placeFiles(join(DATA, dir));
+  const read = (name: string) =>
+    readChecked(join(DATA, dir, name), `data/${dir}/${name}`, layer.validate);
+  const placeId = (name: string) => name.replace(/\.json$/, "");
+  if (layer.reread === true) {
+    const paths = new Map<string, string>();
+    for (const name of names) {
+      await read(name);
+      paths.set(placeId(name), join(DATA, dir, name));
+    }
+    return new RereadFiles(paths);
+  }
+  return new Map(
+    await Promise.all(names.map(async (name) => [placeId(name), await read(name)] as const)),
+  );
 }
 
-/**
- * The beyond-Census datasets: checkbooks, workforce, pensions and budgets, each validated by its
- * schema and keyed by place id. A new file in any of these folders is picked up by its name.
- */
-async function loadExtras(
-  DATA: string,
-): Promise<ExtraData & { licenses: ReadonlyMap<string, CheckbookLicense> }> {
-  const read = async <T>(dir: string, validate: (json: unknown, label: string) => T) =>
-    Promise.all(
-      (await placeFiles(join(DATA, dir))).map(
-        async (name) =>
-          [
-            name.replace(/\.json$/, ""),
-            await readChecked(join(DATA, dir, name), `data/${dir}/${name}`, validate),
-          ] as const,
-      ),
-    );
-  // The payee ledgers beside the checkbooks (data/checkbooks/payees/), read alongside them.
-  const ledgers = read<PayeeLedgerFile>(join("checkbooks", "payees"), validatePayeeLedger);
-  // Grants to organizations (data/grants/), for the Grants page under the Payees tab.
-  const grantFiles = read<GrantsFile>("grants", validateGrantsFile);
-  // Contracts and purchasing (data/contracts/), for the Contracts page under the Payees tab.
-  const contractFiles = read<ContractsFile>("contracts", validateContractsFile);
-  // Tax expenditure reports (data/tax-breaks/) and capital budgets (data/capital/).
-  const taxBreakFiles = read<TaxBreaksFile>("tax-breaks", validateTaxBreaksFile);
-  const capitalFiles = read<CapitalFile>("capital", validateCapitalFile);
-  // Subrecipients' single audits and state auditors' report indexes, for the Audits page.
-  const subFiles = read<SubrecipientsFile>("subrecipients", validateSubrecipientsFile);
-  const reportFiles = read<AuditorReportsFile>("auditor-reports", validateAuditorReportsFile);
-  ledgers.catch(() => undefined);
-  // A state's local governments (data/local/<fips>.json), for its Local tab: read alongside too.
-  // Checked one at a time and then let go (site/local-files.ts reads each again when needed):
-  // together they would hold about 200 MB.
-  const locals = (async () => {
-    const dir = join(DATA, "local");
-    const paths = new Map<string, string>();
-    for (const name of await placeFiles(dir)) {
-      await readChecked(join(dir, name), `data/local/${name}`, validateLocalFile);
-      paths.set(name.replace(/\.json$/, ""), join(dir, name));
-    }
-    return new LocalFiles(paths);
-  })();
-  locals.catch(() => undefined);
-  const [checkbooks, workforce, payroll, pensions, budgetDirs, licenses, agencies] =
-    await Promise.all([
-      read<CheckbookFile>("checkbooks", validateCheckbookFile),
-      read<WorkforceFile>("workforce", validateWorkforceFile),
-      read<PayrollFile>("payroll", validatePayrollFile),
-      read<PensionFile>("pensions", (json, label) =>
-        /\d{7}\.json$/.test(label)
-          ? validateCityPensionFile(json, label)
-          : validateStatePensionFile(json, label),
-      ),
-      names(join(DATA, "budgets")),
-      readLicenses(join(DATA, "checkbooks", "LICENSES.md")),
-      // The agency crosswalk (pipeline/agencies/): which names in the files above are one agency.
-      read<AgencyCrosswalk>("agencies", validateAgencyCrosswalk),
-    ]);
-  const local = await locals;
-  const payees = await ledgers;
+/** Each place's budget cycles (data/budgets/<id>/fy*.json), Census crosscheck and execution. */
+async function loadBudgets(DATA: string): Promise<Map<string, PlaceBudgets>> {
+  const ids = (await names(join(DATA, "budgets"))).filter((d) => /^(\d{2}|\d{7})$/.test(d));
   const budgets = await Promise.all(
-    budgetDirs
-      .filter((d) => /^(\d{2}|\d{7})$/.test(d))
-      .map(async (id): Promise<[string, PlaceBudgets]> => {
-        const dir = join(DATA, "budgets", id);
-        const files = await jsonNames(dir);
-        const cycles = await Promise.all(
-          files
-            .filter((n) => /^fy\d{4}(-\d{4})?\.json$/.test(n))
-            .map(async (n) =>
-              readChecked(join(dir, n), `data/budgets/${id}/${n}`, validateBudgetCycle),
-            ),
-        );
-        const crosscheck = files.includes("census-crosscheck.json")
-          ? validateBudgetCrosscheck(
-              await readJson(join(dir, "census-crosscheck.json")),
-              `data/budgets/${id}/census-crosscheck.json`,
-            )
-          : null;
-        // Budget against actual spending, where the place publishes it (run-execution.ts).
-        const execution = files.includes("execution.json")
-          ? await readChecked(
-              join(dir, "execution.json"),
-              `data/budgets/${id}/execution.json`,
-              validateBudgetExecution,
-            )
-          : null;
-        return [
-          id,
-          { cycles: cycles.sort((a, b) => a.cycle.localeCompare(b.cycle)), crosscheck, execution },
-        ];
-      }),
+    ids.map(async (id): Promise<[string, PlaceBudgets]> => {
+      const dir = join(DATA, "budgets", id);
+      const files = await jsonNames(dir);
+      const cycles = await Promise.all(
+        files
+          .filter((n) => /^fy\d{4}(-\d{4})?\.json$/.test(n))
+          .map(async (n) =>
+            readChecked(join(dir, n), `data/budgets/${id}/${n}`, validateBudgetCycle),
+          ),
+      );
+      const crosscheck = files.includes("census-crosscheck.json")
+        ? validateBudgetCrosscheck(
+            await readJson(join(dir, "census-crosscheck.json")),
+            `data/budgets/${id}/census-crosscheck.json`,
+          )
+        : null;
+      // Budget against actual spending, where the place publishes it (run-execution.ts).
+      const execution = files.includes("execution.json")
+        ? await readChecked(
+            join(dir, "execution.json"),
+            `data/budgets/${id}/execution.json`,
+            validateBudgetExecution,
+          )
+        : null;
+      return [
+        id,
+        { cycles: cycles.sort((a, b) => a.cycle.localeCompare(b.cycle)), crosscheck, execution },
+      ];
+    }),
   );
-  return {
-    checkbooks: new Map(checkbooks),
-    payees: new Map(payees),
-    grants: new Map(await grantFiles),
-    contracts: new Map(await contractFiles),
-    taxBreaks: new Map(await taxBreakFiles),
-    capital: new Map(await capitalFiles),
-    subrecipients: new Map(await subFiles),
-    auditorReports: new Map(await reportFiles),
-    workforce: new Map(workforce),
-    payroll: new Map(payroll),
-    local,
-    pensions: new Map(pensions),
-    budgets: new Map(budgets.filter(([, b]) => b.cycles.length > 0)),
-    agencies: new Map(agencies),
-    transparency: new Set(),
-    licenses,
-  };
+  return new Map(budgets.filter(([, b]) => b.cycles.length > 0));
+}
+
+/** Everything beyond Census finances: the site layers, the budgets and the checkbook licenses. */
+async function loadExtras(DATA: string): Promise<ExtraData> {
+  const [layers, budgets, licenses] = await Promise.all([
+    Promise.all(LAYERS.map(async (l) => [l.id, await loadLayer(DATA, l)] as const)),
+    loadBudgets(DATA),
+    readLicenses(join(DATA, "checkbooks", "LICENSES.md")),
+  ]);
+  return { layers: new Map(layers), budgets, licenses };
 }
 
 /** LICENSES.md's table: "| `50.json` | source | [License](url) | Attribution |". */
@@ -461,14 +402,14 @@ export async function loadSiteData(DATA: string): Promise<SiteData> {
     ...(findings.summary === null
       ? []
       : [{ label: "data/findings/summary.json", sourceIds: findings.summary.sourceIds }]),
-    ...[...(extras.subrecipients?.values() ?? [])].map((f) => ({
-      label: `data/subrecipients/${f.placeId}.json`,
-      sourceIds: f.sourceIds,
-    })),
-    ...[...(extras.auditorReports?.values() ?? [])].map((f) => ({
-      label: `data/auditor-reports/${f.placeId}.json`,
-      sourceIds: f.sourceIds,
-    })),
+    ...LAYERS.flatMap((l) =>
+      l.sourceIds === undefined
+        ? []
+        : [...(extras.layers.get(l.id) ?? new Map<string, unknown>())].map(([id, f]) => ({
+            label: `data/${l.dir}/${id}.json`,
+            sourceIds: l.sourceIds?.(f) ?? [],
+          })),
+    ),
   ]);
   return {
     places,

@@ -1,10 +1,10 @@
 // A record of the data files that passed their schema, so an unchanged file isn't checked again
-// on the next build (polish pass, December 2026: zod's checks and the copies it makes were a
-// tenth of the build). A file is skipped only when all of these are as they were when it passed:
-// its size and modification times, and the source of every schema and of this loader. A file
-// whose checked form differs from what it holds (a key a schema drops) is never recorded, so a
-// skipped file is exactly what checking it would have returned. A fresh checkout (CI, a deploy)
-// has no record and checks everything; ML_CHECK_ALL_DATA=1 does the same anywhere.
+// on the next build: zod's checks and the copies it makes are a tenth of the build. A file is
+// skipped only when all of these are as they were when it passed: its size and modification
+// times, and the source of every schema, of the loader, of the layer registry and of this file.
+// A file whose checked form differs from what it holds (a key a schema drops) is never recorded,
+// so a skipped file is exactly what checking it would have returned. A fresh checkout (CI, a
+// deploy) has no record and checks everything; ML_CHECK_ALL_DATA=1 does the same anywhere.
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
@@ -30,7 +30,7 @@ function codeHash(): string {
       hash.update(name);
       hash.update(readFileSync(join(dir, name)));
     }
-  hash.update(readFileSync(join(ROOT, "site", "load.ts")));
+  for (const file of ["load.ts", "layers.ts"]) hash.update(readFileSync(join(ROOT, "site", file)));
   hash.update(readFileSync(fileURLToPath(import.meta.url)));
   return hash.digest("hex");
 }

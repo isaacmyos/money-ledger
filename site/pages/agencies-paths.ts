@@ -11,10 +11,10 @@ import {
 import type { PlaceFile } from "../../schema/types.ts";
 import type { SiteData } from "./data.ts";
 import { layersWithData, placeAgencies } from "./agency-join.ts";
-import { extraData } from "./extras-data.ts";
+import { layerFile } from "./extras-data.ts";
 
 export function agencyCrosswalk(data: SiteData, placeId: string): AgencyCrosswalk | null {
-  return extraData(data).agencies?.get(placeId) ?? null;
+  return layerFile(data, "agencies", placeId);
 }
 
 export const agencyPageHref = (c: { file: PlaceFile }, slug: string): string =>

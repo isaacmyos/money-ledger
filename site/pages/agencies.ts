@@ -24,7 +24,7 @@ import { agencyContractsCard } from "./contracts.ts";
 import { agencyCapitalCard } from "./capital.ts";
 import { agencyFilterHref, payeeLinks } from "./payees.ts";
 import { agencyGlance, agencyHref, payrollChips } from "./payroll.ts";
-import type { Context } from "./place.ts";
+import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
 import { REPO_URL } from "../repo.ts";
 
@@ -36,13 +36,6 @@ const quoted = (xs: readonly string[]) => and(xs.map((x) => `“${x.replace(/\s+
 
 /** Findings listed on the page; the Audits tab has every one. */
 export const FINDINGS_SHOWN = 6;
-
-export interface AgencyPage {
-  path: string;
-  title: string;
-  description: string;
-  body: string;
-}
 
 /** The agencies of a place that get a page: those with figures in two or more layers. */
 export function pagedAgencies(c: Pick<Context, "data" | "file">): AgencyFacts[] {
@@ -400,7 +393,7 @@ function tiles(c: Context, a: AgencyFacts): string {
   return kpis(a.entry.name, t);
 }
 
-function agencyPage(c: Context, x: AgencyCrosswalk, a: AgencyFacts): AgencyPage {
+function agencyPage(c: Context, x: AgencyCrosswalk, a: AgencyFacts): SubPage {
   const unit = x.unit;
   const missing = missingLines(c, a);
   const top = [
@@ -454,7 +447,7 @@ function agencyPage(c: Context, x: AgencyCrosswalk, a: AgencyFacts): AgencyPage 
 }
 
 /** Every agency page of a place. */
-export function agencyPages(c: Context): AgencyPage[] {
+export function agencyPages(c: Context): SubPage[] {
   const x = agencyCrosswalk(c.data, c.file.place.id);
   if (x === null) return [];
   return pagedAgencies(c).map((a) => agencyPage(c, x, a));

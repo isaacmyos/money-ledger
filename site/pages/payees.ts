@@ -27,8 +27,8 @@ import { searchField } from "../ui/components/layout.ts";
 import { count, money, percent, show, wholeChange } from "../ui/format.ts";
 import { cleanText, esc, escText } from "../ui/html.ts";
 import type { SiteData } from "./data.ts";
-import { extraData } from "./extras-data.ts";
-import type { Context } from "./place.ts";
+import { layerFile } from "./extras-data.ts";
+import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
 
 /**
@@ -50,7 +50,7 @@ export const AGENCY_ROWS = 25;
 export const PAYEES_JS_PATH = "/payees.js";
 
 export function payeeLedger(data: SiteData, id: string): PayeeLedgerFile | null {
-  return extraData(data).payees?.get(id) ?? null;
+  return layerFile(data, "payees", id);
 }
 
 export interface PayeePlan {
@@ -165,11 +165,7 @@ export const agencyKey = (name: string): string =>
 export function agencyPaymentsHref(c: Context, name: string): string | null {
   const l = payeeLedger(c.data, c.file.place.id);
   const key = agencyKey(name);
-  if (
-    l === null ||
-    key.length < 4 ||
-    extraData(c.data).checkbooks.get(c.file.place.id) === undefined
-  )
+  if (l === null || key.length < 4 || layerFile(c.data, "checkbooks", c.file.place.id) === null)
     return null;
   const hits = l.agencies.filter((a) => agencyKey(a.name) === key);
   return hits.length === 1 ? agencyFilterHref(c, hits[0]!.id) : null;
@@ -260,7 +256,7 @@ function linesRows(
 
 // ---------- The table of every payee ----------
 
-function tablePage(c: Context, cb: CheckbookFile, l: PayeeLedgerFile): PayeePage {
+function tablePage(c: Context, cb: CheckbookFile, l: PayeeLedgerFile): SubPage {
   const plan = payeePlan(l);
   const lead = leadIndex(l);
   const y = l.years[lead]!;
@@ -452,7 +448,7 @@ function payeePage(
   i: number,
   s: string,
   paidBy: readonly Paid[],
-): PayeePage {
+): SubPage {
   const r = l.payees[i]!;
   const [name, kind, amounts] = r;
   const lead = leadIndex(l);
@@ -560,17 +556,11 @@ function payeePage(
   };
 }
 
-export interface PayeePage {
-  path: string;
-  title: string;
-  description: string;
-  body: string;
-}
-
 /** Every page under the Payees tab, within PAYEE_BUDGET: the table and the largest payees. */
-export function payeePages(c: Context, cb: CheckbookFile): PayeePage[] {
+export function payeePages(c: Context): SubPage[] {
+  const cb = layerFile(c.data, "checkbooks", c.file.place.id);
   const l = payeeLedger(c.data, c.file.place.id);
-  if (l === null) return [];
+  if (cb === null || l === null) return [];
   const plan = payeePlan(l);
   const paidBy = new Map<number, Paid[]>();
   for (const a of l.agencies)
@@ -628,7 +618,7 @@ export function payeeDataFiles(data: SiteData): { path: string; body: string }[]
   const out: { path: string; body: string }[] = [];
   for (const f of data.places) {
     const l = payeeLedger(data, f.place.id);
-    if (l === null || extraData(data).checkbooks.get(f.place.id) === undefined) continue;
+    if (l === null || layerFile(data, "checkbooks", f.place.id) === null) continue;
     const plan = payeePlan(l);
     const base = `${f.place.slug}/agencies/payees/data`;
     const chunks = Math.max(1, Math.ceil(l.payees.length / CHUNK_ROWS));

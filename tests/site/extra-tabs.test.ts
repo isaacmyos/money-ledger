@@ -7,7 +7,7 @@ import { isBienniumOnly } from "../../schema/budgets.ts";
 import { INDIVIDUALS_LABEL } from "../../schema/checkbook.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import type { SiteData } from "../../site/pages/data.ts";
-import { extras } from "../../site/pages/extras-data.ts";
+import { budgetsOf, extras, layerFiles } from "../../site/pages/extras-data.ts";
 import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
 import { siteData, sitePages, type SitePages } from "./site-pages.ts";
 import { money } from "../../site/ui/format.ts";
@@ -60,8 +60,8 @@ describe("the tabs follow the files", () => {
       }
     }
     // Every file in data/ lights up its tab: none is named in the code.
-    expect(seen.agencies).toBeGreaterThanOrEqual(data.extras?.checkbooks.size ?? 0);
-    expect(seen.budget).toBeGreaterThanOrEqual(data.extras?.budgets.size ?? 0);
+    expect(seen.agencies).toBeGreaterThanOrEqual(layerFiles(data, "checkbooks").size);
+    expect(seen.budget).toBeGreaterThanOrEqual(budgetsOf(data).size);
     expect(seen.workforce).toBeGreaterThan(100);
     expect(seen.pensions).toBeGreaterThan(50);
   });
@@ -69,7 +69,7 @@ describe("the tabs follow the files", () => {
 
 describe("Agencies & payees", () => {
   it("names only the file's organizations, and people only as one total", () => {
-    for (const [id, file] of data.extras?.checkbooks ?? []) {
+    for (const [id, file] of layerFiles(data, "checkbooks")) {
       const place = places().find((p) => p.place.id === id);
       if (place === undefined) continue;
       const html = pages.get(`${place.place.slug}/agencies`) ?? "";
@@ -96,7 +96,7 @@ describe("Agencies & payees", () => {
   });
 
   it("keeps the checkbook's own year label, and never compares a year still in progress", () => {
-    for (const [id, file] of data.extras?.checkbooks ?? []) {
+    for (const [id, file] of layerFiles(data, "checkbooks")) {
       const place = places().find((p) => p.place.id === id);
       if (place === undefined) continue;
       const html = text(pages.get(`${place.place.slug}/agencies`) ?? "");
@@ -115,7 +115,7 @@ describe("Agencies & payees", () => {
   it("carries a publisher's license and attribution where the data has one (LICENSES.md)", () => {
     for (const [id, lic] of data.extras?.licenses ?? []) {
       const place = places().find((p) => p.place.id === id);
-      if (place === undefined || !data.extras?.checkbooks.has(id)) continue;
+      if (place === undefined || !layerFiles(data, "checkbooks").has(id)) continue;
       const html = pages.get(`${place.place.slug}/agencies`) ?? "";
       expect(html, id).toContain(`href="${lic.url}"`);
       expect(text(html), id).toContain(text(lic.attribution));

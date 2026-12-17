@@ -10,7 +10,7 @@ import { loadSiteData } from "../../site/load.ts";
 import { placeAgencies } from "../../site/pages/agency-join.ts";
 import { agencyCapital, capitalFile } from "../../site/pages/capital-data.ts";
 import type { SiteData } from "../../site/pages/data.ts";
-import { extraData } from "../../site/pages/extras-data.ts";
+import { layerFile } from "../../site/pages/extras-data.ts";
 import { placeSearchIndex } from "../../site/pages/place-search.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 
@@ -80,8 +80,8 @@ describe("agency pages", () => {
     let joined = 0;
     for (const id of BUILT) {
       const file = placeOf(id);
-      const crosswalk = extraData(data).agencies?.get(id);
-      if (crosswalk === undefined) continue;
+      const crosswalk = layerFile(data, "agencies", id);
+      if (crosswalk === null) continue;
       for (const a of placeAgencies(data, file)) {
         const rows = agencyCapital(data, file, a.entry, crosswalk.agencies);
         const html = [...pages(id)].find(([p]) => p.endsWith(`/agencies/${a.entry.slug}`))?.[1];

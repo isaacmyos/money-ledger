@@ -6,14 +6,19 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { LOCAL_BUDGET, LOCAL_TYPES, TYPE_WORDS as SCHEMA_WORDS } from "../../schema/local.ts";
+import {
+  LOCAL_BUDGET,
+  LOCAL_TYPES,
+  TYPE_WORDS as SCHEMA_WORDS,
+  type LocalFile,
+} from "../../schema/local.ts";
 import { askData } from "../../site/ask/facts.ts";
 import { memoryFacts } from "../../site/ask/handler.ts";
 import { TYPE_LETTER as ASK_LETTER, TYPE_WORDS as ASK_WORDS } from "../../site/ask/local.ts";
 import { isError, runTool, type Facts, type ToolResult } from "../../site/ask/tools.ts";
 import { allowedFrom, checkNumbers } from "../../site/ask/verify.ts";
 import { loadSiteData } from "../../site/load.ts";
-import { LocalFiles } from "../../site/local-files.ts";
+import { RereadFiles } from "../../site/reread-files.ts";
 import type { SiteData } from "../../site/pages/data.ts";
 import {
   LOCAL_PAGES,
@@ -26,6 +31,7 @@ import {
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { unpackNames } from "../../site/pages/local-names.ts";
 import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
+import { layerFiles } from "../../site/pages/extras-data.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -104,7 +110,7 @@ describe("the Local tab", () => {
   });
 
   it(`stays within ${LOCAL_BUDGET.files} files and ${LOCAL_BUDGET.bytes / 1e6} MB per state`, () => {
-    for (const f of data.extras?.local?.values() ?? []) {
+    for (const f of layerFiles(data, "local").values()) {
       const slug = data.places.find((p) => p.place.id === f.stateId)!.place.slug;
       const own =
         f.stateId === "27"
@@ -185,7 +191,7 @@ describe("the Local tab", () => {
 describe("the local files, read on demand", () => {
   it("reads a state when asked, keeps only the last two, and lists every state", () => {
     const dir = join(ROOT, "data", "local");
-    const files = new LocalFiles(
+    const files = new RereadFiles<LocalFile>(
       new Map(["27", "48", "01"].map((id) => [id, join(dir, `${id}.json`)])),
     );
     expect(files.size).toBe(3);
@@ -198,7 +204,7 @@ describe("the local files, read on demand", () => {
     // Minnesota was let go, so this is a fresh read of the same file.
     expect(files.get("27")).not.toBe(mn);
     expect([...files.values()].map((f) => f.state)).toEqual(["MN", "TX", "AL"]);
-    expect(data.extras?.local).toBeInstanceOf(LocalFiles);
+    expect(layerFiles(data, "local")).toBeInstanceOf(RereadFiles);
   });
 });
 

@@ -13,7 +13,7 @@
 // it is. The data keeps the source's text; only the page adds the ellipsis.
 import type { CheckbookFile } from "../../schema/checkbook.ts";
 import type { SiteData } from "./data.ts";
-import { extraData } from "./extras-data.ts";
+import { budgetsOf, layerFiles } from "./extras-data.ts";
 
 const WORD = /[A-Za-z][A-Za-z']*/g;
 const ENDS = new Set(["of", "for", "and", "the", "to", "in", "on", "at", "de", "by", "with"]);
@@ -69,10 +69,9 @@ const vocabularies = new WeakMap<SiteData, Vocabulary>();
 function vocabulary(data: SiteData): Vocabulary {
   const hit = vocabularies.get(data);
   if (hit !== undefined) return hit;
-  const x = extraData(data);
   const set = new Set<string>();
   const widths: Vocabulary["widths"] = new Map();
-  for (const file of x.checkbooks.values()) {
+  for (const file of layerFiles(data, "checkbooks").values()) {
     const l = lists(file);
     const w = { agencies: cutWidth(l.agencies), payees: cutWidth(l.payees) };
     widths.set(file, w);
@@ -81,7 +80,7 @@ function vocabulary(data: SiteData): Vocabulary {
       for (const word of words(n)) set.add(word);
     }
   }
-  for (const b of x.budgets.values())
+  for (const b of budgetsOf(data).values())
     for (const cycle of b.cycles)
       for (const s of cycle.snapshots)
         for (const t of s.tables)

@@ -21,6 +21,7 @@ import {
 } from "../../site/pages/payroll.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { gunzipSync, gzipSync } from "node:zlib";
+import { layerFiles } from "../../site/pages/extras-data.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -72,7 +73,7 @@ beforeAll(async () => {
   // size budget, the unpublished fields): each place's Workforce tab and its up to 200 pages.
   // That is most of this file's work and grows with every place added, so it sits in this hook,
   // with its long timeout, rather than in a test under vitest's 5-second default.
-  for (const id of data.extras?.payroll?.keys() ?? []) {
+  for (const id of layerFiles(data, "payroll").keys()) {
     const f = data.places.find((x) => x.place.id === id)!;
     const base = `${f.place.slug}/workforce`;
     const all =
@@ -176,7 +177,7 @@ describe("size budget", () => {
   it(`keeps every place's payroll pages within ${PAYROLL_BUDGET.files} files and ${PAYROLL_BUDGET.bytes / 1e6} MB`, () => {
     // Every place with a payroll file, as the build renders it. The build adds link-preview tags
     // to each page's head later (site/seo/), counted here as 2 KB a page.
-    const payroll = data.extras?.payroll ?? new Map<string, PayrollFile>();
+    const payroll = layerFiles(data, "payroll");
     expect(payroll.size).toBeGreaterThan(0);
     for (const id of payroll.keys()) {
       const f = data.places.find((x) => x.place.id === id)!;
@@ -200,7 +201,7 @@ describe("size budget", () => {
 
 describe("fields a file doesn't publish", () => {
   it("are left out or said not to be published, never shown as zero, on every place's pages", () => {
-    const payroll = data.extras?.payroll ?? new Map<string, PayrollFile>();
+    const payroll = layerFiles(data, "payroll");
     const seen = new Set<string>();
     for (const [id, p] of payroll) {
       const f = data.places.find((x) => x.place.id === id)!;
@@ -504,7 +505,7 @@ describe("the payroll pages read once, link onward and don't repeat themselves",
 
 describe("a Workforce tab without a payroll file", () => {
   it("keeps Census's view and says why the city's payroll isn't here", () => {
-    expect(data.extras?.payroll?.has("5553000")).toBe(false);
+    expect(layerFiles(data, "payroll").has("5553000")).toBe(false);
     const t = text(mke.get("wi/milwaukee/workforce")!);
     expect(t).toContain("March payroll, a one-month figure");
     expect(t).toContain("Why there's no payroll file here");
@@ -556,7 +557,7 @@ describe("breakdowns by county, bargaining unit and tier", () => {
     expect(sf).toContain('id="pr-by-tier"');
     expect(sf).not.toContain('id="pr-by-county"');
     expect(text(sf)).toContain("Average paid is wages for each person.");
-    for (const id of data.extras?.payroll?.keys() ?? []) {
+    for (const id of layerFiles(data, "payroll").keys()) {
       if (id === "27" || id === "0667000") continue;
       expect(tab(id), id).not.toContain('id="pr-by-');
     }

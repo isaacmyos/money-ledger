@@ -40,11 +40,8 @@ export interface SiteData {
   cpi: CpiFile | null;
   /** The newest retrieval date of any source: when the data was last refreshed. */
   updated: string;
-  /** Checkbooks, workforce, pensions and budgets, by place id (site/load.ts, extras-data.ts). */
-  extras?: ExtraData & {
-    /** Licenses some checkbook publishers attach (data/checkbooks/LICENSES.md), by place id. */
-    licenses: ReadonlyMap<string, { name: string; url: string; attribution: string }>;
-  };
+  /** The site layers' files and the budgets, by place id (site/load.ts, extras-data.ts). */
+  extras?: ExtraData;
   /**
    * Why a place has no checkbook or no budget, in words for readers (data/gaps.json), keyed
    * "<place id> <dataset>": "48 checkbook".

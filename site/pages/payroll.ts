@@ -46,12 +46,12 @@ import { figure } from "../ui/figure.ts";
 import { compare, count, date, money, MONTHS, percent, show, type Display } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { noteHtml } from "../ui/words.ts";
-import { extraData } from "./extras-data.ts";
+import { extras, layerFiles } from "./extras-data.ts";
 import { gapFor, seeIt, WHY_TITLE } from "./gap-tabs.ts";
 import { capitalFirst, inSentence, possessiveName } from "./names.ts";
 import { trendPair } from "./inflation.ts";
 import { publisherInSentence } from "./publisher.ts";
-import type { Context } from "./place.ts";
+import type { Context, SubPage } from "./place.ts";
 import { agencyPaymentsHref } from "./payees.ts";
 import { agencyPageFor } from "./agencies-paths.ts";
 import { chips, sourceChip, sourceRows } from "./receipts.ts";
@@ -1349,7 +1349,7 @@ function topJobsCard(c: Context, p: PayrollFile): string {
 
 /** Census's per-1,000 figure for the state government, and the national median of states. */
 function censusStrip(c: Context, p: PayrollFile): string {
-  const wf = extraData(c.data).workforce;
+  const wf = layerFiles(c.data, "workforce");
   const own = wf.get(p.placeId);
   // The District's one government is Census's state and local; every other state's is its own.
   const scope =
@@ -1653,13 +1653,6 @@ export function payrollGapNote(c: Context): string {
 
 // ---------- Pages: agencies, divisions, job titles, every job title ----------
 
-export interface PayrollPage {
-  path: string;
-  title: string;
-  description: string;
-  body: string;
-}
-
 function crumbs(items: readonly { label: string; href?: string }[]): string {
   return `<nav class="pr-crumbs" aria-label="Breadcrumb"><ol>${items
     .map((i) =>
@@ -1770,7 +1763,7 @@ export function agencyGlance(
 export const payrollChips = (c: Context, p: PayrollFile): string =>
   sourceChips(c, p, p.years.at(-1)!);
 
-function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
+function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): SubPage {
   const y = p.years.at(-1)!;
   const base = payrollBase(c);
   const jobs = card({
@@ -1820,12 +1813,7 @@ function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
   };
 }
 
-function divisionPage(
-  c: Context,
-  p: PayrollFile,
-  a: PayrollAgency,
-  d: PayrollDivision,
-): PayrollPage {
+function divisionPage(c: Context, p: PayrollFile, a: PayrollAgency, d: PayrollDivision): SubPage {
   const y = p.years.at(-1)!;
   const base = payrollBase(c);
   const body = `<div class="pr">${crumbs([
@@ -1873,7 +1861,7 @@ function jobPage(
   p: PayrollFile,
   j: PayrollJobTitle,
   agencyIds: ReadonlySet<string>,
-): PayrollPage {
+): SubPage {
   const y = p.years.at(-1)!;
   const base = payrollBase(c);
   const w = orgWords(p);
@@ -1930,7 +1918,7 @@ export const PAYROLL_JS_PATH = "/payroll.js";
  * a link where the title has a page. /payroll.js filters and sorts it; without the script it is
  * the full table, largest first.
  */
-function jobsPage(c: Context, p: PayrollFile): PayrollPage {
+function jobsPage(c: Context, p: PayrollFile): SubPage {
   const y = p.years.at(-1)!;
   const base = payrollBase(c);
   const L = p.latest;
@@ -1992,7 +1980,9 @@ function jobsPage(c: Context, p: PayrollFile): PayrollPage {
  * Every page under the Workforce tab, within PAYROLL_BUDGET (pagePlan): the list of every title,
  * each agency, the largest divisions and the largest titles.
  */
-export function payrollPages(c: Context, p: PayrollFile): PayrollPage[] {
+export function payrollPages(c: Context): SubPage[] {
+  const p = extras(c.data, c.file).payrollFor(c.scope);
+  if (p === null) return [];
   const L = p.latest;
   const plan = pagePlan(p);
   const agencyIds = new Set(L.agencies.map((a) => a.id));
@@ -2004,7 +1994,7 @@ export function payrollPages(c: Context, p: PayrollFile): PayrollPage[] {
       return id === undefined ? l : { ...l, id };
     });
   // No job level: no list of every job title and no job pages.
-  const pages: PayrollPage[] = hasJobs(p) ? [jobsPage(c, p)] : [];
+  const pages: SubPage[] = hasJobs(p) ? [jobsPage(c, p)] : [];
   for (const a0 of L.agencies) {
     const a = { ...a0, jobs: relink(a0.jobs) };
     pages.push(agencyPage(c, p, a));

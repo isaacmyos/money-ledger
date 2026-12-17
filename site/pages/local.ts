@@ -40,9 +40,9 @@ import {
 import { count, money, percent, show, wholeChange } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import type { SiteData } from "./data.ts";
-import { extraData } from "./extras-data.ts";
+import { layerFile, layerFiles } from "./extras-data.ts";
 import { revenueLabel, spendingLabel } from "./labels.ts";
-import type { Context } from "./place.ts";
+import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
 import { packNames } from "./local-names.ts";
 import { gapFor, whyPanel } from "./gap-tabs.ts";
@@ -58,7 +58,7 @@ export const STATIC_ROWS = 100;
 export const LOCAL_JS_PATH = "/local.js";
 
 export function localFile(data: SiteData, stateId: string): LocalFile | null {
-  return extraData(data).local?.get(stateId) ?? null;
+  return layerFile(data, "local", stateId);
 }
 
 // ---------- Which governments get pages ----------
@@ -501,7 +501,7 @@ function aboutNote(c: Context, f: LocalFile): string {
 
 // ---------- One government ----------
 
-function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: string): LocalPage {
+function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: string): SubPage {
   const u = f.units[i]!;
   const last = latestRow(u)!;
   const year = last[F.year]!;
@@ -759,15 +759,8 @@ function peerNote(u: LocalUnit, p: Peers, year: number, mine: number | null): st
   );
 }
 
-export interface LocalPage {
-  path: string;
-  title: string;
-  description: string;
-  body: string;
-}
-
 /** The unit pages under the Local tab, within LOCAL_BUDGET. */
-export function localPages(c: Context): LocalPage[] {
+export function localPages(c: Context): SubPage[] {
   const f = localFile(c.data, c.file.place.id);
   if (f === null) return [];
   const plan = localPlan(c.data, f);
@@ -820,7 +813,7 @@ export interface LocalYearFile {
 /** Files under /<st>/local/data/: index.json and y<year>.json. */
 export function localDataFiles(data: SiteData): { path: string; body: string }[] {
   const out: { path: string; body: string }[] = [];
-  for (const f of extraData(data).local?.values() ?? []) {
+  for (const f of layerFiles(data, "local").values()) {
     const plan = localPlan(data, f);
     const base = `${stateSlug(data, f)}/local/data`;
     const counties = [...new Set(f.units.map((u) => u.county))].sort();

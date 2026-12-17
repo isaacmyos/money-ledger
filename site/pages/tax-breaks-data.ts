@@ -5,10 +5,10 @@ import type { TaxBreakCell, TaxBreaksFile, TaxBreakTable } from "../../schema/ta
 import type { PlaceFile } from "../../schema/types.ts";
 import { money } from "../ui/format.ts";
 import type { SiteData } from "./data.ts";
-import { extraData } from "./extras-data.ts";
+import { layerFile } from "./extras-data.ts";
 
 export function taxBreaksFile(data: SiteData, placeId: string): TaxBreaksFile | null {
-  return extraData(data).taxBreaks?.get(placeId) ?? null;
+  return layerFile(data, "tax-breaks", placeId);
 }
 
 export function taxBreaksGap(data: SiteData, placeId: string): Gap | undefined {

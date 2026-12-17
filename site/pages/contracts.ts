@@ -27,9 +27,9 @@ import {
   valueWord,
 } from "./contracts-data.ts";
 import { seeIt } from "./gap-tabs.ts";
-import { extraData } from "./extras-data.ts";
+import { layerFile } from "./extras-data.ts";
 import { payeeHrefs } from "./payees.ts";
-import type { Context } from "./place.ts";
+import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
 
 /** Agencies shown by name in the lead year; the rest are one line. */
@@ -196,21 +196,14 @@ function datasetSection(
   );
 }
 
-export interface ContractsPage {
-  path: string;
-  title: string;
-  description: string;
-  body: string;
-}
-
 const govWords = (c: Context): string =>
   c.file.place.kind === "city" ? `${c.name}'s ${c.govNoun}` : `${c.name}'s state government`;
 
-export function contractsPage(c: Context): ContractsPage | null {
+export function contractsPage(c: Context): SubPage | null {
   const f = contractsFile(c.data, c.file.place.id);
   if (f === null) return null;
   const hrefOf = payeeHrefs(c);
-  const crosswalk = extraData(c.data).agencies?.get(c.file.place.id);
+  const crosswalk = layerFile(c.data, "agencies", c.file.place.id);
   const agencyHref = contractAgencyLinks(
     c.data,
     c.file,
