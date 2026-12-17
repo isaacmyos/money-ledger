@@ -1,15 +1,14 @@
-// The robots.txt guard (pipeline/lib/robots.ts), with canned robots.txt bodies: no network.
+// The robots.txt guard (pipeline/lib/fetch/robots.ts), with canned robots.txt bodies: no network.
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
-import { cacheFile } from "../pipeline/checkbooks/lib/stream-download.ts";
+import { cacheFile } from "../pipeline/lib/fetch/index.ts";
 import {
   AGENT_TOKEN,
   API_EXEMPTIONS,
   apiExemption,
   assertRobotsAllowed,
-  assertRobotsAllowedSync,
   checkRobots,
   clearRobotsCache,
   parseRobots,
@@ -17,7 +16,7 @@ import {
   RobotsDisallowedError,
   robotsVerdict,
   setRobotsBody,
-} from "../pipeline/lib/robots.ts";
+} from "../pipeline/lib/fetch/robots.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 
@@ -116,11 +115,11 @@ describe("robots.txt guard", () => {
 
   it("reads each host's robots.txt once per run", async () => {
     const calls: string[] = [];
-    const fetchImpl = fakeFetch(200, "User-agent: *\nDisallow: /private/\n", calls);
-    await assertRobotsAllowed("https://data.example.gov/public/a.csv", { fetchImpl });
-    await assertRobotsAllowed("https://data.example.gov/public/b.csv", { fetchImpl });
+    const transport = fakeFetch(200, "User-agent: *\nDisallow: /private/\n", calls);
+    await assertRobotsAllowed("https://data.example.gov/public/a.csv", { transport });
+    await assertRobotsAllowed("https://data.example.gov/public/b.csv", { transport });
     await expect(
-      assertRobotsAllowed("https://data.example.gov/private/c.csv", { fetchImpl }),
+      assertRobotsAllowed("https://data.example.gov/private/c.csv", { transport }),
     ).rejects.toThrow(RobotsDisallowedError);
     expect(calls).toEqual(["https://data.example.gov/robots.txt"]);
   });
@@ -128,7 +127,7 @@ describe("robots.txt guard", () => {
   it("refuses app.fac.gov with a clear error", async () => {
     const calls: string[] = [];
     const url = "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000424030";
-    const error = await assertRobotsAllowed(url, { fetchImpl: fakeFetch(200, FAC_APP, calls) })
+    const error = await assertRobotsAllowed(url, { transport: fakeFetch(200, FAC_APP, calls) })
       .then(() => null)
       .catch((e: unknown) => e);
     expect(error).toBeInstanceOf(RobotsDisallowedError);
@@ -138,7 +137,7 @@ describe("robots.txt guard", () => {
   it("allows a host with no robots.txt", async () => {
     const calls: string[] = [];
     const v = await checkRobots("https://www.example.gov/a.pdf", {
-      fetchImpl: fakeFetch(404, "Not found", calls),
+      transport: fakeFetch(404, "Not found", calls),
     });
     expect(v.allowed).toBe(true);
   });
@@ -147,14 +146,14 @@ describe("robots.txt guard", () => {
     const calls: string[] = [];
     await expect(
       assertRobotsAllowed("https://down.example.gov/a.csv", {
-        fetchImpl: fakeFetch(503, "busy", calls),
+        transport: fakeFetch(503, "busy", calls),
       }),
     ).rejects.toThrow(/Could not read https:\/\/down\.example\.gov\/robots\.txt \(HTTP 503\)/);
     const failing = (async () => {
       throw new Error("ECONNRESET");
     }) as typeof fetch;
     await expect(
-      assertRobotsAllowed("https://gone.example.gov/a.csv", { fetchImpl: failing }),
+      assertRobotsAllowed("https://gone.example.gov/a.csv", { transport: failing }),
     ).rejects.toThrow(/Could not read/);
   });
 
@@ -163,7 +162,7 @@ describe("robots.txt guard", () => {
     const calls: string[] = [];
     await expect(
       assertRobotsAllowed("https://data.example.gov/a.csv", {
-        fetchImpl: fakeFetch(404, "", calls),
+        transport: fakeFetch(404, "", calls),
       }),
     ).rejects.toThrow(/Offline run/);
     expect(calls).toEqual([]);
@@ -177,9 +176,9 @@ describe("robots.txt guard", () => {
       setRobotsBody("https://app.fac.gov", FAC_APP);
       setRobotsBody("https://data.example.gov", null);
       const calls: string[] = [];
-      const fetchImpl = fakeFetch(200, "a,b\n1,2\n", calls);
+      const transport = fakeFetch(200, "a,b\n1,2\n", calls);
       const manifest = { worker: "test", entries: [] };
-      const options = { repoRoot: root, manifest, today: "2026-12-12", offline: false, fetchImpl };
+      const options = { repoRoot: root, manifest, today: "2026-12-12", offline: false, transport };
       await expect(
         cacheFile(
           options,
@@ -281,8 +280,8 @@ describe("documented-API allowlist", () => {
     setRobotsBody("https://data.ok.gov", own);
     await expect(assertRobotsAllowed(OK_SQL)).rejects.toThrow(/"EveryTaxDollarBot"/);
     clearRobotsCache();
-    const fetchImpl = (async () => new Response("busy", { status: 503 })) as typeof fetch;
-    await expect(assertRobotsAllowed(OK_SQL, { fetchImpl })).rejects.toThrow(/Could not read/);
+    const transport = (async () => new Response("busy", { status: 503 })) as typeof fetch;
+    await expect(assertRobotsAllowed(OK_SQL, { transport })).rejects.toThrow(/Could not read/);
   });
 
   it("keeps app.fac.gov, kanview.ks.gov, drive.google.com, capitol.texas.gov and api.sf.gov refused", async () => {
@@ -299,7 +298,6 @@ describe("documented-API allowlist", () => {
       setRobotsBody(new URL(url).origin, body);
       expect(apiExemption(url), url).toBeUndefined();
       await expect(assertRobotsAllowed(url), url).rejects.toThrow(RobotsDisallowedError);
-      expect(() => assertRobotsAllowedSync(url), url).toThrow(RobotsDisallowedError);
     }
     const hosts = API_EXEMPTIONS.map((e) => e.host);
     for (const host of [

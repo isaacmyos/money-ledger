@@ -23,7 +23,7 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { LAYERS, layerById, type Layer } from "../layers.ts";
 import { writeDocs } from "./docs.ts";
-import type { FetchMode } from "./fetch-mode.ts";
+import type { FetchMode } from "../lib/fetch/mode.ts";
 import { loadPlaces, placeLabel, resolvePlace, type Place } from "./places.ts";
 import {
   builtPlaces,
