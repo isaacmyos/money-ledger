@@ -51,6 +51,7 @@ import {
 import { validateGapsFile } from "../schema/gaps.ts";
 import { STATES } from "./census/states.ts";
 import { cityList } from "./cities/list.ts";
+import { PLACES as BUDGET_PLACES } from "./budgets/places/index.ts";
 import { checkJson } from "./lib/read-json.ts";
 import { validateCpi } from "./prices/schema.ts";
 import { checkedDates } from "./refresh/checked.ts";
@@ -240,6 +241,11 @@ export interface Layer {
   /** Why the layer is not run at all (prices: no allowed source). */
   paused?: string;
   run?: Run;
+  /**
+   * The places it has a pipeline for, by id (per-place layers). The site's Sources tab says
+   * "Coming" for a place listed here whose data isn't built yet.
+   */
+  places?: () => readonly string[];
   /** What it writes. Two layers' globs never match the same file (a test checks). */
   outputs: readonly Output[];
   receipts?: { sources: readonly string[]; manifests: readonly string[] };
@@ -827,6 +833,7 @@ export const LAYERS: readonly Layer[] = [
     why: "a person adds each new book to the place's file once it is published; reading PDFs needs pdftotext and pdfplumber",
     after: ["census"],
     run: { script: "pipeline/budgets/run.ts", place: placeFlags },
+    places: () => BUDGET_PLACES.map((p) => p.placeId),
     outputs: [
       output("data/budgets/*/fy*.json", validateBudgetCycle, summarizeBudgetCycle),
       output("data/budgets/*/census-crosscheck.json", validateBudgetCrosscheck),
@@ -903,6 +910,7 @@ export const LAYERS: readonly Layer[] = [
     why: "a full run downloads gigabytes behind crawl delays (Baltimore asks for 60 seconds between requests)",
     after: ["census"],
     run: { script: "pipeline/checkbooks/{folder}/run.ts", folders: CHECKBOOK_FOLDERS },
+    places: () => Object.keys(CHECKBOOK_FOLDERS),
     outputs: [
       output("data/checkbooks/*.json", validateCheckbookFile, summarizeCheckbook),
       output("data/checkbooks/payees/*.json", validatePayeeLedger),
@@ -947,6 +955,7 @@ export const LAYERS: readonly Layer[] = [
     why: "it downloads large files behind crawl delays and visit hours",
     after: ["workforce"],
     run: { script: "pipeline/payroll/{folder}/run.ts", folders: PAYROLL_FOLDERS },
+    places: () => Object.keys(PAYROLL_FOLDERS),
     outputs: [output("data/payroll/*.json", validatePayrollFile, summarizePayroll)],
     receipts: {
       sources: ["data/sources/payroll-*.json"],

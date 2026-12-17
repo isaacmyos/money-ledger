@@ -30,18 +30,8 @@ function coverageOf(c: Context): GapItem[] {
   const span = `${Math.min(...years)} to ${Math.max(...years)}`;
   const avail = c.data.availability;
   const id = c.file.place.id;
-  const stateSlug =
-    c.file.place.kind === "state"
-      ? c.file.place.slug
-      : (c.data.places.find((p) => p.place.id === c.file.place.stateId)?.place.slug ?? "");
-  const cityName = c.file.place.slug.split("/").at(-1) ?? "";
-  const checkbookPipe =
-    c.file.place.kind === "state"
-      ? avail?.checkbookPipelines.has(stateSlug) === true
-      : avail?.checkbookPipelines.has(cityName) === true;
-  const budgetPipe =
-    avail?.budgetPipelines.has(id) === true ||
-    (c.file.place.kind === "state" && avail?.budgetPipelines.has(stateSlug) === true);
+  const checkbookPipe = avail?.checkbookPipelines.has(id) === true;
+  const budgetPipe = avail?.budgetPipelines.has(id) === true;
   const coming = (title: string, why: string): GapItem => ({
     status: "coming",
     title,

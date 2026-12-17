@@ -33,6 +33,7 @@ import {
   validateBudgetExecution,
 } from "../schema/budgets.ts";
 import { validateGapsFile, type Gap } from "../schema/gaps.ts";
+import { layerById } from "../pipeline/layers.ts";
 import { LAYERS, type SiteLayer } from "./layers.ts";
 import { RereadFiles } from "./reread-files.ts";
 import type { CheckbookLicense, ExtraData, PlaceBudgets } from "./pages/extras-data.ts";
@@ -228,34 +229,28 @@ async function names(dir: string): Promise<string[]> {
 
 /**
  * What exists beyond what the pages read yet: the place ids with a checkbook, workforce, pension
- * or budget file, and the states and places a checkbook or budget pipeline covers. The Sources
- * tab says "Coming" from these, and "Not available" for the rest (redesign §4.1).
+ * or budget file, and the places the checkbook and budget pipelines cover (the registry's
+ * `places`, pipeline/layers.ts). The Sources tab says "Coming" from these, and "Not available"
+ * for the rest (redesign §4.1).
  */
 async function loadAvailability(DATA: string): Promise<NonNullable<SiteData["availability"]>> {
-  const pipeline = join(DATA, "..", "pipeline");
   const ids = async (dir: string) =>
     new Set(
       (await names(join(DATA, dir)))
         .map((n) => n.replace(/\.json$/, ""))
         .filter((n) => /^\d{2}$|^\d{7}$/.test(n)),
     );
-  const [checkbooks, workforce, pensions, budgets, cbPipes, budgetPipes, budgetPlaces] =
-    await Promise.all([
-      ids("checkbooks"),
-      ids("workforce"),
-      ids("pensions"),
-      ids("budgets"),
-      names(join(pipeline, "checkbooks")),
-      names(join(pipeline, "budgets")),
-      names(join(pipeline, "budgets", "places")),
-    ]);
+  const [checkbooks, workforce, pensions, budgets] = await Promise.all([
+    ids("checkbooks"),
+    ids("workforce"),
+    ids("pensions"),
+    ids("budgets"),
+  ]);
+  const covered = (layer: string) => new Set(layerById(layer)?.places?.() ?? []);
   return {
     files: { checkbooks, workforce, pensions, budgets },
-    checkbookPipelines: new Set(cbPipes.filter((n) => n !== "lib")),
-    budgetPipelines: new Set([
-      ...budgetPipes.filter((n) => !["lib", "places"].includes(n) && !n.includes(".")),
-      ...budgetPlaces.filter((n) => /^\d+\.ts$/.test(n)).map((n) => n.replace(/\.ts$/, "")),
-    ]),
+    checkbookPipelines: covered("checkbooks"),
+    budgetPipelines: covered("budgets"),
   };
 }
 

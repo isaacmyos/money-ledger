@@ -50,9 +50,9 @@ export interface SiteData {
   /** Files and pipelines beyond what the pages read yet (site/load.ts), for the Sources tab. */
   availability?: {
     files: Record<"checkbooks" | "workforce" | "pensions" | "budgets", ReadonlySet<string>>;
-    /** Folder names under pipeline/checkbooks: state codes ("mn") or city names ("chicago"). */
+    /** The place ids the checkbook pipelines cover (pipeline/layers.ts). */
     checkbookPipelines: ReadonlySet<string>;
-    /** State codes or place ids under pipeline/budgets. */
+    /** The place ids the budget pipeline covers (pipeline/layers.ts). */
     budgetPipelines: ReadonlySet<string>;
   };
 }
