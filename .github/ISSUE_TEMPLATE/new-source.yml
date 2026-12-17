@@ -1,0 +1,45 @@
+name: A new source or place
+description: A government publishes data the site could show (a checkbook, budget book, payroll file, grant or contract list), or a place the site should cover.
+labels: ["data"]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Place
+      description: The state or city, and the government that publishes the data.
+      placeholder: City of Austin, Texas
+    validations:
+      required: true
+  - type: dropdown
+    id: dataset
+    attributes:
+      label: Kind of data
+      options:
+        - Budget (proposed or adopted)
+        - Budget against spending so far
+        - Checkbook (payments to vendors)
+        - Payroll
+        - Grants
+        - Contracts or purchasing
+        - Capital budget or plan
+        - Tax expenditure report
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Where it is published
+      description: The official page or dataset (an open-data portal, a document library), not a copy elsewhere.
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: Format and terms
+      description: The file format (CSV, API, PDF), the years it covers, and its license or terms of use if the page states them.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: How the publisher's own totals can be checked (an annual report, a summary table), or anything that makes the data hard to use.
