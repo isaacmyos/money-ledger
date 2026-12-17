@@ -130,6 +130,46 @@
       "bytes": 988
     },
     {
+      "url": "https://services5.arcgis.com/2mOVdIcRtNH2JsSF/arcgis/rest/services/Infrastructure_Projects_OD/FeatureServer/0?f=json",
+      "label": "Public Infrastructure Projects: the layer's fields and last edit",
+      "path": "data/raw/capital/oklahoma-city/layer.json",
+      "retrieved": "2026-12-17",
+      "sha256": "69ef941b2fc90d2c9f72f4146ecf808cf2fbddee5b3ad4071d8a57eec93c475f",
+      "bytes": 27520
+    },
+    {
+      "url": "https://services5.arcgis.com/2mOVdIcRtNH2JsSF/arcgis/rest/services/Infrastructure_Projects_OD/FeatureServer/0/query?where=projphase+%3C%3E+%276%27+AND+%28estcost+IS+NULL+OR+estcost+%3D+0%29&returnCountOnly=true&f=json",
+      "label": "Public Infrastructure Projects: rows left out (1)",
+      "path": "data/raw/capital/oklahoma-city/left-out-1.json",
+      "retrieved": "2026-12-17",
+      "sha256": "9979f30bc1d467ead04cadf8f37ae2c33586658e159e00baa5d984a4d5cad863",
+      "bytes": 14
+    },
+    {
+      "url": "https://services5.arcgis.com/2mOVdIcRtNH2JsSF/arcgis/rest/services/Infrastructure_Projects_OD/FeatureServer/0/query?where=projphase+%3C%3E+%276%27+AND+estcost+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22estcost%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%2C%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%5D&f=json",
+      "label": "Public Infrastructure Projects: the sum over the same rows",
+      "path": "data/raw/capital/oklahoma-city/total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "f20fcefdb95f62c5113e55efa43e327d31784c4a631feeae2d3453dbe757093f",
+      "bytes": 656
+    },
+    {
+      "url": "https://services5.arcgis.com/2mOVdIcRtNH2JsSF/arcgis/rest/services/Infrastructure_Projects_OD/FeatureServer/0/query?where=projphase+%3C%3E+%276%27+AND+estcost+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22estcost%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%2C%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%5D&groupByFieldsForStatistics=projtype%2Cprojname&orderByFields=projtype%2Cprojname&f=json",
+      "label": "Public Infrastructure Projects: sums by projtype and projname",
+      "path": "data/raw/capital/oklahoma-city/lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "c124282454c87842cb05ab9befc37ba136d2b8b43527a971d0fac75381f652bc",
+      "bytes": 14718
+    },
+    {
+      "url": "https://services5.arcgis.com/2mOVdIcRtNH2JsSF/arcgis/rest/services/Infrastructure_Projects_OD/FeatureServer/0/query?where=projphase+%3D+%276%27&returnCountOnly=true&f=json",
+      "label": "Public Infrastructure Projects: rows left out (2)",
+      "path": "data/raw/capital/oklahoma-city/left-out-2.json",
+      "retrieved": "2026-12-17",
+      "sha256": "83d48c02cd4a8516cdc6e368e83a1ce448d11e51ce9d6420eeb86c723c324a79",
+      "bytes": 15
+    },
+    {
       "url": "https://seshat.datasd.org/cip_fy_budget/budget_capital_fy_datasd.csv",
       "label": "CIP Budget by fiscal year (CSV)",
       "path": "data/raw/capital/san-diego/budget_capital_fy_datasd.csv",
@@ -144,6 +184,14 @@
       "retrieved": "2026-12-17",
       "sha256": "457f1437ff8818345609be578a91b7474db3463c6baecc9d600b6f1b30d226e5",
       "bytes": 974
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/d5e6fb99125c44a6b5165336607fe199?f=json",
+      "label": "Public Infrastructure Projects: the item page and its data dictionary",
+      "path": "data/raw/capital/oklahoma-city/item.json",
+      "retrieved": "2026-12-17",
+      "sha256": "f46da65cdcc2ec5c977f8acd6a8bab577443b5e322f9d6c6782de913059bc3be",
+      "bytes": 4714
     }
   ]
 }

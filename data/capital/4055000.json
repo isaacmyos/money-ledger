@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4055000",
+  "name": "Oklahoma City",
+  "kind": "city",
+  "datasets": [
+    {
+      "id": "okc-public-infrastructure-projects",
+      "name": "Public Infrastructure Projects",
+      "publisher": "City of Oklahoma City, Public Works Department",
+      "url": "https://data.okc.gov/datasets/d5e6fb99125c44a6b5165336607fe199",
+      "record": "active_projects",
+      "amountLabel": "Estimated budget",
+      "amountDefinition": "Estimated Budget: “Estimated project cost in USD” (the dataset's data dictionary). A project's mapped segments that share its name are added together here.",
+      "secondLabel": null,
+      "secondDefinition": null,
+      "yearDefinition": "One list of the City's public infrastructure projects in the phases before completion (plan, predesign, design, construction and closeout), as of the date the layer's data was last edited; “Project Phase - Current phase of project” in the data dictionary. It is named by the City's fiscal year (July to June) under way at that date. Estimated costs are for each project's whole life, not for one year.",
+      "coverage": "Public infrastructure projects for streets, bridges, traffic, drainage, parks and facilities, funded by the City's general obligation bonds, sales tax programs and other sources. The data dictionary says the dataset “does not include projects managed by trusts such as OCWUT (Utilities Department)”. The department field is empty for most projects, so lines are grouped by the layer's project type, as the City records it.",
+      "agencyField": "Project type",
+      "asOf": "2026-12-16",
+      "periods": [
+        {
+          "year": 2027,
+          "label": "Projects planned or under way, fiscal 2027 (July 2026 to June 2027)",
+          "planned": false,
+          "count": 107,
+          "total": 3999567421,
+          "second": null,
+          "byAgency": [
+            {
+              "name": "Transportation",
+              "amount": 2772274733,
+              "second": null,
+              "count": 70,
+              "projects": [
+                {
+                  "name": "2025 GO Bond Arterial Resurfacing Project",
+                  "code": null,
+                  "agency": "Transportation",
+                  "amount": 400141435,
+                  "second": null
+                },
+                {
+                  "name": "2025 GO Bond Residential Resurfacing Project",
+                  "code": null,
+                  "agency": "Transportation",
+                  "amount": 342840000,
+                  "second": null
+                },
+                {
+                  "name": "2025 GO Bond Widening Project",
+                  "code": null,
+                  "agency": "Transportation",
+                  "amount": 308290000,
+                  "second": null
+                },
+                {
+                  "name": "Traffic Impact Project - R-1 Benefit Area",
+                  "code": null,
+                  "agency": "Transportation",
+                  "amount": 251155000,
+                  "second": null
+                },
+                {
+                  "name": "Traffic Impact Project - N-6 Benefit Area",
+                  "code": null,
+                  "agency": "Transportation",
+                  "amount": 237221770,
+                  "second": null
+                },
+                {
+                  "name": "Traffic Impact Project - N-5 Benefit Area",
+                  "code": null,
+                  "agency": "Transportation",
+                  "amount": 173319300,
+                  "second": null
+                },
+                {
+                  "name": "2025 GO Bond Transit Project",
+                  "code": null,
+                  "agency": "Transportation",
+                  "amount": 122675000,
+                  "second": null
+                },
+                {
+                  "name": "Traffic Impact Project - N-4 Benefit Area",
+                  "code": null,
+                  "agency": "Transportation",
+                  "amount": 117766528,
+                  "second": null
+                }
+              ]
+            },
+            {
+              "name": "Facilities",
+              "amount": 408165000,
+              "second": null,
+              "count": 13,
+              "projects": [
+                {
+                  "name": "2025 GO Bond Fire Facilities Project",
+                  "code": null,
+                  "agency": "Facilities",
+                  "amount": 116300000,
+                  "second": null
+                },
+                {
+                  "name": "2025 GO Bond Police and Courts Project",
+                  "code": null,
+                  "agency": "Facilities",
+                  "amount": 99490000,
+                  "second": null
+                },
+                {
+                  "name": "2025 GO Bond Library Improvements Project",
+                  "code": null,
+                  "agency": "Facilities",
+                  "amount": 48620000,
+                  "second": null
+                },
+                {
+                  "name": "2017 GO Bond Fire Project",
+                  "code": null,
+                  "agency": "Facilities",
+                  "amount": 46570000,
+                  "second": null
+                },
+                {
+                  "name": "2025 GO Bond City Facility Improvements Project",
+                  "code": null,
+                  "agency": "Facilities",
+                  "amount": 44195000,
+                  "second": null
+                },
+                {
+                  "name": "2017 GO Bond Police Project",
+                  "code": null,
+                  "agency": "Facilities",
+                  "amount": 23800000,
+                  "second": null
+                },
+                {
+                  "name": "2017 GO Bond Central Maintenance Facility Project",
+                  "code": null,
+                  "agency": "Facilities",
+                  "amount": 11855000,
+                  "second": null
+                },
+                {
+                  "name": "2017 GO Bond Downtown City Arena Project",
+                  "code": null,
+                  "agency": "Facilities",
+                  "amount": 8865000,
+                  "second": null
+                }
+              ]
+            },
+            {
+              "name": "Parks",
+              "amount": 390920000,
+              "second": null,
+              "count": 2,
+              "projects": [
+                {
+                  "name": "2025 GO Bond Improve Parks, Parklands, Recreational Facilities and Maintenance and Support Facilities Project",
+                  "code": null,
+                  "agency": "Parks",
+                  "amount": 377920000,
+                  "second": null
+                },
+                {
+                  "name": "2025 GO Bond Trails Project",
+                  "code": null,
+                  "agency": "Parks",
+                  "amount": 13000000,
+                  "second": null
+                }
+              ]
+            },
+            {
+              "name": "Not recorded",
+              "amount": 178850000,
+              "second": null,
+              "count": 2,
+              "projects": [
+                {
+                  "name": "2025 GO Bond Economic Development and Affordable Housing Project",
+                  "code": null,
+                  "agency": "Not recorded",
+                  "amount": 175000000,
+                  "second": null
+                },
+                {
+                  "name": "2017 GOB Street Enhancement Project",
+                  "code": null,
+                  "agency": "Not recorded",
+                  "amount": 3850000,
+                  "second": null
+                }
+              ]
+            },
+            {
+              "name": "Stormwater Drainage",
+              "amount": 149175000,
+              "second": null,
+              "count": 2,
+              "projects": [
+                {
+                  "name": "2025 GO Bond Drainage Improvements Project",
+                  "code": null,
+                  "agency": "Stormwater Drainage",
+                  "amount": 126145000,
+                  "second": null
+                },
+                {
+                  "name": "2017 GO Bond Drainage Control Project",
+                  "code": null,
+                  "agency": "Stormwater Drainage",
+                  "amount": 23030000,
+                  "second": null
+                }
+              ]
+            },
+            {
+              "name": "Parks & Recreation",
+              "amount": 74192688,
+              "second": null,
+              "count": 13,
+              "projects": [
+                {
+                  "name": "2017 GO Bond Parks and Rec Facilities Project",
+                  "code": null,
+                  "agency": "Parks & Recreation",
+                  "amount": 42905000,
+                  "second": null
+                },
+                {
+                  "name": "2025 GO Bond Parks Project",
+                  "code": null,
+                  "agency": "Parks & Recreation",
+                  "amount": 10000000,
+                  "second": null
+                },
+                {
+                  "name": "ARPA Trail Project - South May Trail",
+                  "code": null,
+                  "agency": "Parks & Recreation",
+                  "amount": 4500000,
+                  "second": null
+                },
+                {
+                  "name": "2017 GO Bond Trail Project",
+                  "code": null,
+                  "agency": "Parks & Recreation",
+                  "amount": 3885000,
+                  "second": null
+                },
+                {
+                  "name": "CIP Trail Project",
+                  "code": null,
+                  "agency": "Parks & Recreation",
+                  "amount": 3106655,
+                  "second": null
+                },
+                {
+                  "name": "Not named",
+                  "code": null,
+                  "agency": "Parks & Recreation",
+                  "amount": 2605111,
+                  "second": null
+                },
+                {
+                  "name": "Park Improvement Project",
+                  "code": null,
+                  "agency": "Parks & Recreation",
+                  "amount": 2600000,
+                  "second": null
+                },
+                {
+                  "name": "Parks Impact Project",
+                  "code": null,
+                  "agency": "Parks & Recreation",
+                  "amount": 1800000,
+                  "second": null
+                }
+              ]
+            },
+            {
+              "name": "Transit",
+              "amount": 18950000,
+              "second": null,
+              "count": 2,
+              "projects": [
+                {
+                  "name": "2017 GO Bond Transit Project",
+                  "code": null,
+                  "agency": "Transit",
+                  "amount": 18375000,
+                  "second": null
+                },
+                {
+                  "name": "CIP Sidewalk and Bus Stop Project",
+                  "code": null,
+                  "agency": "Transit",
+                  "amount": 575000,
+                  "second": null
+                }
+              ]
+            },
+            {
+              "name": "Stormwater",
+              "amount": 4340000,
+              "second": null,
+              "count": 1,
+              "projects": [
+                {
+                  "name": "2017 GO Bond Drainage Project",
+                  "code": null,
+                  "agency": "Stormwater",
+                  "amount": 4340000,
+                  "second": null
+                }
+              ]
+            },
+            {
+              "name": "Arterial Resurfacing",
+              "amount": 1500000,
+              "second": null,
+              "count": 1,
+              "projects": [
+                {
+                  "name": "Testing again",
+                  "code": null,
+                  "agency": "Arterial Resurfacing",
+                  "amount": 1500000,
+                  "second": null
+                }
+              ]
+            },
+            {
+              "name": "Other",
+              "amount": 1200000,
+              "second": null,
+              "count": 1,
+              "projects": [
+                {
+                  "name": "2017 GO Bond Central Maintenance Facility Project",
+                  "code": null,
+                  "agency": "Other",
+                  "amount": 1200000,
+                  "second": null
+                }
+              ]
+            }
+          ],
+          "projects": [
+            {
+              "name": "2025 GO Bond Arterial Resurfacing Project",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 400141435,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Improve Parks, Parklands, Recreational Facilities and Maintenance and Support Facilities Project",
+              "code": null,
+              "agency": "Parks",
+              "amount": 377920000,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Residential Resurfacing Project",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 342840000,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Widening Project",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 308290000,
+              "second": null
+            },
+            {
+              "name": "Traffic Impact Project - R-1 Benefit Area",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 251155000,
+              "second": null
+            },
+            {
+              "name": "Traffic Impact Project - N-6 Benefit Area",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 237221770,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Economic Development and Affordable Housing Project",
+              "code": null,
+              "agency": "Not recorded",
+              "amount": 175000000,
+              "second": null
+            },
+            {
+              "name": "Traffic Impact Project - N-5 Benefit Area",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 173319300,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Drainage Improvements Project",
+              "code": null,
+              "agency": "Stormwater Drainage",
+              "amount": 126145000,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Transit Project",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 122675000,
+              "second": null
+            },
+            {
+              "name": "Traffic Impact Project - N-4 Benefit Area",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 117766528,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Fire Facilities Project",
+              "code": null,
+              "agency": "Facilities",
+              "amount": 116300000,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Police and Courts Project",
+              "code": null,
+              "agency": "Facilities",
+              "amount": 99490000,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Street Enhancements Project",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 87800000,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Bridge Rehab/Rebuild Project",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 81595000,
+              "second": null
+            },
+            {
+              "name": "Traffic Impact Project - R-3 Benefit Area",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 70888837,
+              "second": null
+            },
+            {
+              "name": "2017 GO Bond Street Widening Project",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 67159681,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Intersection Improvements Project",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 64435000,
+              "second": null
+            },
+            {
+              "name": "Traffic Impact Project - N-1 Benefit Area",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 62685911,
+              "second": null
+            },
+            {
+              "name": "2017 GO Bond Residential Resurfacing Project",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 56000000,
+              "second": null
+            },
+            {
+              "name": "Traffic Impact Project - Benefit Area: N-5",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 49446413,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Library Improvements Project",
+              "code": null,
+              "agency": "Facilities",
+              "amount": 48620000,
+              "second": null
+            },
+            {
+              "name": "2017 GO Bond Fire Project",
+              "code": null,
+              "agency": "Facilities",
+              "amount": 46570000,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond City Facility Improvements Project",
+              "code": null,
+              "agency": "Facilities",
+              "amount": 44195000,
+              "second": null
+            },
+            {
+              "name": "2017 GO Bond Parks and Rec Facilities Project",
+              "code": null,
+              "agency": "Parks & Recreation",
+              "amount": 42905000,
+              "second": null
+            },
+            {
+              "name": "Traffic Impact Project - Benefit Area: N-1",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 36427771,
+              "second": null
+            },
+            {
+              "name": "2025 GO Bond Sidewalks Project",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 35715000,
+              "second": null
+            },
+            {
+              "name": "2017 GO Bond Residential Resurfacing",
+              "code": null,
+              "agency": "Transportation",
+              "amount": 26137134,
+              "second": null
+            },
+            {
+              "name": "2017 GO Bond Police Project",
+              "code": null,
+              "agency": "Facilities",
+              "amount": 23800000,
+              "second": null
+            },
+            {
+              "name": "2017 GO Bond Drainage Control Project",
+              "code": null,
+              "agency": "Stormwater Drainage",
+              "amount": 23030000,
+              "second": null
+            }
+          ],
+          "otherProjects": { "amount": 283892641, "count": 77, "second": null }
+        }
+      ],
+      "checks": [
+        {
+          "what": "Projects planned or under way, fiscal 2027 (July 2026 to June 2027): the lines against the layer's own sum",
+          "printed": 3999567421,
+          "extracted": 3999567421,
+          "tolerance": 107,
+          "differs": null
+        }
+      ],
+      "sourceIds": ["capital-oklahoma-city-d5e6fb99125c44a6b5165336607fe199"],
+      "notes": [
+        "The layer also has an Expenditures column (“Actual amount spent of on project in USD”), but it is filled for few projects, so no spending figure is shown.",
+        "The layer is a map of projects that the Public Works Department updates “on an as needed basis”; its estimated budgets are the City's estimates, not appropriations.",
+        "Left out: 44 mapped segments of projects not yet complete that have no estimated budget in the layer (empty or zero), which this page doesn't count as zero.",
+        "Left out: 507 mapped segments of completed projects (phase “Complete”)."
+      ]
+    }
+  ],
+  "notes": [
+    "Capital amounts are plans and authority to spend, not money paid: they are never added to the checkbook's payments or to the operating budget, and the datasets here are never added to each other."
+  ]
+}

@@ -50,6 +50,16 @@
     "terms": "Public data published by the City of New York on NYC Open Data (Mayor's Office of Management and Budget); the dataset carries no license. NYC Open Data's Terms of Use page answers automated requests with a 403, so they couldn't be read (docs/data-terms.md, class C); nothing was accepted or clicked."
   },
   {
+    "id": "capital-oklahoma-city-d5e6fb99125c44a6b5165336607fe199",
+    "name": "City of Oklahoma City, Public Works Department",
+    "dataset": "Public Infrastructure Projects (ArcGIS layer services5.arcgis.com/2mOVdIcRtNH2JsSF/arcgis/rest/services/Infrastructure_Projects_OD/FeatureServer/0, data last edited 2026-12-16): summed on the publisher's server, estcost by projtype and projname where projphase <> '6' AND estcost > 0",
+    "url": "https://services5.arcgis.com/2mOVdIcRtNH2JsSF/arcgis/rest/services/Infrastructure_Projects_OD/FeatureServer/0/query?where=projphase+%3C%3E+%276%27+AND+estcost+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22estcost%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%2C%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22rows%22%7D%5D&groupByFieldsForStatistics=projtype%2Cprojname&orderByFields=projtype%2Cprojname&f=json",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "c124282454c87842cb05ab9befc37ba136d2b8b43527a971d0fac75381f652bc",
+    "terms": "The City of Oklahoma City's Open Data Policy (https://data.okc.gov/pages/okc-disclaimer, the layer's license link) defines open data as data \"with no legal encumbrances on use or reuse\"; it asks nothing of the user and nothing binds by use (docs/data-terms.md, class A). The layer is served by ArcGIS Online (services5.arcgis.com), whose robots.txt allows the query. Nothing was clicked or submitted on the portal."
+  },
+  {
     "id": "capital-san-diego-cip-budget",
     "name": "City of San Diego, Department of Finance",
     "dataset": "Capital Improvements Program (CIP) Budget by fiscal year (CSV https://seshat.datasd.org/cip_fy_budget/budget_capital_fy_datasd.csv and its data dictionary), adopted rows",

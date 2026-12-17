@@ -21,7 +21,7 @@ const sources = validateSources(
 describe("capital files", () => {
   it("exist for the places the pipeline builds", () => {
     expect(files.map((f) => f.placeId).sort()).toEqual(
-      ["0446000", "0666000", "0667000", "2507000", "3651000", "4805000"].sort(),
+      ["0446000", "0666000", "0667000", "2507000", "3651000", "4055000", "4805000"].sort(),
     );
   });
 
