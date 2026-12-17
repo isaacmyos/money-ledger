@@ -82,6 +82,30 @@
       "bytes": 558
     },
     {
+      "url": "https://data.oregon.gov/api/views/metadata/v1/qyug-f2km",
+      "label": "qyug-f2km: metadata",
+      "path": "data/raw/contracts/oregon/qyug-f2km-metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "8214402afc0fffd2aad6b08980b0812f19deb309ef60ef7f5456c7b1d8855faf",
+      "bytes": 2842
+    },
+    {
+      "url": "https://data.oregon.gov/resource/qyug-f2km.json?%24query=SELECT%20date_extract_y%28sent_date%29%20AS%20y%2C%20date_extract_m%28sent_date%29%20AS%20m%2C%20org_name%20AS%20agency%2C%20vendor_name%20AS%20vendor%2C%20po_type%20AS%20method%2C%20sum%28purchase_order_total_amount%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%20po_type%20%21%3D%20%27MASTER%20BLANKET%27%20GROUP%20BY%20y%2C%20m%2C%20agency%2C%20vendor%2C%20method%20ORDER%20BY%20y%2C%20m%2C%20agency%2C%20vendor%2C%20method%20LIMIT%202000000",
+      "label": "Purchases and Contracts Published in OregonBuys: summed by year, agency, vendor and method",
+      "path": "data/raw/contracts/oregon/qyug-f2km.json",
+      "retrieved": "2026-12-17",
+      "sha256": "ef3b337c11ca8e3981821c6fcc64d1669422ead4791838ae48d54105d261172f",
+      "bytes": 6619517
+    },
+    {
+      "url": "https://data.oregon.gov/resource/qyug-f2km.json?%24query=SELECT%20date_extract_y%28sent_date%29%20AS%20y%2C%20date_extract_m%28sent_date%29%20AS%20m%2C%20sum%28purchase_order_total_amount%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%20po_type%20%21%3D%20%27MASTER%20BLANKET%27%20GROUP%20BY%20y%2C%20m%20ORDER%20BY%20y%2C%20m%20LIMIT%20100000",
+      "label": "Purchases and Contracts Published in OregonBuys: totals by year",
+      "path": "data/raw/contracts/oregon/qyug-f2km-totals.json",
+      "retrieved": "2026-12-17",
+      "sha256": "b8b37913fe922329e03be74db8dcf99805bcc490321ab1d1b9e1718aace8a279",
+      "bytes": 2983
+    },
+    {
       "url": "https://data.sfgov.org/api/views/metadata/v1/cqi5-hm2d",
       "label": "cqi5-hm2d: metadata",
       "path": "data/raw/contracts/san-francisco/cqi5-hm2d-metadata.json",

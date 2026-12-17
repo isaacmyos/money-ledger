@@ -10,6 +10,7 @@ import { esc } from "../ui/html.ts";
 import type { Context } from "./place.ts";
 import { cityGovernment, possessiveName } from "./names.ts";
 import { grantsFile, grantsHref } from "./grants.ts";
+import { contractsLine } from "./contracts.ts";
 import { tabsFor, type TabKey } from "./tabs.ts";
 
 /** The reader-facing reason a place has no checkbook, budget or payroll file, if one is recorded. */
@@ -104,6 +105,9 @@ function instead(c: Context, dataset: GapDataset): string {
     items.unshift(
       `<li>Federal grant money ${esc(government(c))} passed on to organizations, from its reports to USAspending: <a href="${esc(grantsHref(c))}">Grants to organizations</a>.</li>`,
     );
+  // The place's own contract data, or why it isn't here (pages/contracts.ts).
+  const contracts = dataset === "checkbook" ? contractsLine(c) : "";
+  if (contracts !== "") items.push(`<li>${contracts.replace(/^<p[^>]*>|<\/p>$/g, "")}</li>`);
   items.push(
     link("sources", "Sources", "Every dataset behind these pages, and what each covers: ", "."),
   );

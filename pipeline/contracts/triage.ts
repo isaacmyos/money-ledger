@@ -334,11 +334,11 @@ export const TRIAGE: readonly ContractsTriage[] = [
     format:
       "Socrata qyug-f2km (OregonBuys purchases and contracts, FY2022-FY2026, 122,278 rows); 6e9e-sfc4 and 8izy-bwhd (ORPIN, FY2015-FY2021); agency datasets (Treasury, Lottery, Judicial)",
     fields:
-      "po_nbr, release_nbr, po_type, org_name, discipline_type, vendor_name, purchase_order_total_amount, sent_date",
-    years: "FY2022 on (OregonBuys); FY2015-FY2021 (ORPIN, with every amendment as a row)",
+      "po_nbr, release_nbr, po_type, org_name, discipline_type, vendor_name, purchase_order_total_amount, blanket_dollar_limit, sent_date; the column notes say which amount each record type uses",
+    years: "OregonBuys from July 2022 (FY2023); ORPIN FY2015-FY2021, with every amendment as a row",
     updated: "2026-12-04",
-    verdict: "not_built",
-    why: "Allowed. Not built in this pass: contracts and the purchases made under them are rows of one dataset, so they must be told apart by order type before anything is summed",
+    verdict: "built",
+    why: "Purchases (every record type but master blanket contracts, whose limits would count the same spending again) by fiscal year of the published date, FY2023-FY2027",
   },
   {
     placeId: "53",

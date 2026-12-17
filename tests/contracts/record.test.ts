@@ -29,5 +29,12 @@ describe("contracts triage", () => {
     for (const t of TRIAGE.filter((x) => x.verdict === "held" || x.verdict === "refused"))
       expect(gaps.map((g) => g.placeId)).toContain(t.placeId);
     for (const t of TRIAGE.filter((x) => x.verdict === "built")) expect(built).toContain(t.placeId);
+    // The inventory marks every route with a reason blocked, as tests/site/gap-tabs.test.ts asks.
+    for (const g of gaps) {
+      const inv = JSON.parse(
+        readFileSync(join(ROOT, "data", "inventory", `${g.placeId}.json`), "utf8"),
+      ) as { items: { contracts: { blocked?: boolean } } };
+      expect(inv.items.contracts.blocked, g.placeId).toBe(true);
+    }
   });
 });

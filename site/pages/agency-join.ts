@@ -17,6 +17,7 @@ import type { PayeeLedgerFile } from "../../schema/checkbook-payees.ts";
 import type { CheckbookFile, CheckbookYear } from "../../schema/checkbook.ts";
 import type { Audit, Finding } from "../../schema/findings.ts";
 import { agencyDepth, type AgencyDepth } from "./findings-depth-data.ts";
+import { agencyContracts, type AgencyContracts } from "./contracts-data.ts";
 import type { PayrollAgency, PayrollFile, PayrollYear } from "../../schema/payroll.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import type { SiteData } from "./data.ts";
@@ -104,6 +105,8 @@ export interface AgencyFacts {
   findings: AgencyFinding[];
   /** Subrecipients it passed federal money to, and the state auditor's reports naming it. */
   depth: AgencyDepth;
+  /** Its rows in the place's contract data, by the crosswalk's exact keys (contracts-data.ts). */
+  contracts: AgencyContracts[];
 }
 
 const sum = (xs: readonly number[]): number => xs.reduce((a, b) => a + b, 0);
@@ -269,6 +272,7 @@ export function placeAgencies(data: SiteData, file: PlaceFile): AgencyFacts[] {
       payroll: payroll === null ? null : payrollFacts(payroll, entry),
       findings: findingFacts(data, file.place.id, entry),
       depth: agencyDepth(data, file, entry, crosswalk.agencies),
+      contracts: agencyContracts(data, file, entry, crosswalk.agencies),
     };
     cache.set(entry, facts);
     return facts;

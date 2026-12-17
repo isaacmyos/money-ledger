@@ -10,7 +10,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import prettier from "prettier";
-import { orderGaps, validateGapsFile, type Gap } from "../../schema/gaps.ts";
+import { GAP_REASON_LABELS, orderGaps, validateGapsFile, type Gap } from "../../schema/gaps.ts";
 import { inventoryFileSchema, inventoryPlaceId } from "../../schema/inventory.ts";
 import { readPlaces } from "../flows/places.ts";
 import { formatJson } from "../lib/json.ts";
@@ -35,28 +35,41 @@ function note(t: ContractsTriage): string {
   return `${MARK} robots.txt ${t.robots}; terms: ${t.terms}; format: ${t.format}; fields: ${t.fields}; years: ${t.years || "not stated"}; data last changed: ${t.updated}; verdict: ${t.verdict}. ${t.why}.`;
 }
 
-/** One inventory file's text with its contracts item carrying the triage. */
+/**
+ * One inventory file's text with its contracts item carrying the triage: a dated note for a
+ * candidate, and `blocked` with its reason for every place data/gaps.json gives a reason for
+ * (the inventory's convention: a route with a reader-facing reason is one no pipeline reads).
+ */
 export async function inventoryText(text: string, where: string): Promise<string> {
   const json = parseJsonText(text, where) as { items: { contracts: Record<string, unknown> } };
   const file = checkJson(json, inventoryFileSchema, where);
-  const t = TRIAGE.find((x) => x.placeId === inventoryPlaceId(file));
-  if (t === undefined) return text;
+  const id = inventoryPlaceId(file);
+  const t = TRIAGE.find((x) => x.placeId === id);
+  const gap = contractGaps().find((g) => g.placeId === id);
+  if (t === undefined && gap === undefined) return text;
   const item = json.items.contracts;
-  const before = typeof item.notes === "string" ? item.notes : "";
-  const kept = before.includes(MARK) ? before.slice(0, before.indexOf(MARK)).trim() : before.trim();
-  item.notes = kept === "" ? note(t) : `${kept} ${note(t)}`;
+  if (t !== undefined) {
+    const before = typeof item.notes === "string" ? item.notes : "";
+    const kept = before.includes(MARK)
+      ? before.slice(0, before.indexOf(MARK)).trim()
+      : before.trim();
+    item.notes = kept === "" ? note(t) : `${kept} ${note(t)}`;
+  }
   delete item.blocked;
   delete item.blockedReason;
-  if (t.verdict === "refused") {
+  if (gap !== undefined) {
     item.blocked = true;
-    item.blockedReason = `${t.robots} (checked ${TRIAGE_DATE})`;
+    item.blockedReason = `${t?.verdict === "refused" ? t.robots : GAP_REASON_LABELS[gap.reason]} (contracts, checked ${gap.checked})`;
   }
   checkJson(json, inventoryFileSchema, where);
   return formatJson(json);
 }
 
+let gapCache: Gap[] | undefined;
+
 /** The contracts entries of data/gaps.json, in inventory-file order. */
 export function contractGaps(): Gap[] {
+  if (gapCache !== undefined) return gapCache;
   const out: Gap[] = [];
   for (const f of readdirSync(INVENTORY)
     .filter((n) => n.endsWith(".json"))
@@ -94,6 +107,7 @@ export function contractGaps(): Gap[] {
       checked: inv.checked,
     });
   }
+  gapCache = out;
   return out;
 }
 

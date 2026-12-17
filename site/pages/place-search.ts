@@ -27,6 +27,7 @@ import { extras, payrollScope } from "./extras-data.ts";
 import { leadYear, localFile, localHref, localPlan, typeWord } from "./local.ts";
 import { placeSearchPath } from "./place-search-path.ts";
 import { grantsFile, grantsHref } from "./grants.ts";
+import { contractsFile, contractsHref, contractsTitle } from "./contracts-data.ts";
 import { depthSearchRows } from "./findings-depth.ts";
 import { agencyFilterHref, payeeLedger, payeePageHref, payeePlan, payeesHref } from "./payees.ts";
 import {
@@ -223,6 +224,15 @@ function buildIndex(data: SiteData, file: PlaceFile): PlaceIndex | null {
       "Grants to organizations",
       "Payees tab, grants by year with the largest recipients",
       grantsHref({ file }),
+    ]);
+  // The Contracts page, where the place's own contract data is built.
+  const contracts = contractsFile(data, file.place.id);
+  if (contracts !== null)
+    rows.push([
+      "t",
+      contractsTitle(contracts),
+      "Payees tab, contracts by year, agency and vendor",
+      contractsHref({ file }),
     ]);
   if (find.j !== undefined && p !== null)
     rows.push(["t", `Every ${p.labels.job.one}`, "Workforce tab, the whole list", find.j]);

@@ -257,11 +257,11 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
   - the ACFR balance sheet and net position;
   - the bonding bill;
   - pensions on the GASB 67 accounting basis (Census figures differ);
-  - contracts;
-  - purchase orders;
+  - contracts and purchase orders for Minnesota (gap 11: its professional and technical contracts are a PDF report, so its Payees tab says why; built December 17, 2026 for six other places);
   - tax breaks;
   - business subsidies.
 - **Coverage:** Census debt and pensions for all places; budgets for 100 places; everything else nowhere.
+- **Status, December 17, 2026 (contracts and purchase orders, gap 11):** built for New Jersey (purchasing by agency, commodity sector and vendor), Oregon (purchases recorded in OregonBuys), Chicago, San Francisco, Boston and Detroit, each with its publisher's definitions of the year and the amount, under the Payees tab at `/<place>/agencies/contracts/`; values are never added to payments. Minnesota's report is a PDF, so its Payees tab says why (`docs/contracts-method.md`).
 - **Status, December 16, 2026:** the national sources for General Fund and rainy-day fund balances were triaged (gap 5). None is usable: NASBO's terms bind by use and allow personal use only, Pew's site answers with a bot challenge, and Census's cash and security holdings are assets of all funds, not fund balances. Each state's Sources tab says so, with its own audited annual report linked (`docs/fiscal-method.md`, `data/gaps.json`).
 
 ### 6. Grants (`#/grants`, `#/grants/q:<query>`)
@@ -505,7 +505,7 @@ Every row leads to a page the build writes: the build fails on any that doesn't 
 | Debt | `/mn/debt/` (Census) | Different basis; capacity limits missing | All |
 | Pensions | `/mn/debt/` (Census survey) | Different basis (Census, not GASB 67) | All |
 | Bonding bill projects | none | Missing | none |
-| Contracts, purchase orders | none | Missing | none |
+| Contracts, purchase orders | none for Minnesota (a PDF report; the Payees tab says why) | Missing for Minnesota | 6 places with contract or purchasing data at `/<place>/agencies/contracts/` (gap 11) |
 | Tax breaks | none (transparency criterion 16 only) | Missing | none |
 | Business subsidies | none | Missing | none |
 | Grants | `/mn/agencies/grants/` (checkbook grant codes, federal subawards) | Legacy missing; subawards and other places ahead | All 115 (subawards); 36 checkbook places; 4 grant datasets |
@@ -543,7 +543,7 @@ Ranked by what a resident, reporter or skeptic loses today, weighted by how many
 | 8 | **Closer look:** official findings for subrecipients plus statistical patterns | **(all)** FAC. **(some)** Multi-year payees from gap 1. **(all)** IRS 990 (ProPublica or IRS bulk). **(some)** Secretary of State records | Not an inventory item | **L**, plus review time per place | **Partly:** shared screens and unnamed aggregates. Named flags stay case by case and are held for the owner (ops/RULES.md) |
 | 9 | **Budget execution and programs:** spent so far, budget by program | **(MN)** Open Checkbook Budgets. **(some)** Budget portals with actuals (machine-readable `budget_enacted`: 14 states and 20 cities). **(all)** ACFR budget-to-actual schedules (General Fund) | `budget_enacted` and `acfr` | **M** | **Yes:** extend `schema/budgets.ts` with actuals and programs |
 | 10 | **Federal trend and fund share:** FFY2019–2026 trend; the share of state payments from federal funds | **(all)** USAspending for prior years. **(some)** Fund codes in checkbooks | n/a | **Trend built** December 16, 2026 (all 115 places, `data/flows/trend.json`); **M** (fund share) | Trend: `pipeline/flows/trend.ts`. Fund share: checkbook v2 |
-| 11 | **Contracts and purchase orders** | **(some)** Contracts machine-readable in 21 places (Sacramento, San Diego, San Francisco, Delaware, DC, Chicago, Louisiana, New Jersey, NYC, Oregon, Washington, Wisconsin and others), with 55 partial | Yes, `contracts` | **M** framework, **S–M** per place | **Yes**, after gaps 1–3 |
+| 11 | **Contracts and purchase orders** | **(some)** Contracts machine-readable in 24 places by the inventory (Sacramento, San Diego, San Francisco, Delaware, DC, Chicago, Louisiana, New Jersey, NYC, Oregon, Washington, Wisconsin and others) | Yes, `contracts`; **triaged December 17, 2026** (`pipeline/contracts/triage.ts`, a dated note in each candidate's inventory item; 33 reasons for readers in `data/gaps.json`, dataset `contracts`) | **Built December 17, 2026** for New Jersey (purchasing), Oregon (purchases), Chicago, San Francisco, Boston and Detroit (`docs/contracts-method.md`). San Diego held on its portal's terms (bind by download); Vermont and Wisconsin refused by robots.txt; DC, NYC, Delaware, Las Vegas, Kansas City and Mesa not usable as published; seven allowed places not built yet, each with what it needs | `schema/contracts.ts`, `pipeline/contracts/` |
 | 12 | **Tax breaks** (tax expenditure reports) | **(most states)** Transparency criterion 16 records who publishes one; mostly PDF | Partly (`data/transparency`) | **M** per state | Light shared schema; don't add across states (definitions differ) |
 | 13 | **Capital and bonding projects** | **(some)** Capital budgets and CIPs: `capital_debt` machine-readable in 17 places | Yes, `capital_debt` | **M** | Later |
 | 14 | **Workforce extras:** by county, by union, area tier, FY2011–2015 | **(some)** Fields vary by payroll file; Minnesota's files have them | `payroll` | **S** (MN) | Extend `schema/payroll.ts` with optional breakdowns |

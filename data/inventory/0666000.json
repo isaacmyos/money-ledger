@@ -90,7 +90,9 @@
       "notes": "Fields: contract_department_name, sourcing_event_number, ariba_parent_contract, contract_vendor_name, contract_title, start/expiration date, total_contract_value, contract_spent_value, remaining value. Triage 2026-12-17 (pipeline/contracts/triage.ts): robots.txt allowed: seshat.datasd.org answers robots.txt with HTTP 403, read as none; data.sandiego.gov's robots.txt allows the dataset page; terms: ODC-PDDL on the dataset, but the data portal's Terms of Use (https://data.sandiego.gov/help/guides/terms/) say downloading or using the data is acceptance of a legal agreement with the City (warranty exclusion, limitation of liability and indemnity). data.sandiego.gov is not among the hosts the owner accepted (docs/data-terms.md lists www.sandiego.gov only); format: CSV goods_and_services_contract_spend_datasd.csv, 1,556 rows; fields: contract_department_name, ariba_parent_contract, contract_vendor_name, contract_title, contract_start_date, contract_expiration_date, total_contract_value, contract_spent_value; years: contracts starting 2016 to 2026, expired ones included; data last changed: 2026-12-15; verdict: held. Held on the portal's terms, which bind by download; the owner's call. The file was read once during triage before the terms were (the scratch copy was deleted and nothing was built from it).",
       "dataset_ids": [
         "https://seshat.datasd.org/purchasing_contracting/goods_and_services_contract_spend_datasd.csv"
-      ]
+      ],
+      "blocked": true,
+      "blockedReason": "Available only after agreeing to terms of use (contracts, checked 2026-12-17)"
     },
     "property_tax": {
       "exists": "unknown",

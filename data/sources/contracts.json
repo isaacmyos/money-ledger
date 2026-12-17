@@ -40,6 +40,16 @@
     "terms": "No license is stated on the dataset; reused as a public record of the State of New Jersey with attribution (Division of Purchase and Property). nj.gov's Use Policy is accepted by visiting but asks nothing of the user (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
   },
   {
+    "id": "contracts-oregon-oregonbuys-purchases",
+    "name": "State of Oregon, Department of Administrative Services (OregonBuys)",
+    "dataset": "Purchases and Contracts Published in OregonBuys (https://data.oregon.gov/d/qyug-f2km), as of December 4, 2026: summed on the publisher's server: SELECT date_extract_y(sent_date) AS y, date_extract_m(sent_date) AS m, org_name AS agency, vendor_name AS vendor, po_type AS method, sum(purchase_order_total_amount) AS amount, count(*) AS n WHERE po_type != 'MASTER BLANKET' GROUP BY y, m, agency, vendor, method ORDER BY y, m, agency, vendor, method LIMIT 2000000",
+    "url": "https://data.oregon.gov/resource/qyug-f2km.json?%24query=SELECT%20date_extract_y%28sent_date%29%20AS%20y%2C%20date_extract_m%28sent_date%29%20AS%20m%2C%20org_name%20AS%20agency%2C%20vendor_name%20AS%20vendor%2C%20po_type%20AS%20method%2C%20sum%28purchase_order_total_amount%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%20po_type%20%21%3D%20%27MASTER%20BLANKET%27%20GROUP%20BY%20y%2C%20m%2C%20agency%2C%20vendor%2C%20method%20ORDER%20BY%20y%2C%20m%2C%20agency%2C%20vendor%2C%20method%20LIMIT%202000000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "ef3b337c11ca8e3981821c6fcc64d1669422ead4791838ae48d54105d261172f",
+    "terms": "No license is marked on the dataset; a public record of the State of Oregon (attribution: OregonBuys, Department of Administrative Services). The State of Oregon's website Terms and Conditions (https://www.oregon.gov/pages/terms-and-conditions.aspx) say accessing the State's sites is acceptance and ask the user to hold harmless and indemnify Oregon; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
     "id": "contracts-san-francisco-supplier-contracts",
     "name": "City and County of San Francisco, Controller's Office",
     "dataset": "Supplier Contracts (https://data.sfgov.org/d/cqi5-hm2d), as of December 14, 2026: summed on the publisher's server: SELECT date_extract_y(term_start_date) AS y, date_extract_m(term_start_date) AS m, department AS agency, prime_contractor AS vendor, contract_type AS method, sum(agreed_amt) AS amount, count(*) AS n WHERE project_team_constituent = 'Prime Contractor' GROUP BY y, m, agency, vendor, method ORDER BY y, m, agency, vendor, method LIMIT 2000000",

@@ -81,7 +81,9 @@
       "years": "about 6 years",
       "update_frequency": "regular",
       "notes": "Contracts from PASS: 52,475 records; fields include AGENCY_NAME, AWARDDATE, CONTRACTAMOUNT, STARTDATE, ENDDATE, CONTRACTNUMBER, SUPPLIER, TITLE, PROCUREMENTMETHODDESCRIPTION, COMMODITYCODE. REST: .../Government_Operations/MapServer/37. Also Purchase Orders 28fffe702af44277956763e50c35f577 and Solicitations b8b18bf60f214460a827f8da7e28daae. Portal: https://contracts.ocp.dc.gov/contracts/search Triage 2026-12-17 (pipeline/contracts/triage.ts): robots.txt allowed: maps2.dcgis.dc.gov has no robots.txt (HTTP 404); terms: CC BY 4.0 on the item; dc.gov's data terms ask only lawful use (docs/data-terms.md, class A); format: ArcGIS MapServer table 37 (PASS Contracts), 52,666 rows for 11,096 contract numbers; fields: AWARDDATE, FISCALYEAR, CONTRACTAMOUNT, AGENCY_NAME, SUPPLIER, PROCUREMENTMETHODDESCRIPTION, CONTRACTNUMBER, DOCUMENTVERSION, CONTRACTSTATUS; years: awards of $100,000 or more, FY2005-FY2027; data last changed: 2026-12-17; verdict: not_usable. Each version and option year of a contract is a row repeating the contract's full amount (up to 504 rows for one contract), and DC Supply Schedule and IDIQ awards carry ceilings of $10 billion each, so sums by year (FY2019: $76.8 billion) can't be read as the District's contracting.",
-      "dataset_ids": ["dc4071b2f5fc47519ead7bc3e90ff180", "28fffe702af44277956763e50c35f577"]
+      "dataset_ids": ["dc4071b2f5fc47519ead7bc3e90ff180", "28fffe702af44277956763e50c35f577"],
+      "blocked": true,
+      "blockedReason": "Published, but too incomplete to add up (contracts, checked 2026-12-17)"
     },
     "property_tax": {
       "exists": "unknown",

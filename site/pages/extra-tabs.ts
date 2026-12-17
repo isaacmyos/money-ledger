@@ -64,6 +64,7 @@ import { payrollGapNote, payrollTab } from "./payroll.ts";
 import { capitalFirst, possessiveName } from "./names.ts";
 import { payeeLinks } from "./payees.ts";
 import { grantsHref, grantsFile } from "./grants.ts";
+import { contractsLine } from "./contracts.ts";
 import { agencyWords, capitalWord } from "./agency-words.ts";
 import { agencyPageFor } from "./agencies-paths.ts";
 import { deflator } from "./inflation.ts";
@@ -552,7 +553,7 @@ export function agenciesTab(c: Context): string {
     above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>Payments, ${esc(y.label.replace(/^State\b/, "state"))}</span></p>`,
     title: `${capitalWord(words.many)} and payees`,
     sub: `Who ${esc(who)} paid, which ${esc(words.many)} paid them and what for, from its checkbook.`,
-  })}${stack(tiles, what, bought, agencies, payeesCard, months, withheld, later, missing, checkbookTerms(data, file))}`;
+  })}${contractsLine(c)}${stack(tiles, what, bought, agencies, payeesCard, months, withheld, later, missing, checkbookTerms(data, file))}`;
   return body;
 }
 

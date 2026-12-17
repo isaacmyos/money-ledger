@@ -41,7 +41,7 @@ const YEAR_ROWS = 10;
 // ---------- Links to payee pages ----------
 
 /** A recipient's payee page, when the place's ledger has a page for a payee of the same name. */
-function payeeHrefs(c: Context): (name: string) => string | null {
+export function payeeHrefs(c: Context): (name: string) => string | null {
   const l = payeeLedger(c.data, c.file.place.id);
   if (l === null) return () => null;
   const plan = payeePlan(l);

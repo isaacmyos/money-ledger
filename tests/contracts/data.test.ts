@@ -26,7 +26,7 @@ const sources = validateSources(
 describe("contracts files", () => {
   it("exist for the places the pipeline builds", () => {
     expect(files.map((f) => f.placeId).sort()).toEqual(
-      ["0667000", "1714000", "2507000", "2622000", "34"].sort(),
+      ["0667000", "1714000", "2507000", "2622000", "34", "41"].sort(),
     );
   });
 

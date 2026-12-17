@@ -110,3 +110,6 @@ export function agencyDepth(
     reports: (reports?.reports ?? []).filter((r) => r.agencies.some(isMine)),
   };
 }
+
+/** The same keys, for the other records joined to agency pages by name (contracts-data.ts). */
+export { keysOf as agencyKeysOf, keyOwners as agencyKeyOwners, placeWords };

@@ -95,7 +95,9 @@
       "years": "rolling recent awards",
       "update_frequency": "daily (updated 2026-12-11)",
       "notes": "Recent Contract Awards has agency, vendor_name, contract_amount, selection method and category. Directory of awarded construction contracts j7gw-gcxi. Checkbook NYC also lists contracts but is blocked here. Triage 2026-12-17 (pipeline/contracts/triage.ts): robots.txt allowed: the portal's robots.txt has no group naming Claude's agents and doesn't disallow /resource/ or /api/views/metadata/; terms: Public Domain on the dataset; NYC Open Data's Terms of Use answer with an Akamai 403 (docs/data-terms.md, class C); format: Socrata qyyg-4tf5 (Recent Contract Awards, City Record notices), 54,222 award notices; fields: start_date, agency_name, vendor_name, contract_amount, selection_method_description, category_description, short_title (plus agency contact names and emails, not used); years: 2003 to date, updated daily; data last changed: 2026-12-16; verdict: not_usable. Amounts are typed into each notice and include impossible values ($96.1 trillion in one 2021 notice, $857 billion in 2024, $101 billion in 2012), so yearly totals can't be trusted; the contract register is Checkbook NYC, a search.",
-      "dataset_ids": ["qyyg-4tf5", "j7gw-gcxi"]
+      "dataset_ids": ["qyyg-4tf5", "j7gw-gcxi"],
+      "blocked": true,
+      "blockedReason": "Published, but too incomplete to add up (contracts, checked 2026-12-17)"
     },
     "property_tax": {
       "exists": "yes",

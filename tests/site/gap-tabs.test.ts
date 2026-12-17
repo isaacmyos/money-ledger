@@ -281,6 +281,11 @@ describe("data/gaps.json", () => {
         blocked.add(`${id} grants`);
         if (data.gaps?.get(`${id} grants`) === undefined) missing.push(`${id} grants`);
       }
+      // So does a place's own contract data that isn't built, on its Payees tab.
+      if (inv.items["contracts"]?.blocked === true) {
+        blocked.add(`${id} contracts`);
+        if (data.gaps?.get(`${id} contracts`) === undefined) missing.push(`${id} contracts`);
+      }
       // So does a state auditor's report list the site can't read, on the Audits page.
       if (inv.items["auditor_reports"]?.blocked === true) {
         blocked.add(`${id} auditor_reports`);

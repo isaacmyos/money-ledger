@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 1,
+  "placeId": "41",
+  "name": "Oregon",
+  "kind": "state",
+  "datasets": [
+    {
+      "id": "oregon-oregonbuys-purchases",
+      "name": "Purchases and Contracts Published in OregonBuys",
+      "publisher": "State of Oregon, Department of Administrative Services (OregonBuys)",
+      "url": "https://data.oregon.gov/d/qyug-f2km",
+      "record": "purchase_orders",
+      "basis": "committed",
+      "yearKind": "fiscal",
+      "yearDefinition": "Purchases counted in the State fiscal year (July to June) in which the purchase record was published in OregonBuys, by its published date.",
+      "value": "committed",
+      "valueDefinition": "The purchase document's total, the sum of its items (quantity times unit cost), as the publisher defines it for every record type but master blanket contracts. What was ordered, not money paid.",
+      "coverage": "Purchases by executive-branch agencies recorded in OregonBuys: purchases made under contracts (releases) and purchases with no contract (open market and others). Master blanket contracts, whose not-to-exceed limits would count the same spending again, are left out, and so are statewide price agreements, which the State reports separately.",
+      "agencyField": "Agency",
+      "methodField": "Purchase type",
+      "asOf": "2026-12-04",
+      "periods": [
+        {
+          "year": 2023,
+          "label": "Fiscal year 2023 (July 2022 to June 2023)",
+          "complete": true,
+          "count": 6968,
+          "total": 227722246,
+          "byAgency": [
+            { "name": "FORESTRY, OREGON DEPARTMENT OF", "amount": 118120620, "count": 5710 },
+            { "name": "ADMINISTRATIVE SERVICES, DEPARTMENT OF", "amount": 58904308, "count": 64 },
+            { "name": "TRANSPORTATION, DEPARTMENT OF", "amount": 18293186, "count": 60 },
+            { "name": "HEALTH AUTHORITY, OREGON", "amount": 11991020, "count": 272 },
+            { "name": "SECRETARY OF STATE, OFFICE OF THE", "amount": 5775395, "count": 350 },
+            { "name": "EMPLOYMENT DEPARTMENT", "amount": 3311871, "count": 1 },
+            { "name": "HUMAN SERVICES, OREGON DEPARTMENT OF", "amount": 3255955, "count": 56 },
+            { "name": "STATE POLICE, DEPARTMENT OF", "amount": 3201996, "count": 157 },
+            { "name": "ENVIRONMENTAL QUALITY, DEPARTMENT OF", "amount": 1806513, "count": 11 },
+            {
+              "name": "CONSUMER AND BUSINESS SERVICES, DEPARTMENT OF",
+              "amount": 1251317,
+              "count": 89
+            },
+            {
+              "name": "GEOLOGY AND MINERAL INDUSTRIES, DEPARTMENT OF",
+              "amount": 715641,
+              "count": 18
+            },
+            { "name": "WATER RESOURCES DEPARTMENT", "amount": 372664, "count": 30 },
+            { "name": "EDUCATION, DEPARTMENT OF", "amount": 171429, "count": 43 },
+            { "name": "PUBLIC UTILITY COMMISSION", "amount": 160910, "count": 9 },
+            { "name": "AGRICULTURE, DEPARTMENT OF", "amount": 91395, "count": 4 },
+            { "name": "WATERSHED ENHANCEMENT BOARD, OREGON", "amount": 63803, "count": 5 },
+            { "name": "STATE LIBRARY OF OREGON", "amount": 52563, "count": 6 },
+            { "name": "MARINE BOARD, OREGON STATE", "amount": 49160, "count": 2 },
+            { "name": "MEDICAL BOARD, OREGON", "amount": 47465, "count": 5 },
+            { "name": "LIQUOR AND CANNABIS COMMISSION, OREGON", "amount": 33999, "count": 16 },
+            { "name": "HOUSING AND COMMUNITY SERVICES DEPARTMENT", "amount": 25226, "count": 48 },
+            {
+              "name": "BUSINESS DEVELOPMENT DEPARTMENT, OREGON (DBA: BUSINESS OREGON)",
+              "amount": 14960,
+              "count": 4
+            },
+            { "name": "ENERGY, OREGON DEPARTMENT OF", "amount": 6446, "count": 7 },
+            { "name": "PUBLIC EMPLOYEES RETIREMENT SYSTEM", "amount": 4404, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "NORTH SANTIAM PAVING CO.", "amount": 12643354, "count": 3, "kind": "o" },
+              {
+                "name": "US DEPT OF AGRICULTURE FOREST SERVICE",
+                "amount": 11469078,
+                "count": 6,
+                "kind": "g"
+              },
+              { "name": "CA, INC.", "amount": 11313323, "count": 1, "kind": "o" },
+              { "name": "SHI INTERNATIONAL CORP.", "amount": 9775485, "count": 14, "kind": "o" },
+              { "name": "CONSOR NORTH AMERICA, INC.", "amount": 6465062, "count": 2, "kind": "o" },
+              { "name": "AERO AIR, LLC", "amount": 5350432, "count": 17, "kind": "o" },
+              {
+                "name": "COOS FOREST PROTECTIVE ASSOCIATION",
+                "amount": 4604160,
+                "count": 75,
+                "kind": "o"
+              },
+              {
+                "name": "DOUGLAS FOREST PROTECTIVE ASSOCIATION",
+                "amount": 4465303,
+                "count": 169,
+                "kind": "o"
+              },
+              { "name": "HITACHI VANTARA LLC", "amount": 3607231, "count": 3, "kind": "o" },
+              {
+                "name": "LOMAKATSI RESTORATION PROJECT",
+                "amount": 3346614,
+                "count": 10,
+                "kind": "o"
+              },
+              { "name": "PAR-TECH CONSTRUCTION, INC.", "amount": 3311871, "count": 1, "kind": "o" },
+              { "name": "MICROSOFT CORPORATION", "amount": 3072892, "count": 1, "kind": "o" },
+              { "name": "FRANCO REFORESTATION INC", "amount": 2442913, "count": 28, "kind": "o" },
+              {
+                "name": "GEOSTABILIZATION INTERNATIONAL, LLC",
+                "amount": 2313030,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "GRAYBACK FORESTRY, INC.", "amount": 2132753, "count": 37, "kind": "o" },
+              {
+                "name": "COLUMBIA BASIN HELICOPTERS, INC.",
+                "amount": 1972184,
+                "count": 50,
+                "kind": "o"
+              },
+              {
+                "name": "TURNSTONE ENVIRONMENTAL CONSULTANTS INC.",
+                "amount": 1755383,
+                "count": 6,
+                "kind": "o"
+              },
+              {
+                "name": "PRESIDIO NETWORKED SOLUTIONS GROUP, LLC",
+                "amount": 1658348,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "TORRES CONTRACTING INC", "amount": 1625645, "count": 7, "kind": "o" },
+              {
+                "name": "PACIFIC COAST CONTRACTING, INC.",
+                "amount": 1615048,
+                "count": 15,
+                "kind": "o"
+              },
+              { "name": "SASSY ONION, INC.", "amount": 1550510, "count": 2, "kind": "o" },
+              { "name": "HENDERSON LOGGING, INC", "amount": 1540241, "count": 4, "kind": "o" },
+              {
+                "name": "OREGON DEPARTMENT OF ADMINISTRATIVE SERVICES",
+                "amount": 1532911,
+                "count": 1,
+                "kind": "g"
+              },
+              { "name": "WASHINGTON COUNTY", "amount": 1406920, "count": 2, "kind": "g" },
+              { "name": "ICF INCORPORATED LLC", "amount": 1393174, "count": 15, "kind": "o" }
+            ],
+            "otherNamed": 93228964,
+            "notNamed": 32129417,
+            "notNamedCount": 1145
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "RPA", "amount": 116621605, "count": 5661 },
+              { "name": "OPEN MARKET", "amount": 88786764, "count": 922 },
+              { "name": "DIRECT RELEASE", "amount": 13152726, "count": 124 },
+              { "name": "STANDARD RELEASE", "amount": 8450435, "count": 213 },
+              { "name": "RELEASE", "amount": 435285, "count": 31 },
+              { "name": "DIRECT OPEN MARKET", "amount": 275431, "count": 17 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2024,
+          "label": "Fiscal year 2024 (July 2023 to June 2024)",
+          "complete": true,
+          "count": 16901,
+          "total": 984082004,
+          "byAgency": [
+            { "name": "TRANSPORTATION, DEPARTMENT OF", "amount": 348663993, "count": 7420 },
+            { "name": "YOUTH AUTHORITY, OREGON", "amount": 150540938, "count": 322 },
+            { "name": "FORESTRY, OREGON DEPARTMENT OF", "amount": 124607633, "count": 5470 },
+            { "name": "PUBLIC EMPLOYEES RETIREMENT SYSTEM", "amount": 49220301, "count": 36 },
+            { "name": "EARLY LEARNING AND CARE, DEPARTMENT OF", "amount": 45839941, "count": 39 },
+            { "name": "ADMINISTRATIVE SERVICES, DEPARTMENT OF", "amount": 44875627, "count": 51 },
+            {
+              "name": "HOUSING AND COMMUNITY SERVICES DEPARTMENT",
+              "amount": 43370035,
+              "count": 472
+            },
+            { "name": "VETERANS’ AFFAIRS, DEPARTMENT OF", "amount": 39137400, "count": 62 },
+            { "name": "DENTISTRY, OREGON BOARD OF", "amount": 39052850, "count": 1 },
+            { "name": "HEALTH AUTHORITY, OREGON", "amount": 28754083, "count": 481 },
+            { "name": "SECRETARY OF STATE, OFFICE OF THE", "amount": 12961046, "count": 275 },
+            { "name": "HIGHER EDUCATION COORDINATING COMMISSION", "amount": 12203575, "count": 17 },
+            { "name": "AVIATION, DEPARTMENT OF", "amount": 9800763, "count": 19 },
+            { "name": "ENVIRONMENTAL QUALITY, DEPARTMENT OF", "amount": 9023807, "count": 413 },
+            { "name": "STATE POLICE, DEPARTMENT OF", "amount": 4457166, "count": 263 },
+            {
+              "name": "BUSINESS DEVELOPMENT DEPARTMENT, OREGON (DBA: BUSINESS OREGON)",
+              "amount": 3305148,
+              "count": 165
+            },
+            { "name": "STATE LANDS, DEPARTMENT OF", "amount": 2549144, "count": 14 },
+            { "name": "JUSTICE, DEPARTMENT OF", "amount": 2245028, "count": 110 },
+            {
+              "name": "GEOLOGY AND MINERAL INDUSTRIES, DEPARTMENT OF",
+              "amount": 2235038,
+              "count": 8
+            },
+            { "name": "HUMAN SERVICES, OREGON DEPARTMENT OF", "amount": 1939572, "count": 129 },
+            {
+              "name": "PUBLIC SAFETY STANDARDS AND TRAINING, DEPARTMENT OF",
+              "amount": 1764432,
+              "count": 130
+            },
+            {
+              "name": "CONSUMER AND BUSINESS SERVICES, DEPARTMENT OF",
+              "amount": 1291236,
+              "count": 288
+            },
+            { "name": "LIQUOR AND CANNABIS COMMISSION, OREGON", "amount": 1012483, "count": 86 },
+            { "name": "FOREST RESOURCES INSTITUTE, OREGON", "amount": 942362, "count": 131 },
+            { "name": "MILITARY DEPARTMENT, OREGON", "amount": 815115, "count": 8 },
+            { "name": "EDUCATION, DEPARTMENT OF", "amount": 805051, "count": 248 },
+            { "name": "BLIND, COMMISSION FOR THE", "amount": 605580, "count": 25 },
+            { "name": "AGRICULTURE, DEPARTMENT OF", "amount": 590367, "count": 16 },
+            { "name": "FIRE MARSHAL, OREGON STATE", "amount": 412865, "count": 45 },
+            { "name": "MEDICAL BOARD, OREGON", "amount": 214995, "count": 17 },
+            { "name": "WATERSHED ENHANCEMENT BOARD, OREGON", "amount": 194701, "count": 9 },
+            { "name": "MARINE BOARD, OREGON STATE", "amount": 151002, "count": 29 },
+            { "name": "LABOR AND INDUSTRIES, BUREAU OF", "amount": 144756, "count": 3 },
+            { "name": "PUBLIC UTILITY COMMISSION", "amount": 99188, "count": 56 },
+            { "name": "REVENUE, DEPARTMENT OF", "amount": 90985, "count": 6 },
+            { "name": "WATER RESOURCES DEPARTMENT", "amount": 87624, "count": 25 },
+            {
+              "name": "LAND CONSERVATION AND DEVELOPMENT, DEPARTMENT OF",
+              "amount": 50640,
+              "count": 2
+            },
+            { "name": "PUBLIC DEFENSE SERVICES COMMISSION", "amount": 19811, "count": 3 },
+            { "name": "ENERGY, OREGON DEPARTMENT OF", "amount": 5723, "count": 7 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "DAVID EVANS AND ASSOCIATES, INC.",
+                "amount": 76835550,
+                "count": 22,
+                "kind": "o"
+              },
+              { "name": "LANCESOFT INC", "amount": 43191311, "count": 5, "kind": "o" },
+              {
+                "name": "DIGITAL MOBILE INNOVATIONS, LLC",
+                "amount": 42230173,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "CONSOR NORTH AMERICA, INC.",
+                "amount": 36497036,
+                "count": 11,
+                "kind": "o"
+              },
+              {
+                "name": "DOUGLAS FOREST PROTECTIVE ASSOCIATION",
+                "amount": 32886318,
+                "count": 133,
+                "kind": "o"
+              },
+              { "name": "SHI INTERNATIONAL CORP.", "amount": 28730326, "count": 15, "kind": "o" },
+              { "name": "ICF INCORPORATED LLC", "amount": 27876864, "count": 28, "kind": "o" },
+              { "name": "OREGON STATE UNIVERSITY", "amount": 25469136, "count": 4, "kind": "g" },
+              { "name": "AUSLAND GROUP", "amount": 16187824, "count": 2, "kind": "o" },
+              { "name": "HDR ENGINEERING", "amount": 16173738, "count": 4, "kind": "o" },
+              {
+                "name": "LTM, INCORPORATED DBA KNIFE RIVER MATERIALS",
+                "amount": 12737134,
+                "count": 104,
+                "kind": "o"
+              },
+              { "name": "TEC EQUIPMENT, INC.", "amount": 12452618, "count": 441, "kind": "o" },
+              {
+                "name": "COOS FOREST PROTECTIVE ASSOCIATION",
+                "amount": 11149751,
+                "count": 55,
+                "kind": "o"
+              },
+              { "name": "GERDING BUILDERS", "amount": 10735411, "count": 1, "kind": "o" },
+              { "name": "CORP INC", "amount": 10467170, "count": 1, "kind": "o" },
+              {
+                "name": "HARPER HOUF PETERSON RIGHELLIS INC.",
+                "amount": 9527575,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "LANE COUNCIL OF GOVERNMENTS", "amount": 8925263, "count": 8, "kind": "o" },
+              {
+                "name": "KNIFE RIVER CORPORATION - NORTHWEST",
+                "amount": 8895230,
+                "count": 19,
+                "kind": "o"
+              },
+              { "name": "QUINCY ENGINEERING", "amount": 7629450, "count": 2, "kind": "o" },
+              {
+                "name": "OH PLANNING+DESIGN, ARCHITECTURE",
+                "amount": 7280742,
+                "count": 7,
+                "kind": "o"
+              },
+              {
+                "name": "ALVAREZ & MARSAL HOLDINGS, LLC",
+                "amount": 7040000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "TREASURE VALLEY COMMUNITY COLLEGE FOUNDATION",
+                "amount": 6908848,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "HIGH DESERT AGGREGATE & PAVING, INC",
+                "amount": 6713156,
+                "count": 11,
+                "kind": "o"
+              },
+              { "name": "CH2M HILL, INC.", "amount": 6261819, "count": 8, "kind": "o" },
+              { "name": "2KG CONTRACTORS, INC.", "amount": 6161920, "count": 2, "kind": "o" }
+            ],
+            "otherNamed": 344828523,
+            "notNamed": 160289118,
+            "notNamedCount": 3086
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "STANDARD RELEASE", "amount": 392398836, "count": 1141 },
+              { "name": "OPEN MARKET", "amount": 254330494, "count": 1934 },
+              { "name": "DIRECT RELEASE", "amount": 161954814, "count": 1496 },
+              { "name": "RPA", "amount": 133126712, "count": 11880 },
+              { "name": "RELEASE", "amount": 35697127, "count": 68 },
+              { "name": "DIRECT OPEN MARKET", "amount": 6574021, "count": 382 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2025,
+          "label": "Fiscal year 2025 (July 2024 to June 2025)",
+          "complete": true,
+          "count": 26642,
+          "total": 1153774360,
+          "byAgency": [
+            { "name": "TRANSPORTATION, DEPARTMENT OF", "amount": 411747337, "count": 13087 },
+            { "name": "FORESTRY, OREGON DEPARTMENT OF", "amount": 341885346, "count": 8248 },
+            { "name": "YOUTH AUTHORITY, OREGON", "amount": 89468944, "count": 240 },
+            { "name": "HEALTH AUTHORITY, OREGON", "amount": 81159210, "count": 777 },
+            { "name": "VETERANS’ AFFAIRS, DEPARTMENT OF", "amount": 54227607, "count": 195 },
+            { "name": "HIGHER EDUCATION COORDINATING COMMISSION", "amount": 46171615, "count": 44 },
+            { "name": "EARLY LEARNING AND CARE, DEPARTMENT OF", "amount": 37964222, "count": 47 },
+            { "name": "JUSTICE, DEPARTMENT OF", "amount": 14387355, "count": 161 },
+            { "name": "HUMAN SERVICES, OREGON DEPARTMENT OF", "amount": 11054434, "count": 413 },
+            { "name": "ADMINISTRATIVE SERVICES, DEPARTMENT OF", "amount": 8150726, "count": 25 },
+            { "name": "ENVIRONMENTAL QUALITY, DEPARTMENT OF", "amount": 7940255, "count": 689 },
+            { "name": "LIQUOR AND CANNABIS COMMISSION, OREGON", "amount": 6993284, "count": 77 },
+            { "name": "STATE POLICE, DEPARTMENT OF", "amount": 6222296, "count": 491 },
+            {
+              "name": "HOUSING AND COMMUNITY SERVICES DEPARTMENT",
+              "amount": 5143207,
+              "count": 387
+            },
+            { "name": "LABOR AND INDUSTRIES, BUREAU OF", "amount": 4438497, "count": 7 },
+            {
+              "name": "BUSINESS DEVELOPMENT DEPARTMENT, OREGON (DBA: BUSINESS OREGON)",
+              "amount": 4288832,
+              "count": 271
+            },
+            { "name": "PUBLIC EMPLOYEES RETIREMENT SYSTEM", "amount": 4141275, "count": 22 },
+            { "name": "AVIATION, DEPARTMENT OF", "amount": 2288253, "count": 8 },
+            { "name": "EDUCATION, DEPARTMENT OF", "amount": 2095983, "count": 175 },
+            { "name": "MILITARY DEPARTMENT, OREGON", "amount": 2029609, "count": 12 },
+            {
+              "name": "PUBLIC SAFETY STANDARDS AND TRAINING, DEPARTMENT OF",
+              "amount": 1802699,
+              "count": 177
+            },
+            { "name": "FISH AND WILDLIFE, OREGON DEPARTMENT OF", "amount": 1587151, "count": 10 },
+            { "name": "FOREST RESOURCES INSTITUTE, OREGON", "amount": 1289734, "count": 318 },
+            {
+              "name": "CONSUMER AND BUSINESS SERVICES, DEPARTMENT OF",
+              "amount": 1257828,
+              "count": 374
+            },
+            { "name": "PUBLIC UTILITY COMMISSION", "amount": 1068489, "count": 38 },
+            { "name": "WATER RESOURCES DEPARTMENT", "amount": 847582, "count": 57 },
+            { "name": "REVENUE, DEPARTMENT OF", "amount": 756759, "count": 52 },
+            { "name": "AGRICULTURE, DEPARTMENT OF", "amount": 730624, "count": 26 },
+            { "name": "BLIND, COMMISSION FOR THE", "amount": 540111, "count": 18 },
+            { "name": "SECRETARY OF STATE, OFFICE OF THE", "amount": 498920, "count": 106 },
+            {
+              "name": "GEOLOGY AND MINERAL INDUSTRIES, DEPARTMENT OF",
+              "amount": 420080,
+              "count": 12
+            },
+            { "name": "WATERSHED ENHANCEMENT BOARD, OREGON", "amount": 386386, "count": 9 },
+            { "name": "PUBLIC DEFENSE SERVICES COMMISSION", "amount": 269704, "count": 3 },
+            { "name": "FIRE MARSHAL, OREGON STATE", "amount": 249802, "count": 14 },
+            { "name": "MARINE BOARD, OREGON STATE", "amount": 151977, "count": 40 },
+            {
+              "name": "LAND CONSERVATION AND DEVELOPMENT, DEPARTMENT OF",
+              "amount": 57294,
+              "count": 1
+            },
+            { "name": "MEDICAL BOARD, OREGON", "amount": 36080, "count": 8 },
+            { "name": "STATE LANDS, DEPARTMENT OF", "amount": 20203, "count": 1 },
+            { "name": "PSYCHIATRIC SECURITY REVIEW BOARD", "amount": 2950, "count": 1 },
+            { "name": "REAL ESTATE AGENCY", "amount": 1700, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "CITY OF PORTLAND", "amount": 61124161, "count": 12, "kind": "g" },
+              { "name": "CITY OF SALEM", "amount": 42252433, "count": 4, "kind": "g" },
+              {
+                "name": "OREGON DEPARTMENT OF EDUCATION",
+                "amount": 34933059,
+                "count": 13,
+                "kind": "g"
+              },
+              { "name": "WESTERN OREGON UNIVERSITY", "amount": 20573407, "count": 3, "kind": "o" },
+              {
+                "name": "LTM, INCORPORATED DBA KNIFE RIVER MATERIALS",
+                "amount": 17091133,
+                "count": 189,
+                "kind": "o"
+              },
+              {
+                "name": "DOUGLAS FOREST PROTECTIVE ASSOCIATION",
+                "amount": 16612840,
+                "count": 147,
+                "kind": "o"
+              },
+              { "name": "DIGITAL MANAGEMENT, LLC", "amount": 15544684, "count": 1, "kind": "o" },
+              { "name": "WASHINGTON COUNTY, OR", "amount": 15065738, "count": 4, "kind": "g" },
+              { "name": "CLACKAMAS COUNTY", "amount": 14490569, "count": 5, "kind": "g" },
+              { "name": "CONSOR NORTH AMERICA, INC.", "amount": 14247081, "count": 2, "kind": "o" },
+              {
+                "name": "DIGITAL MOBILE INNOVATIONS, LLC",
+                "amount": 14076724,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "AEON NEXUS CORPORATION", "amount": 11417100, "count": 1, "kind": "o" },
+              {
+                "name": "OREGON STATE SNOWMOBILE ASSOCIATION",
+                "amount": 10979000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "DUST BUSTERS PLUS, LLC", "amount": 10724805, "count": 46, "kind": "o" },
+              {
+                "name": "CREATIVE INFORMATION TECHNOLOGY, INC.",
+                "amount": 10592148,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "2KG CONTRACTORS, INC.", "amount": 10122310, "count": 3, "kind": "o" },
+              {
+                "name": "INTELLECTUAL TECHNOLOGY, INC.",
+                "amount": 8811466,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "POINT B, INC.", "amount": 8184550, "count": 2, "kind": "o" },
+              { "name": "GRAYBACK FORESTRY, INC.", "amount": 8125476, "count": 117, "kind": "o" },
+              { "name": "FRANCO REFORESTATION INC", "amount": 8098095, "count": 45, "kind": "o" },
+              { "name": "LOCUMTENENS.COM LLC", "amount": 8035560, "count": 12, "kind": "o" },
+              {
+                "name": "COOS FOREST PROTECTIVE ASSOCIATION",
+                "amount": 8006561,
+                "count": 54,
+                "kind": "o"
+              },
+              {
+                "name": "BLUE MOUNTAIN CONTRACTING INC.",
+                "amount": 7731835,
+                "count": 45,
+                "kind": "o"
+              },
+              { "name": "GOFLEET CORPORATION", "amount": 7716809, "count": 15, "kind": "o" },
+              {
+                "name": "PROVIDENCE HEALTH & SERVICES - OREGON",
+                "amount": 7533923,
+                "count": 5,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 579884533,
+            "notNamed": 181798360,
+            "notNamedCount": 4528
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "RPA", "amount": 359185274, "count": 19571 },
+              { "name": "STANDARD RELEASE", "amount": 341848520, "count": 1421 },
+              { "name": "OPEN MARKET", "amount": 273476789, "count": 2030 },
+              { "name": "DIRECT RELEASE", "amount": 113593037, "count": 2792 },
+              { "name": "RELEASE", "amount": 51093295, "count": 70 },
+              { "name": "DIRECT OPEN MARKET", "amount": 14577445, "count": 758 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2026,
+          "label": "Fiscal year 2026 (July 2025 to June 2026)",
+          "complete": true,
+          "count": 37452,
+          "total": 1248556701,
+          "byAgency": [
+            { "name": "TRANSPORTATION, DEPARTMENT OF", "amount": 547562792, "count": 24789 },
+            { "name": "FORESTRY, OREGON DEPARTMENT OF", "amount": 202991176, "count": 6425 },
+            { "name": "YOUTH AUTHORITY, OREGON", "amount": 135813498, "count": 331 },
+            { "name": "HEALTH AUTHORITY, OREGON", "amount": 75200231, "count": 804 },
+            {
+              "name": "HOUSING AND COMMUNITY SERVICES DEPARTMENT",
+              "amount": 60793253,
+              "count": 483
+            },
+            { "name": "VETERANS’ AFFAIRS, DEPARTMENT OF", "amount": 52502256, "count": 184 },
+            { "name": "EARLY LEARNING AND CARE, DEPARTMENT OF", "amount": 39603142, "count": 69 },
+            { "name": "ADMINISTRATIVE SERVICES, DEPARTMENT OF", "amount": 18334766, "count": 53 },
+            { "name": "PUBLIC EMPLOYEES RETIREMENT SYSTEM", "amount": 16469260, "count": 43 },
+            { "name": "HUMAN SERVICES, OREGON DEPARTMENT OF", "amount": 14082319, "count": 471 },
+            { "name": "ENVIRONMENTAL QUALITY, DEPARTMENT OF", "amount": 10864096, "count": 801 },
+            { "name": "LIQUOR AND CANNABIS COMMISSION, OREGON", "amount": 10478126, "count": 47 },
+            { "name": "JUSTICE, DEPARTMENT OF", "amount": 10381687, "count": 115 },
+            { "name": "AVIATION, DEPARTMENT OF", "amount": 9667830, "count": 178 },
+            { "name": "STATE POLICE, DEPARTMENT OF", "amount": 7704646, "count": 1003 },
+            { "name": "PUBLIC DEFENSE SERVICES COMMISSION", "amount": 7444125, "count": 1 },
+            {
+              "name": "CONSUMER AND BUSINESS SERVICES, DEPARTMENT OF",
+              "amount": 5035353,
+              "count": 388
+            },
+            {
+              "name": "BUSINESS DEVELOPMENT DEPARTMENT, OREGON (DBA: BUSINESS OREGON)",
+              "amount": 4827945,
+              "count": 184
+            },
+            { "name": "FISH AND WILDLIFE, OREGON DEPARTMENT OF", "amount": 4644284, "count": 17 },
+            {
+              "name": "PUBLIC SAFETY STANDARDS AND TRAINING, DEPARTMENT OF",
+              "amount": 2954404,
+              "count": 182
+            },
+            { "name": "MEDICAL BOARD, OREGON", "amount": 2188772, "count": 13 },
+            { "name": "REVENUE, DEPARTMENT OF", "amount": 1909343, "count": 247 },
+            { "name": "FOREST RESOURCES INSTITUTE, OREGON", "amount": 1575303, "count": 284 },
+            { "name": "PUBLIC UTILITY COMMISSION", "amount": 1155707, "count": 33 },
+            { "name": "HIGHER EDUCATION COORDINATING COMMISSION", "amount": 966887, "count": 26 },
+            { "name": "BLIND, COMMISSION FOR THE", "amount": 844517, "count": 52 },
+            { "name": "WATERSHED ENHANCEMENT BOARD, OREGON", "amount": 634976, "count": 12 },
+            { "name": "EDUCATION, DEPARTMENT OF", "amount": 527396, "count": 71 },
+            { "name": "TEACHER STANDARDS AND PRACTICES COMMISSION", "amount": 368175, "count": 1 },
+            { "name": "LABOR AND INDUSTRIES, BUREAU OF", "amount": 328748, "count": 14 },
+            { "name": "FIRE MARSHAL, OREGON STATE", "amount": 242128, "count": 57 },
+            { "name": "AGRICULTURE, DEPARTMENT OF", "amount": 157996, "count": 15 },
+            { "name": "WATER RESOURCES DEPARTMENT", "amount": 143035, "count": 36 },
+            {
+              "name": "GEOLOGY AND MINERAL INDUSTRIES, DEPARTMENT OF",
+              "amount": 136558,
+              "count": 4
+            },
+            { "name": "MARINE BOARD, OREGON STATE", "amount": 21971, "count": 19 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "CDR MAGUIRE, INC", "amount": 115554096, "count": 2, "kind": "o" },
+              { "name": "HDR ENGINEERING", "amount": 48769352, "count": 29, "kind": "o" },
+              { "name": "VERIDOS AMERICA, INC.", "amount": 39295435, "count": 1, "kind": "o" },
+              {
+                "name": "DAVID EVANS AND ASSOCIATES, INC.",
+                "amount": 22196390,
+                "count": 22,
+                "kind": "o"
+              },
+              { "name": "CONSOR NORTH AMERICA, INC.", "amount": 18026412, "count": 6, "kind": "o" },
+              { "name": "MARION COUNTY", "amount": 17444263, "count": 13, "kind": "g" },
+              { "name": "TALGO INC.", "amount": 15732138, "count": 1, "kind": "o" },
+              { "name": "DIGITAL MANAGEMENT, LLC", "amount": 15544684, "count": 1, "kind": "o" },
+              {
+                "name": "OREGON STATE SNOWMOBILE ASSOCIATION",
+                "amount": 15403300,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "OREGON STATE UNIVERSITY", "amount": 15179818, "count": 5, "kind": "g" },
+              { "name": "ICF INCORPORATED LLC", "amount": 15027133, "count": 29, "kind": "o" },
+              {
+                "name": "KNIFE RIVER CORPORATION - NORTHWEST",
+                "amount": 12780935,
+                "count": 106,
+                "kind": "o"
+              },
+              {
+                "name": "COOS FOREST PROTECTIVE ASSOCIATION",
+                "amount": 12591509,
+                "count": 50,
+                "kind": "o"
+              },
+              { "name": "COMAGINE HEALTH", "amount": 11928085, "count": 10, "kind": "o" },
+              { "name": "CROMAN CORP", "amount": 9768305, "count": 34, "kind": "o" },
+              { "name": "AEVEX AEROSPACE, LLC", "amount": 9600000, "count": 2, "kind": "o" },
+              { "name": "PROQUIRE LLC", "amount": 9354775, "count": 1, "kind": "o" },
+              { "name": "ATMOSERA, INC.", "amount": 9083085, "count": 2, "kind": "o" },
+              { "name": "TEC EQUIPMENT, INC.", "amount": 9063424, "count": 862, "kind": "o" },
+              {
+                "name": "GRANITE CONSTRUCTION COMPANY",
+                "amount": 9060192,
+                "count": 15,
+                "kind": "o"
+              },
+              { "name": "MULTNOMAH COUNTY", "amount": 8657655, "count": 8, "kind": "g" },
+              { "name": "LANCESOFT INC", "amount": 8343286, "count": 3, "kind": "o" },
+              {
+                "name": "LOOKING GLASS COMMUNITY SERVICES",
+                "amount": 8004200,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "GARTNER, INC", "amount": 7890620, "count": 5, "kind": "o" },
+              { "name": "WESTERN OREGON UNIVERSITY", "amount": 7485763, "count": 3, "kind": "o" }
+            ],
+            "otherNamed": 585307456,
+            "notNamed": 191464390,
+            "notNamedCount": 5981
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "STANDARD RELEASE", "amount": 512642543, "count": 1513 },
+              { "name": "OPEN MARKET", "amount": 262060887, "count": 1864 },
+              { "name": "RPA", "amount": 227474876, "count": 29290 },
+              { "name": "DIRECT RELEASE", "amount": 176502415, "count": 4012 },
+              { "name": "RELEASE", "amount": 50779542, "count": 73 },
+              { "name": "DIRECT OPEN MARKET", "amount": 19096438, "count": 700 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2027,
+          "label": "Fiscal year 2027 (July 2026 to June 2027)",
+          "complete": false,
+          "count": 19441,
+          "total": 473423052,
+          "byAgency": [
+            { "name": "FORESTRY, OREGON DEPARTMENT OF", "amount": 276303729, "count": 4501 },
+            { "name": "TRANSPORTATION, DEPARTMENT OF", "amount": 100998237, "count": 12737 },
+            { "name": "HEALTH AUTHORITY, OREGON", "amount": 31261783, "count": 303 },
+            { "name": "VETERANS’ AFFAIRS, DEPARTMENT OF", "amount": 24527348, "count": 67 },
+            { "name": "STATE POLICE, DEPARTMENT OF", "amount": 9519263, "count": 445 },
+            { "name": "HUMAN SERVICES, OREGON DEPARTMENT OF", "amount": 5606393, "count": 165 },
+            { "name": "REVENUE, DEPARTMENT OF", "amount": 4939520, "count": 88 },
+            { "name": "EARLY LEARNING AND CARE, DEPARTMENT OF", "amount": 4680170, "count": 19 },
+            { "name": "AVIATION, DEPARTMENT OF", "amount": 3517423, "count": 106 },
+            { "name": "ENVIRONMENTAL QUALITY, DEPARTMENT OF", "amount": 2391455, "count": 238 },
+            {
+              "name": "HOUSING AND COMMUNITY SERVICES DEPARTMENT",
+              "amount": 1640271,
+              "count": 107
+            },
+            { "name": "PUBLIC EMPLOYEES RETIREMENT SYSTEM", "amount": 1573567, "count": 13 },
+            {
+              "name": "PUBLIC SAFETY STANDARDS AND TRAINING, DEPARTMENT OF",
+              "amount": 1544781,
+              "count": 77
+            },
+            { "name": "JUSTICE, DEPARTMENT OF", "amount": 890614, "count": 62 },
+            {
+              "name": "CONSUMER AND BUSINESS SERVICES, DEPARTMENT OF",
+              "amount": 651133,
+              "count": 147
+            },
+            { "name": "EDUCATION, DEPARTMENT OF", "amount": 576838, "count": 42 },
+            {
+              "name": "BUSINESS DEVELOPMENT DEPARTMENT, OREGON (DBA: BUSINESS OREGON)",
+              "amount": 516474,
+              "count": 29
+            },
+            { "name": "ADMINISTRATIVE SERVICES, DEPARTMENT OF", "amount": 432920, "count": 14 },
+            { "name": "LIQUOR AND CANNABIS COMMISSION, OREGON", "amount": 384486, "count": 27 },
+            { "name": "FOREST RESOURCES INSTITUTE, OREGON", "amount": 307780, "count": 137 },
+            { "name": "AGRICULTURE, DEPARTMENT OF", "amount": 284532, "count": 7 },
+            { "name": "FIRE MARSHAL, OREGON STATE", "amount": 236737, "count": 67 },
+            { "name": "MILITARY DEPARTMENT, OREGON", "amount": 222071, "count": 4 },
+            { "name": "HIGHER EDUCATION COORDINATING COMMISSION", "amount": 214870, "count": 6 },
+            { "name": "WATER RESOURCES DEPARTMENT", "amount": 58349, "count": 14 },
+            { "name": "WATERSHED ENHANCEMENT BOARD, OREGON", "amount": 54978, "count": 1 },
+            {
+              "name": "GEOLOGY AND MINERAL INDUSTRIES, DEPARTMENT OF",
+              "amount": 47424,
+              "count": 3
+            },
+            { "name": "BLIND, COMMISSION FOR THE", "amount": 34669, "count": 9 },
+            { "name": "PUBLIC UTILITY COMMISSION", "amount": 5237, "count": 4 },
+            { "name": "FISH AND WILDLIFE, OREGON DEPARTMENT OF", "amount": 0, "count": 2 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "CROMAN CORP", "amount": 11056656, "count": 20, "kind": "o" },
+              { "name": "CITY OF PORTLAND", "amount": 9628699, "count": 2, "kind": "g" },
+              {
+                "name": "BLUE MOUNTAIN FIRE SUPPRESSION INCORPORATED",
+                "amount": 9314824,
+                "count": 72,
+                "kind": "o"
+              },
+              { "name": "LABVANTAGE SOLUTIONS INC.", "amount": 7533351, "count": 8, "kind": "o" },
+              { "name": "GRAYBACK FORESTRY, INC.", "amount": 7203967, "count": 66, "kind": "o" },
+              {
+                "name": "FLETCHER FLYING SERVICE, INC., DBA COASTAL AIR STRIKE",
+                "amount": 7147265,
+                "count": 85,
+                "kind": "o"
+              },
+              { "name": "FRANCO REFORESTATION INC", "amount": 6901837, "count": 46, "kind": "o" },
+              {
+                "name": "DAVID EVANS AND ASSOCIATES, INC.",
+                "amount": 6018144,
+                "count": 13,
+                "kind": "o"
+              },
+              {
+                "name": "DOUGLAS FOREST PROTECTIVE ASSOCIATION",
+                "amount": 5408055,
+                "count": 112,
+                "kind": "o"
+              },
+              { "name": "ALPINE SERVICES LLC", "amount": 5392975, "count": 44, "kind": "o" },
+              { "name": "R&R CONTRACTING", "amount": 5348227, "count": 29, "kind": "o" },
+              { "name": "COMAGINE HEALTH", "amount": 5207513, "count": 4, "kind": "o" },
+              {
+                "name": "COOS FOREST PROTECTIVE ASSOCIATION",
+                "amount": 5120440,
+                "count": 27,
+                "kind": "o"
+              },
+              { "name": "HDR ENGINEERING", "amount": 4961602, "count": 13, "kind": "o" },
+              {
+                "name": "PACIFIC RIDGELINE FORESTRY LLC",
+                "amount": 4330900,
+                "count": 76,
+                "kind": "o"
+              },
+              {
+                "name": "PARKER EXCAVATION & LANDSCAPE SUPPLY, LLC",
+                "amount": 4253891,
+                "count": 59,
+                "kind": "o"
+              },
+              { "name": "FAST ENTERPRISES LLC", "amount": 4100438, "count": 2, "kind": "o" },
+              { "name": "PERIMETER SOLUTIONS LP", "amount": 4018939, "count": 11, "kind": "o" },
+              { "name": "MARION COUNTY", "amount": 3838766, "count": 3, "kind": "g" },
+              { "name": "GFP ENTERPRISES LLC", "amount": 3792183, "count": 94, "kind": "o" },
+              { "name": "TORRES CONTRACTING INC", "amount": 3721450, "count": 37, "kind": "o" },
+              {
+                "name": "COLUMBIA BASIN HELICOPTERS, INC.",
+                "amount": 3436417,
+                "count": 26,
+                "kind": "o"
+              },
+              {
+                "name": "WYEAST FORESTRY LLC DBA WY'EAST WILDLANDS LLC",
+                "amount": 3181541,
+                "count": 17,
+                "kind": "o"
+              },
+              { "name": "HELI-1 CORPORATION", "amount": 3120966, "count": 13, "kind": "o" },
+              { "name": "J & SONS CONTRACTING, LLC", "amount": 2990239, "count": 25, "kind": "o" }
+            ],
+            "otherNamed": 246190649,
+            "notNamed": 90203118,
+            "notNamedCount": 3189
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "RPA", "amount": 290854725, "count": 15868 },
+              { "name": "DIRECT RELEASE", "amount": 76199966, "count": 2126 },
+              { "name": "OPEN MARKET", "amount": 42787767, "count": 677 },
+              { "name": "STANDARD RELEASE", "amount": 30935747, "count": 297 },
+              { "name": "RELEASE", "amount": 24331529, "count": 34 },
+              { "name": "DIRECT OPEN MARKET", "amount": 8313318, "count": 439 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        }
+      ],
+      "sourceIds": ["contracts-oregon-oregonbuys-purchases"],
+      "notes": [
+        "OregonBuys replaced the State's earlier system in July 2021 and began reporting in July 2022, so the data starts with fiscal year 2023; the earlier system's contracts are in separate historical datasets.",
+        "Fiscal year 2023, the first year OregonBuys reported, holds far fewer purchases than the years after it (6,968, against 16,901 in fiscal year 2024).",
+        "A vendor is the one named on the purchase document, which may be a distributor rather than the supplier of the goods, as the publisher notes."
+      ]
+    }
+  ],
+  "notes": [
+    "Contract values are what a contract allows or awards, not money paid: they are never added to the checkbook's payments, and the datasets here are never added to each other."
+  ]
+}

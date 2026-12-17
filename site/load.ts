@@ -36,6 +36,7 @@ import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.t
 import { validatePayrollFile, type PayrollFile } from "../schema/payroll.ts";
 import { validateLocalFile } from "../schema/local.ts";
 import { validateGrantsFile, type GrantsFile } from "../schema/grants.ts";
+import { validateContractsFile, type ContractsFile } from "../schema/contracts.ts";
 import { validateSubrecipientsFile, type SubrecipientsFile } from "../schema/subrecipients.ts";
 import { validateAuditorReportsFile, type AuditorReportsFile } from "../schema/auditor-reports.ts";
 import { validateAgencyCrosswalk, type AgencyCrosswalk } from "../schema/agencies.ts";
@@ -305,6 +306,8 @@ async function loadExtras(
   const ledgers = read<PayeeLedgerFile>(join("checkbooks", "payees"), validatePayeeLedger);
   // Grants to organizations (data/grants/), for the Grants page under the Payees tab.
   const grantFiles = read<GrantsFile>("grants", validateGrantsFile);
+  // Contracts and purchasing (data/contracts/), for the Contracts page under the Payees tab.
+  const contractFiles = read<ContractsFile>("contracts", validateContractsFile);
   // Subrecipients' single audits and state auditors' report indexes, for the Audits page.
   const subFiles = read<SubrecipientsFile>("subrecipients", validateSubrecipientsFile);
   const reportFiles = read<AuditorReportsFile>("auditor-reports", validateAuditorReportsFile);
@@ -365,6 +368,7 @@ async function loadExtras(
     checkbooks: new Map(checkbooks),
     payees: new Map(payees),
     grants: new Map(await grantFiles),
+    contracts: new Map(await contractFiles),
     subrecipients: new Map(await subFiles),
     auditorReports: new Map(await reportFiles),
     workforce: new Map(workforce),

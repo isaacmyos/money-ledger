@@ -18,6 +18,7 @@ import type {
 } from "./facts.ts";
 import { getLocal, LOCAL_TOOL } from "./local.ts";
 import { grantsResult } from "./grants-tool.ts";
+import { contractsResult } from "./contracts-tool.ts";
 import { auditsResult } from "./audits-tool.ts";
 import { AGENCY_TOOL, getAgency } from "./agency.ts";
 import type { AskAgencies } from "./agency-facts.ts";
@@ -580,6 +581,19 @@ export function getGrants(facts: Facts, input: Record<string, unknown>): ToolOut
     return { error: `The site has no grants file for ${place.name}.` };
   const fy = clampInt(input["fiscal_year"], 1900, 2100, 0);
   return grantsResult(place.name, place.grants, fy === 0 ? null : fy, dollars);
+}
+
+// ---------- contracts and purchasing ----------
+
+export function getContracts(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const place = load(facts, input["place"]);
+  if ("error" in place) return place;
+  if (place.kind === "federal" || place.contracts === undefined || place.contracts === null)
+    return {
+      error: `The site has no contract data for ${place.name}, and no recorded reason; it may not have been looked at yet.`,
+    };
+  const year = clampInt(input["year"], 1900, 2100, 0);
+  return contractsResult(place.name, place.contracts, year === 0 ? null : year, dollars);
 }
 
 // ---------- what auditors found ----------
@@ -1522,6 +1536,16 @@ export const TOOL_DEFS: readonly ToolDef[] = [
     },
   },
   {
+    name: "get_contracts",
+    description:
+      "A state's or city's contracts or purchasing, from its own published data where the site has it: by year (each dataset's own definition: the year awarded, the year the term starts, the year purchasing was committed, or one list of open contracts), with the count, the total value, the largest vendors, the agencies and the procurement method or type. Values are what contracts allow or award (often a ceiling over the whole term), not money paid: never add them to checkbook payments. Where the site has none, says why. People are never named.",
+    input_schema: {
+      type: "object",
+      properties: { place, year: { type: "integer" } },
+      required: ["place"],
+    },
+  },
+  {
     name: "get_audits",
     description:
       "What auditors found for a state or city, from three records kept apart: its own federal single audits (findings, material weaknesses, repeat findings, questioned costs), the single audits of the nonprofits, local governments and other organizations it passed federal money to (by audit year, with the largest that reported findings; only those big enough to need a single audit, and federal money only), and, for a state, its own auditor's latest reports where the site lists them. Records, not scores; never add the three together.",
@@ -1613,6 +1637,7 @@ const RUN: Record<string, (facts: Facts, input: Record<string, unknown>) => Tool
   get_federal_money: getFederalMoney,
   get_grants: getGrants,
   get_audits: getAudits,
+  get_contracts: getContracts,
   compare_places: comparePlaces,
   rank_places: rankPlaces,
   why_missing: whyMissing,
@@ -1641,6 +1666,8 @@ export function stepLabel(name: string, input: Record<string, unknown>): string 
       return `Looked up ${p}'s workforce`;
     case "get_grants":
       return `Looked up grants ${p} made to organizations`;
+    case "get_contracts":
+      return `Looked up ${p}'s contracts`;
     case "get_audits":
       return `Looked up what auditors found for ${p}`;
     case "get_federal_money":

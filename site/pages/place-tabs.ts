@@ -106,6 +106,7 @@ import {
 import { payrollPages } from "./payroll.ts";
 import { payeePages } from "./payees.ts";
 import { grantsPage } from "./grants.ts";
+import { contractsPage } from "./contracts.ts";
 import { agencyPages } from "./agencies.ts";
 import { localGapTab, localPages, localTab } from "./local.ts";
 import { agenciesGapTab, budgetGapTab, gapFor, gapSentence, seeIt } from "./gap-tabs.ts";
@@ -1338,6 +1339,13 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
         pages.push({
           path: grants.path,
           html: frame(c, "agencies", grants.title, grants.description, grants.body),
+        });
+      // Contracts and purchasing, under the Payees tab: places with their own data (pages/contracts.ts).
+      const contracts = tab.key === "agencies" && html !== "" ? contractsPage(c) : null;
+      if (contracts !== null)
+        pages.push({
+          path: contracts.path,
+          html: frame(c, "agencies", contracts.title, contracts.description, contracts.body),
         });
       // The payee ledger's pages under the Payees tab: every payee, and the largest payees.
       const checkbook = tab.key === "agencies" ? extras(data, file).checkbook : null;

@@ -6,6 +6,7 @@ import type { AgencyCrosswalk } from "../../schema/agencies.ts";
 import type { BudgetCensusCrosscheck, BudgetCycleFile } from "../../schema/budgets.ts";
 import type { PayeeLedgerFile } from "../../schema/checkbook-payees.ts";
 import type { GrantsFile } from "../../schema/grants.ts";
+import type { ContractsFile } from "../../schema/contracts.ts";
 import type { SubrecipientsFile } from "../../schema/subrecipients.ts";
 import type { AuditorReportsFile } from "../../schema/auditor-reports.ts";
 import type { CheckbookFile } from "../../schema/checkbook.ts";
@@ -36,6 +37,8 @@ export interface ExtraData {
   payees?: ReadonlyMap<string, PayeeLedgerFile>;
   /** Grants to organizations from up to three records (data/grants/), every state and city. */
   grants?: ReadonlyMap<string, GrantsFile>;
+  /** A place's own contract or purchasing data (data/contracts/), where it is built. */
+  contracts?: ReadonlyMap<string, ContractsFile>;
   /** Single audits of the organizations a place passed federal money to (data/subrecipients/). */
   subrecipients?: ReadonlyMap<string, SubrecipientsFile>;
   /** A state's own auditor's recent reports (data/auditor-reports/), where the list is readable. */
