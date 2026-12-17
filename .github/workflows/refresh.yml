@@ -147,7 +147,7 @@ jobs:
           set -uo pipefail
           status=0
           mkdir -p "$RUNNER_TEMP/logs"
-          for script in check test build; do
+          for script in check test:all build; do
             echo "::group::npm run $script"
             npm run "$script" 2>&1 | tee "$RUNNER_TEMP/logs/$script.log"
             code=${PIPESTATUS[0]}

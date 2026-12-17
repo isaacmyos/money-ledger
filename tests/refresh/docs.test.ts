@@ -31,7 +31,7 @@ describe("generated docs and workflow", () => {
     expect(yml).toMatch(/branch=data-refresh\n/);
     expect(yml).toMatch(/branch=data-refresh-failed\n/);
     // Every check runs before anything is pushed.
-    expect(yml).toContain("for script in check test build; do");
+    expect(yml).toContain("for script in check test:all build; do");
     expect(yml).toContain('npx tsx pipeline/refresh/cli.ts "$TARGET" --summary');
     expect(yml).toMatch(/^permissions:\n {2}contents: read$/m);
   });

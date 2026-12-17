@@ -16,7 +16,7 @@ One refresh runs at a time (`concurrency: data-refresh`). Each job has a two-hou
 2. For each target, one after another: checks out `main`, installs Node 22, poppler-utils and unzip, and `npm ci`.
 3. Starts from `data-refresh` if it exists, rebased on `main` (if the rebase conflicts, it starts again from `main`).
 4. Runs `npx tsx pipeline/refresh/cli.ts <target> --summary summary.md`: each dataset's pipeline, then its schemas, receipts and manifests, its gaps checks and its tests, and the change summary.
-5. Runs `npm run check`, `npm test` and `npm run build`. The new data isn't committed yet at this point, and CI builds refuse uncommitted inputs, so this step sets `ML_ALLOW_UNCOMMITTED=1`: the build then goes ahead, prints the uncommitted files, and records them in `dist/build-info.json` (`"clean": false`, `"allowedUncommitted": true`). No other job sets it.
+5. Runs `npm run check`, `npm run test:all` (the unit and site tests) and `npm run build`. The new data isn't committed yet at this point, and CI builds refuse uncommitted inputs, so this step sets `ML_ALLOW_UNCOMMITTED=1`: the build then goes ahead, prints the uncommitted files, and records them in `dist/build-info.json` (`"clean": false`, `"allowedUncommitted": true`). No other job sets it.
 6. If `data/`, `docs/` or `tests/anomalies/` changed, commits as `github-actions[bot]` with the change summary as the message.
 7. Pushes to `data-refresh` when everything passed, or to `data-refresh-failed` when a pipeline or check failed. Nothing changed means nothing is pushed.
 8. Writes the change summary ("Needs a look" first) as the job summary, with log tails on failure.
@@ -96,7 +96,7 @@ To publish scores, once the criteria are approved:
 1. Record the approval, with its date, in the decisions log of `docs/PROJECT.md`, and mark `docs/transparency-criteria.md` as approved.
 2. Set `PUBLISH_TRANSPARENCY_SCORES = true` in `site/pages/transparency-publish.ts`.
 3. Change the first test in `tests/transparency/pages.test.ts` ("ships with scores unpublished") to expect `true`. It pins the setting so the switch is never flipped by accident; both settings are rendered and tested either way.
-4. Run `npm test`, `npm run build` and `npm run e2e`, then read `/transparency/`, one state's evidence page and that state's main page: the score, rank, band and ranked table appear, and the draft notice is gone.
+4. Run `npm run test:all`, `npm run build` and `npm run e2e`, then read `/transparency/`, one state's evidence page and that state's main page: the score, rank, band and ranked table appear, and the draft notice is gone.
 
 ## Ask AI
 

@@ -1,10 +1,9 @@
 import { defineConfig } from "vitest/config";
+import { rawTestsAsked } from "./tests/support/raw.ts";
 
 /**
- * The tests that load all of data/ and read the whole rendered site. Each holds the site's data
- * (about 650 MB once loaded) and reads its pages from disk one at a time (tests/site/site-pages.ts);
- * the heap limit makes the worker collect as it goes, so one of these files peaks between 1.3 and 1.8 GB
- * instead of growing to whatever the machine has free.
+ * The tests that load all of data/ (about 650 MB once loaded), and those that also read the whole
+ * rendered site, one page at a time from disk (tests/site/site-pages.ts).
  */
 const SITE = [
   "tests/site/**/*.test.ts",
@@ -12,29 +11,29 @@ const SITE = [
   "tests/ask/accuracy.test.ts",
   "tests/ask/methods.test.ts",
   "tests/ask/mount.test.ts",
+  "tests/fiscal/gap.test.ts",
+  "tests/flows/trend.test.ts",
 ];
 
 export default defineConfig({
   test: {
+    // A default run doesn't read data/raw/ (tests/setup/hide-raw.ts); ML_RAW_TESTS=1 lets the
+    // raw-file reconciliation tests read it (npm run test:raw).
+    setupFiles: rawTestsAsked() ? [] : ["tests/setup/hide-raw.ts"],
     projects: [
       {
         extends: true,
-        test: {
-          name: "unit",
-          include: ["tests/**/*.test.ts", "pipeline/**/*.test.ts", "site/**/*.test.ts"],
-          exclude: SITE,
-        },
+        test: { name: "unit", include: ["tests/**/*.test.ts"], exclude: SITE },
       },
       {
         extends: true,
         test: {
           name: "site",
           include: SITE,
-          // 1152 MB was too tight: payroll.test.ts ran out of heap on GitHub's runner once the
-          // local layer grew. The data keeps growing with each state's local files.
+          // A heap limit makes each worker collect as it goes: one of these files peaks between
+          // 1.3 and 1.8 GB instead of growing to whatever the machine has free.
           execArgv: ["--max-old-space-size=1792"],
-          // These tests walk every rendered page (14,000 and growing), so 5 s per test was too
-          // tight on GitHub's runner; single tests had been raised one at a time.
+          // A test may walk every rendered page (over 14,000).
           testTimeout: 60_000,
           // A folder per run for the rendered pages, shared by the site tests (site-pages.ts).
           globalSetup: ["tests/setup/site-pages-dir.ts"],
