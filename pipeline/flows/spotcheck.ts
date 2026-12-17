@@ -1,18 +1,19 @@
 // Independent re-queries for three states, written to docs/flows-spotchecks.md.
-// Usage: npx tsx pipeline/flows/spotcheck.ts [--offline]
+// Usage: npx tsx pipeline/flows/spotcheck.ts [--offline] [--check]   (--check: fail if the doc is out of step)
 // The pipeline's numbers come from spending_by_geography (state layer) and awarding-agency rows.
 // These checks use different endpoints: spending_by_category/state_territory (all states in one
 // response), and the sum of every recipient row and every Assistance Listing row for the state.
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { FLOW_TYPES, validateFlowsPlaceFile } from "../../schema/flows.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { AWARD_TYPE_CODES } from "./awardTypes.ts";
 import { category, filtersFor } from "./api.ts";
-import { FISCAL_YEAR, FLOWS_DIR, MANIFEST_FILE, ROOT } from "./config.ts";
-import type { FlowsContext } from "./fetcher.ts";
+import { FISCAL_YEAR, FLOWS_DIR, MANIFEST_FILE, RAW_REL_DIR, ROOT } from "./config.ts";
+import type { RecordedContext } from "../lib/fetch/index.ts";
 import { centsToDollars, sumOf } from "./rounding.ts";
+import { checkOnly, writeGenerated } from "../lib/generated.ts";
 
 const CHECKED = [
   { id: "27", code: "MN" },
@@ -24,8 +25,9 @@ const diff = (n: number): string =>
   n === 0 ? "0" : `${n > 0 ? "+" : "-"}$${Math.abs(n).toLocaleString("en-US")}`;
 
 async function main(): Promise<void> {
-  const ctx: FlowsContext = {
-    root: ROOT,
+  const ctx: RecordedContext = {
+    repoRoot: ROOT,
+    rawDir: RAW_REL_DIR,
     manifest: readManifest(MANIFEST_FILE, "flows"),
     today: new Date().toISOString().slice(0, 10),
     offline: process.argv.includes("--offline"),
@@ -112,8 +114,9 @@ ${detailLines.join("\n")}
 
 A difference of one dollar is rounding: each state's amounts are apportioned so the 51 states and the other rows add up exactly to the national total, which can move one row by a dollar.\n\nRecipient rows are organizations (state departments, universities, counties). Awards to individuals are redacted by USAspending and appear as aggregate recipients.
 `;
-  writeFileSync(join(ROOT, "docs", "flows-spotchecks.md"), text);
-  await writeJsonIfChanged(MANIFEST_FILE, sortedManifest(ctx.manifest));
+  const check = checkOnly();
+  writeGenerated(join(ROOT, "docs", "flows-spotchecks.md"), text, check);
+  if (!check) await writeJsonIfChanged(MANIFEST_FILE, sortedManifest(ctx.manifest));
 }
 
 await main();

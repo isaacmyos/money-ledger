@@ -1,7 +1,8 @@
 // Typed wrappers over the three USAspending endpoints the pipeline uses.
 import { z } from "zod";
 import { CATEGORY_URL, GEOGRAPHY_URL, OVER_TIME_URL, PERIOD, RECIPIENT_URL } from "./config.ts";
-import { type FlowsContext, recordedRequest } from "./fetcher.ts";
+import { type RecordedContext, recordedRequest } from "../lib/fetch/index.ts";
+import { dollarsToCents } from "../lib/money.ts";
 
 export interface Filters {
   time_period: { start_date: string; end_date: string }[];
@@ -28,8 +29,7 @@ export const filtersFor = (
   ...extra,
 });
 
-/** USAspending reports dollars with cents as floats; all arithmetic here is in integer cents. */
-export const toCents = (amount: number): number => Math.round(amount * 100);
+// USAspending reports dollars with cents as floats; all arithmetic here is in integer cents.
 
 const geographyResponse = z.object({
   spending_level: z.literal("transactions"),
@@ -50,7 +50,7 @@ const categoryResponse = z.object({
 
 /** Obligations by place, in cents, keyed by the endpoint's shape code (state postal code or country). */
 export async function geography(
-  ctx: FlowsContext,
+  ctx: RecordedContext,
   filters: Filters,
   layer: "state" | "country",
   label: string,
@@ -63,7 +63,7 @@ export async function geography(
     if (result.aggregated_amount === null) continue;
     out.set(
       result.shape_code,
-      (out.get(result.shape_code) ?? 0) + toCents(result.aggregated_amount),
+      (out.get(result.shape_code) ?? 0) + dollarsToCents(result.aggregated_amount),
     );
   }
   return out;
@@ -81,7 +81,7 @@ const overTimeResponse = z.object({
 
 /** Obligations by federal fiscal year, in cents, for the filters (spending_over_time). */
 export async function overTime(
-  ctx: FlowsContext,
+  ctx: RecordedContext,
   filters: Filters,
   label: string,
 ): Promise<Map<number, number>> {
@@ -89,7 +89,10 @@ export async function overTime(
   const text = await recordedRequest(ctx, OVER_TIME_URL, body, label);
   const parsed = overTimeResponse.parse(JSON.parse(text));
   return new Map(
-    parsed.results.map((r) => [Number(r.time_period.fiscal_year), toCents(r.aggregated_amount)]),
+    parsed.results.map((r) => [
+      Number(r.time_period.fiscal_year),
+      dollarsToCents(r.aggregated_amount),
+    ]),
   );
 }
 
@@ -101,7 +104,7 @@ export interface CategoryRow {
 
 /** Rows of a spending_by_category endpoint. `limit` rows of page 1 only, or every page when `all`. */
 export async function category(
-  ctx: FlowsContext,
+  ctx: RecordedContext,
   name: "awarding_agency" | "cfda" | "state_territory" | "recipient",
   filters: Filters,
   options: { limit: number; all: boolean },
@@ -116,7 +119,7 @@ export async function category(
       rows.push({
         code: result.code ?? "unknown",
         name: result.name ?? "(unnamed)",
-        cents: toCents(result.amount),
+        cents: dollarsToCents(result.amount),
       });
     }
     if (!options.all || !parsed.page_metadata.hasNext) return rows;
@@ -144,7 +147,7 @@ export interface RecipientRow {
 
 /** Every recipient row (all pages) of spending_by_category/recipient for the filters. */
 export async function recipients(
-  ctx: FlowsContext,
+  ctx: RecordedContext,
   filters: Filters,
   label: string,
 ): Promise<RecipientRow[]> {
@@ -158,7 +161,7 @@ export async function recipients(
         recipientId: r.recipient_id,
         uei: r.uei,
         name: r.name ?? "(unnamed)",
-        cents: toCents(r.amount),
+        cents: dollarsToCents(r.amount),
       });
     }
     if (!parsed.page_metadata.hasNext) return rows;
@@ -173,7 +176,7 @@ const profileResponse = z.object({
 
 /** A recipient's own UEI and its parent's UEI and name in SAM's hierarchy, from its USAspending profile. */
 export async function recipientParent(
-  ctx: FlowsContext,
+  ctx: RecordedContext,
   recipientId: string,
   label: string,
 ): Promise<{ uei: string | null; parentUei: string | null; parentName: string | null }> {
@@ -194,7 +197,7 @@ const recipientSearchResponse = z.object({
 
 /** USAspending's recipient IDs for a UEI, by level (P parent, C child, R recipient). */
 export async function recipientIds(
-  ctx: FlowsContext,
+  ctx: RecordedContext,
   uei: string,
   label: string,
 ): Promise<{ id: string; level: string }[]> {
@@ -209,7 +212,7 @@ export async function recipientIds(
 const childrenResponse = z.array(z.object({ uei: z.string().nullable() }));
 
 /** UEIs registered under a parent UEI in SAM's hierarchy (every year USAspending knows). */
-export async function childUeis(ctx: FlowsContext, parentUei: string, label: string) {
+export async function childUeis(ctx: RecordedContext, parentUei: string, label: string) {
   const text = await recordedRequest(
     ctx,
     `${RECIPIENT_URL}children/${parentUei}/?year=all`,

@@ -17,12 +17,14 @@ import {
   CATEGORY_RECIPIENT_URL,
   GRANT_TYPES,
   OVER_TIME_URL,
+  RAW_REL_DIR,
   ROOT,
   STATE_GOVERNMENT_TAG,
   periodOf,
 } from "./config.ts";
-import { cachedPost, type GrantsContext } from "./fetcher.ts";
+import { type RecordedContext, recordedRequest } from "../lib/fetch/index.ts";
 import { join } from "node:path";
+import { dollarsToCents } from "../lib/money.ts";
 
 const MANIFEST = join(ROOT, "data", "raw-manifests", "grants-spotcheck.json");
 const CHECKS = [
@@ -37,11 +39,10 @@ const filters = (postal: string, fy: number) => ({
   recipient_locations: [{ country: "USA", state: postal }],
 });
 
-const cents = (n: number) => Math.round(n * 100);
 const fmt = (c: number) => `$${Math.round(c / 100).toLocaleString("en-US")}`;
 
 async function pages<T>(
-  ctx: GrantsContext,
+  ctx: RecordedContext,
   url: string,
   body: (page: number) => object,
   label: string,
@@ -50,7 +51,7 @@ async function pages<T>(
   const out: T[] = [];
   for (let page = 1; ; page++) {
     const parsed = schema.parse(
-      parseJsonText(await cachedPost(ctx, url, body(page), `${label}, page ${page}`), label),
+      parseJsonText(await recordedRequest(ctx, url, body(page), `${label}, page ${page}`), label),
     );
     out.push(...parsed.results);
     if (!parsed.page_metadata.hasNext) return out;
@@ -58,7 +59,9 @@ async function pages<T>(
 }
 
 async function main(): Promise<void> {
-  const ctx: GrantsContext = {
+  const ctx: RecordedContext = {
+    repoRoot: ROOT,
+    rawDir: RAW_REL_DIR,
     manifest: readManifest(MANIFEST, "grants-spotcheck"),
     today: new Date().toISOString().slice(0, 10),
     offline: process.argv.includes("--offline"),
@@ -74,7 +77,7 @@ async function main(): Promise<void> {
       .object({ results: z.array(z.object({ aggregated_amount: z.number() })) })
       .parse(
         parseJsonText(
-          await cachedPost(
+          await recordedRequest(
             ctx,
             OVER_TIME_URL,
             { group: "fiscal_year", spending_level: "subawards", filters: f },
@@ -83,7 +86,7 @@ async function main(): Promise<void> {
           "over time",
         ),
       );
-    const apiSum = overTime.results.reduce((s, r) => s + cents(r.aggregated_amount), 0);
+    const apiSum = overTime.results.reduce((s, r) => s + dollarsToCents(r.aggregated_amount), 0);
     const listed = await pages(
       ctx,
       AWARD_URL,
@@ -112,7 +115,7 @@ async function main(): Promise<void> {
         page_metadata: z.object({ hasNext: z.boolean() }),
       }),
     );
-    const listedSum = listed.reduce((s, r) => s + cents(r["Sub-Award Amount"] ?? 0), 0);
+    const listedSum = listed.reduce((s, r) => s + dollarsToCents(r["Sub-Award Amount"] ?? 0), 0);
     const category = await pages(
       ctx,
       CATEGORY_RECIPIENT_URL,
@@ -123,7 +126,7 @@ async function main(): Promise<void> {
         page_metadata: z.object({ hasNext: z.boolean() }),
       }),
     );
-    const categorySum = category.reduce((s, r) => s + cents(r.amount), 0);
+    const categorySum = category.reduce((s, r) => s + dollarsToCents(r.amount), 0);
     // The state's own agencies: prime grant recipients with the state-government tag located in
     // the state, over the years their grants could pass money on in.
     const primes = await pages(
@@ -148,7 +151,7 @@ async function main(): Promise<void> {
     const own = new Set(primes.flatMap((p) => (p.uei ? [p.uei] : [])));
     const ownSum = listed
       .filter((r) => own.has(r["Prime Award Recipient UEI"] ?? ""))
-      .reduce((s, r) => s + cents(r["Sub-Award Amount"] ?? 0), 0);
+      .reduce((s, r) => s + dollarsToCents(r["Sub-Award Amount"] ?? 0), 0);
     lines.push(
       `| ${postal}, federal ${fy} | ${fmt(apiSum)} | ${fmt(listedSum)} (${listed.length.toLocaleString("en-US")} subawards) | ${fmt(categorySum)} (${category.length.toLocaleString("en-US")} rows) | ${fmt(ownSum)} (${((ownSum / listedSum) * 100).toFixed(1)}%) |`,
     );

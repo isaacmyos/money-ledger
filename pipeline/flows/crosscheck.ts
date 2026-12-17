@@ -10,8 +10,8 @@ import { MONTHS } from "../lib/months.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { AWARD_TYPE_CODES, GOVERNMENT_TAGS } from "./awardTypes.ts";
 import { filtersFor, geography } from "./api.ts";
-import { FISCAL_YEAR, FLOWS_DIR, MANIFEST_FILE, PLACES_DIR, ROOT } from "./config.ts";
-import type { FlowsContext } from "./fetcher.ts";
+import { FISCAL_YEAR, FLOWS_DIR, MANIFEST_FILE, PLACES_DIR, RAW_REL_DIR, ROOT } from "./config.ts";
+import type { RecordedContext } from "../lib/fetch/index.ts";
 import { readPlaces } from "./places.ts";
 import { centsToDollars } from "./rounding.ts";
 import { validatePlaceFile } from "../../schema/validate.ts";
@@ -22,8 +22,9 @@ const PRIOR = { start: "2023-10-01", end: "2024-09-30" };
 const usd = (n: number): string => `$${n.toLocaleString("en-US")}`;
 
 async function main(): Promise<void> {
-  const ctx: FlowsContext = {
-    root: ROOT,
+  const ctx: RecordedContext = {
+    repoRoot: ROOT,
+    rawDir: RAW_REL_DIR,
     manifest: readManifest(MANIFEST_FILE, "flows"),
     today: new Date().toISOString().slice(0, 10),
     offline: process.argv.includes("--offline"),

@@ -34,6 +34,7 @@ import {
   MANIFEST_FILE,
   FAC_SEARCH_PAGE,
   PERIOD,
+  RAW_REL_DIR,
   RECIPIENT_PAGE,
   RECIPIENT_URL,
   SEARCH_PAGE,
@@ -43,7 +44,7 @@ import {
   TOP_PROGRAMS,
   TREND_FILE,
 } from "./config.ts";
-import { type FlowsContext, recordedRequest } from "./fetcher.ts";
+import { type RecordedContext, recordedRequest } from "../lib/fetch/index.ts";
 import { DC_FIPS, STATES } from "../census/states.ts";
 import { type PlaceRef, readPlaces } from "./places.ts";
 import {
@@ -178,7 +179,7 @@ interface GrantsDetail {
 }
 
 async function grantsDetail(
-  ctx: FlowsContext,
+  ctx: RecordedContext,
   place: PlaceRef,
   grantsCents: number,
 ): Promise<GrantsDetail> {
@@ -208,8 +209,9 @@ async function grantsDetail(
 }
 
 async function main(): Promise<void> {
-  const ctx: FlowsContext = {
-    root: ROOT,
+  const ctx: RecordedContext = {
+    repoRoot: ROOT,
+    rawDir: RAW_REL_DIR,
     manifest: readManifest(MANIFEST_FILE, "flows"),
     today: today(),
     offline: process.argv.includes("--offline"),
@@ -341,7 +343,7 @@ async function main(): Promise<void> {
   await writeOutputs(ctx.manifest, cities.length > 0 ? fac : null, trend.sources);
 }
 
-async function buildCities(ctx: FlowsContext, cities: PlaceRef[], fac: FacUeis): Promise<void> {
+async function buildCities(ctx: RecordedContext, cities: PlaceRef[], fac: FacUeis): Promise<void> {
   await pool(cities, 2, async (city) => {
     const typeCents = {} as Record<FlowType, number>;
     for (const type of FLOW_TYPES) {

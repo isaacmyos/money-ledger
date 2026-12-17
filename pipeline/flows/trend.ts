@@ -28,7 +28,7 @@ import {
   TREND_FIRST_YEAR,
   periodOf,
 } from "./config.ts";
-import type { FlowsContext } from "./fetcher.ts";
+import type { RecordedContext } from "../lib/fetch/index.ts";
 import type { PlaceRef } from "./places.ts";
 import { centsToDollars, sumOf } from "./rounding.ts";
 
@@ -66,7 +66,11 @@ interface YearInputs {
   byState: Map<string, Record<FlowType, number>>;
 }
 
-async function stateYear(ctx: FlowsContext, states: StateRef[], year: number): Promise<YearInputs> {
+async function stateYear(
+  ctx: RecordedContext,
+  states: StateRef[],
+  year: number,
+): Promise<YearInputs> {
   const period = periodOf(year);
   const nationalCents = {} as Record<AwardType, number>;
   const geographyCents = {} as Record<FlowType, Map<string, number>>;
@@ -122,7 +126,7 @@ export interface TrendInputs {
   cityLocation: (city: PlaceRef) => NonNullable<Filters["place_of_performance_locations"]>;
 }
 
-const familySha = (manifestUrls: Iterable<string>, ctx: FlowsContext): string => {
+const familySha = (manifestUrls: Iterable<string>, ctx: RecordedContext): string => {
   const wanted = new Set(manifestUrls);
   const lines = ctx.manifest.entries
     .filter((e) => wanted.has(e.url))
@@ -131,7 +135,7 @@ const familySha = (manifestUrls: Iterable<string>, ctx: FlowsContext): string =>
   return sha256Hex(lines.join("\n"));
 };
 
-const newest = (manifestUrls: Iterable<string>, ctx: FlowsContext): string => {
+const newest = (manifestUrls: Iterable<string>, ctx: RecordedContext): string => {
   const wanted = new Set(manifestUrls);
   return (
     ctx.manifest.entries
@@ -144,12 +148,12 @@ const newest = (manifestUrls: Iterable<string>, ctx: FlowsContext): string => {
 
 /** The trend file and its two sources. Throws if a year's figures disagree with its files. */
 export async function buildTrend(
-  parent: FlowsContext,
+  parent: RecordedContext,
   input: TrendInputs,
 ): Promise<{ file: FlowsTrendFile; sources: Source[] }> {
   const years = trendYears();
-  const stateCtx: FlowsContext = { ...parent, used: new Set() };
-  const cityCtx: FlowsContext = { ...parent, used: new Set() };
+  const stateCtx: RecordedContext = { ...parent, used: new Set() };
+  const cityCtx: RecordedContext = { ...parent, used: new Set() };
   const refs: StateRef[] = input.states.map((s) => ({
     id: s.id,
     name: s.name,

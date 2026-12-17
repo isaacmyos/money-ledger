@@ -2,8 +2,8 @@
 // Time (the endpoint behind Award Search's time view), grouped by fiscal year. The national rows
 // compare every year's national total; three states are spot-checked year by year. Writes the
 // section between the trend markers of docs/flows-spotchecks.md and leaves the rest as it is.
-// Usage: npx tsx pipeline/flows/trend-spotcheck.ts [--offline]
-import { readFileSync, writeFileSync } from "node:fs";
+// Usage: npx tsx pipeline/flows/trend-spotcheck.ts [--offline] [--check]   (--check: fail if the doc is out of step)
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   ALL_AWARD_TYPES,
@@ -15,9 +15,10 @@ import { readManifest, sortedManifest } from "../lib/manifest.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { AWARD_TYPE_CODES } from "./awardTypes.ts";
 import { filtersFor, overTime } from "./api.ts";
-import { MANIFEST_FILE, ROOT, TREND_FILE, periodOf } from "./config.ts";
-import type { FlowsContext } from "./fetcher.ts";
+import { MANIFEST_FILE, RAW_REL_DIR, ROOT, TREND_FILE, periodOf } from "./config.ts";
+import type { RecordedContext } from "../lib/fetch/index.ts";
 import { centsToDollars } from "./rounding.ts";
+import { checkOnly, writeGenerated } from "../lib/generated.ts";
 
 const CHECKED = [
   { id: "27", code: "MN" },
@@ -34,8 +35,9 @@ const diff = (n: number): string =>
 const words = (type: AwardType): string => type.replaceAll("_", " ");
 
 async function main(): Promise<void> {
-  const ctx: FlowsContext = {
-    root: ROOT,
+  const ctx: RecordedContext = {
+    repoRoot: ROOT,
+    rawDir: RAW_REL_DIR,
     manifest: readManifest(MANIFEST_FILE, "flows"),
     today: new Date().toISOString().slice(0, 10),
     offline: process.argv.includes("--offline"),
@@ -117,8 +119,9 @@ ${END}`;
     a === -1 || b === -1
       ? `${doc.trimEnd()}\n\n${section}\n`
       : `${doc.slice(0, a)}${section}${doc.slice(b + END.length)}`;
-  writeFileSync(DOC, next);
-  await writeJsonIfChanged(MANIFEST_FILE, sortedManifest(ctx.manifest));
+  const check = checkOnly();
+  writeGenerated(DOC, next, check);
+  if (!check) await writeJsonIfChanged(MANIFEST_FILE, sortedManifest(ctx.manifest));
   console.log(`national rows off: ${nationalOff}; state rows off: ${stateOff}`);
 }
 

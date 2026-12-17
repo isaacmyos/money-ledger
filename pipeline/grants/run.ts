@@ -20,6 +20,7 @@ import {
   CATEGORY_RECIPIENT_URL,
   GRANTS_DIR,
   MANIFEST_FILE,
+  RAW_REL_DIR,
   ROOT,
   SEARCH_PAGE,
   SOURCES_FILE,
@@ -27,9 +28,12 @@ import {
   SUBAWARD_LAST_YEAR,
   USASPENDING_TERMS,
 } from "./config.ts";
-import type { GrantsContext } from "./fetcher.ts";
+import { paced, type RecordedContext } from "../lib/fetch/index.ts";
 import { portalsFor, portalSources } from "./portals.ts";
 import { citySubawards, stateSubawards } from "./subawards.ts";
+
+/** A pause before each live request, to keep the load on USAspending's API light. */
+const API_PAUSE_MS = 250;
 
 function readCheckbook(id: string): CheckbookFile | null {
   const path = join(ROOT, "data", "checkbooks", `${id}.json`);
@@ -80,7 +84,7 @@ function subawardSource(
 }
 
 async function buildPlace(
-  ctx: GrantsContext,
+  ctx: RecordedContext,
   place: PlaceRef,
   sources: Source[],
 ): Promise<GrantsFile> {
@@ -125,7 +129,10 @@ async function main(): Promise<void> {
   const argv = process.argv;
   const only = argv.includes("--place") ? argv[argv.indexOf("--place") + 1] : undefined;
   const manifest = readManifest(MANIFEST_FILE, "grants");
-  const ctx: GrantsContext = {
+  const ctx: RecordedContext & { used: Set<string> } = {
+    repoRoot: ROOT,
+    rawDir: RAW_REL_DIR,
+    transport: paced(API_PAUSE_MS),
     manifest,
     today: new Date().toISOString().slice(0, 10),
     offline: argv.includes("--offline"),

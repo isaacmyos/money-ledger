@@ -36,7 +36,7 @@ import {
 } from "./api.ts";
 import { AWARD_TYPE_CODES, GOVERNMENT_TAGS } from "./awardTypes.ts";
 import { ROOT } from "./config.ts";
-import type { FlowsContext } from "./fetcher.ts";
+import type { RecordedContext } from "../lib/fetch/index.ts";
 import type { PlaceRef } from "./places.ts";
 import { apportionTo, sumOf } from "./rounding.ts";
 import { facFileSchema } from "../transparency/audits.ts";
@@ -200,7 +200,7 @@ const chunks = <T>(items: T[], size: number): T[][] =>
  * parent; review round 2, R2-M1) is still searched, so the cached requests stay the same, but it
  * and its children are `excluded`: they never count as the city.
  */
-async function cityFamily(ctx: FlowsContext, city: PlaceRef, ueis: string[]) {
+async function cityFamily(ctx: RecordedContext, city: PlaceRef, ueis: string[]) {
   const roots = new Set(ueis);
   const excluded = new Set<string>();
   for (const uei of ueis) {
@@ -228,7 +228,7 @@ async function cityFamily(ctx: FlowsContext, city: PlaceRef, ueis: string[]) {
 }
 
 export async function splitByRecipient(
-  ctx: FlowsContext,
+  ctx: RecordedContext,
   city: PlaceRef,
   location: NonNullable<Filters["place_of_performance_locations"]>,
   audit: { ueis: string[]; names: string[] },

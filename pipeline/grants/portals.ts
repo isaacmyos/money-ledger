@@ -7,11 +7,11 @@ import { z } from "zod";
 import type { GrantPortal } from "../../schema/grants.ts";
 import type { Source } from "../../schema/types.ts";
 import { csvRecords } from "../lib/csv.ts";
-import { fetchRaw } from "../lib/download.ts";
 import { sodaQueryUrl, soqlCents } from "../lib/soda.ts";
 import { parseJsonText } from "../lib/read-json.ts";
 import { RAW_REL_DIR, ROOT } from "./config.ts";
-import type { GrantsContext } from "./fetcher.ts";
+import { fetchCached, type RecordedContext } from "../lib/fetch/index.ts";
+import type { RawFileEntry } from "../lib/manifest.ts";
 import { recipientsOf } from "./subawards.ts";
 
 interface PortalConfig {
@@ -207,12 +207,12 @@ const dollarCents = (s: string | undefined): number =>
  * grantee. Each row must carry its file's fiscal year ("2025-2026" in the 2026 file), and no award
  * ID may appear twice in a file.
  */
-async function readCsvPortal(p: PortalConfig, ctx: GrantsContext) {
+async function readCsvPortal(p: PortalConfig, ctx: RecordedContext) {
   const rows: Record<string, string>[] = [];
-  let entry: Awaited<ReturnType<typeof fetchRaw>>["entry"] | undefined;
+  let entry: RawFileEntry | undefined;
   for (const f of p.csvFiles ?? []) {
-    const raw = await fetchRaw(
-      { repoRoot: ROOT, manifest: ctx.manifest, today: ctx.today, offline: ctx.offline },
+    const raw = await fetchCached(
+      ctx,
       f.url,
       `${RAW_REL_DIR}/portals/${p.id}-${f.year}.csv`,
       `${p.name}: fiscal year ${f.year - 1}-${f.year}`,
@@ -252,10 +252,10 @@ const arcgisSchema = z.object({
 });
 const relPathOf = (p: PortalConfig) => `${RAW_REL_DIR}/portals/${p.id}.json`;
 
-async function readPortal(p: PortalConfig, ctx: GrantsContext) {
+async function readPortal(p: PortalConfig, ctx: RecordedContext) {
   if (p.csvFiles !== undefined) return readCsvPortal(p, ctx);
-  const raw = await fetchRaw(
-    { repoRoot: ROOT, manifest: ctx.manifest, today: ctx.today, offline: ctx.offline },
+  const raw = await fetchCached(
+    ctx,
     urlOf(p),
     relPathOf(p),
     `${p.name}: grants summed by year and grantee`,
@@ -280,7 +280,7 @@ async function readPortal(p: PortalConfig, ctx: GrantsContext) {
   return { rows, entry: raw.entry };
 }
 
-export async function portalsFor(placeId: string, ctx: GrantsContext): Promise<GrantPortal[]> {
+export async function portalsFor(placeId: string, ctx: RecordedContext): Promise<GrantPortal[]> {
   const out: GrantPortal[] = [];
   for (const p of PORTALS.filter((x) => x.placeId === placeId)) {
     const { rows } = await readPortal(p, ctx);
@@ -322,7 +322,7 @@ export async function portalsFor(placeId: string, ctx: GrantsContext): Promise<G
   return out;
 }
 
-export async function portalSources(ctx: GrantsContext): Promise<Source[]> {
+export async function portalSources(ctx: RecordedContext): Promise<Source[]> {
   const out: Source[] = [];
   for (const p of PORTALS) {
     const { rows, entry } = await readPortal(p, ctx);

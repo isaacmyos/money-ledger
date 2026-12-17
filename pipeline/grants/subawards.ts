@@ -41,7 +41,8 @@ import {
   federalYearLabel,
   periodOf,
 } from "./config.ts";
-import { cachedPost, type GrantsContext } from "./fetcher.ts";
+import { type RecordedContext, recordedRequest } from "../lib/fetch/index.ts";
+import { dollarsToCents } from "../lib/money.ts";
 
 export const SUBAWARD_YEARS: readonly number[] = Array.from(
   { length: SUBAWARD_LAST_YEAR - SUBAWARD_FIRST_YEAR + 1 },
@@ -60,7 +61,6 @@ const ID_CHUNK = 100;
 const PAGE = 100;
 
 /** USAspending reports dollars with cents as floats; everything here is in integer cents. */
-const toCents = (amount: number): number => Math.round(amount * 100);
 const centsToDollars = (cents: number): number =>
   Math.sign(cents) * Math.round(Math.abs(cents) / 100);
 
@@ -137,7 +137,7 @@ function stateFilters(postal: string, timePeriod: { start_date: string; end_date
 
 /** A state's subawards: totals by year, the count and the largest subrecipients each year. */
 export async function stateSubawards(
-  ctx: GrantsContext,
+  ctx: RecordedContext,
   postal: string,
 ): Promise<{ feeder: SubawardFeeder; sourceIds: string[] }> {
   const overTimeBody = {
@@ -147,19 +147,19 @@ export async function stateSubawards(
   };
   const overTime = overTimeResponse.parse(
     parseJsonText(
-      await cachedPost(ctx, OVER_TIME_URL, overTimeBody, `${postal} subawards by fiscal year`),
+      await recordedRequest(ctx, OVER_TIME_URL, overTimeBody, `${postal} subawards by fiscal year`),
       `${postal} over time`,
     ),
   );
   const totals = new Map<number, number>();
   for (const r of overTime.results)
-    totals.set(Number(r.time_period.fiscal_year), toCents(r.aggregated_amount));
+    totals.set(Number(r.time_period.fiscal_year), dollarsToCents(r.aggregated_amount));
   const years: SubawardYear[] = [];
   for (const fy of SUBAWARD_YEARS) {
     const filters = stateFilters(postal, periodOf(fy));
     const category = categoryResponse.parse(
       parseJsonText(
-        await cachedPost(
+        await recordedRequest(
           ctx,
           CATEGORY_RECIPIENT_URL,
           { spending_level: "subawards", limit: CATEGORY_LIMIT, page: 1, filters },
@@ -170,7 +170,7 @@ export async function stateSubawards(
     );
     const count = countResponse.parse(
       parseJsonText(
-        await cachedPost(
+        await recordedRequest(
           ctx,
           AWARD_COUNT_URL,
           { spending_level: "subawards", filters },
@@ -187,7 +187,7 @@ export async function stateSubawards(
       total: centsToDollars(totalCents),
       count: count.results.subgrants,
       recipients: recipientsOf(
-        category.results.map((r) => ({ name: r.name, cents: toCents(r.amount) })),
+        category.results.map((r) => ({ name: r.name, cents: dollarsToCents(r.amount) })),
         totalCents,
       ),
     });
@@ -253,7 +253,7 @@ const subList = z.object({
 });
 
 /** Prime grant award IDs of the city government's UEIs. */
-async function cityPrimeAwards(ctx: GrantsContext, label: string, ueis: readonly string[]) {
+async function cityPrimeAwards(ctx: RecordedContext, label: string, ueis: readonly string[]) {
   const ids = new Set<string>();
   for (const uei of ueis)
     for (let page = 1; ; page++) {
@@ -271,7 +271,7 @@ async function cityPrimeAwards(ctx: GrantsContext, label: string, ueis: readonly
       };
       const parsed = primeList.parse(
         parseJsonText(
-          await cachedPost(
+          await recordedRequest(
             ctx,
             AWARD_URL,
             body,
@@ -289,7 +289,7 @@ async function cityPrimeAwards(ctx: GrantsContext, label: string, ueis: readonly
 
 /** A city's subawards, listed one by one under its own prime grants. */
 export async function citySubawards(
-  ctx: GrantsContext,
+  ctx: RecordedContext,
   placeId: string,
   label: string,
 ): Promise<{ feeder: SubawardFeeder; sourceIds: string[] } | null> {
@@ -320,7 +320,7 @@ export async function citySubawards(
       };
       const parsed = subList.parse(
         parseJsonText(
-          await cachedPost(
+          await recordedRequest(
             ctx,
             AWARD_URL,
             body,
@@ -343,7 +343,10 @@ export async function citySubawards(
         );
         if (seen.has(key)) continue;
         seen.add(key);
-        list.push({ name: r["Sub-Awardee Name"], cents: toCents(r["Sub-Award Amount"] ?? 0) });
+        list.push({
+          name: r["Sub-Awardee Name"],
+          cents: dollarsToCents(r["Sub-Award Amount"] ?? 0),
+        });
       }
       if (!parsed.page_metadata.hasNext) break;
     }
