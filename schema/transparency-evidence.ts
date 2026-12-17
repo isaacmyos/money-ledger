@@ -1,8 +1,7 @@
 // The transparency evidence files: data/transparency/<fips>.json, one per state and DC, each an
 // array of 16 entries { criterion, value, url, checked, note, flags? }. This module holds their
 // schema, the criteria list and the small helpers the normalizer, the scorer and the site share.
-import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+// shared/transparency.ts reads a folder of them.
 import { z } from "zod";
 
 export const CRITERION_COUNT = 16;
@@ -129,18 +128,4 @@ export const isVolcker = (e: Pick<Evidence, "url">): boolean =>
 /** Whole days from an ISO date to a later one. */
 export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
-}
-
-export const EVIDENCE_FILE = /^(\d{2})\.json$/;
-
-/** Every <fips>.json in a folder, read and validated, keyed by FIPS code. */
-export function readEvidenceDir(dir: string): Map<string, Evidence[]> {
-  const out = new Map<string, Evidence[]>();
-  for (const name of readdirSync(dir).sort()) {
-    const fips = EVIDENCE_FILE.exec(name)?.[1];
-    if (fips === undefined) continue;
-    const json: unknown = JSON.parse(readFileSync(join(dir, name), "utf8"));
-    out.set(fips, validateEvidenceFile(json, `data/transparency/${name}`));
-  }
-  return out;
 }

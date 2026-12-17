@@ -6,7 +6,7 @@ import type { SummaryFile } from "../../../schema/federal.ts";
 import type { PlaceFindings } from "../../../schema/findings.ts";
 import type { FlowsPlaceFile, FlowsTrendFile } from "../../../schema/flows.ts";
 import type { SubrecipientsFile } from "../../../schema/subrecipients.ts";
-import type { CpiFile } from "../../prices/schema.ts";
+import type { CpiFile } from "../../../schema/prices.ts";
 import { series, type Point, type Series } from "../series.ts";
 
 const federalYear = (year: number) => ({ year, ends: `${year}-09-30` });

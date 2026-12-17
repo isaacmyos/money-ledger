@@ -1,7 +1,7 @@
 // Inflation adjustment at display time, with one price index (CPI-U) and each place's own fiscal
 // year: an amount from fiscal year Y in fiscal-year-B dollars is amount × price(B) ÷ price(Y),
 // where price is the average CPI-U over that fiscal year's months.
-import { fiscalYearIndex, type FiscalYearShape } from "../../pipeline/prices/schema.ts";
+import { fiscalYearIndex, type FiscalYearShape } from "../../schema/prices.ts";
 import type { Amount } from "../../schema/types.ts";
 import { dollarsToggle } from "../ui/components/dollars-toggle.ts";
 import {

@@ -21,7 +21,7 @@ import type { Source } from "../../schema/types.ts";
 import { z } from "zod";
 import { parseJsonText, readJsonKeepingKeys } from "../../shared/read-json.ts";
 import { validateSources } from "../../schema/validate.ts";
-import { evidenceSchema, type Evidence } from "./evidence.ts";
+import { evidenceSchema, type Evidence } from "../../schema/transparency-evidence.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MANIFEST = join(ROOT, "data/raw-manifests/transparency.json");

@@ -56,7 +56,7 @@ import { CAPITAL_PLACES } from "./capital/places.ts";
 import { CONTRACT_PLACES } from "./contracts/places.ts";
 import { TAX_BREAK_PLACES } from "./tax-breaks/places.ts";
 import { checkJson } from "../shared/read-json.ts";
-import { validateCpi } from "./prices/schema.ts";
+import { validateCpi } from "../schema/prices.ts";
 import { checkedDates } from "./refresh/checked.ts";
 import type { Series } from "./refresh/series.ts";
 import {
@@ -85,9 +85,9 @@ import {
   summarizePayroll,
   summarizeTaxBreaks,
 } from "./refresh/summaries/spending.ts";
-import { validateFacFile } from "./transparency/audits.ts";
-import { validateEvidenceFile } from "./transparency/evidence.ts";
-import { validateScores } from "./transparency/scores-schema.ts";
+import { validateFacFile } from "../schema/transparency-fac.ts";
+import { validateEvidenceFile } from "../schema/transparency-evidence.ts";
+import { validateScores } from "../schema/transparency-scores.ts";
 import { z } from "zod";
 
 /**

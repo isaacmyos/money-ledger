@@ -1,7 +1,7 @@
 // "What auditors found" on a state or city page: one sentence from the latest single audit, three
 // small counts, what the audit does and doesn't cover, and the way to every finding. Layer 1 of
 // "Closer look". Counts come straight from data/findings; nothing here is computed.
-import { latestCityAudit, latestStateAudit } from "../../pipeline/transparency/audits.ts";
+import { latestCityAudit, latestStateAudit } from "../../schema/transparency-fac.ts";
 import type { Audit, PlaceFindings } from "../../schema/findings.ts";
 import type { PlaceFile, Scope } from "../../schema/types.ts";
 import { figure } from "../ui/figure.ts";

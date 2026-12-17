@@ -25,7 +25,7 @@ import {
   type PlaceFindings,
 } from "../schema/findings.ts";
 import { validateMapping, type MappingFile } from "../schema/mappings.ts";
-import { validateCpi, type CpiFile } from "../pipeline/prices/schema.ts";
+import { validateCpi, type CpiFile } from "../schema/prices.ts";
 import { validatePlaceFile, validateSources } from "../schema/validate.ts";
 import {
   validateBudgetCrosscheck,

@@ -1,14 +1,14 @@
 // /transparency/<state>/: every criterion for one state, with its value in words, the points it
 // earned (once scores are published), a plain note, a link to the exact page that shows it and
 // the date we checked.
-import { latestStateAudit } from "../../pipeline/transparency/audits.ts";
+import { latestStateAudit } from "../../schema/transparency-fac.ts";
 import {
   CATEGORIES,
   criterion,
   isVolcker,
   type Evidence,
-} from "../../pipeline/transparency/evidence.ts";
-import type { PlaceScore } from "../../pipeline/transparency/scores-schema.ts";
+} from "../../schema/transparency-evidence.ts";
+import type { PlaceScore } from "../../schema/transparency-scores.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { page } from "../ui/components/frame.ts";
 import { goDeeper } from "../ui/components/go-deeper.ts";

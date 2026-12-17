@@ -2,7 +2,7 @@
 // audits for its latest two audit years, as already identified in data/transparency/fac-single-audit.json.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { validateFacFile, type FacEntry } from "../transparency/audits.ts";
+import { validateFacFile, type FacEntry } from "../../schema/transparency-fac.ts";
 import { z } from "zod";
 import { readJson } from "../../shared/read-json.ts";
 import { cityList } from "../cities/list.ts";

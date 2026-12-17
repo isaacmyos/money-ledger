@@ -1,7 +1,7 @@
 // Shape of data/prices/cpi-u.json, and the one rule for turning it into a fiscal-year price level:
 // the average of the twelve monthly index values in that fiscal year. Pure, so the site uses it.
 import { z } from "zod";
-import { ValidationError } from "../../schema/validate.ts";
+import { ValidationError } from "./validate.ts";
 
 const month = z.strictObject({
   month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), // "2024-06"

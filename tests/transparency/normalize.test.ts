@@ -3,17 +3,13 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  auditOnTime,
-  latestStateAudit,
-  validateFacFile,
-} from "../../pipeline/transparency/audits.ts";
+import { auditOnTime, latestStateAudit, validateFacFile } from "../../schema/transparency-fac.ts";
 import {
   daysBetween,
-  readEvidenceDir,
   validateEvidenceFile,
   type Evidence,
-} from "../../pipeline/transparency/evidence.ts";
+} from "../../schema/transparency-evidence.ts";
+import { readEvidenceDir } from "../../shared/transparency.ts";
 import { normalize, readPending } from "../../pipeline/transparency/normalize.ts";
 import { CURRENCY, RULINGS } from "../../pipeline/transparency/rulings.ts";
 

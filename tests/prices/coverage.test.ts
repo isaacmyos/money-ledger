@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fiscalYearIndex, validateCpi } from "../../pipeline/prices/schema.ts";
+import { fiscalYearIndex, validateCpi } from "../../schema/prices.ts";
 import { validatePlaceFile } from "../../schema/validate.ts";
 
 const REPO = join(import.meta.dirname, "../..");

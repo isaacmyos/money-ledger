@@ -3,7 +3,7 @@
 // follow the same rule. Each ruling names the evidence it rules on (its check date and the value
 // it expects to find), so a later re-check of that state is never overwritten: the normalizer
 // reports the conflict instead.
-import type { Value } from "./evidence.ts";
+import type { Value } from "../../schema/transparency-evidence.ts";
 
 export type RuleId = "c2" | "c3" | "c4" | "c6" | "c10" | "c11" | "c12" | "volcker";
 

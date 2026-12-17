@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { REFRESH_PAUSED } from "../../pipeline/prices/config.ts";
 import { pausedStatus } from "../../pipeline/prices/run.ts";
-import { validateCpi } from "../../pipeline/prices/schema.ts";
+import { validateCpi } from "../../schema/prices.ts";
 import type { Source } from "../../schema/types.ts";
 import type { SiteData } from "../../site/pages/data.ts";
 import { pricesUpdated } from "../../site/pages/inflation.ts";

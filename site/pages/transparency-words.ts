@@ -1,12 +1,8 @@
 // Plain words for transparency values, points, scores and ranks. Shared by the transparency pages
 // and the cards on state and city pages, so every place says the same thing the same way.
-import type { FacEntry } from "../../pipeline/transparency/audits.ts";
-import { criterion, isVolcker, type Evidence } from "../../pipeline/transparency/evidence.ts";
-import {
-  notRankedLabel,
-  SCORE_BANDS,
-  type PlaceScore,
-} from "../../pipeline/transparency/scores-schema.ts";
+import type { FacEntry } from "../../schema/transparency-fac.ts";
+import { criterion, isVolcker, type Evidence } from "../../schema/transparency-evidence.ts";
+import { notRankedLabel, SCORE_BANDS, type PlaceScore } from "../../schema/transparency-scores.ts";
 
 export const NOT_CHECKED = "Couldn't confirm";
 

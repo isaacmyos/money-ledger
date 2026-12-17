@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseMonths } from "../../pipeline/prices/run.ts";
-import { fiscalYearIndex, validateCpi, type CpiFile } from "../../pipeline/prices/schema.ts";
+import { fiscalYearIndex, validateCpi, type CpiFile } from "../../schema/prices.ts";
 
 function file(from: string, values: (number | null)[]): CpiFile {
   const [y0, m0] = from.split("-").map(Number) as [number, number];

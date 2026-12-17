@@ -6,7 +6,7 @@ import type { FunctionsFile, SummaryFile, YtdFile } from "../../schema/federal.t
 import type { FindingsSummary, PlaceFindings } from "../../schema/findings.ts";
 import type { FlowsNationalFile, FlowsPlaceFile, FlowsTrendFile } from "../../schema/flows.ts";
 import type { MappingFile } from "../../schema/mappings.ts";
-import type { CpiFile } from "../../pipeline/prices/schema.ts";
+import type { CpiFile } from "../../schema/prices.ts";
 import type {
   Amount,
   FinanceRecord,

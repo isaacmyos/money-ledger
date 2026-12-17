@@ -3,16 +3,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { validateFacFile } from "../../pipeline/transparency/audits.ts";
-import { readEvidenceDir, type Evidence } from "../../pipeline/transparency/evidence.ts";
-import {
-  bandOf,
-  MIN_COVERAGE,
-  points,
-  scoreAll,
-  scorePlace,
-} from "../../pipeline/transparency/score.ts";
-import { validateScores } from "../../pipeline/transparency/scores-schema.ts";
+import { validateFacFile } from "../../schema/transparency-fac.ts";
+import { type Evidence } from "../../schema/transparency-evidence.ts";
+import { readEvidenceDir } from "../../shared/transparency.ts";
+import { bandOf, MIN_COVERAGE, points, scoreAll, scorePlace } from "../../shared/transparency.ts";
+import { validateScores } from "../../schema/transparency-scores.ts";
 
 const DIR = join(import.meta.dirname, "..", "..", "data", "transparency");
 const evidence = readEvidenceDir(DIR);

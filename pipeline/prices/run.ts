@@ -31,7 +31,7 @@ import {
   TERMS,
   WORKER,
 } from "./config.ts";
-import { validateCpi, type CpiFile } from "./schema.ts";
+import { validateCpi, type CpiFile } from "../../schema/prices.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 

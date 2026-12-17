@@ -41,7 +41,7 @@ Evidence files: `data/transparency/<state id>.json` with fields `{ criterion, va
 
 `pipeline/transparency/normalize.ts` applies one rule per criterion to all 51 places (rules and rulings in `pipeline/transparency/rulings.ts`); every change and its reason is in [transparency-normalization.md](transparency-normalization.md). Criterion 3 counts days from the data's own latest date; a value taken from a "last updated" stamp is kept and flagged `updated-stamp`.
 
-`pipeline/transparency/score.ts` writes `data/transparency/scores.json`:
+`pipeline/transparency/score.ts` writes `data/transparency/scores.json` by the rule in `shared/transparency.ts`, which the site reads too:
 
 - Each criterion is worth 1 point: yes 1, partial 0.5, no 0.
 - Bands: criterion 3, ≤31 days 1, ≤92 days 0.5; criterion 4, ≥10 years 1, ≥5 years 0.5; criterion 8, ≤180 days 1 (GFOA), ≤270 days 0.5; criterion 11, on time 1, late but within 365 days and the next audit not overdue 0.5.

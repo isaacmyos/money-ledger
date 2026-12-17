@@ -25,7 +25,7 @@ Read [PROJECT.md](PROJECT.md) first, for what the site is and why. This file is 
 ```
 
 - **One language.** TypeScript (strict), run with Node 22. No framework: HTML comes from plain functions that return strings. A few budget readers call small Python helpers (`python3 -I`, pdfplumber) and `pdftotext` for a second, independent reading of PDF budget books.
-- **The contract is `schema/`.** One zod schema per dataset (`types.ts` and `validate.ts` for the Census place files). Pipelines write only data that validates, and the site reads only data that validates.
+- **The contract is `schema/`.** One zod schema per dataset (`types.ts` and `validate.ts` for the Census place files). Pipelines write only data that validates, and the site reads only data that validates. The site imports no pipeline code (an ESLint rule): what both sides need is in `schema/` or `shared/`, and the dataset registry, `pipeline/layers.ts`, is the one pipeline file it reads.
 - **Shared tables live once:** the states, their fiscal years and FAC identifiers in `pipeline/census/states.ts`, the function-to-service table (`FUNCTION_SERVICE`) in `schema/types.ts`, month names in `shared/months.ts`, the repository address in `site/repo.ts`.
 
 ## The three registries
@@ -45,8 +45,8 @@ The national datasets (Census finances, federal, flows, findings, prices) and bu
 | Folder | Holds |
 | --- | --- |
 | `pipeline/<dataset>/` | Each dataset's pipeline. Per-place datasets (budgets, checkbooks, payroll, capital, contracts, tax breaks) have a shared `lib/` and a small folder per place, named by the place's slug with "/" as "-" (`mn`, `ca-san-francisco`; `pipeline/lib/places.ts`, checked by `tests/refresh/registry.test.ts`) |
-| `pipeline/lib/` | Shared helpers: the fetch client (`fetch/`), the place directory and folder rule (`places.ts`), the flags every script takes (`cli.ts`: `--place`, `--year`), receipts and manifests, the place-layer runner (`place-layer.ts`), ArcGIS, Socrata and CKAN readers, CSV, XLSX, ZIP and PDF readers, money, months, population, gaps and inventory writers |
-| `shared/` | Code the pipelines and the site both use, depending on neither: JSON read through a zod schema (`read-json.ts`), month names, the missing-is-never-zero rule (`missing.ts`), name keys for payees and agencies (`names.ts`, `agency-key.ts`), Census survey years, the state auditors |
+| `pipeline/lib/` | The pipelines' helpers: the fetch client (`fetch/`), the place directory and folder rule (`places.ts`), the flags every script takes (`cli.ts`: `--place`, `--year`), receipts and manifests, the place-layer runner (`place-layer.ts`), ArcGIS, Socrata and CKAN readers, CSV, XLSX, ZIP and PDF readers, money, population, gaps and inventory writers |
+| `shared/` | Code the pipelines and the site both use, depending on neither: JSON read through a zod schema (`read-json.ts`), month names, the missing-is-never-zero rule (`missing.ts`), name keys for payees and agencies (`names.ts`, `agency-key.ts`), Census survey years, the state auditors, the transparency scoring rule |
 | `pipeline/refresh/` | The refresh command: plan, run, snapshot, change summary, status, generated docs |
 | `data/` | Validated outputs, receipts (`sources/`) and raw-file manifests (`raw-manifests/`); `gaps.json` says why a place lacks a dataset; `inventory/` records what each government publishes. `raw/` is the local download cache, never committed |
 | `schema/` | Types and runtime validation: the contract between pipelines and site |

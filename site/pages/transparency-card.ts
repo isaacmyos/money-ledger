@@ -1,7 +1,7 @@
 // The small transparency block on state and city pages. A state's main page shows its score (once
 // scores are published; until then, how much we checked) and links to its evidence; a city page
 // shows one line on its federal single audit.
-import { latestCityAudit } from "../../pipeline/transparency/audits.ts";
+import { latestCityAudit } from "../../schema/transparency-fac.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { glossaryTerm } from "../ui/components/glossary.ts";
 import { linkCard } from "../ui/components/kit.ts";

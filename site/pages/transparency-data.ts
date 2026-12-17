@@ -4,10 +4,11 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { validateFacFile, type FacFile } from "../../pipeline/transparency/audits.ts";
-import { readEvidenceDir, type Evidence } from "../../pipeline/transparency/evidence.ts";
-import { scoreAll } from "../../pipeline/transparency/score.ts";
-import { validateScores, type ScoresFile } from "../../pipeline/transparency/scores-schema.ts";
+import { validateFacFile, type FacFile } from "../../schema/transparency-fac.ts";
+import { type Evidence } from "../../schema/transparency-evidence.ts";
+import { readEvidenceDir } from "../../shared/transparency.ts";
+import { scoreAll } from "../../shared/transparency.ts";
+import { validateScores, type ScoresFile } from "../../schema/transparency-scores.ts";
 import { exists } from "../load.ts";
 import type { SiteData } from "./data.ts";
 import { PUBLISH_TRANSPARENCY_SCORES } from "./transparency-publish.ts";

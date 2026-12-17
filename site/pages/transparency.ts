@@ -4,14 +4,10 @@
 // Until the criteria are approved (PUBLISH_TRANSPARENCY_SCORES), no page shows a score, rank or
 // band: the map shows how much we could check, and states are listed by name.
 import { placeScopes, placeTabs } from "./tabs.ts";
-import { latestCityAudit } from "../../pipeline/transparency/audits.ts";
-import { CATEGORIES, CRITERIA } from "../../pipeline/transparency/evidence.ts";
-import { BANDS, MIN_COVERAGE } from "../../pipeline/transparency/score.ts";
-import {
-  NOT_RANKED,
-  SCORE_BANDS,
-  type PlaceScore,
-} from "../../pipeline/transparency/scores-schema.ts";
+import { latestCityAudit } from "../../schema/transparency-fac.ts";
+import { CATEGORIES, CRITERIA } from "../../schema/transparency-evidence.ts";
+import { BANDS, MIN_COVERAGE } from "../../shared/transparency.ts";
+import { NOT_RANKED, SCORE_BANDS, type PlaceScore } from "../../schema/transparency-scores.ts";
 import { REPO_URL } from "../repo.ts";
 import { page } from "../ui/components/frame.ts";
 import { pageIntro, prose, section } from "../ui/components/layout.ts";

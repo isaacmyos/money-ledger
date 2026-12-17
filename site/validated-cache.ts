@@ -22,7 +22,7 @@ type Record = z.infer<typeof recordSchema>;
 /** The validators' source: any change to a schema checks every file again. */
 function codeHash(): string {
   const hash = createHash("sha256");
-  const dirs = [join(ROOT, "schema"), join(ROOT, "pipeline", "prices")];
+  const dirs = [join(ROOT, "schema")];
   for (const dir of dirs)
     for (const name of readdirSync(dir)
       .filter((n) => n.endsWith(".ts"))

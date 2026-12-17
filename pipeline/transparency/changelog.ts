@@ -1,6 +1,6 @@
 // The normalizer's change log as Markdown (docs/transparency-normalization.md): the rule for each
 // criterion, then every changed value with its reason, grouped by criterion.
-import type { Value } from "./evidence.ts";
+import type { Value } from "../../schema/transparency-evidence.ts";
 import type { Change } from "./normalize.ts";
 import type { RuleId } from "./rulings.ts";
 

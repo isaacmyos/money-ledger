@@ -10,16 +10,21 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { writeJsonIfChanged } from "../lib/json.ts";
-import { auditOnTime, latestStateAudit, validateFacFile, type FacFile } from "./audits.ts";
+import {
+  auditOnTime,
+  latestStateAudit,
+  validateFacFile,
+  type FacFile,
+} from "../../schema/transparency-fac.ts";
 import {
   daysBetween,
   evidenceSchema,
-  readEvidenceDir,
   validateEvidenceFile,
   type Evidence,
   type Flag,
   type Value,
-} from "./evidence.ts";
+} from "../../schema/transparency-evidence.ts";
+import { readEvidenceDir } from "../../shared/transparency.ts";
 import {
   CURRENCY,
   CURRENCY_FIXES,

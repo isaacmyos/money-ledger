@@ -31,4 +31,40 @@ export default tseslint.config(
       ],
     },
   },
+  // The site reads the pipelines' outputs, not their code (code review 3, C1). Code both need lives
+  // in shared/ or schema/; the one import allowed is the dataset registry, whose places() say which
+  // places a pipeline covers.
+  {
+    files: ["site/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "(^|/)pipeline/(?!layers\\.ts$)",
+              message:
+                "The site doesn't import pipeline code: move what both need to shared/ or schema/.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["shared/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "(^|/)(pipeline|site)/",
+              message: "shared/ is imported by the pipelines and the site, and imports neither.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 );

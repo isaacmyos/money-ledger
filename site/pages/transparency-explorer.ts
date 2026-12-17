@@ -11,7 +11,7 @@ import {
   CRITERIA,
   criterion,
   type Evidence,
-} from "../../pipeline/transparency/evidence.ts";
+} from "../../schema/transparency-evidence.ts";
 import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";

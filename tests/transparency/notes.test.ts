@@ -3,7 +3,8 @@
 // pattern 1, states-c rows 4, 5, 6 and 8, December 2026).
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { isVolcker, readEvidenceDir } from "../../pipeline/transparency/evidence.ts";
+import { isVolcker } from "../../schema/transparency-evidence.ts";
+import { readEvidenceDir } from "../../shared/transparency.ts";
 
 const evidence = readEvidenceDir(join(import.meta.dirname, "..", "..", "data", "transparency"));
 const entries = [...evidence].flatMap(([fips, list]) => list.map((e) => ({ fips, e })));

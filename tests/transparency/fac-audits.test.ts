@@ -13,7 +13,7 @@ import {
   stateRows,
   type FacRow,
 } from "../../pipeline/transparency/auditee.ts";
-import { latestCityAudit, validateFacFile } from "../../pipeline/transparency/audits.ts";
+import { latestCityAudit, validateFacFile } from "../../schema/transparency-fac.ts";
 import { RESUBMISSIONS } from "../../pipeline/findings/places.ts";
 import { STATES } from "../../pipeline/census/states.ts";
 import { validatePlaceFindings } from "../../schema/findings.ts";
