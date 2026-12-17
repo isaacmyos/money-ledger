@@ -1,74 +1,508 @@
-# Yearly refresh runbook
+# Refreshing data
 
-Most monthly and weekly data refreshes itself (`.github/workflows/refresh.yml`, `docs/operations.md`). Once a year, when new releases come out and fiscal years close, someone has to tell the pipelines about the new year. This page says what to change, in what order, how to check the result and what usually breaks.
+Every dataset the site publishes is declared once, in [`pipeline/layers.ts`](../pipeline/layers.ts): its script, what it writes, its receipts, its checks and tests, the settings that move each year, and who runs it. One command refreshes any of them.
 
-The rule that governs every step: **a new year must reconcile to the source's own published totals, exactly as the old years do.** If a check fails, find out why; never loosen a tolerance or a band to make a new year pass.
+## The common case
 
-## What refreshes by itself, and what doesn't
+```sh
+npm run refresh -- status                  # what is due, and which setting to change
+                                           # edit the setting it names, if it names one
+npm run refresh -- checkbooks --place austin
+                                           # read the summary, then commit data/ on a branch
+```
 
-| Data | Automatic | What needs a person each year |
-| --- | --- | --- |
-| Federal (Treasury MTS, public debt) | Monthly; picks up new months and fiscal years | The population vintage (`CENSUS_2025_URL` in `pipeline/federal/config.ts`) when Census publishes a new one |
-| Transparency (FAC dates) and audit findings | Weekly | Nothing, unless FAC changes its API |
-| Subrecipients' single audits (`data/subrecipients/`) | No | Move `YEARS` in `pipeline/findings/subrecipients/fetch.ts` once a new audit year has filled in (most audits are due nine months after the fiscal year ends), run `NODE_USE_ENV_PROXY=1 npx tsx pipeline/findings/subrecipients/run.ts` (with a `FAC_API_KEY`: the DEMO_KEY takes hours), review new names in `docs/findings-subrecipients-report.md` into `aliases.json`, then `npx tsx pipeline/findings/subrecipients/spotcheck.ts` and its table in `docs/findings-method.md` |
-| State auditor reports (`data/auditor-reports/`) | No | Rerun `NODE_USE_ENV_PROXY=1 npx tsx pipeline/auditor-reports/run.ts` (delete `data/raw/auditor-reports/` first: the lists change as reports come out); reread each office's robots.txt and terms, update `pipeline/auditor-reports/offices.ts`, and run `npx tsx pipeline/auditor-reports/record.ts` |
-| Federal awards (USAspending) | Monthly, for one fiscal year | Move `FISCAL_YEAR` and `PERIOD` in `pipeline/flows/config.ts` once the next year's submissions are certified and its population estimate exists (the comment there explains the timing) |
-| Federal awards by year (`data/flows/trend.json`) | Monthly, with the year above: every year from `TREND_FIRST_YEAR` (2019) to `FISCAL_YEAR` is rewritten from USAspending, and `FISCAL_YEAR + 1` is the marked "still being reported" year | Nothing beyond moving `FISCAL_YEAR`: the trend then gains a settled year and a new open one. Rerun `npx tsx pipeline/flows/trend-spotcheck.ts` and read the new rows of `docs/flows-spotchecks.md`, section 6 |
-| Fiscal condition (General Fund and rainy-day fund balances) | No: no usable national source (`docs/fiscal-method.md`) | Reread NASBO's terms and Pew's robots.txt and home page; update `docs/fiscal-method.md` and the `checked` dates of the `fiscal` entries in `data/gaps.json` |
-| Prices (CPI-U) | Paused (`REFRESH_PAUSED`, `docs/operations.md`) | Resume only through an allowed source |
-| Census state and local finances, cities | Quarterly run, but only for the years listed | Add the new survey year to `pipeline/census/years.ts` (and `FINANCE_YEARS` in `pipeline/cities/config.ts`) |
-| Workforce (Census employment and payroll) | No | `LAST_YEAR` in `pipeline/workforce/config.ts` |
-| Pensions | No | `LATEST_YEAR` in `pipeline/pensions/sources.ts` |
-| Population estimates | No | The vintage URLs and year lists in `pipeline/census/years.ts`, `pipeline/cities/config.ts` and `pipeline/federal/config.ts` (three places; keep them in step) |
-| Grants (`data/grants/`) | No | After the checkbooks and flows steps: `SUBAWARD_LAST_YEAR` and `SUBAWARD_SETTLED_THROUGH` in `pipeline/grants/config.ts`, a grant dataset's `firstYear` if its window moves (California's Grants Portal posts one award file a fiscal year: add its download address to `csvFiles` in `pipeline/grants/portals.ts`, read from the dataset's page, since data.ca.gov's API is closed to programs), then `NODE_USE_ENV_PROXY=1 npx tsx pipeline/grants/run.ts` and `npx tsx pipeline/grants/spotcheck.ts` (`docs/grants-method.md`) |
-| Contracts and purchasing (`data/contracts/`, 9 places) | No | Delete `data/raw/contracts/<place>/` (the cached queries; a cached answer is reused while its sha256 matches). Louisiana: when the Office of State Procurement posts a new year's source data workbook and annual report, add the year to `LA_YEARS` in `pipeline/contracts/louisiana/place.ts` (the run stops unless the workbook equals the report's Overview). Then run `NODE_USE_ENV_PROXY=1 npx tsx pipeline/contracts/run.ts`: the years move with each dataset's own date, and each run stops unless its sums equal the publisher's totals by year. Then reread the candidates' robots.txt and terms, update `pipeline/contracts/triage.ts` (and its date) and run `npx tsx pipeline/contracts/record.ts` (`docs/contracts-method.md`) |
-| Tax breaks (`data/tax-breaks/`, 7 states) | No | Tax expenditure reports come out every year or two, each with a new address. When a state posts a new edition, change its addresses (and the year words) in `pipeline/tax-breaks/<state>/place.ts`, delete `data/raw/tax-breaks/<state>/` and run `NODE_USE_ENV_PROXY=1 npx tsx pipeline/tax-breaks/run.ts --place <fips>`. The run stops if a quoted definition is no longer in the report, a column changed, or a line doesn't match the report's printed totals (a new difference in the report's own arithmetic has to be named in the reader). Massachusetts is read from its budget website's page data (`/govbudget/fy27/page-data/…`): a new budget year has a new `fy` folder. Recheck the held states' robots.txt and blocks and run `npx tsx pipeline/tax-breaks/gaps.ts` (`docs/tax-breaks-method.md`) |
-| Capital budgets (`data/capital/`, 7 cities) | No | Delete `data/raw/capital/<place>/` and run `NODE_USE_ENV_PROXY=1 npx tsx pipeline/capital/run.ts`: the periods move with each dataset (New York City adds each July's Adopted Budget; San Francisco each summer's two-year budget; San Diego each adopted year), and each Socrata period must equal the portal's own sum. Boston publishes a new plan each spring as a new file: change the resource ids in `pipeline/capital/boston/place.ts`. Oklahoma City's ArcGIS layer is summed on the server; the run stops if its data dictionary no longer holds the quoted definitions. Recheck the held places and run `npx tsx pipeline/capital/gaps.ts` (`docs/capital-method.md`) |
-| Checkbooks (41 places) | No | `lastYear` (the latest complete fiscal year) in each `pipeline/checkbooks/<place>/config.ts` |
-| Payroll (about 40 places) | No | `lastYear` (or the year list) in each `pipeline/payroll/<place>/config.ts` |
-| Budgets (about 100 places) | No | A new cycle in each place file: the proposed book when it is released, the adopted book after passage |
-| Budget and spending so far (10 places, `data/budgets/<id>/execution.json`) | No | Delete `data/raw/budgets/<id>/execution/` (the cached queries), add the new fiscal year to the place's `YEARS` in `pipeline/budgets/<place>/execution.ts` when its dataset has it (Austin's dataset moves to the next year on its own: change `FY` and `QUARTER`; Boston's dataset holds one adopted year, whose column name and quoted description change each year: change `FY` and the definition; Nashville's layer adds a column once a year; Delaware's adds a year each July; San Diego's Operating Actuals file adds a year when the City posts it: move `FIRST`, `LAST` and `NOT_IN_ACTUALS` in `pipeline/budgets/sandiego/execution.ts`, and keep the comparison years to those with an adopted book), move a comparison year when a newer annual report is out, then `NODE_USE_ENV_PROXY=1 npx tsx pipeline/budgets/run-execution.ts` and the method doc's "Second figures" table |
+A refresh runs the dataset's own pipeline, then checks every file it wrote against its schema, its receipts and raw-file manifests, its gaps writer (`--check`) and its tests. It ends with a summary:
 
-## Before you start
+```text
+capital  npx tsx pipeline/capital/run.ts --place 0667000                         2 min 14 s
+  outputs  1 changed (data/capital/0667000.json); receipts 14 (2 newer); downloads 3 (1 changed upstream)
+  San Francisco, CA (0667000)
+    Capital plan                   FY2027-28          $5,812,330,114 → $5,901,002,551   +1.5%
+                                   FY2028-29                     new → $4,220,118,000
+  checks   pipeline/capital/gaps.ts --check: in step
+  schema   9 files pass (outputs, receipts and manifests)
+  tests    tests/capital/data.test.ts, ...: passed (41 passed) in 41 s
 
-1. Work on a branch in a clean checkout: `git worktree add ../ml-refresh main`, then `npm ci` there.
-2. Install the system tools the pipelines need: `pdftotext` (poppler-utils), `python3` and `pip install pdfplumber`.
-3. Behind an HTTPS proxy, prefix network runs with `NODE_USE_ENV_PROXY=1`. Set `FAC_API_KEY` if you have one (the public `DEMO_KEY` allows about ten requests an hour).
-4. Run `npm run check && npm test && npm run build` once before changing anything, so you know the starting point is green.
+Needs a look
+  - none
+```
 
-## Order
+**Needs a look** lists what a reviewer should open: a period that disappeared, a settled period that moved more than 1%, an output that shrank by more than a fifth, a file that changed upstream at the same address (a correction), skipped tests, and a file written outside the dataset's declared outputs. It never fails the run: the pipelines' own reconciliations do that. A red run names the failing step and keeps the full log in `.refresh/logs/<dataset>.log`.
 
-Earlier steps feed later ones: per-person figures need population, city records need the Census year, and checkbook and payroll reconciliations compare against Census and workforce figures.
+Then commit `data/` (and any doc the run rewrote) on a branch, and open a pull request with the summary (`--summary summary.md` writes it as Markdown). CI runs everything again, including the browser tests.
 
-1. **Population.** When Census publishes a new vintage (each spring for states, early summer for cities), update the URLs and year lists named above, then rerun the pipelines that use them (steps 2 and 3, and `npm run pipeline:federal`).
-2. **Census finances.** Census publishes state and local finances about two years after each fiscal year. Add the survey year to `pipeline/census/years.ts` (its Individual Unit File zip; from 2022 on the published totals come from the GS00LOCALFIN bulk table). Run `npm run pipeline:census`, then `npm run pipeline:cities`. Census revises recent years when it adds one: revised records get a "Census revised this figure" note automatically (`docs/census-mapping.md`, "Revisions").
-3. **Workforce and pensions.** Bump `LAST_YEAR` / `LATEST_YEAR`, then `npm run pipeline:workforce` and `npm run pipeline:pensions`. Both fail unless the new year equals Census's published tables.
-4. **Federal awards.** When the comment in `pipeline/flows/config.ts` says the next fiscal year is ready, move `FISCAL_YEAR` and `PERIOD`, then `npm run pipeline:flows`. The same run rewrites the trend (`data/flows/trend.json`): it refuses to write unless the new `FISCAL_YEAR` column equals the year's state files to the dollar and its city files within a dollar. Then run `npx tsx pipeline/flows/trend-spotcheck.ts`, which compares every year's national total and three states with USAspending's Spending over Time and rewrites section 6 of `docs/flows-spotchecks.md`; any row off by more than a dollar needs an explanation there before merging. A local cache keeps old responses (`data/raw/flows/`); delete it, or let the scheduled refresh run, to pick up agencies' late corrections to past years.
-5. **Checkbooks.** For each place whose fiscal year has closed (the year each `config.ts` names; most end June 30 or September 30), bump `lastYear` and run `npx tsx pipeline/checkbooks/<place>/run.ts`. Read the run's reconciliation lines: the year's total against the portal's own total, against Census, and against the audited financial report where the place has one. A year that is still being posted belongs in the next refresh.
-6. **Payroll.** Same pattern: bump the year in `pipeline/payroll/<place>/config.ts`, run `npx tsx pipeline/payroll/<place>/run.ts`. Watch the size budgets in `docs/agents/payroll-place.md`.
-7. **Grants.** After checkbooks (their runs rewrite `data/checkbooks/grants/`) and federal awards (the city UEIs come from `data/flows/`): move the subaward years in `pipeline/grants/config.ts` when a federal year closes, run `NODE_USE_ENV_PROXY=1 npx tsx pipeline/grants/run.ts`, then `npx tsx pipeline/grants/spotcheck.ts` and update the spot-check table in `docs/grants-method.md`. Delete `data/raw/grants/` first to pick up primes' late subaward reports for past years.
-8. **Budgets.** Budgets come out on each government's own calendar, not once a year for everyone. When a place releases a proposed or adopted book, add the document and the cycle to its place file (`docs/budgets-adding-a-place.md`, "Write the place file") and run `npm run pipeline:budgets -- --place <id>`. `docs/agents/budget-place.md` is the step-by-step version. Budget and spending so far runs after the budget books and the checkbooks (its comparisons read both): delete each place's `data/raw/budgets/<id>/execution/`, run `NODE_USE_ENV_PROXY=1 npx tsx pipeline/budgets/run-execution.ts`, and read each comparison line it prints; a difference that grows needs a reason in the place's spec before merging (`docs/budgets-method.md`, "Budget and spending so far"). The as-of dates and "in progress" marks come from the data, so a refresh moves them by itself.
-9. **Audits.** Subrecipients and state auditor reports, as in the table above (`docs/findings-method.md`, "Subrecipients" and "State auditor reports").
-10. **Regenerate derived files and docs.** `npx tsx pipeline/census/anomalies-run.ts` (then review `tests/anomalies/allowlist.json`), `npx tsx scripts/queue.ts`, and the spot checks for any dataset whose method changed (`docs/*-spotchecks.md`).
+The rule behind every step: **a new year must reconcile to the source's own published totals, exactly as the old years do.** If a check fails, find out why; never loosen a tolerance or a band to make a new year pass.
 
-Each pipeline is idempotent: rerunning with `--offline` rebuilds from the cached files, and an output is rewritten only when its content changes. So after the first online run, iterate with `--offline`.
+### Options
 
-## How to verify
+| Option | What it does |
+| --- | --- |
+| `--place <place>` | One place, repeatable: an id (`4805000`, `27`), a slug (`tx/austin`, `mn`), a postal code (`MN`), a name (`Austin`) or the dataset's folder (`sf`) |
+| `--offline` | Rebuild from the cache under `data/raw/`; never touch the network |
+| `--fresh` | Fetch cached answers again (`ML_FETCH_MODE=fresh`), for datasets that read it; the others say so and reuse their cache |
+| `--check` | Run no pipeline: validate the files, run the checks and the tests |
+| `--only` | Don't also rebuild the derived datasets that read these (agencies, anomalies, transparency scores) |
+| `--no-tests`, `--plan`, `--summary <file>` | Skip the tests; print what would run and stop; write the summary as Markdown |
 
-1. `npm run check`, then the full tests with the raw files present: `npx vitest run --pool=forks --maxWorkers=1`. With `data/raw/` in place the reconciliation tests that CI skips also run.
-2. `npm run build` and `npm run e2e`.
-3. Read `git diff --stat -- data/`. Expect new years added and a handful of revised records; a rewrite of many old years means a source changed format or the pipeline read the wrong vintage.
-4. Open three pages in the built site (one state, one city, the federal page) and compare one new figure on each with the source document by hand.
-5. Say what changed in the pull request: new years, revised records and anything readers would notice. The Corrections page (`corrections()` in `site/pages/info.ts`) has no log yet; it says corrections will be listed from launch, so once the site is launched, add the update there too.
-6. Open a pull request. CI runs everything again, including the browser tests.
+Also: `list [<dataset>]` (every dataset, or one with its places and settings), `group:<name>` (what the scheduled workflow runs in a group), `all --check` (validate and test everything), `docs` (rewrite the generated part of this page and of the workflow).
+
+Name several datasets and the command runs them in the order they read each other (`npm run refresh -- census cities workforce pensions`), then the derived datasets that read them. Each pipeline is idempotent: a rerun rewrites only files whose content changed, so after one online run, iterate with `--offline`.
+
+## What runs by itself
+
+`.github/workflows/refresh.yml` runs every dataset that can run unattended (`runs: scheduled` below), on its group's schedule, with the same command. It pushes the result to the `data-refresh` branch (`data-refresh-failed` when a check failed), never to `main`, with the change summary as the commit message and the job summary. One refresh runs at a time. Merging that branch is the same review as any other refresh (`docs/operations.md`).
+
+The rest are run by a maintainer (`by hand`: large downloads behind crawl delays, a key, or a person adding a budget book) or kept by a person (`a person`: hand-checked evidence, which the command validates and dates but never runs). `status` says which, and how old each one is.
+
+## Before the first refresh
+
+1. Work in a clean checkout on a branch: `git worktree add ../ml-refresh main`, then `npm ci` there.
+2. Install what the pipelines call: `pdftotext` (poppler-utils), `unzip`, `python3` and `pip install pdfplumber`. Set `FAC_API_KEY` if you have one (the public `DEMO_KEY` allows about ten requests an hour). The command warns when a dataset needs something that is missing.
+3. Run `npm run check && npm test && npm run build` once, so you know the starting point is green.
+
+## When several are due
+
+Earlier datasets feed later ones: per-person figures need population, city records need the Census year, and checkbook and payroll reconciliations compare against Census and workforce figures. The `After` column below is that order; in a year with many releases:
+
+1. The population vintage, when Census publishes one: the settings in `census`, `cities` and `federal` (keep the three in step), then those datasets.
+2. `census`, then `cities` (Census adds a survey year about two years after the fiscal year).
+3. `workforce` and `pensions`.
+4. `flows`, once its fiscal year is ready.
+5. `checkbooks` and `payroll`, place by place, as each fiscal year closes.
+6. `grants` (it reads the checkbooks and flows), `budgets` and `budget-execution` as books come out.
+7. `subrecipients` and `auditor-reports`.
+
+The derived datasets (`agencies`, `anomalies`, `transparency-scores`) rebuild by themselves after the datasets they read.
+
+## Before merging
+
+1. Read **Needs a look**, and explain each item in the pull request (or fix it).
+2. Open three pages in a fresh build (one state, one city, the federal page) and compare one new figure on each with the source document.
+3. Say what changed in the pull request: new years, revised records, anything readers would notice. Census revisions get their notes automatically; a revision of more than a few percent deserves a line in `docs/data-anomalies.md`.
 
 ## What usually breaks
 
-- **The source moved or renamed a file.** New years often live at a new URL pattern, or a column is renamed (Census's state codes changed scheme in 2017; Minnesota's payroll columns changed in 2016). Fix the config or reader; keep the old years reading as before, with a test for each.
+- **The source moved or renamed a file.** New years often live at a new address, or a column is renamed (Census's state codes changed scheme in 2017; Minnesota's payroll columns changed in 2016). Fix the setting or the reader; keep the old years reading as before, with a test for each.
 - **A bot block or a new robots.txt rule.** A 403 from CloudFront, Akamai or Cloudflare, or a challenge page, stops the run by design. Never route around it: record it in `data/inventory/<id>.json` and, for readers, in `data/gaps.json`.
 - **Reconciliation bands.** Checkbook and payroll runs compare each year with Census and with audited reports within a band. A new year outside the band is a finding to explain (a one-off transfer, a reorganization), recorded with the explanation the config already supports, never a wider band.
-- **Census revisions.** Adding a year can change the last two or three years. The notes are automatic, but read the diff: a revision larger than a few percent deserves a line in `docs/data-anomalies.md`.
-- **Fresh checkouts re-fetch everything.** A checkout without `data/raw/` downloads every file again. Manifests must replace an entry, never add a second one for the same file (`upsertEntry` in `pipeline/lib/manifest.ts`; `tests/manifest.test.ts` checks the committed manifests).
-- **Size budgets.** Payee ledgers and payroll files have size limits (`docs/agents/payroll-place.md`, `pipeline/checkbooks/lib/ledger.ts`); a new year can push a large place over. The build also fails past 50 KB of JavaScript per page or 8 s of build time.
-- **Formatting.** Regenerated JSON must pass `prettier --check`; pipelines write through `writeJsonIfChanged`, which formats it, so a failure here usually means a file was written another way.
-- **Rate limits and outages.** FAC's `DEMO_KEY` allows about ten requests an hour; USAspending and Census occasionally time out. Rerun later; cached files are reused.
+- **Stale caches.** Until a dataset reads `ML_FETCH_MODE` (the shared fetch client, in progress), a cached answer is reused while its sha256 matches; `--fresh` then says so, and deleting the dataset's folder under `data/raw/` is the way to fetch again. A checkout without `data/raw/` fetches everything.
+- **Size budgets.** Payee ledgers and payroll files have size limits (`docs/agents/payroll-place.md`, `pipeline/checkbooks/lib/ledger.ts`); a new year can push a large place over. The build fails past 50 KB of JavaScript per page; a slow build only warns (`docs/operations.md`, "Build time").
+- **Rate limits and outages.** FAC's `DEMO_KEY` allows about ten requests an hour; USAspending and Census occasionally time out. Rerun later: cached files are reused.
+
+## Adding a dataset
+
+Add an entry to `LAYERS` in `pipeline/layers.ts` (the `capital` entry is the model), then run `npm run refresh -- docs`. The tests in `tests/refresh/` fail until every file the dataset writes, every receipt and its entry point belong to it, and until this page and the workflow match the registry.
+
+<!-- generated by `npm run refresh -- docs` from pipeline/layers.ts: begin -->
+
+## Datasets
+
+| Dataset | What | Group | Runs | After |
+| --- | --- | --- | --- | --- |
+| [census](#census) | State finances (Census) | quarterly | scheduled (quarterly) | - |
+| [cities](#cities) | City finances (Census) | quarterly | scheduled (quarterly) | census |
+| [federal](#federal) | Federal budget (Treasury) | monthly | scheduled (monthly) | - |
+| [prices](#prices) | Consumer prices (BLS CPI-U) | monthly | paused | - |
+| [flows](#flows) | Federal awards (USAspending) | monthly | scheduled (monthly) | - |
+| [geo](#geo) | State boundaries (Census) | yearly | scheduled (yearly) | - |
+| [findings](#findings) | Audit findings (FAC) | weekly | scheduled (weekly) | transparency-fac |
+| [transparency-fac](#transparency-fac) | Single audit dates (FAC) | weekly | scheduled (weekly) | - |
+| [transparency-scores](#transparency-scores) | Transparency scores | derived | after its inputs | transparency-fac, transparency-evidence |
+| [transparency-evidence](#transparency-evidence) | Transparency evidence | manual | a person | - |
+| [subrecipients](#subrecipients) | Subrecipients' single audits (FAC) | yearly | by hand | findings |
+| [auditor-reports](#auditor-reports) | State auditors' reports | yearly | by hand | - |
+| [workforce](#workforce) | Public employment (Census ASPEP) | yearly | scheduled (yearly) | - |
+| [pensions](#pensions) | Public pensions (Census ASPP) | yearly | scheduled (yearly) | - |
+| [local](#local) | Local governments (Census) | yearly | by hand | cities, workforce |
+| [budgets](#budgets) | Budgets (budget books) | release | by hand | census |
+| [budget-execution](#budget-execution) | Budget and spending so far | monthly | scheduled (monthly) | budgets, checkbooks |
+| [checkbooks](#checkbooks) | Checkbooks (payments) | yearly | by hand | census |
+| [payroll](#payroll) | Payroll | yearly | by hand | workforce |
+| [grants](#grants) | Grants | monthly | scheduled (monthly) | checkbooks, flows |
+| [contracts](#contracts) | Contracts and purchasing | monthly | scheduled (monthly) | - |
+| [capital](#capital) | Capital budgets | monthly | scheduled (monthly) | - |
+| [tax-breaks](#tax-breaks) | Tax breaks (tax expenditure reports) | release | scheduled (release) | - |
+| [agencies](#agencies) | Agency crosswalk | derived | after its inputs | budgets, checkbooks, payroll, findings |
+| [anomalies](#anomalies) | Census anomaly scan | derived | after its inputs | census, cities |
+| [fiscal](#fiscal) | Fiscal condition (not available) | manual | a person | - |
+| [inventory](#inventory) | Source inventory and build queue | manual | a person | - |
+
+## Dataset notes
+
+### census
+
+State finances (Census).
+
+- **Run.** `npm run refresh -- census`: scheduled quarterly
+- **Entry point.** `pipeline/census/run.ts`
+- **Writes.** `data/places/<state>.json`, `data/census/published-lines.json`, `data/mappings/*.json`
+- **Receipts.** `data/sources/census.json`, `data/raw-manifests/census.json`
+- **Setting.** `unitZips` in `pipeline/census/years.ts`: add each new survey year's Individual Unit File when Census publishes it (about two years after the fiscal year)
+- **Setting.** `POPULATION_FILES` in `pipeline/census/years.ts`: the population vintage; keep it in step with pipeline/cities/config.ts and pipeline/federal/config.ts
+- **Due.** 21 months after the next year ends, our allowance because Census publishes state finances about two years after the fiscal year
+- **Note.** Census revises its recent years when it adds one; revised records get a "Census revised this figure" note by themselves (docs/census-mapping.md, "Revisions"). A revision of more than a few percent deserves a line in docs/data-anomalies.md.
+- **Needs.** `unzip`
+- **Tests.** `tests/census/*.test.ts`, `tests/schema.test.ts`
+- **Method.** [docs/census-mapping.md](census-mapping.md)
+
+### cities
+
+City finances (Census).
+
+- **Run.** `npm run refresh -- cities`: scheduled quarterly
+- **Entry point.** `pipeline/cities/run.ts`
+- **Writes.** `data/places/<city>.json`, `data/cities.json`
+- **Receipts.** `data/sources/cities.json`, `data/raw-manifests/cities.json`
+- **Setting.** `FINANCE_YEARS` in `pipeline/cities/config.ts`: add the new survey year after census has it
+- **Due.** 21 months after the next year ends, our allowance because Census publishes local finances about two years after the fiscal year
+- **Tests.** `tests/cities/*.test.ts`
+- **Method.** [docs/cities-method.md](cities-method.md)
+
+### federal
+
+Federal budget (Treasury).
+
+- **Run.** `npm run refresh -- federal`: scheduled monthly
+- **Entry point.** `pipeline/federal/run.ts`
+- **Writes.** `data/places/us.json`, `data/federal/summary.json`, `data/federal/ytd.json`, `data/federal/functions-*.json`
+- **Receipts.** `data/sources/federal.json`, `data/raw-manifests/federal.json`
+- **Setting.** `CENSUS_2025_URL` in `pipeline/federal/config.ts`: the population vintage, when Census publishes a new one
+- **Tests.** `tests/federal/*.test.ts`
+- **Method.** [docs/federal-spot-checks.md](federal-spot-checks.md)
+
+### prices
+
+Consumer prices (BLS CPI-U).
+
+- **Run.** `npm run refresh -- prices`: scheduled monthly
+- **Paused.** no allowed source serves BLS's values (docs/operations.md, "Documented public APIs"); an online run keeps the committed file and says SKIPPED
+- **Entry point.** `pipeline/prices/run.ts`
+- **Writes.** `data/prices/cpi-u.json`
+- **Receipts.** `data/sources/prices.json`, `data/raw-manifests/prices.json`
+- **Note.** Resume only through an allowed source, and record the ruling in docs/operations.md.
+- **Tests.** `tests/prices/*.test.ts`
+- **Method.** [docs/operations.md](operations.md)
+
+### flows
+
+Federal awards (USAspending).
+
+- **Run.** `npm run refresh -- flows`: scheduled monthly
+- **Entry point.** `pipeline/flows/run.ts`
+- **Writes.** `data/flows/national.json`, `data/flows/trend.json`, `data/flows/<id>.json`
+- **Receipts.** `data/sources/flows.json`, `data/raw-manifests/flows.json`
+- **Setting.** `FISCAL_YEAR` in `pipeline/flows/config.ts`: and PERIOD: move once the next year's submissions are certified and its population estimate exists (the comment there explains the timing)
+- **Due.** 9 months after the next year ends, our allowance because a federal fiscal year needs certified submissions and a Census population estimate
+- **By hand.** `npx tsx pipeline/flows/trend-spotcheck.ts`: after FISCAL_YEAR moves: compares every year with USAspending's Spending over Time and rewrites section 6 of docs/flows-spotchecks.md; a row off by more than a dollar needs an explanation there
+- **By hand.** `npx tsx pipeline/flows/spotcheck.ts`: the place spot checks in docs/flows-spotchecks.md
+- **Note.** The run rewrites the trend (data/flows/trend.json) from 2019 to FISCAL_YEAR and refuses to write unless the new year equals the year's state files to the dollar.
+- **Note.** Agencies correct past years late. Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Tests.** `tests/flows/*.test.ts`
+- **Method.** [docs/flows-spotchecks.md](flows-spotchecks.md)
+
+### geo
+
+State boundaries (Census).
+
+- **Run.** `npm run refresh -- geo`: scheduled yearly
+- **Entry point.** `pipeline/geo/run.ts`
+- **Writes.** `data/geo/states.json`
+- **Receipts.** `data/sources/geo.json`, `data/raw-manifests/geo.json`
+- **Tests.** none of its own yet
+- **Method.** [docs/ARCHITECTURE.md](ARCHITECTURE.md)
+
+### findings
+
+Audit findings (FAC).
+
+- **Run.** `npm run refresh -- findings`: scheduled weekly
+- **Entry point.** `pipeline/findings/run.ts`
+- **Writes.** `data/findings/summary.json`, `data/findings/<id>.json`
+- **Receipts.** `data/sources/findings.json`, `data/raw-manifests/findings.json`
+- **By hand.** `npx tsx pipeline/findings/spotcheck.ts`: prints the spot-check table for docs/findings-method.md
+- **By hand.** `npx tsx pipeline/findings/aln-titles.ts`: rewrites the program titles (aln-titles.json) from the flows cache
+- **Needs.** `FAC_API_KEY`
+- **Tests.** `tests/findings/findings.test.ts`
+- **Method.** [docs/findings-method.md#refreshing](findings-method.md#refreshing)
+
+### transparency-fac
+
+Single audit dates (FAC).
+
+- **Run.** `npm run refresh -- transparency-fac`: scheduled weekly
+- **Entry point.** `pipeline/transparency/fac.ts`
+- **Writes.** `data/transparency/fac-single-audit.json`
+- **Receipts.** `data/sources/transparency.json`, `data/raw-manifests/transparency.json`
+- **Needs.** `FAC_API_KEY`
+- **Tests.** `tests/transparency/fac-audits.test.ts`
+- **Method.** [docs/transparency-criteria.md](transparency-criteria.md)
+
+### transparency-scores
+
+Transparency scores.
+
+- **Run.** `npm run refresh -- transparency-scores`: after its inputs
+- **Entry point.** `pipeline/transparency/score.ts`
+- **Writes.** `data/transparency/scores.json`
+- **Tests.** `tests/transparency/score.test.ts`
+- **Method.** [docs/transparency-criteria.md](transparency-criteria.md)
+
+### transparency-evidence
+
+Transparency evidence.
+
+- **Run.** none: checked only: a person, because each state's criteria are read by a person in a browser, with the dates they checked
+- **Writes.** `data/transparency/<state>.json`, `data/transparency/volcker-and-acfr-pending.json`, `docs/transparency-normalization.md`
+- **Due.** when a place was last checked more than 365 days ago
+- **By hand.** `npx tsx pipeline/transparency/normalize.ts`: applies one rule per criterion to every state and lists each change; --write applies them and rewrites docs/transparency-normalization.md
+- **By hand.** `npx tsx pipeline/transparency/volcker.ts`: criteria 13 to 16 from the Volcker Alliance's workbook, when a new edition is out
+- **Tests.** `tests/transparency/normalize.test.ts`, `tests/transparency/notes.test.ts`
+- **Method.** [docs/transparency-normalization.md](transparency-normalization.md)
+
+### subrecipients
+
+Subrecipients' single audits (FAC).
+
+- **Run.** `npm run refresh -- subrecipients`: by hand, because the public DEMO_KEY takes hours; it needs a FAC_API_KEY
+- **Entry point.** `pipeline/findings/subrecipients/run.ts`
+- **Writes.** `data/subrecipients/*.json`, `docs/findings-subrecipients-report.md`
+- **Receipts.** `data/sources/findings-subrecipients.json`, `data/raw-manifests/findings-subrecipients.json`, `data/raw-manifests/findings-subrecipients-spotcheck.json`
+- **Setting.** `YEARS` in `pipeline/findings/subrecipients/fetch.ts`: move once a new audit year has filled in (most audits are due nine months after the fiscal year ends)
+- **Due.** 15 months after the next year ends, our allowance because single audits are due nine months after the fiscal year, and a year fills in after that
+- **By hand.** `npx tsx pipeline/findings/subrecipients/spotcheck.ts`: the spot-check table in docs/findings-method.md
+- **Note.** Review new names in docs/findings-subrecipients-report.md into aliases.json.
+- **Needs.** `FAC_API_KEY`
+- **Tests.** `tests/findings/subrecipients.test.ts`
+- **Method.** [docs/findings-method.md#subrecipients](findings-method.md#subrecipients)
+
+### auditor-reports
+
+State auditors' reports.
+
+- **Run.** `npm run refresh -- auditor-reports [--place <place>]`: by hand, because each office's robots.txt and terms are reread by a person before a run
+- **Entry point.** `pipeline/auditor-reports/run.ts`
+- **Writes.** `data/auditor-reports/*.json`
+- **Receipts.** `data/sources/auditor-reports.json`, `data/raw-manifests/auditor-reports.json`
+- **Gaps.** its `auditor_reports` entries in `data/gaps.json`
+- **Setting.** `OFFICES` in `pipeline/auditor-reports/offices.ts`: each office's lists, robots.txt and terms
+- **By hand.** `npx tsx pipeline/auditor-reports/record.ts`: after changing offices.ts: records the triage in data/inventory/ and data/gaps.json
+- **Note.** The lists change as reports come out. Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Tests.** `tests/auditor-reports/*.test.ts`
+- **Method.** [docs/findings-method.md#state-auditor-reports](findings-method.md#state-auditor-reports)
+
+### workforce
+
+Public employment (Census ASPEP).
+
+- **Run.** `npm run refresh -- workforce`: scheduled yearly
+- **Entry point.** `pipeline/workforce/run.ts`
+- **Writes.** `data/workforce/<id>.json`, `data/workforce/functions.json`, `data/workforce/published-totals.json`
+- **Receipts.** `data/sources/workforce.json`, `data/raw-manifests/workforce.json`
+- **Setting.** `LAST_YEAR` in `pipeline/workforce/config.ts`: the newest ASPEP year
+- **Due.** 11 months after the next year ends, our allowance because the 2025 survey (March 2025) was published by December 2026
+- **Note.** The run fails unless the new year equals Census's published tables.
+- **Tests.** `tests/workforce/*.test.ts`
+- **Method.** [docs/workforce-method.md](workforce-method.md)
+
+### pensions
+
+Public pensions (Census ASPP).
+
+- **Run.** `npm run refresh -- pensions`: scheduled yearly
+- **Entry point.** `pipeline/pensions/run.ts`
+- **Writes.** `data/pensions/census-summary-tables.json`, `data/pensions/<state>.json`, `data/pensions/<city>.json`
+- **Receipts.** `data/sources/pensions.json`, `data/raw-manifests/pensions.json`
+- **Setting.** `LATEST_YEAR` in `pipeline/pensions/sources.ts`: the newest ASPP survey year
+- **Due.** 11 months after the next year ends, our allowance because the 2025 survey was published by December 2026
+- **Tests.** `tests/pensions/*.test.ts`
+- **Method.** [docs/pensions-method.md](pensions-method.md)
+
+### local
+
+Local governments (Census).
+
+- **Run.** `npm run refresh -- local [--place <place>]`: by hand, because it reads the cities and workforce pipelines' raw caches, which only a machine that ran them has
+- **Entry point.** `pipeline/local/run.ts`
+- **Writes.** `data/local/*.json`
+- **Receipts.** `data/sources/local.json`, `data/raw-manifests/local.json`
+- **Gaps.** its `local` entries in `data/gaps.json`
+- **Setting.** `EMPLOYEE_YEARS` in `pipeline/local/config.ts`: and SCHOOL_YEARS; finance years follow pipeline/census/years.ts
+- **Check.** `pipeline/local/gaps.ts --check` runs with every refresh
+- **Tests.** `tests/local/*.test.ts`
+- **Method.** [docs/agents/local-place.md](agents/local-place.md)
+
+### budgets
+
+Budgets (budget books).
+
+- **Run.** `npm run refresh -- budgets [--place <place>]`: by hand, because a person adds each new book to the place's file once it is published; reading PDFs needs pdftotext and pdfplumber
+- **Entry point.** `pipeline/budgets/run.ts`
+- **Writes.** `data/budgets/*/fy*.json`, `data/budgets/*/census-crosscheck.json`
+- **Receipts.** `data/sources/budgets-<id>.json`, `data/raw-manifests/budgets-<id>.json`
+- **Gaps.** its `budget` entries in `data/gaps.json`
+- **Setting.** `cycles` in `pipeline/budgets/{folder}/{id}.ts`: add the proposed book when it is released and the adopted book after passage (docs/budgets-adding-a-place.md, "Write the place file")
+- **Due.** 0 months after the next year begins, our allowance because a fiscal year's adopted budget is passed before the year begins
+- **Note.** docs/agents/budget-place.md is the step-by-step version. A blocked place writes nothing; its downloads are kept for the next run.
+- **Needs.** `pdftotext`, `python3`, `pdfplumber`
+- **Tests.** `tests/budgets/*.test.ts`, `!tests/budgets/execution*.test.ts`
+- **Method.** [docs/budgets-method.md](budgets-method.md)
+
+### budget-execution
+
+Budget and spending so far.
+
+- **Run.** `npm run refresh -- budget-execution [--place <place>]`: scheduled monthly
+- **Entry point.** `pipeline/budgets/run-execution.ts`
+- **Writes.** `data/budgets/*/execution.json`
+- **Receipts.** `data/sources/budgets-execution-*.json`, `data/raw-manifests/budget-execution-*.json`
+- **Setting.** `YEARS` in `pipeline/budgets/{folder}/execution.ts`: add the new fiscal year when the dataset has it (Austin: FY and QUARTER; Boston: FY and the quoted definition; San Diego: FIRST, LAST and NOT_IN_ACTUALS)
+- **Due.** 2 months after the next year begins, our allowance because a dataset usually adds the new fiscal year within its first months
+- **Note.** Read each comparison line the run prints: a difference that grows needs a reason in the place's spec before merging, and a newer annual report can move a comparison year.
+- **Note.** Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Needs.** `pdftotext`
+- **Tests.** `tests/budgets/execution*.test.ts`
+- **Method.** [docs/budgets-method.md#budget-and-spending-so-far](budgets-method.md#budget-and-spending-so-far)
+
+### checkbooks
+
+Checkbooks (payments).
+
+- **Run.** `npm run refresh -- checkbooks [--place <place>]`: by hand, because a full run downloads gigabytes behind crawl delays (Baltimore asks for 60 seconds between requests)
+- **Entry point.** `pipeline/checkbooks/{folder}/run.ts`
+- **Writes.** `data/checkbooks/*.json`, `data/checkbooks/payees/*.json`, `data/checkbooks/grants/*.json`, `data/checkbooks/LICENSES.md`
+- **Receipts.** `data/sources/checkbooks-*.json`, `data/raw-manifests/checkbooks-*.json`
+- **Gaps.** its `checkbook` entries in `data/gaps.json`
+- **Setting.** `lastYear` in `pipeline/checkbooks/{folder}/config.ts`: the latest complete fiscal year, once the portal has all of it
+- **Due.** 3 months after the next year ends, our allowance because a portal posts a year's last payments within a few months of the year's end
+- **Note.** Read the run's reconciliation lines: the year's total against the portal's own total, against Census, and against the audited financial report where there is one. A year still being posted belongs in the next refresh.
+- **Tests.** `tests/checkbooks/*.test.ts`
+- **Method.** [docs/checkbooks-method.md](checkbooks-method.md)
+
+### payroll
+
+Payroll.
+
+- **Run.** `npm run refresh -- payroll [--place <place>]`: by hand, because it downloads large files behind crawl delays and visit hours
+- **Entry point.** `pipeline/payroll/{folder}/run.ts`
+- **Writes.** `data/payroll/*.json`
+- **Receipts.** `data/sources/payroll-*.json`, `data/raw-manifests/payroll-*.json`
+- **Gaps.** its `payroll` entries in `data/gaps.json`
+- **Setting.** `lastYear` in `pipeline/payroll/{folder}/config.ts`: or the year list, once the publisher has the year
+- **Due.** 4 months after the next year ends, our allowance because a payroll file usually has a year within a few months of its end
+- **Check.** `pipeline/payroll/gaps.ts --check` runs with every refresh
+- **Note.** Watch the size budgets in docs/agents/payroll-place.md.
+- **Tests.** `tests/payroll/*.test.ts`
+- **Method.** [docs/workforce-method.md](workforce-method.md)
+
+### grants
+
+Grants.
+
+- **Run.** `npm run refresh -- grants [--place <place>]`: scheduled monthly
+- **Entry point.** `pipeline/grants/run.ts`
+- **Writes.** `data/grants/*.json`
+- **Receipts.** `data/sources/grants.json`, `data/raw-manifests/grants.json`, `data/raw-manifests/grants-spotcheck.json`
+- **Gaps.** its `grants` entries in `data/gaps.json`
+- **Setting.** `SUBAWARD_LAST_YEAR` in `pipeline/grants/config.ts`: and SUBAWARD_SETTLED_THROUGH, when a federal year closes
+- **Setting.** `csvFiles` in `pipeline/grants/portals.ts`: California's Grants Portal posts one award file a fiscal year: add its address, read from the dataset's page
+- **Due.** 12 months after the next year ends, our allowance because primes report a federal year's subawards over the following year
+- **By hand.** `npx tsx pipeline/grants/spotcheck.ts`: the subaward spot check; update its table in docs/grants-method.md
+- **Note.** Primes report subawards for past years late. Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Tests.** `tests/grants/*.test.ts`
+- **Method.** [docs/grants-method.md](grants-method.md)
+
+### contracts
+
+Contracts and purchasing.
+
+- **Run.** `npm run refresh -- contracts [--place <place>]`: scheduled monthly
+- **Entry point.** `pipeline/contracts/run.ts`
+- **Writes.** `data/contracts/*.json`
+- **Receipts.** `data/sources/contracts.json`, `data/raw-manifests/contracts.json`
+- **Gaps.** its `contracts` entries in `data/gaps.json`
+- **Setting.** `LA_YEARS` in `pipeline/contracts/louisiana/place.ts`: when Louisiana's Office of State Procurement posts a new year's workbook and annual report; the other datasets' years move with their data
+- **Check.** `pipeline/contracts/record.ts --check` runs with every refresh
+- **By hand.** `npx tsx pipeline/contracts/record.ts`: after rereading the candidates' robots.txt and terms and updating triage.ts (and its date)
+- **Note.** Each run stops unless its sums equal the publisher's totals by year. Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Needs.** `pdftotext`
+- **Tests.** `tests/contracts/*.test.ts`
+- **Method.** [docs/contracts-method.md](contracts-method.md)
+
+### capital
+
+Capital budgets.
+
+- **Run.** `npm run refresh -- capital [--place <place>]`: scheduled monthly
+- **Entry point.** `pipeline/capital/run.ts`
+- **Writes.** `data/capital/*.json`
+- **Receipts.** `data/sources/capital.json`, `data/raw-manifests/capital.json`
+- **Gaps.** its `capital` entries in `data/gaps.json`
+- **Setting.** `resource ids` in `pipeline/capital/boston/place.ts`: Boston posts each spring's plan as a new file
+- **Check.** `pipeline/capital/gaps.ts --check` runs with every refresh
+- **Note.** The periods move with each dataset (New York City adds each July's adopted budget, San Francisco each summer's two-year budget, San Diego each adopted year), and each period must equal the portal's own sum. Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Needs.** `pdftotext`
+- **Tests.** `tests/capital/*.test.ts`
+- **Method.** [docs/capital-method.md](capital-method.md)
+
+### tax-breaks
+
+Tax breaks (tax expenditure reports).
+
+- **Run.** `npm run refresh -- tax-breaks [--place <place>]`: scheduled release
+- **Entry point.** `pipeline/tax-breaks/run.ts`
+- **Writes.** `data/tax-breaks/*.json`
+- **Receipts.** `data/sources/tax-breaks.json`, `data/raw-manifests/tax-breaks.json`
+- **Gaps.** its `tax_breaks` entries in `data/gaps.json`
+- **Setting.** `the report's address` in `pipeline/tax-breaks/{folder}/place.ts`: a new edition has a new address (and new year words); Massachusetts reads a new fy folder of its budget site
+- **Due.** 12 months after the next year ends, our allowance because states publish a new edition every year or two
+- **Check.** `pipeline/tax-breaks/gaps.ts --check` runs with every refresh
+- **Note.** The run stops if a quoted definition is no longer in the report, a column changed, or a line doesn't match the report's printed totals (a new difference in the report's own arithmetic has to be named in the reader).
+- **Needs.** `pdftotext`
+- **Tests.** `tests/tax-breaks/*.test.ts`
+- **Method.** [docs/tax-breaks-method.md](tax-breaks-method.md)
+
+### agencies
+
+Agency crosswalk.
+
+- **Run.** `npm run refresh -- agencies [--place <place>]`: after its inputs
+- **Entry point.** `pipeline/agencies/run.ts`
+- **Writes.** `data/agencies/*.json`, `docs/agencies-report.md`
+- **Note.** A new name needs a person: read docs/agencies-report.md and add aliases to pipeline/agencies/aliases/<id>.json.
+- **Tests.** `tests/agencies/*.test.ts`
+- **Method.** [docs/agencies-method.md](agencies-method.md)
+
+### anomalies
+
+Census anomaly scan.
+
+- **Run.** `npm run refresh -- anomalies`: after its inputs
+- **Entry point.** `pipeline/census/anomalies-run.ts`
+- **Writes.** `docs/data-anomalies.md`, `docs/archive/data-anomalies-*.md`
+- **By hand.** `npx tsx pipeline/census/anomalies-run.ts --classify`: redrafts tests/anomalies/allowlist.json once every new case has been looked at (needs data/raw)
+- **Tests.** `tests/anomalies/*.test.ts`
+- **Method.** [docs/census-mapping.md](census-mapping.md)
+
+### fiscal
+
+Fiscal condition (not available).
+
+- **Run.** none: checked only: a person, because there is no usable national source; a person rereads NASBO's terms and Pew's robots.txt
+- **Gaps.** its `fiscal` entries in `data/gaps.json`
+- **Setting.** `checked` in `data/gaps.json`: the dates of the fiscal entries, once rechecked
+- **Due.** when a place was last checked more than 365 days ago
+- **Tests.** `tests/fiscal/*.test.ts`
+- **Method.** [docs/fiscal-method.md](fiscal-method.md)
+
+### inventory
+
+Source inventory and build queue.
+
+- **Run.** none: checked only: a person, because each place's sources are surveyed by a person or an agent (docs/agents/inventory-place.md)
+- **Writes.** `data/inventory/*.json`, `docs/agents/queue.md`
+- **Due.** when a place was last checked more than 365 days ago
+- **By hand.** `npx tsx scripts/queue.ts`: regenerates docs/agents/queue.md from data/inventory/
+- **Tests.** `tests/inventory.test.ts`
+- **Method.** [docs/agents/inventory-place.md](agents/inventory-place.md)
+
+<!-- generated: end -->

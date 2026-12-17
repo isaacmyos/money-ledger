@@ -4,26 +4,22 @@
 
 ## What runs when (UTC)
 
-| Group | When | Runs |
-| --- | --- | --- |
-| federal | 12th and 20th of each month, 07:17 (about the 8th business day after the Treasury MTS release, then a second pass) | `npm run pipeline:federal` |
-| prices | 17th of each month, 09:41 | `npm run pipeline:prices` (BLS CPI-U; paused, see below: it keeps the committed data, prints a `prices: SKIPPED` line and exits 0) |
-| flows | 3rd of each month, 06:23 | `npm run pipeline:flows` (USAspending) |
-| transparency | Mondays, 05:47 | `pipeline/transparency/fac.ts`, `score.ts`, and `pipeline/findings/run.ts` if it exists |
-| quarterly | 5th of January, April, July and October, 04:13 | census, cities, geo; each detects new releases and leaves the data unchanged when there are none |
+Each dataset's group in `pipeline/layers.ts` decides when it runs, and the workflow's `schedule:` list is written from it (`npm run refresh -- docs`; a test fails when they differ). The crons, with the datasets each one runs, are at the top of `refresh.yml`; `docs/REFRESH.md` lists every dataset and who runs it. In short: FAC audits weekly; Treasury, USAspending and the place datasets whose periods move with their data (budget execution, grants, contracts, capital) monthly, with a second Treasury pass on the 20th; Census finances quarterly; the unattended yearly and release datasets (boundaries, workforce, pensions, tax breaks) quarterly, to catch upstream corrections. The derived datasets (agencies, the anomaly scan, transparency scores) run after the datasets they read. Prices are paused and not scheduled (see below).
 
-Run any group by hand from the Actions tab: "Refresh data", Run workflow, pick a group (or `all`).
+Run any group or one dataset by hand from the Actions tab: "Refresh data", Run workflow, pick a group (or `all`), or type a dataset's id. "Only print what would run" lists the commands without running them.
 
-One refresh runs at a time (`concurrency: data-refresh`). Each job has a 30 minute limit.
+One refresh runs at a time (`concurrency: data-refresh`). Each job has a two-hour limit.
 
 ## What each run does
 
-1. Checks out `main`, installs Node 22 and `npm ci`.
-2. Starts from `data-refresh` if it exists, rebased on `main` (if the rebase conflicts, it starts again from `main`).
-3. Runs the group's pipelines, then `npm run check`, `npm test` and `npm run build`. The new data isn't committed yet at this point, and CI builds refuse uncommitted inputs, so this step sets `ML_ALLOW_UNCOMMITTED=1`: the build then goes ahead, prints the uncommitted files, and records them in `dist/build-info.json` (`"clean": false`, `"allowedUncommitted": true`). No other job sets it.
-4. If `data/` changed, commits as `github-actions[bot]` with the `git diff --stat` in the message.
-5. Pushes to `data-refresh` when everything passed, or to `data-refresh-failed` when a pipeline or check failed. Nothing changed means nothing is pushed.
-6. Writes a job summary: changes, reconciliation and test results, and (on failure) the log tails.
+1. The plan job asks the command which targets the cron (or the choice) means: `npx tsx pipeline/refresh/cli.ts plan --schedule "<cron>"`.
+2. For each target, one after another: checks out `main`, installs Node 22, poppler-utils and unzip, and `npm ci`.
+3. Starts from `data-refresh` if it exists, rebased on `main` (if the rebase conflicts, it starts again from `main`).
+4. Runs `npx tsx pipeline/refresh/cli.ts <target> --summary summary.md`: each dataset's pipeline, then its schemas, receipts and manifests, its gaps checks and its tests, and the change summary.
+5. Runs `npm run check`, `npm test` and `npm run build`. The new data isn't committed yet at this point, and CI builds refuse uncommitted inputs, so this step sets `ML_ALLOW_UNCOMMITTED=1`: the build then goes ahead, prints the uncommitted files, and records them in `dist/build-info.json` (`"clean": false`, `"allowedUncommitted": true`). No other job sets it.
+6. If `data/`, `docs/` or `tests/anomalies/` changed, commits as `github-actions[bot]` with the change summary as the message.
+7. Pushes to `data-refresh` when everything passed, or to `data-refresh-failed` when a pipeline or check failed. Nothing changed means nothing is pushed.
+8. Writes the change summary ("Needs a look" first) as the job summary, with log tails on failure.
 
 ## Build checks
 
@@ -55,7 +51,7 @@ Reviewed and not on the list (checked 2026-12-12):
 - **CKAN `/datastore/dump/`**: CKAN documents it under "Downloading Resources", as a file download, not as part of the Data API, and these portals disallow `/datastore/*` separately.
 - **Socrata `/api/views/`**: not in the SODA documentation, which documents `/resource/` and, for SODA 3.0, `/api/v3/views/` (that one needs an app token; add it only if a pipeline uses it). The Open Checkbook app's own `/api/totals.json` is not a documented API and stays refused.
 - **api.sf.gov**: no API documentation found, and our URLs there are PDF file downloads, which robots.txt governs.
-- **api.bls.gov `/publicAPI/`**: the documentation (www.bls.gov/developers/) answers our User-Agent with an Akamai 403, and data.bls.gov disallows all, so we couldn't confirm it from the publisher's own pages. No other allowed source serves the same values (checked 2026-12-12, honest User-Agent, robots.txt first): download.bls.gov and www.bls.gov answer even `/robots.txt` with an Akamai 403; FRED's robots.txt allows `fredgraph.csv`, but its Terms of Use license browser or app access for personal use and forbid storing or caching FRED content without written consent, and its API needs a key; www.treasurydirect.gov disallows all; Fiscal Data's TIPS and CPI Data has only TIPS reference CPI, which fills October 2025 with Treasury's fallback index instead of BLS's missing value. So the prices refresh is paused (`REFRESH_PAUSED` in `pipeline/prices/config.ts`): an online run makes no request, keeps `data/prices/cpi-u.json` as committed, prints `prices: SKIPPED, ...` (also in the job summary) and exits 0. The site's prices notes say when the data was last updated. `--offline` still rebuilds from a local cache.
+- **api.bls.gov `/publicAPI/`**: the documentation (www.bls.gov/developers/) answers our User-Agent with an Akamai 403, and data.bls.gov disallows all, so we couldn't confirm it from the publisher's own pages. No other allowed source serves the same values (checked 2026-12-12, honest User-Agent, robots.txt first): download.bls.gov and www.bls.gov answer even `/robots.txt` with an Akamai 403; FRED's robots.txt allows `fredgraph.csv`, but its Terms of Use license browser or app access for personal use and forbid storing or caching FRED content without written consent, and its API needs a key; www.treasurydirect.gov disallows all; Fiscal Data's TIPS and CPI Data has only TIPS reference CPI, which fills October 2025 with Treasury's fallback index instead of BLS's missing value. So the prices refresh is paused (`REFRESH_PAUSED` in `pipeline/prices/config.ts`): an online run makes no request, keeps `data/prices/cpi-u.json` as committed, prints `prices: SKIPPED, ...` and exits 0; the registry marks it `paused`, so the schedule leaves it out. The site's prices notes say when the data was last updated. `--offline` still rebuilds from a local cache.
 - **drive.google.com, capitol.texas.gov, app.fac.gov, kanview.ks.gov**: web pages and file downloads; robots.txt applies.
 - **HTML pages, forms and every other path on the allowlisted hosts.** The CKAN portals other than data.ok.gov answer HTML pages with a Cloudflare Turnstile 403.
 - **Anything behind a bot block.** A CloudFront, Akamai or Cloudflare 403 (or a challenge page), even on an allowlisted path, stops the run. We never route around one.
@@ -65,14 +61,14 @@ To add an entry: read the publisher's or platform's API documentation, confirm t
 ## Merging a data-refresh branch
 
 1. Open a pull request from `data-refresh` to `main`. CI (`ci.yml`) runs on it, including the end-to-end tests that the refresh does not run.
-2. Read the job summary of the refresh run: the diff stat should match what you expect (a new month, a new year, not a rewrite of old years).
+2. Read the change summary of the refresh run (the job summary and the commit message): its "Needs a look" list first, then the changes, which should be what you expect (a new month, a new year, not a rewrite of old years).
 3. Skim the diff of `data/`. Revised past figures should carry notes.
 4. Merge, then delete the `data-refresh` branch so the next run starts from `main`.
 
 ## When a refresh fails
 
 - The job is red and the summary shows which step failed, with log tails.
-- If the pipeline produced changes before a check failed, they are on `data-refresh-failed` (never `data-refresh`). Check it out to reproduce: `git fetch origin data-refresh-failed && git checkout data-refresh-failed && npm ci && npm run check && npm test`.
+- If the pipeline produced changes before a check failed, they are on `data-refresh-failed` (never `data-refresh`). Check it out to reproduce: `git fetch origin data-refresh-failed && git checkout data-refresh-failed && npm ci && npm run refresh -- <dataset> --check`, then `npm run check && npm test`. The full log of each dataset's run is in the job's log, and in `.refresh/logs/` on a machine that ran it.
 - Common causes: the source changed its format (fix the pipeline), a reconciliation total no longer matches the source's published total (do not loosen the test; find out why), a rate limit or outage (re-run later), or a prettier or lint failure on regenerated files.
 - Fix on a normal branch through a pull request to `main`, then re-run the workflow. `data-refresh-failed` can be deleted once it is no longer needed.
 - Retrieved raw files are not committed (`data/raw/` is ignored); their sha256 values live in `data/raw-manifests/`.
