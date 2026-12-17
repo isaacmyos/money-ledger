@@ -1,5 +1,6 @@
-// .prettierignore leaves out generated data so `npm run check` doesn't read hundreds of megabytes of
-// JSON the pipelines already format. These checks keep it from hiding anything written by hand.
+// .prettierignore checks the code folders and leaves out generated data, so `npm run check` doesn't
+// read hundreds of megabytes of JSON the pipelines already format. These checks keep it from
+// hiding anything written by hand.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -10,14 +11,21 @@ const entries = readFileSync(join(ROOT, ".prettierignore"), "utf8")
   .map((l) => l.trim())
   .filter((l) => l !== "" && !l.startsWith("#"));
 
-/** Build output, dependencies and the docs (Markdown, and review scripts kept as written). */
-const NOT_DATA = [
-  "dist",
-  "node_modules",
-  "package-lock.json",
-  "playwright-report",
-  "test-results",
-  "docs",
+/** The folders and root files Prettier checks: everything at the root that holds code. */
+const CHECKED = [
+  "!/.github/",
+  "!/api/",
+  "!/data/",
+  "!/e2e/",
+  "!/pipeline/",
+  "!/schema/",
+  "!/scripts/",
+  "!/site/",
+  "!/tests/",
+  "!/*.js",
+  "!/*.json",
+  "!/*.md",
+  "!/*.ts",
 ];
 /** Data edited by hand or by agents, which Prettier must keep checking. */
 const HAND_EDITED = [
@@ -28,8 +36,14 @@ const HAND_EDITED = [
 ];
 
 describe(".prettierignore", () => {
-  it("lists only build output, docs and generated data", () => {
-    for (const e of entries) expect(NOT_DATA.includes(e) || e.startsWith("data/"), e).toBe(true);
+  it("leaves out the root, then checks every code folder and root file again", () => {
+    expect(entries[0]).toBe("/*");
+    expect(entries.filter((e) => e.startsWith("!"))).toEqual(CHECKED);
+  });
+
+  it("otherwise lists only the lock file and generated data", () => {
+    for (const e of entries.slice(1).filter((x) => !x.startsWith("!")))
+      expect(e === "/package-lock.json" || e.startsWith("data/"), e).toBe(true);
   });
 
   it("keeps the hand-edited data checked", () => {
@@ -50,5 +64,12 @@ describe(".prettierignore", () => {
         : [e];
       for (const f of files) expect(f.endsWith(".json"), join(e, f)).toBe(true);
     }
+  });
+
+  it("checks the same code folders as ESLint", () => {
+    const eslint = readFileSync(join(ROOT, "eslint.config.js"), "utf8");
+    const folders = [...eslint.matchAll(/"!([a-z]+)\/"/g)].map((m) => `!/${m[1] ?? ""}/`);
+    expect(folders.length).toBeGreaterThan(0);
+    for (const f of folders) expect(CHECKED, f).toContain(f);
   });
 });

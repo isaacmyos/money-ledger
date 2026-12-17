@@ -18,6 +18,10 @@ data/raw/
 # The refresh command's logs (npm run refresh)
 .refresh/
 
+# Scratch folders at the root (lint and Prettier skip them too)
+/tmp*/
+/scratch/
+
 # Python helpers the budget pipelines call (python3 -I, pdfplumber)
 __pycache__/
 *.pyc

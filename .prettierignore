@@ -1,15 +1,26 @@
-dist
-node_modules
-package-lock.json
-playwright-report
-test-results
-docs
+# Prettier checks the code folders, the root files and the data edited by hand; everything else
+# at the root is left out, so a scratch folder can't fail `npm run check`. eslint.config.js keeps
+# the same list of code folders. The docs are left as written (review scripts included).
+/*
+!/.github/
+!/api/
+!/data/
+!/e2e/
+!/pipeline/
+!/schema/
+!/scripts/
+!/site/
+!/tests/
+!/*.js
+!/*.json
+!/*.md
+!/*.ts
+/package-lock.json
 
 # Generated data. The pipelines write every file here through formatJson (pipeline/lib/json.ts), so
 # it is already in Prettier's format, and reading 350 MB of it took minutes of every `npm run check`.
-# Still checked: all code, and the data edited by hand (data/transparency/, data/inventory/,
-# data/gaps.json, data/checkbooks/LICENSES.md). tests/prettierignore.test.ts keeps this list to
-# generated data.
+# Still checked: the data edited by hand (data/transparency/, data/inventory/, data/gaps.json,
+# data/checkbooks/LICENSES.md). tests/prettierignore.test.ts keeps this list to generated data.
 data/budgets
 data/census
 data/checkbooks/*.json

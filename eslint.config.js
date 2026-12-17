@@ -2,7 +2,22 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist/", "node_modules/", "playwright-report/", "test-results/", "data/raw/"] },
+  // Only the code folders and the root config files, so a scratch folder at the root can't fail
+  // `npm run check`. .prettierignore keeps the same list.
+  {
+    ignores: [
+      "*",
+      "!api/",
+      "!e2e/",
+      "!pipeline/",
+      "!schema/",
+      "!scripts/",
+      "!site/",
+      "!tests/",
+      "!*.js",
+      "!*.ts",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
