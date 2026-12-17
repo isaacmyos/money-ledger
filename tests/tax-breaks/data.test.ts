@@ -56,3 +56,15 @@ describe("tax breaks files", () => {
       }
   });
 });
+
+describe("tax breaks gaps", () => {
+  it("are the entries pipeline/tax-breaks/gaps.ts writes, for states not built", async () => {
+    const { TAX_BREAK_GAPS } = await import("../../pipeline/tax-breaks/gaps.ts");
+    const gaps = JSON.parse(readFileSync(join(ROOT, "data", "gaps.json"), "utf8")) as {
+      gaps: { dataset: string; placeId: string }[];
+    };
+    expect(gaps.gaps.filter((g) => g.dataset === "tax_breaks")).toEqual(TAX_BREAK_GAPS);
+    const built = new Set(files.map((f) => f.placeId));
+    for (const g of TAX_BREAK_GAPS) expect(built.has(g.placeId), g.placeId).toBe(false);
+  });
+});

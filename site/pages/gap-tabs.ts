@@ -28,6 +28,8 @@ export const WHY_TITLE: Record<GapDataset, string> = {
   grants: "Why its own grant data isn't here",
   auditor_reports: "Why the state auditor's reports aren't listed here",
   contracts: "Why its own contract data isn't here",
+  tax_breaks: "Why its tax expenditure report isn't here",
+  capital: "Why its own capital budget data isn't here",
 };
 
 /** "See it yourself: <a>A</a> or <a>B</a>." */

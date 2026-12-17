@@ -44,3 +44,15 @@ describe("capital files", () => {
         );
   });
 });
+
+describe("capital gaps", () => {
+  it("are the entries pipeline/capital/gaps.ts writes, for places not built", async () => {
+    const { CAPITAL_GAPS } = await import("../../pipeline/capital/gaps.ts");
+    const gaps = JSON.parse(readFileSync(join(ROOT, "data", "gaps.json"), "utf8")) as {
+      gaps: { dataset: string; placeId: string }[];
+    };
+    expect(gaps.gaps.filter((g) => g.dataset === "capital")).toEqual(CAPITAL_GAPS);
+    const built = new Set(files.map((f) => f.placeId));
+    for (const g of CAPITAL_GAPS) expect(built.has(g.placeId), g.placeId).toBe(false);
+  });
+});
