@@ -1,6 +1,6 @@
 // Notes and receipt text written by pipelines and checkers, made to read like the rest of the site:
 // one fiscal-year form, one date form, en dashes, no doubled "City City" from Census's names, and
-// links in place of raw web addresses and repository paths (reviews I6, M7 and M8). Auditors'
+// links in place of raw web addresses and repository paths. Auditors'
 // quoted words never pass through here: they are shown as written.
 import { REPO_URL } from "../repo.ts";
 import { date } from "./format.ts";

@@ -1,5 +1,5 @@
 // Which commit a build came from, and whether its inputs had uncommitted changes. A build from a
-// working tree that other workers are editing isn't reproducible (review finding M8), so CI
+// working tree that other workers are editing isn't reproducible, so CI
 // refuses one and a local build says so, and dist/build-info.json records it either way.
 import { execFileSync } from "node:child_process";
 
@@ -48,7 +48,7 @@ export interface InputsVerdict {
 
 /**
  * CI builds only committed inputs, except where the job sets ML_ALLOW_UNCOMMITTED=1: the scheduled
- * refresh builds the data its pipelines just wrote, before committing it (review I9). The opt-in is
+ * refresh builds the data its pipelines just wrote, before committing it. The opt-in is
  * explicit, printed and recorded in build-info.json, never silent.
  */
 export function inputsVerdict(

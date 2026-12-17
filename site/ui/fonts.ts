@@ -1,5 +1,5 @@
 // The site's two typefaces, served from its own origin (CSP font-src 'self'): Inter for text and
-// Inter Tight for figures and titles, as on the Minnesota and Minneapolis sites (redesign D2).
+// Inter Tight for figures and titles, as on the Minnesota and Minneapolis sites.
 // Latin subsets from the Fontsource packages, pinned by the package tarball's and each file's
 // SHA-256. site/ui/fonts-fetch.ts downloads and checks them into site/static/fonts/; the build
 // copies them to /fonts/ and tests/ui/fonts.test.ts checks the committed files against this table.

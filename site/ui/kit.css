@@ -415,7 +415,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* Two figures are as wide as two in a row of four, not half the page each (UX review 2, L4). */
+/* Two figures are as wide as two in a row of four, not half the page each. */
 .kpis[data-n="2"] {
   grid-template-columns: repeat(2, calc((100% - 3 * var(--gap-kpis)) / 4));
 }
@@ -1016,7 +1016,7 @@
   letter-spacing: 0;
 }
 
-/* ---------- Trend chart: the MN look (§3.1) ---------- */
+/* ---------- Trend chart ---------- */
 
 .tick {
   fill: var(--ink-2);
@@ -1119,7 +1119,7 @@
   }
 }
 
-/* ---------- Hero (§3.1) ---------- */
+/* ---------- Hero ---------- */
 
 .hero {
   position: relative;
@@ -1276,7 +1276,7 @@
   }
 }
 
-/* ---------- Overview and tab pages (§4, §5) ---------- */
+/* ---------- Overview and tab pages ---------- */
 
 .main > .page-head:first-child {
   padding-top: var(--page-top);
@@ -1409,7 +1409,7 @@
   display: none;
 }
 
-/* ---------- National pages (§6) ---------- */
+/* ---------- National pages ---------- */
 
 /* Every page intro takes the page head's look: MN's big display title and lede. */
 

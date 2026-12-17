@@ -24,7 +24,7 @@ export interface PageCard {
 
 /**
  * One card per scope, with the figure its own page leads with: Minnesota's main page leads with
- * the state government, so its card does too (review M3). A city's card names its state too
+ * the state government, so its card does too. A city's card names its state too
  * ("Anchorage, Alaska"): a preview is seen out of context.
  */
 function placeCard(data: SiteData, file: PlaceFile, scope: Scope): PageCard {

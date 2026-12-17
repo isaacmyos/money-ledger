@@ -19,7 +19,7 @@ export const LAUNCHED = false;
 
 /**
  * Pages that are built but never listed or indexed, even after launch: the style guide is the
- * design system's living reference, with demo figures, not a page for readers (review M15), and
+ * design system's living reference, with demo figures, not a page for readers, and
  * the inbox is the owner's page for reading the feedback form's messages (site/feedback/).
  */
 export const UNLISTED_PATHS: ReadonlySet<string> = new Set(["styleguide", "inbox"]);
