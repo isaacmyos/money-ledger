@@ -1,6 +1,6 @@
 // A place's raw payroll files, through the shared fetch client (pipeline/lib/fetch/): streamed to
 // data/raw/payroll/<code>/ (gitignored), with their sha256 in the place's manifest
-// (data/raw-manifests/payroll-<code>.json). The rules are the checkbooks' (docs/agents/
+// (data/raw-manifests/payroll/<placeId>.json). The rules are the checkbooks' (docs/agents/
 // payroll-place.md): an honest User-Agent, robots.txt read first (our group, "*" and every group
 // naming one of Claude's agents), no forms, no terms clicked, no browser.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,18 +21,28 @@ export interface PayrollFetchOptions extends FetchContext {
   pauseMs?: number | undefined;
 }
 
-export function payrollManifestPath(repoRoot: string, code: string): string {
-  return join(repoRoot, "data", "raw-manifests", `payroll-${code}.json`);
+/**
+ * A place's config, as far as its receipts need it: its id, and the short code that names its raw
+ * cache (data/raw/payroll/<code>/) and labels its manifest ("payroll-sf").
+ */
+export interface PayrollPlace {
+  readonly placeId: string;
+  readonly code: string;
+}
+
+/** data/raw-manifests/payroll/<placeId>.json */
+export function payrollManifestPath(repoRoot: string, place: PayrollPlace): string {
+  return join(repoRoot, "data", "raw-manifests", "payroll", `${place.placeId}.json`);
 }
 
 export function payrollRunOptions(
-  code: string,
+  place: PayrollPlace,
   argv: readonly string[] = process.argv,
   repoRoot: string = REPO_ROOT,
 ): PayrollFetchOptions {
   return {
     repoRoot,
-    manifest: readManifest(payrollManifestPath(repoRoot, code), `payroll-${code}`),
+    manifest: readManifest(payrollManifestPath(repoRoot, place), `payroll-${place.code}`),
     today: new Date().toISOString().slice(0, 10),
     offline: argv.includes("--offline"),
     log: (line) => console.log(line),
@@ -40,8 +50,8 @@ export function payrollRunOptions(
 }
 
 /** Writes the manifest, sorted by URL, only when it changed (offline reruns rewrite nothing). */
-export function writeManifest(o: PayrollFetchOptions, code: string): void {
-  const path = payrollManifestPath(o.repoRoot, code);
+export function writeManifest(o: PayrollFetchOptions, place: PayrollPlace): void {
+  const path = payrollManifestPath(o.repoRoot, place);
   mkdirSync(dirname(path), { recursive: true });
   const next = `${JSON.stringify(sortedManifest(o.manifest), null, 2)}\n`;
   if (!existsSync(path) || readFileSync(path, "utf8") !== next) writeFileSync(path, next);

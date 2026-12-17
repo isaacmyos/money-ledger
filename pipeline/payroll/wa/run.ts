@@ -1,6 +1,6 @@
 // Washington payroll: npx tsx pipeline/payroll/wa/run.ts [--offline]
 // Reads OFM's State Employee Salary Database as published on data.wa.gov ("Annual Salary 2010 thru
-// 2013", config.ts) and writes data/payroll/53.json and data/sources/payroll-wa.json for calendar
+// 2013", config.ts) and writes data/payroll/53.json and data/sources/payroll/53.json for calendar
 // 2011 to 2013 (2010 held back: `WA_HELD_BACK`). --offline builds from the cached files only and
 // rewrites nothing when nothing changed.
 import { readFileSync } from "node:fs";
@@ -75,9 +75,9 @@ function censusHigherEd(
 }
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(WA.code);
+  const o = payrollRunOptions(WA);
   const raw = await fetchWashington(o);
-  writeManifest(o, WA.code);
+  writeManifest(o, WA);
 
   // The dataset must still be the one config.ts describes.
   const meta = readWaMetadata(raw.metadata.path);
@@ -313,7 +313,7 @@ async function main(): Promise<void> {
       terms: WA_TERMS,
     },
   ];
-  keepPageSource(o.repoRoot, WA.code, WA.pageSourceId, sources);
+  keepPageSource(o.repoRoot, WA, WA.pageSourceId, sources);
 
   for (const r of payroll.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);
@@ -322,7 +322,7 @@ async function main(): Promise<void> {
       `${x.year}: higher ed ${x.heN} / ${x.heCensus}, rest ${x.restN} / ${x.restCensus}, wages ${x.heWages.toFixed(2)} / ${x.restWages.toFixed(2)}`,
     );
   for (const n of notes) console.log(`NOTE: ${n}`);
-  await writePayroll(o.repoRoot, WA.code, payroll, sources);
+  await writePayroll(o.repoRoot, WA, payroll, sources);
   const fails = payroll.reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/payroll/${WA.placeId}.json: ${payroll.years.length} years, ${payroll.latest.agencies.length} agencies, ${payroll.latest.jobs.length} job titles; ${payroll.reconciliation.length} checks, ${fails.length} failed`,

@@ -31,12 +31,12 @@ Newspaper and watchdog salary databases are not sources: use the government's ow
 - **No terms, no forms.** Never accept terms, a disclaimer, a license click-through or a cookie banner; never submit a form, even as a scripted POST. If the data is behind one, stop and report it. If a portal's terms say downloading means accepting obligations (indemnity, venue), stop and report: that is the owner's decision.
 - A bot block (a CloudFront, Akamai or Cloudflare 403, a challenge page) means blocked. Don't route around it.
 - Documented public APIs (Socrata `/resource/`, CKAN actions) follow the reviewed allowlist in `pipeline/lib/robots.ts`; don't add hosts to it.
-- Raw files are cached under `data/raw/payroll/<code>/` (gitignored), with url, sha256, size and retrieval date in `data/raw-manifests/payroll-<code>.json`. `cachePayrollFile` does both, streams to disk and reuses a verified cache, so `--offline` reruns touch no network and rewrite nothing.
+- Raw files are cached under `data/raw/payroll/<code>/` (gitignored), with url, sha256, size and retrieval date in `data/raw-manifests/payroll/<placeId>.json`. `cachePayrollFile` does both, streams to disk and reuses a verified cache, so `--offline` reruns touch no network and rewrite nothing.
 - Never weaken TLS verification. The one exception is a server that leaves out its intermediate certificate: see `docs/agents/checkbook-place.md`.
 
 ## Build
 
-Write `pipeline/payroll/<code>/` (`<code>` is the state's postal code lowercased, or the city's slug):
+Write `pipeline/payroll/<folder>/`, where `<folder>` is the place's slug with "/" as "-": the state's postal code lowercased (`mn`), or the state's and the city's (`ca-san-francisco`); `tests/refresh/registry.test.ts` fails on any other name. The config's `code` is a short name for the raw cache (`data/raw/payroll/<code>/`) and the manifest's label:
 
 1. `config.ts`: URLs, years, the source ids, and in the publisher's own words what the file **includes** and **leaves out** (`coverage`), what it can't show (`gaps`: age, benefits, hours, demographics), plain `definitions` (headcount, salary, wages, tenure), and the Census band (`aspepBand`, below). Say where each statement comes from in a comment.
 2. `fetch.ts`: cache every year's file with `cachePayrollFile`.
@@ -115,11 +115,11 @@ If the payroll can't be built, mark the inventory's `payroll` item `blocked` wit
 
 ## Licenses
 
-Record the data's terms in each source's `terms` in `data/sources/payroll-<code>.json` (Minnesota: public data under the Minnesota Government Data Practices Act). If the publisher attaches a license, quote its attribution in the source's `terms` too.
+Record the data's terms in each source's `terms` in `data/sources/payroll/<placeId>.json` (Minnesota: public data under the Minnesota Government Data Practices Act). If the publisher attaches a license, quote its attribution in the source's `terms` too.
 
 ## Tests
 
-Add `tests/payroll/<code>.test.ts`, modeled on `tests/payroll/mn.test.ts`: the years, every check passing, the headline figures of the latest year summed by hand from the raw file (a test that reads raw files gets a 60-second timeout), the Census band, suppression, and no names or IDs. Then run:
+Add `tests/payroll/<folder>.test.ts`, modeled on `tests/payroll/mn.test.ts`: the years, every check passing, the headline figures of the latest year summed by hand from the raw file (a test that reads raw files gets a 60-second timeout), the Census band, suppression, and no names or IDs. Then run:
 
 - `npx vitest run --pool=forks --maxWorkers=1 tests/payroll tests/site/payroll.test.ts`
 - `CI=true npm run -s check`
@@ -129,7 +129,7 @@ The site needs no code for a new place: `data/payroll/<id>.json` lights up the l
 
 ## Rules
 
-- Other workers commit in this repo at the same time. Touch only `pipeline/payroll/<code>/`, `data/payroll/<placeId>.json`, `data/raw/payroll/<code>/` (gitignored), `data/raw-manifests/payroll-<code>.json`, `data/sources/payroll-<code>.json`, `tests/payroll/<code>*` and, for a gap, your place's entry in `data/gaps.json`.
+- Other workers commit in this repo at the same time. Touch only `pipeline/payroll/<folder>/`, `data/payroll/<placeId>.json`, `data/raw/payroll/<code>/` (gitignored), `data/raw-manifests/payroll/<placeId>.json`, `data/sources/payroll/<placeId>.json`, `tests/payroll/<folder>*` and, for a gap, your place's entry in `data/gaps.json`.
 - If the shared lib, the schema or the pages need a change, don't edit them: write the request to `docs/payroll-requests.md`.
 - Commit ONLY your files, by naming them: `git commit -m "..." -- <your paths>`. Never `git add -A`, `git commit -a` or a bare `git commit`. Messages end with:
   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

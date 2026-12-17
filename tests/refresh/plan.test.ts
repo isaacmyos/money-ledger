@@ -33,17 +33,16 @@ describe("--place", () => {
     ["san-francisco", undefined, "0667000"],
     ["San Francisco", undefined, "0667000"],
     ["ca-san-francisco", "checkbooks", "0667000"],
-    ["saltlakecity", "payroll", "4967000"],
+    ["ut-salt-lake-city", "payroll", "4967000"],
     ["la", undefined, "22"],
     ["la", "budgets", "22"],
+    ["la", "checkbooks", "22"],
+    ["la", "payroll", "22"],
   ])("reads %s (layer %s) as %s", (text, id, expected) => {
     expect(resolvePlace(places, text, id === undefined ? undefined : layer(id))).toBe(expected);
   });
 
   it("refuses a spelling that means two places", () => {
-    expect(() => resolvePlace(places, "la", layer("payroll"))).toThrow(
-      /Louisiana .* or payroll's folder la, Los Angeles/,
-    );
     expect(() => resolvePlace(places, "Portland", undefined)).toThrow(
       /could be [a-z]{2}\/portland \(\d+\) or [a-z]{2}\/portland/,
     );

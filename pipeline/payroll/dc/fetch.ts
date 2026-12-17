@@ -159,11 +159,11 @@ export async function fetchDc(o: PayrollFetchOptions): Promise<DcRaw> {
 // npx tsx pipeline/payroll/dc/fetch.ts: download (or verify) every file, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(DC.code);
+  const o = payrollRunOptions(DC);
   try {
     const raw = await fetchDc(o);
     console.log(`${raw.groups.length} answers, ${raw.splits} split`);
   } finally {
-    writeManifest(o, DC.code);
+    writeManifest(o, DC);
   }
 }

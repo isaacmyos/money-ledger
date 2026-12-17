@@ -1,7 +1,7 @@
 // New Mexico payroll: npx tsx pipeline/payroll/nm/run.ts [--offline]
 // Reads the Sunshine Portal's employee exports and branch summaries (config.ts) for every fiscal
 // year from 2011, publishes fiscal 2022 to the latest complete year, and writes
-// data/payroll/35.json and data/sources/payroll-nm.json. The years held back (config.ts
+// data/payroll/35.json and data/sources/payroll/35.json. The years held back (config.ts
 // NM_HELD_BACK) are read too, for the notes' evidence. --offline builds from the cached files only
 // and rewrites nothing when nothing changed.
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
@@ -70,10 +70,10 @@ export function salaryAspepCheck(
 }
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(NM.code);
+  const o = payrollRunOptions(NM);
   const allYears = range(NM.fileFirstYear, NM.lastYear);
   const raw = await fetchNm(o, allYears);
-  writeManifest(o, NM.code);
+  writeManifest(o, NM);
 
   const published = range(NM.firstYear, NM.lastYear);
   for (const fy of published)
@@ -288,11 +288,11 @@ async function main(): Promise<void> {
       terms: NM_TERMS,
     })),
   ];
-  keepPageSource(o.repoRoot, NM.code, NM.pageSourceId, sources);
+  keepPageSource(o.repoRoot, NM, NM.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check !== "tree_sum"))
     console.log(`${r.check} ${r.year}: ${r.ratio ?? r.status} (${num(r.ours)} / ${num(r.theirs)})`);
-  await writePayroll(o.repoRoot, NM.code, file, sources);
+  await writePayroll(o.repoRoot, NM, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/payroll/${NM.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles; ${file.reconciliation.length} checks, ${fails.length} failed`,

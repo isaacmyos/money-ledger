@@ -27,7 +27,7 @@ export async function fetchTexas(o: PayrollFetchOptions): Promise<Map<number, Ca
 // npx tsx pipeline/payroll/tx/fetch.ts: download (or verify) the files, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(TX.code);
+  const o = payrollRunOptions(TX);
   await fetchTexas(o);
-  writeManifest(o, TX.code);
+  writeManifest(o, TX);
 }

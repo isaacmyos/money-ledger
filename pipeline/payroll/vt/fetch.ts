@@ -42,7 +42,7 @@ export async function fetchVermont(o: PayrollFetchOptions): Promise<VtRaw> {
 // npx tsx pipeline/payroll/vt/fetch.ts: download (or verify) every year, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(VT.code);
+  const o = payrollRunOptions(VT);
   await fetchVermont(o);
-  writeManifest(o, VT.code);
+  writeManifest(o, VT);
 }

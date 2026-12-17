@@ -156,7 +156,7 @@ describe("Missouri payroll", () => {
 
   it("has a source for every receipt and check, no query returns a name, and the terms are recorded", () => {
     const sources = validateSources(
-      JSON.parse(readFileSync(join(ROOT, "data", "sources", "payroll-mo.json"), "utf8")),
+      JSON.parse(readFileSync(join(ROOT, "data", "sources", "payroll", "29.json"), "utf8")),
     );
     const ids = new Set(sources.map((s) => s.id));
     for (const y of file.years) {

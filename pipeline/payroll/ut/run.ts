@@ -1,6 +1,6 @@
 // Utah payroll: npx tsx pipeline/payroll/ut/run.ts [--offline]
 // Reads the State of Utah's compensation files from Transparent Utah (config.ts) for fiscal 2015 to
-// 2025 and writes data/payroll/49.json and data/sources/payroll-ut.json. --offline builds from the
+// 2025 and writes data/payroll/49.json and data/sources/payroll/49.json. --offline builds from the
 // cached files only and rewrites nothing when nothing changed.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -80,9 +80,9 @@ export function censusLines(
 const STATE_HOSPITALS = ["DHHS State Hospital", "DHHS Utah State Developmental Center"];
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(UT.code);
+  const o = payrollRunOptions(UT);
   const raw = await fetchUtah(o);
-  writeManifest(o, UT.code);
+  writeManifest(o, UT);
 
   // The entity list: the State is entity 1, and the universities and colleges report on their own.
   const entities = readEntities(raw.entities.path);
@@ -290,7 +290,7 @@ async function main(): Promise<void> {
       terms: UT_TERMS,
     })),
   ];
-  keepPageSource(o.repoRoot, UT.code, UT.pageSourceId, sources);
+  keepPageSource(o.repoRoot, UT, UT.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);
@@ -299,7 +299,7 @@ async function main(): Promise<void> {
       `census ${x.year}: no higher ed head ${x.noHigherHead.toFixed(3)}; no higher ed or hospitals head ${x.head.toFixed(3)}, wages ${x.wages.toFixed(2)}`,
     );
   for (const n of notes) console.log(`NOTE: ${n}`);
-  await writePayroll(o.repoRoot, UT.code, file, sources);
+  await writePayroll(o.repoRoot, UT, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/payroll/${UT.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} departments, ${file.latest.jobs.length} job titles; ${file.reconciliation.length} checks, ${fails.length} failed`,

@@ -167,7 +167,7 @@ describe("Oregon payroll", () => {
 
   it("has a source for every receipt and check, and records the accepted terms", () => {
     const sources = validateSources(
-      JSON.parse(readFileSync(join(ROOT, "data", "sources", "payroll-or.json"), "utf8")),
+      JSON.parse(readFileSync(join(ROOT, "data", "sources", "payroll", "41.json"), "utf8")),
     );
     const ids = new Set(sources.map((s) => s.id));
     for (const y of file.years) {

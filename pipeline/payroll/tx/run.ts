@@ -1,7 +1,7 @@
 // Texas's Workforce layer: npx tsx pipeline/payroll/tx/run.ts [--offline]
 // Reads the State Auditor's Office's yearly FTE reports (config.ts): each state agency's and higher
 // education institution's annual average full-time equivalent employees, fiscal 2015 to 2025, and
-// writes data/payroll/48.json and data/sources/payroll-tx.json. The count is full-time equivalents
+// writes data/payroll/48.json and data/sources/payroll/48.json. The count is full-time equivalents
 // from hours paid, not people, and the reports have no pay, job titles, rates, hire dates, schedule
 // or appointment type, all declared absent. Fiscal 2011 to 2014 (reports laid out differently) are
 // not read; the notes say so. --offline builds from the cached files only and rewrites nothing when
@@ -62,9 +62,9 @@ const censusValue = (r: WorkforceRecord, k: "fullTimeEquivalent" | "partTimeEmpl
 const sum = (rows: readonly TableRow[]) => rows.reduce((s, r) => s + r.tenths, 0);
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(TX.code);
+  const o = payrollRunOptions(TX);
   const raw = await fetchTexas(o);
-  writeManifest(o, TX.code);
+  writeManifest(o, TX);
 
   // ---- Every report's two tables, checked against their own subtotals and totals ----
   const tables = new Map<number, TableRow[]>();
@@ -274,7 +274,7 @@ async function main(): Promise<void> {
     console.log(`${r.check} ${r.year}: ${r.ratio ?? ""} (${r.ours} / ${r.theirs}) ${r.status}`);
   for (const x of fteRatios) console.log(`${x.year}: against Census FTE ${x.r.toFixed(3)}`);
   for (const n of notes) console.log(`NOTE: ${n}`);
-  await writePayroll(o.repoRoot, TX.code, file, sources);
+  await writePayroll(o.repoRoot, TX, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/payroll/${TX.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} agencies; ${file.reconciliation.length} checks, ${fails.length} failed`,

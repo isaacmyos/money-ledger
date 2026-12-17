@@ -20,7 +20,7 @@ import { validateSources } from "../../schema/validate.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "24.json");
-const SOURCES = join(ROOT, "data", "sources", "payroll-md.json");
+const SOURCES = join(ROOT, "data", "sources", "payroll", "24.json");
 const RAW = join(ROOT, "data", "raw", "payroll", "md", "positions.csv");
 
 describe("Maryland's queries ask only for the program counts", () => {

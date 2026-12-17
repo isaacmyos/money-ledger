@@ -1,6 +1,6 @@
 // Illinois payroll: npx tsx pipeline/payroll/il/run.ts [--offline]
 // Reads the Department of Innovation and Technology's State Employee Pay roster (config.ts), one
-// roster as last updated, and writes data/payroll/17.json and data/sources/payroll-il.json.
+// roster as last updated, and writes data/payroll/17.json and data/sources/payroll/17.json.
 // --offline builds from the cached files only and rewrites nothing when nothing changed.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -102,9 +102,9 @@ const isCourtReporters = (r: IlRow) =>
   r.agency === "COMPTROLLER" && /^COURT REPORT/.test(r.division);
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(IL.code);
+  const o = payrollRunOptions(IL);
   const raw = await fetchIllinois(o);
-  writeManifest(o, IL.code);
+  writeManifest(o, IL);
 
   const roster = await readIlRoster(raw.rows.path);
   const rows = roster.rows;
@@ -378,7 +378,7 @@ async function main(): Promise<void> {
   for (const x of file.reconciliation.filter((q) => q.check.startsWith("aspep")))
     console.log(`${x.check} ${x.year}: ${x.ratio} (${f(x.ours)} / ${f(x.theirs)})`);
   for (const n of notes) console.log(`NOTE: ${n}`);
-  await writePayroll(o.repoRoot, IL.code, file, sources);
+  await writePayroll(o.repoRoot, IL, file, sources);
   const fails = file.reconciliation.filter((x) => x.status === "fail");
   console.log(
     `Wrote data/payroll/${IL.placeId}.json: ${file.years.length} year, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles; ${file.reconciliation.length} checks, ${fails.length} failed`,

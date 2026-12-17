@@ -1,6 +1,6 @@
 // Massachusetts payroll: npx tsx pipeline/payroll/ma/run.ts [--offline]
 // Reads CTHRU's Commonwealth of Massachusetts Payroll v4 (config.ts) for calendar 2010 to 2025,
-// less the years held back, and writes data/payroll/25.json and data/sources/payroll-ma.json.
+// less the years held back, and writes data/payroll/25.json and data/sources/payroll/25.json.
 // --offline builds from the cached files only and rewrites nothing when nothing changed.
 import { readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
@@ -45,9 +45,9 @@ const inWords = (ymd: string) =>
 type YearMeta = Omit<MaYearRows, "positions" | "earnings">;
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(MA.code);
+  const o = payrollRunOptions(MA);
   const raw = await fetchMa(o);
-  writeManifest(o, MA.code);
+  writeManifest(o, MA);
 
   const departments = readMaDepartments(raw.departments.path);
   const totals = readMaTotals(raw.totals.path);
@@ -224,11 +224,11 @@ async function main(): Promise<void> {
       terms: MA_TERMS,
     })),
   ];
-  keepPageSource(o.repoRoot, MA.code, MA.pageSourceId, sources);
+  keepPageSource(o.repoRoot, MA, MA.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${usd(r.ours)} / ${usd(r.theirs)})`);
-  await writePayroll(o.repoRoot, MA.code, file, sources);
+  await writePayroll(o.repoRoot, MA, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/payroll/${MA.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles; ${file.reconciliation.length} checks, ${fails.length} failed`,

@@ -385,7 +385,7 @@ Payroll.
 - **Run.** `npm run refresh -- payroll [--place <place>]`: by hand, because it downloads large files behind crawl delays and visit hours
 - **Entry point.** `pipeline/payroll/{folder}/run.ts`
 - **Writes.** `data/payroll/*.json`
-- **Receipts.** `data/sources/payroll-*.json`, `data/raw-manifests/payroll-*.json`
+- **Receipts.** `data/sources/payroll/*.json`, `data/raw-manifests/payroll/*.json`
 - **Gaps.** its `payroll` entries in `data/gaps.json`
 - **Setting.** `lastYear` in `pipeline/payroll/{folder}/config.ts`: or the year list, once the publisher has the year
 - **Due.** 4 months after the next year ends, our allowance because a payroll file usually has a year within a few months of its end

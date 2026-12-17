@@ -27,7 +27,7 @@ export async function fetchMn(o: PayrollFetchOptions): Promise<MnRawYear[]> {
 // npx tsx pipeline/payroll/mn/fetch.ts: download (or verify) every year, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(MN.code);
+  const o = payrollRunOptions(MN);
   await fetchMn(o);
-  writeManifest(o, MN.code);
+  writeManifest(o, MN);
 }

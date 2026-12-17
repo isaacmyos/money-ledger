@@ -1,6 +1,6 @@
 // Oregon payroll: npx tsx pipeline/payroll/or/run.ts [--offline]
 // Reads DAS's Salaries of State Agencies and the Lottery's salaries (config.ts) for fiscal 2022 to
-// the latest year and writes data/payroll/41.json and data/sources/payroll-or.json. --offline
+// the latest year and writes data/payroll/41.json and data/sources/payroll/41.json. --offline
 // builds from the cached files only and rewrites nothing when nothing changed.
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
@@ -67,9 +67,9 @@ export function salaryAspepCheck(
 }
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(OR.code);
+  const o = payrollRunOptions(OR);
   const raw = await fetchOr(o);
-  writeManifest(o, OR.code);
+  writeManifest(o, OR);
 
   const totals = readOrTotals(raw.totals.path);
   const lotteryTotals = readOrTotals(raw.lotteryTotals.path);
@@ -253,11 +253,11 @@ async function main(): Promise<void> {
       terms: OR_TERMS,
     })),
   ];
-  keepPageSource(o.repoRoot, OR.code, OR.pageSourceId, sources);
+  keepPageSource(o.repoRoot, OR, OR.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${num(r.ours)} / ${num(r.theirs)})`);
-  await writePayroll(o.repoRoot, OR.code, file, sources);
+  await writePayroll(o.repoRoot, OR, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/payroll/${OR.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles; ${file.reconciliation.length} checks, ${fails.length} failed`,

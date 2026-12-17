@@ -1,7 +1,7 @@
 // District of Columbia payroll: npx tsx pipeline/payroll/dc/run.ts [--offline]
 // Reads DCHR's DC Public Employee Salary table (config.ts), one quarterly list as last updated,
 // counted on the District's server by every column but the names, and writes data/payroll/11.json
-// and data/sources/payroll-dc.json. --offline builds from the cached files only and rewrites
+// and data/sources/payroll/11.json. --offline builds from the cached files only and rewrites
 // nothing when nothing changed.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -159,9 +159,9 @@ function sum(groups: readonly DcGroup[], pred: (g: DcGroup) => boolean): number 
 }
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(DC.code);
+  const o = payrollRunOptions(DC);
   const raw: DcRaw = await fetchDc(o);
-  writeManifest(o, DC.code);
+  writeManifest(o, DC);
 
   // The list's date: DCHR's own last update, read off its search tool; quarterly, by its page.
   const updated = dchrUpdated(raw.dchrTool.path);
@@ -369,7 +369,7 @@ async function main(): Promise<void> {
     {
       id: DC.groupsSourceId,
       name: NAME,
-      dataset: `Every row of the table counted on the District's server by ${GROUP_FIELDS.join(", ")} (outStatistics; no name requested or returned), one agency at a time and, where an answer reached the service's ${f(DC.maxRecords)}-record limit, one span of hire dates at a time: ${f(raw.groups.length)} answers (this is the first one's address). data/raw-manifests/payroll-dc.json lists each answer's SHA-256.`,
+      dataset: `Every row of the table counted on the District's server by ${GROUP_FIELDS.join(", ")} (outStatistics; no name requested or returned), one agency at a time and, where an answer reached the service's ${f(DC.maxRecords)}-record limit, one span of hire dates at a time: ${f(raw.groups.length)} answers (this is the first one's address). data/raw-manifests/payroll/11.json lists each answer's SHA-256.`,
       url: raw.groups[0]!.file.entry.url,
       coversYear: year,
       retrieved: raw.groups
@@ -406,7 +406,7 @@ async function main(): Promise<void> {
   for (const x of file.reconciliation.filter((q) => q.check.startsWith("aspep")))
     console.log(`${x.check} ${x.year}: ${x.ratio} (${f(x.ours)} / ${f(x.theirs)})`);
   for (const n of notes) console.log(`NOTE: ${n}`);
-  await writePayroll(o.repoRoot, DC.code, file, sources);
+  await writePayroll(o.repoRoot, DC, file, sources);
   const fails = file.reconciliation.filter((x) => x.status === "fail");
   console.log(
     `Wrote data/payroll/${DC.placeId}.json: ${file.years.length} year, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles (${file.latest.otherJobs?.groups ?? 0} folded, ${file.latest.otherJobs?.n ?? 0} people); median yearly rate ${file.years[0]!.fullTimeSalary?.median}; average tenure ${file.latest.place.averageTenure}; ${file.reconciliation.length} checks, ${fails.length} failed`,

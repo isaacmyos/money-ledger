@@ -57,7 +57,7 @@ export async function fetchMaryland(o: PayrollFetchOptions): Promise<MdRaw> {
 // npx tsx pipeline/payroll/md/fetch.ts: download (or verify) the files, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(MD.code);
+  const o = payrollRunOptions(MD);
   await fetchMaryland(o);
-  writeManifest(o, MD.code);
+  writeManifest(o, MD);
 }

@@ -1,7 +1,7 @@
 // Delaware's Workforce layer: npx tsx pipeline/payroll/de/run.ts [--offline]
 // Reads the Office of Management and Budget's "Annual Appropriated Expense and Positions Budgets"
 // (config.ts): authorized full-time-equivalent positions by department, appropriation unit, program
-// unit and fund, as enacted, and writes data/payroll/10.json and data/sources/payroll-de.json for
+// unit and fund, as enacted, and writes data/payroll/10.json and data/sources/payroll/10.json for
 // fiscal 2016 to 2026. The count is of budgeted positions, not people, and the file has no pay, job
 // titles, rates, hire dates, schedule or appointment type, all declared absent. The school
 // districts' and charter schools' positions, which the budget funds through the Department of
@@ -101,9 +101,9 @@ const sumWhere = (rows: readonly DeRow[], year: number, pred: (r: DeRow) => bool
   rows.filter((r) => r.year === year && pred(r)).reduce((s, r) => s + hundredths(r.fte), 0) / 100;
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(DE.code);
+  const o = payrollRunOptions(DE);
   const raw = await fetchDelaware(o);
-  writeManifest(o, DE.code);
+  writeManifest(o, DE);
 
   // ---- The dataset's own description, which the definitions quote ----
   const meta = readJson(raw.meta.path, sodaMeta);
@@ -452,7 +452,7 @@ async function main(): Promise<void> {
   for (const x of ratios)
     console.log(`${x.year}: outside higher education ${x.outside.toFixed(3)}`);
   for (const n of notes) console.log(`NOTE: ${n}`);
-  await writePayroll(o.repoRoot, DE.code, file, sources);
+  await writePayroll(o.repoRoot, DE, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/payroll/${DE.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} departments; ${file.reconciliation.length} checks, ${fails.length} failed`,

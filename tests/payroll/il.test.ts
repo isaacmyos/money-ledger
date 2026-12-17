@@ -176,7 +176,7 @@ describe("Illinois payroll", () => {
     expect(totalsQuery).toContain("count(DISTINCT employee_name) AS names");
     expect(repeatsQuery.split("|>")[1]).not.toContain("employee_name");
     const sources = validateSources(
-      JSON.parse(readFileSync(join(ROOT, "data", "sources", "payroll-il.json"), "utf8")),
+      JSON.parse(readFileSync(join(ROOT, "data", "sources", "payroll", "17.json"), "utf8")),
     );
     const ids = new Set(sources.map((s) => s.id));
     for (const y of file.years) {

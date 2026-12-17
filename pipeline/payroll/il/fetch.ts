@@ -56,10 +56,10 @@ export async function fetchIllinois(o: PayrollFetchOptions): Promise<IlRaw> {
 // npx tsx pipeline/payroll/il/fetch.ts: download (or verify) every file, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(IL.code);
+  const o = payrollRunOptions(IL);
   try {
     await fetchIllinois(o);
   } finally {
-    writeManifest(o, IL.code);
+    writeManifest(o, IL);
   }
 }

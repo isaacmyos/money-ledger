@@ -43,7 +43,7 @@ export async function fetchMa(o: PayrollFetchOptions): Promise<MaRaw> {
 // npx tsx pipeline/payroll/ma/fetch.ts: download (or verify) every year, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(MA.code);
+  const o = payrollRunOptions(MA);
   await fetchMa(o);
-  writeManifest(o, MA.code);
+  writeManifest(o, MA);
 }

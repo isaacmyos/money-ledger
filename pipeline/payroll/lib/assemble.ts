@@ -1,5 +1,5 @@
 // Put a place's years together into the file schema/payroll.ts describes, check it, and write
-// data/payroll/<placeId>.json and data/sources/payroll-<code>.json. Nothing is written unless the
+// data/payroll/<placeId>.json and data/sources/payroll/<placeId>.json. Nothing is written unless the
 // file validates, so a failed check never lands in data/.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,6 +27,7 @@ import { writeJsonIfChanged } from "../../lib/json.ts";
 import { parseJsonText } from "../../lib/read-json.ts";
 import { uniqueIds, type YearDetail, type YearResult } from "./aggregate.ts";
 import type { YearBasis } from "./types.ts";
+import type { PayrollPlace } from "./fetch.ts";
 
 /** The suppression rule in words, naming the file's own levels ("Job categories, divisions..."). */
 export function suppressionNote(
@@ -244,10 +245,11 @@ export function assemblePayroll(
 
 export async function writePayroll(
   repoRoot: string,
-  code: string,
+  place: PayrollPlace,
   file: PayrollFile,
   sources: Source[],
 ): Promise<void> {
+  const { code } = place;
   for (const r of file.reconciliation.filter((c) => c.status === "fail"))
     console.error(`FAILED ${r.check} ${r.year}: ours ${r.ours}, theirs ${r.theirs}. ${r.note}`);
   const valid = validatePayrollFile(file, `payroll ${code}`);
@@ -256,12 +258,15 @@ export async function writePayroll(
     `payroll-${code} sources`,
   );
   await writeJsonIfChanged(join(repoRoot, "data", "payroll", `${valid.placeId}.json`), valid);
-  await writeJsonIfChanged(join(repoRoot, "data", "sources", `payroll-${code}.json`), sorted);
+  await writeJsonIfChanged(sourcesPath(repoRoot, place), sorted);
 }
 
-/** The sources a place wrote last time (data/sources/payroll-<code>.json), checked; [] at first. */
-export function knownSources(repoRoot: string, code: string): Source[] {
-  const path = join(repoRoot, "data", "sources", `payroll-${code}.json`);
+const sourcesPath = (repoRoot: string, place: PayrollPlace): string =>
+  join(repoRoot, "data", "sources", "payroll", `${place.placeId}.json`);
+
+/** The sources a place wrote last time (data/sources/payroll/<placeId>.json), checked; [] at first. */
+export function knownSources(repoRoot: string, place: PayrollPlace): Source[] {
+  const path = sourcesPath(repoRoot, place);
   if (!existsSync(path)) return [];
   return validateSources(parseJsonText(readFileSync(path, "utf8"), path), path);
 }
@@ -272,10 +277,10 @@ export function knownSources(repoRoot: string, code: string): Source[] {
  */
 export function keepPageSource(
   repoRoot: string,
-  code: string,
+  place: PayrollPlace,
   pageSourceId: string,
   sources: Source[],
 ): void {
-  const page = knownSources(repoRoot, code).find((s) => s.id === pageSourceId);
+  const page = knownSources(repoRoot, place).find((s) => s.id === pageSourceId);
   if (page !== undefined) sources[0] = page;
 }

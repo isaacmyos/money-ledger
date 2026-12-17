@@ -131,17 +131,20 @@ describe("the registry", () => {
 
   // Code review 3, N1: a per-place folder is its place's slug with "/" as "-" ("mn",
   // "ca-san-francisco"), so no folder name can mean two places ("la" is Louisiana).
-  it.each(["checkbooks"])("names every pipeline/%s folder by its place's slug", (layer) => {
-    const places = loadPlaces(ROOT);
-    const byFolder = new Map(places.map((p) => [placeFolder(p), p.id]));
-    const onDisk = readdirSync(join(ROOT, "pipeline", layer), { withFileTypes: true })
-      .filter((d) => d.isDirectory() && d.name !== "lib")
-      .map((d) => d.name);
-    expect(onDisk.filter((f) => !byFolder.has(f))).toEqual([]);
-    const listed = LAYERS.find((l) => l.id === layer)?.places?.() ?? [];
-    const folderOf = (id: string) => placeFolder(places.find((p) => p.id === id) ?? { slug: id });
-    expect(listed.filter((id) => !onDisk.includes(folderOf(id)))).toEqual([]);
-  });
+  it.each(["checkbooks", "payroll"])(
+    "names every pipeline/%s folder by its place's slug",
+    (layer) => {
+      const places = loadPlaces(ROOT);
+      const byFolder = new Map(places.map((p) => [placeFolder(p), p.id]));
+      const onDisk = readdirSync(join(ROOT, "pipeline", layer), { withFileTypes: true })
+        .filter((d) => d.isDirectory() && d.name !== "lib")
+        .map((d) => d.name);
+      expect(onDisk.filter((f) => !byFolder.has(f))).toEqual([]);
+      const listed = LAYERS.find((l) => l.id === layer)?.places?.() ?? [];
+      const folderOf = (id: string) => placeFolder(places.find((p) => p.id === id) ?? { slug: id });
+      expect(listed.filter((id) => !onDisk.includes(folderOf(id)))).toEqual([]);
+    },
+  );
 
   it("names settings that exist", () => {
     const problems = LAYERS.flatMap((l) =>

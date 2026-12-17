@@ -1,6 +1,6 @@
 // Missouri payroll: npx tsx pipeline/payroll/mo/run.ts [--offline]
 // Reads the Office of Administration's State Employee Pay datasets (config.ts) for calendar 2007 to
-// 2025 and writes data/payroll/29.json and data/sources/payroll-mo.json. --offline builds from the
+// 2025 and writes data/payroll/29.json and data/sources/payroll/29.json. --offline builds from the
 // cached files only and rewrites nothing when nothing changed.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -76,9 +76,9 @@ export function censusHigherEd(
 }
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(MO.code);
+  const o = payrollRunOptions(MO);
   const raw = await fetchMissouri(o);
-  writeManifest(o, MO.code);
+  writeManifest(o, MO);
 
   const files: MoYearFile[] = [];
   const totals = new Map<number, MoTotals>();
@@ -273,7 +273,7 @@ async function main(): Promise<void> {
       terms: MO_TERMS,
     })),
   ];
-  keepPageSource(o.repoRoot, MO.code, MO.pageSourceId, sources);
+  keepPageSource(o.repoRoot, MO, MO.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);
@@ -282,7 +282,7 @@ async function main(): Promise<void> {
       `without higher ed ${x.year}: head ${x.head.toFixed(3)}, wages ${x.wages.toFixed(2)}`,
     );
   for (const n of notes) console.log(`NOTE: ${n}`);
-  await writePayroll(o.repoRoot, MO.code, file, sources);
+  await writePayroll(o.repoRoot, MO, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/payroll/${MO.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles; ${file.reconciliation.length} checks, ${fails.length} failed`,

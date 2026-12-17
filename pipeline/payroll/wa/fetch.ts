@@ -45,7 +45,7 @@ export async function fetchWashington(o: PayrollFetchOptions): Promise<WaRaw> {
 // npx tsx pipeline/payroll/wa/fetch.ts: download (or verify) the files, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(WA.code);
+  const o = payrollRunOptions(WA);
   await fetchWashington(o);
-  writeManifest(o, WA.code);
+  writeManifest(o, WA);
 }

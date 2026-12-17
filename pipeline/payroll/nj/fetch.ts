@@ -36,7 +36,7 @@ export async function fetchNj(o: PayrollFetchOptions): Promise<NjRawYear[]> {
 // npx tsx pipeline/payroll/nj/fetch.ts: download (or verify) every year, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(NJ.code);
+  const o = payrollRunOptions(NJ);
   await fetchNj(o);
-  writeManifest(o, NJ.code);
+  writeManifest(o, NJ);
 }

@@ -75,10 +75,10 @@ export async function fetchNewYork(o: PayrollFetchOptions): Promise<NyRaw> {
 // npx tsx pipeline/payroll/ny/fetch.ts: download (or verify) every file, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(NY.code);
+  const o = payrollRunOptions(NY);
   try {
     await fetchNewYork(o);
   } finally {
-    writeManifest(o, NY.code);
+    writeManifest(o, NY);
   }
 }

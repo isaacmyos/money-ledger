@@ -195,7 +195,7 @@ describe("District of Columbia payroll", () => {
 
   it("has a source for every receipt and check, and never asks for a name", () => {
     const sources = validateSources(
-      JSON.parse(readFileSync(join(ROOT, "data", "sources", "payroll-dc.json"), "utf8")),
+      JSON.parse(readFileSync(join(ROOT, "data", "sources", "payroll", "11.json"), "utf8")),
     );
     const ids = new Set(sources.map((s) => s.id));
     for (const y of file.years) {
@@ -219,7 +219,7 @@ describe("District of Columbia payroll", () => {
       expect(u).not.toMatch(/NAME/);
     }
     const manifest = JSON.parse(
-      readFileSync(join(ROOT, "data", "raw-manifests", "payroll-dc.json"), "utf8"),
+      readFileSync(join(ROOT, "data", "raw-manifests", "payroll", "11.json"), "utf8"),
     ) as { entries: { url: string }[] };
     for (const e of manifest.entries) {
       expect(e.url).not.toMatch(/FIRST_NAME|LAST_NAME/);

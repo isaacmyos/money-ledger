@@ -1,6 +1,6 @@
 // Minnesota payroll: npx tsx pipeline/payroll/mn/run.ts [--offline]
 // Reads MMB's yearly payroll workbooks (config.ts) for fiscal 2016 to the latest year and writes
-// data/payroll/27.json and data/sources/payroll-mn.json. --offline builds from the cached files
+// data/payroll/27.json and data/sources/payroll/27.json. --offline builds from the cached files
 // only and rewrites nothing when nothing changed.
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
@@ -39,9 +39,9 @@ const WAGE_BAND = {
 };
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(MN.code);
+  const o = payrollRunOptions(MN);
   const raw = await fetchMn(o);
-  writeManifest(o, MN.code);
+  writeManifest(o, MN);
 
   const years: YearResult[] = [];
   const rowsMeta = new Map<number, Omit<MnYearRows, "positions" | "earnings">>();
@@ -196,9 +196,9 @@ async function main(): Promise<void> {
       terms: "Public data (Minnesota Government Data Practices Act, Minnesota Statutes 13.43)",
     })),
   ];
-  keepPageSource(o.repoRoot, MN.code, MN.pageSourceId, sources);
+  keepPageSource(o.repoRoot, MN, MN.pageSourceId, sources);
 
-  await writePayroll(o.repoRoot, MN.code, file, sources);
+  await writePayroll(o.repoRoot, MN, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail").length;
   console.log(
     `Wrote data/payroll/${MN.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles; ${file.reconciliation.length} checks, ${fails} failed`,

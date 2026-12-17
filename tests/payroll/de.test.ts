@@ -22,7 +22,7 @@ import { validateSources } from "../../schema/validate.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "10.json");
-const SOURCES = join(ROOT, "data", "sources", "payroll-de.json");
+const SOURCES = join(ROOT, "data", "sources", "payroll", "10.json");
 const RAW = join(ROOT, "data", "raw", "payroll", "de", "positions.csv");
 const YEARS = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 

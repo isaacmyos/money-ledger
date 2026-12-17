@@ -264,7 +264,10 @@ describe("Oklahoma payroll", () => {
     for (const k of ["person", "key", "employee", "last", "LAST_NAME", "name_hash"])
       expect(keys.has(k)).toBe(false);
     // The manifest records the person lists' queries with the salt masked.
-    const manifest = readFileSync(join(ROOT, "data", "raw-manifests", "payroll-ok.json"), "utf8");
+    const manifest = readFileSync(
+      join(ROOT, "data", "raw-manifests", "payroll", "40.json"),
+      "utf8",
+    );
     const urls = (JSON.parse(manifest) as { entries: { url: string; path: string }[] }).entries;
     const persons = urls.filter((e) => e.path.includes("/persons-"));
     expect(persons.length).toBeGreaterThan(0);
@@ -274,7 +277,7 @@ describe("Oklahoma payroll", () => {
 
   it("has a source for every receipt and check, and records the route and terms", () => {
     const sources = validateSources(
-      JSON.parse(readFileSync(join(ROOT, "data", "sources", "payroll-ok.json"), "utf8")),
+      JSON.parse(readFileSync(join(ROOT, "data", "sources", "payroll", "40.json"), "utf8")),
     );
     const ids = new Set(sources.map((s) => s.id));
     for (const y of file.years) {

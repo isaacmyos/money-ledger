@@ -50,7 +50,7 @@ export async function fetchCt(o: PayrollFetchOptions): Promise<CtRaw> {
 // npx tsx pipeline/payroll/ct/fetch.ts: download (or verify) every year, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(CT.code);
+  const o = payrollRunOptions(CT);
   await fetchCt(o);
-  writeManifest(o, CT.code);
+  writeManifest(o, CT);
 }

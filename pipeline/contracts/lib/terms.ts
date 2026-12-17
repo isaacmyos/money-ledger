@@ -1,5 +1,5 @@
 // Reuse terms of the portals the contracts pipeline reads, as the other layers' receipts record
-// them (data/sources/payroll-*.json) and docs/data-terms.md classes them. Each says the license, the
+// them (data/sources/payroll/*.json) and docs/data-terms.md classes them. Each says the license, the
 // portal's terms, and, for class-B terms that bind by use, that the site's owner accepted them on
 // December 15, 2026. Nothing was clicked or submitted on any portal.
 

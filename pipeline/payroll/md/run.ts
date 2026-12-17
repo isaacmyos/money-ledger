@@ -1,7 +1,7 @@
 // Maryland's Workforce layer: npx tsx pipeline/payroll/md/run.ts [--offline]
 // Reads the Department of Budget and Management's "State of Maryland Full Time Equivalents"
 // (config.ts): budgeted full-time-equivalent positions by agency, budget unit and program, and
-// writes data/payroll/24.json and data/sources/payroll-md.json for fiscal 2020 to 2025. The count is
+// writes data/payroll/24.json and data/sources/payroll/24.json for fiscal 2020 to 2025. The count is
 // of budgeted positions, not people, and the file has no pay, job titles, rates, hire dates,
 // schedule or appointment type, all declared absent. Fiscal 2017 to 2019 (no non-budgeted
 // positions), 2026 (a working budget) and 2027 (the year under way) are held back with a note.
@@ -103,9 +103,9 @@ function bookLine(s: BookSummary, name: string) {
 }
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(MD.code);
+  const o = payrollRunOptions(MD);
   const raw = await fetchMaryland(o);
-  writeManifest(o, MD.code);
+  writeManifest(o, MD);
 
   // ---- The dataset's own description, which the definitions quote ----
   const meta = readJson(raw.meta.path, sodaMeta);
@@ -447,7 +447,7 @@ async function main(): Promise<void> {
   for (const x of ratios)
     console.log(`${x.year}: outside higher education ${x.outside.toFixed(3)}`);
   for (const n of notes) console.log(`NOTE: ${n}`);
-  await writePayroll(o.repoRoot, MD.code, file, sources);
+  await writePayroll(o.repoRoot, MD, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/payroll/${MD.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} agencies; ${file.reconciliation.length} checks, ${fails.length} failed`,

@@ -1,6 +1,6 @@
 // Vermont payroll: npx tsx pipeline/payroll/vt/run.ts [--offline]
 // Reads the Department of Human Resources' Total Compensation and Expenses datasets (config.ts) for
-// fiscal 2015 to 2026 and writes data/payroll/50.json and data/sources/payroll-vt.json. --offline
+// fiscal 2015 to 2026 and writes data/payroll/50.json and data/sources/payroll/50.json. --offline
 // builds from the cached files only and rewrites nothing when nothing changed.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -77,9 +77,9 @@ export function censusHigherEd(
 }
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(VT.code);
+  const o = payrollRunOptions(VT);
   const raw = await fetchVermont(o);
-  writeManifest(o, VT.code);
+  writeManifest(o, VT);
 
   const files: VtYearFile[] = [];
   const totals = new Map<number, VtTotals>();
@@ -310,7 +310,7 @@ async function main(): Promise<void> {
       terms: termsOf(r.year),
     })),
   ];
-  keepPageSource(o.repoRoot, VT.code, VT.pageSourceId, sources);
+  keepPageSource(o.repoRoot, VT, VT.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);
@@ -319,7 +319,7 @@ async function main(): Promise<void> {
       `without higher ed ${x.year}: head ${x.head.toFixed(3)}, wages ${x.wages.toFixed(2)}`,
     );
   for (const n of notes) console.log(`NOTE: ${n}`);
-  await writePayroll(o.repoRoot, VT.code, file, sources);
+  await writePayroll(o.repoRoot, VT, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/payroll/${VT.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles; ${file.reconciliation.length} checks, ${fails.length} failed`,

@@ -1,6 +1,6 @@
 // New Jersey payroll: npx tsx pipeline/payroll/nj/run.ts [--offline]
 // Reads YourMoney Agency Payroll (data.nj.gov iqwc-r2w7, config.ts) for calendar 2010 to 2025 and
-// writes data/payroll/34.json and data/sources/payroll-nj.json. --offline builds from the cached
+// writes data/payroll/34.json and data/sources/payroll/34.json. --offline builds from the cached
 // files only and rewrites nothing when nothing changed.
 import { readFileSync } from "node:fs";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
@@ -39,9 +39,9 @@ interface YearMeta {
 }
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(NJ.code);
+  const o = payrollRunOptions(NJ);
   const raw = await fetchNj(o);
-  writeManifest(o, NJ.code);
+  writeManifest(o, NJ);
   const rawBy = new Map<number, NjRawYear>(raw.map((r) => [r.year, r]));
 
   const years: YearResult[] = [];
@@ -231,9 +231,9 @@ async function main(): Promise<void> {
           ]),
     ]),
   ];
-  keepPageSource(o.repoRoot, "nj", NJ.pageSourceId, sources);
+  keepPageSource(o.repoRoot, NJ, NJ.pageSourceId, sources);
 
-  await writePayroll(o.repoRoot, NJ.code, file, sources);
+  await writePayroll(o.repoRoot, NJ, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail").length;
   console.log(
     `Wrote data/payroll/${NJ.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles; ${file.reconciliation.length} checks, ${fails} failed`,

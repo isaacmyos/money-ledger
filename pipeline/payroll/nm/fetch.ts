@@ -110,11 +110,11 @@ export async function fetchNm(o: PayrollFetchOptions, years: readonly number[]):
 // npx tsx pipeline/payroll/nm/fetch.ts: download (or verify) every year, and record the manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(NM.code);
+  const o = payrollRunOptions(NM);
   const years = Array.from(
     { length: NM.lastYear - NM.fileFirstYear + 1 },
     (_, i) => NM.fileFirstYear + i,
   );
   await fetchNm(o, years);
-  writeManifest(o, NM.code);
+  writeManifest(o, NM);
 }

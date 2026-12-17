@@ -182,11 +182,11 @@ export async function fetchUtah(
 // manifest.
 if (process.argv[1]?.endsWith("fetch.ts")) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
-  const o = payrollRunOptions(UT.code);
+  const o = payrollRunOptions(UT);
   const asked = process.argv
     .slice(2)
     .filter((a) => /^\d{4}$/.test(a))
     .map(Number);
   await fetchUtah(o, asked.length > 0 ? asked : UT_YEARS);
-  writeManifest(o, UT.code);
+  writeManifest(o, UT);
 }

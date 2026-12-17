@@ -1,6 +1,6 @@
 // Oklahoma payroll: npx tsx pipeline/payroll/ok/run.ts [--offline]
 // Sums the State of Oklahoma's payroll files on data.ok.gov (config.ts, fetch.ts) into fiscal years
-// (July to June) and writes data/payroll/40.json and data/sources/payroll-ok.json. Every year read is
+// (July to June) and writes data/payroll/40.json and data/sources/payroll/40.json. Every year read is
 // checked for missing agency-months; a published year must pass and a held-back year must still
 // fail, or the run stops. --offline builds from the cached answers only and rewrites nothing when
 // nothing changed.
@@ -282,12 +282,12 @@ const words = (xs: readonly (string | number)[]) =>
   xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
 
 async function main(): Promise<void> {
-  const o = payrollRunOptions(OK.code);
+  const o = payrollRunOptions(OK);
   let raw: OkRawYear[];
   try {
     raw = await fetchOk(o);
   } finally {
-    writeManifest(o, OK.code);
+    writeManifest(o, OK);
   }
 
   const checks = new Map<number, Completeness>();
@@ -535,12 +535,12 @@ async function main(): Promise<void> {
         };
       }),
   ];
-  keepPageSource(o.repoRoot, OK.code, OK.pageSourceId, sources);
+  keepPageSource(o.repoRoot, OK, OK.pageSourceId, sources);
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);
   for (const n of notes) console.log(`NOTE: ${n}`);
-  await writePayroll(o.repoRoot, OK.code, file, sources);
+  await writePayroll(o.repoRoot, OK, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/payroll/${OK.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} pay accounts; ${file.reconciliation.length} checks, ${fails.length} failed`,
