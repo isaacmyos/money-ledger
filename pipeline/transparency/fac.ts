@@ -4,21 +4,12 @@
 // of requests per hour, so this makes exactly two wide requests and caches both responses under
 // data/raw/transparency/ (sha256 in data/raw-manifests/transparency.json). Later runs use the cache.
 // Set FAC_API_KEY (a free key from api.data.gov) for higher limits; the default is DEMO_KEY.
-// Behind an HTTPS proxy, run with NODE_USE_ENV_PROXY=1 so Node's fetch uses it.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { STATES } from "../census/states.ts";
-import { sha256Hex } from "../lib/hash.ts";
-import { robotsFetch } from "../lib/robots.ts";
-import { requestHeaders, facApiKey } from "../lib/useragent.ts";
+import { fetchCached } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
-import {
-  type Manifest,
-  type RawFileEntry,
-  readManifest,
-  sortedManifest,
-  upsertEntry,
-} from "../lib/manifest.ts";
+import { type Manifest, readManifest, sortedManifest } from "../lib/manifest.ts";
+import { facApiKey } from "../lib/useragent.ts";
 import {
   cityRows,
   facRow,
@@ -152,6 +143,8 @@ interface Result {
 }
 
 const offline = process.argv.includes("--offline");
+/** One try per request: a failed request still counts against DEMO_KEY's hourly allowance. */
+const FAC_OPTIONS = { headers: { "X-Api-Key": facApiKey() }, attempts: 1 };
 const manifest: Manifest = readManifest(MANIFEST, "transparency");
 // An offline run rebuilds the file as of the cached responses, so a rerun on a later day writes the
 // same file (the overdue test and the retrieved date follow the cache, not the clock).
@@ -164,44 +157,9 @@ const today = offline
   : new Date().toISOString().slice(0, 10);
 
 async function cached(url: string, relPath: string, label: string): Promise<Row[]> {
-  const abs = join(ROOT, relPath);
-  const known = manifest.entries.find((e) => e.url === url);
-  if (known && existsSync(abs)) {
-    const body = readFileSync(abs);
-    if (sha256Hex(body) === known.sha256) return parseJson(body.toString("utf8"), rows, relPath);
-  }
-  if (!known && existsSync(abs) && sha256Hex(readFileSync(abs)) !== "") {
-    // A response saved by hand from this exact URL (curl with the same header) is adopted.
-    const body = readFileSync(abs);
-    manifest.entries.push({
-      url,
-      label,
-      path: relPath,
-      retrieved: today,
-      sha256: sha256Hex(body),
-      bytes: body.length,
-    });
-    return parseJson(body.toString("utf8"), rows, relPath);
-  }
-  if (offline) throw new Error(`Offline and no verified cached copy of ${url}`);
-  const response = await robotsFetch(url, {
-    headers: requestHeaders({ "X-Api-Key": facApiKey() }),
-    signal: AbortSignal.timeout(300_000),
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
-  const body = Buffer.from(await response.arrayBuffer());
-  mkdirSync(dirname(abs), { recursive: true });
-  writeFileSync(abs, body);
-  const entry: RawFileEntry = {
-    url,
-    label,
-    path: relPath,
-    retrieved: known?.sha256 === sha256Hex(body) ? known.retrieved : today,
-    sha256: sha256Hex(body),
-    bytes: body.length,
-  };
-  upsertEntry(manifest, entry);
-  return parseJson(body.toString("utf8"), rows, url);
+  const ctx = { repoRoot: ROOT, manifest, today, offline };
+  const { bytes } = await fetchCached(ctx, url, relPath, label, FAC_OPTIONS);
+  return parseJson(bytes.toString("utf8"), rows, relPath);
 }
 
 const days = (a: string, b: string): number =>
@@ -318,7 +276,6 @@ async function main(): Promise<void> {
     })),
     unresolved: problems,
   });
-  mkdirSync(dirname(MANIFEST), { recursive: true });
   await writeJsonIfChanged(MANIFEST, sortedManifest(manifest));
   for (const p of problems) console.log("PROBLEM:", p);
   console.log(`wrote ${results.length} entries`);

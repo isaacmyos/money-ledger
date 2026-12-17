@@ -1,7 +1,8 @@
 // Makes the transparency evidence follow one rule per criterion across all 51 places, and reports
 // every value it changes with the reason. It never changes anything silently: without --write it
 // only prints what it would change.
-// Usage: npx tsx pipeline/transparency/normalize.ts [--write]
+// Usage: npx tsx pipeline/transparency/normalize.ts [--write | --check]
+// With --check it fails when anything would change, or when two rules conflict.
 // With --write it rewrites data/transparency/<fips>.json and writes the change log to
 // docs/transparency-normalization.md. A second run finds nothing to change.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -227,6 +228,11 @@ async function main(): Promise<void> {
     );
   for (const c of result.conflicts) console.warn(`Conflict: ${c}`);
   console.log(`${result.changes.length} changes, ${result.conflicts.length} conflicts`);
+  if (process.argv.includes("--check")) {
+    // In step: every rule already holds, so the evidence follows the rules as written.
+    if (result.changes.length > 0 || result.conflicts.length > 0) process.exitCode = 1;
+    return;
+  }
   if (!write) {
     if (result.changes.length > 0) console.log("Dry run: rerun with --write to apply.");
     return;
