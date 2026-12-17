@@ -512,6 +512,9 @@ export const LAYERS: readonly Layer[] = [
     },
     raw: ["data/raw/flows/"],
     tests: ["tests/flows/*.test.ts"],
+    // Sections 1 and 2 of docs/flows-spotchecks.md, from the files and the cached re-queries: out
+    // of step after a run that moved the figures, until `npx tsx pipeline/flows/spotcheck.ts`.
+    checks: [{ script: "pipeline/flows/spotcheck.ts", args: ["--check"] }],
     tools: [
       {
         script: "pipeline/flows/trend-spotcheck.ts",
@@ -519,7 +522,7 @@ export const LAYERS: readonly Layer[] = [
       },
       {
         script: "pipeline/flows/spotcheck.ts",
-        says: "the place spot checks in docs/flows-spotchecks.md",
+        says: "when its check fails: reruns the three states' re-queries and rewrites sections 1 and 2 of docs/flows-spotchecks.md",
       },
     ],
     method: "docs/flows-spotchecks.md",

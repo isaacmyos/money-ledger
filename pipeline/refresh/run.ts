@@ -77,9 +77,11 @@ export async function refreshLayer(
     for (const check of failed ? [] : (layer.checks ?? [])) {
       const call = { script: check.script, args: check.args ?? [] };
       opts.print(`$ ${commandLine(call)}`);
+      // In the run's fetch mode, so an --offline refresh checks offline; without a maximum age, so
+      // a check reads what the run cached instead of fetching an answer again.
       checks.push({
         command: commandLine(call).replace(/^npx tsx /, ""),
-        ok: (await stream(opts.root, call, log, opts.print, {})) === 0,
+        ok: (await stream(opts.root, call, log, opts.print, fetchModeEnv(opts.mode))) === 0,
       });
     }
 

@@ -193,8 +193,9 @@ Federal awards (USAspending).
 - **Receipts.** `data/sources/flows.json`, `data/raw-manifests/flows.json`
 - **Setting.** `FISCAL_YEAR` in `pipeline/flows/config.ts`: and PERIOD: move once the next year's submissions are certified and its population estimate exists (the comment there explains the timing)
 - **Due.** 9 months after the next year ends, our allowance because a federal fiscal year needs certified submissions and a Census population estimate
+- **Check.** `pipeline/flows/spotcheck.ts --check` runs with every refresh
 - **By hand.** `npx tsx pipeline/flows/trend-spotcheck.ts`: after FISCAL_YEAR moves: compares every year with USAspending's Spending over Time and rewrites section 6 of docs/flows-spotchecks.md; a row off by more than a dollar needs an explanation there
-- **By hand.** `npx tsx pipeline/flows/spotcheck.ts`: the place spot checks in docs/flows-spotchecks.md
+- **By hand.** `npx tsx pipeline/flows/spotcheck.ts`: when its check fails: reruns the three states' re-queries and rewrites sections 1 and 2 of docs/flows-spotchecks.md
 - **Note.** The run rewrites the trend (data/flows/trend.json) from 2019 to FISCAL_YEAR and refuses to write unless the new year equals the year's state files to the dollar.
 - **Note.** Agencies correct past years late. Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.
 - **Tests.** `tests/flows/*.test.ts`
