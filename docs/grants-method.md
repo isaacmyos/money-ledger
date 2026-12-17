@@ -91,7 +91,14 @@ Built datasets are one query each, summed on the publisher's server by year and 
 
 ## Sizes
 
-To be filled from the final run (see the report): `data/grants/` and `data/checkbooks/grants/` committed; `data/raw/grants/` (not committed).
+| Item | Size |
+| --- | --- |
+| `data/grants/` (115 files, committed) | 2.9 MB |
+| `data/checkbooks/grants/` (20 files, committed) | 3.5 MB |
+| `data/raw-manifests/grants.json` and `grants-spotcheck.json` | 1.8 MB and 69 KB |
+| `data/raw/grants/` (not committed): 1,284 API answers and 4 dataset queries | 30 MB |
+| `dist/`: 115 Grants pages | 2.5 MB of HTML |
+| `dist/_ask/places/`: the `grants` facts | 0.3 MB in all |
 
 ## Commands
 
