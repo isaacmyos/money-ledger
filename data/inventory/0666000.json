@@ -134,14 +134,14 @@
       "notes": "Link taken from the Finance landing page; PDF itself not downloaded."
     },
     "budget_execution": {
-      "exists": "unknown",
-      "url": "https://data.sandiego.gov/datasets/operating-budget/",
-      "format": "CSV",
+      "exists": "yes",
+      "url": "https://data.sandiego.gov/datasets/operating-actuals/",
+      "format": "CSV (seshat.datasd.org) with data dictionaries",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Not built this pass. The operating budget CSV is budget only; whether the portal's separate actuals file matches its rows was not checked. A candidate. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents) (seshat.datasd.org)."
+      "years": "Adopted budget fiscal 2011 to 2025; actuals fiscal 2011 to 2023 (updated July 31, 2026)",
+      "update_frequency": "As needed",
+      "notes": "Built (data/budgets/0666000/execution.json): Operating Budget against Operating Actuals, two Department of Finance datasets with the same departments, funds and accounts, matched by fiscal year, department and fund type; expense accounts only (the dictionaries: expense accounts begin with 5). Adopted budget (\"Amount budgeted\") against \"Amount spent\", by department, all operating funds and the General Fund, fiscal 2019 to 2023; the actuals have no year after fiscal 2023, so fiscal 2024 to 2026 are listed as missing. The adopted expense rows equal the adopted books' Schedule I (General Fund) and Schedule II (operating funds) totals to the dollar, fiscal 2021 to 2023. Terms bind by use, accepted under the owner's standing decision of December 17, 2026. robots.txt allows the paths (seshat.datasd.org answers 403, read as none; data.sandiego.gov disallows only /preview/)."
     },
     "open_data_portal": {
       "exists": "yes",

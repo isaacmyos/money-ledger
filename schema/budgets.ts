@@ -89,7 +89,7 @@ export interface BudgetDocument {
   publisher: string;
   /** The exact file (https). */
   url: string;
-  format: "pdf" | "json" | "html" | "xlsx" | "xls";
+  format: "pdf" | "json" | "html" | "csv" | "xlsx" | "xls";
   /** Fingerprint of the bytes the figures were read from (also in data/raw-manifests/budgets-<placeId>.json). */
   sha256: string;
   bytes: number;
@@ -351,7 +351,7 @@ const document = z.strictObject({
   title: z.string().min(1),
   publisher: z.string().min(1),
   url: z.string().url().startsWith("https://"),
-  format: z.enum(["pdf", "json", "html", ...SPREADSHEET_FORMATS]),
+  format: z.enum(["pdf", "json", "html", "csv", ...SPREADSHEET_FORMATS]),
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
   bytes: z.number().int().positive(),
   retrieved: isoDate,

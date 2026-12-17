@@ -11,6 +11,7 @@ import { losAngelesExecution } from "../los-angeles/execution.ts";
 import { massachusettsExecution } from "../ma/execution.ts";
 import { mesaExecution } from "../mesa/execution.ts";
 import { nashvilleExecution } from "../nashville/execution.ts";
+import { sanDiegoExecution } from "../sandiego/execution.ts";
 import { sanFranciscoExecution } from "../san-francisco/execution.ts";
 
 export const EXECUTION_PLACES: readonly ExecutionPlaceSpec[] = [
@@ -23,4 +24,5 @@ export const EXECUTION_PLACES: readonly ExecutionPlaceSpec[] = [
   mesaExecution,
   sanFranciscoExecution,
   bostonExecution,
+  sanDiegoExecution,
 ];

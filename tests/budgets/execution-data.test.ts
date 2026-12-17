@@ -128,13 +128,18 @@ const cached = (id: string) => existsSync(join(DATA, "raw", "budgets", id, "exec
 
 describe("budget execution rebuilt from the cached queries", () => {
   for (const spec of EXECUTION_PLACES)
-    it.skipIf(!cached(spec.placeId))(`${spec.placeId} equals the committed file`, () => {
-      const { docs } = loadExecutionDocuments(ROOT, spec, {
-        offline: true,
-        today: "2000-01-01",
-        log: () => undefined,
-      });
-      const rebuilt = assembleExecution(spec, docs, spec.build(executionContext(docs)));
-      expect(JSON.parse(JSON.stringify(rebuilt))).toEqual(fileOf(spec.placeId));
-    });
+    it.skipIf(!cached(spec.placeId))(
+      `${spec.placeId} equals the committed file`,
+      () => {
+        const { docs } = loadExecutionDocuments(ROOT, spec, {
+          offline: true,
+          today: "2000-01-01",
+          log: () => undefined,
+        });
+        const rebuilt = assembleExecution(spec, docs, spec.build(executionContext(docs)));
+        expect(JSON.parse(JSON.stringify(rebuilt))).toEqual(fileOf(spec.placeId));
+        // San Diego's two files are 130 MB of CSV.
+      },
+      60_000,
+    );
 });

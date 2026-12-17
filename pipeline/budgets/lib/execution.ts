@@ -29,7 +29,8 @@ export interface ExecutionDocSpec {
   id: string;
   title: string;
   url: string;
-  format: "json" | "pdf";
+  /** A CSV or web page is read as text (ctx.text), a JSON answer as JSON, a PDF page by page. */
+  format: "json" | "pdf" | "csv" | "html";
   /** File name under data/raw/budgets/<placeId>/execution/. */
   file: string;
   coversYear: number;
@@ -45,6 +46,7 @@ export interface ExecutionDocSpec {
 
 export interface ExecutionContext {
   json(docId: string): unknown;
+  text(docId: string): string;
   pageText(docId: string, page: number): string;
   document(docId: string): BudgetDocument;
 }
@@ -151,6 +153,7 @@ export function executionContext(
   const pages = new Map<string, string>();
   return {
     json: (id) => JSON.parse(readFileSync(doc(id).absPath, "utf8")) as unknown,
+    text: (id) => readFileSync(doc(id).absPath, "utf8"),
     pageText(id, page) {
       const d = doc(id);
       if (d.document.format !== "pdf") throw new Error(`${id} is not a PDF`);
