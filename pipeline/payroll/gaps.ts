@@ -14,7 +14,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import prettier from "prettier";
-import { validateGapsFile, type Gap, type GapReason } from "../../schema/gaps.ts";
+import { orderGaps, validateGapsFile, type Gap, type GapReason } from "../../schema/gaps.ts";
 import { inventoryFileSchema } from "../../schema/inventory.ts";
 import { readJson } from "../lib/read-json.ts";
 
@@ -531,7 +531,7 @@ async function main(): Promise<void> {
   const current = validateGapsFile(JSON.parse(readFileSync(GAPS, "utf8")));
   const next = validateGapsFile({
     about: ABOUT,
-    gaps: [...current.gaps.filter((g) => g.dataset !== "payroll"), ...payrollGaps()],
+    gaps: orderGaps([...current.gaps.filter((g) => g.dataset !== "payroll"), ...payrollGaps()]),
   });
   const text = await prettier.format(JSON.stringify(next, null, 2), {
     parser: "json",

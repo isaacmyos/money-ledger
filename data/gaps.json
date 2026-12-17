@@ -1,208 +1,6 @@
 {
-  "about": "Why a place has no checkbook (Agencies & payees), no budget (Budget), no payroll file (Workforce) or, for a state, no General Fund and rainy-day fund balances (Sources, \"fiscal\": docs/fiscal-method.md) on the site, in words for readers, with the official pages where anyone can look. Written from data/inventory/*.json (blockedReason), docs/agents/checkbook-triage-states.md, docs/checkbooks-requests.md and docs/budgets-requests.md; the payroll entries are written by pipeline/payroll/gaps.ts. Validated by schema/gaps.ts. A place with neither data nor an entry here hasn't been tried yet, and its tab says so.",
+  "about": "Why a place has no checkbook (Agencies & payees), no budget (Budget) or no payroll file (Workforce) on the site, in words for readers, with the official pages where anyone can look. Written from data/inventory/*.json (blockedReason), docs/agents/checkbook-triage-states.md, docs/checkbooks-requests.md and docs/budgets-requests.md; the payroll entries are written by pipeline/payroll/gaps.ts. Validated by schema/gaps.ts. A place with neither data nor an entry here hasn't been tried yet, and its tab says so.",
   "gaps": [
-    {
-      "placeId": "0137000",
-      "dataset": "budget",
-      "reason": "rules_disallow",
-      "text": "Huntsville's website has rules for automated tools that don't allow collecting its PDF files, and every budget book there is a PDF.",
-      "links": [
-        {
-          "label": "Huntsville annual municipal and capital budgets",
-          "url": "https://www.huntsvilleal.gov/government/finances-budget/annual-municipal-and-capital-budgets/"
-        }
-      ],
-      "checked": "2026-12-12"
-    },
-    {
-      "placeId": "0203000",
-      "dataset": "budget",
-      "reason": "rules_disallow",
-      "text": "The Municipality of Anchorage's website has rules for automated tools that don't allow collecting its budget books.",
-      "links": [
-        {
-          "label": "Anchorage operating budgets",
-          "url": "https://www.muni.org/Departments/departments/management_budget/operating_budgets/index.php"
-        },
-        {
-          "label": "Anchorage Office of Management and Budget",
-          "url": "https://www.muni.org/Departments/budget"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "0668000",
-      "dataset": "budget",
-      "reason": "blocks_automated",
-      "text": "San José's website doesn't allow automated collection, and the city's open data portal has no budget data.",
-      "links": [
-        {
-          "label": "San José City Manager's Budget Office",
-          "url": "https://www.sanjoseca.gov/your-government/departments-offices/city-manager/budget"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "1077580",
-      "dataset": "budget",
-      "reason": "blocks_automated",
-      "text": "Wilmington's website doesn't allow automated collection, and the city has no open data portal.",
-      "links": [
-        {
-          "label": "City of Wilmington",
-          "url": "https://www.wilmingtonde.gov/"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "1304000",
-      "dataset": "budget",
-      "reason": "blocks_automated",
-      "text": "Atlanta's website doesn't allow automated collection, and the city's open data site couldn't be opened securely.",
-      "links": [
-        {
-          "label": "Atlanta budget and fiscal policy",
-          "url": "https://www.atlantaga.gov/government/departments/finance/budget-and-fiscal-policy"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "2079000",
-      "dataset": "budget",
-      "reason": "blocks_automated",
-      "text": "Wichita's website doesn't allow automated collection.",
-      "links": [
-        {
-          "label": "Wichita budget",
-          "url": "https://www.wichita.gov/Budget"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "2148003",
-      "dataset": "budget",
-      "reason": "blocks_automated",
-      "text": "Louisville Metro's website doesn't allow automated collection, and its open data portal has no budget data.",
-      "links": [
-        {
-          "label": "Louisville Office of Management and Budget",
-          "url": "https://louisvilleky.gov/government/management-budget"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "2622000",
-      "dataset": "budget",
-      "reason": "blocks_automated",
-      "text": "Detroit's website doesn't allow automated collection, and the city's open data portal has no budget data.",
-      "links": [
-        {
-          "label": "Detroit Office of Budget",
-          "url": "https://detroitmi.gov/departments/office-chief-financial-officer/office-budget"
-        },
-        {
-          "label": "Detroit financial reports",
-          "url": "https://detroitmi.gov/departments/office-chief-financial-officer/ocfo-financial-reports"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "3137000",
-      "dataset": "budget",
-      "reason": "blocks_automated",
-      "text": "Omaha's website doesn't allow automated collection, and the city has no open data portal.",
-      "links": [
-        {
-          "label": "City of Omaha",
-          "url": "https://www.cityofomaha.org/"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "3345140",
-      "dataset": "budget",
-      "reason": "rules_disallow",
-      "text": "Manchester's website has rules for automated tools that don't allow collecting the folder that holds every budget book.",
-      "links": [
-        {
-          "label": "Manchester budget information",
-          "url": "https://www.manchesternh.gov/Departments/Finance/Budget-Info"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "3451000",
-      "dataset": "budget",
-      "reason": "blocks_automated",
-      "text": "Newark's website doesn't allow automated collection. New Jersey's statewide budget database has Newark's figures, but they don't add up, so they can't pass this site's checks.",
-      "links": [
-        {
-          "label": "Newark transparency portal",
-          "url": "https://newarknj.opengov.com/transparency"
-        },
-        {
-          "label": "City of Newark",
-          "url": "https://www.newarknj.gov/"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "4865000",
-      "dataset": "budget",
-      "reason": "rules_disallow",
-      "text": "San Antonio's website has rules for automated tools that don't allow collecting anything from it, and the city's open data portal doesn't allow automated collection either.",
-      "links": [
-        {
-          "label": "San Antonio budget",
-          "url": "https://www.sanantonio.gov/Budget"
-        },
-        {
-          "label": "San Antonio proposed budget",
-          "url": "https://www.sanantonio.gov/Budget/Proposed"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "50",
-      "dataset": "budget",
-      "reason": "rules_disallow",
-      "text": "The Vermont finance department's website has rules for automated tools that don't allow collecting its budget books, so the budget figures read from them were taken off this site on December 14, 2026.",
-      "links": [
-        {
-          "label": "Vermont Department of Finance and Management: budget recommendations",
-          "url": "https://finance.vermont.gov/budget/budget-recommendations"
-        },
-        {
-          "label": "Vermont Joint Fiscal Office: appropriations and budget",
-          "url": "https://ljfo.vermont.gov/subjects/appropriations-and-budget"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "5553000",
-      "dataset": "budget",
-      "reason": "blocks_automated",
-      "text": "Milwaukee's website and open data portal don't allow automated collection.",
-      "links": [
-        {
-          "label": "Milwaukee budget",
-          "url": "https://city.milwaukee.gov/Budget"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
     {
       "placeId": "01",
       "dataset": "checkbook",
@@ -1145,19 +943,6 @@
     },
     {
       "placeId": "33",
-      "dataset": "budget",
-      "reason": "blocks_automated",
-      "text": "New Hampshire's legislature website, where the enacted budget is posted, doesn't answer automated requests from the servers this site is built on, so its budget couldn't be read and checked here.",
-      "links": [
-        {
-          "label": "New Hampshire Legislative Budget Assistant: operating budget",
-          "url": "https://gc.nh.gov/lba/budget/fy2026_2027_budget.aspx"
-        }
-      ],
-      "checked": "2026-12-14"
-    },
-    {
-      "placeId": "33",
       "dataset": "checkbook",
       "reason": "blocks_automated",
       "text": "New Hampshire publishes its payments as yearly download files, but its state websites turn away automated requests, so they couldn't be collected for this site.",
@@ -1174,82 +959,219 @@
       "checked": "2026-12-14"
     },
     {
-      "placeId": "17",
-      "dataset": "local",
-      "reason": "not_reconciled",
-      "text": "Census's 2022 file for Illinois's local governments doesn't yet match its own published totals (for its townships), so this tab waits for Census to reconcile them.",
+      "placeId": "0137000",
+      "dataset": "budget",
+      "reason": "rules_disallow",
+      "text": "Huntsville's website has rules for automated tools that don't allow collecting its PDF files, and every budget book there is a PDF.",
       "links": [
         {
-          "label": "Census Bureau: State and Local Government Finances",
-          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+          "label": "Huntsville annual municipal and capital budgets",
+          "url": "https://www.huntsvilleal.gov/government/finances-budget/annual-municipal-and-capital-budgets/"
         }
       ],
-      "checked": "2026-12-16"
+      "checked": "2026-12-12"
     },
     {
-      "placeId": "19",
-      "dataset": "local",
-      "reason": "not_reconciled",
-      "text": "Census's 2022 file for Iowa's local governments doesn't yet match its own published totals (for its cities), so this tab waits for Census to reconcile them.",
+      "placeId": "0203000",
+      "dataset": "budget",
+      "reason": "rules_disallow",
+      "text": "The Municipality of Anchorage's website has rules for automated tools that don't allow collecting its budget books.",
       "links": [
         {
-          "label": "Census Bureau: State and Local Government Finances",
-          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+          "label": "Anchorage operating budgets",
+          "url": "https://www.muni.org/Departments/departments/management_budget/operating_budgets/index.php"
+        },
+        {
+          "label": "Anchorage Office of Management and Budget",
+          "url": "https://www.muni.org/Departments/budget"
         }
       ],
-      "checked": "2026-12-16"
+      "checked": "2026-12-14"
     },
     {
-      "placeId": "34",
-      "dataset": "local",
-      "reason": "not_reconciled",
-      "text": "Census's 2022 file for New Jersey's local governments doesn't yet match its own published totals (for its employee count), so this tab waits for Census to reconcile them.",
+      "placeId": "0668000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "San José's website doesn't allow automated collection, and the city's open data portal has no budget data.",
       "links": [
         {
-          "label": "Census Bureau: State and Local Government Finances",
-          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+          "label": "San José City Manager's Budget Office",
+          "url": "https://www.sanjoseca.gov/your-government/departments-offices/city-manager/budget"
         }
       ],
-      "checked": "2026-12-16"
+      "checked": "2026-12-14"
     },
     {
-      "placeId": "40",
-      "dataset": "local",
-      "reason": "not_reconciled",
-      "text": "Census's 2022 file for Oklahoma's local governments doesn't yet match its own published totals (for its cities), so this tab waits for Census to reconcile them.",
+      "placeId": "1077580",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Wilmington's website doesn't allow automated collection, and the city has no open data portal.",
       "links": [
         {
-          "label": "Census Bureau: State and Local Government Finances",
-          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+          "label": "City of Wilmington",
+          "url": "https://www.wilmingtonde.gov/"
         }
       ],
-      "checked": "2026-12-16"
+      "checked": "2026-12-14"
     },
     {
-      "placeId": "42",
-      "dataset": "local",
-      "reason": "not_reconciled",
-      "text": "Census's 2022 file for Pennsylvania's local governments doesn't yet match its own published totals (for its townships), so this tab waits for Census to reconcile them.",
+      "placeId": "1304000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Atlanta's website doesn't allow automated collection, and the city's open data site couldn't be opened securely.",
       "links": [
         {
-          "label": "Census Bureau: State and Local Government Finances",
-          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+          "label": "Atlanta budget and fiscal policy",
+          "url": "https://www.atlantaga.gov/government/departments/finance/budget-and-fiscal-policy"
         }
       ],
-      "checked": "2026-12-16"
+      "checked": "2026-12-14"
     },
     {
-      "placeId": "06",
-      "dataset": "local",
-      "reason": "not_reconciled",
-      "text": "Census's 2022 file for California's local governments doesn't yet match its own published totals (for its cities), so this tab waits for Census to reconcile them.",
+      "placeId": "2079000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Wichita's website doesn't allow automated collection.",
       "links": [
         {
-          "label": "Census Bureau: State and Local Government Finances",
-          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+          "label": "Wichita budget",
+          "url": "https://www.wichita.gov/Budget"
         }
       ],
-      "checked": "2026-12-16"
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "2148003",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Louisville Metro's website doesn't allow automated collection, and its open data portal has no budget data.",
+      "links": [
+        {
+          "label": "Louisville Office of Management and Budget",
+          "url": "https://louisvilleky.gov/government/management-budget"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "2622000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Detroit's website doesn't allow automated collection, and the city's open data portal has no budget data.",
+      "links": [
+        {
+          "label": "Detroit Office of Budget",
+          "url": "https://detroitmi.gov/departments/office-chief-financial-officer/office-budget"
+        },
+        {
+          "label": "Detroit financial reports",
+          "url": "https://detroitmi.gov/departments/office-chief-financial-officer/ocfo-financial-reports"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3137000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Omaha's website doesn't allow automated collection, and the city has no open data portal.",
+      "links": [
+        {
+          "label": "City of Omaha",
+          "url": "https://www.cityofomaha.org/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3345140",
+      "dataset": "budget",
+      "reason": "rules_disallow",
+      "text": "Manchester's website has rules for automated tools that don't allow collecting the folder that holds every budget book.",
+      "links": [
+        {
+          "label": "Manchester budget information",
+          "url": "https://www.manchesternh.gov/Departments/Finance/Budget-Info"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3451000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Newark's website doesn't allow automated collection. New Jersey's statewide budget database has Newark's figures, but they don't add up, so they can't pass this site's checks.",
+      "links": [
+        {
+          "label": "Newark transparency portal",
+          "url": "https://newarknj.opengov.com/transparency"
+        },
+        {
+          "label": "City of Newark",
+          "url": "https://www.newarknj.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "4865000",
+      "dataset": "budget",
+      "reason": "rules_disallow",
+      "text": "San Antonio's website has rules for automated tools that don't allow collecting anything from it, and the city's open data portal doesn't allow automated collection either.",
+      "links": [
+        {
+          "label": "San Antonio budget",
+          "url": "https://www.sanantonio.gov/Budget"
+        },
+        {
+          "label": "San Antonio proposed budget",
+          "url": "https://www.sanantonio.gov/Budget/Proposed"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "50",
+      "dataset": "budget",
+      "reason": "rules_disallow",
+      "text": "The Vermont finance department's website has rules for automated tools that don't allow collecting its budget books, so the budget figures read from them were taken off this site on December 14, 2026.",
+      "links": [
+        {
+          "label": "Vermont Department of Finance and Management: budget recommendations",
+          "url": "https://finance.vermont.gov/budget/budget-recommendations"
+        },
+        {
+          "label": "Vermont Joint Fiscal Office: appropriations and budget",
+          "url": "https://ljfo.vermont.gov/subjects/appropriations-and-budget"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "5553000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Milwaukee's website and open data portal don't allow automated collection.",
+      "links": [
+        {
+          "label": "Milwaukee budget",
+          "url": "https://city.milwaukee.gov/Budget"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "33",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "New Hampshire's legislature website, where the enacted budget is posted, doesn't answer automated requests from the servers this site is built on, so its budget couldn't be read and checked here.",
+      "links": [
+        {
+          "label": "New Hampshire Legislative Budget Assistant: operating budget",
+          "url": "https://gc.nh.gov/lba/budget/fy2026_2027_budget.aspx"
+        }
+      ],
+      "checked": "2026-12-14"
     },
     {
       "placeId": "01",
@@ -2259,6 +2181,84 @@
         }
       ],
       "checked": "2026-12-15"
+    },
+    {
+      "placeId": "17",
+      "dataset": "local",
+      "reason": "not_reconciled",
+      "text": "Census's 2022 file for Illinois's local governments doesn't yet match its own published totals (for its townships), so this tab waits for Census to reconcile them.",
+      "links": [
+        {
+          "label": "Census Bureau: State and Local Government Finances",
+          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "19",
+      "dataset": "local",
+      "reason": "not_reconciled",
+      "text": "Census's 2022 file for Iowa's local governments doesn't yet match its own published totals (for its cities), so this tab waits for Census to reconcile them.",
+      "links": [
+        {
+          "label": "Census Bureau: State and Local Government Finances",
+          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "34",
+      "dataset": "local",
+      "reason": "not_reconciled",
+      "text": "Census's 2022 file for New Jersey's local governments doesn't yet match its own published totals (for its employee count), so this tab waits for Census to reconcile them.",
+      "links": [
+        {
+          "label": "Census Bureau: State and Local Government Finances",
+          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "40",
+      "dataset": "local",
+      "reason": "not_reconciled",
+      "text": "Census's 2022 file for Oklahoma's local governments doesn't yet match its own published totals (for its cities), so this tab waits for Census to reconcile them.",
+      "links": [
+        {
+          "label": "Census Bureau: State and Local Government Finances",
+          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "42",
+      "dataset": "local",
+      "reason": "not_reconciled",
+      "text": "Census's 2022 file for Pennsylvania's local governments doesn't yet match its own published totals (for its townships), so this tab waits for Census to reconcile them.",
+      "links": [
+        {
+          "label": "Census Bureau: State and Local Government Finances",
+          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "placeId": "06",
+      "dataset": "local",
+      "reason": "not_reconciled",
+      "text": "Census's 2022 file for California's local governments doesn't yet match its own published totals (for its cities), so this tab waits for Census to reconcile them.",
+      "links": [
+        {
+          "label": "Census Bureau: State and Local Government Finances",
+          "url": "https://www.census.gov/programs-surveys/gov-finances.html"
+        }
+      ],
+      "checked": "2026-12-16"
     },
     {
       "placeId": "01",

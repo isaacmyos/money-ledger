@@ -23,6 +23,19 @@ export const GAP_DATASETS = [
 ] as const;
 export type GapDataset = (typeof GAP_DATASETS)[number];
 
+/**
+ * The order data/gaps.json keeps: grouped by dataset in GAP_DATASETS order, each group in its own
+ * order. Every writer (pipeline/payroll/gaps.ts, pipeline/local/gaps.ts) and anyone adding entries
+ * by hand ends up with the same file, so each writer's --check agrees with the others'.
+ */
+export function orderGaps<T extends { dataset: GapDataset }>(gaps: readonly T[]): T[] {
+  const rank = (d: GapDataset): number => GAP_DATASETS.indexOf(d);
+  return gaps
+    .map((g, i) => ({ g, i }))
+    .sort((a, b) => rank(a.g.dataset) - rank(b.g.dataset) || a.i - b.i)
+    .map(({ g }) => g);
+}
+
 /** Why the data isn't here, in a few categories a reader can understand. */
 export const GAP_REASONS = [
   "search_only", // published only as a search or dashboard, one query at a time; no file to download

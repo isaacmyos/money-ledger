@@ -1,8 +1,8 @@
 // Writes data/gaps.json's local-government entries (dataset "local"): one for each state whose
 // local layer the pipeline held back because Census's own files don't agree (pipeline/local/run.ts,
 // "held back"). The Local tab then says why, instead of nothing. Entries for other datasets are
-// kept as they are, in the same order, so the payroll writer's check (pipeline/payroll/gaps.ts)
-// still finds the file in step.
+// kept, and the file is written in the shared order (orderGaps in schema/gaps.ts), so the payroll
+// writer's check (pipeline/payroll/gaps.ts) still finds it in step.
 //
 // Evidence (December 16, 2026): Census revised its 2022 Individual Unit File (item file dated
 // July 15, 2026; zip posted August 4, 2026) after making the 2022 state-by-level file inside the
@@ -24,7 +24,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import prettier from "prettier";
-import { validateGapsFile, type Gap } from "../../schema/gaps.ts";
+import { orderGaps, validateGapsFile, type Gap } from "../../schema/gaps.ts";
 import { STATES } from "../census/states.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -66,14 +66,9 @@ export function localGaps(): Gap[] {
 async function main(): Promise<void> {
   const current = validateGapsFile(JSON.parse(readFileSync(GAPS, "utf8")));
   const others = current.gaps.filter((g) => g.dataset !== "local");
-  // Local entries go before the payroll entries, which pipeline/payroll/gaps.ts writes last.
   const next = validateGapsFile({
     about: current.about,
-    gaps: [
-      ...others.filter((g) => g.dataset !== "payroll"),
-      ...localGaps(),
-      ...others.filter((g) => g.dataset === "payroll"),
-    ],
+    gaps: orderGaps([...others, ...localGaps()]),
   });
   const text = await prettier.format(JSON.stringify(next, null, 2), {
     parser: "json",
