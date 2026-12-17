@@ -1,0 +1,52 @@
+[
+  {
+    "id": "contracts-boston-contract-awards",
+    "name": "City of Boston, Procurement",
+    "dataset": "City of Boston Contract Awards (https://data.boston.gov/dataset/city-of-boston-contract-award), as of November 13, 2026: summed on the portal's server: SELECT fy_cntrct_begin_dt AS y, dept_tbl_descr_3_digit AS agency, vendor_name1 AS vendor, contract_method_subcategory AS method, sum(amt_cntrct_max::numeric) AS amount, count(*) AS n FROM \"fe05fdc4-ea9d-43b1-a3cc-a87b55c1d6d5\" GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT+fy_cntrct_begin_dt+AS+y%2C+dept_tbl_descr_3_digit+AS+agency%2C+vendor_name1+AS+vendor%2C+contract_method_subcategory+AS+method%2C+sum%28amt_cntrct_max%3A%3Anumeric%29+AS+amount%2C+count%28*%29+AS+n+FROM+%22fe05fdc4-ea9d-43b1-a3cc-a87b55c1d6d5%22+GROUP+BY+1%2C+2%2C+3%2C+4+ORDER+BY+1%2C+2%2C+3%2C+4",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "386ae99790db022b7e1cfa3e8be57125527fd6e971fb5f3c75256858add7df02",
+    "terms": "No license is marked on the dataset (\"License not specified\" on Analyze Boston); a public record of the City of Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "contracts-chicago-contracts",
+    "name": "City of Chicago, Department of Procurement Services",
+    "dataset": "Contracts (https://data.cityofchicago.org/d/rsxa-ify5), as of December 16, 2026: summed on the publisher's server: SELECT date_extract_y(approval_date) AS y, department AS agency, vendor_name AS vendor, procurement_type AS method, sum(award_amount) AS amount, count(*) AS n WHERE 1=1 GROUP BY y, agency, vendor, method ORDER BY y, agency, vendor, method LIMIT 2000000",
+    "url": "https://data.cityofchicago.org/resource/rsxa-ify5.json?%24query=SELECT%20date_extract_y%28approval_date%29%20AS%20y%2C%20department%20AS%20agency%2C%20vendor_name%20AS%20vendor%2C%20procurement_type%20AS%20method%2C%20sum%28award_amount%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%201%3D1%20GROUP%20BY%20y%2C%20agency%2C%20vendor%2C%20method%20ORDER%20BY%20y%2C%20agency%2C%20vendor%2C%20method%20LIMIT%202000000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "7b9e74b14d8a6201493fbe40caaaf7dc21a0b0d6ba5e5ed74acc16fa77f8cddf",
+    "terms": "No license is marked on the dataset; its license is \"See Terms of Use\": the City of Chicago Data Portal Terms of Use (https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html), which make any user of the data indemnify, hold harmless and defend the City and let the City require any use to stop; accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). The terms ask derivative applications to say: \"This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.\" Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "contracts-detroit-procurement-agreements",
+    "name": "City of Detroit, Office of the Chief Financial Officer, Office of Contracting and Procurement",
+    "dataset": "OCP Procurement Agreements (https://data.detroitmi.gov/datasets/1d58bb7735bd4ab9b5dc07be2bfe7027), as of December 17, 2026: every row of the layer (https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0), read in pages of 2,000 in ObjectId order; counted where the agreement type is CONTRACT, and checked against the layer's own count and sum (https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0/query?where=po_type%3D%27CONTRACT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&f=json)",
+    "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0/query?where=po_type%3D%27CONTRACT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&f=json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "ba6ae4a71b2e978434261f0f65296caded46e51623daefde2e05c24d6c0316f4",
+    "terms": "Public record, published by the City of Detroit (Office of the Chief Financial Officer, Office of Contracting and Procurement) on its open data portal with no license attached to the item. The portal's disclaimer (https://data.detroitmi.gov/pages/disclaimer) says any user of the data portal agrees to waive all claims against, and to hold harmless, the City of Detroit; accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). Nothing was clicked or submitted: the table was read through the public query API."
+  },
+  {
+    "id": "contracts-nj-agency-purchasing",
+    "name": "State of New Jersey, Department of the Treasury, Division of Purchase and Property",
+    "dataset": "YourMoney Agency Purchasing (https://data.nj.gov/d/ubnu-tqu7), as of September 3, 2026: summed on the publisher's server: SELECT fiscal_year AS y, department_agency_desc AS agency, vendor_name AS vendor, sum(ytd_amt) AS amount, count(*) AS n WHERE fy_through_date like '30-Jun-%' AND fiscal_year >= '2016' GROUP BY y, agency, vendor ORDER BY y, agency, vendor LIMIT 2000000",
+    "url": "https://data.nj.gov/resource/ubnu-tqu7.json?%24query=SELECT%20fiscal_year%20AS%20y%2C%20department_agency_desc%20AS%20agency%2C%20vendor_name%20AS%20vendor%2C%20sum%28ytd_amt%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%20fy_through_date%20like%20%2730-Jun-%25%27%20AND%20fiscal_year%20%3E%3D%20%272016%27%20GROUP%20BY%20y%2C%20agency%2C%20vendor%20ORDER%20BY%20y%2C%20agency%2C%20vendor%20LIMIT%202000000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "c160a96dfeb33bd981bfc8bcff8018e375c4e33fdd1a97481666e29460f60ed0",
+    "terms": "No license is stated on the dataset; reused as a public record of the State of New Jersey with attribution (Division of Purchase and Property). nj.gov's Use Policy is accepted by visiting but asks nothing of the user (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "contracts-san-francisco-supplier-contracts",
+    "name": "City and County of San Francisco, Controller's Office",
+    "dataset": "Supplier Contracts (https://data.sfgov.org/d/cqi5-hm2d), as of December 14, 2026: summed on the publisher's server: SELECT date_extract_y(term_start_date) AS y, date_extract_m(term_start_date) AS m, department AS agency, prime_contractor AS vendor, contract_type AS method, sum(agreed_amt) AS amount, count(*) AS n WHERE project_team_constituent = 'Prime Contractor' GROUP BY y, m, agency, vendor, method ORDER BY y, m, agency, vendor, method LIMIT 2000000",
+    "url": "https://data.sfgov.org/resource/cqi5-hm2d.json?%24query=SELECT%20date_extract_y%28term_start_date%29%20AS%20y%2C%20date_extract_m%28term_start_date%29%20AS%20m%2C%20department%20AS%20agency%2C%20prime_contractor%20AS%20vendor%2C%20contract_type%20AS%20method%2C%20sum%28agreed_amt%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%20project_team_constituent%20%3D%20%27Prime%20Contractor%27%20GROUP%20BY%20y%2C%20m%2C%20agency%2C%20vendor%2C%20method%20ORDER%20BY%20y%2C%20m%2C%20agency%2C%20vendor%2C%20method%20LIMIT%202000000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "d916d7a270f98dcc8689d06ee5cfa68d8327d9d802bc4b0915115ed55fd6f056",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0, as the dataset's license field says; attribution given by the publisher: SF Controller's Office. DataSF's Terms of Use (https://www.sf.gov/reports--april-2017--datasf-terms-use, dated April 21, 2017) say downloading or using the data is acceptance and require the user to indemnify and defend the City, with exclusive venue in the Northern District of California; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). Nothing was clicked or submitted on the portal."
+  }
+]

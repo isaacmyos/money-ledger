@@ -14,13 +14,17 @@ describe("README", () => {
     const local = /^(checkbooks|budgets|payroll)-/;
     expect(readme).toContain("own checkbooks and budget books");
     expect(readme).toContain("grant lists");
+    expect(readme).toContain("contract lists");
     for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && !local.test(f))) {
       const sources = JSON.parse(readFileSync(join(dir, file), "utf8")) as {
         id?: string;
         name: string;
       }[];
-      // A place's own grant lists (grants-portal-*) are covered by the same one row.
-      for (const s of sources.filter((x) => !x.id?.startsWith("grants-portal-")))
+      // A place's own grant lists (grants-portal-*) and contract lists (contracts-*) are covered
+      // by the same one row.
+      for (const s of sources.filter(
+        (x) => !x.id?.startsWith("grants-portal-") && !x.id?.startsWith("contracts-"),
+      ))
         publishers.add(s.name.split(",")[0] ?? s.name);
     }
     for (const name of publishers) {

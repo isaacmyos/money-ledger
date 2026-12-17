@@ -1,0 +1,2096 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0667000",
+  "name": "San Francisco",
+  "kind": "city",
+  "datasets": [
+    {
+      "id": "san-francisco-supplier-contracts",
+      "name": "Supplier Contracts",
+      "publisher": "City and County of San Francisco, Controller's Office",
+      "url": "https://data.sfgov.org/d/cqi5-hm2d",
+      "record": "contracts",
+      "basis": "started",
+      "yearKind": "fiscal",
+      "yearDefinition": "Contracts counted in the City's fiscal year (July to June) in which their term starts, by the term start date the contracting department entered. The dataset has no award date.",
+      "value": "ceiling",
+      "valueDefinition": "The agreed amount: the most the City may pay under the contract over its whole term (its not-to-exceed amount): a ceiling, not money paid. The same dataset's consumed and paid amounts are not shown here.",
+      "coverage": "Every fully executed expenditure contract in the City's financial system since July 1, 2017, including grant agreements with nonprofits; revenue contracts (concessions and rents) and contracts withheld as confidential are not in it. Only prime contractors' rows are counted, since subcontractors' rows repeat parts of the same contract.",
+      "agencyField": "Department",
+      "methodField": "Contract type",
+      "asOf": "2026-12-14",
+      "periods": [
+        {
+          "year": 2018,
+          "label": "Fiscal year 2018 (July 2017 to June 2018)",
+          "complete": true,
+          "count": 3174,
+          "total": 9342201631,
+          "byAgency": [
+            { "name": "AIR Airport Commission", "amount": 2687178617, "count": 92 },
+            { "name": "DPH Public Health", "amount": 1137567866, "count": 270 },
+            { "name": "MTA Municipal Transprtn Agncy", "amount": 936069532, "count": 98 },
+            { "name": "HSA Human Services Agency", "amount": 885702210, "count": 164 },
+            { "name": "RET Retirement System", "amount": 806223637, "count": 51 },
+            { "name": "DPW GSA - Public Works", "amount": 756697833, "count": 184 },
+            { "name": "PUC Public Utilities Commsn", "amount": 494457916, "count": 133 },
+            { "name": "HOM Homelessness Services", "amount": 341163390, "count": 321 },
+            { "name": "ADM GSA - City Administrator", "amount": 339544665, "count": 524 },
+            { "name": "MYR Mayor", "amount": 273504126, "count": 650 },
+            { "name": "REC Recreation & Park Commsn", "amount": 134306356, "count": 78 },
+            { "name": "DT GSA - Technology", "amount": 83489748, "count": 25 },
+            { "name": "CFC Children & Families Commsn", "amount": 62520879, "count": 41 },
+            { "name": "CHF Children;Youth & Families", "amount": 52967897, "count": 49 },
+            { "name": "PRT Port", "amount": 50102050, "count": 24 },
+            { "name": "TTX Treasurer-Tax Collector", "amount": 40448710, "count": 5 },
+            { "name": "SHF Sheriff", "amount": 36442836, "count": 8 },
+            { "name": "ECN Economic & Wrkfrce Dvlpmnt", "amount": 33712037, "count": 144 },
+            { "name": "ADP Adult Probation", "amount": 29130914, "count": 17 },
+            { "name": "LIB Public Library", "amount": 23734706, "count": 11 },
+            { "name": "DEM Emergency Management", "amount": 20390176, "count": 29 },
+            { "name": "CSS Child Support Services", "amount": 16332301, "count": 1 },
+            { "name": "HRD Human Resources", "amount": 14110324, "count": 12 },
+            { "name": "POL Police", "amount": 11681053, "count": 21 },
+            { "name": "ART Arts Commission", "amount": 11099008, "count": 37 },
+            { "name": "FIR Fire Department", "amount": 10986055, "count": 12 },
+            { "name": "ENV Environment", "amount": 9625983, "count": 34 },
+            { "name": "CON Controller", "amount": 9060734, "count": 22 },
+            { "name": "WOM Status of Women", "amount": 6781535, "count": 40 },
+            { "name": "CPC City Planning", "amount": 6678559, "count": 11 },
+            { "name": "REG Elections", "amount": 4085566, "count": 14 },
+            { "name": "DBI Building Inspection", "amount": 3779054, "count": 12 },
+            { "name": "CII Commty Invest & Infrstrctr", "amount": 3503000, "count": 3 },
+            { "name": "AAM Asian Art Museum", "amount": 2115130, "count": 2 },
+            { "name": "ETH Ethics Commission", "amount": 1774750, "count": 1 },
+            { "name": "Not recorded", "amount": 1578008, "count": 2 },
+            { "name": "BOS Board of Supervisors", "amount": 823076, "count": 4 },
+            { "name": "JUV Juvenile Probation", "amount": 808340, "count": 5 },
+            { "name": "HRC Human Rights Commission", "amount": 736908, "count": 4 },
+            { "name": "HSS Health Service System", "amount": 619495, "count": 4 },
+            { "name": "PDR Public Defender", "amount": 255000, "count": 2 },
+            { "name": "ASR Assessor - Recorder", "amount": 161151, "count": 4 },
+            { "name": "RNT Rent Arbitration Board", "amount": 120000, "count": 6 },
+            { "name": "BOA Board of Appeals", "amount": 92000, "count": 2 },
+            { "name": "DAT District Attorney", "amount": 38500, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "TURNER CONSTRUCTION CO", "amount": 2150322612, "count": 1, "kind": "o" },
+              {
+                "name": "CHILDREN'S COUNCIL OF SAN FRANCISCO",
+                "amount": 402621222,
+                "count": 4,
+                "kind": "o"
+              },
+              { "name": "New Flyer of America Inc", "amount": 328726528, "count": 2, "kind": "o" },
+              {
+                "name": "Goodwill SF Urban Development, LLC",
+                "amount": 267422148,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "HENSEL PHELPS CONSTRUCTION CO",
+                "amount": 258872199,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "CALPINE ENERGY SERVICES LP",
+                "amount": 243653017,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+                "amount": 211848115,
+                "count": 7,
+                "kind": "o"
+              },
+              {
+                "name": "Generation Investment Management US LLP",
+                "amount": 200000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "CLARK CONSTRUCTION GROUP - CALIF LP",
+                "amount": 172482466,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "Epic State and Local Government, LLC",
+                "amount": 167384597,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "ARROWSTREET CAPITAL LP", "amount": 107500000, "count": 1, "kind": "o" },
+              {
+                "name": "DEPARTMENT OF SOCIAL SERVICES",
+                "amount": 103287081,
+                "count": 1,
+                "kind": "g"
+              },
+              { "name": "WU YEE CHILDREN'S SERVICES", "amount": 97105749, "count": 8, "kind": "o" },
+              {
+                "name": "ALLIANT INSURANCE SERVICES INC",
+                "amount": 83000000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "SKANSKA USA BUILDING INC", "amount": 79780841, "count": 1, "kind": "o" },
+              {
+                "name": "Van Berkom and Associates Inc.",
+                "amount": 75000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "LAZ PARKING CALIFORNIA LLC", "amount": 68271707, "count": 1, "kind": "o" },
+              { "name": "LOW INCOME INVESTMENT FUND", "amount": 61034611, "count": 1, "kind": "o" },
+              {
+                "name": "SF BAY AREA RAPID TRANSIT DISTRICT",
+                "amount": 58990545,
+                "count": 2,
+                "kind": "g"
+              },
+              {
+                "name": "TOURNAMENT PLAYERS CLUB OF CALIF INC",
+                "amount": 55144168,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "TENDERLOIN HOUSING CLINIC INC",
+                "amount": 51768386,
+                "count": 14,
+                "kind": "o"
+              },
+              {
+                "name": "THE BANK OF NEW YORK MELLON",
+                "amount": 50000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "GOLDMAN SACHS ASSET MANAGEMENT LP",
+                "amount": 45000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "FISHER DEVELOPMENT, INC.", "amount": 44445021, "count": 3, "kind": "o" },
+              {
+                "name": "SAN FRANCISCO ZOOLOGICAL SOCIETY",
+                "amount": 44009997,
+                "count": 1,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 3344269188,
+            "notNamed": 570261433,
+            "notNamedCount": 641
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Construction Contracts", "amount": 3324493786, "count": 136 },
+              {
+                "name": "Grant Contracts (City as Grantor, previously named ‘Grants’)",
+                "amount": 1609393901,
+                "count": 1705
+              },
+              {
+                "name": "Non-Purchasing Contract (Rents, etc.)",
+                "amount": 1332370264,
+                "count": 209
+              },
+              {
+                "name": "Professional Services and P-Form Contracts",
+                "amount": 1252524032,
+                "count": 402
+              },
+              {
+                "name": "Professional Services and P-Form Contracts (Charter Authority)",
+                "amount": 1051433186,
+                "count": 183
+              },
+              { "name": "Construction Contracts - Unilateral", "amount": 185665516, "count": 102 },
+              { "name": "Professional Services - Chapter 6", "amount": 163660606, "count": 115 },
+              {
+                "name": "Purchasing Contract - Term Contract Commodities",
+                "amount": 148590042,
+                "count": 40
+              },
+              { "name": "Purchasing Contract", "amount": 137700990, "count": 240 },
+              {
+                "name": "Purchasing Contract – OCA Approval NOT Required",
+                "amount": 114771876,
+                "count": 8
+              },
+              {
+                "name": "Purchasing Contract - Term Contract General Services",
+                "amount": 21597432,
+                "count": 34
+              }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2019,
+          "label": "Fiscal year 2019 (July 2018 to June 2019)",
+          "complete": true,
+          "count": 3529,
+          "total": 9385780803,
+          "byAgency": [
+            { "name": "DPH Public Health", "amount": 2695448387, "count": 265 },
+            { "name": "MTA Municipal Transprtn Agncy", "amount": 1357518773, "count": 75 },
+            { "name": "ADM GSA - City Administrator", "amount": 1197895083, "count": 596 },
+            { "name": "PUC Public Utilities Commsn", "amount": 1128491362, "count": 189 },
+            { "name": "CHF Children;Youth & Families", "amount": 704364896, "count": 374 },
+            { "name": "HSA Human Services Agency", "amount": 604756820, "count": 158 },
+            { "name": "MYR Mayor", "amount": 443867512, "count": 600 },
+            { "name": "DPW GSA - Public Works", "amount": 280464640, "count": 128 },
+            { "name": "AIR Airport Commission", "amount": 262369887, "count": 254 },
+            { "name": "HOM Homelessness Services", "amount": 250572085, "count": 74 },
+            { "name": "ASR Assessor - Recorder", "amount": 56444532, "count": 11 },
+            { "name": "POL Police", "amount": 54135966, "count": 22 },
+            { "name": "TTX Treasurer-Tax Collector", "amount": 39789901, "count": 10 },
+            { "name": "DT GSA - Technology", "amount": 39041002, "count": 15 },
+            { "name": "PRT Port", "amount": 32746496, "count": 20 },
+            { "name": "ECN Economic & Wrkfrce Dvlpmnt", "amount": 28300940, "count": 113 },
+            { "name": "SHF Sheriff", "amount": 26451574, "count": 7 },
+            { "name": "CON Controller", "amount": 21927991, "count": 37 },
+            { "name": "ART Arts Commission", "amount": 20930745, "count": 240 },
+            { "name": "REC Recreation & Park Commsn", "amount": 19641697, "count": 85 },
+            { "name": "DEM Emergency Management", "amount": 17766919, "count": 33 },
+            { "name": "REG Elections", "amount": 17057198, "count": 21 },
+            { "name": "LIB Public Library", "amount": 16764792, "count": 8 },
+            { "name": "ADP Adult Probation", "amount": 11986931, "count": 17 },
+            { "name": "ENV Environment", "amount": 11236336, "count": 7 },
+            { "name": "WOM Status of Women", "amount": 8298188, "count": 44 },
+            { "name": "HSS Health Service System", "amount": 6745051, "count": 5 },
+            { "name": "CFC Children & Families Commsn", "amount": 6584100, "count": 8 },
+            { "name": "CAT City Attorney", "amount": 4508000, "count": 5 },
+            { "name": "HRC Human Rights Commission", "amount": 3815255, "count": 8 },
+            { "name": "JUV Juvenile Probation", "amount": 3423717, "count": 15 },
+            { "name": "CPC City Planning", "amount": 2892559, "count": 10 },
+            { "name": "DBI Building Inspection", "amount": 1874191, "count": 15 },
+            { "name": "BOS Board of Supervisors", "amount": 1740000, "count": 4 },
+            { "name": "HRD Human Resources", "amount": 1399667, "count": 14 },
+            { "name": "RET Retirement System", "amount": 979129, "count": 7 },
+            { "name": "DAT District Attorney", "amount": 738229, "count": 6 },
+            { "name": "WAR War Memorial", "amount": 718249, "count": 9 },
+            { "name": "FIR Fire Department", "amount": 697153, "count": 10 },
+            { "name": "DPA Police Accountabilty", "amount": 600000, "count": 1 },
+            { "name": "ETH Ethics Commission", "amount": 311850, "count": 1 },
+            { "name": "BOA Board of Appeals", "amount": 308000, "count": 1 },
+            { "name": "RNT Rent Arbitration Board", "amount": 120000, "count": 6 },
+            { "name": "PDR Public Defender", "amount": 55000, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "Siemens Mobility, Inc.", "amount": 1015236845, "count": 2, "kind": "o" },
+              {
+                "name": "DEPARTMENT OF SOCIAL SERVICES",
+                "amount": 406470109,
+                "count": 1,
+                "kind": "g"
+              },
+              {
+                "name": "CRESTWOOD BEHAVIORAL HEALTH INC",
+                "amount": 224216994,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "PROGRESS FOUNDATION", "amount": 221847999, "count": 1, "kind": "o" },
+              { "name": "San Pablo Raceway LLC", "amount": 219219693, "count": 1, "kind": "o" },
+              {
+                "name": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+                "amount": 204521834,
+                "count": 8,
+                "kind": "o"
+              },
+              { "name": "BAKER PLACES INC", "amount": 148077814, "count": 4, "kind": "o" },
+              {
+                "name": "REGENTS UNIV OF CA / SFGH PSYCHIATRY DPT",
+                "amount": 147083191,
+                "count": 4,
+                "kind": "o"
+              },
+              {
+                "name": "UCSF CLINIC PRAC GRP SFGH/COMM FOCUS PGM",
+                "amount": 133397493,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "ADDICTION RESEARCH & TREATMENT INC",
+                "amount": 98283105,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "RICHMOND AREA MULTI-SERVICES INC",
+                "amount": 97252221,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "FELTON INSTITUTE", "amount": 96580249, "count": 8, "kind": "o" },
+              { "name": "CONARD HOUSE INC", "amount": 94796118, "count": 2, "kind": "o" },
+              { "name": "YMCA OF SAN FRANCISCO", "amount": 90673908, "count": 52, "kind": "o" },
+              {
+                "name": "Exelon Generation Company, LLC",
+                "amount": 81024599,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "CALPINE ENERGY SERVICES LP", "amount": 75848552, "count": 7, "kind": "o" },
+              {
+                "name": "SHELL ENERGY NORTH AMERICA (US) LP",
+                "amount": 75667524,
+                "count": 8,
+                "kind": "o"
+              },
+              {
+                "name": "CONDUENT STATE & LOCAL SOLUTIONS INC",
+                "amount": 74991162,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "NRG Business Marketing LLC", "amount": 71958652, "count": 6, "kind": "o" },
+              { "name": "RANGER PIPELINES INC", "amount": 71161453, "count": 2, "kind": "o" },
+              {
+                "name": "COMPUTERLAND SILICON VALLEY",
+                "amount": 68500000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "SENECA FAMILY OF AGENCIES", "amount": 67840324, "count": 5, "kind": "o" },
+              {
+                "name": "JAPANESE COMMUNITY YOUTH COUNCIL",
+                "amount": 64366286,
+                "count": 8,
+                "kind": "o"
+              },
+              { "name": "ALSTOM TRANSPORTATION INC", "amount": 62946000, "count": 2, "kind": "o" },
+              {
+                "name": "EDGEWOOD CENTER FOR CHILDREN AND FAMILES",
+                "amount": 57487525,
+                "count": 2,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 4241267752,
+            "notNamed": 1175063401,
+            "notNamedCount": 742
+          },
+          "byMethod": {
+            "rows": [
+              {
+                "name": "Professional Services and P-Form Contracts",
+                "amount": 2918085610,
+                "count": 448
+              },
+              {
+                "name": "Grant Contracts (City as Grantor, previously named ‘Grants’)",
+                "amount": 1614365127,
+                "count": 1844
+              },
+              {
+                "name": "Professional Services and P-Form Contracts (Charter Authority)",
+                "amount": 1572076992,
+                "count": 180
+              },
+              {
+                "name": "Non-Purchasing Contract (Rents, etc.)",
+                "amount": 1236220221,
+                "count": 191
+              },
+              {
+                "name": "Purchasing Contract - Term Contract Commodities",
+                "amount": 1023038995,
+                "count": 131
+              },
+              { "name": "Construction Contracts - Unilateral", "amount": 340912280, "count": 116 },
+              { "name": "Construction Contracts", "amount": 323469125, "count": 85 },
+              { "name": "Professional Services - Chapter 6", "amount": 162484390, "count": 111 },
+              { "name": "Purchasing Contract", "amount": 87812146, "count": 375 },
+              {
+                "name": "Purchasing Contract – OCA Approval NOT Required",
+                "amount": 58774032,
+                "count": 7
+              },
+              {
+                "name": "Purchasing Contract - Term Contract General Services",
+                "amount": 43272774,
+                "count": 38
+              },
+              {
+                "name": "Supplier Contract used to track MOU Agreement",
+                "amount": 5010101,
+                "count": 2
+              }
+            ],
+            "other": 259010,
+            "otherCount": 1
+          }
+        },
+        {
+          "year": 2020,
+          "label": "Fiscal year 2020 (July 2019 to June 2020)",
+          "complete": true,
+          "count": 3290,
+          "total": 7864625807,
+          "byAgency": [
+            { "name": "DPH Public Health", "amount": 3371900655, "count": 181 },
+            { "name": "HSA Human Services Agency", "amount": 595502181, "count": 174 },
+            { "name": "ADM GSA - City Administrator", "amount": 577224518, "count": 497 },
+            { "name": "MYR Mayor", "amount": 533147623, "count": 684 },
+            { "name": "HOM Homelessness Services", "amount": 462261824, "count": 69 },
+            { "name": "PUC Public Utilities Commsn", "amount": 443633682, "count": 179 },
+            { "name": "AIR Airport Commission", "amount": 411714556, "count": 346 },
+            { "name": "DPW GSA - Public Works", "amount": 386851980, "count": 112 },
+            { "name": "CHF Children;Youth & Families", "amount": 290304002, "count": 91 },
+            { "name": "DT GSA - Technology", "amount": 199301250, "count": 12 },
+            { "name": "MTA Municipal Transprtn Agncy", "amount": 136929461, "count": 52 },
+            { "name": "RET Retirement System", "amount": 89860017, "count": 12 },
+            { "name": "ECN Economic & Wrkfrce Dvlpmnt", "amount": 59422904, "count": 130 },
+            { "name": "SHF Sheriff", "amount": 37467769, "count": 17 },
+            { "name": "PRT Port", "amount": 31054399, "count": 23 },
+            { "name": "DEM Emergency Management", "amount": 30602236, "count": 36 },
+            { "name": "ART Arts Commission", "amount": 28847724, "count": 254 },
+            { "name": "ADP Adult Probation", "amount": 25916684, "count": 16 },
+            { "name": "CON Controller", "amount": 24175713, "count": 27 },
+            { "name": "REC Recreation & Park Commsn", "amount": 22395416, "count": 50 },
+            { "name": "WOM Status of Women", "amount": 20639824, "count": 47 },
+            { "name": "REG Elections", "amount": 12633489, "count": 50 },
+            { "name": "ENV Environment", "amount": 9644420, "count": 8 },
+            { "name": "POL Police", "amount": 8387493, "count": 28 },
+            { "name": "HRD Human Resources", "amount": 7823671, "count": 17 },
+            { "name": "HSS Health Service System", "amount": 6131019, "count": 7 },
+            { "name": "CFC Children & Families Commsn", "amount": 6073857, "count": 7 },
+            { "name": "TTX Treasurer-Tax Collector", "amount": 5477703, "count": 14 },
+            { "name": "CAT City Attorney", "amount": 5007867, "count": 4 },
+            { "name": "LIB Public Library", "amount": 4774041, "count": 13 },
+            { "name": "CPC City Planning", "amount": 4683465, "count": 7 },
+            { "name": "HRC Human Rights Commission", "amount": 3854218, "count": 16 },
+            { "name": "FIR Fire Department", "amount": 2816320, "count": 6 },
+            { "name": "Not recorded", "amount": 2526006, "count": 3 },
+            { "name": "FAM Fine Arts Museum", "amount": 2360231, "count": 40 },
+            { "name": "WAR War Memorial", "amount": 1265001, "count": 34 },
+            { "name": "DBI Building Inspection", "amount": 876735, "count": 6 },
+            { "name": "DAT District Attorney", "amount": 616258, "count": 5 },
+            { "name": "RNT Rent Arbitration Board", "amount": 141468, "count": 7 },
+            { "name": "BOS Board of Supervisors", "amount": 138592, "count": 1 },
+            { "name": "ASR Assessor - Recorder", "amount": 116671, "count": 3 },
+            { "name": "PDR Public Defender", "amount": 82447, "count": 2 },
+            { "name": "ETH Ethics Commission", "amount": 23069, "count": 1 },
+            { "name": "CSC Civil Service Commission", "amount": 11191, "count": 1 },
+            { "name": "BOA Board of Appeals", "amount": 6157, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "MCKESSON PLASMA AND BIOLOGICS LLC",
+                "amount": 1466737824,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "MCKESSON CORPORATION", "amount": 977652155, "count": 1, "kind": "o" },
+              {
+                "name": "SF IN-HOME SPPRTIV SVCS (IHSS) PUBL AUTH",
+                "amount": 258032406,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+                "amount": 257646826,
+                "count": 11,
+                "kind": "o"
+              },
+              { "name": "Alstom Transport USA Inc", "amount": 208564613, "count": 1, "kind": "o" },
+              {
+                "name": "CITY COLLEGE OF SAN FRANCISCO",
+                "amount": 180962372,
+                "count": 3,
+                "kind": "g"
+              },
+              {
+                "name": "CHARLES PANKOW BUILDERS LTD",
+                "amount": 127895977,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "350 Rhode Island Operating Company LLC",
+                "amount": 117940684,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "CROSS COUNTRY STAFFING INC", "amount": 94599013, "count": 2, "kind": "o" },
+              {
+                "name": "ALLIED UNIVERSAL SECURITY SERVICES",
+                "amount": 84462414,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "COLOR HEALTH, INC.", "amount": 84382042, "count": 1, "kind": "o" },
+              { "name": "ConvergeOne, Inc.", "amount": 71003204, "count": 3, "kind": "o" },
+              { "name": "1064 MISSION LP", "amount": 70044883, "count": 2, "kind": "o" },
+              { "name": "Select Equity Group, LP", "amount": 70000000, "count": 1, "kind": "o" },
+              {
+                "name": "EPISCOPAL COMMUNITY SVCS OF S F INC",
+                "amount": 68629805,
+                "count": 9,
+                "kind": "o"
+              },
+              { "name": "333 Valencia Owner LLC", "amount": 67050102, "count": 1, "kind": "o" },
+              { "name": "Mission Bay 9 LP", "amount": 64491520, "count": 2, "kind": "o" },
+              { "name": "RE SFCITY1 LP", "amount": 60218619, "count": 1, "kind": "o" },
+              {
+                "name": "ST VINCENT DE PAUL SOCIETY OF SF",
+                "amount": 57363177,
+                "count": 5,
+                "kind": "o"
+              },
+              {
+                "name": "TENDERLOIN HOUSING CLINIC INC",
+                "amount": 57283646,
+                "count": 9,
+                "kind": "o"
+              },
+              { "name": "TIDES CENTER", "amount": 54428827, "count": 10, "kind": "o" },
+              { "name": "MEDA Small Properties LLC", "amount": 51318544, "count": 11, "kind": "o" },
+              {
+                "name": "AECOM TECHNICAL SERVICES INC",
+                "amount": 48347437,
+                "count": 4,
+                "kind": "o"
+              },
+              { "name": "Off The Grid Services LLC", "amount": 45993000, "count": 1, "kind": "o" },
+              { "name": "HELUNA HEALTH", "amount": 45390320, "count": 10, "kind": "o" }
+            ],
+            "otherNamed": 2649684061,
+            "notNamed": 524502336,
+            "notNamedCount": 735
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Purchasing Contract", "amount": 2651779985, "count": 358 },
+              {
+                "name": "Grant Contracts (City as Grantor, previously named ‘Grants’)",
+                "amount": 1822945169,
+                "count": 1657
+              },
+              {
+                "name": "Professional Services and P-Form Contracts",
+                "amount": 1129904150,
+                "count": 363
+              },
+              {
+                "name": "Non-Purchasing Contract (Rents, etc.)",
+                "amount": 722523336,
+                "count": 379
+              },
+              {
+                "name": "Professional Services and P-Form Contracts (Charter Authority)",
+                "amount": 495225023,
+                "count": 124
+              },
+              { "name": "Construction Contracts", "amount": 351002491, "count": 64 },
+              {
+                "name": "Purchasing Contract - Term Contract Commodities",
+                "amount": 270143940,
+                "count": 157
+              },
+              { "name": "Construction Contracts - Unilateral", "amount": 169404516, "count": 61 },
+              { "name": "Professional Services - Chapter 6", "amount": 162823051, "count": 75 },
+              {
+                "name": "Purchasing Contract - Term Contract General Services",
+                "amount": 76845990,
+                "count": 48
+              },
+              {
+                "name": "Purchasing Contract – OCA Approval NOT Required",
+                "amount": 11828156,
+                "count": 3
+              },
+              {
+                "name": "Supplier Contract used to track MOU Agreement",
+                "amount": 200000,
+                "count": 1
+              }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2021,
+          "label": "Fiscal year 2021 (July 2020 to June 2021)",
+          "complete": true,
+          "count": 3065,
+          "total": 6223698656,
+          "byAgency": [
+            { "name": "HOM Homelessness Services", "amount": 1444730146, "count": 124 },
+            { "name": "PUC Public Utilities Commsn", "amount": 1058529439, "count": 200 },
+            { "name": "DPH Public Health", "amount": 943136582, "count": 157 },
+            { "name": "AIR Airport Commission", "amount": 638565535, "count": 320 },
+            { "name": "ADM GSA - City Administrator", "amount": 523593123, "count": 584 },
+            { "name": "HSA Human Services Agency", "amount": 396423791, "count": 204 },
+            { "name": "MYR Mayor", "amount": 369078313, "count": 515 },
+            { "name": "MTA Municipal Transprtn Agncy", "amount": 263794906, "count": 50 },
+            { "name": "DPW GSA - Public Works", "amount": 116483023, "count": 72 },
+            { "name": "DT GSA - Technology", "amount": 111678419, "count": 9 },
+            { "name": "CHF Children;Youth & Families", "amount": 49717837, "count": 15 },
+            { "name": "ECN Economic & Wrkfrce Dvlpmnt", "amount": 37756218, "count": 87 },
+            { "name": "SHF Sheriff", "amount": 34825017, "count": 8 },
+            { "name": "CFC Children & Families Commsn", "amount": 27982602, "count": 36 },
+            { "name": "RET Retirement System", "amount": 26868199, "count": 8 },
+            { "name": "HRD Human Resources", "amount": 21110640, "count": 16 },
+            { "name": "DEM Emergency Management", "amount": 19599753, "count": 31 },
+            { "name": "ART Arts Commission", "amount": 18519162, "count": 242 },
+            { "name": "LIB Public Library", "amount": 15566601, "count": 10 },
+            { "name": "POL Police", "amount": 15275658, "count": 14 },
+            { "name": "CON Controller", "amount": 14324313, "count": 18 },
+            { "name": "ADP Adult Probation", "amount": 11095689, "count": 10 },
+            { "name": "ENV Environment", "amount": 10392300, "count": 22 },
+            { "name": "REC Recreation & Park Commsn", "amount": 9620704, "count": 51 },
+            { "name": "REG Elections", "amount": 8380535, "count": 57 },
+            { "name": "PRT Port", "amount": 5968943, "count": 15 },
+            { "name": "CAT City Attorney", "amount": 5269000, "count": 5 },
+            { "name": "WOM Status of Women", "amount": 4599419, "count": 42 },
+            { "name": "TTX Treasurer-Tax Collector", "amount": 3864006, "count": 6 },
+            { "name": "HRC Human Rights Commission", "amount": 3619495, "count": 9 },
+            { "name": "CII Commty Invest & Infrstrctr", "amount": 3500000, "count": 1 },
+            { "name": "WAR War Memorial", "amount": 2352083, "count": 46 },
+            { "name": "DBI Building Inspection", "amount": 1748226, "count": 10 },
+            { "name": "Not recorded", "amount": 1419174, "count": 1 },
+            { "name": "DAT District Attorney", "amount": 927500, "count": 2 },
+            { "name": "HSS Health Service System", "amount": 656737, "count": 4 },
+            { "name": "FAM Fine Arts Museum", "amount": 556556, "count": 46 },
+            { "name": "FIR Fire Department", "amount": 537195, "count": 5 },
+            { "name": "JUV Juvenile Probation", "amount": 480000, "count": 1 },
+            { "name": "CPC City Planning", "amount": 425144, "count": 5 },
+            { "name": "PDR Public Defender", "amount": 360799, "count": 1 },
+            { "name": "BOS Board of Supervisors", "amount": 150000, "count": 1 },
+            { "name": "ASR Assessor - Recorder", "amount": 116374, "count": 4 },
+            { "name": "CSS Child Support Services", "amount": 99500, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "TENDERLOIN HOUSING CLINIC INC",
+                "amount": 320965030,
+                "count": 5,
+                "kind": "o"
+              },
+              {
+                "name": "PACIFIC GAS & ELECTRIC CO",
+                "amount": 305596090,
+                "count": 17,
+                "kind": "o"
+              },
+              {
+                "name": "EPISCOPAL COMMUNITY SVCS OF S F INC",
+                "amount": 262424871,
+                "count": 25,
+                "kind": "o"
+              },
+              {
+                "name": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+                "amount": 226023522,
+                "count": 5,
+                "kind": "o"
+              },
+              {
+                "name": "MCCARTHY BUILDING COMPANIES INC",
+                "amount": 219692624,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "FIVE KEYS SCHOOLS AND PROGRAMS",
+                "amount": 196678683,
+                "count": 14,
+                "kind": "o"
+              },
+              { "name": "HOMEBRIDGE INC", "amount": 150560518, "count": 4, "kind": "o" },
+              { "name": "Blythe Solar IV, LLC", "amount": 137492176, "count": 1, "kind": "o" },
+              { "name": "San Francisco Health Plan", "amount": 131202804, "count": 5, "kind": "o" },
+              {
+                "name": "Voyager Wind IV Expansion, LLC",
+                "amount": 118101532,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Mountain Tunnel Constructors, Inc.",
+                "amount": 95454074,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "MYTHICS, LLC dba MYTHICS VIII, LLC",
+                "amount": 94587831,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "CUBIC TRANSPORTATION SYSTEMS INC",
+                "amount": 91596806,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "PROVIDENCE FOUNDATION OF SAN FRANCISCO",
+                "amount": 68692792,
+                "count": 4,
+                "kind": "o"
+              },
+              {
+                "name": "TENDERLOIN NEIGHBORHOOD DEVELOPMENT CORP",
+                "amount": 53632421,
+                "count": 11,
+                "kind": "o"
+              },
+              { "name": "COLOR HEALTH, INC.", "amount": 52289523, "count": 1, "kind": "o" },
+              {
+                "name": "KONICA MINOLTA BUSINESS SOLUTNS USA INC",
+                "amount": 49446336,
+                "count": 8,
+                "kind": "o"
+              },
+              {
+                "name": "RECOLOGY SUNSET SCAVENGER COMPANY",
+                "amount": 49030411,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "MICHELS CORP DBA MICHELS PIPELINE",
+                "amount": 47932281,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "ANVIL BUILDERS INC", "amount": 45809035, "count": 2, "kind": "o" },
+              {
+                "name": "BAYVIEW HUNTERS PT FNDTN FOR COMM IMPROV",
+                "amount": 41658431,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "ABODE SERVICES", "amount": 40750540, "count": 4, "kind": "o" },
+              { "name": "GE Renewables US LLC", "amount": 39109700, "count": 1, "kind": "o" },
+              { "name": "HELUNA HEALTH", "amount": 37588047, "count": 9, "kind": "o" },
+              {
+                "name": "5th and Howard Associates, L.P.",
+                "amount": 35347244,
+                "count": 8,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 2419920676,
+            "notNamed": 892114658,
+            "notNamedCount": 684
+          },
+          "byMethod": {
+            "rows": [
+              {
+                "name": "Grant Contracts (City as Grantor, previously named ‘Grants’)",
+                "amount": 2336956332,
+                "count": 1561
+              },
+              {
+                "name": "Professional Services and P-Form Contracts",
+                "amount": 865521562,
+                "count": 236
+              },
+              {
+                "name": "Non-Purchasing Contract (Rents, etc.)",
+                "amount": 797341707,
+                "count": 419
+              },
+              { "name": "Construction Contracts", "amount": 662542294, "count": 57 },
+              {
+                "name": "Professional Services and P-Form Contracts (Charter Authority)",
+                "amount": 436322680,
+                "count": 133
+              },
+              { "name": "Construction Contracts - Unilateral", "amount": 383653374, "count": 68 },
+              {
+                "name": "Purchasing Contract - Term Contract Commodities",
+                "amount": 304058744,
+                "count": 148
+              },
+              { "name": "Purchasing Contract", "amount": 131075803, "count": 326 },
+              {
+                "name": "Purchasing Contract - Term Contract General Services",
+                "amount": 126645262,
+                "count": 45
+              },
+              {
+                "name": "Purchasing Contract – OCA Approval NOT Required",
+                "amount": 114601240,
+                "count": 8
+              },
+              { "name": "Professional Services - Chapter 6", "amount": 64810867, "count": 63 },
+              { "name": "Construction Contracts - Change Order", "amount": 168791, "count": 1 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2022,
+          "label": "Fiscal year 2022 (July 2021 to June 2022)",
+          "complete": true,
+          "count": 3372,
+          "total": 7624442006,
+          "byAgency": [
+            { "name": "PUC Public Utilities Commsn", "amount": 2057194503, "count": 215 },
+            { "name": "DPH Public Health", "amount": 1160564472, "count": 122 },
+            { "name": "HOM Homelessness Services", "amount": 980847307, "count": 107 },
+            { "name": "ADM GSA - City Administrator", "amount": 639648681, "count": 620 },
+            { "name": "HSA Human Services Agency", "amount": 487411299, "count": 186 },
+            { "name": "MYR Mayor", "amount": 450437587, "count": 633 },
+            { "name": "DEM Emergency Management", "amount": 415008206, "count": 58 },
+            { "name": "MTA Municipal Transprtn Agncy", "amount": 310083569, "count": 37 },
+            { "name": "DPW GSA - Public Works", "amount": 205022783, "count": 100 },
+            { "name": "ECN Economic & Wrkfrce Dvlpmnt", "amount": 192126621, "count": 162 },
+            { "name": "DT GSA - Technology", "amount": 111604316, "count": 11 },
+            { "name": "AIR Airport Commission", "amount": 103359174, "count": 309 },
+            { "name": "Unmapped Departments", "amount": 70485103, "count": 32 },
+            { "name": "RET Retirement System", "amount": 51639149, "count": 9 },
+            { "name": "ADP Adult Probation", "amount": 45009685, "count": 10 },
+            { "name": "SHF Sheriff", "amount": 44860903, "count": 9 },
+            { "name": "WOM Status of Women", "amount": 38047261, "count": 47 },
+            { "name": "BOS Board of Supervisors", "amount": 36627983, "count": 4 },
+            { "name": "ART Arts Commission", "amount": 27208577, "count": 214 },
+            { "name": "DBI Building Inspection", "amount": 26211008, "count": 22 },
+            { "name": "HRC Human Rights Commission", "amount": 20834162, "count": 48 },
+            { "name": "LIB Public Library", "amount": 20219399, "count": 17 },
+            { "name": "REG Elections", "amount": 19103889, "count": 125 },
+            { "name": "ENV Environment", "amount": 17851811, "count": 30 },
+            { "name": "REC Recreation & Park Commsn", "amount": 16183236, "count": 33 },
+            { "name": "POL Police", "amount": 15847297, "count": 9 },
+            { "name": "HRD Human Resources", "amount": 11392921, "count": 10 },
+            { "name": "CHF Children;Youth & Families", "amount": 11355316, "count": 13 },
+            { "name": "CFC Children & Families Commsn", "amount": 7642431, "count": 6 },
+            { "name": "PRT Port", "amount": 7500274, "count": 20 },
+            { "name": "CAT City Attorney", "amount": 5121000, "count": 4 },
+            { "name": "TTX Treasurer-Tax Collector", "amount": 4074760, "count": 8 },
+            { "name": "CON Controller", "amount": 3922060, "count": 23 },
+            { "name": "WAR War Memorial", "amount": 3821365, "count": 41 },
+            { "name": "CPC City Planning", "amount": 2559291, "count": 3 },
+            { "name": "FAM Fine Arts Museum", "amount": 1687625, "count": 52 },
+            { "name": "FIR Fire Department", "amount": 650000, "count": 1 },
+            { "name": "PDR Public Defender", "amount": 551303, "count": 2 },
+            { "name": "ASR Assessor - Recorder", "amount": 370277, "count": 7 },
+            { "name": "JUV Juvenile Probation", "amount": 113413, "count": 2 },
+            { "name": "DAT District Attorney", "amount": 111060, "count": 4 },
+            { "name": "CSS Child Support Services", "amount": 61147, "count": 1 },
+            { "name": "HSS Health Service System", "amount": 58847, "count": 4 },
+            { "name": "CSC Civil Service Commission", "amount": 10088, "count": 1 },
+            { "name": "DPA Police Accountabilty", "amount": 847, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "A P X INC", "amount": 1261492022, "count": 1, "kind": "o" },
+              { "name": "MEDLINE INDUSTRIES INC", "amount": 466600634, "count": 2, "kind": "o" },
+              {
+                "name": "Utility Response Training Associates LLC",
+                "amount": 377144000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+                "amount": 250323061,
+                "count": 10,
+                "kind": "o"
+              },
+              { "name": "Maverick Solar 6, LLC", "amount": 250202840, "count": 1, "kind": "o" },
+              { "name": "CHICAGO TITLE COMPANY", "amount": 164365243, "count": 27, "kind": "o" },
+              {
+                "name": "DEPARTMENT OF SOCIAL SERVICES",
+                "amount": 153562853,
+                "count": 1,
+                "kind": "g"
+              },
+              {
+                "name": "EPISCOPAL COMMUNITY SVCS OF S F INC",
+                "amount": 148929445,
+                "count": 19,
+                "kind": "o"
+              },
+              { "name": "Oasis Power Partners LLC", "amount": 142333400, "count": 1, "kind": "o" },
+              { "name": "KAIM 350 Rhode Island LLC", "amount": 98505811, "count": 1, "kind": "o" },
+              {
+                "name": "RICHMOND AREA MULTI-SERVICES INC",
+                "amount": 92582703,
+                "count": 4,
+                "kind": "o"
+              },
+              { "name": "Intervision Systems LLC", "amount": 82540000, "count": 2, "kind": "o" },
+              {
+                "name": "TENDERLOIN HOUSING CLINIC INC",
+                "amount": 77542592,
+                "count": 7,
+                "kind": "o"
+              },
+              { "name": "MACKAY METERS INC", "amount": 70557894, "count": 1, "kind": "o" },
+              { "name": "N T K CONSTRUCTION INC", "amount": 65195151, "count": 1, "kind": "o" },
+              {
+                "name": "EVICTION DEFENSE COLLABORATIVE INC",
+                "amount": 61786190,
+                "count": 6,
+                "kind": "o"
+              },
+              { "name": "STEWART TITLE GUARANTY CO", "amount": 57144201, "count": 3, "kind": "o" },
+              {
+                "name": "SAN FRANCISCO AIDS FOUNDATION",
+                "amount": 52478962,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "ST VINCENT DE PAUL SOCIETY OF SF",
+                "amount": 48317135,
+                "count": 5,
+                "kind": "o"
+              },
+              {
+                "name": "TENDERLOIN NEIGHBORHOOD DEVELOPMENT CORP",
+                "amount": 47154104,
+                "count": 8,
+                "kind": "o"
+              },
+              {
+                "name": "WESTSIDE COMMUNITY MENTAL HEALTH CTR INC",
+                "amount": 44456004,
+                "count": 5,
+                "kind": "o"
+              },
+              {
+                "name": "BAYVIEW HUNTERS PT FNDTN FOR COMM IMPROV",
+                "amount": 43895642,
+                "count": 12,
+                "kind": "o"
+              },
+              { "name": "MISSION ACTION INC", "amount": 43546663, "count": 16, "kind": "o" },
+              { "name": "SP PLUS CORPORATION", "amount": 41444800, "count": 3, "kind": "o" },
+              {
+                "name": "NEXTERA ENERGY MARKETING, LLC",
+                "amount": 39584072,
+                "count": 5,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 2599243373,
+            "notNamed": 843513211,
+            "notNamedCount": 733
+          },
+          "byMethod": {
+            "rows": [
+              {
+                "name": "Grant Contracts (City as Grantor, previously named ‘Grants’)",
+                "amount": 2063018848,
+                "count": 1755
+              },
+              {
+                "name": "Non-Purchasing Contract (Rents, etc.)",
+                "amount": 1650205397,
+                "count": 547
+              },
+              {
+                "name": "Purchasing Contract – OCA Approval NOT Required",
+                "amount": 1266664399,
+                "count": 14
+              },
+              {
+                "name": "Professional Services and P-Form Contracts (Charter Authority)",
+                "amount": 896384886,
+                "count": 92
+              },
+              {
+                "name": "Professional Services and P-Form Contracts",
+                "amount": 810113654,
+                "count": 287
+              },
+              {
+                "name": "Purchasing Contract - Term Contract Commodities",
+                "amount": 336897680,
+                "count": 146
+              },
+              { "name": "Construction Contracts", "amount": 152845896, "count": 55 },
+              { "name": "Construction Contracts - Unilateral", "amount": 151580799, "count": 45 },
+              { "name": "Purchasing Contract", "amount": 108272228, "count": 348 },
+              { "name": "Professional Services - Chapter 6", "amount": 103941616, "count": 53 },
+              {
+                "name": "Purchasing Contract - Term Contract General Services",
+                "amount": 84341603,
+                "count": 29
+              },
+              {
+                "name": "Supplier Contract used to track MOU Agreement",
+                "amount": 175000,
+                "count": 1
+              }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2023,
+          "label": "Fiscal year 2023 (July 2022 to June 2023)",
+          "complete": true,
+          "count": 3348,
+          "total": 6849692358,
+          "byAgency": [
+            { "name": "PUC Public Utilities Commsn", "amount": 1376734790, "count": 190 },
+            { "name": "MTA Municipal Transprtn Agncy", "amount": 930596586, "count": 54 },
+            { "name": "DEC Dept of Early Childhood", "amount": 857695373, "count": 21 },
+            { "name": "HSA Human Services Agency", "amount": 790249990, "count": 89 },
+            { "name": "MYR Mayor", "amount": 776178217, "count": 810 },
+            { "name": "DPH Public Health", "amount": 697584178, "count": 141 },
+            { "name": "HOM Homelessness Services", "amount": 577346675, "count": 65 },
+            { "name": "ADM GSA - City Administrator", "amount": 539440235, "count": 605 },
+            { "name": "AIR Airport Commission", "amount": 364663022, "count": 319 },
+            { "name": "DPW GSA - Public Works", "amount": 279242491, "count": 114 },
+            { "name": "ECN Economic & Wrkfrce Dvlpmnt", "amount": 191738837, "count": 142 },
+            { "name": "DT GSA - Technology", "amount": 84297396, "count": 16 },
+            { "name": "ART Arts Commission", "amount": 32142318, "count": 233 },
+            { "name": "HRD Human Resources", "amount": 30735969, "count": 9 },
+            { "name": "DEM Emergency Management", "amount": 27834501, "count": 55 },
+            { "name": "PRT Port", "amount": 23800633, "count": 26 },
+            { "name": "CHF Children;Youth & Families", "amount": 20313280, "count": 40 },
+            { "name": "ADP Adult Probation", "amount": 19298592, "count": 4 },
+            { "name": "LIB Public Library", "amount": 13692533, "count": 13 },
+            { "name": "RET Retirement System", "amount": 12229815, "count": 9 },
+            { "name": "CON Controller", "amount": 11845814, "count": 32 },
+            { "name": "ENV Environment", "amount": 11483264, "count": 34 },
+            { "name": "SHF Sheriff", "amount": 11145725, "count": 5 },
+            { "name": "POL Police", "amount": 10929963, "count": 16 },
+            { "name": "FIR Fire Department", "amount": 9253189, "count": 5 },
+            { "name": "REG Elections", "amount": 9228612, "count": 60 },
+            { "name": "WOM Status of Women", "amount": 6716170, "count": 15 },
+            { "name": "CAT City Attorney", "amount": 5365000, "count": 3 },
+            { "name": "HSS Health Service System", "amount": 4119379, "count": 10 },
+            { "name": "TTX Treasurer-Tax Collector", "amount": 2573057, "count": 6 },
+            { "name": "DAT District Attorney", "amount": 2472350, "count": 9 },
+            { "name": "HRC Human Rights Commission", "amount": 2373696, "count": 9 },
+            { "name": "WAR War Memorial", "amount": 2367490, "count": 33 },
+            { "name": "DBI Building Inspection", "amount": 2261592, "count": 12 },
+            { "name": "CPC City Planning", "amount": 1877750, "count": 8 },
+            { "name": "FAM Fine Arts Museum", "amount": 1331220, "count": 72 },
+            { "name": "PDR Public Defender", "amount": 941439, "count": 5 },
+            { "name": "JUV Juvenile Probation", "amount": 830208, "count": 7 },
+            { "name": "ASR Assessor - Recorder", "amount": 583028, "count": 7 },
+            { "name": "CSS Child Support Services", "amount": 150000, "count": 1 },
+            { "name": "RNT Rent Arbitration Board", "amount": 50046, "count": 3 },
+            { "name": "DPA Police Accountabilty", "amount": 38699, "count": 4 },
+            { "name": "ETH Ethics Commission", "amount": 16305, "count": 1 },
+            { "name": "SDA Sheriff Accountability OIG", "amount": 10991, "count": 2 },
+            { "name": "REC Recreation & Park Commsn", "amount": -894088060, "count": 34 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "CHILDREN'S COUNCIL OF SAN FRANCISCO",
+                "amount": 604916674,
+                "count": 5,
+                "kind": "o"
+              },
+              {
+                "name": "California Community Power",
+                "amount": 453500000,
+                "count": 4,
+                "kind": "o"
+              },
+              {
+                "name": "SF IN-HOME SPPRTIV SVCS (IHSS) PUBL AUTH",
+                "amount": 434709670,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "CLARK CONSTRUCTION GROUP - CALIF LP",
+                "amount": 305834818,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+                "amount": 283739086,
+                "count": 6,
+                "kind": "o"
+              },
+              {
+                "name": "LAZ PARKING CALIFORNIA LLC",
+                "amount": 239920933,
+                "count": 4,
+                "kind": "o"
+              },
+              { "name": "IMCO PARKING LLC", "amount": 219078000, "count": 3, "kind": "o" },
+              {
+                "name": "DEPARTMENT OF SOCIAL SERVICES",
+                "amount": 167755936,
+                "count": 1,
+                "kind": "g"
+              },
+              {
+                "name": "WU YEE CHILDREN'S SERVICES",
+                "amount": 147271329,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "PCL CONSTRUCTION, INC.", "amount": 111759652, "count": 1, "kind": "o" },
+              { "name": "SFO HOTEL SHUTTLE INC", "amount": 98110172, "count": 1, "kind": "o" },
+              { "name": "WEBCOR BUILDERS", "amount": 96201088, "count": 1, "kind": "o" },
+              {
+                "name": "INTERCARE HOLDINGS INSURANCE SVCS INC",
+                "amount": 94747304,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "FIVE KEYS SCHOOLS AND PROGRAMS",
+                "amount": 93741304,
+                "count": 6,
+                "kind": "o"
+              },
+              { "name": "UNIVAR SOLUTIONS USA LLC", "amount": 93640000, "count": 5, "kind": "o" },
+              { "name": "LOW INCOME INVESTMENT FUND", "amount": 85625200, "count": 1, "kind": "o" },
+              {
+                "name": "ALLIANT INSURANCE SERVICES INC",
+                "amount": 84750000,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "MERCY HOUSING CALIFORNIA 97, L.P.",
+                "amount": 82408886,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "TEGSCO, LLC", "amount": 77598190, "count": 1, "kind": "o" },
+              {
+                "name": "METROPOLITAN TRANSPORTATION COMMISSION",
+                "amount": 76100629,
+                "count": 2,
+                "kind": "g"
+              },
+              { "name": "COMPASS FAMILY SERVICES", "amount": 73333846, "count": 6, "kind": "o" },
+              { "name": "Mid Market Foundation", "amount": 69101756, "count": 3, "kind": "o" },
+              {
+                "name": "730 Stanyan Associates, L.P.",
+                "amount": 65028926,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "ABODE SERVICES", "amount": 59743175, "count": 5, "kind": "o" },
+              {
+                "name": "S J AMOROSO CONSTRUCTION CO LLC",
+                "amount": 50675813,
+                "count": 3,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 2215846167,
+            "notNamed": 464553804,
+            "notNamedCount": 705
+          },
+          "byMethod": {
+            "rows": [
+              {
+                "name": "Grant Contracts (City as Grantor, previously named ‘Grants’)",
+                "amount": 2984296172,
+                "count": 1727
+              },
+              {
+                "name": "Non-Purchasing Contract (Rents, etc.)",
+                "amount": 1221532264,
+                "count": 495
+              },
+              {
+                "name": "Professional Services and P-Form Contracts (Charter Authority)",
+                "amount": 1080059364,
+                "count": 146
+              },
+              {
+                "name": "Professional Services and P-Form Contracts",
+                "amount": 752682262,
+                "count": 290
+              },
+              { "name": "Construction Contracts - Unilateral", "amount": 662674762, "count": 57 },
+              {
+                "name": "Purchasing Contract - Term Contract Commodities",
+                "amount": 185801246,
+                "count": 107
+              },
+              {
+                "name": "Purchasing Contract - Term Contract General Services",
+                "amount": 131332146,
+                "count": 41
+              },
+              { "name": "Professional Services - Chapter 6", "amount": 94577347, "count": 63 },
+              {
+                "name": "Supplier Contract used to track MOU Agreement",
+                "amount": 76080629,
+                "count": 2
+              },
+              { "name": "Purchasing Contract", "amount": 73850072, "count": 296 },
+              {
+                "name": "Purchasing Contract – OCA Approval NOT Required",
+                "amount": 38774805,
+                "count": 17
+              },
+              { "name": "Construction Contracts - Modification", "amount": 7500000, "count": 1 }
+            ],
+            "other": -459468711,
+            "otherCount": 106
+          }
+        },
+        {
+          "year": 2024,
+          "label": "Fiscal year 2024 (July 2023 to June 2024)",
+          "complete": true,
+          "count": 3142,
+          "total": 6875164920,
+          "byAgency": [
+            { "name": "PUC Public Utilities Commsn", "amount": 1260302366, "count": 155 },
+            { "name": "ADM GSA - City Administrator", "amount": 1179817748, "count": 628 },
+            { "name": "AIR Airport Commission", "amount": 1105704683, "count": 443 },
+            { "name": "DPH Public Health", "amount": 822322792, "count": 143 },
+            { "name": "MYR Mayor", "amount": 518287196, "count": 593 },
+            { "name": "HSA Human Services Agency", "amount": 476519013, "count": 166 },
+            { "name": "DPW Public Works", "amount": 470005948, "count": 101 },
+            { "name": "HOM Homelessness Services", "amount": 305264309, "count": 40 },
+            { "name": "DT GSA - Technology", "amount": 131023193, "count": 22 },
+            { "name": "MTA Municipal Transprtn Agncy", "amount": 114345970, "count": 36 },
+            { "name": "HRC Human Rights Commission", "amount": 104549341, "count": 34 },
+            { "name": "DEM Emergency Management", "amount": 75614496, "count": 53 },
+            { "name": "ECN Economic & Wrkfrce Dvlpmnt", "amount": 62918407, "count": 131 },
+            { "name": "DEC Dept of Early Childhood", "amount": 48801519, "count": 27 },
+            { "name": "CHF Children;Youth & Families", "amount": 32259959, "count": 34 },
+            { "name": "PRT Port", "amount": 22867828, "count": 19 },
+            { "name": "ART Arts Commission", "amount": 19804388, "count": 189 },
+            { "name": "REC Recreation & Park Commsn", "amount": 19423960, "count": 47 },
+            { "name": "CON Controller", "amount": 14503481, "count": 27 },
+            { "name": "POL Police", "amount": 9831038, "count": 20 },
+            { "name": "LIB Public Library", "amount": 8802132, "count": 6 },
+            { "name": "REG Elections", "amount": 8486566, "count": 39 },
+            { "name": "TTX Treasurer-Tax Collector", "amount": 7546000, "count": 6 },
+            { "name": "HSS Health Service System", "amount": 6508358, "count": 8 },
+            { "name": "RET Retirement System", "amount": 6061898, "count": 11 },
+            { "name": "CAT City Attorney", "amount": 5973931, "count": 4 },
+            { "name": "DAT District Attorney", "amount": 5668389, "count": 12 },
+            { "name": "DBI Building Inspection", "amount": 4379620, "count": 6 },
+            { "name": "WOM Status of Women", "amount": 4175714, "count": 12 },
+            { "name": "ADP Adult Probation", "amount": 4160365, "count": 6 },
+            { "name": "ENV Environment", "amount": 3834029, "count": 28 },
+            { "name": "JUV Juvenile Probation", "amount": 3054120, "count": 8 },
+            { "name": "BOS Board of Supervisors", "amount": 2937618, "count": 3 },
+            { "name": "FAM Fine Arts Museum", "amount": 2208140, "count": 34 },
+            { "name": "ETH Ethics Commission", "amount": 2100000, "count": 1 },
+            { "name": "WAR War Memorial", "amount": 1406268, "count": 18 },
+            { "name": "ASR Assessor - Recorder", "amount": 931750, "count": 1 },
+            { "name": "HRD Human Resources", "amount": 911708, "count": 9 },
+            { "name": "SHF Sheriff", "amount": 899966, "count": 4 },
+            { "name": "CPC City Planning", "amount": 774952, "count": 10 },
+            { "name": "FIR Fire Department", "amount": 58472, "count": 1 },
+            { "name": "RNT Rent Arbitration Board", "amount": 48395, "count": 2 },
+            { "name": "PDR Public Defender", "amount": 22800, "count": 1 },
+            { "name": "DPA Police Accountabilty", "amount": 21467, "count": 1 },
+            { "name": "Unmapped Departments", "amount": 20330, "count": 1 },
+            { "name": "SDA Shrf Dept Ofc Inspctr Genl", "amount": 2346, "count": 1 },
+            { "name": "BOA Board of Appeals", "amount": 1951, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "CLARK CONSTRUCTION GROUP - CALIF LP",
+                "amount": 399375390,
+                "count": 5,
+                "kind": "o"
+              },
+              {
+                "name": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+                "amount": 317168670,
+                "count": 11,
+                "kind": "o"
+              },
+              {
+                "name": "SOUTHERN CALIFORNIA EDISON CO.",
+                "amount": 302594606,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "AUSTIN WEBCOR JV", "amount": 280535076, "count": 1, "kind": "o" },
+              {
+                "name": "WALSH CONSTRUCTION COMPANY II",
+                "amount": 270017492,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "SP Plus SF Joint Venture", "amount": 214947987, "count": 1, "kind": "o" },
+              {
+                "name": "NEXTERA ENERGY MARKETING, LLC",
+                "amount": 191720882,
+                "count": 11,
+                "kind": "o"
+              },
+              {
+                "name": "HUDSON 1455 MARKET STREET LLC",
+                "amount": 184116954,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "DEPARTMENT OF SOCIAL SERVICES",
+                "amount": 179616214,
+                "count": 1,
+                "kind": "g"
+              },
+              {
+                "name": "CALPINE ENERGY SERVICES LP",
+                "amount": 136934901,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "ZONES, LLC", "amount": 124999999, "count": 2, "kind": "o" },
+              { "name": "SKANSKA USA BUILDING INC", "amount": 108703275, "count": 1, "kind": "o" },
+              {
+                "name": "JAPANESE COMMUNITY YOUTH COUNCIL",
+                "amount": 91905317,
+                "count": 5,
+                "kind": "o"
+              },
+              {
+                "name": "RICHMOND AREA MULTI-SERVICES INC",
+                "amount": 66252929,
+                "count": 7,
+                "kind": "o"
+              },
+              {
+                "name": "AECOM TECHNICAL SERVICES INC",
+                "amount": 60930115,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "INSIGHT PUBLIC SECTOR INC", "amount": 60230664, "count": 2, "kind": "o" },
+              {
+                "name": "Constellation Energy Generation LLC",
+                "amount": 56545592,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "Lawrence B Stone Properties #08, LLC",
+                "amount": 54509002,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "440 Geary LLC", "amount": 48982598, "count": 2, "kind": "o" },
+              { "name": "MOTOROLA SOLUTIONS INC", "amount": 44845036, "count": 1, "kind": "o" },
+              {
+                "name": "ComputerLand of Silicon Valley",
+                "amount": 40172872,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "HELUNA HEALTH", "amount": 39480067, "count": 6, "kind": "o" },
+              {
+                "name": "CORNERSTONE TECHNOLOGY PARTNERS II JV",
+                "amount": 39046488,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "INSTITUTE ON AGING", "amount": 35683639, "count": 4, "kind": "o" },
+              { "name": "CHICAGO TITLE COMPANY", "amount": 34225910, "count": 22, "kind": "o" }
+            ],
+            "otherNamed": 2860918560,
+            "notNamed": 630704685,
+            "notNamedCount": 659
+          },
+          "byMethod": {
+            "rows": [
+              {
+                "name": "Non-Purchasing Contract (Rents, etc.)",
+                "amount": 1338424770,
+                "count": 375
+              },
+              {
+                "name": "Grant Contracts (City as Grantor, previously named ‘Grants’)",
+                "amount": 1312059146,
+                "count": 1542
+              },
+              { "name": "Construction Contracts", "amount": 1190833102, "count": 66 },
+              {
+                "name": "Professional Services and P-Form Contracts",
+                "amount": 969751544,
+                "count": 281
+              },
+              {
+                "name": "Purchasing Contract - Term Contract Commodities",
+                "amount": 884814771,
+                "count": 182
+              },
+              {
+                "name": "Professional Services and P-Form Contracts (Charter Authority)",
+                "amount": 397427112,
+                "count": 77
+              },
+              { "name": "Construction Contracts - Unilateral", "amount": 316481339, "count": 84 },
+              { "name": "Professional Services - Chapter 6", "amount": 169514621, "count": 85 },
+              { "name": "Purchasing Contract", "amount": 147012289, "count": 367 },
+              {
+                "name": "Purchasing Contract – OCA Approval NOT Required",
+                "amount": 89431787,
+                "count": 23
+              },
+              {
+                "name": "Purchasing Contract - Term Contract General Services",
+                "amount": 59289762,
+                "count": 58
+              },
+              { "name": "Construction Contracts - Change Order", "amount": 124677, "count": 1 }
+            ],
+            "other": 0,
+            "otherCount": 1
+          }
+        },
+        {
+          "year": 2025,
+          "label": "Fiscal year 2025 (July 2024 to June 2025)",
+          "complete": true,
+          "count": 2675,
+          "total": 7623288257,
+          "byAgency": [
+            { "name": "PUC Public Utilities Commsn", "amount": 1331990784, "count": 178 },
+            { "name": "MTA Municipal Transprtn Agncy", "amount": 967120354, "count": 49 },
+            { "name": "DPH Public Health", "amount": 956209850, "count": 166 },
+            { "name": "AIR Airport Commission", "amount": 760960484, "count": 110 },
+            { "name": "ADM GSA - City Administrator", "amount": 689224214, "count": 509 },
+            { "name": "CHF Children;Youth & Families", "amount": 657746856, "count": 189 },
+            { "name": "MYR Mayor", "amount": 608216276, "count": 452 },
+            { "name": "DPW Public Works", "amount": 356704706, "count": 99 },
+            { "name": "HSA Human Services Agency", "amount": 356042017, "count": 140 },
+            { "name": "HOM Homelessness Services", "amount": 309452878, "count": 69 },
+            { "name": "DEC Dept of Early Childhood", "amount": 210339553, "count": 53 },
+            { "name": "PRT Port", "amount": 86631424, "count": 18 },
+            { "name": "DT GSA - Technology", "amount": 65386437, "count": 21 },
+            { "name": "DEM Emergency Management", "amount": 34128317, "count": 75 },
+            { "name": "ART Arts Commission", "amount": 28251293, "count": 176 },
+            { "name": "ECN Economic & Wrkfrce Dvlpmnt", "amount": 23237002, "count": 35 },
+            { "name": "REC Recreation & Park Commsn", "amount": 22617237, "count": 46 },
+            { "name": "LIB Public Library", "amount": 21611986, "count": 26 },
+            { "name": "ADP Adult Probation", "amount": 16649025, "count": 9 },
+            { "name": "TTX Treasurer-Tax Collector", "amount": 16000000, "count": 4 },
+            { "name": "SHF Sheriff", "amount": 14267053, "count": 13 },
+            { "name": "ENV Environment", "amount": 12175917, "count": 10 },
+            { "name": "CSS Child Support Services", "amount": 12114830, "count": 2 },
+            { "name": "REG Elections", "amount": 11544574, "count": 30 },
+            { "name": "FIR Fire Department", "amount": 9931984, "count": 5 },
+            { "name": "POL Police", "amount": 9386677, "count": 19 },
+            { "name": "JUV Juvenile Probation", "amount": 7507922, "count": 13 },
+            { "name": "WAR War Memorial", "amount": 6189912, "count": 32 },
+            { "name": "CON Controller", "amount": 5936552, "count": 33 },
+            { "name": "HRC Human Rights Commission", "amount": 4745671, "count": 15 },
+            { "name": "HRD Human Resources", "amount": 3070456, "count": 17 },
+            { "name": "RET Retirement System", "amount": 2813724, "count": 10 },
+            { "name": "FAM Fine Arts Museum", "amount": 1846068, "count": 34 },
+            { "name": "DAT District Attorney", "amount": 1727541, "count": 3 },
+            { "name": "DBI Building Inspection", "amount": 435874, "count": 1 },
+            { "name": "PDR Public Defender", "amount": 385914, "count": 3 },
+            { "name": "CPC City Planning", "amount": 227999, "count": 2 },
+            { "name": "BOS Board of Supervisors", "amount": 208501, "count": 2 },
+            { "name": "ASR Assessor - Recorder", "amount": 198000, "count": 1 },
+            { "name": "HSS Health Service System", "amount": 38931, "count": 3 },
+            { "name": "CSC Civil Service Commission", "amount": 11654, "count": 2 },
+            { "name": "SDA Shrf Dept Ofc Inspctr Genl", "amount": 1810, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "HITACHI RAIL GTS USA LLC", "amount": 563845651, "count": 1, "kind": "o" },
+              {
+                "name": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+                "amount": 325562048,
+                "count": 11,
+                "kind": "o"
+              },
+              {
+                "name": "CLARK CONSTRUCTION GROUP - CALIF LP",
+                "amount": 302349106,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "NEW FLYER OF AMERICA INC", "amount": 233782798, "count": 2, "kind": "o" },
+              {
+                "name": "Granite Construction Company",
+                "amount": 230181200,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "DEPARTMENT OF SOCIAL SERVICES",
+                "amount": 191128757,
+                "count": 1,
+                "kind": "g"
+              },
+              { "name": "J F SHEA CONSTRUCTION INC", "amount": 188610175, "count": 1, "kind": "o" },
+              { "name": "AUSTIN WEBCOR JV", "amount": 164058205, "count": 1, "kind": "o" },
+              { "name": "SWINERTON BUILDERS", "amount": 160729169, "count": 3, "kind": "o" },
+              {
+                "name": "DEPARTMENT OF GENERAL SERVICES",
+                "amount": 100000000,
+                "count": 1,
+                "kind": "g"
+              },
+              { "name": "YMCA OF SAN FRANCISCO", "amount": 84531882, "count": 33, "kind": "o" },
+              { "name": "PCL CONSTRUCTION, INC.", "amount": 84471671, "count": 1, "kind": "o" },
+              {
+                "name": "NEXTERA ENERGY MARKETING, LLC",
+                "amount": 78085706,
+                "count": 10,
+                "kind": "o"
+              },
+              { "name": "GILLIG LLC", "amount": 68772334, "count": 1, "kind": "o" },
+              { "name": "LOW INCOME INVESTMENT FUND", "amount": 67715789, "count": 1, "kind": "o" },
+              {
+                "name": "Morgan Stanley Capital Group Inc.",
+                "amount": 65630325,
+                "count": 13,
+                "kind": "o"
+              },
+              { "name": "RANGER PIPELINES INC", "amount": 51175436, "count": 1, "kind": "o" },
+              { "name": "CRATUS INC", "amount": 51152561, "count": 2, "kind": "o" },
+              { "name": "1155 Ellis GP LLC", "amount": 50610129, "count": 2, "kind": "o" },
+              { "name": "COMMUNITY FORWARD SF", "amount": 48292862, "count": 6, "kind": "o" },
+              {
+                "name": "THE SF HOUSING ACCELERATOR FUND",
+                "amount": 48000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "San Francisco Bay Area Water Emergency T",
+                "amount": 47762000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "INSTITUTO FAMILIAR DE LA RAZA INC",
+                "amount": 45832377,
+                "count": 10,
+                "kind": "o"
+              },
+              {
+                "name": "COMMUNITY YOUTH CENTER SAN FRANCISCO",
+                "amount": 43925888,
+                "count": 11,
+                "kind": "o"
+              },
+              {
+                "name": "WESTERN WATER CONSTRUCTORS INC",
+                "amount": 43878032,
+                "count": 2,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 3684409785,
+            "notNamed": 598794371,
+            "notNamedCount": 450
+          },
+          "byMethod": {
+            "rows": [
+              {
+                "name": "Grant Contracts (City as Grantor, previously named ‘Grants’)",
+                "amount": 2007233913,
+                "count": 1413
+              },
+              {
+                "name": "Professional Services and P-Form Contracts (Charter Authority)",
+                "amount": 1347050087,
+                "count": 116
+              },
+              { "name": "Construction Contracts - Unilateral", "amount": 876886776, "count": 48 },
+              {
+                "name": "Non-Purchasing Contract (Rents, etc.)",
+                "amount": 799822519,
+                "count": 372
+              },
+              { "name": "Construction Contracts", "amount": 706826152, "count": 101 },
+              {
+                "name": "Professional Services and P-Form Contracts",
+                "amount": 595747060,
+                "count": 289
+              },
+              {
+                "name": "Purchasing Contract – OCA Approval NOT Required",
+                "amount": 441262951,
+                "count": 60
+              },
+              {
+                "name": "Purchasing Contract - Term Contract Commodities",
+                "amount": 341155525,
+                "count": 115
+              },
+              { "name": "Professional Services - Chapter 6", "amount": 196328543, "count": 80 },
+              { "name": "Purchasing Contract", "amount": 183608897, "count": 29 },
+              {
+                "name": "Purchasing Contract - Term Contract General Services",
+                "amount": 119979093,
+                "count": 45
+              },
+              {
+                "name": "Supplier Contract used to track MOU Agreement",
+                "amount": 7286741,
+                "count": 6
+              }
+            ],
+            "other": 100000,
+            "otherCount": 1
+          }
+        },
+        {
+          "year": 2026,
+          "label": "Fiscal year 2026 (July 2025 to June 2026)",
+          "complete": true,
+          "count": 2092,
+          "total": 8266089372,
+          "byAgency": [
+            { "name": "PUC Public Utilities Commsn", "amount": 1819016588, "count": 128 },
+            { "name": "MTA Municipal Transprtn Agncy", "amount": 1599974124, "count": 38 },
+            { "name": "ADM GSA - City Administrator", "amount": 723721775, "count": 220 },
+            { "name": "HSA Human Services Agency", "amount": 714672189, "count": 134 },
+            { "name": "DPH Public Health", "amount": 708813185, "count": 125 },
+            { "name": "DEC Dept of Early Childhood", "amount": 698881112, "count": 46 },
+            { "name": "MYR Mayor", "amount": 526609323, "count": 419 },
+            { "name": "RET Retirement System", "amount": 306519121, "count": 15 },
+            { "name": "HOM Homelessness Services", "amount": 277399251, "count": 50 },
+            { "name": "DPW Public Works", "amount": 228206524, "count": 68 },
+            { "name": "AIR Airport Commission", "amount": 221762037, "count": 148 },
+            { "name": "PRT Port", "amount": 105868033, "count": 32 },
+            { "name": "DT GSA - Technology", "amount": 57861101, "count": 33 },
+            { "name": "CHF Children;Youth & Families", "amount": 45010940, "count": 18 },
+            { "name": "SHF Sheriff", "amount": 44691523, "count": 10 },
+            { "name": "POL Police", "amount": 27312238, "count": 26 },
+            { "name": "ART Arts Commission", "amount": 26083889, "count": 203 },
+            { "name": "ECN Economic & Wrkfrce Dvlpmnt", "amount": 25229229, "count": 31 },
+            { "name": "REC Recreation & Park Commsn", "amount": 24335703, "count": 75 },
+            { "name": "REG Elections", "amount": 17317877, "count": 18 },
+            { "name": "HRC Human Rights Commission", "amount": 16796155, "count": 40 },
+            { "name": "LIB Public Library", "amount": 14082728, "count": 18 },
+            { "name": "DEM Emergency Management", "amount": 9451905, "count": 26 },
+            { "name": "CON Controller", "amount": 6261759, "count": 25 },
+            { "name": "FIR Fire Department", "amount": 3870000, "count": 4 },
+            { "name": "DBI Building Inspection", "amount": 3300000, "count": 14 },
+            { "name": "HRD Human Resources", "amount": 2301741, "count": 11 },
+            { "name": "WAR War Memorial", "amount": 2137018, "count": 22 },
+            { "name": "ENV Environment", "amount": 1604995, "count": 19 },
+            { "name": "FAM Fine Arts Museum", "amount": 1468009, "count": 34 },
+            { "name": "PDR Public Defender", "amount": 1355106, "count": 6 },
+            { "name": "RNT Rent Arbitration Board", "amount": 890208, "count": 3 },
+            { "name": "HSS Health Service System", "amount": 705000, "count": 3 },
+            { "name": "ASR Assessor - Recorder", "amount": 653960, "count": 7 },
+            { "name": "ADP Adult Probation", "amount": 562450, "count": 9 },
+            { "name": "JUV Juvenile Probation", "amount": 546124, "count": 6 },
+            { "name": "BOS Board of Supervisors", "amount": 354484, "count": 2 },
+            { "name": "TTX Treasurer-Tax Collector", "amount": 330842, "count": 2 },
+            { "name": "DAT District Attorney", "amount": 100000, "count": 1 },
+            { "name": "CPC City Planning", "amount": 20360, "count": 1 },
+            { "name": "ETH Ethics Commission", "amount": 8474, "count": 1 },
+            { "name": "SDA Shrf Dept Ofc Inspctr Genl", "amount": 2292, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "PRG-Potrero Properties LLC",
+                "amount": 1400000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Gonzaga Ridge Wind Farm, LLC",
+                "amount": 696305910,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "CHILDREN'S COUNCIL OF SAN FRANCISCO",
+                "amount": 438018686,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "SunZia Wind South LLC", "amount": 342000000, "count": 1, "kind": "o" },
+              {
+                "name": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+                "amount": 326909440,
+                "count": 8,
+                "kind": "o"
+              },
+              { "name": "ARROWSTREET CAPITAL LP", "amount": 300000000, "count": 1, "kind": "o" },
+              {
+                "name": "WU YEE CHILDREN'S SERVICES",
+                "amount": 239989137,
+                "count": 4,
+                "kind": "o"
+              },
+              {
+                "name": "Gonzaga Ridge Battery Facility LLC",
+                "amount": 223860000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "DEPARTMENT OF SOCIAL SERVICES",
+                "amount": 197714992,
+                "count": 1,
+                "kind": "g"
+              },
+              { "name": "HOMEBRIDGE INC", "amount": 158400000, "count": 1, "kind": "o" },
+              { "name": "SunZia Wind North LLC", "amount": 148000000, "count": 1, "kind": "o" },
+              {
+                "name": "PACIFIC COAST PETROLEUM INC",
+                "amount": 110000000,
+                "count": 4,
+                "kind": "o"
+              },
+              {
+                "name": "ALLIANT INSURANCE SERVICES INC",
+                "amount": 85000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "California Community Power", "amount": 65000000, "count": 1, "kind": "o" },
+              {
+                "name": "REGENTS UNIV OF CA / SFGH PSYCHIATRY DPT",
+                "amount": 64982564,
+                "count": 8,
+                "kind": "o"
+              },
+              {
+                "name": "1979 Mission Street PSH Associates, LP",
+                "amount": 58163787,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "THE DUTRA GROUP", "amount": 51606181, "count": 3, "kind": "o" },
+              { "name": "BHC Balboa Builders LLC", "amount": 47035478, "count": 1, "kind": "o" },
+              {
+                "name": "Mercy Housing California 108, L.P.",
+                "amount": 43264302,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "967 Mission LP", "amount": 40218000, "count": 1, "kind": "o" },
+              {
+                "name": "Arthur J. Gallagher Risk Mgmt Svcs, LLC",
+                "amount": 39850000,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "ST VINCENT DE PAUL SOCIETY OF SF",
+                "amount": 37667058,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "CITY OF DALY CITY", "amount": 35000000, "count": 1, "kind": "g" },
+              {
+                "name": "CLARK CONSTRUCTION GROUP - CALIF LP",
+                "amount": 34153810,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "SAN FRANCISCO UNIFIED SCHOOL DISTRICT",
+                "amount": 33331805,
+                "count": 7,
+                "kind": "g"
+              }
+            ],
+            "otherNamed": 2372427190,
+            "notNamed": 677191032,
+            "notNamedCount": 411
+          },
+          "byMethod": {
+            "rows": [
+              {
+                "name": "Purchasing Contract – OCA Approval NOT Required",
+                "amount": 1970681631,
+                "count": 87
+              },
+              {
+                "name": "Grant Contracts (City as Grantor, previously named ‘Grants’)",
+                "amount": 1948736207,
+                "count": 878
+              },
+              {
+                "name": "Professional Services and P-Form Contracts (Charter Authority)",
+                "amount": 1684545463,
+                "count": 71
+              },
+              {
+                "name": "Non-Purchasing Contract (Rents, etc.)",
+                "amount": 820752271,
+                "count": 350
+              },
+              {
+                "name": "Professional Services and P-Form Contracts",
+                "amount": 506624317,
+                "count": 268
+              },
+              {
+                "name": "Purchasing Contract - Term Contract Commodities",
+                "amount": 481561771,
+                "count": 108
+              },
+              { "name": "Construction Contracts", "amount": 351645307, "count": 124 },
+              { "name": "Construction Contracts - Unilateral", "amount": 198572192, "count": 41 },
+              { "name": "Professional Services - Chapter 6", "amount": 194443543, "count": 96 },
+              {
+                "name": "Purchasing Contract - Term Contract General Services",
+                "amount": 64212877,
+                "count": 30
+              },
+              { "name": "Purchasing Contract", "amount": 23987520, "count": 15 },
+              {
+                "name": "Grant Contract AP Dept Approval Required",
+                "amount": 20225843,
+                "count": 20
+              }
+            ],
+            "other": 100430,
+            "otherCount": 4
+          }
+        },
+        {
+          "year": 2027,
+          "label": "Fiscal year 2027 (July 2026 to June 2027)",
+          "complete": false,
+          "count": 1233,
+          "total": 3583937035,
+          "byAgency": [
+            { "name": "PUC Public Utilities Commsn", "amount": 1109741527, "count": 79 },
+            { "name": "HSA Human Services Agency", "amount": 1062985156, "count": 46 },
+            { "name": "HOM Homelessness Services", "amount": 260792403, "count": 35 },
+            { "name": "DPH Public Health", "amount": 230518502, "count": 54 },
+            { "name": "DPW Public Works", "amount": 189532005, "count": 34 },
+            { "name": "AIR Airport Commission", "amount": 183644609, "count": 85 },
+            { "name": "MYR Mayor", "amount": 158034278, "count": 243 },
+            { "name": "ADM GSA - City Administrator", "amount": 122827734, "count": 80 },
+            { "name": "ECN Economic & Wrkfrce Dvlpmnt", "amount": 39303300, "count": 68 },
+            { "name": "MTA Municipal Transprtn Agncy", "amount": 36496234, "count": 16 },
+            { "name": "SHF Sheriff", "amount": 27718505, "count": 7 },
+            { "name": "ART Arts Commission", "amount": 27186564, "count": 253 },
+            { "name": "PRT Port", "amount": 21075792, "count": 11 },
+            { "name": "DEC Dept of Early Childhood", "amount": 20817097, "count": 14 },
+            { "name": "ADP Adult Probation", "amount": 16720640, "count": 5 },
+            { "name": "REC Recreation & Park Commsn", "amount": 12847520, "count": 27 },
+            { "name": "CHF Children;Youth & Families", "amount": 8879915, "count": 8 },
+            { "name": "REG Elections", "amount": 8515108, "count": 14 },
+            { "name": "DBI Building Inspection", "amount": 7856272, "count": 8 },
+            { "name": "AHR Agency for Human Rights", "amount": 6600096, "count": 22 },
+            { "name": "DT GSA - Technology", "amount": 4870759, "count": 11 },
+            { "name": "LIB Public Library", "amount": 3854524, "count": 6 },
+            { "name": "CON Controller", "amount": 3409820, "count": 6 },
+            { "name": "CPC City Planning", "amount": 3126268, "count": 2 },
+            { "name": "RET Retirement System", "amount": 3056558, "count": 5 },
+            { "name": "TTX Treasurer-Tax Collector", "amount": 2575000, "count": 2 },
+            { "name": "WAR War Memorial", "amount": 2559383, "count": 12 },
+            { "name": "DEM Emergency Management", "amount": 2098206, "count": 4 },
+            { "name": "FAM Fine Arts Museum", "amount": 1811496, "count": 38 },
+            { "name": "ENV Environment", "amount": 1730120, "count": 14 },
+            { "name": "ETH Ethics Commission", "amount": 683570, "count": 1 },
+            { "name": "HSS Health Service System", "amount": 570246, "count": 4 },
+            { "name": "DAT District Attorney", "amount": 520000, "count": 2 },
+            { "name": "JUV Juvenile Probation", "amount": 425000, "count": 5 },
+            { "name": "POL Police", "amount": 191000, "count": 3 },
+            { "name": "BOS Board of Supervisors", "amount": 140604, "count": 1 },
+            { "name": "HRD Human Resources", "amount": 101525, "count": 4 },
+            { "name": "PDR Public Defender", "amount": 85000, "count": 1 },
+            { "name": "ASR Assessor - Recorder", "amount": 34699, "count": 3 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "SF IN-HOME SPPRTIV SVCS (IHSS) PUBL AUTH",
+                "amount": 991313915,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "IP Aramis, LLC", "amount": 428994176, "count": 2, "kind": "o" },
+              {
+                "name": "NEXTERA ENERGY MARKETING, LLC",
+                "amount": 236459553,
+                "count": 6,
+                "kind": "o"
+              },
+              { "name": "San Francisco Health Plan", "amount": 99731715, "count": 3, "kind": "o" },
+              {
+                "name": "CLARK CONSTRUCTION GROUP - CALIF LP",
+                "amount": 82638880,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "SunZia Wind South LLC", "amount": 82014972, "count": 1, "kind": "o" },
+              { "name": "IP Easley II, LLC", "amount": 75000000, "count": 1, "kind": "o" },
+              {
+                "name": "LARKIN STREET YOUTH SERVICES",
+                "amount": 44533535,
+                "count": 12,
+                "kind": "o"
+              },
+              { "name": "SP PLUS CORPORATION", "amount": 41400000, "count": 1, "kind": "o" },
+              {
+                "name": "Professional Business Providers, Inc",
+                "amount": 38000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "ST VINCENT DE PAUL SOCIETY OF SF",
+                "amount": 36090927,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "COMPASS FAMILY SERVICES", "amount": 34926839, "count": 7, "kind": "o" },
+              { "name": "SunZia Wind North LLC", "amount": 34882071, "count": 1, "kind": "o" },
+              {
+                "name": "SAN FRANCISCO HOUSING AUTHORITY",
+                "amount": 28750000,
+                "count": 1,
+                "kind": "g"
+              },
+              {
+                "name": "SCHEMBRI CONSTRUCTION CO INC",
+                "amount": 27994284,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "W.E. O'Neil - Nibbi, a Joint Venture",
+                "amount": 25800000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "FIRST PLACE FOR YOUTH", "amount": 24198025, "count": 3, "kind": "o" },
+              {
+                "name": "JACOBS ENGINEERING GROUP INC",
+                "amount": 23800000,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "SAN FRANCISCO PRETRIAL DIVERSION PROJECT",
+                "amount": 22826178,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "S J AMOROSO CONSTRUCTION CO LLC",
+                "amount": 21498695,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "AECOM TECHNICAL SERVICES INC",
+                "amount": 19940000,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "McGuire and Hester-Power Engineering Con",
+                "amount": 18957211,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "MONTEREY MECHANICAL CO", "amount": 18672543, "count": 1, "kind": "o" },
+              {
+                "name": "THE SF HOUSING ACCELERATOR FUND",
+                "amount": 18522382,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "STANTEC CONSULTING SERVICES INC",
+                "amount": 17820000,
+                "count": 2,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 900218250,
+            "notNamed": 188952884,
+            "notNamedCount": 255
+          },
+          "byMethod": {
+            "rows": [
+              {
+                "name": "Purchasing Contract – OCA Approval NOT Required",
+                "amount": 1773090015,
+                "count": 69
+              },
+              {
+                "name": "Grant Contracts (City as Grantor, previously named ‘Grants’)",
+                "amount": 495358917,
+                "count": 617
+              },
+              {
+                "name": "Non-Purchasing Contract (Rents, etc.)",
+                "amount": 274079418,
+                "count": 206
+              },
+              {
+                "name": "Professional Services and P-Form Contracts",
+                "amount": 267710249,
+                "count": 97
+              },
+              { "name": "Construction Contracts", "amount": 260103409, "count": 40 },
+              {
+                "name": "Professional Services and P-Form Contracts (Charter Authority)",
+                "amount": 184071781,
+                "count": 36
+              },
+              {
+                "name": "Purchasing Contract - Term Contract Commodities",
+                "amount": 106566135,
+                "count": 33
+              },
+              { "name": "Construction Contracts - Unilateral", "amount": 98204162, "count": 15 },
+              { "name": "Professional Services - Chapter 6", "amount": 68543880, "count": 30 },
+              {
+                "name": "Grant Contract AP Dept Approval Required",
+                "amount": 34953200,
+                "count": 61
+              },
+              {
+                "name": "Purchasing Contract - Term Contract General Services",
+                "amount": 12058349,
+                "count": 13
+              },
+              { "name": "Purchasing Contract", "amount": 8394000, "count": 15 }
+            ],
+            "other": 803520,
+            "otherCount": 1
+          }
+        }
+      ],
+      "sourceIds": ["contracts-san-francisco-supplier-contracts"],
+      "notes": [
+        "Contracts whose term started before fiscal year 2018 were loaded into the City's system with only the authority they had left on July 1, 2017, so they are not shown.",
+        "4,405 contracts dated before fiscal year 2018 ($23,966,848,358) are in the source but not shown: see the note above.",
+        "4 contracts dated after fiscal year 2027 ($17,613,735) are left out: they are dated after the data's own date.",
+        "8 contracts with no date ($8,470,601) are left out."
+      ]
+    }
+  ],
+  "notes": [
+    "Contract values are what a contract allows or awards, not money paid: they are never added to the checkbook's payments, and the datasets here are never added to each other."
+  ]
+}

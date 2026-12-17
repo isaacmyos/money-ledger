@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2622000",
+  "name": "Detroit",
+  "kind": "city",
+  "datasets": [
+    {
+      "id": "detroit-procurement-agreements",
+      "name": "OCP Procurement Agreements",
+      "publisher": "City of Detroit, Office of the Chief Financial Officer, Office of Contracting and Procurement",
+      "url": "https://data.detroitmi.gov/datasets/1d58bb7735bd4ab9b5dc07be2bfe7027",
+      "record": "contracts",
+      "basis": "active",
+      "yearKind": "calendar",
+      "yearDefinition": "One list: every contract the dataset holds, all marked open (available for invoicing and receiving) in the City's procurement system on the date of the data. Contracts leave the list when they close, so earlier years can't be shown.",
+      "value": "award",
+      "valueDefinition": "The contract's amount as the dataset records it, for initial and amended contracts; the dataset doesn't say whether it is a ceiling or an amount awarded. Not money paid.",
+      "coverage": "Contract agreements between the City and suppliers of materials, equipment and services, from the Office of Contracting and Procurement. The purchase orders in the same dataset, which pay for work under the contracts, are left out so nothing is counted twice. The dataset has no department field.",
+      "agencyField": null,
+      "methodField": null,
+      "asOf": "2026-12-17",
+      "periods": [
+        {
+          "year": 2026,
+          "label": "Active on December 17, 2026",
+          "complete": true,
+          "count": 2084,
+          "total": 4985157106,
+          "byAgency": null,
+          "vendors": {
+            "rows": [
+              {
+                "name": "MAJOR CONTRACTING GROUP INC",
+                "amount": 359406789,
+                "count": 30,
+                "kind": "o"
+              },
+              {
+                "name": "DETROIT BUILDING AUTHORITY",
+                "amount": 287999374,
+                "count": 18,
+                "kind": "g"
+              },
+              { "name": "LGC Global, Inc.", "amount": 217516921, "count": 23, "kind": "o" },
+              {
+                "name": "Waste Management of Michigan Inc",
+                "amount": 114349187,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "Detroit Employment Solutions Corp.",
+                "amount": 109351872,
+                "count": 14,
+                "kind": "o"
+              },
+              { "name": "Priority Waste LLC", "amount": 87761353, "count": 1, "kind": "o" },
+              { "name": "INTERSTATE TRUCKSOURCE INC", "amount": 79652368, "count": 5, "kind": "o" },
+              { "name": "AECOM GREAT LAKES, INC.", "amount": 76878627, "count": 15, "kind": "o" },
+              { "name": "MOTOROLA SOLUTIONS INC", "amount": 76424255, "count": 8, "kind": "o" },
+              { "name": "GIORGI CONCRETE LLC", "amount": 68228977, "count": 7, "kind": "o" },
+              {
+                "name": "MICHIGAN DEPARTMENT STATE HIGHWAYS TRANS",
+                "amount": 64867236,
+                "count": 2,
+                "kind": "g"
+              },
+              {
+                "name": "FIVE STAR ENERGY SERVICES LLC",
+                "amount": 60769734,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "NEW FLYER OF AMERICA, INC.", "amount": 58274466, "count": 3, "kind": "o" },
+              { "name": "DMC CONSULTANTS INC", "amount": 55276314, "count": 20, "kind": "o" },
+              { "name": "BOB MAXEY FORD INC", "amount": 54203116, "count": 11, "kind": "o" },
+              {
+                "name": "Inner City Contracting, LLC",
+                "amount": 52958735,
+                "count": 23,
+                "kind": "o"
+              },
+              {
+                "name": "R & R FIRE TRUCK REPAIR INC",
+                "amount": 47907025,
+                "count": 8,
+                "kind": "o"
+              },
+              {
+                "name": "ORCHARD HILTZ & MCCLIMENT INC (dba OHM ADVISORS)",
+                "amount": 43526457,
+                "count": 9,
+                "kind": "o"
+              },
+              {
+                "name": "DETROIT TRANSPORTATION CORP",
+                "amount": 38500000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "WAYNE METROPOLITAN COMMUNITY ACTION AGENCY",
+                "amount": 38159648,
+                "count": 15,
+                "kind": "o"
+              },
+              {
+                "name": "MacQueen Equipment, LLC dba MacQueen",
+                "amount": 37212245,
+                "count": 14,
+                "kind": "o"
+              },
+              { "name": "UKG INC", "amount": 36564592, "count": 1, "kind": "o" },
+              { "name": "PAYNE LANDSCAPING INC", "amount": 35567482, "count": 9, "kind": "o" },
+              { "name": "GAYANGA CO", "amount": 34978930, "count": 17, "kind": "o" },
+              { "name": "DETROIT HOUSING COMMISSION", "amount": 34397499, "count": 4, "kind": "g" }
+            ],
+            "otherNamed": 2475040291,
+            "notNamed": 339383613,
+            "notNamedCount": 211
+          },
+          "byMethod": null
+        }
+      ],
+      "sourceIds": ["contracts-detroit-procurement-agreements"],
+      "notes": [
+        "The dataset's purchase orders (about 4,000 rows) are left out: the City says some are issued to pay suppliers for work under the contracts listed here."
+      ]
+    }
+  ],
+  "notes": [
+    "Contract values are what a contract allows or awards, not money paid: they are never added to the checkbook's payments, and the datasets here are never added to each other."
+  ]
+}

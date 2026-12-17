@@ -1,0 +1,165 @@
+{
+  "worker": "contracts",
+  "entries": [
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT+fy_cntrct_begin_dt+AS+y%2C+dept_tbl_descr_3_digit+AS+agency%2C+vendor_name1+AS+vendor%2C+contract_method_subcategory+AS+method%2C+sum%28amt_cntrct_max%3A%3Anumeric%29+AS+amount%2C+count%28*%29+AS+n+FROM+%22fe05fdc4-ea9d-43b1-a3cc-a87b55c1d6d5%22+GROUP+BY+1%2C+2%2C+3%2C+4+ORDER+BY+1%2C+2%2C+3%2C+4",
+      "label": "Contract Awards: summed by fiscal year, department, vendor and method",
+      "path": "data/raw/contracts/boston/grouped.json",
+      "retrieved": "2026-12-17",
+      "sha256": "386ae99790db022b7e1cfa3e8be57125527fd6e971fb5f3c75256858add7df02",
+      "bytes": 2755106
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT+fy_cntrct_begin_dt+AS+y%2C+sum%28amt_cntrct_max%3A%3Anumeric%29+AS+amount%2C+count%28*%29+AS+n+FROM+%22fe05fdc4-ea9d-43b1-a3cc-a87b55c1d6d5%22+GROUP+BY+1+ORDER+BY+1",
+      "label": "Contract Awards: totals by fiscal year",
+      "path": "data/raw/contracts/boston/totals.json",
+      "retrieved": "2026-12-17",
+      "sha256": "9ca7e57446f41120e0ff000fc1a596ffceb1c52274a1a4136bddcd02b66f956d",
+      "bytes": 875
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/package_show?id=city-of-boston-contract-award",
+      "label": "Contract Awards: the dataset's record",
+      "path": "data/raw/contracts/boston/package.json",
+      "retrieved": "2026-12-17",
+      "sha256": "6f7f950586b3eeefa038c108ddca5011e7465b5669a9e309ef2a625bbbd83ebb",
+      "bytes": 11125
+    },
+    {
+      "url": "https://data.cityofchicago.org/api/views/metadata/v1/rsxa-ify5",
+      "label": "rsxa-ify5: metadata",
+      "path": "data/raw/contracts/chicago/rsxa-ify5-metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "53f4ec9757594f71d7e02cdb1a1cd3df3e7977adf4c70327e15af86b799596f4",
+      "bytes": 3169
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/rsxa-ify5.json?%24query=SELECT%20date_extract_y%28approval_date%29%20AS%20y%2C%20department%20AS%20agency%2C%20vendor_name%20AS%20vendor%2C%20procurement_type%20AS%20method%2C%20sum%28award_amount%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%201%3D1%20GROUP%20BY%20y%2C%20agency%2C%20vendor%2C%20method%20ORDER%20BY%20y%2C%20agency%2C%20vendor%2C%20method%20LIMIT%202000000",
+      "label": "Contracts: summed by year, agency, vendor and method",
+      "path": "data/raw/contracts/chicago/rsxa-ify5.json",
+      "retrieved": "2026-12-17",
+      "sha256": "7b9e74b14d8a6201493fbe40caaaf7dc21a0b0d6ba5e5ed74acc16fa77f8cddf",
+      "bytes": 9413816
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/rsxa-ify5.json?%24query=SELECT%20date_extract_y%28approval_date%29%20AS%20y%2C%20sum%28award_amount%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%201%3D1%20GROUP%20BY%20y%20ORDER%20BY%20y%20LIMIT%20100000",
+      "label": "Contracts: totals by year",
+      "path": "data/raw/contracts/chicago/rsxa-ify5-totals.json",
+      "retrieved": "2026-12-17",
+      "sha256": "b209b2af5e3d1eb8ee8baaa2db0d366d4bb2b23fef35d6d535ca834ec6823775",
+      "bytes": 1698
+    },
+    {
+      "url": "https://data.nj.gov/api/views/metadata/v1/ubnu-tqu7",
+      "label": "ubnu-tqu7: metadata",
+      "path": "data/raw/contracts/nj/ubnu-tqu7-metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "1e2a77cd55b9c50de3e05e1bed784e7e936baa856ce348280ca755c6ba25fb02",
+      "bytes": 2850
+    },
+    {
+      "url": "https://data.nj.gov/resource/ubnu-tqu7.json?%24query=SELECT%20fiscal_year%20AS%20y%2C%20commodity_sector_desc%20AS%20method%2C%20sum%28ytd_amt%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%20fy_through_date%20like%20%2730-Jun-%25%27%20AND%20fiscal_year%20%3E%3D%20%272016%27%20GROUP%20BY%20y%2C%20method%20ORDER%20BY%20y%2C%20method%20LIMIT%20500000",
+      "label": "YourMoney Agency Purchasing: summed by year and Commodity sector",
+      "path": "data/raw/contracts/nj/ubnu-tqu7-methods.json",
+      "retrieved": "2026-12-17",
+      "sha256": "1023b4c18683bb387a0d7c4682e7621ccd410e10613a24cc2e91becbe4b0373b",
+      "bytes": 207515
+    },
+    {
+      "url": "https://data.nj.gov/resource/ubnu-tqu7.json?%24query=SELECT%20fiscal_year%20AS%20y%2C%20department_agency_desc%20AS%20agency%2C%20vendor_name%20AS%20vendor%2C%20sum%28ytd_amt%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%20fy_through_date%20like%20%2730-Jun-%25%27%20AND%20fiscal_year%20%3E%3D%20%272016%27%20GROUP%20BY%20y%2C%20agency%2C%20vendor%20ORDER%20BY%20y%2C%20agency%2C%20vendor%20LIMIT%202000000",
+      "label": "YourMoney Agency Purchasing: summed by year, agency, vendor and method",
+      "path": "data/raw/contracts/nj/ubnu-tqu7.json",
+      "retrieved": "2026-12-17",
+      "sha256": "c160a96dfeb33bd981bfc8bcff8018e375c4e33fdd1a97481666e29460f60ed0",
+      "bytes": 11404923
+    },
+    {
+      "url": "https://data.nj.gov/resource/ubnu-tqu7.json?%24query=SELECT%20fiscal_year%20AS%20y%2C%20sum%28ytd_amt%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%20fy_through_date%20like%20%2730-Jun-%25%27%20AND%20fiscal_year%20%3E%3D%20%272016%27%20GROUP%20BY%20y%20ORDER%20BY%20y%20LIMIT%20100000",
+      "label": "YourMoney Agency Purchasing: totals by year",
+      "path": "data/raw/contracts/nj/ubnu-tqu7-totals.json",
+      "retrieved": "2026-12-17",
+      "sha256": "9b35ac0d5612b023fa398ece5a1dafc883cfdfbbff1e94ceef7e56ab7c1697d0",
+      "bytes": 558
+    },
+    {
+      "url": "https://data.sfgov.org/api/views/metadata/v1/cqi5-hm2d",
+      "label": "cqi5-hm2d: metadata",
+      "path": "data/raw/contracts/san-francisco/cqi5-hm2d-metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "cd050a01a2de3a2a6ce03355318d403decbf635a7956b331af034eaebe355921",
+      "bytes": 5191
+    },
+    {
+      "url": "https://data.sfgov.org/resource/cqi5-hm2d.json?%24query=SELECT%20date_extract_y%28term_start_date%29%20AS%20y%2C%20date_extract_m%28term_start_date%29%20AS%20m%2C%20department%20AS%20agency%2C%20prime_contractor%20AS%20vendor%2C%20contract_type%20AS%20method%2C%20sum%28agreed_amt%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%20project_team_constituent%20%3D%20%27Prime%20Contractor%27%20GROUP%20BY%20y%2C%20m%2C%20agency%2C%20vendor%2C%20method%20ORDER%20BY%20y%2C%20m%2C%20agency%2C%20vendor%2C%20method%20LIMIT%202000000",
+      "label": "Supplier Contracts: summed by year, agency, vendor and method",
+      "path": "data/raw/contracts/san-francisco/cqi5-hm2d.json",
+      "retrieved": "2026-12-17",
+      "sha256": "d916d7a270f98dcc8689d06ee5cfa68d8327d9d802bc4b0915115ed55fd6f056",
+      "bytes": 4904836
+    },
+    {
+      "url": "https://data.sfgov.org/resource/cqi5-hm2d.json?%24query=SELECT%20date_extract_y%28term_start_date%29%20AS%20y%2C%20date_extract_m%28term_start_date%29%20AS%20m%2C%20sum%28agreed_amt%29%20AS%20amount%2C%20count%28*%29%20AS%20n%20WHERE%20project_team_constituent%20%3D%20%27Prime%20Contractor%27%20GROUP%20BY%20y%2C%20m%20ORDER%20BY%20y%2C%20m%20LIMIT%20100000",
+      "label": "Supplier Contracts: totals by year",
+      "path": "data/raw/contracts/san-francisco/cqi5-hm2d-totals.json",
+      "retrieved": "2026-12-17",
+      "sha256": "60c81be98fa743981daa604d9d62da7552bec591d15bfd6dbaee4872bab1cfa3",
+      "bytes": 18298
+    },
+    {
+      "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0?f=json",
+      "label": "The layer's description",
+      "path": "data/raw/contracts/detroit/layer.json",
+      "retrieved": "2026-12-17",
+      "sha256": "d5cb8f4732472a1e41ec6641580698e7e874e76fab108ca4d20304aec4ec4f55",
+      "bytes": 10616
+    },
+    {
+      "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0/query?where=1%3D1&outFields=ObjectId%2Csupplier%2Camount%2Cstatus%2Cpo_type&orderByFields=ObjectId&resultOffset=0&resultRecordCount=2000&returnGeometry=false&f=json",
+      "label": "Rows from 0",
+      "path": "data/raw/contracts/detroit/rows-0.json",
+      "retrieved": "2026-12-17",
+      "sha256": "821d831a972dd3d0d6819cad3b47c47ef2429e48921c3d817476f7abd69b8cc5",
+      "bytes": 253298
+    },
+    {
+      "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0/query?where=1%3D1&outFields=ObjectId%2Csupplier%2Camount%2Cstatus%2Cpo_type&orderByFields=ObjectId&resultOffset=2000&resultRecordCount=2000&returnGeometry=false&f=json",
+      "label": "Rows from 2000",
+      "path": "data/raw/contracts/detroit/rows-2000.json",
+      "retrieved": "2026-12-17",
+      "sha256": "d48435feadbd30d14d4bbb041e7f121e538da0b01622c1f883e2461f02749e66",
+      "bytes": 255457
+    },
+    {
+      "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0/query?where=1%3D1&outFields=ObjectId%2Csupplier%2Camount%2Cstatus%2Cpo_type&orderByFields=ObjectId&resultOffset=4000&resultRecordCount=2000&returnGeometry=false&f=json",
+      "label": "Rows from 4000",
+      "path": "data/raw/contracts/detroit/rows-4000.json",
+      "retrieved": "2026-12-17",
+      "sha256": "1beb70033abf632588be3fc73bee22e1fe9b494a11c9387139461a8d5d8b55e8",
+      "bytes": 255768
+    },
+    {
+      "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0/query?where=1%3D1&outFields=ObjectId%2Csupplier%2Camount%2Cstatus%2Cpo_type&orderByFields=ObjectId&resultOffset=6000&resultRecordCount=2000&returnGeometry=false&f=json",
+      "label": "Rows from 6000",
+      "path": "data/raw/contracts/detroit/rows-6000.json",
+      "retrieved": "2026-12-17",
+      "sha256": "803137e91822d4c72f4e3774e3382162a4ef474cfe5f118ba73c6d468cac24e1",
+      "bytes": 17122
+    },
+    {
+      "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+      "label": "Rows in the layer",
+      "path": "data/raw/contracts/detroit/count.json",
+      "retrieved": "2026-12-17",
+      "sha256": "8b80737772240641d30b38e62490d83bd204bb7877438a437a8edbd0b632a085",
+      "bytes": 14
+    },
+    {
+      "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0/query?where=po_type%3D%27CONTRACT%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ObjectId%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&f=json",
+      "label": "Contract rows: count and sum",
+      "path": "data/raw/contracts/detroit/totals.json",
+      "retrieved": "2026-12-17",
+      "sha256": "ba6ae4a71b2e978434261f0f65296caded46e51623daefde2e05c24d6c0316f4",
+      "bytes": 436
+    }
+  ]
+}

@@ -1,0 +1,2255 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1714000",
+  "name": "Chicago",
+  "kind": "city",
+  "datasets": [
+    {
+      "id": "chicago-contracts",
+      "name": "Contracts",
+      "publisher": "City of Chicago, Department of Procurement Services",
+      "url": "https://data.cityofchicago.org/d/rsxa-ify5",
+      "record": "contracts",
+      "basis": "awarded",
+      "yearKind": "calendar",
+      "yearDefinition": "Contracts and modifications counted in the calendar year of their approval date, as the City's Financial Management and Purchasing System records it. The City's fiscal year is the calendar year.",
+      "value": "award",
+      "valueDefinition": "The award amount: for a new contract, the amount awarded; for a modification, the change it makes (negative when scope and money are taken out). A blanket contract whose total depends on what the City orders carries $0, so these are amounts awarded, not money paid.",
+      "coverage": "Every contract and modification the City approved, from its Financial Management and Purchasing System (records from older systems have no contract type). Delegate-agency agreements, which fund nonprofits' services, are included; payments under the contracts are in the City's checkbook, not here.",
+      "agencyField": "Department",
+      "methodField": "Procurement type",
+      "asOf": "2026-12-16",
+      "periods": [
+        {
+          "year": 2015,
+          "label": "Calendar year 2015",
+          "complete": true,
+          "count": 4976,
+          "total": 3651158031,
+          "byAgency": [
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 1115908593, "count": 307 },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 973095285, "count": 788 },
+            { "name": "DEPARTMENT OF FINANCE", "amount": 947079381, "count": 87 },
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 647042539,
+              "count": 936
+            },
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 411334667, "count": 255 },
+            { "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT", "amount": 315453677, "count": 294 },
+            { "name": "DEPT OF BUSINESS & INFORMATION SERVICES", "amount": 256491177, "count": 64 },
+            { "name": "DEPT OF FLEET MGMT", "amount": 122392952, "count": 70 },
+            { "name": "Not recorded", "amount": 113526605, "count": 254 },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 107628718, "count": 240 },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 97264570, "count": 46 },
+            { "name": "OHARE MODERNIZATION PROJECT", "amount": 72221296, "count": 267 },
+            { "name": "PLANNING & DEVELOPMENT", "amount": 45196271, "count": 5 },
+            { "name": "OFFICE OF SPECIAL EVENTS", "amount": 23289691, "count": 9 },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 21607625, "count": 69 },
+            { "name": "DEPARTMENT OF REVENUE", "amount": 16123706, "count": 12 },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 15240761, "count": 49 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 11555432,
+              "count": 38
+            },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 11067767, "count": 51 },
+            { "name": "DEPARTMENT OF CULTURAL AFFAIRS", "amount": 8908243, "count": 559 },
+            { "name": "DEPARTMENT OF LAW", "amount": 8067970, "count": 7 },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 6374308, "count": 15 },
+            {
+              "name": "DEPT OF BUSINESS AFFAIRS & CONSUMER PROTECTION",
+              "amount": 6309942,
+              "count": 92
+            },
+            { "name": "DEPARTMENT OF ENVIROMENT", "amount": 3198400, "count": 2 },
+            { "name": "OFFICE OF CITY CLERK", "amount": 2768083, "count": 9 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 2420873, "count": 21 },
+            { "name": "DEPARTMENT OF PERSONNEL", "amount": 1378965, "count": 19 },
+            { "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES", "amount": 1210907, "count": 7 },
+            { "name": "OFFICE OF THE MAYOR", "amount": 208686, "count": 15 },
+            { "name": "GRAPHICS & REPRODUCTION CTR", "amount": 60000, "count": 1 },
+            { "name": "DEPT ON AGING", "amount": 50000, "count": 1 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 31394, "count": 16 },
+            { "name": "CHICAGO ANIMAL CARE AND CONTROL", "amount": 30172, "count": 5 },
+            { "name": "INDEPENDENT POLICE REVIEW AUTHORITY", "amount": 5600, "count": 2 },
+            { "name": "CHICAGO COMMISSION ON HUMAN RELATIONS", "amount": 1486, "count": 7 },
+            { "name": "DEPARTMENT OF HOUSING", "amount": 0, "count": 1 },
+            { "name": "DEPT OF GENERAL SERVICES", "amount": -1713387711, "count": 356 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "AUSTIN POWER PARTNERS", "amount": 402381001, "count": 2, "kind": "o" },
+              {
+                "name": "PARSONS CONSTRUCTION GROUP INC",
+                "amount": 310000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "BOARD OF EDUCATION OF THE CITY OF CHICAGO",
+                "amount": 212515628,
+                "count": 26,
+                "kind": "g"
+              },
+              { "name": "CAREMARK INC", "amount": 200000000, "count": 1, "kind": "o" },
+              {
+                "name": "CONSTELLATION NEWENERGY INC",
+                "amount": 178000000,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "WALSH CONSTRUCTION COMPANY II, LLC.",
+                "amount": 136211308,
+                "count": 222,
+                "kind": "o"
+              },
+              { "name": "BIGANE PAVING COMPANY", "amount": 134650167, "count": 77, "kind": "o" },
+              {
+                "name": "F.H. PASCHEN, S.N. NIELSEN & ASSOCIATES, LLC",
+                "amount": 127917250,
+                "count": 120,
+                "kind": "o"
+              },
+              { "name": "WORLDPAY HOLDING, LLC", "amount": 87769965, "count": 2, "kind": "o" },
+              { "name": "SEVEN-D CONSTRUCTION CO.", "amount": 84911937, "count": 13, "kind": "o" },
+              {
+                "name": "OGDEN AVENUE MATERIALS & RELIABLE ASPHALT JOINT VENTURE",
+                "amount": 74946860,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "WORLD FUEL SERVICES INC", "amount": 71820881, "count": 2, "kind": "o" },
+              { "name": "SDI SOLUTIONS LLC", "amount": 68585897, "count": 6, "kind": "o" },
+              {
+                "name": "REFUSE & RECYCLING NEEDS OF WI",
+                "amount": 64722580,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "HILL MECHANICAL CORP", "amount": 62306440, "count": 1, "kind": "o" },
+              {
+                "name": "CHICAGO TRANSITY AUTHORITY.",
+                "amount": 47445416,
+                "count": 12,
+                "kind": "g"
+              },
+              { "name": "GENUINE PARTS COMPANY", "amount": 42511243, "count": 1, "kind": "o" },
+              {
+                "name": "T Y LIN INTERNATIONAL GREAT LAKES, INC|CLEANED-UP",
+                "amount": 38203200,
+                "count": 6,
+                "kind": "o"
+              },
+              {
+                "name": "PAN-OCEANIC ENGINEERING CO INC",
+                "amount": 36374666,
+                "count": 79,
+                "kind": "o"
+              },
+              { "name": "CIVILTECH ENGINEERING INC", "amount": 36000000, "count": 5, "kind": "o" },
+              { "name": "SOMERCOR 504, INC.", "amount": 35940000, "count": 1, "kind": "o" },
+              { "name": "BCR LLC AUTOMOTIVE GROUP", "amount": 33206025, "count": 4, "kind": "o" },
+              { "name": "CAPITOL CEMENT CO INC 01", "amount": 32371734, "count": 35, "kind": "o" },
+              {
+                "name": "GLOBETROTTERS ENGINEERING CORPORATION, ATTN: DAVID FELLER",
+                "amount": 30900000,
+                "count": 10,
+                "kind": "o"
+              },
+              {
+                "name": "M.Q. SEWER & WATER CONTRACTORS",
+                "amount": 30766632,
+                "count": 54,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 234728868,
+            "notNamed": 835970333,
+            "notNamedCount": 813
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Not recorded", "amount": 2297177246, "count": 2508 },
+              { "name": "MASTER AGREEMENT", "amount": 681748495, "count": 175 },
+              { "name": "RFP", "amount": 621612125, "count": 347 },
+              { "name": "RFQ", "amount": 493748832, "count": 75 },
+              { "name": "SOLE SOURCE", "amount": 36024461, "count": 28 },
+              { "name": "REFERENCE CONTRACT", "amount": 13007798, "count": 14 },
+              { "name": "INNOVATIVE PROCUREMENT", "amount": 4371573, "count": 1 },
+              { "name": "JOINT PURCHASE", "amount": 2966310, "count": 6 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 1839302, "count": 3 },
+              { "name": "CM", "amount": 1203200, "count": 1 },
+              { "name": "RFI", "amount": 190000, "count": 1 },
+              { "name": "CONTRACT ASSIGNMENT/TRANSFER", "amount": 184773, "count": 1 }
+            ],
+            "other": -502916084,
+            "otherCount": 1816
+          }
+        },
+        {
+          "year": 2016,
+          "label": "Calendar year 2016",
+          "complete": true,
+          "count": 3736,
+          "total": 5181658415,
+          "byAgency": [
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 1396435034, "count": 309 },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 923465200, "count": 738 },
+            { "name": "DEPARTMENT OF FINANCE", "amount": 743351978, "count": 77 },
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 529236493, "count": 329 },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 278540888, "count": 37 },
+            { "name": "DEPT OF GENERAL SERVICES", "amount": 179336208, "count": 122 },
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 172907819,
+              "count": 747
+            },
+            { "name": "OHARE MODERNIZATION PROJECT", "amount": 156945005, "count": 176 },
+            { "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT", "amount": 148724454, "count": 158 },
+            { "name": "Not recorded", "amount": 117747184, "count": 203 },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 85420861, "count": 26 },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 71837213, "count": 34 },
+            { "name": "DEPARTMENT OF CULTURAL AFFAIRS", "amount": 65691495, "count": 295 },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 63579646, "count": 162 },
+            { "name": "DEPT OF BUSINESS & INFORMATION SERVICES", "amount": 62844702, "count": 73 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 40690503, "count": 11 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 38745369,
+              "count": 10
+            },
+            { "name": "DEPT OF FLEET MGMT", "amount": 37490294, "count": 71 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 25149929, "count": 19 },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 18048855, "count": 23 },
+            { "name": "DEPARTMENT OF REVENUE", "amount": 10016805, "count": 19 },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 6616219, "count": 18 },
+            { "name": "PLANNING & DEVELOPMENT", "amount": 3831580, "count": 2 },
+            { "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES", "amount": 1542238, "count": 9 },
+            { "name": "OFFICE OF CITY CLERK", "amount": 773256, "count": 7 },
+            {
+              "name": "DEPT OF BUSINESS AFFAIRS & CONSUMER PROTECTION",
+              "amount": 771965,
+              "count": 14
+            },
+            { "name": "DEPARTMENT OF PERSONNEL", "amount": 653756, "count": 16 },
+            { "name": "OFFICE OF SPECIAL EVENTS", "amount": 510000, "count": 6 },
+            { "name": "OFFICE OF THE MAYOR", "amount": 491872, "count": 8 },
+            { "name": "CHICAGO ANIMAL CARE AND CONTROL", "amount": 253636, "count": 8 },
+            { "name": "INDEPENDENT POLICE REVIEW AUTHORITY", "amount": 7546, "count": 2 },
+            { "name": "DEPT OF INNOVATION & TECHNOLOGY", "amount": 412, "count": 1 },
+            { "name": "DEPARTMENT OF ENVIROMENT", "amount": 0, "count": 2 },
+            { "name": "DEPARTMENT OF HUMAN RESOURCES", "amount": 0, "count": 1 },
+            { "name": "DEPARTMENT OF LAW", "amount": 0, "count": 1 },
+            { "name": "GRAPHICS & REPRODUCTION CTR", "amount": 0, "count": 2 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "BENCHMARK CONSTRUCTION CO. INC|CLEANED-UP",
+                "amount": 464987869,
+                "count": 34,
+                "kind": "o"
+              },
+              {
+                "name": "KENNY CONSTRUCTION COMPANY",
+                "amount": 224841338,
+                "count": 16,
+                "kind": "o"
+              },
+              { "name": "CAREMARK INC", "amount": 200000000, "count": 1, "kind": "o" },
+              { "name": "NPL CONSTRUCTION CO", "amount": 185874796, "count": 4, "kind": "o" },
+              { "name": "AECOM TECHNICAL SERVICES", "amount": 107057951, "count": 17, "kind": "o" },
+              {
+                "name": "RELIABLE CONTRACTING & EQUIP.",
+                "amount": 91622342,
+                "count": 26,
+                "kind": "o"
+              },
+              {
+                "name": "BOARD OF EDUCATION OF THE CITY OF CHICAGO",
+                "amount": 80437728,
+                "count": 30,
+                "kind": "g"
+              },
+              {
+                "name": "WALSH CONSTRUCTION COMPANY II, LLC.",
+                "amount": 76185056,
+                "count": 142,
+                "kind": "o"
+              },
+              { "name": "SDI PRESENCE LLC", "amount": 68503542, "count": 5, "kind": "o" },
+              { "name": "BRACKEN BOX INC|CLEANED-UP", "amount": 61801242, "count": 2, "kind": "o" },
+              { "name": "UNITED ROAD TOWING, INC.", "amount": 60000000, "count": 1, "kind": "o" },
+              { "name": "MORTON SALT CO", "amount": 58767330, "count": 3, "kind": "o" },
+              { "name": "MORTON SALT, INC.", "amount": 58767330, "count": 1, "kind": "o" },
+              {
+                "name": "MB REAL ESTATE SERVICES INC",
+                "amount": 55480206,
+                "count": 8,
+                "kind": "o"
+              },
+              { "name": "TRANSYSTEMS CORPORATION", "amount": 54649352, "count": 6, "kind": "o" },
+              {
+                "name": "SPEEDY GONZALEZ LANDSCAPING",
+                "amount": 52576757,
+                "count": 17,
+                "kind": "o"
+              },
+              { "name": "EVERGREEN / MZI JV", "amount": 51096934, "count": 5, "kind": "o" },
+              { "name": "MCDONAGH DEMOLITION, INC.", "amount": 49154144, "count": 5, "kind": "o" },
+              { "name": "PARSONS BRINCKERHOFF INC", "amount": 45086338, "count": 9, "kind": "o" },
+              {
+                "name": "PUBLIC BUILDING COMMISSION CHICAGO",
+                "amount": 45000000,
+                "count": 2,
+                "kind": "g"
+              },
+              {
+                "name": "SKYLINE MANAGEMENT GROUP O'HARE",
+                "amount": 44404556,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "CBRE INC.", "amount": 41119335, "count": 4, "kind": "o" },
+              { "name": "G & V CONSTRUCTION CO INC", "amount": 41082090, "count": 26, "kind": "o" },
+              { "name": "GA PAVING LLC", "amount": 40191988, "count": 3, "kind": "o" },
+              {
+                "name": "ELECTRICAL RESOURCE MANAGEMENT",
+                "amount": 35828218,
+                "count": 1,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 2158993660,
+            "notNamed": 728148313,
+            "notNamedCount": 488
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "BID", "amount": 2076939562, "count": 1565 },
+              { "name": "Not recorded", "amount": 1532727097, "count": 1666 },
+              { "name": "MASTER AGREEMENT", "amount": 961149036, "count": 231 },
+              { "name": "RFP", "amount": 388885011, "count": 165 },
+              { "name": "RFQ", "amount": 143864597, "count": 50 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 55522600, "count": 7 },
+              { "name": "REFERENCE CONTRACT", "amount": 15205935, "count": 11 },
+              { "name": "SOLE SOURCE", "amount": 4866847, "count": 32 },
+              { "name": "JOINT PURCHASE", "amount": 2318742, "count": 2 },
+              { "name": "CONTRACT ASSIGNMENT/TRANSFER", "amount": 500000, "count": 1 },
+              { "name": "CM", "amount": -104134, "count": 1 },
+              { "name": "EMERGENCY", "amount": -216878, "count": 5 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2017,
+          "label": "Calendar year 2017",
+          "complete": true,
+          "count": 4373,
+          "total": 4801114716,
+          "byAgency": [
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 1022390675, "count": 339 },
+            { "name": "DEPARTMENT OF FINANCE", "amount": 941202022, "count": 67 },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 619639682, "count": 999 },
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 441688236,
+              "count": 881
+            },
+            { "name": "OHARE MODERNIZATION PROJECT", "amount": 334175147, "count": 78 },
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 278376647, "count": 249 },
+            { "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT", "amount": 214055456, "count": 261 },
+            { "name": "DEPT OF BUSINESS & INFORMATION SERVICES", "amount": 157460071, "count": 31 },
+            { "name": "DEPT OF FLEET MGMT", "amount": 148010501, "count": 81 },
+            { "name": "DEPT OF GENERAL SERVICES", "amount": 121576183, "count": 114 },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 103003295, "count": 212 },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 90499958, "count": 41 },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 62016831, "count": 38 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 61818554,
+              "count": 24
+            },
+            { "name": "Not recorded", "amount": 42090123, "count": 191 },
+            { "name": "DEPARTMENT OF PERSONNEL", "amount": 34565000, "count": 13 },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 29000073, "count": 13 },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 24438490, "count": 54 },
+            { "name": "DEPARTMENT OF REVENUE", "amount": 20115256, "count": 17 },
+            { "name": "DEPARTMENT OF CULTURAL AFFAIRS", "amount": 17766898, "count": 477 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 10495207, "count": 17 },
+            { "name": "DEPARTMENT OF HOUSING", "amount": 8610629, "count": 4 },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 8470216, "count": 22 },
+            {
+              "name": "DEPT OF BUSINESS AFFAIRS & CONSUMER PROTECTION",
+              "amount": 7733646,
+              "count": 96
+            },
+            { "name": "DEPARTMENT OF HUMAN RESOURCES", "amount": 6500000, "count": 1 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 4698353, "count": 22 },
+            { "name": "PLANNING & DEVELOPMENT", "amount": 2197227, "count": 1 },
+            { "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES", "amount": 1629555, "count": 8 },
+            { "name": "CHICAGO ANIMAL CARE AND CONTROL", "amount": 1537213, "count": 4 },
+            { "name": "DEPARTMENT OF LAW", "amount": 1500000, "count": 1 },
+            { "name": "OFFICE OF CITY CLERK", "amount": 1145988, "count": 3 },
+            { "name": "OFFICE OF SPECIAL EVENTS", "amount": 495000, "count": 3 },
+            { "name": "OFFICE OF THE MAYOR", "amount": 306000, "count": 5 },
+            { "name": "INDEPENDENT POLICE REVIEW AUTHORITY", "amount": 200000, "count": 2 },
+            { "name": "CHICAGO POLICE BOARD", "amount": 100000, "count": 1 },
+            { "name": "DEPT OF ZONING & LAND USE PLANNING", "amount": 59982, "count": 1 },
+            { "name": "GRAPHICS & REPRODUCTION CTR", "amount": 0, "count": 1 },
+            { "name": "DEPARTMENT OF TECHNOLOGY AND INNOVATION", "amount": -18453398, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "F.H. PASCHEN, S.N. NIELSEN & ASSOCIATES, LLC",
+                "amount": 226864273,
+                "count": 195,
+                "kind": "o"
+              },
+              {
+                "name": "CONNECT CHICAGO ALLIANCE JV",
+                "amount": 210000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "CAREMARK INC", "amount": 200000000, "count": 1, "kind": "o" },
+              {
+                "name": "BOARD OF EDUCATION OF THE CITY OF CHICAGO",
+                "amount": 179074568,
+                "count": 26,
+                "kind": "g"
+              },
+              { "name": "AMERESCO, INC.", "amount": 150000000, "count": 3, "kind": "o" },
+              { "name": "UNITED AIR LINES, INC.", "amount": 132473262, "count": 2, "kind": "o" },
+              { "name": "AMERICAN AIRLINES, INC.", "amount": 110000000, "count": 1, "kind": "o" },
+              { "name": "PLOTE CONSTRUCTION, INC.", "amount": 109370299, "count": 5, "kind": "o" },
+              { "name": "GENUINE PARTS COMPANY", "amount": 83089930, "count": 1, "kind": "o" },
+              { "name": "CNECT LLC", "amount": 60000000, "count": 1, "kind": "o" },
+              { "name": "MCDONAGH DEMOLITION, INC.", "amount": 59705783, "count": 11, "kind": "o" },
+              { "name": "BIGANE PAVING COMPANY", "amount": 56815648, "count": 52, "kind": "o" },
+              {
+                "name": "WALSH CONSTRUCTION COMPANY II, LLC.",
+                "amount": 56109808,
+                "count": 168,
+                "kind": "o"
+              },
+              { "name": "CDW GOVERNMENT, LLC.", "amount": 45574670, "count": 4, "kind": "o" },
+              { "name": "JUDLAU CONTRACTING INC", "amount": 44691918, "count": 6, "kind": "o" },
+              { "name": "BEI-AFC JOINT VENTURE ONE", "amount": 39502111, "count": 2, "kind": "o" },
+              {
+                "name": "MECHANICAL, INC dba HELM MECHANICAL",
+                "amount": 39238255,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "JOSEPH J. HENDERSON & SON INC.",
+                "amount": 38185468,
+                "count": 5,
+                "kind": "o"
+              },
+              {
+                "name": "ALLIED WASTE TRANSPORTATION INC",
+                "amount": 33707015,
+                "count": 7,
+                "kind": "o"
+              },
+              {
+                "name": "BENCHMARK CONSTRUCTION CO. INC|CLEANED-UP",
+                "amount": 33051649,
+                "count": 15,
+                "kind": "o"
+              },
+              { "name": "SINAI HEALTH SYSTEM", "amount": 32575292, "count": 8, "kind": "o" },
+              {
+                "name": "FEDERAL AVIATION ADMINISTRATION",
+                "amount": 31223929,
+                "count": 9,
+                "kind": "g"
+              },
+              { "name": "OPEN KITCHENS, INC.", "amount": 31126698, "count": 4, "kind": "o" },
+              { "name": "MOTOROLA SOLUTIONS INC", "amount": 30000000, "count": 1, "kind": "o" },
+              {
+                "name": "OGDEN AVENUE MATERIALS & RELIABLE ASPHALT JOINT VENTURE",
+                "amount": 27500000,
+                "count": 1,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 1887546126,
+            "notNamed": 853688014,
+            "notNamedCount": 621
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Not recorded", "amount": 2322854616, "count": 2054 },
+              { "name": "BID", "amount": 1264028038, "count": 1617 },
+              { "name": "RFP", "amount": 435776947, "count": 354 },
+              { "name": "MASTER AGREEMENT", "amount": 411012908, "count": 209 },
+              { "name": "RFQ", "amount": 301471034, "count": 63 },
+              { "name": "SOLE SOURCE", "amount": 50049194, "count": 42 },
+              { "name": "REFERENCE CONTRACT", "amount": 8803150, "count": 19 },
+              { "name": "JOINT PURCHASE", "amount": 5118829, "count": 8 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 2000000, "count": 5 },
+              { "name": "CONTRACT ASSIGNMENT/TRANSFER", "amount": 0, "count": 2 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2018,
+          "label": "Calendar year 2018",
+          "complete": true,
+          "count": 4199,
+          "total": 5470675971,
+          "byAgency": [
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 1292306364, "count": 281 },
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 1083771475, "count": 299 },
+            { "name": "DEPARTMENT OF FINANCE", "amount": 970065270, "count": 52 },
+            { "name": "DEPT OF GENERAL SERVICES", "amount": 445366269, "count": 104 },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 359577991, "count": 657 },
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 295436401,
+              "count": 1282
+            },
+            { "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT", "amount": 224902973, "count": 149 },
+            { "name": "DEPT OF BUSINESS & INFORMATION SERVICES", "amount": 136671116, "count": 24 },
+            { "name": "OHARE MODERNIZATION PROJECT", "amount": 131454529, "count": 200 },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 81910433, "count": 38 },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 70822876, "count": 219 },
+            { "name": "Not recorded", "amount": 70617723, "count": 145 },
+            { "name": "DEPT OF FLEET MGMT", "amount": 48704572, "count": 62 },
+            { "name": "DEPARTMENT OF CULTURAL AFFAIRS", "amount": 46237269, "count": 442 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 45771927,
+              "count": 17
+            },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 41596649, "count": 44 },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 35584643, "count": 18 },
+            { "name": "DEPARTMENT OF HOUSING", "amount": 27281794, "count": 2 },
+            { "name": "PLANNING & DEVELOPMENT", "amount": 19000000, "count": 6 },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 17236946, "count": 31 },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 5278375, "count": 5 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 5050000, "count": 10 },
+            { "name": "DEPARTMENT OF REVENUE", "amount": 4652508, "count": 12 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 3201437, "count": 17 },
+            { "name": "DEPARTMENT OF PERSONNEL", "amount": 1833000, "count": 4 },
+            { "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES", "amount": 1770000, "count": 8 },
+            {
+              "name": "DEPT OF BUSINESS AFFAIRS & CONSUMER PROTECTION",
+              "amount": 1763854,
+              "count": 34
+            },
+            { "name": "OFFICE OF CITY CLERK", "amount": 1297699, "count": 21 },
+            { "name": "OFFICE OF SPECIAL EVENTS", "amount": 983426, "count": 4 },
+            { "name": "DEPARTMENT OF ENVIROMENT", "amount": 310000, "count": 2 },
+            { "name": "OFFICE OF THE MAYOR", "amount": 110000, "count": 2 },
+            { "name": "DEPARTMENT OF LAW", "amount": 67200, "count": 4 },
+            {
+              "name": "DEPARTMENT OF BUSINESS AFFAIRS AND CONSUMER PROTECTION",
+              "amount": 25000,
+              "count": 1
+            },
+            { "name": "CHICAGO ANIMAL CARE AND CONTROL", "amount": 16252, "count": 1 },
+            { "name": "DEPT OF INNOVATION & TECHNOLOGY", "amount": 0, "count": 1 },
+            { "name": "GRAPHICS & REPRODUCTION CTR", "amount": 0, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "F.H. PASCHEN, S.N. NIELSEN & ASSOCIATES, LLC",
+                "amount": 207006946,
+                "count": 186,
+                "kind": "o"
+              },
+              { "name": "CAREMARK INC", "amount": 200000000, "count": 1, "kind": "o" },
+              {
+                "name": "VULCAN CONSTRUCTION MATERIALS",
+                "amount": 177202317,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "WALSH CONSTRUCTION COMPANY II, LLC.",
+                "amount": 162010780,
+                "count": 115,
+                "kind": "o"
+              },
+              { "name": "UTILITY TRANSPORT", "amount": 144522065, "count": 3, "kind": "o" },
+              { "name": "AOR TRANSIT", "amount": 130300000, "count": 2, "kind": "o" },
+              { "name": "RELIABLE ASPHALT CORP.", "amount": 118522338, "count": 2, "kind": "o" },
+              {
+                "name": "IHC CONSTRUCTION & F.H. PASCHEN S.N. NIELSEN",
+                "amount": 95800000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "AMERICAN AIRLINES 01", "amount": 91058334, "count": 4, "kind": "o" },
+              {
+                "name": "CHICAGO LOW-INCOME HOUSING TRUST FUND",
+                "amount": 88281794,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "ABM JANITORIAL SERVICES", "amount": 68333616, "count": 1, "kind": "o" },
+              {
+                "name": "CRYOTECH DEICING TECHNOLOGY",
+                "amount": 67015500,
+                "count": 4,
+                "kind": "o"
+              },
+              { "name": "RODERICK GROUP, INC.", "amount": 63640047, "count": 6, "kind": "o" },
+              {
+                "name": "SUMIT CONSTRUCTION CO., INC.",
+                "amount": 62284593,
+                "count": 84,
+                "kind": "o"
+              },
+              { "name": "ABM INDUSTRY GROUPS, LLC", "amount": 60031964, "count": 1, "kind": "o" },
+              { "name": "AECOM TECHNICAL SERVICES", "amount": 55810550, "count": 11, "kind": "o" },
+              {
+                "name": "CONSTELLATION NEWENERGY INC",
+                "amount": 46200000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "GRANITE CONSTRUCTION COMPANY",
+                "amount": 46147982,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "CDW GOVERNMENT, LLC.", "amount": 42855110, "count": 2, "kind": "o" },
+              { "name": "TASER INTERNATIONAL", "amount": 40000000, "count": 1, "kind": "o" },
+              {
+                "name": "STEVE'S EQUIPMENT SERVICE (SES)",
+                "amount": 37576740,
+                "count": 6,
+                "kind": "o"
+              },
+              {
+                "name": "PAN-OCEANIC ENGINEERING CO INC",
+                "amount": 36815908,
+                "count": 25,
+                "kind": "o"
+              },
+              { "name": "BCR LLC AUTOMOTIVE GROUP", "amount": 35634173, "count": 2, "kind": "o" },
+              { "name": "UNISON CONSULTING, INC.", "amount": 34076885, "count": 6, "kind": "o" },
+              {
+                "name": "SKYLINE MANAGEMENT GROUP O'HARE",
+                "amount": 33131730,
+                "count": 4,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 2456761438,
+            "notNamed": 869655161,
+            "notNamedCount": 645
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "BID", "amount": 1925569136, "count": 1335 },
+              { "name": "Not recorded", "amount": 1889485886, "count": 2348 },
+              { "name": "MASTER AGREEMENT", "amount": 593132522, "count": 162 },
+              { "name": "RFP", "amount": 578490097, "count": 184 },
+              { "name": "RFQ", "amount": 270932064, "count": 50 },
+              { "name": "SOLE SOURCE", "amount": 95604162, "count": 38 },
+              { "name": "REFERENCE CONTRACT", "amount": 90408407, "count": 29 },
+              { "name": "RFI", "amount": 14630000, "count": 31 },
+              { "name": "JOINT PURCHASE", "amount": 8581464, "count": 10 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 2909580, "count": 7 },
+              { "name": "CONTRACT ASSIGNMENT/TRANSFER", "amount": 958349, "count": 4 },
+              { "name": "EMERGENCY", "amount": -25696, "count": 1 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2019,
+          "label": "Calendar year 2019",
+          "complete": true,
+          "count": 5356,
+          "total": 6473318782,
+          "byAgency": [
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 1444822867, "count": 318 },
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 1093093444,
+              "count": 1858
+            },
+            { "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT", "amount": 802424161, "count": 139 },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 599307175, "count": 572 },
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 579252631, "count": 156 },
+            { "name": "DEPT OF GENERAL SERVICES", "amount": 570456842, "count": 131 },
+            { "name": "DEPT OF BUSINESS & INFORMATION SERVICES", "amount": 316166341, "count": 31 },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 177593545, "count": 452 },
+            { "name": "OHARE MODERNIZATION PROJECT", "amount": 168789820, "count": 256 },
+            { "name": "DEPARTMENT OF FINANCE", "amount": 153651515, "count": 60 },
+            { "name": "Not recorded", "amount": 129325940, "count": 182 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 109672803,
+              "count": 17
+            },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 88689712, "count": 30 },
+            { "name": "DEPT OF FLEET MGMT", "amount": 65052537, "count": 77 },
+            { "name": "DEPARTMENT OF HOUSING", "amount": 34279255, "count": 216 },
+            { "name": "DEPARTMENT OF CULTURAL AFFAIRS", "amount": 30708212, "count": 368 },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 20633494, "count": 43 },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 17217979, "count": 21 },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 16471625, "count": 81 },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 15776354, "count": 57 },
+            {
+              "name": "DEPT OF BUSINESS AFFAIRS & CONSUMER PROTECTION",
+              "amount": 7077265,
+              "count": 138
+            },
+            { "name": "DEPARTMENT OF LAW", "amount": 6552964, "count": 14 },
+            { "name": "DEPARTMENT OF PERSONNEL", "amount": 5760921, "count": 7 },
+            {
+              "name": "DEPARTMENT OF BUSINESS AFFAIRS AND CONSUMER PROTECTION",
+              "amount": 3745567,
+              "count": 55
+            },
+            { "name": "DEPT OF ASSETS INFORMATION AND SERVICES", "amount": 3400000, "count": 1 },
+            {
+              "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES",
+              "amount": 3244000,
+              "count": 17
+            },
+            { "name": "OFFICE OF SPECIAL EVENTS", "amount": 2488968, "count": 3 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 2228372, "count": 7 },
+            { "name": "PLANNING & DEVELOPMENT", "amount": 1682947, "count": 2 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 1377000, "count": 19 },
+            { "name": "DEPARTMENT OF REVENUE", "amount": 1198070, "count": 5 },
+            { "name": "OFFICE OF CITY CLERK", "amount": 560100, "count": 6 },
+            { "name": "CHICAGO COMMISSION ON HUMAN RELATIONS", "amount": 239982, "count": 3 },
+            { "name": "OFFICE OF THE MAYOR", "amount": 199000, "count": 4 },
+            { "name": "GRAPHICS & REPRODUCTION CTR", "amount": 69116, "count": 2 },
+            { "name": "DEPARTMENT OF HUMAN RESOURCES", "amount": 39377, "count": 1 },
+            { "name": "DEPARTMENT OF FLEET AND FACILITY MANAGEMENT", "amount": 35400, "count": 2 },
+            { "name": "CHICAGO ANIMAL CARE AND CONTROL", "amount": 25166, "count": 2 },
+            {
+              "name": "DEPARTMENT OF CULTURAL AFFAIRS AND SPECIAL EVENTS",
+              "amount": 8315,
+              "count": 3
+            }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "CHICAGO TRANSITY AUTHORITY.",
+                "amount": 630000000,
+                "count": 3,
+                "kind": "g"
+              },
+              { "name": "UNITED AIRLINES INC", "amount": 176314055, "count": 8, "kind": "o" },
+              { "name": "STUDIO ORD INC", "amount": 160000000, "count": 1, "kind": "o" },
+              {
+                "name": "F.H. PASCHEN, S.N. NIELSEN & ASSOCIATES, LLC",
+                "amount": 159574301,
+                "count": 246,
+                "kind": "o"
+              },
+              { "name": "SDI PRESENCE LLC", "amount": 157139454, "count": 4, "kind": "o" },
+              {
+                "name": "CONSTELLATION NEWENERGY INC",
+                "amount": 150000000,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "IHC CONSTRUCTION COMPANIES., LLC.",
+                "amount": 149033031,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "SUTTON FORD, INC.", "amount": 136933655, "count": 1, "kind": "o" },
+              {
+                "name": "AECOM HUNT / CLAYCO, A JOINT VENTURE",
+                "amount": 116000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "AUSTIN POWER PARTNERS", "amount": 116000000, "count": 1, "kind": "o" },
+              {
+                "name": "TURNER PASCHEN AVIATION PARTNERS",
+                "amount": 116000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "FIRE SERVICE INC", "amount": 106035740, "count": 1, "kind": "o" },
+              {
+                "name": "CHICAGO AIRLINES TERMINAL CONSORTIUM",
+                "amount": 103722395,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "ROSSI CONTRACTORS, INC.", "amount": 98395829, "count": 7, "kind": "o" },
+              {
+                "name": "WALSH CONSTRUCTION COMPANY II, LLC.",
+                "amount": 90582868,
+                "count": 70,
+                "kind": "o"
+              },
+              {
+                "name": "PUBLIC SAFETY & COMMUNITY BUILDERS, A JOINT VENTURE",
+                "amount": 85000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "ROOT BROTHERS.MANUFACTURING & SUPPLY CO.",
+                "amount": 84941388,
+                "count": 13,
+                "kind": "o"
+              },
+              {
+                "name": "SUMIT CONSTRUCTION CO., INC.",
+                "amount": 81109881,
+                "count": 53,
+                "kind": "o"
+              },
+              { "name": "CDW GOVERNMENT, LLC.", "amount": 75326034, "count": 1, "kind": "o" },
+              { "name": "TRITECH SOFTWARE SYSTEMS", "amount": 74909640, "count": 1, "kind": "o" },
+              {
+                "name": "CHICAGO COMMONS ASSOCIATION 02",
+                "amount": 70459940,
+                "count": 15,
+                "kind": "o"
+              },
+              { "name": "CAREMARK INC", "amount": 66610480, "count": 1, "kind": "o" },
+              {
+                "name": "MAT CONSTRUCTION LEASING, INC.",
+                "amount": 64874665,
+                "count": 15,
+                "kind": "o"
+              },
+              {
+                "name": "OZINGA READY MIX CONCRETE INC",
+                "amount": 64135515,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "CAROLE ROBERTSON CENTER FOR LEARNING",
+                "amount": 61195820,
+                "count": 13,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 3013880914,
+            "notNamed": 265143177,
+            "notNamedCount": 764
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Not recorded", "amount": 3013221641, "count": 3335 },
+              { "name": "BID", "amount": 1806813046, "count": 1207 },
+              { "name": "RFP", "amount": 678739506, "count": 413 },
+              { "name": "RFQ", "amount": 497466644, "count": 47 },
+              { "name": "MASTER AGREEMENT", "amount": 342601991, "count": 238 },
+              { "name": "SOLE SOURCE", "amount": 61984706, "count": 29 },
+              { "name": "REFERENCE CONTRACT", "amount": 34411591, "count": 19 },
+              { "name": "RFI", "amount": 23264400, "count": 38 },
+              { "name": "JOINT PURCHASE", "amount": 9164848, "count": 16 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 5289500, "count": 10 },
+              { "name": "EMERGENCY", "amount": 254666, "count": 2 },
+              { "name": "NON-DPS", "amount": 106243, "count": 1 }
+            ],
+            "other": 0,
+            "otherCount": 1
+          }
+        },
+        {
+          "year": 2020,
+          "label": "Calendar year 2020",
+          "complete": true,
+          "count": 6557,
+          "total": 8007340089,
+          "byAgency": [
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 2772242521,
+              "count": 3191
+            },
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 1338373878, "count": 309 },
+            { "name": "DEPARTMENT OF FINANCE", "amount": 722062020, "count": 52 },
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 637844674, "count": 158 },
+            { "name": "DEPT OF GENERAL SERVICES", "amount": 579742127, "count": 191 },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 459675536, "count": 451 },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 432882273, "count": 754 },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 194994268, "count": 23 },
+            { "name": "Not recorded", "amount": 174757285, "count": 149 },
+            { "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT", "amount": 173831460, "count": 120 },
+            { "name": "OHARE MODERNIZATION PROJECT", "amount": 82152559, "count": 122 },
+            { "name": "DEPT OF BUSINESS & INFORMATION SERVICES", "amount": 74163874, "count": 23 },
+            { "name": "DEPT OF FLEET MGMT", "amount": 70368113, "count": 82 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 68434718,
+              "count": 13
+            },
+            { "name": "DEPARTMENT OF HOUSING", "amount": 44029426, "count": 126 },
+            {
+              "name": "DEPT OF BUSINESS AFFAIRS & CONSUMER PROTECTION",
+              "amount": 38824936,
+              "count": 154
+            },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 30611149, "count": 46 },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 28650851, "count": 36 },
+            { "name": "DEPARTMENT OF REVENUE", "amount": 22465433, "count": 7 },
+            { "name": "DEPARTMENT OF TECHNOLOGY AND INNOVATION", "amount": 16929243, "count": 1 },
+            { "name": "DEPARTMENT OF CULTURAL AFFAIRS", "amount": 15637598, "count": 391 },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 9718469, "count": 45 },
+            { "name": "DEPARTMENT OF LAW", "amount": 7667312, "count": 11 },
+            {
+              "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES",
+              "amount": 4602000,
+              "count": 20
+            },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 2728658, "count": 34 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 1757643, "count": 4 },
+            { "name": "OFFICE OF CITY CLERK", "amount": 1581600, "count": 13 },
+            { "name": "CHICAGO ANIMAL CARE AND CONTROL", "amount": 985000, "count": 4 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 809073, "count": 7 },
+            { "name": "OFFICE OF THE MAYOR", "amount": 376500, "count": 5 },
+            { "name": "OFFICE OF SPECIAL EVENTS", "amount": 200000, "count": 2 },
+            { "name": "DEPARTMENT OF ENVIROMENT", "amount": 123682, "count": 2 },
+            { "name": "CHICAGO COMMISSION ON HUMAN RELATIONS", "amount": 119991, "count": 1 },
+            { "name": "DEPARTMENT OF PERSONNEL", "amount": 43270, "count": 4 },
+            { "name": "DEPARTMENT OF FLEET AND FACILITY MANAGEMENT", "amount": 0, "count": 2 },
+            { "name": "GRAPHICS & REPRODUCTION CTR", "amount": 0, "count": 1 },
+            {
+              "name": "DEPARTMENT OF BUSINESS AFFAIRS AND CONSUMER PROTECTION",
+              "amount": -364,
+              "count": 2
+            },
+            { "name": "O'HARE MODERNIZATION PROGRAM", "amount": -2046687, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "ERIKSON INSTITUTE", "amount": 1295547358, "count": 13, "kind": "o" },
+              { "name": "AUSTIN POWER PARTNERS", "amount": 485170548, "count": 3, "kind": "o" },
+              {
+                "name": "BENCHMARK CONSTRUCTION CO. INC|CLEANED-UP",
+                "amount": 222733212,
+                "count": 20,
+                "kind": "o"
+              },
+              {
+                "name": "WALSH CONSTRUCTION COMPANY II, LLC.",
+                "amount": 172556488,
+                "count": 95,
+                "kind": "o"
+              },
+              { "name": "CAREMARK INC", "amount": 170762375, "count": 2, "kind": "o" },
+              { "name": "GRANITE INLINER LLC.", "amount": 147984775, "count": 5, "kind": "o" },
+              {
+                "name": "TITAN NU VETERANS JOINT VENTURE",
+                "amount": 145293191,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "SKIDMORE,OWINGS & MERRILL LLP",
+                "amount": 140000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "AOR TRANSIT", "amount": 112000000, "count": 1, "kind": "o" },
+              {
+                "name": "ALLIED WASTE TRANSPORTATION INC",
+                "amount": 101808531,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "HNTB CORPORATION", "amount": 100202669, "count": 2, "kind": "o" },
+              {
+                "name": "F.H. PASCHEN S.N. NIELSEN & ASSOCIATES, LLC",
+                "amount": 93461993,
+                "count": 168,
+                "kind": "o"
+              },
+              {
+                "name": "COLONIAL OIL INDUSTRIES, INC.",
+                "amount": 91360071,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "EL VALOR CORP. 01|CLEANED-UP",
+                "amount": 85819717,
+                "count": 27,
+                "kind": "o"
+              },
+              {
+                "name": "GRANITE CONSTRUCTION COMPANY",
+                "amount": 74459984,
+                "count": 18,
+                "kind": "o"
+              },
+              { "name": "GOTHAMS LLC", "amount": 60495000, "count": 4, "kind": "o" },
+              {
+                "name": "MIDWEST PHYSICIAN ADMINISTRATIVE SERVICES, LLC",
+                "amount": 60000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "ENTERPRISE FLEET MANAGEMENT, INC",
+                "amount": 59801890,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "BOARD OF TRUSTEES OF THE UNIVERSITY OF ILLINOIS",
+                "amount": 58747967,
+                "count": 67,
+                "kind": "g"
+              },
+              {
+                "name": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF CHICAGO",
+                "amount": 57490505,
+                "count": 57,
+                "kind": "o"
+              },
+              {
+                "name": "AFTER-SCHOOL MATTERS, INC.|CLEANED-UP",
+                "amount": 56987385,
+                "count": 7,
+                "kind": "o"
+              },
+              {
+                "name": "CONSTELLATION NEWENERGY INC",
+                "amount": 55290020,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "WASTE MANAGEMENT OF ILLINOIS",
+                "amount": 54434318,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "METROPOLITAN FAMILY SERVICE",
+                "amount": 54344089,
+                "count": 70,
+                "kind": "o"
+              },
+              {
+                "name": "CHICAGO COOK WORKFORCE PARTNERSHIP",
+                "amount": 49767258,
+                "count": 3,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 3051110100,
+            "notNamed": 949710645,
+            "notNamedCount": 970
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Not recorded", "amount": 5125108200, "count": 4858 },
+              { "name": "BID", "amount": 1580765695, "count": 961 },
+              { "name": "RFP", "amount": 771724338, "count": 355 },
+              { "name": "MASTER AGREEMENT", "amount": 283131825, "count": 208 },
+              { "name": "RFQ", "amount": 109497699, "count": 48 },
+              { "name": "SOLE SOURCE", "amount": 64028555, "count": 30 },
+              { "name": "RFI", "amount": 26554512, "count": 29 },
+              { "name": "REFERENCE CONTRACT", "amount": 18649211, "count": 13 },
+              { "name": "EMERGENCY", "amount": 17195711, "count": 38 },
+              { "name": "JOINT PURCHASE", "amount": 8284343, "count": 12 },
+              { "name": "CONTRACT ASSIGNMENT/TRANSFER", "amount": 1400000, "count": 1 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 1000000, "count": 4 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2021,
+          "label": "Calendar year 2021",
+          "complete": true,
+          "count": 6395,
+          "total": 5540511430,
+          "byAgency": [
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 1017986580, "count": 310 },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 941468261, "count": 359 },
+            { "name": "DEPARTMENT OF FINANCE", "amount": 614139388, "count": 60 },
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 577291607,
+              "count": 2614
+            },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 475925357, "count": 862 },
+            { "name": "DEPT OF GENERAL SERVICES", "amount": 296827690, "count": 165 },
+            { "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT", "amount": 284332063, "count": 155 },
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 272513062, "count": 104 },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 170225702, "count": 25 },
+            { "name": "DEPT OF BUSINESS & INFORMATION SERVICES", "amount": 148591332, "count": 47 },
+            { "name": "DEPT OF ASSETS INFORMATION AND SERVICES", "amount": 116791516, "count": 6 },
+            { "name": "Not recorded", "amount": 87653891, "count": 206 },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 83720670, "count": 49 },
+            {
+              "name": "DEPT OF BUSINESS AFFAIRS & CONSUMER PROTECTION",
+              "amount": 66461389,
+              "count": 277
+            },
+            { "name": "DEPARTMENT OF HOUSING", "amount": 56412527, "count": 252 },
+            { "name": "DEPT OF FLEET MGMT", "amount": 50964262, "count": 80 },
+            { "name": "DEPARTMENT OF TECHNOLOGY AND INNOVATION", "amount": 41017159, "count": 2 },
+            { "name": "DEPARTMENT OF CULTURAL AFFAIRS", "amount": 38684812, "count": 495 },
+            { "name": "OFFICE OF PUBLIC SAFETY ADMINISTRATION", "amount": 35970651, "count": 3 },
+            { "name": "PLANNING & DEVELOPMENT", "amount": 30764273, "count": 7 },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 29140782, "count": 20 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 22944380,
+              "count": 18
+            },
+            {
+              "name": "DEPARTMENT OF BUSINESS AFFAIRS AND CONSUMER PROTECTION",
+              "amount": 21825719,
+              "count": 34
+            },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 15027937, "count": 33 },
+            { "name": "OHARE MODERNIZATION PROJECT", "amount": 14093687, "count": 93 },
+            { "name": "DEPARTMENT OF REVENUE", "amount": 9062277, "count": 4 },
+            {
+              "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES",
+              "amount": 7604291,
+              "count": 26
+            },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 7259024, "count": 34 },
+            { "name": "OFFICE OF CITY CLERK", "amount": 3381410, "count": 10 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 1239485, "count": 10 },
+            { "name": "CHICAGO ANIMAL CARE AND CONTROL", "amount": 453175, "count": 3 },
+            { "name": "OFFICE OF THE MAYOR", "amount": 305000, "count": 4 },
+            { "name": "DEPARTMENT OF LAW", "amount": 281000, "count": 10 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 141150, "count": 13 },
+            {
+              "name": "DEPARTMENT OF CULTURAL AFFAIRS AND SPECIAL EVENTS",
+              "amount": 9921,
+              "count": 2
+            },
+            { "name": "DEPARTMENT OF FLEET AND FACILITY MANAGEMENT", "amount": 0, "count": 1 },
+            { "name": "DEPARTMENT OF PERSONNEL", "amount": 0, "count": 1 },
+            { "name": "OFFICE OF SPECIAL EVENTS", "amount": 0, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "TURNER PASCHEN AVIATION PARTNERS",
+                "amount": 370406506,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "PUBLIC BUILDING COMMISSION CHICAGO",
+                "amount": 206174000,
+                "count": 3,
+                "kind": "g"
+              },
+              {
+                "name": "F.H. PASCHEN S.N. NIELSEN & ASSOCIATES, LLC",
+                "amount": 130471258,
+                "count": 86,
+                "kind": "o"
+              },
+              { "name": "AUSTIN POWER PARTNERS", "amount": 125911703, "count": 1, "kind": "o" },
+              {
+                "name": "AECOM HUNT / CLAYCO, A JOINT VENTURE",
+                "amount": 113106282,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "MANSFIELD POWER & GAS, LLC",
+                "amount": 100000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "CHICAGO LOW-INCOME HOUSING TRUST FUND",
+                "amount": 99600000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "LAKESHORE RECYCLING SYSTEMS",
+                "amount": 99021923,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "BENCH MARK CONSTRUCTION. CO., INC. & PAN-OCEANIC ENGINEERING CO., INC. A JOINT VENTURE",
+                "amount": 96566000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "CDW GOVERNMENT, LLC.", "amount": 89046000, "count": 2, "kind": "o" },
+              {
+                "name": "M.Q. SEWER & WATER CONTRACTORS",
+                "amount": 82712173,
+                "count": 15,
+                "kind": "o"
+              },
+              {
+                "name": "ALLIES FOR COMMUNITY BUSINESS INC",
+                "amount": 77175912,
+                "count": 10,
+                "kind": "o"
+              },
+              {
+                "name": "BOARD OF EDUCATION OF THE CITY OF CHICAGO",
+                "amount": 73310099,
+                "count": 15,
+                "kind": "g"
+              },
+              { "name": "SOMERCOR 504, INC.", "amount": 63125000, "count": 1, "kind": "o" },
+              {
+                "name": "SUMIT CONSTRUCTION CO., INC.",
+                "amount": 60045520,
+                "count": 44,
+                "kind": "o"
+              },
+              { "name": "UNITED AIRLINES INC", "amount": 59191852, "count": 7, "kind": "o" },
+              { "name": "TRANSYSTEMS CORPORATION", "amount": 57932448, "count": 6, "kind": "o" },
+              { "name": "G & V CONSTRUCTION CO INC", "amount": 54000000, "count": 3, "kind": "o" },
+              { "name": "NP AVENUE O LLC", "amount": 52000000, "count": 1, "kind": "o" },
+              { "name": "FIRE SERVICE INC", "amount": 50623578, "count": 4, "kind": "o" },
+              {
+                "name": "BIGANE PAVING COMPANY/O PLOTE CONSTRUCTION INC JV",
+                "amount": 49100470,
+                "count": 35,
+                "kind": "o"
+              },
+              {
+                "name": "IHC CONSTRUCTION & F.H. PASCHEN S.N. NIELSEN",
+                "amount": 48691955,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "BOARD OF TRUSTEES OF THE UNIVERSITY. OF ILLINOIS",
+                "amount": 48599178,
+                "count": 101,
+                "kind": "g"
+              },
+              { "name": "SUNBELT STAFFING LLC", "amount": 46500000, "count": 2, "kind": "o" },
+              { "name": "ALDRIDGE ELECTRIC INC", "amount": 45054418, "count": 5, "kind": "o" }
+            ],
+            "otherNamed": 2530180135,
+            "notNamed": 711965020,
+            "notNamedCount": 1044
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Not recorded", "amount": 2746671325, "count": 4527 },
+              { "name": "BID", "amount": 1207731061, "count": 814 },
+              { "name": "RFQ", "amount": 614149147, "count": 48 },
+              { "name": "RFP", "amount": 547587630, "count": 601 },
+              { "name": "MASTER AGREEMENT", "amount": 278007873, "count": 284 },
+              { "name": "SOLE SOURCE", "amount": 64124970, "count": 20 },
+              { "name": "REFERENCE CONTRACT", "amount": 35875971, "count": 13 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 29292099, "count": 14 },
+              { "name": "JOINT PURCHASE", "amount": 12827902, "count": 35 },
+              { "name": "RFI", "amount": 2934000, "count": 34 },
+              { "name": "EMERGENCY", "amount": 1309452, "count": 4 },
+              { "name": "INNOVATIVE PROCUREMENT", "amount": 0, "count": 1 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2022,
+          "label": "Calendar year 2022",
+          "complete": true,
+          "count": 7511,
+          "total": 6336508409,
+          "byAgency": [
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 1148322313, "count": 238 },
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 878730662,
+              "count": 2973
+            },
+            { "name": "DEPT OF GENERAL SERVICES", "amount": 739979032, "count": 56 },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 650041771, "count": 299 },
+            {
+              "name": "DEPT OF ASSETS INFORMATION AND SERVICES",
+              "amount": 535838832,
+              "count": 142
+            },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 407018246, "count": 1236 },
+            { "name": "DEPARTMENT OF FINANCE", "amount": 390820938, "count": 46 },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 368391808, "count": 29 },
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 246942023, "count": 172 },
+            { "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT", "amount": 244375656, "count": 219 },
+            { "name": "O'HARE MODERNIZATION PROGRAM", "amount": 146792260, "count": 36 },
+            { "name": "Not recorded", "amount": 97734863, "count": 241 },
+            { "name": "DEPARTMENT OF HOUSING", "amount": 85938831, "count": 192 },
+            {
+              "name": "DEPARTMENT OF CULTURAL AFFAIRS AND SPECIAL EVENTS",
+              "amount": 74167250,
+              "count": 669
+            },
+            { "name": "DEPT OF FLEET MGMT", "amount": 46891925, "count": 62 },
+            { "name": "DEPT OF INNOVATION & TECHNOLOGY", "amount": 41585954, "count": 14 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 38652572,
+              "count": 16
+            },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 22271393, "count": 47 },
+            { "name": "DEPARTMENT OF HUMAN RESOURCES", "amount": 20535627, "count": 15 },
+            { "name": "DEPT OF BUSINESS & INFORMATION SERVICES", "amount": 20337238, "count": 7 },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 20244215, "count": 290 },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 18650490, "count": 26 },
+            { "name": "OFFICE OF PUBLIC SAFETY ADMINISTRATION", "amount": 17192286, "count": 4 },
+            {
+              "name": "DEPARTMENT OF FLEET AND FACILITY MANAGEMENT",
+              "amount": 15571626,
+              "count": 6
+            },
+            { "name": "DEPARTMENT OF TECHNOLOGY AND INNOVATION", "amount": 13111434, "count": 1 },
+            {
+              "name": "DEPT OF BUSINESS AFFAIRS & CONSUMER PROTECTION",
+              "amount": 11814318,
+              "count": 225
+            },
+            { "name": "OHARE MODERNIZATION PROJECT", "amount": 6338508, "count": 30 },
+            { "name": "DEPARTMENT OF REVENUE", "amount": 5679790, "count": 5 },
+            { "name": "DEPARTMENT OF CULTURAL AFFAIRS", "amount": 4460990, "count": 29 },
+            {
+              "name": "DEPARTMENT OF BUSINESS AFFAIRS AND CONSUMER PROTECTION",
+              "amount": 4401626,
+              "count": 100
+            },
+            {
+              "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES",
+              "amount": 3788816,
+              "count": 17
+            },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 3172750, "count": 17 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 2680963, "count": 5 },
+            { "name": "DEPARTMENT OF LAW", "amount": 1697561, "count": 5 },
+            { "name": "OFFICE OF CITY CLERK", "amount": 987598, "count": 7 },
+            { "name": "DEPARTMENT OF SPECIAL EVENTS", "amount": 548725, "count": 1 },
+            { "name": "PLANNING & DEVELOPMENT", "amount": 500000, "count": 3 },
+            { "name": "OFFICE OF THE MAYOR", "amount": 216000, "count": 2 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 50000, "count": 10 },
+            { "name": "CHICAGO COMMISSION ON HUMAN RELATIONS", "amount": 31519, "count": 1 },
+            { "name": "DEPARTMENT OF PERSONNEL", "amount": 0, "count": 1 },
+            { "name": "DEPT OF LAW", "amount": 0, "count": 15 },
+            { "name": "GRAPHICS & REPRODUCTION CTR", "amount": 0, "count": 1 },
+            { "name": "OFFICE OF SPECIAL EVENTS", "amount": 0, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "CONSTELLATION NEWENERGY INC",
+                "amount": 460420456,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "CAREMARK INC", "amount": 272000000, "count": 1, "kind": "o" },
+              {
+                "name": "STANDARD PARKING CORPORATION 01",
+                "amount": 200000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "CHRISTOFANO EQUIPMENT CO., INC.",
+                "amount": 171731900,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "F.H. PASCHEN S.N. NIELSEN & ASSOCIATES, LLC",
+                "amount": 141682422,
+                "count": 58,
+                "kind": "o"
+              },
+              { "name": "PARSONS BRINCKERHOFF INC", "amount": 140000000, "count": 5, "kind": "o" },
+              { "name": "HERC RENTALS INC", "amount": 130545795, "count": 1, "kind": "o" },
+              { "name": "ALLIED WASTE", "amount": 115048656, "count": 1, "kind": "o" },
+              {
+                "name": "CHICAGO COOK WORKFORCE PARTNERSHIP",
+                "amount": 110747457,
+                "count": 19,
+                "kind": "o"
+              },
+              { "name": "DIAZ GROUP, LLC", "amount": 107239400, "count": 4, "kind": "o" },
+              {
+                "name": "BIGANE PAVING COMPANY/O PLOTE CONSTRUCTION INC JV",
+                "amount": 95026840,
+                "count": 17,
+                "kind": "o"
+              },
+              {
+                "name": "CONTINENTAL AIR TRANSPORT CHICAGO SCHOOL TRANSIT JV LLC",
+                "amount": 92650657,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "MORTON SALT, INC.", "amount": 88349808, "count": 3, "kind": "o" },
+              {
+                "name": "Lincoln Security Services, LLC.",
+                "amount": 82400000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "CASEY EQUIPMENT CO INC", "amount": 80700350, "count": 2, "kind": "o" },
+              {
+                "name": "O'Hare Midway Materials Assurance Program",
+                "amount": 80000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "ELGIN SWEEPING SERVICES, INC.",
+                "amount": 78851400,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "KYNDRYL, INC.", "amount": 66196063, "count": 1, "kind": "o" },
+              {
+                "name": "MAT CONSTRUCTION LEASING, INC.",
+                "amount": 63084491,
+                "count": 18,
+                "kind": "o"
+              },
+              { "name": "GiveDirectly, Inc", "amount": 61966854, "count": 2, "kind": "o" },
+              { "name": "CNECT LLC", "amount": 60000000, "count": 1, "kind": "o" },
+              { "name": "GRIT CHICAGO LLC", "amount": 60000000, "count": 1, "kind": "o" },
+              { "name": "AMERICAN AIRLINES 01", "amount": 57541643, "count": 7, "kind": "o" },
+              {
+                "name": "AFTER-SCHOOL MATTERS, INC.|CLEANED-UP",
+                "amount": 56900206,
+                "count": 33,
+                "kind": "o"
+              },
+              {
+                "name": "DIVERSE FACILITY SOLUTION INC.",
+                "amount": 50000000,
+                "count": 1,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 2961016826,
+            "notNamed": 452407185,
+            "notNamedCount": 1324
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Not recorded", "amount": 2554550756, "count": 5321 },
+              { "name": "BID", "amount": 2018845807, "count": 778 },
+              { "name": "RFP", "amount": 1077836729, "count": 1018 },
+              { "name": "RFQ", "amount": 542764776, "count": 63 },
+              { "name": "MASTER AGREEMENT", "amount": 50402915, "count": 252 },
+              { "name": "SOLE SOURCE", "amount": 38788125, "count": 27 },
+              { "name": "REFERENCE CONTRACT", "amount": 32827998, "count": 30 },
+              { "name": "CONTRACT ASSIGNMENT/TRANSFER", "amount": 12648079, "count": 2 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 3499745, "count": 5 },
+              { "name": "JOINT PURCHASE", "amount": 2030829, "count": 8 },
+              { "name": "EMERGENCY", "amount": 2012650, "count": 4 },
+              { "name": "NON-DPS", "amount": 300000, "count": 1 }
+            ],
+            "other": 0,
+            "otherCount": 2
+          }
+        },
+        {
+          "year": 2023,
+          "label": "Calendar year 2023",
+          "complete": true,
+          "count": 8399,
+          "total": 15693426619,
+          "byAgency": [
+            { "name": "DEPARTMENT OF FINANCE", "amount": 5564497767, "count": 72 },
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 2143346244, "count": 174 },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 1697630146, "count": 445 },
+            {
+              "name": "DEPT OF ASSETS INFORMATION AND SERVICES",
+              "amount": 1690355081,
+              "count": 173
+            },
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 1352183953,
+              "count": 3693
+            },
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 1160687781, "count": 223 },
+            { "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT", "amount": 388860421, "count": 294 },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 326811292, "count": 1151 },
+            { "name": "Not recorded", "amount": 281737683, "count": 202 },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 171873782, "count": 16 },
+            {
+              "name": "DEPARTMENT OF FLEET AND FACILITY MANAGEMENT",
+              "amount": 134044480,
+              "count": 24
+            },
+            { "name": "DEPARTMENT OF TECHNOLOGY AND INNOVATION", "amount": 89651514, "count": 7 },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 83625928, "count": 57 },
+            {
+              "name": "DEPARTMENT OF CULTURAL AFFAIRS AND SPECIAL EVENTS",
+              "amount": 77954220,
+              "count": 849
+            },
+            { "name": "DEPT OF INNOVATION & TECHNOLOGY", "amount": 71373428, "count": 21 },
+            { "name": "DEPT OF FLEET MGMT", "amount": 69865910, "count": 34 },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 57786316, "count": 32 },
+            { "name": "DEPARTMENT OF ENVIRONMENT", "amount": 57000000, "count": 20 },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 52430369, "count": 240 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 49224434,
+              "count": 26
+            },
+            { "name": "FINANCE GENERAL", "amount": 33000000, "count": 1 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 25049913, "count": 10 },
+            { "name": "DEPARTMENT OF HOUSING", "amount": 24081294, "count": 216 },
+            {
+              "name": "DEPT OF BUSINESS AFFAIRS & CONSUMER PROTECTION",
+              "amount": 23679877,
+              "count": 254
+            },
+            {
+              "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES",
+              "amount": 14192914,
+              "count": 25
+            },
+            { "name": "O'HARE MODERNIZATION PROGRAM", "amount": 12889708, "count": 32 },
+            { "name": "DEPARTMENT OF HUMAN RESOURCES", "amount": 12069599, "count": 14 },
+            { "name": "DEPARTMENT OF REVENUE", "amount": 11502409, "count": 3 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 5540091, "count": 10 },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 3358500, "count": 13 },
+            { "name": "OFFICE OF PUBLIC SAFETY ADMINISTRATION", "amount": 3087265, "count": 10 },
+            { "name": "OFFICE OF CITY CLERK", "amount": 1031291, "count": 12 },
+            { "name": "DEPARTMENT OF SPECIAL EVENTS", "amount": 963000, "count": 1 },
+            { "name": "CITY TREASURER'S OFFICE", "amount": 566500, "count": 8 },
+            { "name": "OFFICE OF THE MAYOR", "amount": 561000, "count": 3 },
+            { "name": "CHICAGO ANIMAL CARE AND CONTROL", "amount": 505600, "count": 2 },
+            {
+              "name": "DEPARTMENT OF BUSINESS AFFAIRS AND CONSUMER PROTECTION",
+              "amount": 280226,
+              "count": 14
+            },
+            { "name": "DEPARTMENT OF ADMINISTRATIVE HEARINGS", "amount": 83688, "count": 1 },
+            { "name": "DEPT OF ECONOMIC DEVELOPMENT", "amount": 25000, "count": 1 },
+            { "name": "CHICAGO COMMISSION ON HUMAN RELATIONS", "amount": 17995, "count": 1 },
+            { "name": "DEPARTMENT OF CHILDREN AND YOUTH SERVICES", "amount": 0, "count": 3 },
+            { "name": "DEPT OF LAW", "amount": 0, "count": 7 },
+            { "name": "PLANNING & DEVELOPMENT", "amount": 0, "count": 5 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "CHICAGO AIRLINES TERMINAL CONSORTIUM",
+                "amount": 505992155,
+                "count": 7,
+                "kind": "o"
+              },
+              {
+                "name": "AECOM HUNT / CLAYCO, A JOINT VENTURE",
+                "amount": 362115154,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "TURNER PASCHEN AVIATION PARTNERS",
+                "amount": 283409494,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "CAREMARK INC", "amount": 252000000, "count": 1, "kind": "o" },
+              { "name": "Clark-W.E. ONeil JV", "amount": 250000000, "count": 1, "kind": "o" },
+              {
+                "name": "PAN-OCEANIC ENGINEERING CO INC",
+                "amount": 241706323,
+                "count": 52,
+                "kind": "o"
+              },
+              { "name": "CLARITY PARTNERS LLC", "amount": 227752514, "count": 4, "kind": "o" },
+              {
+                "name": "CATALYST CONSULTING GROUP INC",
+                "amount": 220087000,
+                "count": 4,
+                "kind": "o"
+              },
+              {
+                "name": "RELIABLE CONTRACTING & EQUIPMENT COMPANY",
+                "amount": 176412526,
+                "count": 11,
+                "kind": "o"
+              },
+              {
+                "name": "KRASAN CONSULTING SERVICES, INC",
+                "amount": 170000000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "SDI PRESENCE LLC", "amount": 158390935, "count": 5, "kind": "o" },
+              { "name": "MAT Asphalt, LLC.", "amount": 141254520, "count": 2, "kind": "o" },
+              {
+                "name": "Favorite Healthcare Staffing, Inc.",
+                "amount": 125924997,
+                "count": 8,
+                "kind": "o"
+              },
+              {
+                "name": "Midway Management Group JV",
+                "amount": 122156864,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "PCWP, LLC", "amount": 121879015, "count": 1, "kind": "o" },
+              {
+                "name": "CCS - Nu Veterans Joint Venture LLC",
+                "amount": 116813982,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "BENCHMARK CONSTRUCTION CO. INC|CLEANED-UP",
+                "amount": 116714000,
+                "count": 13,
+                "kind": "o"
+              },
+              { "name": "R. L. CANNING, INC.", "amount": 110000000, "count": 3, "kind": "o" },
+              {
+                "name": "WILLIAM EVERETT GROUP, INC",
+                "amount": 110000000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "OPEN KITCHENS, INC.", "amount": 107581010, "count": 38, "kind": "o" },
+              {
+                "name": "CENTRAL LAWN SPRINKLERS, INC.",
+                "amount": 105173250,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "COMPUTER AID INC", "amount": 101110308, "count": 2, "kind": "o" },
+              {
+                "name": "Equitable Social Solutions, LLC",
+                "amount": 99232303,
+                "count": 21,
+                "kind": "o"
+              },
+              {
+                "name": "ALLIED WASTE TRANSPORTATION INC",
+                "amount": 95882059,
+                "count": 4,
+                "kind": "o"
+              },
+              {
+                "name": "F.H. PASCHEN S.N. NIELSEN & ASSOCIATES, LLC",
+                "amount": 95620038,
+                "count": 74,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 5350796959,
+            "notNamed": 5925421213,
+            "notNamedCount": 1426
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Not recorded", "amount": 8087570930, "count": 6151 },
+              { "name": "BID", "amount": 2298641343, "count": 722 },
+              { "name": "RFQ", "amount": 2018523124, "count": 111 },
+              { "name": "MASTER AGREEMENT", "amount": 1589985966, "count": 344 },
+              { "name": "RFP", "amount": 1156413216, "count": 946 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 161785876, "count": 13 },
+              { "name": "JOINT PURCHASE", "amount": 126801256, "count": 26 },
+              { "name": "REFERENCE CONTRACT", "amount": 105319376, "count": 22 },
+              { "name": "SOLE SOURCE", "amount": 65968793, "count": 48 },
+              { "name": "TASK ORDER", "amount": 50000000, "count": 2 },
+              { "name": "CONTRACT ASSIGNMENT/TRANSFER", "amount": 31528239, "count": 9 },
+              { "name": "INNOVATIVE PROCUREMENT", "amount": 820000, "count": 2 }
+            ],
+            "other": 68500,
+            "otherCount": 3
+          }
+        },
+        {
+          "year": 2024,
+          "label": "Calendar year 2024",
+          "complete": true,
+          "count": 6788,
+          "total": 8963446288,
+          "byAgency": [
+            {
+              "name": "DEPARTMENT OF FLEET AND FACILITY MANAGEMENT",
+              "amount": 2746740253,
+              "count": 139
+            },
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 1818814532,
+              "count": 2967
+            },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 1025281109, "count": 255 },
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 946306070, "count": 222 },
+            { "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT", "amount": 515540498, "count": 431 },
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 467269395, "count": 134 },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 357828242, "count": 1042 },
+            { "name": "DEPARTMENT OF TECHNOLOGY AND INNOVATION", "amount": 343046426, "count": 57 },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 143413685, "count": 14 },
+            { "name": "OFFICE OF PUBLIC SAFETY ADMINISTRATION", "amount": 103166945, "count": 21 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 90099323,
+              "count": 16
+            },
+            { "name": "DEPARTMENT OF FINANCE", "amount": 78595728, "count": 38 },
+            { "name": "Not recorded", "amount": 55961295, "count": 183 },
+            { "name": "DEPARTMENT OF HOUSING", "amount": 38743001, "count": 214 },
+            {
+              "name": "DEPARTMENT OF CULTURAL AFFAIRS AND SPECIAL EVENTS",
+              "amount": 34251861,
+              "count": 514
+            },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 31189419, "count": 20 },
+            {
+              "name": "DEPT OF BUSINESS AFFAIRS & CONSUMER PROTECTION",
+              "amount": 21489120,
+              "count": 220
+            },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 19185220, "count": 19 },
+            { "name": "O'HARE MODERNIZATION PROGRAM", "amount": 18157778, "count": 20 },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 18000000, "count": 13 },
+            { "name": "DEPARTMENT OF REVENUE", "amount": 17876371, "count": 4 },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 17230150, "count": 33 },
+            {
+              "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES",
+              "amount": 13036913,
+              "count": 33
+            },
+            { "name": "DEPT OF FLEET MGMT", "amount": 12327237, "count": 31 },
+            { "name": "DEPARTMENT OF HUMAN RESOURCES", "amount": 10169214, "count": 10 },
+            { "name": "DEPARTMENT OF LAW", "amount": 6462297, "count": 4 },
+            { "name": "PLANNING & DEVELOPMENT", "amount": 5416352, "count": 4 },
+            { "name": "OFFICE OF CITY CLERK", "amount": 2975026, "count": 7 },
+            {
+              "name": "DEPARTMENT OF BUSINESS AFFAIRS AND CONSUMER PROTECTION",
+              "amount": 2959417,
+              "count": 84
+            },
+            { "name": "DEPARTMENT OF SPECIAL EVENTS", "amount": 987399, "count": 1 },
+            { "name": "CITY TREASURER'S OFFICE", "amount": 329900, "count": 7 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 245500, "count": 10 },
+            { "name": "OFFICE OF THE MAYOR", "amount": 218000, "count": 3 },
+            { "name": "GENERAL ACCOUNTING", "amount": 94625, "count": 1 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 89913, "count": 5 },
+            { "name": "DEPT OF LAW", "amount": 0, "count": 7 },
+            { "name": "FINANCE GENERAL", "amount": 0, "count": 1 },
+            { "name": "DEPT OF WATER", "amount": -51926, "count": 4 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "F.H. PASCHEN S.N. NIELSEN & ASSOCIATES, LLC",
+                "amount": 401428893,
+                "count": 45,
+                "kind": "o"
+              },
+              { "name": "CARUS CORP.", "amount": 388013360, "count": 1, "kind": "o" },
+              {
+                "name": "PACIFIC CONSTRUCTION SERVICES LLC",
+                "amount": 300000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Favorite Healthcare Staffing, Inc.",
+                "amount": 264386200,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "Equitable Social Solutions, LLC",
+                "amount": 235957173,
+                "count": 24,
+                "kind": "o"
+              },
+              { "name": "ANCHOR MECHANICAL, INC", "amount": 225000000, "count": 2, "kind": "o" },
+              { "name": "Construction Inc", "amount": 225000000, "count": 1, "kind": "o" },
+              { "name": "GENUINE PARTS COMPANY", "amount": 225000000, "count": 1, "kind": "o" },
+              {
+                "name": "Griggs Mitchell & Alma of IL LLC dba GMA Construction Group",
+                "amount": 225000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "LEOPARDO COMPANIES, INC", "amount": 225000000, "count": 1, "kind": "o" },
+              {
+                "name": "PAUL BORG CONSTRUCTION COMPANY INC",
+                "amount": 225000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Robe Inc.", "amount": 225000000, "count": 1, "kind": "o" },
+              {
+                "name": "PAN-OCEANIC ENGINEERING CO INC",
+                "amount": 156579451,
+                "count": 53,
+                "kind": "o"
+              },
+              { "name": "T & N CHICAGO, INC.", "amount": 148146939, "count": 12, "kind": "o" },
+              {
+                "name": "COLONIAL OIL INDUSTRIES, INC.",
+                "amount": 140000000,
+                "count": 4,
+                "kind": "o"
+              },
+              {
+                "name": "BIGANE PAVING COMPANY/O PLOTE CONSTRUCTION INC JV",
+                "amount": 137999313,
+                "count": 14,
+                "kind": "o"
+              },
+              {
+                "name": "BOARD OF EDUCATION OF THE CITY OF CHICAGO",
+                "amount": 132933836,
+                "count": 58,
+                "kind": "g"
+              },
+              { "name": "CNECT LLC", "amount": 100000000, "count": 1, "kind": "o" },
+              {
+                "name": "LAKESHORE RECYCLING SYSTEMS",
+                "amount": 95204116,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "GUIDEHOUSE INC.", "amount": 95000000, "count": 2, "kind": "o" },
+              { "name": "14 Parish LLC", "amount": 86770406, "count": 12, "kind": "o" },
+              { "name": "AOR TRANSIT", "amount": 85819813, "count": 1, "kind": "o" },
+              {
+                "name": "K.L.E.O. COMMUNITY FAMILY LIFE CENTER|CLEANED-UP",
+                "amount": 85440840,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "MAT CONSTRUCTION LEASING, INC.",
+                "amount": 82267795,
+                "count": 8,
+                "kind": "o"
+              },
+              { "name": "CDW GOVERNMENT, LLC.", "amount": 82250000, "count": 1, "kind": "o" }
+            ],
+            "otherNamed": 4071003252,
+            "notNamed": 299244901,
+            "notNamedCount": 1095
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "BID", "amount": 3995790671, "count": 586 },
+              { "name": "Not recorded", "amount": 2333111489, "count": 5043 },
+              { "name": "RFP", "amount": 1345533912, "count": 762 },
+              { "name": "RFQ", "amount": 426475344, "count": 62 },
+              { "name": "MASTER AGREEMENT", "amount": 423793273, "count": 230 },
+              { "name": "REFERENCE CONTRACT", "amount": 274133006, "count": 14 },
+              { "name": "SOLE SOURCE", "amount": 58701768, "count": 45 },
+              { "name": "JOINT PURCHASE", "amount": 43246739, "count": 23 },
+              { "name": "CONTRACT ASSIGNMENT/TRANSFER", "amount": 31334119, "count": 13 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 31271054, "count": 8 },
+              { "name": "INNOVATIVE PROCUREMENT", "amount": 29913, "count": 1 },
+              { "name": "NON-DPS", "amount": 25000, "count": 1 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2025,
+          "label": "Calendar year 2025",
+          "complete": true,
+          "count": 8043,
+          "total": 10309097821,
+          "byAgency": [
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 3291442806, "count": 174 },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 1739020140, "count": 271 },
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 1694922824,
+              "count": 3766
+            },
+            {
+              "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT",
+              "amount": 1662063383,
+              "count": 411
+            },
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 489071224, "count": 212 },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 375932275, "count": 1518 },
+            { "name": "DEPARTMENT OF TECHNOLOGY AND INNOVATION", "amount": 233595195, "count": 43 },
+            {
+              "name": "DEPARTMENT OF FLEET AND FACILITY MANAGEMENT",
+              "amount": 226558585,
+              "count": 132
+            },
+            { "name": "DEPARTMENT OF FINANCE", "amount": 127795886, "count": 32 },
+            { "name": "Not recorded", "amount": 115818223, "count": 204 },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 64983288, "count": 20 },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 54805000, "count": 24 },
+            { "name": "OFFICE OF PUBLIC SAFETY ADMINISTRATION", "amount": 37283754, "count": 22 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 35514166,
+              "count": 11
+            },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 34126855, "count": 9 },
+            {
+              "name": "DEPARTMENT OF CULTURAL AFFAIRS AND SPECIAL EVENTS",
+              "amount": 33389021,
+              "count": 526
+            },
+            { "name": "DEPARTMENT OF REVENUE", "amount": 27427215, "count": 4 },
+            { "name": "DEPARTMENT OF HOUSING", "amount": 24382617, "count": 339 },
+            {
+              "name": "DEPARTMENT OF BUSINESS AFFAIRS AND CONSUMER PROTECTION",
+              "amount": 10965079,
+              "count": 192
+            },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 6905111, "count": 14 },
+            { "name": "DEPARTMENT OF LAW", "amount": 6903776, "count": 11 },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 5043825, "count": 9 },
+            { "name": "DEPT OF FLEET MGMT", "amount": 4387953, "count": 15 },
+            { "name": "DEPARTMENT OF ENVIRONMENT", "amount": 3381761, "count": 10 },
+            { "name": "OFFICE OF CITY CLERK", "amount": 2151799, "count": 12 },
+            {
+              "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES",
+              "amount": 1441747,
+              "count": 28
+            },
+            { "name": "OFFICE OF THE MAYOR", "amount": 625885, "count": 5 },
+            { "name": "PLANNING & DEVELOPMENT", "amount": 199507, "count": 5 },
+            { "name": "CITY TREASURER'S OFFICE", "amount": 118200, "count": 3 },
+            { "name": "OFFICE OF INSPECTOR GENERAL", "amount": 99724, "count": 1 },
+            { "name": "CHICAGO ANIMAL CARE AND CONTROL", "amount": 0, "count": 2 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 0, "count": 7 },
+            { "name": "DEPARTMENT OF HUMAN RESOURCES", "amount": 0, "count": 2 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 0, "count": 3 },
+            { "name": "DEPT OF WATER", "amount": -241589, "count": 2 },
+            { "name": "O'HARE MODERNIZATION PROGRAM", "amount": -1017414, "count": 4 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "AECOM HUNT / CLAYCO, A JOINT VENTURE",
+                "amount": 1720000000,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "CHICAGO TRANSITY AUTHORITY.",
+                "amount": 962000000,
+                "count": 2,
+                "kind": "g"
+              },
+              {
+                "name": "F.H. PASCHEN S.N. NIELSEN & ASSOCIATES, LLC",
+                "amount": 749725162,
+                "count": 54,
+                "kind": "o"
+              },
+              { "name": "AMERICAN AIRLINES 01", "amount": 245212600, "count": 6, "kind": "o" },
+              {
+                "name": "TURNER PASCHEN AVIATION PARTNERS",
+                "amount": 225000000,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "MCDONAGH DEMOLITION, INC.",
+                "amount": 143743538,
+                "count": 11,
+                "kind": "o"
+              },
+              {
+                "name": "GRANITE CONSTRUCTION COMPANY.",
+                "amount": 138921802,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "OPEN KITCHENS, INC.", "amount": 136372463, "count": 21, "kind": "o" },
+              {
+                "name": "BOARD OF EDUCATION OF THE CITY OF CHICAGO",
+                "amount": 135747717,
+                "count": 53,
+                "kind": "g"
+              },
+              {
+                "name": "BIGANE PAVING COMPANY/O PLOTE CONSTRUCTION INC JV",
+                "amount": 122668710,
+                "count": 9,
+                "kind": "o"
+              },
+              {
+                "name": "CONNECT CHICAGO ALLIANCE JV",
+                "amount": 122000000,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "CSI 3000 Construction JV LLC",
+                "amount": 120000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "STUDIO ORD INC", "amount": 120000000, "count": 1, "kind": "o" },
+              {
+                "name": "K.L.E.O. COMMUNITY FAMILY LIFE CENTER",
+                "amount": 117422932,
+                "count": 14,
+                "kind": "o"
+              },
+              {
+                "name": "JOHN BURNS CONSTRUCTION CO.",
+                "amount": 107978039,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "DELL MARKETING LP.", "amount": 107948218, "count": 5, "kind": "o" },
+              {
+                "name": "EMPLOYMENT & EMPLOYER SERVICES, INC.",
+                "amount": 100403167,
+                "count": 11,
+                "kind": "o"
+              },
+              {
+                "name": "EL VALOR CORP. 01|CLEANED-UP",
+                "amount": 95885288,
+                "count": 23,
+                "kind": "o"
+              },
+              { "name": "KYNDRYL, INC.", "amount": 89890205, "count": 1, "kind": "o" },
+              { "name": "AOR TRANSIT", "amount": 86400000, "count": 1, "kind": "o" },
+              {
+                "name": "PAN-OCEANIC ENGINEERING CO INC",
+                "amount": 83096938,
+                "count": 52,
+                "kind": "o"
+              },
+              {
+                "name": "MAT CONSTRUCTION LEASING, INC.",
+                "amount": 79770488,
+                "count": 12,
+                "kind": "o"
+              },
+              { "name": "MIDWAY AIRLINES' TERMINAL", "amount": 74655127, "count": 1, "kind": "o" },
+              { "name": "SP PLUS LLC", "amount": 72521330, "count": 3, "kind": "o" },
+              { "name": "ICC GROUP INC", "amount": 72387000, "count": 2, "kind": "o" }
+            ],
+            "otherNamed": 3938135630,
+            "notNamed": 341211467,
+            "notNamedCount": 1280
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Not recorded", "amount": 3806388912, "count": 6138 },
+              { "name": "RFQ", "amount": 2376357586, "count": 54 },
+              { "name": "BID", "amount": 2344705486, "count": 495 },
+              { "name": "RFP", "amount": 1110721433, "count": 976 },
+              { "name": "CONTRACT ASSIGNMENT/TRANSFER", "amount": 255756006, "count": 27 },
+              { "name": "MASTER AGREEMENT", "amount": 144692347, "count": 251 },
+              { "name": "SOLE SOURCE", "amount": 100512801, "count": 36 },
+              { "name": "JOINT PURCHASE", "amount": 87651122, "count": 33 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 71821797, "count": 22 },
+              { "name": "REFERENCE CONTRACT", "amount": 10490331, "count": 10 },
+              { "name": "INNOVATIVE PROCUREMENT", "amount": 0, "count": 1 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        },
+        {
+          "year": 2026,
+          "label": "Calendar year 2026",
+          "complete": false,
+          "count": 6316,
+          "total": 8800052246,
+          "byAgency": [
+            { "name": "CHICAGO DEPARTMENT OF AVIATION", "amount": 2202141755, "count": 142 },
+            {
+              "name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+              "amount": 1772436099,
+              "count": 2813
+            },
+            { "name": "CHICAGO DEPARTMENT OF TRANSPORTATION", "amount": 1304988255, "count": 180 },
+            { "name": "DEPARTMENT OF WATER MANAGEMENT", "amount": 1058197713, "count": 204 },
+            {
+              "name": "DEPARTMENT OF FLEET AND FACILITY MANAGEMENT",
+              "amount": 556060301,
+              "count": 127
+            },
+            { "name": "DEPARTMENT OF FINANCE", "amount": 390573628, "count": 29 },
+            { "name": "DEPARTMENT OF PLANNING AND DEVELOPMENT", "amount": 336051026, "count": 290 },
+            { "name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH", "amount": 317026683, "count": 1072 },
+            { "name": "DEPARTMENT OF TECHNOLOGY AND INNOVATION", "amount": 227603368, "count": 33 },
+            { "name": "DEPARTMENT OF HOUSING", "amount": 190963323, "count": 201 },
+            { "name": "Not recorded", "amount": 115356657, "count": 186 },
+            { "name": "OFFICE OF PUBLIC SAFETY ADMINISTRATION", "amount": 87567620, "count": 34 },
+            { "name": "CHICAGO POLICE DEPARTMENT", "amount": 57852183, "count": 57 },
+            {
+              "name": "DEPARTMENT OF CULTURAL AFFAIRS AND SPECIAL EVENTS",
+              "amount": 45618777,
+              "count": 566
+            },
+            { "name": "CHICAGO FIRE DEPARTMENT", "amount": 27182838, "count": 24 },
+            { "name": "DEPARTMENT OF STREETS AND SANITATION", "amount": 20239745, "count": 14 },
+            { "name": "DEPARTMENT OF HUMAN RESOURCES", "amount": 19905314, "count": 10 },
+            {
+              "name": "DEPARTMENT OF BUSINESS AFFAIRS AND CONSUMER PROTECTION",
+              "amount": 17950796,
+              "count": 168
+            },
+            { "name": "OFFICE OF BUDGET & MANAGEMENT", "amount": 13310392, "count": 12 },
+            {
+              "name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES",
+              "amount": 8667645,
+              "count": 59
+            },
+            { "name": "DEPARTMENT OF ENVIRONMENT", "amount": 7556806, "count": 5 },
+            { "name": "DEPT OF FLEET MGMT", "amount": 6522771, "count": 24 },
+            { "name": "DEPARTMENT OF BUILDINGS", "amount": 6000000, "count": 12 },
+            {
+              "name": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+              "amount": 4651300,
+              "count": 5
+            },
+            { "name": "DEPARTMENT OF LAW", "amount": 1952241, "count": 4 },
+            { "name": "OFFICE OF CITY CLERK", "amount": 1606000, "count": 9 },
+            { "name": "OFFICE OF THE MAYOR", "amount": 833701, "count": 18 },
+            { "name": "CITY TREASURER'S OFFICE", "amount": 500200, "count": 4 },
+            { "name": "CHICAGO ANIMAL CARE AND CONTROL", "amount": 336285, "count": 1 },
+            { "name": "CHICAGO PUBLIC LIBRARY", "amount": 216593, "count": 3 },
+            { "name": "DEPARTMENT OF PROCUREMENT SERVICES", "amount": 182300, "count": 5 },
+            { "name": "PLANNING & DEVELOPMENT", "amount": 0, "count": 3 },
+            { "name": "O'HARE MODERNIZATION PROGRAM", "amount": -69, "count": 2 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "AOR TRANSIT", "amount": 1050000000, "count": 1, "kind": "o" },
+              {
+                "name": "F.H. PASCHEN S.N. NIELSEN & ASSOCIATES, LLC",
+                "amount": 442613828,
+                "count": 56,
+                "kind": "o"
+              },
+              { "name": "CITY QUALITY PARTNERS", "amount": 399928936, "count": 1, "kind": "o" },
+              { "name": "FAMILY RESCUE", "amount": 268099036, "count": 17, "kind": "o" },
+              { "name": "CAREMARK INC", "amount": 250120000, "count": 1, "kind": "o" },
+              { "name": "UNITED AIRLINES INC", "amount": 186294818, "count": 5, "kind": "o" },
+              { "name": "SAK CONSTRUCTION LLC", "amount": 151761200, "count": 7, "kind": "o" },
+              { "name": "CDW GOVERNMENT, LLC.", "amount": 132767361, "count": 3, "kind": "o" },
+              { "name": "BOSCHUNG AMERICA, LLC", "amount": 125000000, "count": 2, "kind": "o" },
+              { "name": "GFT INFRASTRUCTURE, INC.", "amount": 121228789, "count": 19, "kind": "o" },
+              { "name": "FIRE SERVICE INC", "amount": 119229615, "count": 5, "kind": "o" },
+              {
+                "name": "SUMIT CONSTRUCTION CO., INC.",
+                "amount": 98255968,
+                "count": 11,
+                "kind": "o"
+              },
+              { "name": "SDI PRESENCE LLC", "amount": 85000000, "count": 2, "kind": "o" },
+              { "name": "CHICAGO PARK DISTRICT", "amount": 84615000, "count": 23, "kind": "g" },
+              { "name": "MCDONAGH DEMOLITION, INC.", "amount": 74750430, "count": 7, "kind": "o" },
+              {
+                "name": "PREFORM TRAFFIC CONTROL SYSTEMS, LIMITED",
+                "amount": 70636290,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "NATIONAL POWER RODDING, CORPORATION",
+                "amount": 68291000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "SKYLINE MANAGEMENT GROUP O'HARE",
+                "amount": 67000000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "Clark-W.E. ONeil JV", "amount": 65159890, "count": 1, "kind": "o" },
+              { "name": "MOTOROLA SOLUTIONS INC", "amount": 65000000, "count": 1, "kind": "o" },
+              {
+                "name": "ENTERPRISE FLEET MANAGEMENT, INC",
+                "amount": 64000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "WORLDPAY HOLDING, LLC", "amount": 61130357, "count": 1, "kind": "o" },
+              {
+                "name": "COLONIAL OIL INDUSTRIES, INC.",
+                "amount": 58617480,
+                "count": 4,
+                "kind": "o"
+              },
+              {
+                "name": "M.Q. SEWER & WATER CONTRACTORS",
+                "amount": 57772218,
+                "count": 5,
+                "kind": "o"
+              },
+              {
+                "name": "BOARD OF EDUCATION OF THE CITY OF CHICAGO",
+                "amount": 51027461,
+                "count": 23,
+                "kind": "g"
+              }
+            ],
+            "otherNamed": 3907952907,
+            "notNamed": 673799662,
+            "notNamedCount": 1108
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Not recorded", "amount": 3061665055, "count": 4942 },
+              { "name": "BID", "amount": 2084778056, "count": 455 },
+              { "name": "SOLE SOURCE", "amount": 1138195392, "count": 23 },
+              { "name": "RFQ", "amount": 992898023, "count": 52 },
+              { "name": "RFP", "amount": 940614590, "count": 611 },
+              { "name": "REFERENCE CONTRACT", "amount": 205986531, "count": 18 },
+              { "name": "CONTRACT ASSIGNMENT/TRANS", "amount": 139255269, "count": 36 },
+              { "name": "MASTER AGREEMENT", "amount": 117332450, "count": 134 },
+              { "name": "CONTRACT ASSIGNMENT/TRANSFER", "amount": 79257527, "count": 12 },
+              { "name": "JOINT PURCHASE", "amount": 39069353, "count": 28 },
+              { "name": "EMERGENCY", "amount": 1000000, "count": 3 },
+              { "name": "RFI", "amount": 0, "count": 2 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        }
+      ],
+      "sourceIds": ["contracts-chicago-contracts"],
+      "notes": [
+        "Blanket contracts that depend on what the City orders carry $0, so a year's total leaves out what is later bought under them.",
+        "116,877 contracts and modifications dated before 2015 ($69,180,252,912) are in the source but not shown: the page keeps the latest 12 years.",
+        "21 contracts and modifications with no date ($41,193,569) are left out."
+      ]
+    }
+  ],
+  "notes": [
+    "Contract values are what a contract allows or awards, not money paid: they are never added to the checkbook's payments, and the datasets here are never added to each other."
+  ]
+}
