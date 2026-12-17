@@ -2,7 +2,9 @@
 // bundles it to /local.js; only that page loads it. It reads the state's index.json (names, kinds,
 // counties, links), then one file per year (y2022.json, …) as the reader picks a year. Without it
 // the page shows the largest governments of the lead year.
+import { byId, fetchJson } from "../ui/dom.ts";
 import { count, money } from "../ui/format.ts";
+import { esc } from "../ui/html.ts";
 import { unpackNames } from "./local-names.ts";
 
 interface Index {
@@ -48,34 +50,22 @@ const LETTER: Record<string, string> = {
   school_district: "d",
 };
 
-const esc = (s: string): string =>
-  s.replace(
-    /[&<>"']/g,
-    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch] ?? ch,
-  );
-const $ = <T extends HTMLElement>(id: string): T | null => document.getElementById(id) as T | null;
 const norm = (s: string): string =>
   s
     .toLowerCase()
     .replace(/\bsaint\b/g, "st")
     .replace(/[^a-z0-9 ]+/g, " ");
 
-async function json<T>(url: string): Promise<T> {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return (await r.json()) as T;
-}
-
 function init(): void {
-  const app = $("lg-app");
-  const table = $<HTMLTableElement>("lg-table");
+  const app = byId("lg-app");
+  const table = byId<HTMLTableElement>("lg-table");
   const body = table?.tBodies[0];
-  const input = $<HTMLInputElement>("lg-q");
-  const yearSel = $<HTMLSelectElement>("lg-year");
-  const typeSel = $<HTMLSelectElement>("lg-type");
-  const status = $("lg-status");
-  const empty = $("lg-empty");
-  const more = $<HTMLButtonElement>("lg-more");
+  const input = byId<HTMLInputElement>("lg-q");
+  const yearSel = byId<HTMLSelectElement>("lg-year");
+  const typeSel = byId<HTMLSelectElement>("lg-type");
+  const status = byId("lg-status");
+  const empty = byId("lg-empty");
+  const more = byId<HTMLButtonElement>("lg-more");
   if (app === null || body === undefined || input === null || yearSel === null || typeSel === null)
     return;
   const base = app.dataset["base"] ?? "";
@@ -106,7 +96,7 @@ function init(): void {
         ]
       : ["Government", "Residents or students", "Spending", "Revenue", "Debt", "Employees"];
     label.forEach((text, i) => {
-      const th = $(`lg-h${i}`);
+      const th = byId(`lg-h${i}`);
       if (th !== null) th.textContent = text;
     });
     for (const b of perButtons)
@@ -194,7 +184,7 @@ function init(): void {
 
   const loadYear = async (y: number): Promise<void> => {
     if (years.has(y)) return;
-    const file = await json<YearFile>(`${base}y${y}.json`);
+    const file = await fetchJson<YearFile>(`${base}y${y}.json`);
     // Unit indices come as gaps from the one before.
     let at = 0;
     file.i = file.i.map((gap) => (at += gap));
@@ -203,7 +193,7 @@ function init(): void {
 
   const start = async (): Promise<void> => {
     try {
-      index = await json<Index>(`${base}index.json`);
+      index = await fetchJson<Index>(`${base}index.json`);
       names = unpackNames(index.names, index.words);
       const list = index.counties.split("\n");
       counties = index.county.map((k) => list[k] ?? "");

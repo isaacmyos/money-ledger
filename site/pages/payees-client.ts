@@ -5,7 +5,9 @@
 // find form still submits.
 //
 // Privacy: the files hold organizations only; people are the one line under the table.
+import { byId, fetchJson } from "../ui/dom.ts";
 import { money, wholeChange } from "../ui/format.ts";
+import { esc } from "../ui/html.ts";
 
 interface Index {
   years: number[];
@@ -51,31 +53,18 @@ const LINES = [
   ["Every other payee", "Smaller payees, those the source doesn't list by payee, and rounding"],
 ] as const;
 
-const esc = (s: string): string =>
-  s.replace(
-    /[&<>"']/g,
-    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch] ?? ch,
-  );
-const $ = <T extends HTMLElement>(id: string): T | null => document.getElementById(id) as T | null;
-
-async function json<T>(url: string): Promise<T> {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return (await r.json()) as T;
-}
-
 function init(): void {
-  const app = $("pe-app");
-  const table = $<HTMLTableElement>("pe-table");
+  const app = byId("pe-app");
+  const table = byId<HTMLTableElement>("pe-table");
   const body = table?.tBodies[0];
-  const input = $<HTMLInputElement>("pe-q");
-  const yearSel = $<HTMLSelectElement>("pe-year");
-  const agencySel = $<HTMLSelectElement>("pe-agency");
-  const status = $("pe-status");
-  const empty = $("pe-empty");
-  const more = $<HTMLButtonElement>("pe-more");
-  const lines = $("pe-lines");
-  const head = $("pe-h1");
+  const input = byId<HTMLInputElement>("pe-q");
+  const yearSel = byId<HTMLSelectElement>("pe-year");
+  const agencySel = byId<HTMLSelectElement>("pe-agency");
+  const status = byId("pe-status");
+  const empty = byId("pe-empty");
+  const more = byId<HTMLButtonElement>("pe-more");
+  const lines = byId("pe-lines");
+  const head = byId("pe-h1");
   if (app === null || body === undefined || input === null || yearSel === null) return;
   const base = app.dataset["base"] ?? "";
   const pages = app.dataset["pages"] ?? "";
@@ -217,7 +206,7 @@ function init(): void {
     if (agencySel !== null) agencySel.value = id;
     if (id !== "" && !agencyFiles.has(id)) {
       try {
-        agencyFiles.set(id, await json<AgencyFile>(`${base}a/${encodeURIComponent(id)}.json`));
+        agencyFiles.set(id, await fetchJson<AgencyFile>(`${base}a/${encodeURIComponent(id)}.json`));
       } catch {
         agency = "";
         if (agencySel !== null) agencySel.value = "";
@@ -230,12 +219,12 @@ function init(): void {
 
   const start = async (): Promise<void> => {
     try {
-      index = await json<Index>(`${base}index.json`);
+      index = await fetchJson<Index>(`${base}index.json`);
       slugs = new Map(index.pages);
       const y = params.get("year");
       if (y !== null && index.years.includes(Number(y))) yearSel.value = y;
       for (let k = 0; k < index.chunks; k++) {
-        const c = await json<Chunk>(`${base}p${k}.json`);
+        const c = await fetchJson<Chunk>(`${base}p${k}.json`);
         c.n.split("\n").forEach((name, j) => {
           rows.push([name, c.k[j] === "g" ? "g" : "o", c.a.map((ys) => ys[j] ?? 0)]);
         });
