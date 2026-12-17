@@ -9,6 +9,9 @@ import { periodsOf, vendorKind, type ContractRow } from "../../pipeline/contract
 import { checkTotals, totalsOf } from "../../pipeline/contracts/lib/build.ts";
 import { toCents } from "../../pipeline/contracts/lib/fetch.ts";
 import { CONTRACT_PLACES } from "../../pipeline/contracts/places.ts";
+import { reportTotals, sourceRows } from "../../pipeline/contracts/louisiana/place.ts";
+import { contractRows } from "../../pipeline/contracts/austin/place.ts";
+import type { SheetRow } from "../../pipeline/lib/xlsx.ts";
 import {
   activeLabel,
   yearComplete,
@@ -96,6 +99,89 @@ describe("periods", () => {
     expect(() => checkTotals("x", [row({ cents: 100_00 })], want)).not.toThrow();
     expect(() => checkTotals("x", [row({ cents: 102_00 })], want)).toThrow(/totals/);
     expect(() => checkTotals("x", [row({ cents: 100_00, count: 2 })], want)).toThrow(/totals/);
+  });
+});
+
+const sheetRow = (row: number, cells: Record<string, string>): SheetRow => ({
+  row,
+  cells: new Map(Object.entries(cells)),
+});
+
+describe("Louisiana", () => {
+  it("reads the annual report's Overview totals for the right year", () => {
+    const text =
+      "Cover\fDuring the period 07/01/2023 through 06/30/2024, 3,207 contracts and amendments\n" +
+      "             Professional      708     $264,637,917\n" +
+      "             Totals                                3207               $7,848,242,149\n";
+    expect(reportTotals(text, 2024)).toEqual({ count: 3207, cents: 784824214900, page: 2 });
+    expect(() => reportTotals(text, 2023)).toThrow(/no Overview/);
+  });
+
+  it("reads the rows between the header and the Sum row", () => {
+    const sheet = [
+      sheetRow(1, { A: "FY 24 Annual Report Source Data, per Act 589 of 2016" }),
+      sheetRow(4, {
+        A: "PO Number",
+        B: "Contract Num",
+        D: "Service Type Name",
+        F: "Department Name",
+        I: "Full Vendor Name",
+        K: "Total Amount",
+        L: "Total Count",
+      }),
+      sheetRow(5, {
+        A: "1",
+        D: "Consulting Contract",
+        F: "DEPT OF HEALTH",
+        I: "ACME LLC",
+        K: "100.25",
+        L: "2",
+      }),
+      sheetRow(6, {
+        B: "44",
+        D: "Professional Contract",
+        F: "EXECUTIVE DEPT",
+        I: "X INC",
+        K: "-0.25",
+        L: "1",
+      }),
+      sheetRow(7, { A: "2", C: "2", D: "PO & Contract Count", J: "Sum:", K: "100", L: "3" }),
+    ];
+    const { rows, sum } = sourceRows(sheet, 2024);
+    expect(rows.map((r) => [r.cents, r.count, r.agency, r.vendor, r.method])).toEqual([
+      [10025, 2, "DEPT OF HEALTH", "ACME LLC", "Consulting Contract"],
+      [-25, 1, "EXECUTIVE DEPT", "X INC", "Professional Contract"],
+    ]);
+    expect(sum).toEqual({ cents: 10000, count: 3 });
+    expect(() => sourceRows(sheet.slice(0, 4), 2024)).toThrow(/no Sum row/);
+  });
+});
+
+describe("Austin", () => {
+  const line = (doc_id: string, lgl_nm: string, limit: string) => ({
+    doc_id,
+    lgl_nm,
+    rpt_dscr: "Competitive Acquisition",
+    ma_prch_lmt_am: limit,
+  });
+
+  it("counts a contract's limit once, and names a vendor only when it has one", () => {
+    const { rows, shared } = contractRows([
+      line("MA1", "ACME LLC", "100"),
+      line("MA2", "A INC", "50"),
+      line("MA2", "B INC", "50"),
+    ]);
+    expect(rows.map((r) => [r.cents, r.vendor])).toEqual([
+      [10000, "ACME LLC"],
+      [5000, null],
+    ]);
+    expect(shared).toEqual({ count: 1, cents: 5000 });
+  });
+
+  it("stops when one contract's lines carry different limits", () => {
+    expect(() => contractRows([line("MA2", "A INC", "50"), line("MA2", "B INC", "60")])).toThrow(
+      /different limits/,
+    );
   });
 });
 

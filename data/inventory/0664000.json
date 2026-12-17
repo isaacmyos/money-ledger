@@ -84,8 +84,10 @@
       "reachable_from_workspace": true,
       "years": "multi-year; some bad dates in CONTRACT_DATE",
       "update_frequency": "refreshed Nov 2026",
-      "notes": "City Clerk contract list, 95,811 rows: CONTRACT_DATE, CONTRACT_NUMBER, OTHER_PARTY, PROJECT_NAME, PROJECT_AMOUNT, DEPARTMENT. Triage 2026-12-17 (pipeline/contracts/triage.ts): robots.txt allowed: the ArcGIS host answers robots.txt with HTTP 403, read as no robots.txt (RFC 9309); terms: the City's Open Data Terms of Use, accepted by the site owner on December 14, 2026; format: ArcGIS feature layer CCMContracts (City Clerk contract index), 95,811 rows; fields: CONTRACT_DATE, CONTRACT_NUMBER, OTHER_PARTY, PROJECT_NAME, PROJECT_AMOUNT, DEPARTMENT (mostly City Clerk); years: 1990s to 2026; one date in the year 2993; data last changed: 2026-08-12; verdict: not_built. Allowed. Not built in this pass: the department field is mostly the City Clerk, the dataset doesn't say whether amendments repeat a contract's amount, and the other party is often a person.",
-      "dataset_ids": ["4c3b01938d2b4f559a6d8cfaee893f8b"]
+      "notes": "City Clerk contract list, 95,811 rows: CONTRACT_DATE, CONTRACT_NUMBER, OTHER_PARTY, PROJECT_NAME, PROJECT_AMOUNT, DEPARTMENT. Triage 2026-12-17 (pipeline/contracts/triage.ts): robots.txt allowed: the ArcGIS host answers robots.txt with HTTP 403, read as no robots.txt (RFC 9309); terms: the City's Open Data Terms of Use, accepted by the site owner on December 14, 2026; format: ArcGIS feature layer CCMContracts (City Clerk contract index), 95,811 rows; fields: CONTRACT_DATE, CONTRACT_NUMBER, OTHER_PARTY, PROJECT_NAME, PROJECT_AMOUNT, DEPARTMENT; no field descriptions; years: 1990s to 2026; one date in the year 2993; data last changed: 2026-08-12; verdict: not_usable. The item describes it as the contracts the City Clerk has on file, expired ones included, for use when making public records requests; it defines neither PROJECT_AMOUNT nor CONTRACT_DATE. 91,084 of 95,811 rows (about $45.4 billion) carry the department \"City Clerk\", the office that files them, and supplemental agreements are rows of their own whose amounts may or may not repeat the contract's, so no total can be stated honestly.",
+      "dataset_ids": ["4c3b01938d2b4f559a6d8cfaee893f8b"],
+      "blocked": true,
+      "blockedReason": "Published, but too incomplete to add up (contracts, checked 2026-12-17)"
     },
     "property_tax": {
       "exists": "unknown",

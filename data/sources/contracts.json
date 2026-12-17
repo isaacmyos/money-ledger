@@ -1,5 +1,15 @@
 [
   {
+    "id": "contracts-austin-contracts",
+    "name": "City of Austin, Financial Services",
+    "dataset": "Contracts (https://data.austintexas.gov/d/84ih-p28j), as of December 7, 2026: every vendor line of the dataset (https://data.austintexas.gov/resource/84ih-p28j.json?%24query=SELECT%20doc_id%2C%20doc_vend_ln_no%2C%20lgl_nm%2C%20rpt_dscr%2C%20ma_prch_lmt_am%20ORDER%20BY%20doc_id%2C%20doc_vend_ln_no%20LIMIT%2050000), counted once per contract and checked against the publisher's own sums by contract (SELECT doc_id, count(*) AS n, min(ma_prch_lmt_am) AS lo, max(ma_prch_lmt_am) AS hi, count(distinct rpt_dscr) AS methods GROUP BY doc_id ORDER BY doc_id LIMIT 50000)",
+    "url": "https://data.austintexas.gov/resource/84ih-p28j.json?%24query=SELECT%20doc_id%2C%20count%28*%29%20AS%20n%2C%20min%28ma_prch_lmt_am%29%20AS%20lo%2C%20max%28ma_prch_lmt_am%29%20AS%20hi%2C%20count%28distinct%20rpt_dscr%29%20AS%20methods%20GROUP%20BY%20doc_id%20ORDER%20BY%20doc_id%20LIMIT%2050000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "651ca5e7920fb2737f1e39cdb2665bade4ec521b50ca2b8129bb5bf9294feba0",
+    "terms": "License: Public Domain (the dataset's own license). The City of Austin Open Data Terms of Use (https://data.austintexas.gov/stories/s/ranj-cccq) put the portal's datasets in the public domain unless their metadata says otherwise, say that \"By using data made available through City of Austin Open Data Portal ... the user agrees to all the conditions stated\", forbid re-identifying the data, and ask for credit to the City and to the department that is the data's source (City of Austin, Texas - data.austintexas.gov). No indemnity, venue or law clause (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
     "id": "contracts-boston-contract-awards",
     "name": "City of Boston, Procurement",
     "dataset": "City of Boston Contract Awards (https://data.boston.gov/dataset/city-of-boston-contract-award), as of November 13, 2026: summed on the portal's server: SELECT fy_cntrct_begin_dt AS y, dept_tbl_descr_3_digit AS agency, vendor_name1 AS vendor, contract_method_subcategory AS method, sum(amt_cntrct_max::numeric) AS amount, count(*) AS n FROM \"fe05fdc4-ea9d-43b1-a3cc-a87b55c1d6d5\" GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4",
@@ -28,6 +38,16 @@
     "retrieved": "2026-12-17",
     "sha256": "ba6ae4a71b2e978434261f0f65296caded46e51623daefde2e05c24d6c0316f4",
     "terms": "Public record, published by the City of Detroit (Office of the Chief Financial Officer, Office of Contracting and Procurement) on its open data portal with no license attached to the item. The portal's disclaimer (https://data.detroitmi.gov/pages/disclaimer) says any user of the data portal agrees to waive all claims against, and to hold harmless, the City of Detroit; accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). Nothing was clicked or submitted: the table was read through the public query API."
+  },
+  {
+    "id": "contracts-louisiana-osp-approved-contracts",
+    "name": "State of Louisiana, Division of Administration, Office of State Procurement",
+    "dataset": "Annual Report Source Data, per Act 589 of 2016 (https://checkbook.la.gov/contracts/index.cfm), as of March 19, 2025: the Act 589 annual report source data workbooks for fiscal 2021 to 2024 (https://checkbook.la.gov/Reports/AnnualSource/FY21AnnualReportSourceData.xlsx, https://checkbook.la.gov/Reports/AnnualSource/FY22AnnualReportSourceData.xlsx, https://checkbook.la.gov/Reports/AnnualSource/FY23AnnualReportSourceData.xlsx, https://checkbook.la.gov/Reports/AnnualSource/FY24AnnualReportSourceData.xlsx), each checked against its annual report's Overview (https://checkbook.la.gov/Reports/ContractAnnual/AnnualReport2021.pdf, https://checkbook.la.gov/Reports/ContractAnnual/AnnualReport2022.pdf, https://checkbook.la.gov/Reports/ContractAnnual/AnnualReport2023.pdf, https://checkbook.la.gov/Reports/ContractAnnual/AnnualReport2024.pdf) and its own Sum row",
+    "url": "https://checkbook.la.gov/Reports/AnnualSource/FY24AnnualReportSourceData.xlsx",
+    "coversYear": 2025,
+    "retrieved": "2026-12-17",
+    "sha256": "b0bab9a11c6e7983087212933d02f5cb4aece727b3fb798af6bd7c5f3952a61e",
+    "terms": "No license or terms are linked from checkbook.la.gov (LaCheckbook), where the Division of Administration posts the files; a public record of the State of Louisiana (attribution: Division of Administration, Office of State Procurement). The Division of Administration's website (www.doa.la.gov) has a disclaimer only and puts no obligation on the user (docs/data-terms.md, class A). Nothing was clicked or submitted on the portal."
   },
   {
     "id": "contracts-nj-agency-purchasing",

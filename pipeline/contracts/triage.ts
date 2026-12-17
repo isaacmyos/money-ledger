@@ -305,26 +305,37 @@ export const TRIAGE: readonly ContractsTriage[] = [
     terms: "the City's Open Data Terms of Use, accepted by the site owner on December 14, 2026",
     format: "ArcGIS feature layer CCMContracts (City Clerk contract index), 95,811 rows",
     fields:
-      "CONTRACT_DATE, CONTRACT_NUMBER, OTHER_PARTY, PROJECT_NAME, PROJECT_AMOUNT, DEPARTMENT (mostly City Clerk)",
+      "CONTRACT_DATE, CONTRACT_NUMBER, OTHER_PARTY, PROJECT_NAME, PROJECT_AMOUNT, DEPARTMENT; no field descriptions",
     years: "1990s to 2026; one date in the year 2993",
     updated: "2026-08-12",
-    verdict: "not_built",
-    why: "Allowed. Not built in this pass: the department field is mostly the City Clerk, the dataset doesn't say whether amendments repeat a contract's amount, and the other party is often a person",
+    verdict: "not_usable",
+    why: 'The item describes it as the contracts the City Clerk has on file, expired ones included, for use when making public records requests; it defines neither PROJECT_AMOUNT nor CONTRACT_DATE. 91,084 of 95,811 rows (about $45.4 billion) carry the department "City Clerk", the office that files them, and supplemental agreements are rows of their own whose amounts may or may not repeat the contract\'s, so no total can be stated honestly',
+    gap: {
+      reason: "incomplete",
+      text: "Sacramento publishes the City Clerk's index of contracts on file, for public records requests, but it doesn't say what its amounts and dates stand for, and nearly every contract is filed under the City Clerk rather than the department that made it.",
+      links: [
+        {
+          label: "City of Sacramento Contracts",
+          url: "https://data.cityofsacramento.org/datasets/4c3b01938d2b4f559a6d8cfaee893f8b",
+        },
+      ],
+    },
   },
   {
     placeId: "22",
     robots:
       "allowed: checkbook.la.gov disallows only /stateEmployees/; no group names Claude's agents",
-    terms: "no terms or license linked from checkbook.la.gov (not yet confirmed on doa.la.gov)",
+    terms:
+      "no terms or license linked from checkbook.la.gov; www.doa.la.gov has a disclaimer only (docs/data-terms.md, class A)",
     format:
-      "Excel: Act 589 annual report source data (FY24 linked: 2,821 rows with a Sum row) and sole-source and emergency lists (FY25)",
+      "Excel: Act 589 annual report source data, one workbook a fiscal year (FY2020-FY2024 posted; FY2018, FY2019 and FY2025 not), with a Sum row; the annual report (PDF) for each year",
     fields:
-      "PO Number, Contract Num, Service Type, Department Name, Vendor, Full Vendor Name, Corrected Published Text, Total Amount, Total Count",
+      "PO Number, Contract Num, Service Type, Service Type Name, Department Name, Vendor, Full Vendor Name, Published Text, Total Amount, Total Count",
     years:
-      "FY2018-FY2024 annual source data (only FY24 linked from the page); monthly Act 87 reports as PDF",
+      "FY2021-FY2024 add up to their annual reports to the contract and the dollar; FY2020's file doesn't (3,089 and $12,751,312,412 against 3,107 and $12,754,823,581)",
     updated: "2025-03-19 (FY24 file)",
-    verdict: "not_built",
-    why: "Allowed. Not built in this pass: what Total Amount measures (and its negative rows) is defined in the Office of State Procurement's annual report PDF, which needs reading first",
+    verdict: "built",
+    why: "Built: contracts and amendments the Office of State Procurement approved, by fiscal year, FY2021-FY2024. The annual report defines the measure (contracts and amendments approved in the year, La. R.S. 39:1567(B)); the source data carries an amendment's change (no-cost amendments $0, reductions below zero), and each year's rows equal the report's Overview totals",
   },
   {
     placeId: "41",
@@ -346,53 +357,86 @@ export const TRIAGE: readonly ContractsTriage[] = [
     terms:
       "Public Domain on the older years' datasets, none on FY2025's; the portal sets no State terms (class A)",
     format:
-      "Socrata, one dataset per fiscal year (FY2014, FY2017, FY2018, FY2021-FY2025), columns and types differ by year",
+      "Socrata, one dataset per fiscal year (FY2014, FY2017, FY2018, FY2021-FY2025); FY2025 (6fx9-ncas) has 91,421 rows for 53,596 contract numbers, every column text",
     fields:
-      "agency, contract number and amendment, contractor, purpose, effective and performance dates, federal, state and other amounts, cost of contract, procurement type",
+      "agency, contract number and amendment, contractor, purpose, effective and performance dates, federal, state and other amounts, cost of contract, procurement type; no column descriptions and no dataset description beyond its title",
     years:
-      "FY2014-FY2025, with years missing; each year lists contracts in effect, so one contract appears in many years",
+      "FY2014-FY2025, with years missing; each year lists the contracts in effect, from 2010 on, so one contract appears in many years",
     updated: "2025-11-12 (FY2025)",
-    verdict: "not_built",
-    why: "Allowed. Not built in this pass: amounts are text in FY2025, amendments are separate rows whose amounts may repeat the contract's, and the yearly lists overlap",
+    verdict: "not_usable",
+    why: 'No definition of any column. 39,824 of FY2025\'s 91,421 rows are amendments, and an amendment row carries the contract\'s amended total, not its change (one notes "Contract is increased by $100,000.00" with a cost of $250,000), so rows can\'t be added; amounts are typed text ("$68.00 hourly rate", "TBD", "WO Based"), and each year\'s list repeats every contract still in effect',
+    gap: {
+      reason: "incomplete",
+      text: "Washington publishes each year's list of agency contracts, but each list repeats every contract still in effect, each amendment repeats a contract's amended total, and some amounts are typed as words or hourly rates, so the lists can't be added up honestly.",
+      links: [
+        {
+          label: "Agency Contracts Fiscal Year 2025",
+          url: "https://data.wa.gov/d/6fx9-ncas",
+        },
+      ],
+    },
   },
   {
     placeId: "4260000",
-    robots: "allowed: raw.githubusercontent.com has no robots.txt (HTTP 404)",
+    robots: "allowed: raw.githubusercontent.com has no robots.txt (HTTP 404); github.com git reads",
     terms:
-      "City of Philadelphia data terms bind by browsing with a hold-harmless; class B, accepted by the site owner on December 15, 2026. The repository's own license wasn't read (the GitHub API is closed to this session)",
+      "City of Philadelphia data terms bind by browsing with a hold-harmless; class B, accepted by the site owner on December 15, 2026. The repository has no license file",
     format:
-      "Quarterly CSV files in the CityOfPhiladelphia/contracts repository (professional services, commodities)",
+      "Quarterly CSV snapshots in the CityOfPhiladelphia/contracts repository (gh-pages): 29 professional services files (FY-2013-Q4 to FY-2020-Q4) and 9 commodities files (FY2014Q1 to FY2016Q1)",
     fields:
-      "original_contract_id, department_name, vendor, contract_structure_type, start_dt, end_dt, amt, tot_payments",
-    years: "FY2014 on; the latest quarter wasn't confirmed",
-    updated: "unknown",
-    verdict: "not_built",
-    why: "Allowed. Not built in this pass: the file list can't be read without the GitHub API, so the latest quarter and the repository's license are unconfirmed",
+      "original_contract_id, current_item_id, department_name, vendor, contract_structure_type, short_desc, start_dt, end_dt, days_remaining, amt, tot_payments",
+    years:
+      "professional services to June 2020, commodities to September 2015; the repository's last commit is April 1, 2021",
+    updated: "2021-04-01",
+    verdict: "not_usable",
+    why: "The file list, read from the repository's tree on December 17, 2026 (the GitHub API is not open to this session; an anonymous git read of the public repository was used instead), ends with fiscal 2020's fourth quarter for professional services and fiscal 2016's first for commodities, and nothing has changed since April 2021. Each quarter is a snapshot of contracts then active (days_remaining), so quarters overlap and can't be added",
+    gap: {
+      reason: "incomplete",
+      text: "Philadelphia's contract files stopped in June 2020 for professional services and in 2015 for supplies, and each quarterly file repeats the contracts still active, so they aren't shown.",
+      links: [
+        {
+          label: "OpenDataPhilly: Professional Services Contracts",
+          url: "https://www.opendataphilly.org/datasets/professional-services-contracts/",
+        },
+      ],
+    },
   },
   {
     placeId: "4805000",
     robots: SODA_ROBOTS,
     terms:
       "Public Domain; City of Austin Open Data Terms of Use ask only credit and no re-identification (class A)",
-    format: "Socrata 84ih-p28j (Contracts), 625 rows for 341 contracts",
+    format: "Socrata 84ih-p28j (Contracts), 625 vendor lines for 341 contracts",
     fields:
-      "doc_id, doc_dscr, ma_prch_lmt_am (authorized limit), ma_itd_ord_am, efbgn_dt, brd_awd_dt, rpt_dscr, cat_dscr, lgl_nm; department as a code only",
-    years: "active contracts only, start dates 2008-2024",
+      "doc_id, doc_dscr, ma_prch_lmt_am (authorized limit), ma_itd_ord_am, efbgn_dt, brd_awd_dt, rpt_dscr, cat_dscr, lgl_nm; department as a code only; columns undefined, the dataset's description defines the limit",
+    years: "active contracts only (start dates 2008-2024), updated weekly",
     updated: "2026-12-07",
-    verdict: "not_built",
-    why: "Allowed. Not built in this pass: one row per vendor line repeats a contract's whole limit, and departments are codes",
+    verdict: "built",
+    why: "Built: the active contracts as one list, each counted once at its authorized limit (every contract's vendor lines carry one limit, checked on the publisher's server); 56 contracts shared by several vendors are not put under a vendor's name",
   },
   {
     placeId: "2404000",
     robots: "allowed: no group names Claude's agents",
     terms: "no license on the item; no terms found (class A)",
-    format: "ArcGIS feature layer (Bureau of Purchases blanket contracts), 1,193 rows",
+    format:
+      "ArcGIS feature layer Baltimore_CityContracts_Bureau_of_Purchases_Department_of_Finance, 1,193 rows",
     fields:
-      "PO_Number, Vendor_Name, Blanket_Begin_Date, Blanket_End_Date, Department_Allowed_to_Purchase, Blanket_Dollar_Limit, Dollar_Amt_Spent_to_Date",
-    years: "one list of blanket contracts",
-    updated: "2025",
-    verdict: "not_built",
-    why: "Allowed. Not built in this pass: blanket contracts only, last edited in 2025",
+      "PO_Number, Short_Description, Vendor_Name, Blanket_Begin_Date, Blanket_End_Date, Department_Allowed_to_Purchase, Blanket_Dollar_Limit, Dollar_Amt_Spent_to_Date, Dollars_Left",
+    years: "one list; end dates from April 2021 to 2036",
+    updated:
+      "2023-05-25 (the layer's last data edit; the item's page was changed January 27, 2025)",
+    verdict: "not_usable",
+    why: "A list of Bureau of Purchases blanket contracts last changed May 25, 2023, which mixes contracts that had already ended with open ones and leaves out professional services and construction (the item's description); it is neither a list of open contracts on a date nor awards by year",
+    gap: {
+      reason: "incomplete",
+      text: "Baltimore's list of the Bureau of Purchases' blanket contracts was last changed in May 2023, mixes ended contracts with open ones, and leaves out professional services and construction, so it isn't shown.",
+      links: [
+        {
+          label: "Baltimore City Contracts, Bureau of Purchases",
+          url: "https://data.baltimorecity.gov/datasets/13afa0cddb4a4e0aab9457a6f47a35fa",
+        },
+      ],
+    },
   },
   {
     placeId: "4459000",
@@ -400,11 +444,21 @@ export const TRIAGE: readonly ContractsTriage[] = [
     terms: "no license; no terms beyond a privacy policy (class A)",
     format: "Socrata 425y-pm5m (City and School Department Purchase Orders), 243,290 rows",
     fields:
-      "district, po_number, po_line_nbr, po_date, line_description, quantity, unit_price, vendor_name; no department",
+      "district (City or School District), po_number, po_line_nbr, po_date, line_description, quantity, unit_price, vendor_name; no amount, no department, and no description of po_line_nbr, po_date, quantity or unit_price",
     years: "FY2020 on, updated daily",
     updated: "2026-12-14",
-    verdict: "not_built",
-    why: "Allowed. Not built in this pass: purchase order lines (quantity times unit price) for the City and the school department together, with no department",
+    verdict: "not_usable",
+    why: "No amount column: a line's amount would be our own product of quantity and unit price, and the dataset doesn't say how changed or cancelled orders appear; the City and the school district are mixed with no department, and the publisher gives no totals to check against",
+    gap: {
+      reason: "incomplete",
+      text: "Providence publishes its purchase order lines with quantities and unit prices but no amounts or departments, and doesn't say how changed or cancelled orders appear, so they can't be added up honestly.",
+      links: [
+        {
+          label: "City and School Department Purchase Orders",
+          url: "https://data.providenceri.gov/d/425y-pm5m",
+        },
+      ],
+    },
   },
   {
     placeId: "4835000",

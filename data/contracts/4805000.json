@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4805000",
+  "name": "Austin",
+  "kind": "city",
+  "datasets": [
+    {
+      "id": "austin-contracts",
+      "name": "Contracts",
+      "publisher": "City of Austin, Financial Services",
+      "url": "https://data.austintexas.gov/d/84ih-p28j",
+      "record": "contracts",
+      "basis": "active",
+      "yearKind": "calendar",
+      "yearDefinition": "One list: the City's long-term contracts that are active on the date of the data. The City says contracts are visible in the dataset only while active, so earlier years can't be shown.",
+      "value": "ceiling",
+      "valueDefinition": "The City's authorized spending limit for the contract over its life (the purchase limit of a Master Agreement or Purchase Contract), as the dataset describes it: a ceiling, not money paid. The dataset's columns carry no definitions of their own.",
+      "coverage": "Long-term (multi-year) contracts for goods and services, and contracts for construction, that the City calls Master Agreements and Purchase Contracts. Each contract is counted once, though the dataset repeats its limit on every vendor line. The dataset names the issuing department only by a code, mostly the purchasing office's, so no departments are shown.",
+      "agencyField": null,
+      "methodField": "Procurement method (report description)",
+      "asOf": "2026-12-07",
+      "periods": [
+        {
+          "year": 2026,
+          "label": "Active on December 7, 2026",
+          "complete": true,
+          "count": 341,
+          "total": 2386749669,
+          "byAgency": null,
+          "vendors": {
+            "rows": [
+              {
+                "name": "HENSEL PHELPS CONSTRUCTION CO",
+                "amount": 120580044,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "MWH CONSTRUCTORS INC", "amount": 116000852, "count": 1, "kind": "o" },
+              { "name": "MATOUS CONSTRUCTION LTD", "amount": 115264516, "count": 2, "kind": "o" },
+              { "name": "FLINTCO LLC", "amount": 96591386, "count": 4, "kind": "o" },
+              { "name": "HDR ENGINEERING INC", "amount": 78051253, "count": 2, "kind": "o" },
+              {
+                "name": "AECOM TECHNICAL SERVICES INC",
+                "amount": 74326664,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "DENUCCI CONSTRUCTORS L L C", "amount": 63718685, "count": 6, "kind": "o" },
+              {
+                "name": "T MORALES COMPANY ELECTRIC & CONTROLS LTD",
+                "amount": 57503644,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "MASTEC NORTH AMERICA INC", "amount": 56896000, "count": 3, "kind": "o" },
+              {
+                "name": "SANTA CLARA CONSTRUCTION LTD",
+                "amount": 54803109,
+                "count": 10,
+                "kind": "o"
+              },
+              { "name": "PLW WATERWORKS, LLC", "amount": 52747095, "count": 2, "kind": "o" },
+              {
+                "name": "PGC GENERAL CONTRACTORS, LLC",
+                "amount": 49580069,
+                "count": 7,
+                "kind": "o"
+              },
+              {
+                "name": "ALPHA PAVING INDUSTRIES LLC",
+                "amount": 47000000,
+                "count": 4,
+                "kind": "o"
+              },
+              { "name": "MGC CONTRACTORS, INC.", "amount": 43064147, "count": 2, "kind": "o" },
+              {
+                "name": "ALLIANT INSURANCE SERVICES INC.",
+                "amount": 43033179,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "MATOUS CONSTRUCTION II, LTD",
+                "amount": 42361351,
+                "count": 6,
+                "kind": "o"
+              },
+              {
+                "name": "M.A. SMITH CONTRACTING CO INC",
+                "amount": 38611110,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "AUSTIN UNDERGROUND INC", "amount": 34896076, "count": 6, "kind": "o" },
+              {
+                "name": "FACILITIES REHABILITATION INC",
+                "amount": 31273077,
+                "count": 9,
+                "kind": "o"
+              },
+              { "name": "TOOLE DESIGN GROUP, LLC", "amount": 30000000, "count": 2, "kind": "o" },
+              {
+                "name": "MUNIZ CONCRETE & CONTRACTING INC",
+                "amount": 29658740,
+                "count": 5,
+                "kind": "o"
+              },
+              { "name": "POSILLICO CIVIL, INC", "amount": 21366910, "count": 1, "kind": "o" },
+              { "name": "CASH CONSTRUCTION CO INC", "amount": 17040572, "count": 2, "kind": "o" },
+              { "name": "SPAWGLASS CONTRACTORS INC", "amount": 14271973, "count": 1, "kind": "o" },
+              { "name": "MARSH USA INC", "amount": 12812000, "count": 1, "kind": "o" }
+            ],
+            "otherNamed": 386836369,
+            "notNamed": 658460848,
+            "notNamedCount": 66
+          },
+          "byMethod": {
+            "rows": [
+              { "name": "Competitive Acquisition", "amount": 1533593002, "count": 277 },
+              { "name": "Pers / Prof / Plan Svcs (252)", "amount": 578507458, "count": 47 },
+              { "name": "Alt Proc Method (252)", "amount": 273498969, "count": 15 },
+              { "name": "Sole Source > $5000", "amount": 1030000, "count": 1 },
+              { "name": "Cooperative Purchase", "amount": 120240, "count": 1 }
+            ],
+            "other": 0,
+            "otherCount": 0
+          }
+        }
+      ],
+      "sourceIds": ["contracts-austin-contracts"],
+      "notes": [
+        "56 contracts ($639,832,766) were awarded to several vendors under one shared limit, which can't be split among them, so they are in the \"not named\" line rather than under any vendor.",
+        "The amount ordered to date under each contract is also in the dataset; it is not shown here."
+      ]
+    }
+  ],
+  "notes": [
+    "Contract values are what a contract allows or awards, not money paid: they are never added to the checkbook's payments, and the datasets here are never added to each other."
+  ]
+}

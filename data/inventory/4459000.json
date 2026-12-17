@@ -97,8 +97,10 @@
       "reachable_from_workspace": true,
       "years": "FY2020 on",
       "update_frequency": "weekly",
-      "notes": "Purchase orders with vendor and unit price; no award value field per contract. Open bids at https://www.providenceri.gov/purchasing/openrfpsummary/. Triage 2026-12-17 (pipeline/contracts/triage.ts): robots.txt allowed: the portal's robots.txt has no group naming Claude's agents and doesn't disallow /resource/ or /api/views/metadata/; terms: no license; no terms beyond a privacy policy (class A); format: Socrata 425y-pm5m (City and School Department Purchase Orders), 243,290 rows; fields: district, po_number, po_line_nbr, po_date, line_description, quantity, unit_price, vendor_name; no department; years: FY2020 on, updated daily; data last changed: 2026-12-14; verdict: not_built. Allowed. Not built in this pass: purchase order lines (quantity times unit price) for the City and the school department together, with no department.",
-      "dataset_ids": ["425y-pm5m"]
+      "notes": "Purchase orders with vendor and unit price; no award value field per contract. Open bids at https://www.providenceri.gov/purchasing/openrfpsummary/. Triage 2026-12-17 (pipeline/contracts/triage.ts): robots.txt allowed: the portal's robots.txt has no group naming Claude's agents and doesn't disallow /resource/ or /api/views/metadata/; terms: no license; no terms beyond a privacy policy (class A); format: Socrata 425y-pm5m (City and School Department Purchase Orders), 243,290 rows; fields: district (City or School District), po_number, po_line_nbr, po_date, line_description, quantity, unit_price, vendor_name; no amount, no department, and no description of po_line_nbr, po_date, quantity or unit_price; years: FY2020 on, updated daily; data last changed: 2026-12-14; verdict: not_usable. No amount column: a line's amount would be our own product of quantity and unit price, and the dataset doesn't say how changed or cancelled orders appear; the City and the school district are mixed with no department, and the publisher gives no totals to check against.",
+      "dataset_ids": ["425y-pm5m"],
+      "blocked": true,
+      "blockedReason": "Published, but too incomplete to add up (contracts, checked 2026-12-17)"
     },
     "property_tax": {
       "exists": "yes",

@@ -2,6 +2,94 @@
   "worker": "contracts",
   "entries": [
     {
+      "url": "https://checkbook.la.gov/Reports/AnnualSource/FY21AnnualReportSourceData.xlsx",
+      "label": "Act 589 annual report source data, fiscal year 2021",
+      "path": "data/raw/contracts/louisiana/FY2021AnnualReportSourceData.xlsx",
+      "retrieved": "2026-12-17",
+      "sha256": "bfc94389b5165db3bde484e9a20e5780130ecc443274c3cc4ff87ce3ce675582",
+      "bytes": 303008
+    },
+    {
+      "url": "https://checkbook.la.gov/Reports/AnnualSource/FY22AnnualReportSourceData.xlsx",
+      "label": "Act 589 annual report source data, fiscal year 2022",
+      "path": "data/raw/contracts/louisiana/FY2022AnnualReportSourceData.xlsx",
+      "retrieved": "2026-12-17",
+      "sha256": "ab7efccdd2bbe9e3ee67d64ca0009a1cadea25708fc4c5562a0842a22a26d57b",
+      "bytes": 324553
+    },
+    {
+      "url": "https://checkbook.la.gov/Reports/AnnualSource/FY23AnnualReportSourceData.xlsx",
+      "label": "Act 589 annual report source data, fiscal year 2023",
+      "path": "data/raw/contracts/louisiana/FY2023AnnualReportSourceData.xlsx",
+      "retrieved": "2026-12-17",
+      "sha256": "a5c33807de9c7e778d43321bb34276a0e1caf58c27d04d1add385dfe65c613c2",
+      "bytes": 430318
+    },
+    {
+      "url": "https://checkbook.la.gov/Reports/AnnualSource/FY24AnnualReportSourceData.xlsx",
+      "label": "Act 589 annual report source data, fiscal year 2024",
+      "path": "data/raw/contracts/louisiana/FY2024AnnualReportSourceData.xlsx",
+      "retrieved": "2026-12-17",
+      "sha256": "b0bab9a11c6e7983087212933d02f5cb4aece727b3fb798af6bd7c5f3952a61e",
+      "bytes": 392874
+    },
+    {
+      "url": "https://checkbook.la.gov/Reports/ContractAnnual/AnnualReport2021.pdf",
+      "label": "Professional service contracts annual report, fiscal year 2021",
+      "path": "data/raw/contracts/louisiana/AnnualReport2021.pdf",
+      "retrieved": "2026-12-17",
+      "sha256": "2210824ed86c0e67a0f2573cce88a7c4e8124dfaa04b339a4a03f5cad9d6cf95",
+      "bytes": 4285550
+    },
+    {
+      "url": "https://checkbook.la.gov/Reports/ContractAnnual/AnnualReport2022.pdf",
+      "label": "Professional service contracts annual report, fiscal year 2022",
+      "path": "data/raw/contracts/louisiana/AnnualReport2022.pdf",
+      "retrieved": "2026-12-17",
+      "sha256": "0b75b3853574ea40967e8617b2b88eddc0e7306d4d950415b3844b7dd76f1394",
+      "bytes": 2572906
+    },
+    {
+      "url": "https://checkbook.la.gov/Reports/ContractAnnual/AnnualReport2023.pdf",
+      "label": "Professional service contracts annual report, fiscal year 2023",
+      "path": "data/raw/contracts/louisiana/AnnualReport2023.pdf",
+      "retrieved": "2026-12-17",
+      "sha256": "375945a04f0a349c5f4b20e613d48beb7d8c84b0713fede97cfdb2bbc40d25ea",
+      "bytes": 2185594
+    },
+    {
+      "url": "https://checkbook.la.gov/Reports/ContractAnnual/AnnualReport2024.pdf",
+      "label": "Professional service contracts annual report, fiscal year 2024",
+      "path": "data/raw/contracts/louisiana/AnnualReport2024.pdf",
+      "retrieved": "2026-12-17",
+      "sha256": "250f54101119a55554260d0dae35b9490b0bf41ce456b4e1e8d352ba18dc89d0",
+      "bytes": 4933783
+    },
+    {
+      "url": "https://data.austintexas.gov/api/views/metadata/v1/84ih-p28j",
+      "label": "84ih-p28j: metadata",
+      "path": "data/raw/contracts/austin/84ih-p28j-metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "0ea100877a894de69a40c07197b1620ee5cfaf5d1b2e83fa92ac927890646df5",
+      "bytes": 2624
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/84ih-p28j.json?%24query=SELECT%20doc_id%2C%20count%28*%29%20AS%20n%2C%20min%28ma_prch_lmt_am%29%20AS%20lo%2C%20max%28ma_prch_lmt_am%29%20AS%20hi%2C%20count%28distinct%20rpt_dscr%29%20AS%20methods%20GROUP%20BY%20doc_id%20ORDER%20BY%20doc_id%20LIMIT%2050000",
+      "label": "Contracts: summed by contract",
+      "path": "data/raw/contracts/austin/84ih-p28j-by-contract.json",
+      "retrieved": "2026-12-17",
+      "sha256": "651ca5e7920fb2737f1e39cdb2665bade4ec521b50ca2b8129bb5bf9294feba0",
+      "bytes": 27010
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/84ih-p28j.json?%24query=SELECT%20doc_id%2C%20doc_vend_ln_no%2C%20lgl_nm%2C%20rpt_dscr%2C%20ma_prch_lmt_am%20ORDER%20BY%20doc_id%2C%20doc_vend_ln_no%20LIMIT%2050000",
+      "label": "Contracts: every vendor line",
+      "path": "data/raw/contracts/austin/84ih-p28j.json",
+      "retrieved": "2026-12-17",
+      "sha256": "f03d78ae52d1ad73ac65464e493c36ea975d914ecc94520e7a596c9d88134602",
+      "bytes": 92893
+    },
+    {
       "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT+fy_cntrct_begin_dt+AS+y%2C+dept_tbl_descr_3_digit+AS+agency%2C+vendor_name1+AS+vendor%2C+contract_method_subcategory+AS+method%2C+sum%28amt_cntrct_max%3A%3Anumeric%29+AS+amount%2C+count%28*%29+AS+n+FROM+%22fe05fdc4-ea9d-43b1-a3cc-a87b55c1d6d5%22+GROUP+BY+1%2C+2%2C+3%2C+4+ORDER+BY+1%2C+2%2C+3%2C+4",
       "label": "Contract Awards: summed by fiscal year, department, vendor and method",
       "path": "data/raw/contracts/boston/grouped.json",

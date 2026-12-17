@@ -39,6 +39,24 @@ export async function get(
   return { text: raw.bytes.toString("utf8"), entry: raw.entry };
 }
 
+/** One GET of a binary file (a workbook, a PDF), cached at data/raw/contracts/<place>/<name>. */
+export async function getBytes(
+  ctx: ContractsContext,
+  place: string,
+  name: string,
+  url: string,
+  label: string,
+): Promise<{ bytes: Buffer; path: string; entry: RawFileEntry }> {
+  const rel = `${RAW_REL_DIR}/${place}/${name}`;
+  const raw = await fetchRaw(
+    { repoRoot: ROOT, manifest: ctx.manifest, today: ctx.today, offline: ctx.offline },
+    url,
+    rel,
+    label,
+  );
+  return { bytes: raw.bytes, path: `${ROOT}/${rel}`, entry: raw.entry };
+}
+
 // ---------- Socrata ----------
 
 /** A SoQL query's rows, summed on the publisher's server; the URL is the receipt. */
