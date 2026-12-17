@@ -1,7 +1,7 @@
-// Pictures in git stay few and small: screenshots made the larger part of the repository's history
-// (code review, finding 4). The shot scripts write to docs/screenshots/, which is gitignored; a
-// picture a doc shows goes in docs/images/, as a JPEG where it can be. Skipped outside a git
-// checkout (a tarball has no index to read).
+// Pictures in git stay few and small: screenshots made the larger part of the repository's
+// history. The shot scripts write to docs/screenshots/, which is gitignored; a picture a doc shows
+// goes in docs/images/, as a JPEG where it can be. Skipped outside a git checkout (a tarball has
+// no index to read).
 import { spawnSync } from "node:child_process";
 import { statSync } from "node:fs";
 import { join } from "node:path";
