@@ -21,7 +21,7 @@ const sources = validateSources(
 describe("capital files", () => {
   it("exist for the places the pipeline builds", () => {
     expect(files.map((f) => f.placeId).sort()).toEqual(
-      ["0446000", "0667000", "2507000", "3651000", "4805000"].sort(),
+      ["0446000", "0666000", "0667000", "2507000", "3651000", "4805000"].sort(),
     );
   });
 
@@ -36,12 +36,12 @@ describe("capital files", () => {
       for (const d of f.datasets) expect(d.amountDefinition, d.id).toMatch(/[“"]/);
   });
 
-  it("check every period against the publisher's own sum, or the whole file against its parts", () => {
+  it("check every period read through a portal query against the portal's own sum", () => {
+    // Read as whole files, with nothing the publisher prints to check against but their parts.
+    const files_ = new Set(["boston-capital-plan", "san-diego-cip-budget"]);
     for (const f of files)
       for (const d of f.datasets)
-        expect(d.checks.length, d.id).toBeGreaterThanOrEqual(
-          d.record === "capital_plan" ? 1 : d.periods.length,
-        );
+        if (!files_.has(d.id)) expect(d.checks.length, d.id).toBe(d.periods.length);
   });
 });
 

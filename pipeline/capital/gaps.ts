@@ -43,19 +43,6 @@ export const CAPITAL_GAPS: readonly Gap[] = [
     "Oklahoma capital improvements plan submittals, fiscal 2015",
     "https://data.ok.gov/dataset/capital-improvements-plan-project-submittals-fiscal-year-2015",
   ),
-  {
-    placeId: "0666000",
-    dataset: "capital",
-    reason: "terms_required",
-    text: "San Diego publishes its capital budget and spending as downloadable files, but the City's open data terms say that downloading the data means agreeing to them, and this site hasn't accepted those terms.",
-    links: [
-      {
-        label: "San Diego open data: capital budget",
-        url: "https://data.sandiego.gov/datasets/cip-fy-budget/",
-      },
-    ],
-    checked: CHECKED,
-  },
   outdated(
     "3755000",
     "Raleigh's capital projects data is the five-year plan adopted for fiscal 2017 to 2021 and hasn't been updated since 2018, so it can't show the City's current plans.",

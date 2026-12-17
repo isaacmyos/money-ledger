@@ -57,6 +57,7 @@ describe.each(CAPITAL_PLACES.map((p) => [p.name, p] as const))("%s", (_, place) 
   const committed = join(ROOT, "data", "capital", `${place.placeId}.json`);
   const folder = {
     "2507000": "boston",
+    "0666000": "san-diego",
     "0667000": "san-francisco",
     "4805000": "austin",
     "0446000": "mesa",

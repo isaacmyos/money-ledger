@@ -5,6 +5,8 @@ Audit of the terms of use, licenses and disclaimers of every host behind Every T
 > **Owner decision, December 15, 2026:** the site's owner accepted the terms of every class-B host listed below (indemnity, duty to defend, hold-harmless, venue and choice-of-law clauses included), so the layers built from them stay published and new layers may be built from them. Agents still never click, submit or script past a terms gate; this acceptance covers terms that bind by use. Class-C hosts (terms unreadable) are unchanged: report a host's terms to the lead when they become readable.
 
 > **Owner decision, December 17, 2026 (standing):** the owner accepts the terms of any host whose terms bind by use, including indemnity, duty to defend, hold-harmless, venue and choice-of-law clauses, for this noncommercial site. New hosts of that kind need no separate decision: record each one in this file when a layer is built from it (first: data.sandiego.gov for San Diego's contracts, and data.ca.gov for California's grants). This acceptance does not reach terms that forbid automated collection, limit use to personal use, or require a separate signed agreement (NASBO's, for example), because accepting them would not permit this site's use; those stay held. robots.txt rules, bot blocks, sign-in walls and click-through gates are unchanged: agents never click, submit or script past them.
+>
+> Recorded under it: **City of San Diego open data (data.sandiego.gov; files on seshat.datasd.org)**, terms at https://data.sandiego.gov/help/guides/terms/ (downloading or using the data is acceptance; warranty exclusion, limitation of liability, indemnity): capital: San Diego (December 17, 2026).
 
 ## Summary
 

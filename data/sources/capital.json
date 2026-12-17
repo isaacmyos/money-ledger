@@ -50,6 +50,16 @@
     "terms": "Public data published by the City of New York on NYC Open Data (Mayor's Office of Management and Budget); the dataset carries no license. NYC Open Data's Terms of Use page answers automated requests with a 403, so they couldn't be read (docs/data-terms.md, class C); nothing was accepted or clicked."
   },
   {
+    "id": "capital-san-diego-cip-budget",
+    "name": "City of San Diego, Department of Finance",
+    "dataset": "Capital Improvements Program (CIP) Budget by fiscal year (CSV https://seshat.datasd.org/cip_fy_budget/budget_capital_fy_datasd.csv and its data dictionary), adopted rows",
+    "url": "https://data.sandiego.gov/datasets/cip-fy-budget/",
+    "coversYear": 2025,
+    "retrieved": "2026-12-17",
+    "sha256": "1874377ce0c49bb0127b3ce41809a1f98752dc07ec0589ac3276147d04e25d61",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license. The City of San Diego open data portal's Terms of Use (https://data.sandiego.gov/help/guides/terms/) say downloading or using the data is acceptance of an agreement with the City (warranty exclusion, limitation of liability, indemnity); terms that bind by use are accepted by the site owner's standing decision of December 17, 2026 (docs/data-terms.md). The file is served from seshat.datasd.org, whose robots.txt answers 403 (read as none). Nothing was clicked or submitted on the portal."
+  },
+  {
     "id": "capital-san-francisco-qf4b-pv4d",
     "name": "City and County of San Francisco, Office of Resilience and Capital Planning",
     "dataset": "Capital Budget for General Fund Departments (data.sf.gov, dataset qf4b-pv4d, data updated 2026-10-21): summed on the portal's server: y=SELECT budget_fy AS period, dept_standardized AS agency, project_title_display AS name, sum(dollar_amount) AS amount WHERE budget_fy IS NOT NULL GROUP BY budget_fy, dept_standardized, project_title_display ORDER BY budget_fy, dept_standardized, project_title_display LIMIT 200000",
