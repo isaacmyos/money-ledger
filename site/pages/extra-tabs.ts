@@ -73,6 +73,7 @@ import type { Context } from "./place.ts";
 import { chips, sourceChip, sourceRows } from "./receipts.ts";
 import { scopeBase } from "./tabs.ts";
 import { shortenedNames, shownName } from "./shortened.ts";
+import { executionSection } from "./budget-execution.ts";
 
 /**
  * Escapes text for HTML. The sources' own names keep the spacing their systems padded them with
@@ -850,6 +851,7 @@ export function budgetTab(c: Context): string {
     tiles,
     timeline,
     versus,
+    executionSection(c),
     breakdown(
       "spending",
       "department",

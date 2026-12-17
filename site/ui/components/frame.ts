@@ -37,6 +37,7 @@ export const PART_SHEETS = [
       'class="row-note"',
       'class="first-after"',
       'class="prose"',
+      'class="exec-year"',
     ],
   },
   { href: "/compare.css", part: "compare", markers: ['class="picker"', 'class="cmp"'] },

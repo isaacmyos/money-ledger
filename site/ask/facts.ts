@@ -8,6 +8,7 @@ import { REVENUE_SOURCES, SPENDING_FUNCTIONS } from "../../schema/types.ts";
 import { CHECKBOOK_CATEGORY_LABELS, INDIVIDUALS_LABEL } from "../../schema/checkbook.ts";
 import { GAP_REASON_LABELS } from "../../schema/gaps.ts";
 import { MEASURE_LABELS, type BudgetCycleFile } from "../../schema/budgets.ts";
+import { executionOf, type AskExecution } from "./execution-facts.ts";
 import type { SiteData } from "../pages/data.ts";
 import { agencyWords } from "../pages/agency-words.ts";
 import { extras, payrollScope } from "../pages/extras-data.ts";
@@ -252,7 +253,12 @@ export interface AskPlace extends AskIndexEntry {
   scopes: AskScope[];
   /** Fiscal year -> factor that puts that year's dollars in the latest price year's dollars. */
   prices: Record<string, number> | null;
-  budget: { href: string; cycles: AskBudgetCycle[] } | null;
+  budget: {
+    href: string;
+    cycles: AskBudgetCycle[];
+    /** Budget against actual spending and budget by program, where published (absent in older data). */
+    execution?: AskExecution | null;
+  } | null;
   checkbook: {
     href: string;
     basis: string;
@@ -835,7 +841,11 @@ function placeOf(data: SiteData, file: PlaceFile, entry: AskIndexEntry): AskPlac
     budget:
       budgetCycles.length === 0
         ? null
-        : { href: tabPage("budget") ?? `/${file.place.slug}/budget/`, cycles: budgetCycles },
+        : {
+            href: tabPage("budget") ?? `/${file.place.slug}/budget/`,
+            cycles: budgetCycles,
+            execution: x === null ? null : executionOf(x.execution),
+          },
     checkbook:
       checkbook === null
         ? null

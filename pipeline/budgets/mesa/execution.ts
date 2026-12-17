@@ -126,7 +126,7 @@ export const mesaExecution: ExecutionPlaceSpec = {
       fiscalYear: s.fiscalYear,
       scope: s.scope,
       what: "year",
-      reason: `The dataset has no rows for fiscal year ${s.fiscalYear} as of ${asOf.date}.`,
+      reason: `The dataset has no rows for fiscal year ${s.fiscalYear} in its latest update.`,
     }));
     const all2025 = tables.find((t) => t.id === "fy2025-all-funds-department");
     if (all2025 === undefined) throw new Error("no FY 2025 all-funds table");

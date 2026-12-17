@@ -73,7 +73,13 @@ const table = (fy: number, scope: "all_funds" | "general_fund"): SodaTableSpec =
   where: `fiscal_year=${fy}${scope === "general_fund" ? ` AND fund_number='${GENERAL_FUND}'` : ""}`,
   group: "department_name",
   columns: { budget: BUDGET, spent: SPENT, encumbered: null },
+  aliases: ALIASES,
 });
+
+/** The one department the dataset writes in mixed capitals, which the tidying keeps as written. */
+const ALIASES: Readonly<Record<string, string>> = {
+  "EXECUTIVE OFFICE OF HEALTH and HUMAN SERVICES": "Executive Office of Health and Human Services",
+};
 
 const TABLES = YEARS.flatMap((fy) => [table(fy, "all_funds"), table(fy, "general_fund")]);
 
@@ -137,7 +143,7 @@ export const massachusettsExecution: ExecutionPlaceSpec = {
       fiscalYear: s.fiscalYear,
       scope: s.scope,
       what: "year",
-      reason: `CTHRU Budgets has no rows for fiscal year ${s.fiscalYear} as of ${asOf.date}.`,
+      reason: `CTHRU Budgets has no rows for fiscal year ${s.fiscalYear} in its latest update.`,
     }));
     const gf = tables.find((t) => t.id === `fy${COMPARED_YEAR}-general-fund-department`);
     if (gf === undefined) throw new Error(`no FY ${COMPARED_YEAR} General Fund table`);

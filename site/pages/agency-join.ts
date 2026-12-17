@@ -8,6 +8,9 @@ import type { AgencyCrosswalk, AgencyEntry } from "../../schema/agencies.ts";
 import {
   BUDGET_STAGES,
   isBienniumOnly,
+  type BudgetExecutionFile,
+  type ExecutionLine,
+  type ExecutionTable,
   type BudgetCycleFile,
   type BudgetLine,
   type BudgetSnapshot,
@@ -96,11 +99,24 @@ export interface AgencyFinding {
   phrase: string;
 }
 
+/**
+ * Its budget against spending (data/budgets/<id>/execution.json), from the agency and department
+ * tables whose line's key is one of the crosswalk's budget keys for the agency, exactly. A table
+ * with no such line, or with more than one, is listed as absent rather than added up or guessed.
+ */
+export interface AgencyExecution {
+  file: BudgetExecutionFile;
+  rows: { table: ExecutionTable; line: ExecutionLine }[];
+  absent: ExecutionTable[];
+}
+
 export interface AgencyFacts {
   entry: AgencyEntry;
   crosswalk: AgencyCrosswalk;
   checkbook: AgencyCheckbook | null;
   budget: AgencyBudget | null;
+  /** Null where the place publishes no budget against actual, or no line matches exactly. */
+  execution: AgencyExecution | null;
   payroll: AgencyPayroll | null;
   findings: AgencyFinding[];
   /** Subrecipients it passed federal money to, and the state auditor's reports naming it. */
@@ -229,6 +245,19 @@ function budgetFacts(cycle: BudgetCycleFile, e: AgencyEntry): AgencyBudget | nul
   };
 }
 
+function executionFacts(file: BudgetExecutionFile, e: AgencyEntry): AgencyExecution | null {
+  const keys = new Set(e.budget?.keys ?? []);
+  if (keys.size === 0) return null;
+  const rows: AgencyExecution["rows"] = [];
+  const absent: ExecutionTable[] = [];
+  for (const table of file.tables.filter((t) => t.dimension === "department")) {
+    const hits = table.lines.filter((l) => keys.has(l.key));
+    if (hits.length === 1) rows.push({ table, line: hits[0]! });
+    else absent.push(table);
+  }
+  return rows.length === 0 ? null : { file, rows, absent };
+}
+
 function payrollFacts(file: PayrollFile, e: AgencyEntry): AgencyPayroll | null {
   const ids = e.payroll?.ids ?? [];
   const agencies = ids
@@ -269,6 +298,7 @@ export function placeAgencies(data: SiteData, file: PlaceFile): AgencyFacts[] {
       crosswalk,
       checkbook: x.checkbook === null ? null : checkbookFacts(x.checkbook, ledger, entry),
       budget: cycle === null ? null : budgetFacts(cycle, entry),
+      execution: x.execution === null ? null : executionFacts(x.execution, entry),
       payroll: payroll === null ? null : payrollFacts(payroll, entry),
       findings: findingFacts(data, file.place.id, entry),
       depth: agencyDepth(data, file, entry, crosswalk.agencies),

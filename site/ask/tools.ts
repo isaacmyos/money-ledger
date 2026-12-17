@@ -23,6 +23,7 @@ import { auditsResult } from "./audits-tool.ts";
 import { AGENCY_TOOL, getAgency } from "./agency.ts";
 import type { AskAgencies } from "./agency-facts.ts";
 import type { AskLocal } from "./local-facts.ts";
+import type { AskExecution } from "./execution-facts.ts";
 
 /** Where the tools read places from: the build's files on the server, memory in tests. */
 export interface Facts {
@@ -483,14 +484,75 @@ export function getBudget(facts: Facts, input: Record<string, unknown>): ToolOut
       );
     }
   }
+  const execution = executionOutput(place.budget.execution ?? null, year);
   return {
     place: place.name,
     unit: "dollars (positions are full-time equivalents)",
     note: "Budget figures are the government's own plan, on its own basis: they differ from the Census figures used elsewhere on the site.",
     cycles: out,
     summary: summary.slice(-6),
-    sources: [{ label: `${place.name}: budget`, href: place.budget.href }],
+    ...execution,
+    sources: [
+      { label: `${place.name}: budget`, href: place.budget.href },
+      ...(execution.spending_so_far === undefined
+        ? []
+        : [
+            {
+              label: `${place.name}: budget and spending so far`,
+              href: `${place.budget.href}#spending-so-far`,
+            },
+          ]),
+    ],
   };
+}
+
+/** get_budget's execution part: spending so far and programs, for one year or every year. */
+function executionOutput(
+  e: AskExecution | null,
+  year: number,
+): { spending_so_far?: Record<string, unknown>; programs?: Record<string, unknown> } {
+  if (e === null) return {};
+  const tables = e.tables.filter((t) => year === 0 || t.fiscalYear === year);
+  const shown = year === 0 ? tables.slice(0, 4) : tables;
+  const missing = e.missing.filter((m) => year === 0 || m.startsWith(`Fiscal ${year},`));
+  const out: { spending_so_far?: Record<string, unknown>; programs?: Record<string, unknown> } = {};
+  if (e.tables.length > 0)
+    out.spending_so_far = {
+      source: e.source,
+      budget_figure: e.budgetFigure,
+      spent_figure: e.spentFigure,
+      note: "Spending against the source's own budget figure, from the same dataset. A year 'in progress' counts spending so far, as of the date given, not the year's total. A year or agency not listed is not in the data: never treat it as zero.",
+      years:
+        shown.length === 0
+          ? `No figures for ${fy(year)}; years on file: ${[...new Set(e.tables.map((t) => t.fiscalYear))].join(", ")}.`
+          : shown.map((t) => ({
+              fiscal_year: t.fiscalYear,
+              funds: t.scope,
+              status: t.status,
+              data_as_of: t.asOf,
+              budget: t.budget,
+              spent: t.spent,
+              encumbered: t.encumbered,
+              share_spent: t.shareSpent,
+              largest: t.lines,
+              lines_in_table: t.lineCount,
+            })),
+      checked_against: e.comparisons,
+      not_in_the_data: missing,
+      notes: e.notes,
+    };
+  if (e.programs !== null && (year === 0 || e.programs.fiscalYear === year))
+    out.programs = {
+      fiscal_year: e.programs.fiscalYear,
+      funds: e.programs.scope,
+      status: e.programs.status,
+      data_as_of: e.programs.asOf,
+      budget: e.programs.budget,
+      spent: e.programs.spent,
+      largest_programs: e.programs.lines,
+      programs_in_table: e.programs.lineCount,
+    };
+  return out;
 }
 
 // ---------- checkbook ----------
@@ -1459,7 +1521,7 @@ export const TOOL_DEFS: readonly ToolDef[] = [
   {
     name: "get_budget",
     description:
-      "A state's or city's own budget books: proposed and adopted totals (all funds, general fund), and the largest departments, by fiscal year. Says why when the site has no budget.",
+      "A state's or city's own budget books: proposed and adopted totals (all funds, general fund), and the largest departments, by fiscal year. Where the government publishes them, also how much of each year's budget has been spent (budget against actual, by year and agency, with the date the data runs to and whether the year is still in progress) and its budget by program. Says why when the site has no budget.",
     input_schema: {
       type: "object",
       properties: { place, fiscal_year: { type: "integer" } },

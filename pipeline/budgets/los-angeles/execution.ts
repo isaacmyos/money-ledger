@@ -120,7 +120,7 @@ export const losAngelesExecution: ExecutionPlaceSpec = {
       fiscalYear: fy,
       scope: "general_fund" as const,
       what: "year",
-      reason: `The dataset has no General Fund rows for budget fiscal year ${fy} as of ${asOf.date}.`,
+      reason: `The dataset has no General Fund rows for budget fiscal year ${fy} in its latest update.`,
     }));
     const fy2025 = tables.find((t) => t.fiscalYear === 2025);
     if (fy2025 === undefined) throw new Error("no FY 2025 table to compare with the ACFR");

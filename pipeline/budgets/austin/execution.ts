@@ -100,7 +100,7 @@ export const austinExecution: ExecutionPlaceSpec = {
       fiscalYear: s.fiscalYear,
       scope: s.scope,
       what: "year",
-      reason: `The dataset has no rows for fiscal year ${FY} through quarter ${QUARTER} as of ${loaded}.`,
+      reason: `The dataset has no rows for fiscal year ${FY} through quarter ${QUARTER} in its latest update.`,
     }));
     for (const fy of [2022, 2023, 2024, 2025, 2027])
       for (const scope of ["all_funds", "general_fund"] as const)
@@ -111,7 +111,7 @@ export const austinExecution: ExecutionPlaceSpec = {
           reason:
             fy < FY
               ? "The dataset holds only the current budget year; earlier years are not published in this form."
-              : `Not yet in the dataset, which holds fiscal year ${FY} through its fourth quarter (as of ${loaded}).`,
+              : `Not yet in the dataset, which holds fiscal year ${FY} through its fourth quarter.`,
         });
     const all = tables.find((t) => t.id === `fy${FY}-all-funds-department`);
     const paid = checkbookYearTotal("4805000", FY);

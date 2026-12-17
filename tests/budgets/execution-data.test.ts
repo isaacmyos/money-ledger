@@ -45,7 +45,7 @@ describe("budget execution data", () => {
     describe(id, () => {
       const file = fileOf(id);
       const sources = validateSources(
-        readJson(join(DATA, "sources", `budget-execution-${id}.json`)),
+        readJson(join(DATA, "sources", `budgets-execution-${id}.json`)),
       );
       const manifest = readJson(
         join(DATA, "raw-manifests", `budget-execution-${id}.json`),

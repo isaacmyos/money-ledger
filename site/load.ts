@@ -27,7 +27,11 @@ import {
 import { validateMapping, type MappingFile } from "../schema/mappings.ts";
 import { validateCpi, type CpiFile } from "../pipeline/prices/schema.ts";
 import { validatePlaceFile, validateSources } from "../schema/validate.ts";
-import { validateBudgetCrosscheck, validateBudgetCycle } from "../schema/budgets.ts";
+import {
+  validateBudgetCrosscheck,
+  validateBudgetCycle,
+  validateBudgetExecution,
+} from "../schema/budgets.ts";
 import { validateCheckbookFile, type CheckbookFile } from "../schema/checkbook.ts";
 import { validatePayeeLedger, type PayeeLedgerFile } from "../schema/checkbook-payees.ts";
 import { validateGapsFile, type Gap } from "../schema/gaps.ts";
@@ -361,7 +365,18 @@ async function loadExtras(
               `data/budgets/${id}/census-crosscheck.json`,
             )
           : null;
-        return [id, { cycles: cycles.sort((a, b) => a.cycle.localeCompare(b.cycle)), crosscheck }];
+        // Budget against actual spending, where the place publishes it (run-execution.ts).
+        const execution = files.includes("execution.json")
+          ? await readChecked(
+              join(dir, "execution.json"),
+              `data/budgets/${id}/execution.json`,
+              validateBudgetExecution,
+            )
+          : null;
+        return [
+          id,
+          { cycles: cycles.sort((a, b) => a.cycle.localeCompare(b.cycle)), crosscheck, execution },
+        ];
       }),
   );
   return {

@@ -162,9 +162,93 @@ Cycles: `fy2027` (2027 recommended, 2028 planned; events from the City's release
 | FY 2027 preliminary overview (slides) | 18, 20, 39 | Preliminary budget by fund; general fund revenue; next steps | Preliminary budget ($1,405,421,994) |
 | FY 2023 adopted book | 123, 126, 84, 107, 73, 74 | The same summaries for FY 2023 | The Census cross-check year |
 
+## Budget and spending so far
+
+How much of a year's budget has been spent, and budgets by program, for the places that publish their budget and their actual spending side by side in one machine-readable dataset (gap 9 of `docs/parity-mn.md`). This is a separate record from the budget books above: its budget figure is the dataset's own (often the budget as amended, or all the spending authority the year has), and it is never compared with, added to or divided by the books' proposed and adopted figures, or Census's.
+
+### Files
+
+| Path | What it holds |
+| --- | --- |
+| `schema/budgets.ts` ("execution") | `BudgetExecutionFile`, its tables, comparisons and gaps, and `validateBudgetExecution` |
+| `pipeline/budgets/run-execution.ts` | The runner: `npx tsx pipeline/budgets/run-execution.ts [--place <placeId>] [--offline]` |
+| `pipeline/budgets/lib/execution.ts` | Download (through `fetch.ts`, so robots.txt and the cache rules are the budget books'), the shared checks, assembly, sources |
+| `pipeline/budgets/lib/execution-soda.ts` | A table from two SoQL queries (`pipeline/lib/soda.ts`): sums grouped by agency (or by agency and program), and the same sums over all the rows |
+| `pipeline/budgets/lib/execution-acfr.ts`, `execution-checkbook.ts`, `execution-book.ts` | The second figures: a printed cell of an annual report's budgetary comparison schedule, a checkbook's year total (`data/checkbooks/`), a budget book's adopted total (`data/budgets/<id>/<cycle>.json`) |
+| `pipeline/budgets/<place>/execution.ts` | One spec per place: the dataset, the columns and their definitions, the years and scopes, and the comparisons. Registered in `pipeline/budgets/places/execution.ts` |
+| `data/budgets/<placeId>/execution.json` | The record |
+| `data/sources/budgets-execution-<placeId>.json`, `data/raw-manifests/budget-execution-<placeId>.json` | One source per query or report; the downloads' URLs and sha256 |
+| `data/raw/budgets/<placeId>/execution/` | The cached query answers and reports (not committed) |
+| `site/pages/budget-execution.ts` | The Budget tab's section; `site/pages/agencies.ts` (`executionCard`) the agency pages' card; `site/ask/execution-facts.ts` what `get_budget` returns |
+| `tests/budgets/execution.test.ts`, `execution-data.test.ts`, `tests/site/budget-execution.test.ts`, `e2e/budget-execution.spec.ts` | Schema, reader and checks on samples; committed data, comparisons and a rebuild from the cache (local); pages and Ask; the browser at 390 and 1280 px with axe |
+
+### The record
+
+A **table** is one fiscal year, one scope and one split:
+
+- `scope`: `all_funds` (every row of the dataset, whatever the publisher counts in it; `basis` says what) or `general_fund` (the rows of the General Fund, by the fund code or category the dataset names). A table never mixes scopes, and its title names its scope.
+- `dimension`: `department`, `fund` or `program`. A program line names the agency it belongs to (`parent`), and its key starts with the agency's.
+- `columns`: the budget, spent and encumbered columns, each with the dataset's field name, its label and its **definition quoted word for word** from the dataset's own column description (the pipeline refuses a definition that differs). A column the publisher doesn't define has `definition: null`, and the page says so.
+- `budgetKind`: which budget figure the source states: `adopted`, `revised` (adopted plus the year's amendments and transfers), `available` (all the spending authority the year has) or `unstated`.
+- `status` and `asOf`: `asOf` is the date the data runs to as the publisher states it (the dataset's "rows last updated" date from its view document, or Austin's `thru_quarter`). A year whose data runs to a date before it ended is `in_progress`, and the page says "spending so far, not the year's total"; otherwise `ended` (the publisher may still post closing entries; the audited figure is the annual report's).
+- Each line and total: `budget`, `spent`, `encumbered` in whole dollars, null where the source states nothing for that row (shown as "Not stated", never zero), and `share`, spent divided by budget to four decimals, null where either is null or the budget isn't positive.
+- `missing`: every year (and scope) in the place's window that the data doesn't have, with the reason, so the page can say it instead of showing nothing or zero. An agency in one year's data and not another's is named under the table.
+
+### Checks
+
+The pipeline refuses to write a place when any of these fails; `tests/budgets/execution-data.test.ts` runs them again on the committed files.
+
+1. **Lines add up** (`execution-lines-sum`): in cents, the grouped query's lines equal the total query's sums, within a cent a line for the portal's floating-point sums; and in whole dollars, within half a dollar a line. The two queries must count the same rows.
+2. **Shares** (`execution-share`): every percent is the row's spent over its budget.
+3. **Status** (`execution-status`): in progress exactly when the as-of date is on or before the year's last day.
+4. **Scopes** (`execution-scopes`): the General Fund's budget and spending are never larger than the same year's all funds.
+5. **Comparisons** (`execution-reconciled`): each comparison's own figure is the table's total (spent, plus encumbered where the other figure counts encumbrances), and the difference is stated.
+
+### Second figures
+
+Every place's totals are set against a second published figure where one exists, and the difference is stated with its reasons in the publishers' own terms (`reconciliations` in the file, shown under "What these figures are").
+
+| Place | Year | Ours | Second figure | Difference |
+| --- | --- | --- | --- | --- |
+| Los Angeles | FY 2025, General Fund | Expenditures plus encumbrances: $9,628,759,874 | FY 2025 ACFR, General Fund budget and actual (budgetary basis), PDF page 68: total expenditures $7,084,411 thousand plus transfers to other funds $2,522,727 thousand = $9,607,138,000 | +$21,621,874 (0.23%): the dataset counts each appropriation's spending to date (after June 30) and today's encumbrances; the ACFR closes at June 30 and lapsed $57.3 million of encumbrances |
+| Mesa | FY 2025, all funds | Amended budget: $2,690,000,000 | FY 2025 ACFR, citywide budgetary comparison schedule, PDF page 126: final budget $2,690,000 thousand | none |
+| Mesa | FY 2025, all funds | Actual expenditures: $1,996,776,010 | The same schedule, actual (budgetary basis): $1,937,895 thousand | +$58,881,010 (3.0%): the dataset leaves out internal transfers and adjustments, is unaudited and updated monthly under current activity assignments |
+| Massachusetts | FY 2025, General Fund | Total Expenses: $62,836,141,750 | CTHRU Statewide Spending (the checkbook, pegc-naaa), fund 0010 payments, budget fiscal year 2025: $50,071,920,792 | +$12,764,220,958 (25.5%): recorded, not explained away. The Comptroller doesn't define what the spending dataset leaves out; by department the budget dataset is larger mostly for the Office of the Comptroller ($5.82 billion), the State Treasurer ($2.25 billion) and the Department of Revenue ($1.48 billion) |
+| Austin | FY 2026, all funds | Expenditures: $7,762,466,526 | eCheckbook payments, fiscal 2026 (the Payees tab): $4,024,967,415 | Scale only: the checkbook leaves out wages and salaries and counts debt service, land and capital payments |
+| San Francisco | FY 2026 and FY 2027, programs | Adopted budget by program: $15,990,860,523 and $16,851,826,113 | The adopted Annual Appropriation Ordinance's net total uses (the Budget tab's figures) | none |
+
+### Places
+
+Triaged December 17, 2026 from the inventory's `budget_enacted` items (14 states and 20 cities marked machine-readable; the record for each is `items.budget_execution` in `data/inventory/<id>.json`, with robots.txt and terms).
+
+| Place | Dataset | What is built |
+| --- | --- | --- |
+| Massachusetts | CTHRU Budgets (kv7m-35wn), public domain | Total Available for Spending against Total Expenses, by department, all funds and the General Fund (fund 0010), fiscal 2022 to 2027 |
+| Los Angeles | City Budget and Expenditures (uyzw-yi8n), CC BY 4.0 | Total Budget against Total Expenditures and Encumbrances, by department, General Fund only (fund 100), budget fiscal years 2022 to 2027. Other funds record spending with no budget in the dataset (Water and Power, Airports, Harbor, pensions), so no all-funds percent is shown |
+| Mesa | Open Budget Expenses (29q3-4ewh), CC BY-NC-SA 3.0 US | Amended Budget against Actual Expenditures, by department, all funds and the General Fund, fiscal 2022 to 2027 |
+| Austin | Program Budget Operating Budget Vs Expense (g5k8-8sud), public domain | Budget against expenditures through the fourth quarter of fiscal 2026, by department (all funds and the General Fund, fund 1000) and by program. Only the current year is published; the columns are undefined, so the budget figure is "unstated" |
+| San Francisco | Budget (xdgd-c79v), PDDL | The adopted budget by program within each department, fiscal 2026 and 2027; no spending (the Spending and Revenue dataset records more fiscal 2025 spending than the whole ordinance, and neither says how they relate) |
+
+Held, with the reason (each also in the inventory):
+
+- **Connecticut** (43fc-9893): its budget column is "Recommended Amount", undefined, and not the enacted appropriation (FY 2025 General Fund $23.95 billion against $22.99 billion gross appropriations in the act).
+- **Houston** (the Budget dataset): each year's Actuals column is an undated year-to-date snapshot taken when the resource was published (FY 2025: $1.33 billion against $8.33 billion adopted).
+- **Charlotte**: one Amount column whose basis (adopted or actual) isn't stated.
+- **Hawaii**: robots.txt disallows the CKAN API for all agents. **New Hampshire** and **Vermont**: robots.txt unreadable from the workspace, so the guard refuses the host.
+- **Not budget against actual**: Maryland (one version a year, nothing after fiscal 2021), New York (disbursements with no budget column; appropriations are another measure), Honolulu (a year's budget and actuals are in datasets a year apart), and the places whose data are appropriations only (California's download needs the page's scripts; Delaware, Illinois, Indiana, Virginia, Sacramento, Chicago, New York City, Philadelphia, Providence).
+- **Candidates for the next pass**: Dallas (budget, encumbrances and expenditures for 2026 and 2027, columns undefined), Burlington (General Fund budget, actuals and encumbrances, undefined), Nashville (budget to actual, latest years to confirm), New Mexico (portal CSV to check), San Diego (actuals file to match), Nebraska (CSV form to check); and budget-only program breakdowns for Boston, Seattle, Raleigh, Las Vegas, Delaware and New York.
+
+### On the site
+
+- **Budget tab**, after "Proposed versus adopted": "Budget and spending so far": every year and scope on file in one table (budget, spent, percent, in progress or ended, and the years the data leaves out, in words); then, side by side on a wide screen, the latest year and the last ended year, each a sortable table of agencies (budget, spent, encumbered where published, percent), with the date the data runs to and the funds counted. Then "Budget by program" where published, and "What these figures are": the source's definitions, quoted, and the comparisons above.
+- **Agency pages**: "Budget and spending so far", year by year, only where an agency's line in the dataset has exactly the key of one of the crosswalk's budget names for it (`site/pages/agency-join.ts`, `executionFacts`); a year with no such line, or more than one, says so. Of the agencies with pages, Massachusetts matches 147 of 156, Mesa 35 of 35 and Los Angeles 23 of 45; Austin's dataset names departments "Austin Police" and so on, which match none, and San Francisco's tables are by program only.
+- **Ask AI**: `get_budget` adds `spending_so_far` (each year's totals with its status and as-of date, the largest lines, the comparisons and the years not in the data) and `programs`.
+
+Size: the five files are 1.3 MB in `data/`, and the section adds under 250 KB of HTML to each of the five Budget tabs (sortable tables print plain figures, with one receipt chip per table).
+
 ## Known limits
 
 - The property tax levy (Minneapolis's levy components and five-year path) is not modeled; it needs its own measure with a basis per state's levy law.
 - El Paso's proposed figures by department are derived from Schedule A, and proposed general-fund positions are not given (Schedule B does not say which fund pays for the positions it changes).
-- Only the summary tables are read. Program, division and line-item detail stays in the books.
+- Only the summary tables are read. Program, division and line-item detail stays in the books, except the program breakdowns read from publishers' datasets ("Budget and spending so far").
 - A table printed as an image cannot be read; a place whose summary tables are images needs OCR, which this pipeline does not do.

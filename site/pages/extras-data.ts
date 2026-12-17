@@ -3,7 +3,11 @@
 // (Budget) and its transparency evidence. Each is looked up by the place's id in whatever the
 // build loaded, so a file that lands in data/ shows up with no code naming the place.
 import type { AgencyCrosswalk } from "../../schema/agencies.ts";
-import type { BudgetCensusCrosscheck, BudgetCycleFile } from "../../schema/budgets.ts";
+import type {
+  BudgetCensusCrosscheck,
+  BudgetCycleFile,
+  BudgetExecutionFile,
+} from "../../schema/budgets.ts";
 import type { PayeeLedgerFile } from "../../schema/checkbook-payees.ts";
 import type { GrantsFile } from "../../schema/grants.ts";
 import type { ContractsFile } from "../../schema/contracts.ts";
@@ -23,6 +27,8 @@ export type PensionFile = StatePensionFile | CityPensionFile;
 export interface PlaceBudgets {
   cycles: readonly BudgetCycleFile[];
   crosscheck: BudgetCensusCrosscheck | null;
+  /** Budget against actual spending (data/budgets/<id>/execution.json), where published. */
+  execution?: BudgetExecutionFile | null;
 }
 
 /** What the build loaded beyond Census finances; every map is keyed by place id. */
@@ -70,6 +76,7 @@ export interface PlaceExtras {
   pensions: PensionFile | null;
   budgets: readonly BudgetCycleFile[];
   crosscheck: BudgetCensusCrosscheck | null;
+  execution: BudgetExecutionFile | null;
   transparency: boolean;
   /** The workforce records for a scope, oldest first, when the latest has a value. */
   workforceFor: (scope: Scope) => WorkforceRecord[] | null;
@@ -97,6 +104,7 @@ export function extras(data: SiteData, file: PlaceFile): PlaceExtras {
     pensions,
     budgets: budgets?.cycles ?? [],
     crosscheck: budgets?.crosscheck ?? null,
+    execution: budgets?.execution ?? null,
     transparency: x.transparency.has(id) || hasEvidencePage(data, id),
     workforceFor: (scope) => {
       if (workforce === null || scope === "federal") return null;

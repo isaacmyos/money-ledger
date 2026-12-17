@@ -290,7 +290,7 @@ export function assembleExecution(
   };
 }
 
-/** One source per downloaded document, for data/sources/budget-execution-<placeId>.json. */
+/** One source per downloaded document, for data/sources/budgets-execution-<placeId>.json. */
 export function executionSources(
   spec: ExecutionPlaceSpec,
   docs: ReadonlyMap<string, { spec: ExecutionDocSpec; document: BudgetDocument }>,

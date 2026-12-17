@@ -4,12 +4,13 @@
 // that name it, side by side on a wide screen. Each block says its own year and source; a layer
 // the agency isn't in says so in one line and shows no figure.
 import { MIN_LAYERS, type AgencyCrosswalk } from "../../schema/agencies.ts";
-import type { BudgetLine } from "../../schema/budgets.ts";
+import type { BudgetLine, ExecutionLine } from "../../schema/budgets.ts";
+import { BUDGET_KIND_WORDS } from "./budget-execution.ts";
 import { INDIVIDUALS_LABEL } from "../../schema/checkbook.ts";
 import type { Amount } from "../../schema/types.ts";
 import { card, grid, kpis, note, nstats, pageHead, stack, type Kpi } from "../ui/components/kit.ts";
 import { figure } from "../ui/figure.ts";
-import { count, money, show, wholeChange } from "../ui/format.ts";
+import { count, date, money, percent, show, wholeChange } from "../ui/format.ts";
 import { esc as escape } from "../ui/html.ts";
 import { agencyWords, capitalWord } from "./agency-words.ts";
 import { layersWithData, placeAgencies, type AgencyFacts } from "./agency-join.ts";
@@ -176,6 +177,48 @@ function budgetCard(c: Context, a: AgencyFacts): string {
   });
 }
 
+/** Its budget against spending, year by year, from the place's own dataset (budget-execution.ts). */
+function executionCard(c: Context, a: AgencyFacts): string {
+  const e = a.execution!;
+  // One scope, so a half-width card stays one row a year: all funds where the source has them
+  // for this agency (the agency as a whole), else the General Fund. The Budget tab has both.
+  const scope = e.rows.some((r) => r.table.scope === "all_funds") ? "all_funds" : "general_fund";
+  const mine = e.rows.filter((r) => r.table.scope === scope);
+  const enc = mine.some((r) => r.table.columns.encumbered !== null);
+  const all = [
+    ...mine.map((r) => ({ t: r.table, l: r.line as ExecutionLine | null })),
+    ...e.absent.filter((t) => t.scope === scope).map((t) => ({ t, l: null })),
+  ].sort((x, y) => y.t.fiscalYear - x.t.fiscalYear);
+  const amount = (n: number | null) =>
+    n === null ? `<span class="muted">Not stated</span>` : esc(money(n));
+  const rows = all
+    .map(({ t, l }) => {
+      const head = `<th scope="row">Fiscal ${t.fiscalYear}${t.status === "in_progress" ? `<span class="st-sub">In progress, as of ${esc(date(t.asOf, "short"))}</span>` : ""}</th>`;
+      if (l === null)
+        return `<tr>${head}<td class="st-note" colspan="${enc ? 4 : 3}"><span class="muted">No line in this year's data matches this ${esc(a.crosswalk.unit.one)} exactly; left out, not zero.</span></td></tr>`;
+      return `<tr>${head}<td class="st-num">${amount(l.budget)}</td><td class="st-num">${amount(l.spent)}</td>${enc ? `<td class="st-num">${t.columns.encumbered === null ? `<span class="muted">—</span>` : amount(l.encumbered)}</td>` : ""}<td class="st-num">${l.share === null ? `<span class="muted">Not computed</span>` : esc(percent(l.share))}</td></tr>`;
+    })
+    .join("");
+  const lead = [...mine].sort((x, y) => y.table.fiscalYear - x.table.fiscalYear)[0]!;
+  const funds = scope === "all_funds" ? "all funds" : "the General Fund";
+  return card({
+    id: "ag-spending",
+    title: "Budget and spending so far",
+    cap: `${esc(capitalWord(funds))}, from ${esc(e.file.publisher)}'s ${esc(e.file.dataset.title)}, where its line is “${esc(lead.line.original)}”: ${esc(BUDGET_KIND_WORDS[lead.table.budgetKind])} (“${esc(lead.table.columns.budget.label)}”) beside what was spent (“${esc(lead.table.columns.spent?.label ?? "")}”). A year in progress counts spending so far.`,
+    body: `<div class="st-wrap" tabindex="0" role="region" aria-label="${esc(`${a.entry.name}: budget and spending`)}"><table class="st-table"><caption class="sr">${esc(`${a.entry.name}: budget and spending by year, ${funds}`)}</caption><thead><tr><th scope="col">Year</th><th scope="col" class="st-num">Budget</th><th scope="col" class="st-num">Spent</th>${enc ? `<th scope="col" class="st-num">Encumbered</th>` : ""}<th scope="col" class="st-num">% spent</th></tr></thead><tbody>${rows}</tbody></table></div><p class="cap"><a href="/${esc(c.file.place.slug)}/budget/#spending-so-far">Every ${esc(a.crosswalk.unit.one)}'s spending so far</a>${scope === "all_funds" && e.rows.some((r) => r.table.scope === "general_fund") ? ", and the General Fund's," : ""} with the definitions and sources, on the Budget tab.</p>`,
+    foot: chips(
+      sourceChip(
+        c.data,
+        e.file.documents.find((d) => d.id === lead.line.doc)?.sourceId ?? "",
+        `${lead.table.title}, fiscal ${lead.table.fiscalYear}`,
+        [],
+        undefined,
+        `fiscal ${lead.table.fiscalYear}`,
+      ),
+    ),
+  });
+}
+
 function staffCard(c: Context, a: AgencyFacts): string {
   const p = a.payroll!;
   const scope = payrollScope(c.file);
@@ -272,6 +315,11 @@ function missingLines(c: Context, a: AgencyFacts): string[] {
         ? `<strong>Budget:</strong> there's no budget for ${esc(c.inName)} on this site. <a href="/${esc(c.file.place.slug)}/budget/">Why</a>.`
         : `<strong>Budget:</strong> the latest budget on this site (${esc(x.budgets.at(-1)!.cycleLabel)}) has no line this site matches to this ${esc(unit)}.`,
     );
+  // Said only where the place publishes budget against actual; elsewhere the Budget tab says so.
+  if (a.execution === null && x.execution !== null && a.budget !== null)
+    lines.push(
+      `<strong>Budget and spending so far:</strong> no line in ${esc(x.execution.dataset.title)} matches this ${esc(unit)}'s budget name exactly, so its spending isn't shown. <a href="/${esc(c.file.place.slug)}/budget/#spending-so-far">Every line</a>.`,
+    );
   if (a.payroll === null)
     lines.push(
       x.payrollFor(payrollScope(c.file)) === null
@@ -357,6 +405,7 @@ function agencyPage(c: Context, x: AgencyCrosswalk, a: AgencyFacts): AgencyPage 
   ].filter((s) => s !== "");
   const mid = [
     a.budget === null ? "" : budgetCard(c, a),
+    a.execution === null ? "" : executionCard(c, a),
     a.payroll === null ? "" : staffCard(c, a),
   ].filter((s) => s !== "");
   const blocks = [...top, ...mid];
@@ -371,6 +420,7 @@ function agencyPage(c: Context, x: AgencyCrosswalk, a: AgencyFacts): AgencyPage 
         [
           a.checkbook === null ? null : "what the checkbook paid it and whom it paid",
           a.budget === null ? null : "its budget",
+          a.execution === null ? null : "how much of it was spent",
           a.payroll === null ? null : "its staff",
           a.findings.length === 0 ? null : "the audit findings that name it",
         ].filter((x) => x !== null),
