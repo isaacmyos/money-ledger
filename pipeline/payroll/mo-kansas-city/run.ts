@@ -36,7 +36,10 @@ const BASIS: YearBasis = { kind: "calendar" };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
 const pct = (a: number, b: number) => `${Math.abs(((a - b) / b) * 100).toFixed(1)} percent`;
 
-type Line = { ft: number; pt: number };
+interface Line {
+  ft: number;
+  pt: number;
+}
 
 /** Census's function lines for the City government, by year (data/workforce/2938000.json). */
 export function censusLines(repoRoot: string): Map<number, Record<string, Line>> {
@@ -45,7 +48,7 @@ export function censusLines(repoRoot: string): Map<number, Record<string, Line>>
   const out = new Map<number, Record<string, Line>>();
   for (const r of file.records) {
     if (r.scope !== "city_government" || r.byFunction.kind !== "value") continue;
-    out.set(r.year, r.byFunction.lines as Record<string, Line>);
+    out.set(r.year, r.byFunction.lines);
   }
   return out;
 }
@@ -90,11 +93,11 @@ async function main(): Promise<void> {
   const published = KC_COUNTS.filter((c) => c.year !== null);
   const years: YearResult[] = [];
   for (const c of published) {
-    const y = c.year!;
+    const y = c.year;
     const res = aggregateYear({
       period: yearPeriod(BASIS, y),
       // The City's own day for the count (the column's description or name).
-      headcountDate: c.date!,
+      headcountDate: c.date,
       positions: kcPositions(table, c.as, y),
       earnings: [],
       dedupe: "sum",
@@ -143,7 +146,7 @@ async function main(): Promise<void> {
     return kcCount(d, c);
   };
   const noPolice = published.map((c) => {
-    const yr = c.year!;
+    const yr = c.year;
     const all = aspep.get(yr)!.employees;
     const police = census(lines.get(yr)!, KC_POLICE);
     const ours = sumOf(table, c.as);
@@ -151,7 +154,7 @@ async function main(): Promise<void> {
   });
   const [a, b] = noPolice as [(typeof noPolice)[0], (typeof noPolice)[0]];
   const last = published.at(-1)!;
-  const ly = last.year!;
+  const ly = last.year;
   const lc = lines.get(ly)!;
   const pairs = KC_CENSUS_PAIRS.map(
     (p) =>

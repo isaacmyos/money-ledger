@@ -108,7 +108,7 @@ function fundName(printed: string): string {
       printed,
     )
   )
-    return /COVID relief/.test(printed)
+    return printed.includes("COVID relief")
       ? "Federal payment funds requested from Congress (Federal Portion Budget Request Act) and federal payment funds for COVID relief"
       : "Federal payment funds requested from Congress (Federal Portion Budget Request Act)";
   return printed.charAt(0).toUpperCase() + printed.slice(1);

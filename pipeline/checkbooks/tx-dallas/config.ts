@@ -180,8 +180,8 @@ export const CARDHOLDER_TYPE = "purchasing-card holder (vendor code PC)";
 /** Employee and cardholder vendor codes: the City's own record that the payee is a person. */
 export function dallasVendorCodeType(vcode: string): string | null {
   const code = vcode.trim().toUpperCase();
-  if (/^EMP/.test(code) || /^88\d{4}$/.test(code)) return EMPLOYEE_TYPE;
-  if (/^PC/.test(code)) return CARDHOLDER_TYPE;
+  if (code.startsWith("EMP") || /^88\d{4}$/.test(code)) return EMPLOYEE_TYPE;
+  if (code.startsWith("PC")) return CARDHOLDER_TYPE;
   return null;
 }
 

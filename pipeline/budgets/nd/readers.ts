@@ -199,7 +199,7 @@ export function readLegislativeAppropriations(pages: string[], minRows = 50): Ag
       const sub = SUB_ROW.exec(line);
       const m =
         AGENCY_ROW.exec(line) ?? (sub ? [sub[0], rows.at(-1)?.number ?? "", sub[1], sub[2]] : null);
-      if (!m || (sub && /^Total/.test(sub[1] ?? ""))) continue;
+      if (!m || (sub && (sub[1] ?? "").startsWith("Total"))) continue;
       if (sub && rows.length === 0)
         throw new Error(`appropriations: "${collapse(line)}" under no budget`);
       const cells = place(line);
@@ -236,7 +236,7 @@ export interface FundSplit {
  */
 export function readAppropriationsSummary(text: string, biennium: string): FundSplit {
   const lines = text.split("\n");
-  const start = lines.findIndex((l) => /TOTAL APPROPRIATIONS SUMMARY/.test(l));
+  const start = lines.findIndex((l) => l.includes("TOTAL APPROPRIATIONS SUMMARY"));
   if (start < 0) throw new Error("summary: no TOTAL APPROPRIATIONS SUMMARY");
   const row = (label: string) => {
     const re = new RegExp(`^\\s*${label}\\s{2,}(.*)$`);
@@ -256,7 +256,7 @@ export function readAppropriationsSummary(text: string, biennium: string): FundS
   if (generalFund + estimatedIncome !== totalAllFunds)
     throw new Error("summary: general fund and estimated income do not add to all funds");
   const head = lines.slice(start + 1, start + 8).join(" ");
-  if (!new RegExp(`${biennium}\\b`).test(head) || !/Legislative/.test(head))
+  if (!new RegExp(`${biennium}\\b`).test(head) || !head.includes("Legislative"))
     throw new Error(`summary: no ${biennium} legislative appropriations column`);
   return {
     generalFund,
@@ -292,7 +292,7 @@ export function readRevenueByMajorSource(text: string, biennium: string): Revenu
   if (at < 0 || head.slice(at + biennium.length).trim() !== "")
     throw new Error(`revenue: ${biennium} is not the last column`);
   const above = collapse(lines.slice(Math.max(0, headAt - 3), headAt).join(" "));
-  if (!/Executive/.test(above) || !/Forecast$/.test(above))
+  if (!above.includes("Executive") || !above.endsWith("Forecast"))
     throw new Error("revenue: the last column is not headed Executive Forecast");
   // The headings are centred over their columns and the figures right-aligned: the forecast
   // column's right edge is where most rows' last figure ends (a row blank in that column ends

@@ -57,7 +57,7 @@ export function makeFeedbackHandler(deps: Deps): (req: Req, res: ServerResponse)
       return json(res, 405, { error: "Method not allowed" }, { Allow: "GET, POST" });
     if (token === "")
       return json(res, 503, { error: "The feedback form is turned off.", code: "off" });
-    if (!store.redis && env["FEEDBACK_ALLOW_MEMORY"] !== "1")
+    if (!store.redis && env.FEEDBACK_ALLOW_MEMORY !== "1")
       return json(res, 503, {
         error: "The feedback form isn't set up yet (no storage).",
         code: "not_configured",

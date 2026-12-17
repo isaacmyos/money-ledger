@@ -43,7 +43,9 @@ const tokenRe = (mode: FigureMode) => new RegExp(`${mode === "money" ? MONEY : F
 
 /** Text-layer characters that are not part of the printed page (see the header). */
 export function cleanLine(line: string): string {
-  const kept = [...line].map((c) => (/[\x20-\x7E‘’“”–—]/.test(c) ? c : " ")).join("");
+  const kept = Array.from(line)
+    .map((c) => (/[\x20-\x7E‘’“”–—]/.test(c) ? c : " "))
+    .join("");
   // Lone characters between spaces that no label or figure in these tables prints: marker glyphs
   // (the October drafts' markers run through the lowercase letters and "{|}~").
   // A marker can also touch the capital that starts a line ("nGeneral Government"); no label in
@@ -189,7 +191,7 @@ export function pageLabelOf(ctx: PlaceContext, doc: string, page: number): strin
     .split("\n")
     .map((l) => cleanLine(l));
   const folio = new RegExp(`(^|\\s)${page}($|\\s)`);
-  if (!lines.some((l) => folio.test(l) && (/^\d+$/.test(l) || /Proposed Budget/.test(l))))
+  if (!lines.some((l) => folio.test(l) && (/^\d+$/.test(l) || l.includes("Proposed Budget"))))
     throw new Error(`${doc} p${page}: no folio ${page}`);
   return `printed page ${page}`;
 }

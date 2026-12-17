@@ -196,7 +196,7 @@ function sectionHeading(lines: string[], i: number): { number: number; name: str
   if (!m) return null;
   let name = m[2] ?? "";
   // A long name wraps after a comma ("Behavioral Health and Developmental Disabilities,").
-  if (/,$/.test(name)) {
+  if (name.endsWith(",")) {
     const next = (lines[i + 1] ?? "").trim();
     if (next && splitLine(next).figures.length === 0) name = `${name} ${next}`;
   }
@@ -236,7 +236,10 @@ export function readActSections(text: PageText, layout: ActLayout, pages: number
   return out;
 }
 
-type BlockLine = { line: string; page: number };
+interface BlockLine {
+  line: string;
+  page: number;
+}
 
 function lcSection(
   heading: { number: number; name: string },
@@ -268,7 +271,7 @@ function trackingSection(
   let stateGeneralFunds: ActFigure | null = null;
   for (const { line, page: p } of block) {
     if (/^\s*Section \d+:/.test(line)) break;
-    if (/Section Total - Final/.test(line)) {
+    if (line.includes("Section Total - Final")) {
       final = true;
       continue;
     }

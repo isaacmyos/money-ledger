@@ -294,7 +294,7 @@ export function sentence(c: Context): string {
  */
 export function estimateNotice(c: Context): string | undefined {
   const share = c.latest.imputedShare;
-  if (share === undefined || !share.mostlyEstimated) return undefined;
+  if (!share?.mostlyEstimated) return undefined;
   const items =
     share.imputedItems === share.totalItems
       ? `all ${share.totalItems} items`
@@ -773,7 +773,7 @@ export function yearNotes(c: Context, series: Series): ChartNote[] {
         if (ROUTINE.some((re) => re.test(n)) || !seriesOf(n).includes(series)) continue;
         add(n, r.fiscalYear);
         // COVID-19 relief is on every year it was paid; it explains no single year's figure.
-        if (!/^Federal aid includes federal COVID-19/.test(n)) explained = true;
+        if (!n.startsWith("Federal aid includes federal COVID-19")) explained = true;
       }
     }
     // The first-screen sentence on what Census leaves out, for a year whose own notes don't
@@ -1078,7 +1078,7 @@ function stateAgenciesNote(c: Context, flows: FlowsPlaceFile & CityFlows): strin
  * population receipt names it ("Resident population of Raleigh (Raleigh city)"), for its year.
  */
 function populationNote(c: Context, year: number): string | undefined {
-  const note = c.latest.receipts["population"]?.note;
+  const note = c.latest.receipts.population?.note;
   return note?.replace(/ on July 1, \d{4}\.$/, ` on July 1, ${year}.`);
 }
 

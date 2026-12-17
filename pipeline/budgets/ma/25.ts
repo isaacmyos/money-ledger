@@ -723,7 +723,8 @@ const ENACTED_REVENUE_BASIS: Record<"all" | "general", string> = {
 /** The PDF pages that may hold Section 1A: from the page that opens it, three pages on. */
 function section1aPages(ctx: PlaceContext, doc: string): number[] {
   for (let page = 1; page <= 8; page += 1)
-    if (/SECTION 1A\./.test(ctx.pageText(doc, page))) return [page, page + 1, page + 2, page + 3];
+    if (ctx.pageText(doc, page).includes("SECTION 1A."))
+      return [page, page + 1, page + 2, page + 3];
   throw new Error(`${doc}: no SECTION 1A in its first 8 pages`);
 }
 
@@ -866,7 +867,7 @@ function events(ctx: PlaceContext, y: Year): BudgetEvent[] {
     : event(
         "adopted",
         y.signed,
-        `The Governor signs the General Appropriations Act (${y.chapter})${/in part/.test(y.signed[1]) ? ", with vetoes" : ""}`,
+        `The Governor signs the General Appropriations Act (${y.chapter})${y.signed[1].includes("in part") ? ", with vetoes" : ""}`,
         conference,
         y.conferenceBill,
       );

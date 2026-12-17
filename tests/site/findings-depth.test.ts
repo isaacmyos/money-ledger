@@ -125,6 +125,6 @@ describe("search and Ask", () => {
     expect(JSON.stringify(o.state_auditor_reports)).toContain("Legislative Auditor");
     expect(o.summary.join(" ")).toMatch(/never add them together/);
     const ak = runTool(facts, "get_audits", { place: "Alaska" }) as Record<string, unknown>;
-    expect(String(ak["state_auditor_reports"])).toContain("automated tools");
+    expect(String(ak.state_auditor_reports)).toContain("automated tools");
   });
 });

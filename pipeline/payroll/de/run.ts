@@ -78,10 +78,13 @@ function censusRecords(repoRoot: string): Map<number, WorkforceRecord> {
   );
 }
 
-type Line = { ft: number; pt: number };
+interface Line {
+  ft: number;
+  pt: number;
+}
 function censusLines(r: WorkforceRecord): Record<string, Line> {
   if (r.byFunction.kind !== "value") throw new Error(`Census ${r.year}: no functions`);
-  return r.byFunction.lines as Record<string, Line>;
+  return r.byFunction.lines;
 }
 function censusHigherEd(r: WorkforceRecord): { people: number; partTime: number } {
   const lines = censusLines(r);

@@ -8,7 +8,10 @@ import { cachePayrollFileWithRetry, type PayrollFetchOptions } from "../lib/fetc
 import { countUrl, NSH, NSH_ALL_YEARS, peopleUrl, rowsUrl, totalsUrl } from "./config.ts";
 import { arcgisCount, readArcgis } from "../../lib/arcgis.ts";
 
-type Cached = { path: string; entry: RawFileEntry };
+interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface NshRaw {
   item: Cached;

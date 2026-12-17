@@ -21,7 +21,10 @@ import {
 import { z } from "zod";
 import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
 
-export type Cached = { path: string; entry: RawFileEntry };
+export interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface MemRaw {
   item: Cached;

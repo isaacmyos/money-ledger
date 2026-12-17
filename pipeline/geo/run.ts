@@ -135,23 +135,23 @@ async function main(): Promise<void> {
   };
   const collection = await shapefile.read(read(".shp"), read(".dbf"));
   const features = collection.features.filter(
-    (f) => !TERRITORY_FIPS.has(String(f.properties?.["STATEFP"])),
+    (f) => !TERRITORY_FIPS.has(String(f.properties?.STATEFP)),
   );
   if (features.length !== 51)
     throw new Error(`Expected 50 states and DC, found ${features.length}`);
 
-  const projected = projectAndSimplify(features, (f) => String(f.properties?.["STATEFP"]));
+  const projected = projectAndSimplify(features, (f) => String(f.properties?.STATEFP));
   const states: GeoState[] = features
     .map((f) => {
-      const fips = String(f.properties?.["STATEFP"]);
-      const abbr = String(f.properties?.["STUSPS"]);
+      const fips = String(f.properties?.STATEFP);
+      const abbr = String(f.properties?.STUSPS);
       const shape = projected.get(fips);
       if (shape === undefined) throw new Error(`No shape for ${fips}`);
       const [lx, ly] = labelPoint(shape.polygons.map((p) => p[0] ?? []));
       const nudge = LABEL_NUDGES[abbr] ?? [0, 0];
       const base: GeoState = {
         fips,
-        name: String(f.properties?.["NAME"]),
+        name: String(f.properties?.NAME),
         abbr,
         d: pathOf(shape.polygons),
         labelX: round(lx + nudge[0]),

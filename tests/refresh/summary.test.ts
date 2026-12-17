@@ -34,7 +34,7 @@ const fixture: Layer = {
         if (!r.success) throw new Error(`${label} does not have the expected shape`);
         return r.data;
       },
-      summarize: ((file: z.infer<typeof yearFile>): Series[] =>
+      summarize: (file: z.infer<typeof yearFile>): Series[] =>
         series(
           file.placeId,
           "total",
@@ -45,7 +45,7 @@ const fixture: Layer = {
             value: y.total,
             settled: y.complete,
           })),
-        )) as never,
+        ),
     },
   ],
   receipts: { sources: ["data/sources/fixture.json"], manifests: [] },

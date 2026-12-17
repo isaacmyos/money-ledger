@@ -410,9 +410,9 @@ function fundingSourceTable(ctx: PlaceContext, docId: string, year: number): Bud
   let page = 0;
   for (let p = 1; p <= pages && page === 0; p++)
     if (
-      /State Budget Summary by Funding Source \(in thousands of dollars\)/.test(
-        ctx.pageText(docId, p),
-      )
+      ctx
+        .pageText(docId, p)
+        .includes("State Budget Summary by Funding Source (in thousands of dollars)")
     )
       page = p;
   if (page === 0) throw new Error(`${docId}: no Table 1`);
@@ -427,8 +427,8 @@ function fundingSourceTable(ctx: PlaceContext, docId: string, year: number): Bud
   const column = years.lastIndexOf(yy);
   if (
     column < 4 ||
-    !lines.some((l) => /GOVERNOR'S/.test(l)) ||
-    !lines.some((l) => /RECOMMENDATION/.test(l))
+    !lines.some((l) => l.includes("GOVERNOR'S")) ||
+    !lines.some((l) => l.includes("RECOMMENDATION"))
   )
     throw new Error(`${docId}: no Governor's Recommendation column for ${yy}`);
   const columnLabel = `GOVERNOR'S RECOMMENDATION ${yy}`;

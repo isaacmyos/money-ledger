@@ -450,7 +450,7 @@ function snapshotOf(ctx: PlaceContext, b: Book): BudgetSnapshot {
 
   // The tables print the same figures in several places; requiring them to agree confirms each
   // was read from the budget year's column of the right table.
-  const where = `${doc}`;
+  const where = doc;
   agree(
     lineAmount(t1, /^General Fund$/),
     s1Spending.total.amount,

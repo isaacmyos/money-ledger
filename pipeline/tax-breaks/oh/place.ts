@@ -78,8 +78,8 @@ const furniture = (s: string): boolean =>
   s === "" ||
   /^Page \d+ of \d+/.test(s) ||
   s === "Tax Expenditure Report" ||
-  /^General Revenue Fund Revenue Foregone/.test(s) ||
-  /^\(dollars in millions\)/.test(s) ||
+  s.startsWith("General Revenue Fund Revenue Foregone") ||
+  s.startsWith("(dollars in millions)") ||
   /^FY 2024\s+FY 2025/.test(s) ||
   s === "Code";
 
@@ -105,7 +105,7 @@ function read(text: string): { items: Item[]; totals: Map<string, string[]>; gra
     "Grand Total All Taxes",
   ]);
   let footnote = false;
-  const join = (a: string, b: string): string => (/-$/.test(a) ? `${a}${b}` : `${a} ${b}`);
+  const join = (a: string, b: string): string => (a.endsWith("-") ? `${a}${b}` : `${a} ${b}`);
   for (const raw of tableLines(text)) {
     // A page's footnotes run from their number, alone at the margin, to the page's footer.
     if (/^\d{1,2}$/.test(raw.trim()) && /^\s{0,2}\d/.test(raw)) footnote = true;
@@ -135,7 +135,7 @@ function read(text: string): { items: Item[]; totals: Map<string, string[]>; gra
     }
     if (TAXES.some((t) => lead.startsWith(t.tax)) && /^\s{0,2}\S/.test(raw) && !v) {
       // The tax's own line, and "-- continued" on later pages.
-      group = /continued/.test(lead) ? group : null;
+      group = lead.includes("continued") ? group : null;
       groupOpen = false;
       continue;
     }
@@ -204,7 +204,7 @@ export const ohio: TaxBreaksPlace = {
       "FY 2026-2027 Tax Expenditure Report",
     );
     const text = pdfLayoutText(pdf.path);
-    if (!/FY 2026-2027 Tax Expenditure Estimates Table/.test(text))
+    if (!text.includes("FY 2026-2027 Tax Expenditure Estimates Table"))
       throw new Error("Not the FY 2026-2027 report");
     const flat = text.replace(/\s+/g, " ");
     const { items, totals, grand } = read(text);

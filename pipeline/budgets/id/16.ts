@@ -668,7 +668,7 @@ function govRecTables(
   try {
     swTotal = sw.total ? at(sw.total) : null;
   } catch (error) {
-    if (!/cut off/.test(String(error))) throw error;
+    if (!String(error).includes("cut off")) throw error;
     swTotal = null;
   }
   if (sw.total && swTotal !== null) {

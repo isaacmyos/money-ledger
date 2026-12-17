@@ -446,7 +446,7 @@ function folioOf(ctx: PlaceContext, doc: string, page: number): string {
 function read(ctx: PlaceContext, id: string, part1Page: number, edition: string): Reading {
   const lineNumbers = id.startsWith("bill-");
   const all = wholeDocumentPages(ctx.doc(id).absPath);
-  const part1 = all.findIndex((p) => /TOTAL FOR PART 1: OPERATING EXPENSES/.test(p)) + 1;
+  const part1 = all.findIndex((p) => p.includes("TOTAL FOR PART 1: OPERATING EXPENSES")) + 1;
   if (part1 !== part1Page)
     throw new Error(`${id}: TOTAL FOR PART 1 is on page ${part1}, expected ${part1Page}`);
   const wanted = new Set<number>();

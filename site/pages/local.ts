@@ -337,14 +337,14 @@ export function localTab(c: Context): string {
     },
   ]);
   const types = LOCAL_TYPES.filter((type) => (t.byType[type]?.[T.units] ?? 0) > 0);
-  const maxType = Math.max(...types.map((type) => t.byType[type]![T.spending]!));
+  const maxType = Math.max(...types.map((type) => t.byType[type][T.spending]!));
   const byType = card({
     id: "lg-types",
     title: "By kind of government",
     cap: `What each kind spent in ${lead}, its own totals. Counties and school districts pass some of it to other local governments, so the kinds add up to more than the total.`,
     body: barRows(
       types.map((type) => {
-        const x = t.byType[type]!;
+        const x = t.byType[type];
         return {
           name: esc(typeMany(type)),
           small: esc(
@@ -476,7 +476,9 @@ function reconcileCard(c: Context, f: LocalFile): string {
       const units = f.totals.find((t) => t.year === y)!;
       const n = LOCAL_TYPES.reduce((a, type) => a + (units.byType[type]?.[T.units] ?? 0), 0);
       const words = complete
-        ? `${total.ratio === 1 ? "Equal" : `${percent(total.ratio)} of Census's total`}`
+        ? total.ratio === 1
+          ? "Equal"
+          : `${percent(total.ratio)} of Census's total`
         : `${percent(total.ratio)} of Census's estimate`;
       return `<tr><th scope="row">${y}${complete ? " (every government)" : ""}</th><td class="st-num">${esc(count(n))}</td><td class="st-num">${esc(money(total.ours * 1000))}</td><td class="st-num">${esc(money(total.theirs * 1000))}</td><td>${esc(words)}</td></tr>`;
     })

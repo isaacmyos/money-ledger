@@ -82,7 +82,7 @@ function readSheet(file: string, n: number): string[][] {
     for (const c of r[1]!.matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>(.*?)<\/c>)/gs)) {
       const col = c[1]!.charCodeAt(0) - 65;
       const v = /<v>(.*?)<\/v>/s.exec(c[3] ?? "")?.[1];
-      row[col] = v === undefined ? "" : /t="s"/.test(c[2]!) ? shared[Number(v)]! : unxml(v);
+      row[col] = v === undefined ? "" : c[2]!.includes('t="s"') ? shared[Number(v)]! : unxml(v);
     }
     rows.push(row);
   }
@@ -127,7 +127,7 @@ async function main() {
     const found: Evidence[] = [];
     for (const [idStr, { criterion }] of Object.entries(INDICATORS)) {
       const byYear = credit.get(`${name}|${idStr}`);
-      if (!byYear || !byYear.has(2019)) continue;
+      if (!byYear?.has(2019)) continue;
       const latest = byYear.get(2019)!;
       const years = [...byYear.keys()].sort();
       const varies = new Set(byYear.values()).size > 1;

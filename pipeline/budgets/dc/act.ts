@@ -62,7 +62,7 @@ function blocks(html: string): { tag: string; attrs: string; text: string }[] {
     // A paragraph with no class continues the one before it: the Law Library sometimes splits an
     // agency's paragraph in two ("... $90,588,515 (including" / "$47,842,780 from local funds ...").
     const last = out.at(-1);
-    if (block.tag === "p" && !/class=/.test(block.attrs) && last && last.tag === "p")
+    if (block.tag === "p" && !block.attrs.includes("class=") && last && last.tag === "p")
       last.text = `${last.text} ${block.text}`;
     else out.push(block);
   }
@@ -111,10 +111,10 @@ export function readTotalClause(text: string): { total: number; funds: ActFund[]
 export function readLocalBudgetAct(html: string): LocalBudgetAct {
   const all = blocks(html);
   const start = all.findIndex(
-    (b) => b.tag === "h1" && /^DISTRICT OF COLUMBIA BUDGET FOR THE FISCAL YEAR/.test(b.text),
+    (b) => b.tag === "h1" && b.text.startsWith("DISTRICT OF COLUMBIA BUDGET FOR THE FISCAL YEAR"),
   );
   if (start < 0) throw new Error("no budget heading");
-  const clause = all.slice(start).find((b) => /shall not exceed/.test(b.text));
+  const clause = all.slice(start).find((b) => b.text.includes("shall not exceed"));
   if (!clause) throw new Error("no operating total clause");
   const { total, funds } = readTotalClause(clause.text);
 
@@ -132,14 +132,14 @@ export function readLocalBudgetAct(html: string): LocalBudgetAct {
     }
     if (!current) continue;
     // The title's own paragraph: the first after its heading (FY 2020 and 2021 print it unclassed).
-    if (!/text-indent-2/.test(b.attrs) && current.amount === 0) {
+    if (!b.attrs.includes("text-indent-2") && current.amount === 0) {
       const m = /\$([\d,]+)/.exec(b.text);
       if (!m) throw new Error(`${current.name}: no amount in the title's paragraph`);
       current.amount = money(m[1] as string);
       current.local = localPart(current.amount, b.text.slice((m.index ?? 0) + m[0].length));
       continue;
     }
-    if (/text-indent-2/.test(b.attrs)) {
+    if (b.attrs.includes("text-indent-2")) {
       const m = /^\((\d+)\)\s*(.+?)\s*(?::|\.?\s*[-–—\u00ad]+|\.)\s*\$+([\d,]+)/.exec(b.text);
       if (!m) {
         // FY 2021's Workforce Investments Account appropriates no amount ("- to be increased as

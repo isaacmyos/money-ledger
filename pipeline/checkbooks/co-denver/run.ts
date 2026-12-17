@@ -132,16 +132,16 @@ export async function* denLines(path: string): AsyncGenerator<DenLine> {
         throw new Error(`${path}: unexpected header ${Object.keys(r).join(", ")}`);
       checked = true;
     }
-    const amount = r["Amount"]!.trim();
+    const amount = r.Amount!.trim();
     if (!/^-?\d+(\.\d{1,2})?$/.test(amount)) throw new Error(`${path}: amount "${amount}"`);
     yield {
-      rowId: r["RowId"]!,
-      payee: r["Payee"]!,
-      department: r["Department"]!.trim(),
-      year: Number.parseInt(r["Year"]!, 10),
-      month: paymentMonth(r["PaymentDate"]!),
-      category: r["ExpenseCategory"]!.trim(),
-      subCategory: r["ExpenseSubCategory"]!.trim(),
+      rowId: r.RowId!,
+      payee: r.Payee!,
+      department: r.Department!.trim(),
+      year: Number.parseInt(r.Year!, 10),
+      month: paymentMonth(r.PaymentDate!),
+      category: r.ExpenseCategory!.trim(),
+      subCategory: r.ExpenseSubCategory!.trim(),
       cents: parseCents(amount),
     };
   }

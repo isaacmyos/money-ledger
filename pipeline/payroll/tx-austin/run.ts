@@ -33,7 +33,10 @@ const f = (n: number) => Math.round(n).toLocaleString("en-US");
 const range = (xs: number[], digits = 2) =>
   `${Math.min(...xs).toFixed(digits)} to ${Math.max(...xs).toFixed(digits)}`;
 
-type Line = { ft: number; pt: number };
+interface Line {
+  ft: number;
+  pt: number;
+}
 
 /** Census's function lines for the City government, by year (data/workforce/4805000.json). */
 export function censusLines(repoRoot: string): Map<number, Record<string, Line>> {
@@ -42,7 +45,7 @@ export function censusLines(repoRoot: string): Map<number, Record<string, Line>>
   const out = new Map<number, Record<string, Line>>();
   for (const r of file.records) {
     if (r.scope !== "city_government" || r.byFunction.kind !== "value") continue;
-    out.set(r.year, r.byFunction.lines as Record<string, Line>);
+    out.set(r.year, r.byFunction.lines);
   }
   return out;
 }

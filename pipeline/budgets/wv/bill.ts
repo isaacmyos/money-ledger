@@ -103,7 +103,7 @@ function amountAfter(lines: Line[], from: number, span = 8): { amount: number; p
  */
 export function readGeneralRevenue(pages: string[]): GeneralRevenueSection {
   const startPage = pages.findIndex((p) =>
-    /Section 1\. Appropriations from general revenue/.test(p),
+    p.includes("Section 1. Appropriations from general revenue"),
   );
   if (startPage < 0) throw new Error("Section 1 (general revenue) not found");
   const lines = linesOf(pages, startPage);
@@ -205,7 +205,9 @@ export function readGeneralRevenue(pages: string[]): GeneralRevenueSection {
  */
 export function readClaims(pages: string[]): BillFigure {
   const label = "Sec. 8. Awards for claims against the state (general revenue funds)";
-  const startPage = pages.findIndex((p) => /Sec\. 8\. Awards for claims against the state/.test(p));
+  const startPage = pages.findIndex((p) =>
+    p.includes("Sec. 8. Awards for claims against the state"),
+  );
   if (startPage < 0) throw new Error("Section 8 (claims) not found");
   const flat = (text: string) =>
     text
@@ -312,7 +314,7 @@ export function revenueBySourceColumn(pageText: string, fy: number): number {
   const words = (lines[at] as string).trim().split(/\s+/).slice(-9);
   const years = lines
     .slice(Math.max(0, at - 4), at)
-    .filter((l) => !/Through/.test(l)) // the table's subtitle "FY 2018 Through FY 2026"
+    .filter((l) => !l.includes("Through")) // the table's subtitle "FY 2018 Through FY 2026"
     .flatMap((l) => [...l.matchAll(/FY (\d{4})/g)].map((m) => Number(m[1])));
   const want = ["Collections", "Collections", "Collections", ...Array(6).fill("Estimate")];
   if (JSON.stringify(words) !== JSON.stringify(want) || years.length !== 9 || years[4] !== fy)

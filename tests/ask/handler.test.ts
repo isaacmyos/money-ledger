@@ -168,9 +168,9 @@ describe("/api/ask", () => {
     expect(ans.sources[0]?.href).toBe("/tl/");
     expect(seen[0]?.url).toBe("https://api.anthropic.com/v1/messages");
     expect(seen[0]?.key).toBe("test-key");
-    expect(seen[0]?.body["model"]).toBe(DEFAULT_MODEL);
+    expect(seen[0]?.body.model).toBe(DEFAULT_MODEL);
     // The page the reader is on goes to the model in words.
-    const first = (seen[0]?.body["messages"] as { content: string }[])[0]?.content;
+    const first = (seen[0]?.body.messages as { content: string }[])[0]?.content;
     expect(first).toContain("The reader is on the Where it goes page for Testland (state)");
   });
 
@@ -203,7 +203,7 @@ describe("/api/ask", () => {
     for (let i = 0; i < 2; i++) {
       const res = new FakeRes();
       await handler(request({ q: "Spending?" }) as never, res as unknown as ServerResponse);
-      results.push(String((events((await res.done).body)[1]?.[1] as { check: string }).check));
+      results.push((events((await res.done).body)[1]?.[1] as { check: string }).check);
     }
     expect(results).toEqual(["fallback", "verified"]);
     expect(seen).toHaveLength(5);
@@ -246,7 +246,7 @@ describe("/api/ask", () => {
     const r = await call({ fetchFn }, request({ q: "Anything?" }));
     const ev = events(r.body);
     expect(ev.map(([e]) => e)).toEqual(["error", "done"]);
-    expect(ev[0]?.[1]["code"]).toBe("busy");
+    expect(ev[0]?.[1].code).toBe("busy");
   });
 });
 

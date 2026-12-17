@@ -6,8 +6,8 @@ import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { PRODUCTION_HEADERS as production, REDIRECTS } from "./headers.ts";
 
-const root = process.env["ML_DIST"] ?? join(process.cwd(), "dist");
-const port = Number(process.env["ML_PORT"] ?? 4173);
+const root = process.env.ML_DIST ?? join(process.cwd(), "dist");
+const port = Number(process.env.ML_PORT ?? 4173);
 
 const types: Record<string, string> = {
   ".html": "text/html; charset=utf-8",

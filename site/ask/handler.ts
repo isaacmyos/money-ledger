@@ -64,12 +64,12 @@ export function configFrom(env: Env): Config {
     const v = env[k];
     return v !== undefined && v !== "" && Number.isFinite(Number(v)) ? Number(v) : d;
   };
-  const apiKey = (env["ANTHROPIC_API_KEY"] ?? "").trim();
+  const apiKey = (env.ANTHROPIC_API_KEY ?? "").trim();
   return {
-    enabled: env["ASK_ENABLED"] !== "0",
+    enabled: env.ASK_ENABLED !== "0",
     apiKey,
-    apiBase: (env["ANTHROPIC_BASE_URL"] || "https://api.anthropic.com").replace(/\/$/, ""),
-    model: env["ASK_MODEL"] || DEFAULT_MODEL,
+    apiBase: (env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/$/, ""),
+    model: env.ASK_MODEL || DEFAULT_MODEL,
     maxTurns: num("ASK_MAX_TURNS", 5),
     maxTokens: num("ASK_MAX_OUTPUT_TOKENS", 1200),
     perIpHour: num("ASK_PER_IP_HOUR", 10),
@@ -78,12 +78,12 @@ export function configFrom(env: Env): Config {
     dailyUSD: num("ASK_DAILY_BUDGET_USD", 2),
     monthlyUSD: num("ASK_MONTHLY_BUDGET_USD", 20),
     cacheHours: num("ASK_CACHE_HOURS", 24),
-    allowMemory: env["ASK_ALLOW_MEMORY"] === "1",
-    allowedOrigins: (env["ALLOWED_ORIGINS"] ?? "")
+    allowMemory: env.ASK_ALLOW_MEMORY === "1",
+    allowedOrigins: (env.ALLOWED_ORIGINS ?? "")
       .split(",")
       .map((x) => x.trim())
       .filter(Boolean),
-    salt: env["ASK_SALT"] || sha(`ask:${apiKey || "dev"}`),
+    salt: env.ASK_SALT || sha(`ask:${apiKey || "dev"}`),
     price: {
       in: num("PRICE_INPUT", 0.1),
       out: num("PRICE_OUTPUT", 0.5),
@@ -406,14 +406,14 @@ export function makeHandler(deps: Deps): (req: Req, res: ServerResponse) => Prom
     } catch (e) {
       return json(res, (e as { status?: number }).status ?? 400, { error: "Bad request." });
     }
-    const q = typeof body["q"] === "string" ? body["q"].replace(/\s+/g, " ").trim() : "";
+    const q = typeof body.q === "string" ? body.q.replace(/\s+/g, " ").trim() : "";
     if (q === "") return json(res, 400, { error: "Ask a question." });
     if (q.length > MAX_QUESTION)
       return json(res, 400, {
         error: `Please keep questions under ${MAX_QUESTION} characters.`,
         code: "too_long",
       });
-    const history = (Array.isArray(body["history"]) ? (body["history"] as unknown[]) : [])
+    const history = (Array.isArray(body.history) ? (body.history as unknown[]) : [])
       .slice(-MAX_HISTORY)
       .flatMap((h) => {
         const x = h as { q?: unknown; a?: unknown };
@@ -424,7 +424,7 @@ export function makeHandler(deps: Deps): (req: Req, res: ServerResponse) => Prom
           ? [{ q: x.q.slice(0, MAX_QUESTION), a: x.a.slice(0, MAX_PRIOR_ANSWER) }]
           : [];
       });
-    const path = typeof body["page"] === "string" ? body["page"].slice(0, 200) : "/";
+    const path = typeof body.page === "string" ? body.page.slice(0, 200) : "/";
 
     const t = now();
     const day = t.toISOString().slice(0, 10);

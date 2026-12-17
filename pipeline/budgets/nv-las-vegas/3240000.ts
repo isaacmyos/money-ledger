@@ -399,7 +399,7 @@ function pageRef(ctx: PlaceContext, doc: string, page: number): PageRef {
   return { page, pageLabel: formFolio(ctx.pageText(doc, page), page) };
 }
 
-const isCategoryTotal = (label: string) => /^Total /.test(label);
+const isCategoryTotal = (label: string) => label.startsWith("Total ");
 
 function generalFundTables(
   ctx: PlaceContext,

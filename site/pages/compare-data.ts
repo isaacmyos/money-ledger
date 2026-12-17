@@ -96,7 +96,7 @@ function year(
     totalSource: record.receipts["spending.total"]?.sourceId ?? null,
     revenueSource: record.receipts["revenue.total"]?.sourceId ?? null,
     functionSource: record.receipts["spending.byFunction.k12_education"]?.sourceId ?? null,
-    populationSource: record.receipts["population"]?.sourceId ?? null,
+    populationSource: record.receipts.population?.sourceId ?? null,
   };
 }
 

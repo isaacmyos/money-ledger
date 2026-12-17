@@ -33,7 +33,7 @@ describe("the off switch", () => {
       const { up, handler } = setup(env);
       const r = await send(handler, request(GOOD));
       expect(r.status).toBe(503);
-      expect(r.json["code"]).toBe("off");
+      expect(r.json.code).toBe("off");
       expect(up.commands).toEqual([]);
       expect((await send(handler, request(undefined, {}, "GET"))).json).toEqual({ enabled: false });
     }
@@ -43,7 +43,7 @@ describe("the off switch", () => {
     const { handler } = setup();
     expect((await send(handler, request(undefined, {}, "GET"))).json).toEqual({ enabled: true });
     const bare = makeFeedbackHandler({ env: { FEEDBACK_ADMIN_TOKEN: TOKEN } });
-    expect((await send(bare, request(GOOD))).json["code"]).toBe("not_configured");
+    expect((await send(bare, request(GOOD))).json.code).toBe("not_configured");
     const local = makeFeedbackHandler({
       env: { FEEDBACK_ADMIN_TOKEN: TOKEN, FEEDBACK_ALLOW_MEMORY: "1" },
       store: memoryFeedbackStore(),
@@ -81,7 +81,7 @@ describe("requests", () => {
     for (const [body, words] of cases) {
       const r = await send(handler, request(body));
       expect(r.status, JSON.stringify(body).slice(0, 80)).toBe(400);
-      expect(String(r.json["error"])).toMatch(words);
+      expect(String(r.json.error)).toMatch(words);
     }
     expect(up.keys()).toEqual([]);
     // The longest message, and an empty email, are fine.
@@ -169,13 +169,13 @@ describe("limits", () => {
     for (let i = 0; i < 3; i++) expect((await send(handler, request(GOOD))).status).toBe(200);
     const fourth = await send(handler, request(GOOD));
     expect(fourth).toMatchObject({ status: 429, json: { code: "ip_limit" } });
-    expect(String(fourth.json["error"])).toContain("in an hour");
+    expect(String(fourth.json.error)).toContain("in an hour");
     // Another address isn't held back.
     expect((await send(handler, request(GOOD, { "x-real-ip": "198.51.100.4" }))).status).toBe(200);
     const tight = setup({ ...ENV, FEEDBACK_PER_DAY: "1" });
     expect((await send(tight.handler, request(GOOD))).status).toBe(200);
     expect(
-      (await send(tight.handler, request(GOOD, { "x-real-ip": "198.51.100.5" }))).json["code"],
+      (await send(tight.handler, request(GOOD, { "x-real-ip": "198.51.100.5" }))).json.code,
     ).toBe("daily_limit");
   });
 
@@ -184,6 +184,6 @@ describe("limits", () => {
     up.failNext(502);
     const r = await send(handler, request(GOOD));
     expect(r).toMatchObject({ status: 500 });
-    expect(String(r.json["error"])).toMatch(/try again/);
+    expect(String(r.json.error)).toMatch(/try again/);
   });
 });

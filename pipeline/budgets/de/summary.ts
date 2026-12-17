@@ -68,7 +68,7 @@ function budgetYearHeader(
     const years = (lines[i + 1] as string).trim().split(/\s+/);
     const kinds = (lines[i + 2] as string).trim().split(/\s+/);
     if (
-      /Fiscal Year/.test(lines[i] as string) &&
+      (lines[i] as string).includes("Fiscal Year") &&
       years.length === 3 &&
       years.join(" ") === `${fy - 2} ${fy - 1} ${fy}` &&
       kinds.length === 3 &&
@@ -82,7 +82,7 @@ function budgetYearHeader(
 
 /** The "GENERAL FUND REVENUE" table of a Financial Summary page. */
 export function readRevenueTable(text: string, fy: number): RevenueTable {
-  if (!/GENERAL FUND REVENUE/.test(text)) throw new Error("not the General Fund Revenue page");
+  if (!text.includes("GENERAL FUND REVENUE")) throw new Error("not the General Fund Revenue page");
   const lines = text.split("\n").filter((l) => l.trim() !== "");
   const { at, column } = budgetYearHeader(lines, fy, /^Forecast$/);
   const sources: SummaryFigure[] = [];
@@ -158,7 +158,7 @@ export interface FiscalOverview {
 
 /** The appropriations block of the "FISCAL OVERVIEW" table. */
 export function readFiscalOverview(text: string, fy: number): FiscalOverview {
-  if (!/FISCAL OVERVIEW/.test(text)) throw new Error("not the Fiscal Overview page");
+  if (!text.includes("FISCAL OVERVIEW")) throw new Error("not the Fiscal Overview page");
   const lines = text.split("\n").filter((l) => l.trim() !== "");
   const { at, column } = budgetYearHeader(lines, fy, /^Estimated$/);
   const parsed = lines.slice(at + 1).map(parseLine);

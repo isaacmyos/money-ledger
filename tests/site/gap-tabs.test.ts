@@ -277,17 +277,17 @@ describe("data/gaps.json", () => {
         if (data.gaps?.get(`${id} ${dataset}`) === undefined) missing.push(`${id} ${dataset}`);
       }
       // A place's own grant dataset that isn't built says why on its Grants page.
-      if (inv.items["grants"]?.blocked === true) {
+      if (inv.items.grants?.blocked === true) {
         blocked.add(`${id} grants`);
         if (data.gaps?.get(`${id} grants`) === undefined) missing.push(`${id} grants`);
       }
       // So does a place's own contract data that isn't built, on its Payees tab.
-      if (inv.items["contracts"]?.blocked === true) {
+      if (inv.items.contracts?.blocked === true) {
         blocked.add(`${id} contracts`);
         if (data.gaps?.get(`${id} contracts`) === undefined) missing.push(`${id} contracts`);
       }
       // So does a state auditor's report list the site can't read, on the Audits page.
-      if (inv.items["auditor_reports"]?.blocked === true) {
+      if (inv.items.auditor_reports?.blocked === true) {
         blocked.add(`${id} auditor_reports`);
         if (data.gaps?.get(`${id} auditor_reports`) === undefined)
           missing.push(`${id} auditor_reports`);

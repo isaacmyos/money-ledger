@@ -218,9 +218,10 @@ export function buildCrosswalk(
     const ref = <K extends "ids" | "keys">(layer: AgencyLayer, field: K) =>
       g.ids[layer].size === 0
         ? null
-        : ({ [field]: [...g.ids[layer]].sort(), names: names(layer), how: g.how[layer] } as {
-            [P in K]: string[];
-          } & { names: string[]; how: "normalized" | "alias" });
+        : ({ [field]: [...g.ids[layer]].sort(), names: names(layer), how: g.how[layer] } as Record<
+            K,
+            string[]
+          > & { names: string[]; how: "normalized" | "alias" });
     const name = g.name ?? displayName(layers, g);
     let s = kept[i] ?? null;
     if (s === null) {

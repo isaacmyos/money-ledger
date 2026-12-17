@@ -43,10 +43,10 @@ function run(facts: Facts, input: Input): ToolOutput {
     const href = m.startsWith("federal")
       ? p.federalMoney?.href
       : m.startsWith("revenue")
-        ? s?.pages["revenue"]
+        ? s?.pages.revenue
         : m === "debt"
-          ? s?.pages["debt"]
-          : s?.pages["spending"];
+          ? s?.pages.debt
+          : s?.pages.spending;
     return href === undefined ? [] : [{ label: `${p.name}: ${label}`, href }];
   });
 

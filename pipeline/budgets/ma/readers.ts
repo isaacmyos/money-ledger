@@ -108,7 +108,7 @@ export function visibleLabel(html: string): string {
  */
 function headerLabel(tab: SummaryTab, header: Header, withFootnote: boolean): string {
   if (!withFootnote || !header.footnote) return header.name;
-  const note = tab.footnotes.find((f) => String(f.index) === String(header.footnote));
+  const note = tab.footnotes.find((f) => f.index === header.footnote);
   if (!note) throw new Error(`footnote ${header.footnote} of "${header.name}" not found`);
   return `${header.name} (${note.text})`;
 }
@@ -356,7 +356,7 @@ function socrataRows(ctx: PlaceContext, doc: string): Json[] {
   const json = ctx.json(doc);
   if (!Array.isArray(json) || !json.every(isObject))
     throw new Error(`${doc} is not a list of Socrata rows`);
-  return json as Json[];
+  return json;
 }
 
 export interface CthruCite {

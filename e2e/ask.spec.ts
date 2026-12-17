@@ -12,7 +12,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { checkShell } from "./shell.ts";
 import { axeProblems } from "./axe.ts";
 
-const port = Number(process.env["ML_PORT"] ?? 4300) + 700;
+const port = Number(process.env.ML_PORT ?? 4300) + 700;
 const dist = join(tmpdir(), `money-ledger-e2e-ask-${process.pid}`);
 const base = `http://localhost:${port}`;
 let server: ChildProcess | undefined;
@@ -181,7 +181,7 @@ for (const width of [390, 1280]) {
       await chip.click();
       await expect(page.locator(".ask-q")).toHaveText(q);
       await expect(page.locator(".ask-a .ask-src a").first()).toBeVisible();
-      expect(JSON.parse(asked[0] ?? "{}")["page"]).toBe("/");
+      expect(JSON.parse(asked[0] ?? "{}").page).toBe("/");
     });
   });
 }
@@ -205,7 +205,7 @@ test("How we count suggests questions about how the site counts, and sends its a
   await expect(chip).toHaveText("How do you count Medicaid spending?");
   await chip.click();
   await expect(page.locator(".ask-q")).toHaveText("How do you count Medicaid spending?");
-  expect(JSON.parse(asked[0] ?? "{}")["page"]).toBe("/methods/");
+  expect(JSON.parse(asked[0] ?? "{}").page).toBe("/methods/");
 });
 
 test("a server error is shown in words", async ({ page }) => {

@@ -734,7 +734,7 @@ function bienniumByFund(
     .pageText(o.doc.id, o.page)
     .split("\n")
     .map((l) => l.trim())
-    .find((l) => /^Biennial Comparison/.test(l));
+    .find((l) => l.startsWith("Biennial Comparison"));
   if (!titleLine) throw new Error("Biennial Comparison: no title line");
   const cite = (row: string): BudgetCite => ({
     doc: o.doc.id,

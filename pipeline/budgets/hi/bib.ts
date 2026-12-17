@@ -91,7 +91,7 @@ export function readBibBlocks(
       continue;
     }
     // Footnotes and anything else end a page that continues; inside a table they are an error.
-    if (spec.continues && /^\*/.test(trimmed)) break;
+    if (spec.continues && trimmed.startsWith("*")) break;
     throw new Error(`line ${i + 1}: unrecognised line "${trimmed}"`);
   }
   if (unnamed) throw new Error("a dollar line at the end of the page has no name");

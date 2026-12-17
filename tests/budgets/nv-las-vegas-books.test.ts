@@ -239,7 +239,7 @@ describe("columnTable", () => {
         { page: 19, pageLabel: "printed page 9" },
         { page: 21, pageLabel: "printed page 11" },
       ],
-      lines: (row) => /^Total /.test(row.label),
+      lines: (row) => row.label.startsWith("Total "),
     });
     expect(table.lines.map((l) => [l.name, l.amount, l.receipt.page])).toEqual([
       ["Taxes", 176_800_000, 19],

@@ -422,7 +422,7 @@ function snapshotOf(ctx: PlaceContext, b: Book): BudgetSnapshot {
     tables.push(fteGf, fteAll);
     const other = bookFigure(
       ctx,
-      { ...t.fteAll, rows: { ...(t.fteAll.rows as RowSpec), keep: /^Total Other Funds$/ } },
+      { ...t.fteAll, rows: { ...t.fteAll.rows, keep: /^Total Other Funds$/ } },
       /^Total Other Funds$/,
     );
     totals.push(

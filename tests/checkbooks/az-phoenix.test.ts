@@ -212,7 +212,9 @@ describe("Phoenix file reader", () => {
     const bad = join(dir, "b.csv");
     writeFileSync(bad, "When,Who,What\n1/1/2020,X,1\n");
     await expect(async () => {
-      for await (const l of phxLines(bad, r)) void l;
+      for await (const _line of phxLines(bad, r)) {
+        // read to the header check
+      }
     }).rejects.toThrow(/unexpected header/);
   });
 
@@ -421,10 +423,10 @@ describe("Phoenix raw files", () => {
       const amount = /^\s*(\(|-)?\$?([\d,]+)(?:\.(\d{1,2}))?\)?\s*$/.exec(last);
       if (!amount) throw new Error(`${path}: amount in ${line}`);
       const c =
-        BigInt(amount![2]!.replace(/,/g, "")) * 100n + BigInt((amount![3] ?? "").padEnd(2, "0"));
+        BigInt(amount[2]!.replace(/,/g, "")) * 100n + BigInt((amount[3] ?? "").padEnd(2, "0"));
       const y = byYear.get(fy) ?? { lines: 0, cents: 0n };
       y.lines += 1;
-      y.cents += amount![1] ? -c : c;
+      y.cents += amount[1] ? -c : c;
       byYear.set(fy, y);
     }
   }

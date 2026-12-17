@@ -189,7 +189,7 @@ export function buildYear(d: SacYearData): Built {
 async function main(): Promise<void> {
   const options = runOptions(SAC);
   const item = await fetchItem(options);
-  if (!/Accounts Payable \(Commercial\) checks/.test(item.description))
+  if (!item.description.includes("Accounts Payable (Commercial) checks"))
     throw new Error(`The item's description changed: ${item.description}`);
   const years: CheckbookYear[] = [];
   const redactions: Built["redaction"][] = [];

@@ -126,7 +126,7 @@ export const contractsFileSchema = z
       ids.add(d.id);
       if (
         (d.basis === "active") !==
-        (d.periods.length === 1 && /^Active on /.test(d.periods[0]!.label))
+        (d.periods.length === 1 && d.periods[0]!.label.startsWith("Active on "))
       )
         issue(`${d.id}: a list of active contracts is one period, "Active on <date>"`);
       if (d.periods.some((p, i) => i > 0 && p.year <= d.periods[i - 1]!.year))

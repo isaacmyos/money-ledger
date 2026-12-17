@@ -47,7 +47,7 @@ describe("California", { timeout: 60_000 }, () => {
     for (const y of ca.years) {
       if (!("rows" in y.payees)) continue;
       expect(y.payees.notItemized.labels).toHaveLength(1);
-      expect(y.payees.rows.some((r) => /CONFIDENTIAL/.test(r.name))).toBe(false);
+      expect(y.payees.rows.some((r) => r.name.includes("CONFIDENTIAL"))).toBe(false);
       const log = ca.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
       expect(log.byReason.find((r) => r.reason === "state_redacted")?.payees).toBeGreaterThan(0);
       expect(log.byReason.find((r) => r.reason === "person_like_name")?.payees).toBeGreaterThan(0);

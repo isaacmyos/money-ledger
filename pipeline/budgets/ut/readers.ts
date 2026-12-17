@@ -140,7 +140,7 @@ export function readColumnTable(pageText: string, spec: ColumnTableSpec): ReadRo
     );
     if (broken >= 0) {
       const halfEnd = labelWords.at(-1)?.end ?? 0;
-      if (/,$/.test(labelWords.at(-1)?.text ?? "")) {
+      if ((labelWords.at(-1)?.text ?? "").endsWith(",")) {
         const half = figures.find((f) => f.start - halfEnd <= 2 && /^\d{3}$/.test(f.text));
         const edge = edges[spec.column] ?? -Infinity;
         if (half && Math.abs(half.end - edge) <= (spec.tolerance ?? 4))

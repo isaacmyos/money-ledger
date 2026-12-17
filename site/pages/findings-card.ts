@@ -86,7 +86,7 @@ export function overdueNote(data: SiteData, place: PlaceFile): string {
       : state === undefined
         ? undefined
         : latestCityAudit(t.fac, place.place.name, state.place.slug);
-  if (entry === undefined || !entry.nextAuditOverdueNotFiled) return "";
+  if (!entry?.nextAuditOverdueNotFiled) return "";
   const next = Number(entry.fyEnd.slice(0, 4)) + 1;
   const due = `${Number(entry.deadline.slice(0, 4)) + 1}${entry.deadline.slice(4)}`;
   return `<p class="block-note af-note">${icon("info", "icon")}<span>The fiscal ${next} audit, due by ${esc(date(due))}, wasn't in the Federal Audit Clearinghouse when we checked on ${esc(date(t.fac.retrieved))}.</span></p>`;

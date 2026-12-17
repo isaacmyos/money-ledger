@@ -451,8 +451,8 @@ describe.runIf(hasRaw(RAW))("Las Vegas raw recompute", () => {
         let total = 0;
         for (const f of files.filter((n) => n.startsWith(kind)))
           for (const r of rows(join(dir, f))) {
-            lines += Number(r["lines"] ?? r["LINES"]);
-            total += cents(r["total"] ?? r["TOTAL"]);
+            lines += Number(r.lines ?? r.LINES);
+            total += cents(r.total ?? r.TOTAL);
           }
         expect(lines, `${y.fiscalYear} ${kind}`).toBe(BY_HAND[y.fiscalYear]!.lines);
         expect(total, `${y.fiscalYear} ${kind}`).toBe(BY_HAND[y.fiscalYear]!.cents);
@@ -461,8 +461,8 @@ describe.runIf(hasRaw(RAW))("Las Vegas raw recompute", () => {
     const loads = readdirSync(join(RAW, "loads")).map((f) =>
       Object.fromEntries(
         rows(join(RAW, "loads", f))
-          .filter((r) => Number(r["FISCAL_YEAR"]) <= LV.lastYear)
-          .map((r) => [String(r["FISCAL_YEAR"]), `${r["lines"]}/${cents(r["total"])}`]),
+          .filter((r) => Number(r.FISCAL_YEAR) <= LV.lastYear)
+          .map((r) => [String(r.FISCAL_YEAR), `${r.lines}/${cents(r.total)}`]),
       ),
     );
     expect(loads).toHaveLength(3);

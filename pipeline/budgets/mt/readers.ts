@@ -167,9 +167,7 @@ export function readColumnByPosition(
     throw new Error(`"${opts.title}": ${hits.length} headings "${opts.column}", expected 1`);
   const end = (hits[0]?.index as number) + opts.column.length;
   const near = (line: string) =>
-    [...line.matchAll(/\S+/g)].filter(
-      (m) => Math.abs((m.index as number) + m[0].length - end) <= 4,
-    );
+    [...line.matchAll(/\S+/g)].filter((m) => Math.abs(m.index + m[0].length - end) <= 4);
   // The group word over the column ("Estimated", "Actual") on the line above the header.
   const groupWords = near(lines[headerAt - 1] ?? "");
   const group = groupWords.length === 1 ? (groupWords[0] as RegExpMatchArray)[0] : "";

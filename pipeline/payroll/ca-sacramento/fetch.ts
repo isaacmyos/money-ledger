@@ -20,7 +20,10 @@ import {
 } from "./config.ts";
 import { arcgisCount, arcgisFeatures, readArcgis } from "../../lib/arcgis.ts";
 
-export type Cached = { path: string; entry: RawFileEntry };
+export interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface SacRaw {
   item: Cached;

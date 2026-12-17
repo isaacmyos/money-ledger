@@ -107,14 +107,14 @@ export function toShared(groups: readonly SacGroup[]): SacYear {
   let lines = 0;
   const pensionKeys = new Set<string>();
   const lineList: PayLine[] = [];
-  type Pos = {
+  interface Pos {
     department: string;
     division: string;
     title: string;
     lastRegular: string;
     regular: number;
     last: string;
-  };
+  }
   const byPerson = new Map<string, Map<string, Pos>>();
   const regular = new Map<string, number>();
   const unknown = new Set<string>();

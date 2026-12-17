@@ -303,7 +303,7 @@ export function readRecConference(text: string, year: number): RecTable {
   const march = dates.at(-1) ?? "";
   if (
     dates.length !== 4 ||
-    !/-Mar-/.test(march) ||
+    !march.includes("-Mar-") ||
     words.at(-1) !== "Estimate" ||
     words.at(-3) !== "Actual"
   )

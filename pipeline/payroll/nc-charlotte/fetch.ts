@@ -26,7 +26,10 @@ import {
 import { arcgisAnswer, type ArcgisAnswer, refuseArcgisError } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
 
-export type Cached = { path: string; entry: RawFileEntry };
+export interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface CltRaw {
   item: Cached;

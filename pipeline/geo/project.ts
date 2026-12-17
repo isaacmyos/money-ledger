@@ -111,7 +111,7 @@ export function projectAndSimplify(
   // topojson-server types its output with nullable properties; simplify wants plain ones.
   const built = topology({ states: planar }) as unknown as Parameters<typeof presimplify>[0];
   const topo = simplify(presimplify(built), SIMPLIFY_WEIGHT);
-  const simplified = feature(topo, topo.objects["states"] as GeometryCollection);
+  const simplified = feature(topo, topo.objects.states as GeometryCollection);
   const result = new Map<string, ProjectedState>();
   for (const f of simplified.features) {
     const polygons = polygonsOf(f.geometry)

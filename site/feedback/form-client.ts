@@ -16,7 +16,7 @@ export function initFeedback(form: HTMLFormElement): void {
   const count = form.querySelector<HTMLElement>(".fb-count");
   const status = form.querySelector<HTMLElement>(".fb-status");
   const send = form.querySelector<HTMLButtonElement>("button[type=submit]");
-  const url = form.dataset["feedback"];
+  const url = form.dataset.feedback;
   if (!msg || !email || !count || !status || !send || url === undefined) return;
 
   const say = (text: string, bad = false): void => {

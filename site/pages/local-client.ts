@@ -68,7 +68,7 @@ function init(): void {
   const more = byId<HTMLButtonElement>("lg-more");
   if (app === null || body === undefined || input === null || yearSel === null || typeSel === null)
     return;
-  const base = app.dataset["base"] ?? "";
+  const base = app.dataset.base ?? "";
   const perButtons = [...document.querySelectorAll<HTMLButtonElement>(".lg-per [data-show]")];
 
   let index: Index | null = null;
@@ -100,7 +100,7 @@ function init(): void {
       if (th !== null) th.textContent = text;
     });
     for (const b of perButtons)
-      b.setAttribute("aria-pressed", String((b.dataset["show"] === "per") === per));
+      b.setAttribute("aria-pressed", String((b.dataset.show === "per") === per));
   };
 
   const render = (): void => {
@@ -214,12 +214,12 @@ function init(): void {
     b.addEventListener("click", () => {
       for (const o of document.querySelectorAll("#lg-app .pe-sort button"))
         o.setAttribute("aria-pressed", String(o === b));
-      sortCol = Number(b.dataset["col"] ?? 2);
+      sortCol = Number(b.dataset.col ?? 2);
       render();
     });
   for (const b of perButtons)
     b.addEventListener("click", () => {
-      per = b.dataset["show"] === "per";
+      per = b.dataset.show === "per";
       heads();
       render();
     });

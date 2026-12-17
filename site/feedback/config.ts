@@ -26,7 +26,7 @@ export const INBOX_JS_PATH = "/inbox.js";
 
 /** The owner's inbox token, or "" when it isn't set or is too short to use. */
 export function adminToken(env: Env): string {
-  const t = (env["FEEDBACK_ADMIN_TOKEN"] ?? "").trim();
+  const t = (env.FEEDBACK_ADMIN_TOKEN ?? "").trim();
   return t.length >= MIN_TOKEN ? t : "";
 }
 

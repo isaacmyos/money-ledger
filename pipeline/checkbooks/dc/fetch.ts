@@ -135,9 +135,9 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
   const t = readStats(abs(totalPath)).rows;
   if (t.length !== 1) throw new Error(`${totalPath}: expected one row`);
   const table = {
-    lines: Number(t[0]!["lines"]),
-    cents: statCents(t[0]!["total"] ?? null),
-    voucherCents: statCents(t[0]!["vouchers"] ?? null),
+    lines: Number(t[0]!.lines),
+    cents: statCents(t[0]!.total ?? null),
+    voucherCents: statCents(t[0]!.vouchers ?? null),
   };
 
   const monthsPath = `${yearDir(fy)}months.json`;
@@ -146,11 +146,11 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
   if (m.exceeded || m.rows.length >= DC.maxRecordCount)
     throw new Error(`${monthsPath}: more payment dates than one query returns`);
   const days = m.rows.map((r) => {
-    if (typeof r["PAYMENTDATE"] !== "number") throw new Error(`${monthsPath}: a row has no date`);
+    if (typeof r.PAYMENTDATE !== "number") throw new Error(`${monthsPath}: a row has no date`);
     return {
-      date: new Date(r["PAYMENTDATE"]).toISOString().slice(0, 10),
-      lines: Number(r["lines"]),
-      cents: statCents(r["total"] ?? null),
+      date: new Date(r.PAYMENTDATE).toISOString().slice(0, 10),
+      lines: Number(r.lines),
+      cents: statCents(r.total ?? null),
     };
   });
 
@@ -163,27 +163,27 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
     const { rows, exceeded } = readStats(abs(path));
     const full = exceeded || rows.length >= DC.maxRecordCount;
     const read = (r: Record<string, string | number | null>): PayeeGroup => {
-      if (typeof r["SUPPLIERNAME"] !== "string" || typeof r["AGENCYCODE"] !== "string")
+      if (typeof r.SUPPLIERNAME !== "string" || typeof r.AGENCYCODE !== "string")
         throw new Error(`${path}: a group has no supplier or agency code`);
       return {
-        supplier: r["SUPPLIERNAME"],
-        agencyCode: r["AGENCYCODE"],
-        agencyName: typeof r["AGENCY_NAME"] === "string" ? r["AGENCY_NAME"] : null,
-        transactionCode: String(r["TRANSACTION_CODE"] ?? ""),
-        paymentType: String(r["PAYMENTTYPE"] ?? ""),
-        lines: Number(r["lines"]),
-        cents: statCents(r["total"] ?? null),
+        supplier: r.SUPPLIERNAME,
+        agencyCode: r.AGENCYCODE,
+        agencyName: typeof r.AGENCY_NAME === "string" ? r.AGENCY_NAME : null,
+        transactionCode: String(r.TRANSACTION_CODE ?? ""),
+        paymentType: String(r.PAYMENTTYPE ?? ""),
+        lines: Number(r.lines),
+        cents: statCents(r.total ?? null),
       };
     };
     if (!full) {
       groups.push(...rows.map(read));
       break;
     }
-    const last = rows.at(-1)!["SUPPLIERNAME"];
-    if (typeof last !== "string" || rows[0]!["SUPPLIERNAME"] === last)
+    const last = rows.at(-1)!.SUPPLIERNAME;
+    if (typeof last !== "string" || rows[0]!.SUPPLIERNAME === last)
       throw new Error(`${path}: a full page holds one supplier; keyset paging cannot advance`);
     // The last name's groups may go on past this page: they are read from the next page.
-    groups.push(...rows.filter((r) => r["SUPPLIERNAME"] !== last).map(read));
+    groups.push(...rows.filter((r) => r.SUPPLIERNAME !== last).map(read));
     after = last;
     page += 1;
   }
@@ -203,10 +203,10 @@ export async function fetchDc(options: FetchContext): Promise<DcFiles> {
   if (item.id !== DC.item) throw new Error(`${itemPath}: not item ${DC.item}`);
   const layer = readJson(abs(layerPath), layerSchema);
   const byYearAndCode = readStats(abs(codesPath)).rows.map((r) => ({
-    fiscalYear: Number(r["FISCALYEAR"]),
-    code: String(r["transaction_code"] ?? r["TRANSACTION_CODE"] ?? ""),
-    lines: Number(r["lines"]),
-    cents: statCents(r["total"] ?? null),
+    fiscalYear: Number(r.FISCALYEAR),
+    code: String(r.transaction_code ?? r.TRANSACTION_CODE ?? ""),
+    lines: Number(r.lines),
+    cents: statCents(r.total ?? null),
   }));
   const years: YearFiles[] = [];
   for (let fy = DC.firstYear; fy <= DC.lastYear; fy++) {

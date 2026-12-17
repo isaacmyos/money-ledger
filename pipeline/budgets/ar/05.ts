@@ -260,7 +260,9 @@ function billEvents(ctx: PlaceContext, doc: string, bill: string, act: number): 
           receipt: cite(quote),
         }),
       );
-    } else if (/^Returned by the Committee with the recommendation that it Do Pass/.test(action))
+    } else if (
+      action.startsWith("Returned by the Committee with the recommendation that it Do Pass")
+    )
       events.push(
         quotedEvent(ctx, {
           kind: "committee_report",
@@ -270,7 +272,7 @@ function billEvents(ctx: PlaceContext, doc: string, bill: string, act: number): 
           receipt: cite(quote),
         }),
       );
-    else if (/^Read the third time and passed/.test(action))
+    else if (action.startsWith("Read the third time and passed"))
       events.push(
         quotedEvent(ctx, {
           kind: "floor_vote",

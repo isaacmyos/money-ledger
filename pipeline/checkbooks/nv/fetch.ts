@@ -112,7 +112,7 @@ export async function* nvCsvRecords(
   for await (const row of rows) {
     if (!header) {
       const first = row[0]!.trim();
-      if (/^Fiscal Year:/.test(first)) {
+      if (first.startsWith("Fiscal Year:")) {
         if (first !== `Fiscal Year: ${fy}`) throw new Error(`${absPath}: "${first}"`);
         yearSeen = true;
       }

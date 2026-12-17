@@ -395,7 +395,9 @@ function revenueBySource(ctx: PlaceContext, y: Year): BudgetTable {
   const pages = pagesOf(ctx, doc);
   const found = pages
     .map((p, i) =>
-      /^\s*Sources? of Revenue\s+Collections/m.test(p) && /Personal Income Tax/.test(p) ? i + 1 : 0,
+      /^\s*Sources? of Revenue\s+Collections/m.test(p) && p.includes("Personal Income Tax")
+        ? i + 1
+        : 0,
     )
     .filter((p) => p > 0);
   const page = found[0];
@@ -482,7 +484,7 @@ interface Approval {
 function historyEvents(ctx: PlaceContext, y: Year): Approval & { events: BudgetEvent[] } {
   const doc = id.history(y);
   const text = ctx.htmlText(doc);
-  if (!text.includes(`${billName(y)}`) && !text.includes(`Bill ${y.bill.number}`))
+  if (!text.includes(billName(y)) && !text.includes(`Bill ${y.bill.number}`))
     throw new Error(`${doc} is not the record of ${billName(y)}`);
   const date = (mmddyy: string) => {
     const [m, d, yy] = mmddyy.split("/");
@@ -540,12 +542,14 @@ function historyEvents(ctx: PlaceContext, y: Year): Approval & { events: BudgetE
   // bill's own entry is the one without "- House Journal" or "- Senate Journal".
   const own = approvals.filter(
     (m) =>
-      !/Journal/.test(text.slice((m.index ?? 0) + m[0].length, (m.index ?? 0) + m[0].length + 20)),
+      !text
+        .slice((m.index ?? 0) + m[0].length, (m.index ?? 0) + m[0].length + 20)
+        .includes("Journal"),
   );
   const approval = own[0] ?? approvals[0];
   if (!approval) throw new Error(`${doc}: no approval by the Governor`);
-  const vetoes = /with/.test(approval[1] as string);
-  if (approvals.some((m) => /with/.test(m[1] as string) !== vetoes))
+  const vetoes = (approval[1] as string).includes("with");
+  if (approvals.some((m) => (m[1] as string).includes("with") !== vetoes))
     throw new Error(`${doc}: the approval entries disagree on deletions or reductions`);
   const event = quotedEvent(ctx, {
     kind: "adopted",

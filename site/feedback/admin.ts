@@ -62,7 +62,7 @@ export function makeAdminHandler(
         error: "The inbox is turned off: FEEDBACK_ADMIN_TOKEN isn't set.",
         code: "off",
       });
-    if (!store.redis && env["FEEDBACK_ALLOW_MEMORY"] !== "1")
+    if (!store.redis && env.FEEDBACK_ALLOW_MEMORY !== "1")
       return json(res, 503, {
         error: "The inbox has no storage connected.",
         code: "not_configured",

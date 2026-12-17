@@ -70,7 +70,7 @@ describe("the inbox", () => {
     const { admin } = await withMessages(2);
     const none = await send(admin, request(undefined, {}, "GET"));
     expect(none.status).toBe(401);
-    expect(none.json["items"]).toBeUndefined();
+    expect(none.json.items).toBeUndefined();
     const wrong = await send(admin, request(undefined, auth("not-the-token-at-all"), "GET"));
     expect(wrong.status).toBe(401);
     expect(wrong.headers["www-authenticate"]).toBe("Bearer");
@@ -78,7 +78,7 @@ describe("the inbox", () => {
     expect(right.status).toBe(200);
     expect(right.headers["x-robots-tag"]).toBe("noindex, nofollow");
     expect(right.headers["cache-control"]).toBe("no-store");
-    const items = right.json["items"] as { id: string; page: string; read: boolean }[];
+    const items = right.json.items as { id: string; page: string; read: boolean }[];
     expect(items.map((i) => [i.id, i.page, i.read])).toEqual([
       ["m2", "/p2/", false],
       ["m1", "/p1/", false],
@@ -92,16 +92,14 @@ describe("the inbox", () => {
     const read = await send(admin, request({ action: "read", id: "m1", read: true }, auth(TOKEN)));
     expect(read).toMatchObject({ status: 200, json: { ok: true } });
     expect(up.ttl("feedback:msg:m1")).toBe(ttl);
-    let items = (await send(admin, request(undefined, auth(TOKEN), "GET"))).json["items"] as {
+    let items = (await send(admin, request(undefined, auth(TOKEN), "GET"))).json.items as {
       id: string;
       read: boolean;
     }[];
     expect(items.find((i) => i.id === "m1")?.read).toBe(true);
     const del = await send(admin, request({ action: "delete", id: "m2" }, auth(TOKEN)));
     expect(del.status).toBe(200);
-    items = (await send(admin, request(undefined, auth(TOKEN), "GET"))).json[
-      "items"
-    ] as typeof items;
+    items = (await send(admin, request(undefined, auth(TOKEN), "GET"))).json.items as typeof items;
     expect(items.map((i) => i.id)).toEqual(["m1"]);
     expect(up.keys()).not.toContain("feedback:msg:m2");
     // Gone, unknown, or from another site.

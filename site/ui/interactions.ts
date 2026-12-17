@@ -30,8 +30,8 @@ function savedTheme(): Theme {
 }
 
 function applyTheme(theme: Theme): void {
-  if (theme === "auto") delete root.dataset["theme"];
-  else root.dataset["theme"] = theme;
+  if (theme === "auto") delete root.dataset.theme;
+  else root.dataset.theme = theme;
 }
 
 applyTheme(savedTheme());
@@ -50,13 +50,12 @@ function saveTheme(theme: Theme): void {
 function initTheme(): void {
   const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-theme-set]")];
   const mark = (theme: Theme) => {
-    for (const b of buttons)
-      b.setAttribute("aria-pressed", String(b.dataset["themeSet"] === theme));
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.themeSet === theme));
   };
   mark(savedTheme());
   for (const b of buttons)
     b.addEventListener("click", () => {
-      const theme = (b.dataset["themeSet"] ?? "auto") as Theme;
+      const theme = (b.dataset.themeSet ?? "auto") as Theme;
       applyTheme(theme);
       saveTheme(theme);
       mark(theme);
@@ -104,8 +103,7 @@ function initSearch(input: HTMLInputElement): void {
   const box = document.getElementById(input.getAttribute("aria-controls") ?? "");
   if (box === null) return;
   const status = document.getElementById(`${box.id}-count`);
-  const placeUrl =
-    document.querySelector<HTMLElement>("[data-search-index]")?.dataset["searchIndex"];
+  const placeUrl = document.querySelector<HTMLElement>("[data-search-index]")?.dataset.searchIndex;
   let site: Row[] = [];
   let place: PlaceIndex | null = null;
   let placeRows: Row[] = [];
@@ -221,7 +219,7 @@ function initSearch(input: HTMLInputElement): void {
   input.addEventListener("focus", () => {
     if (asked) return render();
     asked = true;
-    void load<SiteEntry[]>(input.dataset["index"] ?? "", (data) => (site = data.map(fromSite)));
+    void load<SiteEntry[]>(input.dataset.index ?? "", (data) => (site = data.map(fromSite)));
     if (placeUrl !== undefined)
       void load<PlaceIndex>(placeUrl, (data) => {
         place = data;
@@ -311,8 +309,7 @@ function initPopovers(): void {
     "toggle",
     (event) => {
       const pop = event.target as HTMLElement;
-      if (pop.hasAttribute("popover") && (event as ToggleEvent).newState === "open")
-        placePopover(pop);
+      if (pop.hasAttribute("popover") && event.newState === "open") placePopover(pop);
     },
     true,
   );
@@ -333,7 +330,7 @@ function initDrawers(): void {
     const target = event.target as Element;
     const link = target.closest<HTMLElement>("[data-drawer]");
     if (link !== null) {
-      const dialog = document.getElementById(link.dataset["drawer"] ?? "");
+      const dialog = document.getElementById(link.dataset.drawer ?? "");
       if (dialog instanceof HTMLDialogElement) {
         event.preventDefault();
         dialog.showModal();
@@ -350,7 +347,7 @@ function initToggles(): void {
     const button = (event.target as Element).closest<HTMLButtonElement>("[data-show]");
     const figure = button?.closest<HTMLElement>("[data-view]");
     if (button === null || button === undefined || figure === null || figure === undefined) return;
-    const view = button.dataset["show"] ?? "chart";
+    const view = button.dataset.show ?? "chart";
     // Adjusted or actual dollars is one choice for the whole page: every chart follows it, so
     // no two charts on a page are in different dollars. The tapped toggle stays where it was on
     // screen even when charts above it change height.
@@ -370,12 +367,12 @@ function initToggles(): void {
 }
 
 function setView(figure: HTMLElement, view: string): void {
-  figure.dataset["view"] = view;
+  figure.dataset.view = view;
   // Views can nest (a chart's chart/table toggle inside an inflation toggle): only this
   // toggle's own buttons change.
   for (const b of figure.querySelectorAll<HTMLButtonElement>("[data-show]")) {
     if (b.closest("[data-view]") === figure)
-      b.setAttribute("aria-pressed", String(b.dataset["show"] === view));
+      b.setAttribute("aria-pressed", String(b.dataset.show === view));
   }
 }
 
@@ -387,7 +384,7 @@ interface Reading {
 }
 
 function initChart(chart: HTMLElement): void {
-  const readings = JSON.parse(chart.dataset["readings"] ?? "[]") as Reading[];
+  const readings = JSON.parse(chart.dataset.readings ?? "[]") as Reading[];
   const svg = chart.querySelector<SVGSVGElement>(".chart-svg");
   const cross = chart.querySelector<SVGLineElement>(".cross");
   const dot = chart.querySelector<SVGCircleElement>(".cross-dot");
@@ -456,7 +453,7 @@ function initChart(chart: HTMLElement): void {
 // matches exactly one place goes straight to it.
 function initFilter(input: HTMLInputElement): void {
   // One list, or several by id ("places places-cities"); the first names the status and empty ids.
-  const lists = (input.dataset["filter"] ?? "")
+  const lists = (input.dataset.filter ?? "")
     .split(/\s+/)
     .map((id) => document.getElementById(id))
     .filter((l): l is HTMLElement => l !== null);
@@ -512,7 +509,7 @@ function initRank(root: HTMLElement): void {
   if (list === null) return;
   for (const b of buttons)
     b.addEventListener("click", () => {
-      const by = b.dataset["sort"] === "name" ? "name" : "rank";
+      const by = b.dataset.sort === "name" ? "name" : "rank";
       for (const o of buttons) o.setAttribute("aria-pressed", String(o === b));
       const rows = [...list.children] as HTMLElement[];
       const of = (r: HTMLElement): string => r.dataset[by] ?? "";
@@ -591,7 +588,7 @@ function liftState(state: Element, on: boolean): void {
 // row, and the other way round.
 function initPairs(): void {
   const mark = (event: Event, on: boolean) => {
-    const fips = (event.target as Element).closest?.<HTMLElement>("[data-fips]")?.dataset["fips"];
+    const fips = (event.target as Element).closest?.<HTMLElement>("[data-fips]")?.dataset.fips;
     if (fips === undefined) return;
     for (const el of document.querySelectorAll(`[data-fips="${fips}"]`)) {
       el.classList.toggle("is-hot", on);
@@ -616,14 +613,14 @@ function initCalc(form: HTMLFormElement): void {
   const input = form.querySelector<HTMLInputElement>("input[type=number]");
   const out = form.querySelector("output");
   const card = form.closest(".card");
-  const each = Number(form.dataset["perPerson"]);
+  const each = Number(form.dataset.perPerson);
   if (input === null || out === null || card === null || !Number.isFinite(each)) return;
   const apply = () => {
     const n = Math.min(20, Math.max(1, Math.round(Number(input.value) || 1)));
     out.textContent = dollars(each * n);
     for (const cell of card.querySelectorAll<HTMLElement>("[data-per-person]")) {
       if (cell === form) continue;
-      const per = Number(cell.dataset["perPerson"]);
+      const per = Number(cell.dataset.perPerson);
       const shown = cell.querySelector<HTMLElement>('[aria-hidden="true"]');
       const spoken = cell.querySelector<HTMLElement>(".fig .sr");
       if (shown === null || !Number.isFinite(per)) continue;
@@ -719,7 +716,7 @@ function initSortOrders(): void {
     const n = /st-opt-(\d)/.exec(input.className)?.[1];
     const table = input.closest(".st");
     const body = table?.querySelector<HTMLElement>(`tbody.st-by-${n ?? ""}`);
-    const order = body?.dataset["order"];
+    const order = body?.dataset.order;
     if (table == null || body == null || order === undefined || body.childElementCount > 0) return;
     const rows = [...table.querySelectorAll<HTMLTableRowElement>("tbody.st-by-0 > tr")];
     const cut = rows.filter((r) => !r.classList.contains("st-x")).length;

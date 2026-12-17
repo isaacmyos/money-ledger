@@ -75,7 +75,8 @@ async function* masterRows(
         found[c] = i;
       }
       for (const h of cells)
-        if (/name/i.test(h) && !/_desc$/.test(h)) throw new Error(`${where}: a name column (${h})`);
+        if (/name/i.test(h) && !h.endsWith("_desc"))
+          throw new Error(`${where}: a name column (${h})`);
       idx = found;
       continue;
     }

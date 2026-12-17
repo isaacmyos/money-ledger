@@ -209,7 +209,7 @@ describe("the Governor's recapitulation", () => {
   });
   it("refuses a page without the numbered column header", () => {
     const noHeader = GOV.split("\n")
-      .filter((l) => !/SEC\. NO\./.test(l))
+      .filter((l) => !l.includes("SEC. NO."))
       .join("\n");
     expect(() => readGovRecap(pages({ 1: noHeader }), 1, 1)).toThrow(/SEC\. NO\./);
   });

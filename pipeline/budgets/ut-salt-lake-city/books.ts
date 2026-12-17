@@ -151,7 +151,7 @@ function headerColumn(lines: string[], at: number): string {
   const words: string[] = [];
   for (let i = at - 1; i >= 0 && at - i <= 3; i--) {
     const line = lines[i] as string;
-    if (line.trim() === "" || /ANNUAL FISCAL PERIOD/.test(line)) break;
+    if (line.trim() === "" || line.includes("ANNUAL FISCAL PERIOD")) break;
     const part = line.slice(left).trim();
     if (part) words.unshift(part);
   }
@@ -178,7 +178,7 @@ export function readCapitalOperating(
       /FY ?20\d\d-\d\d.*FY ?20\d\d-\d\d.*FY ?20\d\d-\d\d/.test(l),
     );
     if (header < 0) throw new Error(`p${page}: no column header with three fiscal years`);
-    if (!lines.slice(0, header).some((l) => /ANNUAL FISCAL PERIOD/.test(l)))
+    if (!lines.slice(0, header).some((l) => l.includes("ANNUAL FISCAL PERIOD")))
       throw new Error(`p${page}: not a page of the Capital and Operating Budget table`);
     const here = headerColumn(lines, header);
     if (column !== null && here !== column)
@@ -254,7 +254,7 @@ export function readCapitalOperating(
   for (const t of sources.slice(gfStart, gfEnd)) {
     if (t.kind !== "row")
       throw new Error(`text "${t.label}" inside the General Fund's revenue rows`);
-    if (/^TOTAL /.test(t.label)) {
+    if (t.label.startsWith("TOTAL ")) {
       // TOTAL TAXES, TOTAL OTHER REVENUES: subtotals of the rows above them.
       if (value(t) !== running) subtotalsOk = false;
       running = 0;
@@ -346,7 +346,7 @@ export function readCapitalOperating(
   if (gfType >= 0) {
     const rows: Printed[] = [];
     for (const t of uses.slice(gfType + 1)) {
-      if (t.kind !== "row" || /^TOTAL /.test(t.label)) break;
+      if (t.kind !== "row" || t.label.startsWith("TOTAL ")) break;
       rows.push(printed(t));
     }
     generalByFundType = { rows, total: printed(uses[gfType] as Token) };

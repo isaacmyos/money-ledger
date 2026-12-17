@@ -3,7 +3,8 @@
 //                     (pipeline/lib/places.ts); without it a script builds every place it covers
 //   --year <year>     repeatable, for the scripts that build some years only
 //   --offline, --check
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { loadPlaces, resolvePlace } from "./places.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -33,4 +34,13 @@ export function yearArgs(argv: readonly string[] = process.argv): number[] {
     if (!/^\d{4}$/.test(text)) throw new Error(`--year takes a year, not "${text}"`);
     return Number(text);
   });
+}
+
+/**
+ * True when the module is the script Node was started with (`npx tsx pipeline/x/run.ts`), false
+ * when another module imports it: `if (isMain(import.meta)) await main();`.
+ */
+export function isMain(meta: ImportMeta): boolean {
+  const script = process.argv[1];
+  return script !== undefined && resolve(script) === fileURLToPath(meta.url);
 }

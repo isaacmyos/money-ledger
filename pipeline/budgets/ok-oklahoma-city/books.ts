@@ -118,7 +118,7 @@ export function pageLabelOf(ctx: PlaceContext, doc: string, page: number): strin
     .map((l) => l.trim())
     .filter((l) => l !== "");
   for (const l of lines.slice(-3).reverse()) {
-    const m = l.match(/^([A-F]-\d+)(\s+Table of Contents)?$/);
+    const m = /^([A-F]-\d+)(\s+Table of Contents)?$/.exec(l);
     if (m) return `printed page ${m[1]}`;
   }
   return `PDF page ${page} (the printed folio is in a font pdftotext cannot read)`;

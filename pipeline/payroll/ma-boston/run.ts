@@ -55,10 +55,7 @@ export function readBosTotals(
   );
   if (!json.success) throw new Error("The totals query failed");
   return new Map(
-    json.result.records.map((r) => [
-      Number(r.year),
-      { rows: Number(r.rows), named: Number(r.named), names: Number(r.names) },
-    ]),
+    json.result.records.map((r) => [r.year, { rows: r.rows, named: r.named, names: r.names }]),
   );
 }
 

@@ -40,7 +40,7 @@ const NOT_PAYMENTS =
 
 /** "Fiscal year 2026 (July 2025 to June 2026)" → "Fiscal 2026"; "Calendar year 2026" → "2026". */
 const shortLabel = (p: Pick<ContractPeriod, "label" | "year">): string =>
-  /^Active on /.test(p.label)
+  p.label.startsWith("Active on ")
     ? p.label
     : /^Fiscal year (\d{4})/.test(p.label)
       ? `Fiscal ${p.year}`

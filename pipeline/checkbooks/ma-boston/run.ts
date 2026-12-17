@@ -148,7 +148,7 @@ export function portalTotal(
       throw new Error(`FY${files.fiscalYear}: the datastore's two copies differ`);
     return {
       ...a,
-      note: `The portal's datastore holds this file twice (rows 1-${r.lines} and ${r.lines! + 1}-${2 * r.lines!}, identical totals); the first copy is compared.`,
+      note: `The portal's datastore holds this file twice (rows 1-${r.lines} and ${r.lines + 1}-${2 * r.lines}, identical totals); the first copy is compared.`,
     };
   }
   return {

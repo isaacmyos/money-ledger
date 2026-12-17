@@ -190,7 +190,7 @@ export const slcPayKind = (type: string): PayKind | null | undefined => SLC_PAY_
 
 /** The benefit types (left out), for the notes. */
 export const BENEFIT_TYPES = Object.keys(SLC_PAY_TYPES).filter(
-  (k) => SLC_PAY_TYPES[k] === null && !/Reimbursement/.test(k),
+  (k) => SLC_PAY_TYPES[k] === null && !k.includes("Reimbursement"),
 );
 
 /**

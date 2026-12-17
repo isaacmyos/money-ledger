@@ -61,10 +61,10 @@ function fallback(code: string): number | undefined {
 
 const DEBT = new Set(DEBT_ITEMS);
 /** Revenue from other local governments: Census's D items. */
-export const isFromLocal = (code: string): boolean => code[0] === "D";
+export const isFromLocal = (code: string): boolean => code.startsWith("D");
 /** Spending paid to other local governments: Census's M items (to local governments) and Q
  *  items (to school districts, reported by school districts). */
-export const isToLocal = (code: string): boolean => code[0] === "M" || code[0] === "Q";
+export const isToLocal = (code: string): boolean => code.startsWith("M") || code.startsWith("Q");
 
 /** Census's flag for an estimated (imputed) item. */
 const IMPUTED = "I";

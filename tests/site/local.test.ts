@@ -220,9 +220,7 @@ describe("Ask AI's get_local", () => {
 
   it("finds a government by name, with its years computed in code", () => {
     const out = run({ place: "Minnesota", query: "Hennepin", kind: "county" });
-    const m = (
-      out["matches"] as { name: string; years: { year: number; spending: number }[] }[]
-    )[0]!;
+    const m = (out.matches as { name: string; years: { year: number; spending: number }[] }[])[0]!;
     expect(m.name).toBe("Hennepin County");
     expect(m.years.at(-1)!.year).toBe(2024);
     expect(out.summary[0]).toMatch(/^Hennepin County \(county\) spent \$3\.5 billion/);
@@ -232,15 +230,15 @@ describe("Ask AI's get_local", () => {
 
   it("ranks within a kind, with the median", () => {
     const out = run({ place: "MN", kind: "county", rank_by: "spending_per_resident", limit: 5 });
-    expect(out["count_considered"]).toBe(87);
-    expect((out["results"] as unknown[]).length).toBe(5);
-    expect(typeof out["median"]).toBe("number");
+    expect(out.count_considered).toBe(87);
+    expect((out.results as unknown[]).length).toBe(5);
+    expect(typeof out.median).toBe("number");
     passes(out);
   });
 
   it("summarizes a state, and resolves a city to its state", () => {
     const out = run({ place: "Minneapolis" });
-    expect(out["state"]).toBe("Minnesota");
+    expect(out.state).toBe("Minnesota");
     expect(out.summary[0]).toContain("$36.6 billion");
     passes(out);
   });

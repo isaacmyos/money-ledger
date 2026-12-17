@@ -93,7 +93,7 @@ const label = (s: MethodsSection): string =>
 
 /** The tool: the matching sections' text, with links to them. */
 export function siteMethods(guide: MethodsGuide, input: Record<string, unknown>): ToolOutput {
-  const topic = typeof input["topic"] === "string" ? input["topic"].slice(0, 120) : "";
+  const topic = typeof input.topic === "string" ? input.topic.slice(0, 120) : "";
   const found = findSections(guide, topic);
   const titles = guide.sections.filter((s) => s.href.startsWith("/methods/")).map((s) => s.title);
   if (found.length === 0)
@@ -117,6 +117,6 @@ export function siteMethods(guide: MethodsGuide, input: Record<string, unknown>)
 }
 
 export const methodsStep = (input: Record<string, unknown>): string => {
-  const topic = typeof input["topic"] === "string" ? input["topic"].trim().slice(0, 30) : "";
+  const topic = typeof input.topic === "string" ? input.topic.trim().slice(0, 30) : "";
   return topic === "" ? "Read How we count" : `Read How we count on “${topic}”`;
 };

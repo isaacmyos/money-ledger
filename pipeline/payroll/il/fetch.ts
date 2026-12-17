@@ -7,7 +7,10 @@ import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { agenciesUrl, hiresUrl, IL, repeatsUrl, rowsUrl, totalsUrl } from "./config.ts";
 
-export type Cached = { path: string; entry: RawFileEntry };
+export interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface IlRaw {
   rows: Cached;

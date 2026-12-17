@@ -7,7 +7,10 @@ import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { metadataUrl, rowsUrl, totalsUrl, WA } from "./config.ts";
 
-type Cached = { path: string; entry: RawFileEntry };
+interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface WaRaw {
   metadata: Cached;

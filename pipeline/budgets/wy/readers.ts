@@ -90,7 +90,7 @@ export function readFundSummary(text: string): FundSummary {
     } else if (note !== null)
       throw new Error(`summary: "${label}" carries a veto note but no figure in force under it`);
     if (note !== null) vetoNotes.push(`${label}: ${note}`);
-    if (/^Total Appropriations/.test(label)) total = row;
+    if (label.startsWith("Total Appropriations")) total = row;
     else rows.push(row);
   }
   if (total === null) throw new Error("summary: no Total Appropriations row");
@@ -163,9 +163,7 @@ export function readProfileFigure(text: string, row: RegExp, column: ProfileColu
     );
   const printed = figureValue(figure.text);
   if (printed === null) throw new Error("profile: a dash");
-  const label = collapse(
-    hit.l.slice(0, hit.l.indexOf("$") >= 0 ? hit.l.search(/\(?\$/) : undefined),
-  )
+  const label = collapse(hit.l.slice(0, hit.l.includes("$") ? hit.l.search(/\(?\$/) : undefined))
     .replace(/^\d+\s+/, "")
     .trim();
   return { label, printed, line: hit.i + 1 };

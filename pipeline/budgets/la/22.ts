@@ -558,7 +558,7 @@ function vetoNotes(ctx: PlaceContext, y: Year, steps: Map<StepKind, Step>): stri
   const signed = steps.get("signed");
   if (!signed)
     throw new Error(`FY ${y.fy}: HB 1's history does not record the Governor's signature`);
-  const vetoed = /line-item vetoes/.test(signed.action);
+  const vetoed = signed.action.includes("line-item vetoes");
   if (vetoed !== (y.vetoMessage !== null))
     throw new Error(`FY ${y.fy}: the bill history and the place file disagree on line-item vetoes`);
   const act = /Act No\. (\d+)/.exec(signed.action)?.[1];
@@ -701,7 +701,7 @@ const STEP_EVENTS: { kind: StepKind; event: BudgetEvent["kind"]; label: (s: Step
     kind: "house-final",
     event: "floor_vote",
     label: (s) =>
-      /Conference/.test(s.action)
+      s.action.includes("Conference")
         ? "The House adopts the conference committee report on HB 1 (final passage)"
         : "The House concurs in the Senate amendments to HB 1 (final passage)",
   },
@@ -709,7 +709,7 @@ const STEP_EVENTS: { kind: StepKind; event: BudgetEvent["kind"]; label: (s: Step
     kind: "signed",
     event: "adopted",
     label: (s) =>
-      `The Governor signs HB 1, Act No. ${/Act No\. (\d+)/.exec(s.action)?.[1]}${/line-item vetoes/.test(s.action) ? ", with line-item vetoes" : ""}`,
+      `The Governor signs HB 1, Act No. ${/Act No\. (\d+)/.exec(s.action)?.[1]}${s.action.includes("line-item vetoes") ? ", with line-item vetoes" : ""}`,
   },
   {
     kind: "effective",

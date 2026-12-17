@@ -110,7 +110,7 @@ ${typeLines.join("\n")}
 
 ## 2. Grants: breakdowns against full sums
 
-Every recipient row and every Assistance Listing row for the state (all pages), summed, against the grants total. "Top listings match" says whether each of our ${15} program rows equals the same listing in the full list.
+Every recipient row and every Assistance Listing row for the state (all pages), summed, against the grants total. "Top listings match" says whether each of our 15 program rows equals the same listing in the full list.
 
 | State | Grants total (ours) | Sum of all recipient rows | Sum of all Assistance Listing rows | Top listings match |
 | --- | --- | --- | --- | --- |

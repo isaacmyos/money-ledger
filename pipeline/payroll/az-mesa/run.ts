@@ -137,9 +137,9 @@ async function main(): Promise<void> {
   if (meta.license !== "See Terms of Use") throw new Error(`License is now "${meta.license}"`);
   if (meta.attribution !== "Human Resources")
     throw new Error(`Attribution is now "${meta.attribution}"`);
-  if (!/current employees as of dataset refresh date/.test(meta.description))
+  if (!meta.description.includes("current employees as of dataset refresh date"))
     throw new Error("The description no longer says the view lists current employees");
-  if (!/redacts age group, race\/ethnicity, gender and date of hire/.test(meta.description))
+  if (!meta.description.includes("redacts age group, race/ethnicity, gender and date of hire"))
     throw new Error("The description no longer says hire dates are removed");
   // No refresh frequency is stated; if one appears, the cadence below should use it.
   if (meta.customFields?.Frequency !== undefined) throw new Error("A refresh frequency is stated");

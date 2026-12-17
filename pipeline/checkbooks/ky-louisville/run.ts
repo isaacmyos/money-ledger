@@ -161,20 +161,20 @@ export async function* louLines(path: string, layout: LouLayout): AsyncGenerator
     }
     const amount = r[amountField(layout)]!.trim();
     if (amount !== "" && !AMOUNT.test(amount)) throw new Error(`${path}: amount "${amount}"`);
-    if (legacy && !NOT_VOIDED.test(r["CheckVoidDt"]!.trim()))
-      throw new Error(`${path}: a voided check (${r["CheckVoidDt"]})`);
-    const category = (legacy ? r["Category"] : r["expenditure_category"])!.trim();
-    const budgetType = (legacy ? r["Budget_Type"] : r["expenditure_type"])!.trim();
+    if (legacy && !NOT_VOIDED.test(r.CheckVoidDt!.trim()))
+      throw new Error(`${path}: a voided check (${r.CheckVoidDt})`);
+    const category = (legacy ? r.Category : r.expenditure_category)!.trim();
+    const budgetType = (legacy ? r.Budget_Type : r.expenditure_type)!.trim();
     yield {
-      fiscalYear: Number.parseInt((legacy ? r["Fiscal_Year"] : r["fiscal_year"])!, 10),
-      payee: (legacy ? r["Vendor_Name"] : r["payee"])!,
-      agency: (legacy ? r["Agency_Name"] : r["agency"])!.replace(/\s+/g, " ").trim(),
+      fiscalYear: Number.parseInt((legacy ? r.Fiscal_Year : r.fiscal_year)!, 10),
+      payee: (legacy ? r.Vendor_Name : r.payee)!,
+      agency: (legacy ? r.Agency_Name : r.agency)!.replace(/\s+/g, " ").trim(),
       code: category !== "" ? category : budgetType,
       name:
-        (legacy ? r["Sub_Category"] : r["spend_category"])!.replace(/\s+/g, " ").trim() ||
+        (legacy ? r.Sub_Category : r.spend_category)!.replace(/\s+/g, " ").trim() ||
         NO_SPEND_CATEGORY,
       budgetType,
-      month: paymentMonth((legacy ? r["CheckDt"] : r["payment_date"])!),
+      month: paymentMonth((legacy ? r.CheckDt : r.payment_date)!),
       cents: amount === "" ? 0 : parseCents(amount),
       noAmount: amount === "",
     };

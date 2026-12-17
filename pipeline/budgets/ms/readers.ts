@@ -174,7 +174,7 @@ export function readLbr(fy: number, pages: { page: number; text: string }[]): Lb
       ).test(l),
     );
     if (header < 0) throw new Error(`page ${page}: no "${column}" column header`);
-    if (!lines.some((l) => /Legislative Budget Committee Recommendations/.test(l)))
+    if (!lines.some((l) => l.includes("Legislative Budget Committee Recommendations")))
       throw new Error(
         `page ${page} is not the Legislative Budget Committee Recommendations report`,
       );
@@ -277,7 +277,7 @@ export function readEbr(pages: { page: number; text: string }[]): {
   let total: EbrRow | null = null;
   for (const { page, text } of pages) {
     const lines = clean(text).split("\n");
-    if (!lines.some((l) => /State Support Funds Only/.test(l)))
+    if (!lines.some((l) => l.includes("State Support Funds Only")))
       throw new Error(`page ${page} is not the EBR's State Support table`);
     const header = lines.findIndex((l) => /^Agencies \/ Budgets\b/.test(l));
     if (header < 0) throw new Error(`page ${page}: no "Agencies / Budgets" header`);
@@ -290,7 +290,7 @@ export function readEbr(pages: { page: number; text: string }[]): {
         total = { page, name, figures };
         break;
       }
-      if (/^(Sub)?[Tt]otal\b/.test(name) || /Subtotal$/.test(name)) continue;
+      if (/^(Sub)?[Tt]otal\b/.test(name) || name.endsWith("Subtotal")) continue;
       rows.push({ page, name, figures });
     }
     if (total) break;

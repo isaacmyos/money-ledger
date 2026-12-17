@@ -9,7 +9,7 @@ import type {
 import type { CheckbookFile } from "../../schema/checkbook.ts";
 import type { PayrollFile } from "../../schema/payroll.ts";
 import type { CityPensionFile, StatePensionFile } from "../../schema/pensions.ts";
-import type { WorkforceFile, WorkforceRecord, WorkforceScope } from "../../schema/workforce.ts";
+import type { WorkforceFile, WorkforceRecord } from "../../schema/workforce.ts";
 import type { PlaceFile, Scope } from "../../schema/types.ts";
 import type { LayerFile, LayerId } from "../layers.ts";
 import { hasFigures, type SiteData } from "./data.ts";
@@ -104,7 +104,7 @@ export function extras(data: SiteData, file: PlaceFile): PlaceExtras {
     workforceFor: (scope) => {
       if (workforce === null || scope === "federal") return null;
       const records = workforce.records
-        .filter((r) => r.scope === (scope as WorkforceScope))
+        .filter((r) => r.scope === scope)
         .sort((a, b) => a.year - b.year);
       const latest = records.at(-1);
       return latest !== undefined && hasValue(latest) ? records : null;

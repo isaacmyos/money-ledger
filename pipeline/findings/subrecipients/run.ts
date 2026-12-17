@@ -77,7 +77,7 @@ function reviewReport(
     lines.push(
       `## Audit year ${year}`,
       "",
-      `Pass-through rows matched: ${(h["normalized"] ?? 0).toLocaleString("en-US")} by the normalization, ${(h["alias"] ?? 0).toLocaleString("en-US")} through the alias file.`,
+      `Pass-through rows matched: ${(h.normalized ?? 0).toLocaleString("en-US")} by the normalization, ${(h.alias ?? 0).toLocaleString("en-US")} through the alias file.`,
       "",
     );
     const byPlace = new Map<string, Unmatched[]>();

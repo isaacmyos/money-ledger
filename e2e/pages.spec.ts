@@ -76,7 +76,7 @@ test.describe("Minnesota's numbers equal the data file", () => {
     ["/mn/", "state_government"],
     ["/mn/state-and-local/", "state_and_local"],
   ] as const) {
-    test(`${path}`, async ({ page }) => {
+    test(path, async ({ page }) => {
       await page.goto(path);
       const r = latest(scope);
       const people = file.place.population[String(r.fiscalYear)] as number;
@@ -138,7 +138,7 @@ test.describe("interaction", () => {
     await button.click();
     const views = await page
       .locator(".dollars")
-      .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset["view"]));
+      .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.view));
     expect(new Set(views)).toEqual(new Set(["actual"]));
     expect(Math.abs(((await button.boundingBox())?.y ?? 0) - (before ?? 0))).toBeLessThanOrEqual(1);
   });

@@ -14,7 +14,7 @@ import { PLACES } from "../../pipeline/budgets/places.ts";
 import { ROOT, committedCycle, rawCached } from "./raw-cache.ts";
 import { hasCommand } from "../support/commands.ts";
 
-const asked = process.env["BUDGETS_FULL_REREAD"] === "1";
+const asked = process.env.BUDGETS_FULL_REREAD === "1";
 
 describe("budgets with a second-reading fingerprint, every page read again", () => {
   // One test, so the file always has one (no place sets the flag until one asks for it).

@@ -156,11 +156,9 @@ export function buildPlace(
   const total = sumOf(FLOW_TYPES.map((type) => input.typeDollars[type]));
   const grantsDollars = input.typeDollars.grants;
   const groups = RECIPIENT_GROUPS.filter((g) => g !== "all_other_recipients");
-  const govCents = sumOf(
-    groups.map((g) => input.recipientCents[g as keyof PlaceInputs["recipientCents"]]),
-  );
+  const govCents = sumOf(groups.map((g) => input.recipientCents[g]));
   const recipientParts = [
-    ...groups.map((g) => input.recipientCents[g as keyof PlaceInputs["recipientCents"]]),
+    ...groups.map((g) => input.recipientCents[g]),
     input.grantsCents - govCents,
   ];
   const recipientDollars = apportionTo(recipientParts, grantsDollars);

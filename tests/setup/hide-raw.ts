@@ -56,7 +56,7 @@ function hiding(module: Module, names: readonly string[]): Module {
 
 vi.mock("node:fs", async (importOriginal) => {
   const fs = await importOriginal<Module>();
-  const promises = hiding(fs["promises"] as Module, PROMISED_READS);
+  const promises = hiding(fs.promises as Module, PROMISED_READS);
   const hidden = { ...hiding(fs, READS), promises };
   return { ...hidden, default: hidden };
 });

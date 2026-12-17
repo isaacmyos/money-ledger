@@ -66,7 +66,7 @@ describe("Connecticut payroll", () => {
       let otCents = 0;
       const cents = (s: string) => Math.round(Number(s) * 100);
       for await (const r of csvFileRecords(join(RAW, "pay-2025.csv"))) {
-        expect(Object.keys(r).some((k) => /name/.test(k))).toBe(false);
+        expect(Object.keys(r).some((k) => k.includes("name"))).toBe(false);
         const a = root(r.rec!);
         const b = root(r.person!);
         if (a !== b) parent.set(a < b ? b : a, a < b ? a : b);

@@ -61,7 +61,7 @@ describe("readOverview", () => {
   it("classifies headings, funds, subtotals and the total", () => {
     const kinds = Object.fromEntries(read.rows.map((r) => [r.label, r.kind]));
     expect(kinds["Special Revenue Funds:"]).toBe("heading");
-    expect(kinds["Parks"]).toBe("leaf");
+    expect(kinds.Parks).toBe("leaf");
     expect(kinds[""]).toBe("subtotal");
     expect(kinds["Total Operating Budget"]).toBe("subtotal");
     expect(kinds["TOTAL FINANCIAL BUDGET"]).toBe("total");

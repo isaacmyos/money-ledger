@@ -114,7 +114,7 @@ export async function readMnYear(path: string, fy: number): Promise<MnYearRows> 
       if (row.row === 1) {
         out.hrSheet = row.sheet;
         hr = indexOf(c, HR_COLUMNS, `FY${fy} ${row.sheet}`);
-        active = c.findIndex((h) => /^ACTIVE_ON_/.test(h));
+        active = c.findIndex((h) => h.startsWith("ACTIVE_ON_"));
         if (active < 0) throw new Error(`FY${fy}: no ACTIVE_ON_ column`);
         out.activeColumn = c[active]!;
         facetAt = (Object.entries(MN_FACET_COLUMNS) as [keyof typeof MN_FACET_COLUMNS, string][])

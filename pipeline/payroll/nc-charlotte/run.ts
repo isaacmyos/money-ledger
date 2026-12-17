@@ -165,7 +165,7 @@ async function main(): Promise<void> {
   const mcc2026 = sum(groupsOf.get(2026)!, (g) => g.unit === "M&CC");
 
   // Rehired retirees and trainees (appointment coding from 2025).
-  const retiree = (g: CltGroup) => /^Rehired Retiree/.test(g.title);
+  const retiree = (g: CltGroup) => g.title.startsWith("Rehired Retiree");
   const last = groupsOf.get(2026)!;
   const retirees = sum(last, retiree);
   const retireesBlank = sum(last, (g) => retiree(g) && g.appointment === "" && g.rate === null);

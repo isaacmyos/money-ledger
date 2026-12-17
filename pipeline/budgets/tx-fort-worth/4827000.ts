@@ -541,7 +541,7 @@ function snapshot(ctx: PlaceContext, fy: number, stage: BudgetStage): BudgetSnap
   tables.push(byFund);
   totals.push(totalOf(byFund, BASIS.spending));
   if (l.spendingByType !== null) {
-    if (/Project Budget/.test(ctx.pageText(b.id, l.spendingByType)))
+    if (ctx.pageText(b.id, l.spendingByType).includes("Project Budget"))
       notes.push(
         'Expenditures by Type prints a "Project Budget Account" row with a dash in the budget year\'s column (no budget); it is passed over and changes no sum.',
       );

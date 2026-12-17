@@ -33,7 +33,7 @@ export function buildTimeReport(ms: number, pages: number, env: Env): BuildTimeR
   const over = (limit: number) =>
     `the build took ${rate.toFixed(2)} ms a page (${pages} pages in ${seconds} s), over the ${limit} ms ${limit === BUILD_LIMIT_MS_PER_PAGE ? "limit" : "target"} (site/build-time.ts)`;
   const error =
-    env["ML_STRICT_BUILD_TIME"] === "1" && rate > BUILD_LIMIT_MS_PER_PAGE
+    env.ML_STRICT_BUILD_TIME === "1" && rate > BUILD_LIMIT_MS_PER_PAGE
       ? `The build is too slow: ${over(BUILD_LIMIT_MS_PER_PAGE)}`
       : null;
   const warning =
@@ -46,7 +46,7 @@ export function buildTimeReport(ms: number, pages: number, env: Env): BuildTimeR
 /** The lines to print: in GitHub Actions a warning is also a workflow annotation. */
 export function buildTimeLines(report: BuildTimeReport, env: Env): string[] {
   if (report.warning === null) return [];
-  if (env["GITHUB_ACTIONS"] !== "true") return [report.warning];
+  if (env.GITHUB_ACTIONS !== "true") return [report.warning];
   return [
     report.warning,
     `::warning title=Build time::${report.warning.replace(/^Warning: /, "")}`,

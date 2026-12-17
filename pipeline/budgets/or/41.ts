@@ -446,7 +446,7 @@ function proposed2025(ctx: PlaceContext): BudgetBienniumSnapshot {
   // General Fund Summaries (printed page 305): the Governor's Budget's General Fund cash balances.
   const gfPage = 327;
   const gfText = ctx.pageText(doc, gfPage);
-  if (!/General Fund Summaries/.test(gfText) || !/GOVERNOR'S/.test(gfText))
+  if (!gfText.includes("General Fund Summaries") || !gfText.includes("GOVERNOR'S"))
     throw new Error("2025-27 Governor's Budget: page 327 is not the General Fund Summaries");
   const spent = rowFigures(gfText, /^LESS: EXPENDITURES$/, 1);
   const printed = figureValue(spent.figures[0] ?? "");
@@ -519,7 +519,7 @@ function proposed2023(ctx: PlaceContext): BudgetBienniumSnapshot {
   const pageLabel = "page 333";
   const column = "2023-25 GOVERNOR'S BUDGET";
   const text = ctx.pageText(doc, page);
-  if (!/^All Funds Summary/.test(text.trim()) || !/GOVERNOR'S/.test(text))
+  if (!text.trim().startsWith("All Funds Summary") || !text.includes("GOVERNOR'S"))
     throw new Error("2023-25 Governor's Budget: page 342 is not the All Funds Summary");
   const common = { doc, page, pageLabel, precision: 1, columnLabel: column, column: 0 };
   const spending = asSpending(

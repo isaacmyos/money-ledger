@@ -911,7 +911,7 @@ function bienniumBudgetTab(
   );
   if (adopted === undefined)
     tiles.push({
-      display: { kind: "not_reported" } as Display,
+      display: { kind: "not_reported" },
       label: "Adopted",
       exactLabel: `Adopted, ${twoYear}`,
       receipt: undefined,
@@ -1233,9 +1233,10 @@ export function workforceTab(c: Context): string {
 
   const trendPts = records.map((x) => ({
     year: x.year,
-    amount: (x.derived.employeesPer10kResidents.kind === "value"
-      ? v(x.derived.employeesPer10kResidents.amount / 10)
-      : { kind: x.derived.employeesPer10kResidents.kind }) as Amount,
+    amount:
+      x.derived.employeesPer10kResidents.kind === "value"
+        ? v(x.derived.employeesPer10kResidents.amount / 10)
+        : { kind: x.derived.employeesPer10kResidents.kind },
   }));
   const trend =
     trendPts.filter((p) => p.amount.kind === "value").length < 2

@@ -59,7 +59,9 @@ export function dchrUpdated(path: string): string {
 
 /** DCHR's page still says the list is updated quarterly. */
 export function dchrQuarterly(path: string): boolean {
-  return /Public Body Employee Information is updated quarterly/.test(readFileSync(path, "utf8"));
+  return readFileSync(path, "utf8").includes(
+    "Public Body Employee Information is updated quarterly",
+  );
 }
 
 /** The District's agency list: acronym -> name, budget code -> name (unique ones only). */
@@ -71,7 +73,7 @@ export function agencyList(path: string): {
   const pick = (key: string) => {
     const seen = new Map<string, string[]>();
     for (const r of rows) {
-      const k = typeof r[key] === "string" ? (r[key] as string).trim().toUpperCase() : "";
+      const k = typeof r[key] === "string" ? r[key].trim().toUpperCase() : "";
       const name = typeof r.AGENCY_DISPLAY_NAME === "string" ? r.AGENCY_DISPLAY_NAME.trim() : "";
       if (k === "" || k === "-" || name === "") continue;
       seen.set(k, [...(seen.get(k) ?? []), name]);

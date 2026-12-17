@@ -5,7 +5,10 @@ import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { TX, TX_REPORTS, reportPath, reportUrl } from "./config.ts";
 
-export type Cached = { path: string; entry: RawFileEntry };
+export interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 /** Each fiscal year's report, keyed by the year. */
 export async function fetchTexas(o: PayrollFetchOptions): Promise<Map<number, Cached>> {

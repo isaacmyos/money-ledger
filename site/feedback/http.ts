@@ -38,7 +38,7 @@ export function originOk(req: Req, env: Env): boolean {
   } catch {
     return false;
   }
-  const allowed = (env["ALLOWED_ORIGINS"] ?? "")
+  const allowed = (env.ALLOWED_ORIGINS ?? "")
     .split(",")
     .map((x) => x.trim())
     .filter(Boolean);
@@ -77,6 +77,6 @@ export function addressHash(req: Req, env: Env, token: string): string {
     req.socket?.remoteAddress ||
     "unknown"
   ).trim();
-  const salt = env["FEEDBACK_SALT"] || sha(`feedback-salt:${token}`);
+  const salt = env.FEEDBACK_SALT || sha(`feedback-salt:${token}`);
   return sha(`ip:${ip}:${salt}`).slice(0, 24);
 }

@@ -303,7 +303,7 @@ function proposedSnapshot(ctx: PlaceContext, y: MoYear): BudgetSnapshot {
   const revenueTitle = "Budgeted revenue estimate (General Revenue Collections and Estimates)";
   const revenuePage = ctx.pageText(p.doc, p.revenue);
   if (
-    !/GENERAL REVENUE COLLECTIONS AND ESTIMATES/.test(revenuePage) ||
+    !revenuePage.includes("GENERAL REVENUE COLLECTIONS AND ESTIMATES") ||
     !/Revenue\s+Revenue/.test(revenuePage)
   )
     throw new Error(

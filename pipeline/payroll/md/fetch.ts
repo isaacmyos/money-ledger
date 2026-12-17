@@ -7,7 +7,10 @@ import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { MD, MD_BOOKS, metaUrl, rowsUrl, totalsUrl } from "./config.ts";
 
-type Cached = { path: string; entry: RawFileEntry };
+interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface MdRaw {
   rows: Cached;

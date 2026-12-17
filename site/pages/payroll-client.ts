@@ -63,7 +63,7 @@ function init(): void {
     b.addEventListener("click", () => {
       for (const o of document.querySelectorAll(".pr-sort button"))
         o.setAttribute("aria-pressed", String(o === b));
-      sortBy(Number(b.dataset["col"] ?? 1));
+      sortBy(Number(b.dataset.col ?? 1));
     });
   input.addEventListener("input", apply);
   input.form?.addEventListener("submit", (e) => {

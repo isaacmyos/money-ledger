@@ -31,8 +31,8 @@ function cachedValue<S extends z.ZodType>(
 }
 
 export function redisConfig(env: Env): { url: string; token: string } | null {
-  const url = env["UPSTASH_REDIS_REST_URL"] || env["KV_REST_API_URL"] || "";
-  const token = env["UPSTASH_REDIS_REST_TOKEN"] || env["KV_REST_API_TOKEN"] || "";
+  const url = env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL || "";
+  const token = env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN || "";
   return url !== "" && token !== "" ? { url: url.replace(/\/$/, ""), token } : null;
 }
 

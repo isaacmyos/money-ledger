@@ -178,7 +178,7 @@ export function adoptedDefinition(ctx: PlaceContext, doc: string): string {
   );
   const notes = field?.info?.notes;
   if (typeof notes !== "string") throw new Error(`${doc} has no notes on the Adopted field`);
-  if (!/^City Council passes \(or adopts\) the Annual Operating Budget/.test(notes))
+  if (!notes.startsWith("City Council passes (or adopts) the Annual Operating Budget"))
     throw new Error(`${doc}: the Adopted field is not defined as the budget City Council adopts`);
   return notes;
 }

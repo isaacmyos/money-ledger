@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { FEDERAL_FUNCTIONS, type Amount, type PlaceFile } from "../../schema/types.ts";
+import { FEDERAL_FUNCTIONS, type Amount } from "../../schema/types.ts";
 import {
   validateFederalFunctions,
   validateFederalSummary,
@@ -42,7 +42,7 @@ describe("federal place file", () => {
   });
 
   it("has revenue sources and spending functions that add up to the totals", () => {
-    for (const record of placeFile.records as PlaceFile["records"]) {
+    for (const record of placeFile.records) {
       const revenueTotal = record.revenue.total;
       const spendingTotal = record.spending.total;
       expect(revenueTotal.kind).toBe("value");

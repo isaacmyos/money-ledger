@@ -125,7 +125,7 @@ async function main(): Promise<void> {
   const cadence = meta.customFields?.["Refresh Frequency"]?.Frequency;
   if (cadence !== "Monthly") throw new Error(`Refresh frequency is now "${cadence}"`);
   if (meta.license !== "Public Domain") throw new Error(`License is now "${meta.license}"`);
-  if (!/Exclusions may apply for vulnerable populations/.test(meta.description))
+  if (!meta.description.includes("Exclusions may apply for vulnerable populations"))
     throw new Error("The description no longer says exclusions may apply");
 
   const totals = readSoda(raw.totals.path)[0]!;

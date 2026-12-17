@@ -354,7 +354,7 @@ describe("budget checks", () => {
       receipt: quote,
     });
     const problemsOf = (events: BudgetCycleFile["events"]) =>
-      failures(checkCycle(cycle([snapshot()], events))).filter((p) => /comes after/.test(p));
+      failures(checkCycle(cycle([snapshot()], events))).filter((p) => p.includes("comes after"));
 
     it("lets a hearing on the first proposal come before a later proposed revision", () => {
       expect(

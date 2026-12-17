@@ -494,8 +494,7 @@ async function* records(path: string): AsyncGenerator<string[]> {
   let afterQuote = false;
   for await (const chunk of createReadStream(path, { encoding: "utf8" })) {
     const text = chunk as string;
-    for (let i = 0; i < text.length; i++) {
-      const c = text[i]!;
+    for (const c of text) {
       if (quoted) {
         if (c === '"') {
           quoted = false;

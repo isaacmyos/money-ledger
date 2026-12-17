@@ -16,7 +16,10 @@ import {
   totalsUrl,
 } from "./config.ts";
 
-export type Cached = { path: string; entry: RawFileEntry };
+export interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface SeaRaw {
   meta: Cached;

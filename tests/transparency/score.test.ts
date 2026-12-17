@@ -118,12 +118,7 @@ describe("scorePlace()", () => {
   });
 
   it("gives no rank or band below the coverage bar", () => {
-    const sparse = state(
-      Object.fromEntries([1, 2, 3, 4, 5].map((n) => [n, e(n, "unknown")])) as Record<
-        number,
-        Evidence
-      >,
-    );
+    const sparse = state(Object.fromEntries([1, 2, 3, 4, 5].map((n) => [n, e(n, "unknown")])));
     const p = scorePlace("99", sparse, fac);
     expect(p.coverage).toBeLessThan(MIN_COVERAGE);
     expect(p.band).toBeNull();

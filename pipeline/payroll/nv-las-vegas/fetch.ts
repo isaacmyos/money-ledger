@@ -7,7 +7,10 @@ import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { countUrl, layerUrl, LV, LV_YEARS, peopleUrl, rowsUrl, totalsUrl } from "./config.ts";
 import { arcgisAnswer, arcgisCount, readArcgis } from "../../lib/arcgis.ts";
 
-type Cached = { path: string; entry: RawFileEntry };
+interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface LvRaw {
   item: Cached;
@@ -40,7 +43,7 @@ async function cacheWithRetry(
     } catch (error) {
       const gateway = error instanceof Error && /^HTTP 50[234] /.test(error.message);
       if (!gateway || attempt === 3 || o.offline) throw error;
-      o.log(`${(error as Error).message.slice(0, 12)}; trying again in a minute`);
+      o.log(`${error.message.slice(0, 12)}; trying again in a minute`);
       await new Promise((r) => setTimeout(r, 60_000));
     }
   }

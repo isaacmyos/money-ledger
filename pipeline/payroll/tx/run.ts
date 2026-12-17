@@ -165,19 +165,22 @@ async function main(): Promise<void> {
     fteHi.toFixed(2) !== "1.10" ||
     !/Quarter 4\s+3,216\.6\s+26,262\.7[\s\S]*?3,365\.5\s+27,416\.4/.test(full25) ||
     !/Quarter 3\s+3,234\.2\s+42,786\.1[\s\S]*?3,387\.7\s+44,182\.8/.test(full25) ||
-    !/Statewide 235,553\.7 63\.5% c 133,773\.4 36\.1% c 1,539\.5 0\.4% c 370,866\.6/.test(
-      full25.replace(/\s+/g, " "),
-    ) ||
+    !full25
+      .replace(/\s+/g, " ")
+      .includes("Statewide 235,553.7 63.5% c 133,773.4 36.1% c 1,539.5 0.4% c 370,866.6") ||
     !o25.includes("370,866.6") ||
-    !/March 2026 \| Report No\. 26-704/.test(o25) ||
-    !/transferred the Texas Division of Emergency Management programs from the Department of Public Safety to the Texas A&M University System, effective September 1, 2019/.test(
-      full25.replace(/\s+/g, " "),
-    ) ||
-    !/The Department of Aging and Disability Services was abolished and its programs and services were transferred to the Health and Human Services Commission\. The Department of Assistive and Rehabilitative Services was abolished and its programs and services were transferred to the Health and Human Services Commission and the Texas Workforce Commission/.test(
-      pdfText(raw.get(2021)!.path)
-        .replace(/\uf0a7/g, " ")
-        .replace(/\s+/g, " "),
-    )
+    !o25.includes("March 2026 | Report No. 26-704") ||
+    !full25
+      .replace(/\s+/g, " ")
+      .includes(
+        "transferred the Texas Division of Emergency Management programs from the Department of Public Safety to the Texas A&M University System, effective September 1, 2019",
+      ) ||
+    !pdfText(raw.get(2021)!.path)
+      .replace(/\uf0a7/g, " ")
+      .replace(/\s+/g, " ")
+      .includes(
+        "The Department of Aging and Disability Services was abolished and its programs and services were transferred to the Health and Human Services Commission. The Department of Assistive and Rehabilitative Services was abolished and its programs and services were transferred to the Health and Human Services Commission and the Texas Workforce Commission",
+      )
   )
     throw new Error("Figures quoted in the band's justification or the coverage have changed");
 

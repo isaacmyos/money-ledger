@@ -131,7 +131,7 @@ test.describe("transparency numbers equal the data files", () => {
   }) => {
     const response = await request.get("/transparency/wa/", { maxRedirects: 0 });
     expect(response.status()).toBe(308);
-    expect(response.headers()["location"]).toBe("/wa/transparency/");
+    expect(response.headers().location).toBe("/wa/transparency/");
     await page.goto("/transparency/mn/");
     await expect(page).toHaveURL(/\/mn\/transparency\/$/);
   });

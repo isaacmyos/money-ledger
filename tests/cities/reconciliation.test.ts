@@ -89,7 +89,7 @@ function provenance(r: PlaceFile["records"][number]) {
 describe.runIf(rawCached)("city records against the raw Census files", () => {
   const files = list.cities.map((c) => ({
     c,
-    file: validatePlaceFile(readJson(`data/places/${c.id}.json`)) as PlaceFile,
+    file: validatePlaceFile(readJson(`data/places/${c.id}.json`)),
   }));
   // Vitest collects skipped suites too, so read the raw files only when they're cached.
   const years = rawCached ? SERIES_YEARS : [];

@@ -126,7 +126,7 @@ describe("District of Columbia payroll", () => {
           const code = a.DESCRSHORT as string;
           byAgency.set(code, (byAgency.get(code) ?? 0) + n);
           const [yy, m, dd] = (a.HIREDATE_STRING as string).split("-").map(Number);
-          const t = (Date.UTC(2026, 9, 1) - Date.UTC(yy!, m! - 1, dd!)) / 86_400_000 / 365.2425;
+          const t = (Date.UTC(2026, 9, 1) - Date.UTC(yy!, m! - 1, dd)) / 86_400_000 / 365.2425;
           for (let k = 0; k < n; k++) tenure.push(Math.max(0, t));
         }
       }

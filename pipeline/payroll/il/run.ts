@@ -99,7 +99,7 @@ export function censusLines(repoRoot: string, year: number): CensusLines {
 const isDomestic = (r: IlRow) => r.title === DOMESTIC.title;
 /** The Comptroller's divisions for the circuit courts' official court reporters. */
 const isCourtReporters = (r: IlRow) =>
-  r.agency === "COMPTROLLER" && /^COURT REPORT/.test(r.division);
+  r.agency === "COMPTROLLER" && r.division.startsWith("COURT REPORT");
 
 async function main(): Promise<void> {
   const o = payrollRunOptions(IL);

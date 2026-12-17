@@ -536,7 +536,7 @@ function proposed(ctx: PlaceContext, b: Book): BudgetSnapshot {
   ]);
   // The FY 2022 book heads these columns with the years alone; later books add "Actual",
   // "Estimated" and "Recommended" above them. Where no stage is printed, the book's title names it.
-  const positionsColumn = /Recommended/.test(ps.text) ? column : yr;
+  const positionsColumn = ps.text.includes("Recommended") ? column : yr;
   const pos = readPositions(ps.text);
   const positions = tableOf(
     {

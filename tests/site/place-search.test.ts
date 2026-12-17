@@ -111,7 +111,7 @@ describe("what a reader finds", () => {
     expect(snow?.sub).toMatch(/^Cost center · paid \$/);
     expect(snow?.href).toBe("/mo/kansas-city/agencies/payees/?agency=snow-and-ice-removal#pe-all");
     expect(find("2938000", "agency", "KCFD")?.sub).toMatch(/^Department · /);
-    expect(rowsOf("2938000").some((r) => /^Department · paid/.test(r.sub))).toBe(false);
+    expect(rowsOf("2938000").some((r) => r.sub.startsWith("Department · paid"))).toBe(false);
   });
 
   it("Texas: its payroll's agencies; no payees, since the site has no Texas checkbook", () => {

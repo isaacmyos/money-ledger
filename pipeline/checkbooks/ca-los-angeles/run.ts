@@ -234,7 +234,7 @@ export function buildYear(d: LaYearData): Built {
 /** Throw unless the cached ACFR prints every governmental-funds total used here. */
 function checkAcfr(path: string): void {
   const text = pdfLayoutText(path);
-  if (!/Changes in Fund Balances - Governmental Funds/.test(text))
+  if (!text.includes("Changes in Fund Balances - Governmental Funds"))
     throw new Error("ACFR: the ten-year governmental funds table was not found");
   for (const [fy, t] of Object.entries(LA_ACFR.totalExpendituresThousands))
     if (!text.includes(t.toLocaleString("en-US")))

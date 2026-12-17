@@ -43,7 +43,7 @@ export function readDepartments(path: string): { department: string; sworn: bool
     const department = text(r.department);
     if (department === "") throw new Error(`${where}: blank department`);
     // A checkbox column: SODA answers true or false (as JSON booleans).
-    const sworn = String(r.sworn as unknown);
+    const sworn = String(r.sworn);
     if (sworn !== "true" && sworn !== "false") throw new Error(`${where}: sworn is "${sworn}"`);
     return { department, sworn: sworn === "true", n: count(r.n, where) };
   });

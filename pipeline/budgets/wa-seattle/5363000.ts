@@ -636,7 +636,7 @@ function linesOf(
   for (const r of rows) {
     const v = cellAmount(r, column);
     if (isZero(v)) continue;
-    const amount = scale === 1 ? (v as number) : Math.round((v as number) * scale);
+    const amount = scale === 1 ? v : Math.round(v * scale);
     out.push(
       lineOf(
         { ...meta, page: r.page, pageLabel: folioOf(ctx, meta.doc, r.page), title: titleOf(r) },
@@ -741,7 +741,7 @@ function spendingTables(ctx: PlaceContext, e: Edition, y: YearView, pair: number
     }
     for (const p of x.pages) {
       const text = ctx.pageText(doc, p);
-      if (!text.includes(String(y.fiscalYear)) || !/Proposed/.test(text))
+      if (!text.includes(String(y.fiscalYear)) || !text.includes("Proposed"))
         throw new Error(`${doc} p${p}: no ${y.fiscalYear} proposed column`);
     }
     rows = departments.flatMap((s) => s.rows);

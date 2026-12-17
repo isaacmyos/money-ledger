@@ -41,7 +41,7 @@ export interface GeneralFundSources {
 /** The General Fund Summary's Sources, budget-year column ($ millions, as printed). */
 export function readGeneralFundSources(pageText: string, fy: number): GeneralFundSources {
   const lines = pageText.split("\n");
-  if (!/General Fund Summary/.test(lines.slice(0, 4).join(" ")))
+  if (!lines.slice(0, 4).join(" ").includes("General Fund Summary"))
     throw new Error("not the General Fund Summary page");
   const start = lines.findIndex((l) => /^\s*Sources\s*$/.test(l));
   const end = lines.findIndex((l) => /^\s*Total Sources\b/.test(l));
@@ -51,7 +51,7 @@ export function readGeneralFundSources(pageText: string, fy: number): GeneralFun
   const years = [...head.matchAll(/FY ?(\d{4})/g)].map((m) => Number(m[1]));
   if (years.at(-1) !== fy)
     throw new Error(`General Fund Summary: the last column is FY ${years.at(-1)}, not FY ${fy}`);
-  if (!/Governor's\s/.test(head) || !/Recommended/.test(head))
+  if (!/Governor's\s/.test(head) || !head.includes("Recommended"))
     throw new Error("General Fund Summary: no Governor's Recommended column");
   const totalLine = lines[end] as string;
   const totalFigures = figuresWithEnds(totalLine);
@@ -115,7 +115,7 @@ export function readWorksheetAct(pageText: string): {
 } {
   const lines = pageText.split("\n");
   const title = (
-    lines.find((l) => /GOVERNOR'S RECOMMENDED BUDGET ADJUSTMENT/.test(l)) ?? ""
+    lines.find((l) => l.includes("GOVERNOR'S RECOMMENDED BUDGET ADJUSTMENT")) ?? ""
   ).trim();
   if (!title) throw new Error("Budget Adjustment worksheet: no title line");
   const m = /^\s*((19|20)\d\d) Act\. (\d{1,3})\b/m.exec(pageText);

@@ -129,7 +129,7 @@ export function categoryChanges(
     const then = was.get(e.part.label);
     if (now.kind !== "value" || then?.kind !== "value") continue;
     const cmp = changeFrom(c, now.amount, then.amount, prevLabel, kind);
-    if (cmp === null || !cmp.text.endsWith(", after inflation")) continue;
+    if (!cmp?.text.endsWith(", after inflation")) continue;
     map.set(e.part.label, cmp.text);
   }
   return map;

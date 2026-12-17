@@ -377,7 +377,7 @@ export function expenditureSummary(
       continue;
     }
     if (!started) throw new Error(`${doc} p${r.page}: "${r.label}" before the first heading`);
-    if (/^TOTAL /.test(r.label)) {
+    if (r.label.startsWith("TOTAL ")) {
       const difference = requireSum(`${doc} p${r.page} ${r.label}`, group, r, 1);
       if (difference !== 0) rounding.push({ label: r.label, difference });
       categories.push(r);

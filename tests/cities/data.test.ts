@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { SERVICES, type FinanceRecord, type PlaceFile, type Source } from "../../schema/types.ts";
+import { SERVICES, type FinanceRecord, type PlaceFile } from "../../schema/types.ts";
 import { validateMapping } from "../../schema/mappings.ts";
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { MAPPING_ID } from "../../pipeline/census/mapping.ts";
@@ -21,7 +21,7 @@ const list = cityList.parse(readJson("data/cities.json"));
 const files = new Map<string, PlaceFile>(
   list.cities.map((c) => [c.id, validatePlaceFile(readJson(`data/places/${c.id}.json`), c.id)]),
 );
-const sources = validateSources(readJson("data/sources/cities.json") as Source[]);
+const sources = validateSources(readJson("data/sources/cities.json"));
 const file = (id: string) => files.get(id)!;
 /** The newest record: the survey year the list names. */
 const record = (id: string) => file(id).records.at(-1)!;

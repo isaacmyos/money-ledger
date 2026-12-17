@@ -17,7 +17,10 @@ import {
 } from "./config.ts";
 import { arcgisAnswer, readArcgis } from "../../lib/arcgis.ts";
 
-type Cached = { path: string; entry: RawFileEntry };
+interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface BalRaw {
   years: { year: number; pages: Cached[]; distinct: Cached }[];

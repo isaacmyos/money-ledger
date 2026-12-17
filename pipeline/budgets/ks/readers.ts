@@ -190,7 +190,7 @@ export function readSchedule(
         parts.push(row);
         continue;
       }
-      if (heading !== null && /^Total--/.test(row.label)) {
+      if (heading !== null && row.label.startsWith("Total--")) {
         lines.push({
           label: heading,
           value: figureOf(row.figures[spec.column] as string),

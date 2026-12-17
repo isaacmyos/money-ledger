@@ -122,8 +122,8 @@ export function segments(text: string): Segment[] {
       if (
         HEADER.test(l) ||
         /^(\* |\*\* |cbe:|Note:|“Tax Year”|\(continued\)$)/.test(s) ||
-        /^Tax Exemptions & Tax Incidence January 2025/.test(s) ||
-        /Glenn Hegar Texas Comptroller$/.test(s)
+        s.startsWith("Tax Exemptions & Tax Incidence January 2025") ||
+        s.endsWith("Glenn Hegar Texas Comptroller")
       )
         break;
       body.push(l);
@@ -207,7 +207,6 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
           group: section,
           values: Array<TaxBreakCell>(YEARS).fill("na"),
         });
-        blanks.push(rows.length - 1);
       }
     } else {
       const mark = /\*+$/.exec(ref);
@@ -221,7 +220,6 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
     }
     cur = null;
   };
-  const blanks: number[] = [];
   const endParent = () => {
     if (parent === null) return;
     // A section printed without figures and with no parts is a blank line, not a parent.
@@ -232,7 +230,6 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
         group: section,
         values: Array<TaxBreakCell>(YEARS).fill("na"),
       });
-      blanks.push(rows.length - 1);
     }
     parent = null;
   };
@@ -270,7 +267,7 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
         total(label, l.cells, of, separately === null ? [] : [separately]);
         continue;
       }
-      if (l.ref === "" && /^Total for /.test(l.name)) {
+      if (l.ref === "" && l.name.startsWith("Total for ")) {
         flush();
         if (parent === null) throw new Error(where(`${l.name} outside a section with parts`));
         total(
@@ -284,7 +281,7 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
       if (l.ref === "" && /^Exemptions that can(not)? be separately estimated$/.test(l.name)) {
         flush();
         endParent();
-        if (/cannot/.test(l.name)) {
+        if (l.name.includes("cannot")) {
           subtotals.push({
             label: l.name,
             values: cellsOf(l.cells, false, l.name),
@@ -328,7 +325,7 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
       }
       // No section on this line.
       if (l.name !== "" && l.cells === null && !l.included) {
-        if (/:$/.test(l.name)) {
+        if (l.name.endsWith(":")) {
           flush();
           endParent();
           sub = { name: l.name.replace(/:$/, ""), col: l.nameCol };
@@ -390,6 +387,5 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
   flush();
   endParent();
   if (pending !== "") throw new Error(where(`text left over: ${pending}`));
-  void blanks;
   return { table, rows, subtotals, marks };
 }

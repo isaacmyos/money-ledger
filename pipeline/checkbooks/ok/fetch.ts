@@ -147,33 +147,33 @@ export const NEW_FIELDS = [
 function toRow(rec: Record<string, string>, layout: OkLayout): OkRow {
   if (layout === "old") {
     const paymentDate = okDate(rec["TO_CHAR(A.PYMNT_DT,'DD-MON-YYYY')"] ?? "");
-    const month = (rec["OCP_MONTH"] ?? "").trim().padStart(2, "0");
+    const month = (rec.OCP_MONTH ?? "").trim().padStart(2, "0");
     return {
-      agencyCode: (rec["BUSINESS_UNIT"] ?? "").trim(),
-      agency: (rec["OCP_AGNCY_NAME"] ?? "").trim(),
-      vendor: rec["NAME1"] ?? "",
+      agencyCode: (rec.BUSINESS_UNIT ?? "").trim(),
+      agency: (rec.OCP_AGNCY_NAME ?? "").trim(),
+      vendor: rec.NAME1 ?? "",
       paymentDate,
-      month: `${(rec["FISCAL_YR_TAS"] ?? "").trim()}-${month}`,
-      transactionType: (rec["TRANSACTION_TYPE"] ?? "").trim(),
-      account: (rec["ACCOUNT"] ?? "").trim(),
-      accountName: (rec["ACCOUNT_DESCR"] ?? "").trim(),
-      fund: (rec["FUND_CODE"] ?? "").trim(),
-      fundName: (rec["FUND_DESCR"] ?? "").trim(),
-      cents: parseCents((rec["PYMNT_AMT"] ?? "").trim() || "0"),
+      month: `${(rec.FISCAL_YR_TAS ?? "").trim()}-${month}`,
+      transactionType: (rec.TRANSACTION_TYPE ?? "").trim(),
+      account: (rec.ACCOUNT ?? "").trim(),
+      accountName: (rec.ACCOUNT_DESCR ?? "").trim(),
+      fund: (rec.FUND_CODE ?? "").trim(),
+      fundName: (rec.FUND_DESCR ?? "").trim(),
+      cents: parseCents((rec.PYMNT_AMT ?? "").trim() || "0"),
     };
   }
   return {
-    agencyCode: (rec["AGENCYNBR"] ?? "").trim(),
-    agency: (rec["AGENCYNAME"] ?? "").trim(),
-    vendor: rec["VENDOR_NAME"] ?? "",
-    paymentDate: okDate(rec["PYMNT_DT"] ?? ""),
-    month: `${(rec["CALENDAR_YEAR"] ?? "").trim()}-${(rec["CALENDAR_MONTH"] ?? "").trim().padStart(2, "0")}`,
-    transactionType: (rec["TRANSACTION_TYPE"] ?? "").trim(),
-    account: (rec["ACCOUNT"] ?? "").trim(),
-    accountName: (rec["ACCTDESCR"] ?? "").trim(),
-    fund: (rec["FUND_CODE"] ?? "").trim(),
-    fundName: (rec["FUNDDESCR"] ?? "").trim(),
-    cents: parseCents((rec["PYMNT_AMT"] ?? "").trim() || "0"),
+    agencyCode: (rec.AGENCYNBR ?? "").trim(),
+    agency: (rec.AGENCYNAME ?? "").trim(),
+    vendor: rec.VENDOR_NAME ?? "",
+    paymentDate: okDate(rec.PYMNT_DT ?? ""),
+    month: `${(rec.CALENDAR_YEAR ?? "").trim()}-${(rec.CALENDAR_MONTH ?? "").trim().padStart(2, "0")}`,
+    transactionType: (rec.TRANSACTION_TYPE ?? "").trim(),
+    account: (rec.ACCOUNT ?? "").trim(),
+    accountName: (rec.ACCTDESCR ?? "").trim(),
+    fund: (rec.FUND_CODE ?? "").trim(),
+    fundName: (rec.FUNDDESCR ?? "").trim(),
+    cents: parseCents((rec.PYMNT_AMT ?? "").trim() || "0"),
   };
 }
 
@@ -316,5 +316,5 @@ export function parseDatastore(json: string): { lines: number; cents: number } {
   );
   const rec = body.result?.records?.[0];
   if (!body.success || !rec || rec.amount === null) throw new Error("Unexpected DataStore reply");
-  return { lines: Number(rec.lines), cents: parseCents(String(rec.amount)) };
+  return { lines: Number(rec.lines), cents: parseCents(rec.amount) };
 }

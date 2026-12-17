@@ -8,7 +8,10 @@ import type { RawFileEntry } from "../../lib/manifest.ts";
 import { type PayrollFetchOptions, cachePayrollFileWithRetry as cache } from "../lib/fetch.ts";
 import { agenciesUrl, groupsUrl, metaUrl, NY, sunyUrl, totalsUrl } from "./config.ts";
 
-export type Cached = { path: string; entry: RawFileEntry };
+export interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface NyRaw {
   meta: Cached;

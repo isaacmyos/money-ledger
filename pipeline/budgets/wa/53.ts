@@ -598,7 +598,7 @@ function rows(sections: BillSection[], fy: number): Row[] {
       throw new Error(`Sec. ${s.number}: two FY ${fy} General Fund—State lines under one heading`);
     for (const { program, entry } of lines) {
       const withProgram = lines.length > 1 && program !== null;
-      const name = `${sectionName(s.heading)}${withProgram ? `: ${programName(program as string)}` : ""}`;
+      const name = `${sectionName(s.heading)}${withProgram ? `: ${programName(program)}` : ""}`;
       out.push({
         original: `Sec. ${s.number}. ${s.heading}${withProgram ? ` ${program}` : ""}`,
         name: NAME_ALIASES[name] ?? name,
@@ -904,7 +904,7 @@ function bienniumSnapshot(ctx: PlaceContext, b: Biennium): BudgetBienniumSnapsho
   const { reading } = bill(ctx, ed.doc.id);
   const [fy1, fy2] = b.years;
   const label = `${fy1 - 1}-${String(fy2).slice(2)}`;
-  const transfers = reading.sections.filter((s) => /—TRANSFERS$/.test(s.heading));
+  const transfers = reading.sections.filter((s) => s.heading.endsWith("—TRANSFERS"));
   if (transfers.length !== 1)
     throw new Error(`${ed.doc.id}: ${transfers.length} transfer sections, expected 1`);
   const appropriations = reading.sections.filter(

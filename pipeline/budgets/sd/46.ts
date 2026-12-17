@@ -278,9 +278,9 @@ function recommended(ctx: PlaceContext, fy: number): Recommended {
     ctx,
     doc,
     (t) =>
-      /TOTAL STATE GOVERNMENT BUDGET/.test(head(t, 4)) &&
-      /\(Including Informational Budgets\)/.test(head(t, 4)) &&
-      /GOVERNOR'S RECOMMENDED/.test(t),
+      head(t, 4).includes("TOTAL STATE GOVERNMENT BUDGET") &&
+      head(t, 4).includes("(Including Informational Budgets)") &&
+      t.includes("GOVERNOR'S RECOMMENDED"),
   );
   const r = readRecommendedTotals(ctx.pageText(doc, page), fy);
   const pageLabel = bookPageLabel(ctx, doc, page);
@@ -341,7 +341,7 @@ function recommended(ctx: PlaceContext, fy: number): Recommended {
 
 function generalFundBase(ctx: PlaceContext, fy: number): BudgetTable {
   const doc = ids(fy).summaryBook;
-  const page = findPage(ctx, doc, (t) => /GENERAL FUND BASE BUDGET/.test(head(t, 4)));
+  const page = findPage(ctx, doc, (t) => head(t, 4).includes("GENERAL FUND BASE BUDGET"));
   const base = readGeneralFundBase(ctx.pageText(doc, page), fy);
   const title = `GOVERNOR RECOMMENDED FY${fy}: GENERAL FUND BASE BUDGET`;
   const pageLabel = bookPageLabel(ctx, doc, page);
@@ -477,9 +477,10 @@ function events(ctx: PlaceContext, y: SdYear): BudgetEvent[] {
     const quote = `${act.name} and returns the same with the recommendation that said bill do pass.`;
     const page = findPage(ctx, doc, (t) => t.replace(/\s+/g, " ").includes(quote));
     if (
-      !/Joint Committee on Appropriations respectfully reports/.test(
-        ctx.pageText(doc, page).replace(/\s+/g, " "),
-      )
+      !ctx
+        .pageText(doc, page)
+        .replace(/\s+/g, " ")
+        .includes("Joint Committee on Appropriations respectfully reports")
     )
       throw new Error(
         `${doc}: the do-pass report on ${act.name} is not the Joint Committee on Appropriations'`,

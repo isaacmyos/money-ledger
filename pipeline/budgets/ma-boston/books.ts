@@ -375,7 +375,7 @@ export function departmentRows(
   const near = (t: number, list: readonly number[] = []) =>
     list.some((x) => Math.abs(x - t) <= 0.3);
   const body = words.filter(
-    (w) => w[2] > (top as number) && w[2] < bounds.bottom && !near(w[2], bounds.excludeTops),
+    (w) => w[2] > top && w[2] < bounds.bottom && !near(w[2], bounds.excludeTops),
   );
   const isFigureWord = (w: Word) => WORD_FIGURE.test(w[4]) && w[0] > left + 80;
   const clusters = wordLines(body.filter(isFigureWord)).map((l) =>

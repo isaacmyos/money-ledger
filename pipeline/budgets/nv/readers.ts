@@ -240,9 +240,9 @@ export function readSummaryBlocks(pages: { page: number; text: string }[]): Summ
         cells[i] = f.text;
       }
       const row: SummaryRow = { label, cells, page };
-      if (/^TOTAL FOR /.test(label)) current.total = row;
+      if (label.startsWith("TOTAL FOR ")) current.total = row;
       else if (/^Less: INTER-AGENCY TRANSFER$/.test(label)) current.lessTransfers = row;
-      else if (/^NET /.test(label)) {
+      else if (label.startsWith("NET ")) {
         current.net = row;
         const { name, sources, total, lessTransfers } = current;
         if (!name || !total || !lessTransfers)

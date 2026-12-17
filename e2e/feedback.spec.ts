@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { axeProblems } from "./axe.ts";
 
-const port = Number(process.env["ML_PORT"] ?? 4300) + 800;
+const port = Number(process.env.ML_PORT ?? 4300) + 800;
 const dist = join(tmpdir(), `money-ledger-e2e-feedback-${process.pid}`);
 const base = `http://localhost:${port}`;
 const TOKEN = "e2e-placeholder-inbox-token";
@@ -24,7 +24,7 @@ test.beforeAll(async () => {
   test.setTimeout(240_000);
   // Without Ask, so the pages here differ from the main build by the form alone.
   const env: NodeJS.ProcessEnv = { ...process.env, ML_DIST: dist, FEEDBACK_ADMIN_TOKEN: TOKEN };
-  delete env["ANTHROPIC_API_KEY"];
+  delete env.ANTHROPIC_API_KEY;
   execFileSync("npm", ["run", "-s", "build"], { env, stdio: "ignore" });
   server = spawn("npx", ["tsx", "e2e/serve.ts"], {
     env: { ...process.env, ML_DIST: dist, ML_PORT: String(port) },
@@ -192,7 +192,7 @@ const ITEMS = [
 async function mockInbox(page: Page): Promise<{ auth: string[]; posts: unknown[] }> {
   const seen = { auth: [] as string[], posts: [] as unknown[] };
   await page.route("**/api/feedback-admin", async (route) => {
-    const auth = route.request().headers()["authorization"] ?? "";
+    const auth = route.request().headers().authorization ?? "";
     seen.auth.push(auth);
     if (auth !== `Bearer ${TOKEN}`)
       return route.fulfill({ status: 401, json: { error: "That token isn't right." } });

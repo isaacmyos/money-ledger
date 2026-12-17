@@ -230,7 +230,7 @@ export function readPositionSummary(text: string): BookSummary {
   const lines = text.split("\n");
   const start = lines.findIndex((l) => /^\s*Position Summary\s*$/.test(l));
   if (start < 0) throw new Error("no Position Summary in the book");
-  if (!/Full-Time Equivalent Positions/.test(lines[start + 1] ?? ""))
+  if (!(lines[start + 1] ?? "").includes("Full-Time Equivalent Positions"))
     throw new Error("the Position Summary isn't of full-time equivalent positions");
   let years: [number, number, number] | null = null;
   const out: BookLine[] = [];

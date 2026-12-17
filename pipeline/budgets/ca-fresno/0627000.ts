@@ -366,7 +366,7 @@ function snapshot(ctx: PlaceContext, b: Book): BudgetSnapshot {
     subtotal: /^Total Appropriations$/,
     less: LESS,
   });
-  const byFundTitle = /Classification/.test(ctx.pageText(b.id, b.spendingByFund).slice(0, 300))
+  const byFundTitle = ctx.pageText(b.id, b.spendingByFund).slice(0, 300).includes("Classification")
     ? "Appropriations Summary by Fund Classification"
     : "Appropriations Summary by Fund Type";
   const fundRows = rows(start, NET_TOTAL, 4);
@@ -410,9 +410,10 @@ function snapshot(ctx: PlaceContext, b: Book): BudgetSnapshot {
     columnLabel,
     subtotal: /^Total (Local Taxes|Intergovernmental)$/,
   });
-  const revenueByFundTitle = /Classification/.test(
-    ctx.pageText(b.id, b.revenueByFund).slice(0, 300),
-  )
+  const revenueByFundTitle = ctx
+    .pageText(b.id, b.revenueByFund)
+    .slice(0, 300)
+    .includes("Classification")
     ? "Revenues Summary by Fund Classification"
     : "Revenue Summary by Fund Type";
   const revenueFundRows = rows(start, totalRevenue, 4);

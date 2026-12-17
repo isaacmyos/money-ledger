@@ -141,11 +141,11 @@ export interface TableSpec {
 export function pageLabelOf(ctx: PlaceContext, doc: string, page: number): string {
   const text = ctx.pageText(doc, page);
   const m =
-    text.match(/\| Memphis\s+Page (\d+)\s*$/m) ??
-    text.match(/Budget Book 20\d\d\s+Page (\d+)\s*$/m) ??
-    text.match(/^\s*(\d+) • 20\d\d FISCAL YEAR/m) ??
-    text.match(/ADOPTED OPERATING BUDGET • (\d+)\s*$/m) ??
-    text.match(/Page (\d+) of \d+\s*$/m);
+    /\| Memphis\s+Page (\d+)\s*$/m.exec(text) ??
+    /Budget Book 20\d\d\s+Page (\d+)\s*$/m.exec(text) ??
+    /^\s*(\d+) • 20\d\d FISCAL YEAR/m.exec(text) ??
+    /ADOPTED OPERATING BUDGET • (\d+)\s*$/m.exec(text) ??
+    /Page (\d+) of \d+\s*$/m.exec(text);
   return m ? `printed page ${m[1]}` : `PDF page ${page}`;
 }
 

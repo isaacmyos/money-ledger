@@ -186,7 +186,7 @@ describe("the schema", () => {
   });
   it("refuses totals that aren't the units' own sums", () => {
     const bad = JSON.parse(raw) as LocalFile;
-    bad.totals[0]!.byType.county![T.spending]! += 1;
+    bad.totals[0]!.byType.county[T.spending]! += 1;
     expect(() => validateLocalFile(bad)).toThrow(/units' sums/);
   });
 });

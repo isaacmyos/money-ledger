@@ -171,6 +171,6 @@ describe("Ask AI's get_budget", () => {
     };
     expect(Array.isArray(out.spending_so_far?.years)).toBe(true);
     const tx = runTool(facts, "get_budget", { place: "Texas" }) as Record<string, unknown>;
-    expect(tx["spending_so_far"]).toBeUndefined();
+    expect(tx.spending_so_far).toBeUndefined();
   });
 });

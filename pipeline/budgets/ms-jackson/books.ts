@@ -28,7 +28,7 @@ import type { PlaceContext } from "../lib/place.ts";
  */
 export function pageLabelOf(ctx: PlaceContext, doc: string, page: number): string {
   const text = ctx.pageText(doc, page);
-  const report = text.match(/Report generated:.*?Page\s+(\d+)\s*$/m)?.[1];
+  const report = /Report generated:.*?Page\s+(\d+)\s*$/m.exec(text)?.[1];
   const lines = text.split("\n").map((l) => l.trim());
   // The book's page number: a line holding only "Page N" or "N", the last such line before the
   // report's footer (or on the page, where there is no footer).
@@ -36,7 +36,7 @@ export function pageLabelOf(ctx: PlaceContext, doc: string, page: number): strin
   const body = footer >= 0 ? lines.slice(0, footer) : lines;
   let printed: string | undefined;
   for (const l of body) {
-    const m = l.match(/^(?:Page\s+)?(\d{1,3})$/);
+    const m = /^(?:Page\s+)?(\d{1,3})$/.exec(l);
     if (m) printed = m[1];
   }
   if (printed && report) return `printed page ${printed} (report page ${report})`;
@@ -116,7 +116,7 @@ export function readOverview(pageText: string): OverviewRead {
   const headings = yearTokens.map(() => [] as string[]);
   for (let i = 0; i < yearAt; i++) {
     const l = lines[i] ?? "";
-    if (/BUDGET OVERVIEW/.test(l)) continue;
+    if (l.includes("BUDGET OVERVIEW")) continue;
     for (const m of l.matchAll(/\S+/g)) {
       const start = m.index ?? 0;
       const mid = start + m[0].length / 2;

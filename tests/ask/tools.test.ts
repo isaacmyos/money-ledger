@@ -15,7 +15,7 @@ interface JsonProperty {
 
 /** An input every property of the schema describes, filled with a value of its type. */
 function sampleInput(schema: Record<string, unknown>): Record<string, unknown> {
-  const properties = schema["properties"] as Record<string, JsonProperty>;
+  const properties = schema.properties as Record<string, JsonProperty>;
   const value = (p: JsonProperty): unknown =>
     p.enum !== undefined
       ? p.enum[0]
@@ -48,11 +48,11 @@ describe("the tool list", () => {
     "%s describes its input as an object whose schema its parser accepts back",
     (name, tool) => {
       const schema = tool.def.input_schema;
-      expect(schema["type"]).toBe("object");
-      expect(schema["$schema"]).toBeUndefined();
+      expect(schema.type).toBe("object");
+      expect(schema.$schema).toBeUndefined();
       expect(JSON.stringify(schema)).not.toContain(String(Number.MAX_SAFE_INTEGER));
-      const required = (schema["required"] ?? []) as string[];
-      expect(required.every((k) => k in (schema["properties"] as object))).toBe(true);
+      const required = (schema.required ?? []) as string[];
+      expect(required.every((k) => k in (schema.properties as object))).toBe(true);
       const out = runTool(facts, name, sampleInput(schema));
       expect(isError(out) ? out.error : "").not.toMatch(/^Check the input/);
     },

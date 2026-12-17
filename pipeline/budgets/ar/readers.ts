@@ -78,7 +78,7 @@ function splitLine(line: string): { label: string; figures: Token[] } {
 const FOOTER = /^\s*(Page \d+|-\d+-|\d{1,3})\s*$/;
 
 const isSection = (label: string) =>
-  (/:$/.test(label) || /fund|institutions/i.test(label)) && !/\d/.test(label);
+  (label.endsWith(":") || /fund|institutions/i.test(label)) && !/\d/.test(label);
 
 /**
  * The rows of a table that runs over the given pages, the grand total last. Throws when a page has
@@ -115,7 +115,7 @@ export function readColumnTable(
         // A wrapped label: the line before the figures and, if it carries on, the line after.
         full = pending.at(-1) ?? "";
         const next = (body[i + 1] ?? "").trim();
-        if (next !== "" && splitLine(next).figures.length === 0 && !/:$/.test(next)) {
+        if (next !== "" && splitLine(next).figures.length === 0 && !next.endsWith(":")) {
           full = `${full} ${next}`;
           i++;
         }

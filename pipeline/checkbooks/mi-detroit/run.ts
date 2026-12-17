@@ -143,17 +143,17 @@ export async function* detLines(path: string): AsyncGenerator<DetLine> {
         throw new Error(`${path}: unexpected header ${Object.keys(r).join(", ")}`);
       checked = true;
     }
-    const amount = r["invoice_payment_dist_amount"]!.trim();
+    const amount = r.invoice_payment_dist_amount!.trim();
     if (!/^-?\d+(\.\d{1,2})?$/.test(amount)) throw new Error(`${path}: amount "${amount}"`);
     yield {
-      fiscalYear: Number.parseInt(r["fiscal_year"]!, 10),
-      month: periodMonth(r["period_name"]!),
-      status: r["status_code"]!.trim(),
-      payee: r["vendor_name"]!,
-      payeeType: payeeTypeOf(r["party_type"]!, r["vendor_type"]!),
-      agency: r["agency_desc"]!.trim(),
-      group: r["object_desc_shorthand"]!.trim(),
-      object: r["object_desc"]!.trim(),
+      fiscalYear: Number.parseInt(r.fiscal_year!, 10),
+      month: periodMonth(r.period_name!),
+      status: r.status_code!.trim(),
+      payee: r.vendor_name!,
+      payeeType: payeeTypeOf(r.party_type!, r.vendor_type!),
+      agency: r.agency_desc!.trim(),
+      group: r.object_desc_shorthand!.trim(),
+      object: r.object_desc!.trim(),
       cents: parseCents(amount),
     };
   }

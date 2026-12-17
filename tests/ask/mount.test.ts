@@ -16,7 +16,7 @@ const saved = process.env[KEY];
 afterEach(() => {
   if (saved === undefined) delete process.env[KEY];
   else process.env[KEY] = saved;
-  delete process.env["ASK_ENABLED"];
+  delete process.env.ASK_ENABLED;
 });
 
 const hasAsk = (html: string): boolean => html.includes('class="ibtn ask-open');

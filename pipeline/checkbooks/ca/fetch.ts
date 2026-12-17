@@ -353,7 +353,7 @@ export interface CaFiles {
 export async function ensureAllAggregates(
   options: FetchContext,
   concurrency: number,
-  saveManifest: () => Promise<void> = async () => {},
+  saveManifest: () => Promise<void> = () => Promise.resolve(),
 ): Promise<CaFiles> {
   const pointers = {
     spending: await readPointer(options, "spending"),

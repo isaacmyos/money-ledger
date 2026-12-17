@@ -138,8 +138,8 @@ describe("search and Ask", () => {
     const o = out as Record<string, unknown> & { summary: string[] };
     expect(o.summary.join(" ")).toMatch(/not money paid/);
     expect(o.summary.join(" ")).toMatch(/never add them to the checkbook/);
-    expect(JSON.stringify(o["datasets"])).toContain('"lists_year":"Calendar year 2024"');
+    expect(JSON.stringify(o.datasets)).toContain('"lists_year":"Calendar year 2024"');
     const tx = runTool(facts, "get_contracts", { place: "Texas" }) as Record<string, unknown>;
-    expect(String(tx["why"])).toContain("search");
+    expect(String(tx.why)).toContain("search");
   });
 });

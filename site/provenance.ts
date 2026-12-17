@@ -65,12 +65,12 @@ export function inputsVerdict(
   if (files.length === 0) return { allowedUncommitted: false };
   const list = files.slice(0, 5).join(", ");
   const more = files.length > 5 ? ` and ${files.length - 5} more` : "";
-  if (env["ML_ALLOW_UNCOMMITTED"] === "1")
+  if (env.ML_ALLOW_UNCOMMITTED === "1")
     return {
       warning: `Warning: ML_ALLOW_UNCOMMITTED=1, so building with ${files.length} uncommitted input files (${list}${more}). build-info.json records them.`,
       allowedUncommitted: true,
     };
-  if (env["CI"])
+  if (env.CI)
     return {
       error: `CI builds only from a clean checkout; uncommitted: ${list}${more}. A data refresh sets ML_ALLOW_UNCOMMITTED=1 (docs/operations.md).`,
       allowedUncommitted: false,

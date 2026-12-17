@@ -116,7 +116,7 @@ export function readGovRecap(pageText: (p: number) => string, first: number, las
   let inSources = false;
   for (let page = first; page <= last; page++) {
     const lines = pageText(page).split("\n");
-    if (!lines.some((l) => /RECAPITULATION/.test(l)))
+    if (!lines.some((l) => l.includes("RECAPITULATION")))
       throw new Error(`Governor's recapitulation p${page}: no RECAPITULATION heading`);
     const { at, anchors } = govAnchors(lines, page);
     // A wrapped name never runs over a page break.
@@ -209,7 +209,7 @@ export function readActRecap(pageText: (p: number) => string, first: number, las
     const from = page === first ? lines.findIndex((l) => /^\s*RECAPITULATION\s*$/.test(l)) : 0;
     if (from < 0) throw new Error(`act recapitulation p${page}: no RECAPITULATION heading`);
     for (const raw of lines.slice(from)) {
-      if (/STATEMENT OF REVENUES/.test(raw)) {
+      if (raw.includes("STATEMENT OF REVENUES")) {
         done = true;
         break;
       }
@@ -316,7 +316,7 @@ export function readGovRevenue(pageText: (p: number) => string): RevenueStatemen
   let net: PrintedRow | null = null;
   for (const page of [1, 2]) {
     const lines = pageText(page).split("\n");
-    const head = lines.find((l) => /Governor's\s*$/.test(l) || /Governor's/.test(l));
+    const head = lines.find((l) => /Governor's\s*$/.test(l) || l.includes("Governor's"));
     const govEnd = head ? head.lastIndexOf("Governor's") + "Governor's".length : -1;
     if (govEnd < 0)
       throw new Error(`Governor's statement of revenues p${page}: no "Governor's" header`);

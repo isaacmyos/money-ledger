@@ -44,7 +44,9 @@ export interface RowSpec {
 
 /** A line with control characters (the FY 2027 books' text holds backspaces between columns) as spaces. */
 function withoutControls(text: string): string {
-  return [...text].map((c) => (c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127 ? " " : c)).join("");
+  return Array.from(text)
+    .map((c) => (c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127 ? " " : c))
+    .join("");
 }
 
 /** The words of a line, with "$" signs removed ("$ 48,383,096", "-$7,108,562"). */

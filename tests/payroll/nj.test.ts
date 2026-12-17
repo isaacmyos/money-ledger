@@ -63,7 +63,7 @@ describe("New Jersey payroll", () => {
       let otCents = 0;
       const salaries: number[] = [];
       for await (const r of csvFileRecords(join(RAW, "master-2025.csv"))) {
-        expect(Object.keys(r).some((k) => /name/.test(k) && !k.endsWith("_desc"))).toBe(false);
+        expect(Object.keys(r).some((k) => k.includes("name") && !k.endsWith("_desc"))).toBe(false);
         const earn = Number(r.master_ytd_earnings);
         totalCents += Math.round(earn * 100);
         otCents += Math.round(Number(r.master_ytd_overtime_payments) * 100);

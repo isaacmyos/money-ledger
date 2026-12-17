@@ -274,7 +274,7 @@ function summaryTitle(ctx: PlaceContext, b: OrdinanceBook): string {
     /SUMMARY OF CITY BUDGET EXPENSES for FISCAL YEAR \d{4}|Summary of (?:City )?Budgeted Expenditures for Fiscal Year \d{4}/.exec(
       text,
     );
-  if (!m || !m[0].endsWith(String(b.fiscalYear)))
+  if (!m?.[0].endsWith(String(b.fiscalYear)))
     throw new Error(
       `${b.id}: no summary title for FY ${b.fiscalYear} on page ${b.summaryPages[0]}`,
     );

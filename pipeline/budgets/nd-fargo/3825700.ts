@@ -326,7 +326,7 @@ function requireAdoptedEdition(
   }
   if (fiscalYear === 2022) {
     const page = ctx.pageText(ACFR_2022.id, ACFR_PAGE);
-    if (!/Budget and Actual/.test(page) || !/Year Ended December 31, 2022/.test(page))
+    if (!page.includes("Budget and Actual") || !page.includes("Year Ended December 31, 2022"))
       throw new Error("2022 ACFR: the General Fund budget-and-actual statement is not on its page");
     const revenue =
       firstFigure(page, /^Total revenues$/) +

@@ -162,7 +162,7 @@ export interface AncFiles {
   layer: z.infer<typeof arcgisLayerSummary>;
 }
 
-const sumOf = (r: Row): Sum => ({ lines: Number(r["lines"]), cents: statCents(r["total"]) });
+const sumOf = (r: Row): Sum => ({ lines: Number(r.lines), cents: statCents(r.total) });
 
 /** Read every page of a grouped query; a page shorter than the maximum is the last. */
 async function pages<T>(
@@ -202,9 +202,9 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
     (p) => pagePath(fy, "ledger", p),
     `Anchorage checkbook ${fy} ledger`,
     (r) => ({
-      businessArea: text(r["Business_Area"]),
-      fund: text(r["Fund"]),
-      account: text(r["G_L_Account"]),
+      businessArea: text(r.Business_Area),
+      fund: text(r.Fund),
+      account: text(r.G_L_Account),
       ...sumOf(r),
     }),
   );
@@ -214,12 +214,12 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
     (p) => payeePageUrl(fy, p),
     (p) => pagePath(fy, "payees", p),
     `Anchorage checkbook ${fy} payees`,
-    (r) => ({ vendor: text(r["Vendor_Name"]), ...sumOf(r) }),
+    (r) => ({ vendor: text(r.Vendor_Name), ...sumOf(r) }),
   );
   return {
     fiscalYear: fy,
     table: sumOf(t[0]!),
-    months: m.rows.map((r) => ({ period: Number(r["Month_Fiscal_Period"]), ...sumOf(r) })),
+    months: m.rows.map((r) => ({ period: Number(r.Month_Fiscal_Period), ...sumOf(r) })),
     ledger: ledger.groups,
     payees: payees.groups,
     ledgerPages: ledger.pages,
@@ -246,9 +246,9 @@ export async function fetchAnc(options: FetchContext): Promise<AncFiles> {
   const y = readStats(abs(yearsPath));
   if (y.exceeded) throw new Error(`${yearsPath}: more groups than one page`);
   const files = y.rows.map((r) => ({
-    fiscalYear: Number(r["Fiscal_Year"]),
-    duplicate: text(r["Duplicate"]),
-    sourceFile: text(r["SourceFile"]),
+    fiscalYear: Number(r.Fiscal_Year),
+    duplicate: text(r.Duplicate),
+    sourceFile: text(r.SourceFile),
     ...sumOf(r),
   }));
   const scopeRows = async (
@@ -264,7 +264,7 @@ export async function fetchAnc(options: FetchContext): Promise<AncFiles> {
         url,
         (p) => `${scopeDir}${name}-${String(p).padStart(3, "0")}.json`,
         label,
-        (r) => ({ fiscalYear: Number(r["Fiscal_Year"]), key: text(r[field]), ...sumOf(r) }),
+        (r) => ({ fiscalYear: Number(r.Fiscal_Year), key: text(r[field]), ...sumOf(r) }),
       )
     ).groups;
   const scopeGl = await scopeRows(
@@ -321,10 +321,10 @@ export async function fetchGrantPayees(
       (p) => `${ANC.rawDir}/grant-payees/fy${fy}/grant-payees-${String(p).padStart(3, "0")}.json`,
       `Anchorage checkbook ${fy} grant accounts by payee`,
       (r) => ({
-        businessArea: text(r["Business_Area"]),
-        fund: text(r["Fund"]),
-        account: text(r["G_L_Account"]),
-        vendor: text(r["Vendor_Name"]),
+        businessArea: text(r.Business_Area),
+        fund: text(r.Fund),
+        account: text(r.G_L_Account),
+        vendor: text(r.Vendor_Name),
         ...sumOf(r),
       }),
     )

@@ -122,7 +122,7 @@ function tokens(line: string): Token[] {
 
 /** Whether a token is a figure that is clearly a column value (has a comma or is a dash). */
 function isColumnFigure(text: string): boolean {
-  return FIGURE.test(text) && (/,/.test(text) || /^\$?[-–—]$/.test(text));
+  return FIGURE.test(text) && (text.includes(",") || /^\$?[-–—]$/.test(text));
 }
 
 /**
@@ -309,11 +309,11 @@ export function readFundSections(pages: BillPages): FundSection[] {
       }
       const row = figureRow(line, edgesOf(line.page));
       if (row) {
-        if (/^NET -/.test(row.label)) {
+        if (row.label.startsWith("NET -")) {
           section.net = row;
           wrapping = row;
           mode = "done";
-        } else if (/^TOTAL -/.test(row.label)) {
+        } else if (row.label.startsWith("TOTAL -")) {
           close();
           section.total = row;
           wrapping = row;

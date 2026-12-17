@@ -64,7 +64,7 @@ describe("tax breaks schema", () => {
 
   it("keeps marks, never a zero for what the report doesn't give", () => {
     const f = base();
-    f.tables[0]!.rows[1]!.values = ["not a mark" as never];
+    f.tables[0]!.rows[1]!.values = ["not a mark"];
     expect(() => validateTaxBreaksFile(f)).toThrow();
   });
 

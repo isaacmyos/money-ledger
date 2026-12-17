@@ -72,7 +72,7 @@ export const minnesota: TaxBreaksPlace = {
     const rows = readFirstSheet(list.bytes);
 
     const title = rows[0]?.cells.get("A") ?? "";
-    if (!/^2026 Tax Expenditure Summary List/.test(title))
+    if (!title.startsWith("2026 Tax Expenditure Summary List"))
       throw new Error(`Unexpected title: ${title}`);
     const head = rows[1]!.cells;
     const want = [

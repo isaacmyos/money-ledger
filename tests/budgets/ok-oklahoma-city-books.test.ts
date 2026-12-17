@@ -157,7 +157,7 @@ describe("bookTable", () => {
       column: 2,
       columnLabel: "Adopted FY27",
       section: (r, twice) =>
-        /\*$/.test(r.label) || twice ? (r.page === 68 ? "operating" : "non-operating") : null,
+        r.label.endsWith("*") || twice ? (r.page === 68 ? "operating" : "non-operating") : null,
     });
     expect(t.lines.map((l) => l.name)).toEqual([
       "General Fund (operating)",

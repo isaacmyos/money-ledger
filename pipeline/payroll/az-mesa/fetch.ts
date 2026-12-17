@@ -16,7 +16,10 @@ import {
   turnoverUrl,
 } from "./config.ts";
 
-export type Cached = { path: string; entry: RawFileEntry };
+export interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface MesaRaw {
   meta: Cached;

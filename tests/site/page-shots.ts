@@ -101,7 +101,7 @@ async function main(): Promise<void> {
   const only = process.argv.slice(2);
   const { url, close } = await serve();
   const browser = await chromium.launch(
-    process.env["CI"] ? {} : { executablePath: "/usr/bin/google-chrome" },
+    process.env.CI ? {} : { executablePath: "/usr/bin/google-chrome" },
   );
   const violations: string[] = [];
   for (const width of [390, 1280]) {

@@ -411,7 +411,9 @@ async function aggregateFile(f: AzFile, keep: boolean) {
   }
   const { sha256, bytes } = await hashFile(zipPath);
   // Exactly one entry, whose size is checked against the bytes read.
-  const listing = (await run("unzip", ["-Zl", zipPath])).split("\n").filter((l) => /^-/.test(l));
+  const listing = (await run("unzip", ["-Zl", zipPath]))
+    .split("\n")
+    .filter((l) => l.startsWith("-"));
   if (listing.length !== 1) throw new Error(`${label}: ${listing.length} entries in the archive`);
   const parts = listing[0]!.trim().split(/\s+/);
   const entry = { name: parts.slice(9).join(" "), bytes: Number(parts[3]) };

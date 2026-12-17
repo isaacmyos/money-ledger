@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { SPENDING_FUNCTIONS, type PlaceFile, type Source } from "../../schema/types.ts";
+import { SPENDING_FUNCTIONS, type Source } from "../../schema/types.ts";
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import {
   NO_WORKFORCE_LINE,
@@ -39,7 +39,7 @@ const files = new Map<string, WorkforceFile>(
   ids.map((id) => [id, validateWorkforceFile(readJson(`data/workforce/${id}.json`), id)]),
 );
 const records = [...files.values()].flatMap((f) => f.records);
-const sources = validateSources(readJson("data/sources/workforce.json") as Source[]);
+const sources = validateSources(readJson("data/sources/workforce.json"));
 const recordOf = (id: string, scope: WorkforceRecord["scope"], year: number) =>
   files.get(id)!.records.find((r) => r.scope === scope && r.year === year)!;
 
@@ -177,7 +177,7 @@ describe("derived figures", () => {
 
   it("uses the same state populations as the finance records (data/places)", () => {
     for (const s of STATES) {
-      const place = validatePlaceFile(readJson(`data/places/${s.fips}.json`), s.fips) as PlaceFile;
+      const place = validatePlaceFile(readJson(`data/places/${s.fips}.json`), s.fips);
       for (const r of files.get(s.fips)!.records.filter((x) => x.population !== null)) {
         const theirs = place.place.population[String(r.year)];
         if (theirs !== undefined) expect(r.population!.count, `${s.postal} ${r.year}`).toBe(theirs);

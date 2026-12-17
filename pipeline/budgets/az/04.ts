@@ -152,7 +152,7 @@ const briefingDoc = (fy: Year, url: string): DocumentSpec => ({
 
 const DOCUMENTS: DocumentSpec[] = YEARS.flatMap((fy) => [
   summaryDoc(fy),
-  ...(BRIEFING_URL[fy] ? [briefingDoc(fy, BRIEFING_URL[fy] as string)] : []),
+  ...(BRIEFING_URL[fy] ? [briefingDoc(fy, BRIEFING_URL[fy])] : []),
   reportDoc(fy, "bd2"),
   reportDoc(fy, "tsa"),
   reportDoc(fy, "fte"),
@@ -345,8 +345,8 @@ function adopted(ctx: PlaceContext, fy: Year): BudgetSnapshot {
       jlbcPageLabel,
     ),
   );
-  const sub = rowNamed(bd2Rows, /^OPERATING BUDGET SUBTOTAL$/, `${bd2}`);
-  const grand = rowNamed(bd2Rows, /^GRAND TOTAL$/, `${bd2}`);
+  const sub = rowNamed(bd2Rows, /^OPERATING BUDGET SUBTOTAL$/, bd2);
+  const grand = rowNamed(bd2Rows, /^GRAND TOTAL$/, bd2);
   const agencies = bd2Rows.slice(0, sub.at);
   const below = bd2Rows.slice(sub.at, grand.at); // the subtotal and the rows under it
   const bd2Title = "Summary of Appropriated Funds by Agency";

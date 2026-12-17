@@ -375,7 +375,7 @@ export function readSchedule4(ctx: PlaceContext, doc: string, page: number): Sch
   });
   const agencies = rows
     .slice(0, end)
-    .filter((r) => !/^SUBTOTAL,/.test(r.label))
+    .filter((r) => !r.label.startsWith("SUBTOTAL,"))
     .map(strip);
   const grandTotal = strip(rows[end] as RowItem);
   for (const a of agencies)

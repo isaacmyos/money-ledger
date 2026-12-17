@@ -228,7 +228,7 @@ function execTableTitle(pageText: string, which: "General Fund" | "Total Funds")
   const line = pageText
     .split("\n")
     .map((l) => l.replace(/\s+/g, " ").trim())
-    .find((l) => /Executive Recurring Budget Recommendation/.test(l));
+    .find((l) => l.includes("Executive Recurring Budget Recommendation"));
   if (!line) throw new Error("no table title");
   const title = /^Table \d/.test(line) || /Table \d$/.test(line) ? line : `${line} (${which})`;
   return /General Fund|Total Funds/.test(title) ? title : `${title} - ${which}`;
@@ -678,7 +678,7 @@ function lfcGeneralFundTable(ctx: PlaceContext): BudgetTable {
   let total: BudgetValue | null = null;
   for (const page of pages) {
     const text = ctx.pageText(PSR_ID, page);
-    if (!/HB 2 - FY27 General Fund Appropriations Summary by Agency/.test(text))
+    if (!text.includes("HB 2 - FY27 General Fund Appropriations Summary by Agency"))
       throw new Error(`${PSR_ID} p${page}: not Appendix C`);
   }
   // Rows are read across the pages in order; each is cited on the page that prints it.

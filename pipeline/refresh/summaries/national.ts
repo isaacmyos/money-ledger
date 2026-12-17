@@ -63,7 +63,7 @@ export function summarizeFindings(file: PlaceFindings): Series[] {
     "Audit findings",
     file.audits.map((a) => ({
       period: `audit year ${a.auditYear}`,
-      year: Number(a.auditYear),
+      year: a.auditYear,
       value: a.counts.findings,
       settled: true,
     })),

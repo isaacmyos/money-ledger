@@ -363,7 +363,7 @@ function exhibitATable(ctx: PlaceContext, y: Year, stage: Stage, pages: [number,
     trail: 5,
   });
   const total = rows.at(-1) as BookRow;
-  const lines = rows.slice(0, -1).filter((r) => !/^Total-/.test(r.label));
+  const lines = rows.slice(0, -1).filter((r) => !r.label.startsWith("Total-"));
   const m: BookTableMeta = {
     id: "spending-all-funds-by-department",
     measure: "spending",
@@ -396,7 +396,7 @@ function exhibitBTables(ctx: PlaceContext, y: Year, stage: Stage): BudgetTable[]
   const generalTotal = onlyRow(rows, /^Total General Receipts$/, where);
   const specialTotal = onlyRow(rows, /^Total Special Receipts$/, where);
   const balancesTotal = onlyRow(rows, /^Total Available Balances$/, where);
-  const items = rows.filter((r) => !/^Total /.test(r.label));
+  const items = rows.filter((r) => !r.label.startsWith("Total "));
   for (const r of items)
     if (!r.section) throw new Error(`${where}: "${r.label}" is printed under no section heading`);
   const title = "Exhibit B, Budget Summary: Receipts";
@@ -522,7 +522,7 @@ function fundingSourceTables(ctx: PlaceContext, y: Year): BudgetTable[] {
         dimension: "category",
         basisKey: BASIS_KEY.generalFund,
       },
-      rows.filter((r) => r.section === "GENERAL FUND" && !/^Total /.test(r.label)),
+      rows.filter((r) => r.section === "GENERAL FUND" && !r.label.startsWith("Total ")),
       gfTotal,
       "trail",
       0,

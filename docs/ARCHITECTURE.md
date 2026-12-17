@@ -78,7 +78,7 @@ The national datasets (Census finances, federal, flows, findings, prices) and bu
 
 ## Checks: what runs where
 
-- **CI** (`.github/workflows/ci.yml`, on pull requests and pushes to `main`), one job each: `check` (types, lint, format), `unit` (`npm test`), `site` (`npm run test:site`), `build` (once; refuses uncommitted inputs), and `e2e` in two halves against that build.
+- **CI** (`.github/workflows/ci.yml`, on pull requests and pushes to `main`), one job each: `check` (types; type-aware lint, whose warnings may not exceed `scripts/lint-baseline.json`; format), `unit` (`npm test`), `site` (`npm run test:site`), `build` (once; refuses uncommitted inputs), and `e2e` in two halves against that build.
 - **Raw-file reconciliation.** Raw downloads aren't committed, so CI checks the data against committed extracts of each source's published totals (for example `data/census/published-lines.json`). The tests that re-read raw files are declared with `hasRaw` (`tests/support/raw.ts`) and run only with `ML_RAW_TESTS=1`: `npm run test:raw`, and `npm run refresh` for the dataset it refreshed. Without it, `tests/setup/hide-raw.ts` also hides `data/raw/` from the tests, so a local run matches CI.
 - **Test suites** (`vitest.config.ts`): `unit` (everything but the site tests), `site` (tests that load all of `data/` or render every page, with a 1.8 GB heap per worker). `tests/budgets/raw-slow.test.ts` (`BUDGETS_FULL_REREAD=1`) re-reads every budget page with pdfplumber, by hand before a budget release.
 - **Scheduled refresh** (`.github/workflows/refresh.yml`, [operations.md](operations.md)): `npm run refresh` for the group due, then check, tests and build, and a push to `data-refresh` (or `data-refresh-failed`), never to `main`.

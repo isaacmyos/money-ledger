@@ -263,14 +263,15 @@ export const northCarolina: TaxBreaksPlace = {
     const checks: TaxBreakCheck[] = [];
     CHAPTERS.forEach((c, n) => {
       const its = items(
-        lines.slice(starts[n]!, n + 1 < starts.length ? starts[n + 1]! : end),
+        lines.slice(starts[n], n + 1 < starts.length ? starts[n + 1]! : end),
         c.tax,
       );
       const want = summary.rows[n]!;
       const first = its.map((x) => x.values[0]);
       // Table 1 adds the estimates of $100,000 and over, and counts the rest.
       const counted = its.length - c.leftOut;
-      const kept = c.leftOut === 0 ? first : first.filter((_, k) => !/Bailey/.test(its[k]!.name));
+      const kept =
+        c.leftOut === 0 ? first : first.filter((_, k) => !its[k]!.name.includes("Bailey"));
       if (kept.length !== counted) throw new Error(`${c.tax}: the left-out provision wasn't found`);
       const at = `Table 1, ${c.tax}`;
       checks.push(
@@ -303,7 +304,7 @@ export const northCarolina: TaxBreaksPlace = {
     checks.push({
       what: "Table 1, Totals, sum of estimates of $100,000 and over, FY2025-26",
       printed: summary.totals.sum,
-      extracted: sumFigures(all.filter((r) => !/Bailey/.test(r.name)).map((r) => r.values[0]!)),
+      extracted: sumFigures(all.filter((r) => !r.name.includes("Bailey")).map((r) => r.values[0]!)),
       tolerance: 0,
       differs: null,
     });

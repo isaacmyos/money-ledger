@@ -27,7 +27,7 @@ type Hand = [reason: GapReason, text: string, links: [label: string, url: string
 
 /** The inventory's note for a city where nothing was found to read. */
 const NOTHING_FOUND =
-  /^Not published: no employee payroll or salary data was found on the city's sites or open data portal/;
+  "Not published: no employee payroll or salary data was found on the city's sites or open data portal";
 
 /**
  * Cities with nothing published: the name in a sentence (with its state where another city
@@ -438,7 +438,7 @@ export function payrollGaps(): Gap[] {
     const checked = item.checked;
     const t = TEMPLATE[id];
     const hand = READER[id];
-    if (t !== undefined && NOTHING_FOUND.test(item.blockedReason ?? "")) {
+    if (t !== undefined && (item.blockedReason ?? "").startsWith(NOTHING_FOUND)) {
       used.add(id);
       out.push({
         placeId: id,

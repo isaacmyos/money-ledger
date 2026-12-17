@@ -9,7 +9,7 @@ import { checkShell } from "./shell.ts";
 
 test("every page in the build has the shared header, footer and nav, and no Ask without a key", async () => {
   test.setTimeout(180_000);
-  const dist = process.env["ML_E2E_DIST"];
+  const dist = process.env.ML_E2E_DIST;
   if (dist === undefined) throw new Error("ML_E2E_DIST isn't set (playwright.config.ts sets it)");
   const r = await checkShell(dist, false);
   expect(r.pages).toBeGreaterThan(100);

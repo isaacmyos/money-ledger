@@ -126,7 +126,7 @@ export function totalBlocks(pages: PageText[], lineNumbers: boolean): TotalBlock
   let i = 0;
   while (i < lines.length) {
     const start = lines[i] as Line;
-    if (!/^TOTAL FOR /.test(start.text)) {
+    if (!start.text.startsWith("TOTAL FOR ")) {
       i++;
       continue;
     }
@@ -187,7 +187,7 @@ function readBlock(
   let figures = found.figures;
   at++;
   if (!figures.every((f) => MONEY.test(f))) {
-    const next = (lines[at] as Line | undefined)?.text ?? "";
+    const next = lines[at]?.text ?? "";
     const tails = next.split(/\s+/);
     const joined = figures.map((f) => (MONEY.test(f) ? f : f + (tails.shift() ?? "")));
     if (!/^\d+(\s+\d+)?$/.test(next) || tails.length > 0 || !joined.every((f) => MONEY.test(f)))
@@ -198,7 +198,7 @@ function readBlock(
   }
   // An agency's label may also end below its figures ("Total for Virginia Criminal Sentencing
   // $1,953,582 $1,953,582" over "Commission").
-  const after = (lines[at] as Line | undefined)?.text ?? "";
+  const after = lines[at]?.text ?? "";
   if (
     labelLine === AGENCY_LABEL &&
     labelLine.test(after) &&
@@ -465,11 +465,11 @@ export function partOneAgencies(
     if (/^(Grand )?Total for /.test(text)) {
       if (!section) throw new Error(`p${lines[i]?.page}: "${text}" is in no section`);
       const { block, next } = readBlock(lines, i, AGENCY_LABEL);
-      section.blocks.push({ block, grand: /^Grand /.test(text) });
+      section.blocks.push({ block, grand: text.startsWith("Grand ") });
       i = next;
       continue;
     }
-    if (/^TOTAL FOR /.test(text)) {
+    if (text.startsWith("TOTAL FOR ")) {
       closeSection(i);
       const { block, next } = readBlock(lines, i, AREA_LABEL);
       i = next;
@@ -548,7 +548,9 @@ export function resources(pages: PageText[], lineNumbers: boolean): Resources {
   const lines: Line[] = pages.flatMap((p) =>
     cleanLines(p.text, lineNumbers).map((text) => ({ page: p.page, text })),
   );
-  const start = lines.findIndex((l) => /^§ 3\. The appropriations made in this act/.test(l.text));
+  const start = lines.findIndex((l) =>
+    l.text.startsWith("§ 3. The appropriations made in this act"),
+  );
   if (start < 0) throw new Error("no § 3");
   const tables: ResourceTable[] = [];
   let heading = (lines[start] as Line).text;
@@ -560,7 +562,7 @@ export function resources(pages: PageText[], lineNumbers: boolean): Resources {
   for (let at = start + 1; at < lines.length && tables.length <= 2; at++) {
     const { page, text } = lines[at] as Line;
     if (text === "" || /^\d{1,4}$/.test(text) || /^_+$/.test(text)) continue;
-    if (/^The appropriations made in this act from nongeneral fund/.test(text)) {
+    if (text.startsWith("The appropriations made in this act from nongeneral fund")) {
       heading = text;
       continue;
     }
@@ -570,7 +572,7 @@ export function resources(pages: PageText[], lineNumbers: boolean): Resources {
       pending = [];
       continue;
     }
-    if (/^§ 4\./.test(text)) break;
+    if (text.startsWith("§ 4.")) break;
     if (!inTable && tables.length < 2) continue;
     const row = threeFigures(text);
     if (!row) {
@@ -606,7 +608,7 @@ export function resources(pages: PageText[], lineNumbers: boolean): Resources {
   const [general, nongeneral] = tables;
   if (!general || !nongeneral || !total)
     throw new Error("§ 3 does not print both tables and the total");
-  if (!/general fund/.test(general.heading) || !/nongeneral fund/.test(nongeneral.heading))
+  if (!general.heading.includes("general fund") || !nongeneral.heading.includes("nongeneral fund"))
     throw new Error("§ 3 tables are not the general fund and nongeneral fund tables");
   return { general, nongeneral, total, biennialMismatches };
 }
@@ -619,9 +621,9 @@ export function resources(pages: PageText[], lineNumbers: boolean): Resources {
 export function editionStage(firstPage: string): "proposed" | "adopted" {
   const text = firstPage.replace(/\s+/g, " ");
   const proposed =
-    /THE BUDGET BILL/.test(text) &&
-    /COMMUNICATION FROM THE GOVERNOR/.test(text) &&
-    /A tentative bill for all appropriations/.test(text);
+    text.includes("THE BUDGET BILL") &&
+    text.includes("COMMUNICATION FROM THE GOVERNOR") &&
+    text.includes("A tentative bill for all appropriations");
   const adopted =
     /\bCHAPTER \d+\b/.test(text) &&
     /\bApproved\b/.test(text) &&

@@ -334,7 +334,7 @@ function bankOrCardProgram(ws: string[]): string | null {
 /** Legal forms that states write letter by letter ("L.P.", "L L C", "P.C.", "N.A."). */
 const SPELLED_FORMS = ["LLLP", "PLLC", "LLC", "LLP", "PLC", "LP", "PC", "PA", "NA"];
 const SPELLED_FORM_AT_END = new RegExp(
-  `^(.*?[^\\s,])(\\s*,\\s*|\\s+)(${SPELLED_FORMS.map((f) => [...f].join("(?:\\.\\s*|\\s+)")).join("|")})\\.?\\s*$`,
+  `^(.*?[^\\s,])(\\s*,\\s*|\\s+)(${SPELLED_FORMS.map((f) => Array.from(f).join("(?:\\.\\s*|\\s+)")).join("|")})\\.?\\s*$`,
 );
 
 /**

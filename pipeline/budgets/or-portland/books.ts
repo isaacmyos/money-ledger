@@ -86,7 +86,7 @@ export interface RowsSpec {
 /** Wrapped label lines joined: "Community-" and "Based" make "Community-Based". */
 export function joinWrapped(parts: string[]): string {
   return parts.reduce(
-    (acc, part) => (acc === "" ? part : /-$/.test(acc) ? acc + part : `${acc} ${part}`),
+    (acc, part) => (acc === "" ? part : acc.endsWith("-") ? acc + part : `${acc} ${part}`),
     "",
   );
 }

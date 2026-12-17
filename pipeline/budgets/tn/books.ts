@@ -458,7 +458,7 @@ export function readRequirements(text: string, fiscalYear: number): Requirements
   const lines = text.split("\n");
   const label = `${fiscalYear - 1}-${fiscalYear}`;
   const titleAt = lines.findIndex((l) =>
-    /Comparison of Appropriation Requirements and State Revenues/.test(l),
+    l.includes("Comparison of Appropriation Requirements and State Revenues"),
   );
   if (
     titleAt < 0 ||

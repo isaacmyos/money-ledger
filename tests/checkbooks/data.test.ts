@@ -47,9 +47,9 @@ function testFileFor(f: CheckbookFile): string {
   return `${placeFolder(place)}.test.ts`;
 }
 
-type PlaceRecords = {
+interface PlaceRecords {
   records: { scope: string; fiscalYear: number; spending: { total: { kind: string } } }[];
-};
+}
 const readPlace = (f: CheckbookFile) =>
   JSON.parse(
     readFileSync(join(ROOT, "data", "places", `${f.placeId}.json`), "utf8"),

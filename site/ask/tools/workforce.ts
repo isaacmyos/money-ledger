@@ -87,7 +87,7 @@ function stripUnpublished(out: ToolResult, wages: boolean, summary: string[]): v
   for (let i = summary.length - 1; i >= 0; i--)
     if (
       /overtime \(|in overtime|\$0\b/.test(summary[i]!) ||
-      (!wages && / in wages/.test(summary[i]!))
+      (!wages && summary[i]!.includes(" in wages"))
     )
       summary.splice(i, 1);
 }
@@ -97,7 +97,7 @@ function run(facts: Facts, input: Input): ToolOutput {
   if ("error" in place) return place;
   if (place.kind === "federal")
     return { error: "The site has no federal workforce figures; ask about a state or city." };
-  const wfPage = place.scopes[0]?.pages["workforce"] ?? place.sourcesPage;
+  const wfPage = place.scopes[0]?.pages.workforce ?? place.sourcesPage;
   const census = place.censusWorkforce ?? null;
   const censusLine =
     census === null
@@ -215,7 +215,7 @@ function run(facts: Facts, input: Input): ToolOutput {
   const jobQ = input.job_title ?? "";
   if (agencyQ !== "") {
     const found = best(p.agencies, agencyQ);
-    out["agency_matches"] = found;
+    out.agency_matches = found;
     if (found.length === 0)
       summary.push(
         `No agency on the payroll matches "${agencyQ}"; agency names are the state's own, often abbreviated ("Dept").`,
@@ -229,7 +229,7 @@ function run(facts: Facts, input: Input): ToolOutput {
   }
   if (jobQ !== "") {
     const found = best(p.jobs, jobQ);
-    out["job_title_matches"] = found;
+    out.job_title_matches = found;
     if (found.length === 0)
       summary.push(
         `None of the ${p.jobs.length} largest job titles (by people, overtime or pay) matches "${jobQ}". Titles are the state's own and often shortened ("Corr Officer 2"): try one word. All ${countText(p.jobTitles)} titles with 3 or more people are on the list of every job title.`,
@@ -257,7 +257,7 @@ function run(facts: Facts, input: Input): ToolOutput {
         ? (r: (typeof rows)[number]) => (r.employees >= 5 ? (r.medianSalary ?? 0) : 0)
         : (r: (typeof rows)[number]) => r.employees;
     const ranked = [...rows].sort((a, b) => key(b) - key(a)).slice(0, limit);
-    out["list"] = { kind: list, year: latest.year, rows: ranked };
+    out.list = { kind: list, year: latest.year, rows: ranked };
     const first = ranked[0];
     if (first !== undefined)
       summary.push(
@@ -266,7 +266,7 @@ function run(facts: Facts, input: Input): ToolOutput {
   }
   const breakdowns = p.breakdowns ?? [];
   if (breakdowns.length > 0)
-    out["breakdowns_available"] = breakdowns.map((b) => ({ breakdown: b.kind, is: b.label }));
+    out.breakdowns_available = breakdowns.map((b) => ({ breakdown: b.kind, is: b.label }));
   const kind = input.breakdown;
   if (kind !== undefined) {
     const b = breakdowns.find((x) => x.kind === kind);
@@ -280,7 +280,7 @@ function run(facts: Facts, input: Input): ToolOutput {
       const valueQ = (kind === "county" ? raw.replace(/\s+county$/i, "") : raw).trim();
       const found = valueQ === "" ? [] : best(b.rows, valueQ);
       const rows = valueQ === "" ? b.rows.slice(0, limit) : found;
-      out["breakdown"] = {
+      out.breakdown = {
         kind: b.kind,
         is: b.label,
         year: latest.year,
@@ -306,7 +306,7 @@ function run(facts: Facts, input: Input): ToolOutput {
       if (b.note !== null) summary.push(b.note);
     }
   }
-  out["census_comparison"] =
+  out.census_comparison =
     p.census === null
       ? null
       : {
@@ -318,12 +318,12 @@ function run(facts: Facts, input: Input): ToolOutput {
       `In ${p.census.year} the payroll file counted ${countText(p.census.payroll)} people against Census's ${countText(p.census.census)} for the state government (${pctText(p.census.ratio * 100)}): ${p.excludes[0] ?? ""}`,
     );
   if (!pub.wages || !pub.payTypes) stripUnpublished(out, pub.wages, summary);
-  out["covers"] = p.includes;
-  out["leaves_out"] = p.excludes;
-  out["cannot_show"] = p.gaps;
-  out["definitions"] = p.definitions;
-  out["privacy"] = p.privacy;
-  out["measure_note"] =
+  out.covers = p.includes;
+  out.leaves_out = p.excludes;
+  out.cannot_show = p.gaps;
+  out.definitions = p.definitions;
+  out.privacy = p.privacy;
+  out.measure_note =
     "Payroll figures are the place's own records for a fiscal year; Census's workforce survey counts one March. They are different measures: never add or divide them.";
   return out;
 }

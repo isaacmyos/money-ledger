@@ -103,7 +103,7 @@ describe("Virginia Beach payroll", () => {
           if (Number(a.Base_Pay!.replace(/,/g, "")) === 0) continue;
           byDept.set(a.Department!, (byDept.get(a.Department!) ?? 0) + 1);
           const [m, d, yy] = a.Initial_Hire_Date!.split("/").map(Number);
-          tenure.push((Date.UTC(2026, 11, 14) - Date.UTC(yy!, m! - 1, d!)) / 86_400_000 / 365.2425);
+          tenure.push((Date.UTC(2026, 11, 14) - Date.UTC(yy!, m! - 1, d)) / 86_400_000 / 365.2425);
         }
       }
       expect(rows).toBe(7_709);

@@ -147,7 +147,7 @@ describe("summaryTables", () => {
     ]);
     expect(spending.total.amount).toBe(6967811000);
     expect(spending.lines).toHaveLength(10);
-    expect(spending.lines.some((l) => /Subtotal/.test(l.original))).toBe(false);
+    expect(spending.lines.some((l) => l.original.includes("Subtotal"))).toBe(false);
     expect(spending.lines.reduce((s, l) => s + l.amount, 0)).toBe(6967811000);
     expect(spending.precision).toBe(1000);
     expect(spending.total.receipt.pageLabel).toBe("printed page 14");

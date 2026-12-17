@@ -76,7 +76,7 @@ describe("summary pages", () => {
     expect(amount(byLabel["Business & Occupation Tax"]!)).toBe(53_660_000);
     expect(byLabel["Federal Grants"]?.figure).toBe("-");
     // The footer's page number is not a row.
-    expect(t.rows.some((r) => /City of Charleston/.test(r.label))).toBe(false);
+    expect(t.rows.some((r) => r.label.includes("City of Charleston"))).toBe(false);
   });
 
   it("finds no budget-year figure in a row whose last figure is in another column", () => {

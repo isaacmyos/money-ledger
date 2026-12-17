@@ -32,7 +32,7 @@ const CSV_2025 = join(ROOT, "data", "raw", "payroll", "ut", "state-of-utah-2025.
 async function* from(...chunks: string[]): AsyncGenerator<string> {
   for (const c of chunks) yield c;
 }
-async function drain(gen: AsyncGenerator<unknown>): Promise<number> {
+async function drain(gen: AsyncGenerator): Promise<number> {
   let n = 0;
   for await (const _ of gen) n++;
   return n;

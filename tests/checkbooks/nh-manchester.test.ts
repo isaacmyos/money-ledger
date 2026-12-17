@@ -98,7 +98,7 @@ describe("Manchester", () => {
     for (const y of man.years) {
       const water = y.byAgency.some((a) => a.originalNames.includes("Waterworks"));
       expect(water, `FY${y.fiscalYear}`).toBe(y.fiscalYear <= 2023);
-      expect(y.notes.some((n) => /no rows for Manchester Water Works/.test(n))).toBe(!water);
+      expect(y.notes.some((n) => n.includes("no rows for Manchester Water Works"))).toBe(!water);
     }
   });
 

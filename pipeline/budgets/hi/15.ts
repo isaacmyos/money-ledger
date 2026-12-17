@@ -507,7 +507,7 @@ function proposedSnapshot(ctx: PlaceContext, b: Biennium, y: 0 | 1): BudgetSnaps
     revText
       .split("\n")
       .map((l) => l.trim())
-      .find((l) => /^ESTIMATES OF GENERAL FUND TAX REVENUE/.test(l)) ?? "";
+      .find((l) => l.startsWith("ESTIMATES OF GENERAL FUND TAX REVENUE")) ?? "";
   if (!revTitleLine) throw new Error(`${b.revenue.id}: table 5A's title not found`);
   const revenueTable = layoutTable(ctx, {
     id: "general-fund-tax-revenue-by-type",

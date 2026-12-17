@@ -166,7 +166,7 @@ describe("San Francisco payroll", () => {
       const final = q.split("|>").at(-1)!;
       expect(final).not.toMatch(/employee_identifier/);
       for (const m of q.matchAll(/employee_identifier/g))
-        expect(q.slice(Math.max(0, m.index! - 14), m.index)).toMatch(/PARTITION BY $/);
+        expect(q.slice(Math.max(0, m.index - 14), m.index)).toMatch(/PARTITION BY $/);
     }
     for (const s of sources) {
       expect(s.terms).toContain("Public Domain Dedication and License (PDDL)");

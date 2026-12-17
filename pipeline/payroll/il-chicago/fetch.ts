@@ -14,7 +14,10 @@ import {
   totalsUrl,
 } from "./config.ts";
 
-type Cached = { path: string; entry: RawFileEntry };
+interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface ChiRaw {
   years: ({ year: number } & Cached)[];

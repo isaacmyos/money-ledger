@@ -168,7 +168,7 @@ export interface LvFiles {
   layer: z.infer<typeof arcgisLayerSummary>;
 }
 
-const sumOf = (r: Row): Sum => ({ lines: Number(r["lines"]), cents: statCents(r["total"]) });
+const sumOf = (r: Row): Sum => ({ lines: Number(r.lines), cents: statCents(r.total) });
 
 /** Read every page of a grouped query; a page shorter than the maximum is the last. */
 async function pages<T>(
@@ -202,19 +202,19 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
   const m = readStats(abs(monthsPath));
   if (m.exceeded || m.rows.length > 12) throw new Error(`${monthsPath}: more than 12 periods`);
   const ledger = await pages(opts, abs, fy, "ledger", (r) => ({
-    department: text(r["DEPARTMENT"]),
-    activity: text(r["EXPENDITURE_ACTIVITY_TYPE"]),
-    fund: text(r["FUND_TYPE"]),
+    department: text(r.DEPARTMENT),
+    activity: text(r.EXPENDITURE_ACTIVITY_TYPE),
+    fund: text(r.FUND_TYPE),
     ...sumOf(r),
   }));
   const payees = await pages(opts, abs, fy, "payees", (r) => ({
-    vendor: text(r["VENDOR"]),
+    vendor: text(r.VENDOR),
     ...sumOf(r),
   }));
   return {
     fiscalYear: fy,
     table: sumOf(t[0]!),
-    months: m.rows.map((r) => ({ period: Number(r["FISCAL_MONTH"]), ...sumOf(r) })),
+    months: m.rows.map((r) => ({ period: Number(r.FISCAL_MONTH), ...sumOf(r) })),
     ledger: ledger.groups,
     payees: payees.groups,
     ledgerPages: ledger.pages,
@@ -239,9 +239,9 @@ export async function fetchLv(options: FetchContext): Promise<LvFiles> {
   const e = readStats(abs(extentPath)).rows;
   if (e.length !== 1) throw new Error(`${extentPath}: expected one row`);
   const extent = {
-    lines: Number(e[0]!["lines"]),
-    first: Number(e[0]!["first"]),
-    last: Number(e[0]!["last"]),
+    lines: Number(e[0]!.lines),
+    first: Number(e[0]!.first),
+    last: Number(e[0]!.last),
   };
   const boundary = readArcgis(abs(boundaryPath), z.object({ objectIds: z.array(z.number()) }));
   const loads: LoadTotals[] = [];
@@ -255,7 +255,7 @@ export async function fetchLv(options: FetchContext): Promise<LvFiles> {
     );
     loads.push({
       range,
-      byYear: new Map(readStats(abs(path)).rows.map((r) => [Number(r["FISCAL_YEAR"]), sumOf(r)])),
+      byYear: new Map(readStats(abs(path)).rows.map((r) => [Number(r.FISCAL_YEAR), sumOf(r)])),
     });
   }
   const years: YearFiles[] = [];
@@ -311,10 +311,10 @@ export async function fetchGrantPayees(
     const { rows, exceeded } = readStats(join(options.repoRoot, path));
     groups.push(
       ...rows.map((r) => ({
-        department: text(r["DEPARTMENT"]),
-        activity: text(r["EXPENDITURE_ACTIVITY_TYPE"]),
-        fund: text(r["FUND_TYPE"]),
-        vendor: text(r["VENDOR"]),
+        department: text(r.DEPARTMENT),
+        activity: text(r.EXPENDITURE_ACTIVITY_TYPE),
+        fund: text(r.FUND_TYPE),
+        vendor: text(r.VENDOR),
         ...sumOf(r),
       })),
     );

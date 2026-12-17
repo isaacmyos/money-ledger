@@ -190,7 +190,7 @@ for (const width of WIDTHS) {
 }
 
 test("built pages have no style attributes and under 50 KB of JavaScript", () => {
-  const dist = process.env["ML_E2E_DIST"];
+  const dist = process.env.ML_E2E_DIST;
   test.skip(dist === undefined, "no per-run build to read");
   const root = dist as string;
   const styled: string[] = [];

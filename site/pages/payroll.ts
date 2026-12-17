@@ -555,7 +555,7 @@ function missingLine(p: PayrollFile, defsHref: string, short = false): string {
         : null,
     m.hires ? ["hire dates", "years of service"] : null,
     m.temporary ? ["appointment type", "counts of temporary appointments"] : null,
-    hasJobs(p) ? null : [`${jobsWord(p)}`, `lists or pages of ${jobsWord(p)}`],
+    hasJobs(p) ? null : [jobsWord(p), `lists or pages of ${jobsWord(p)}`],
   ].filter((x): x is string[] => x !== null);
   const r = roster(p);
   const y = p.years.at(-1)!;
@@ -1332,7 +1332,7 @@ function topJobsCard(c: Context, p: PayrollFile): string {
     body: barRows(
       paid.map((j): BarRow => ({
         name: esc(j.name),
-        small: `${esc(nOf(j.n, ...unitOf(p)))}`,
+        small: esc(nOf(j.n, ...unitOf(p))),
         display: dollars(j.salary?.median ?? 0),
         exactLabel: `Median full-time salary, ${j.name}`,
         bar: (j.salary?.median ?? 0) / maxP,

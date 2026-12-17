@@ -654,7 +654,7 @@ function ebdSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
       footnotes: true,
     });
     const text = collapse(ctx.pageText(doc, page));
-    if (!/NET RECEIPTS/.test(text) || !text.includes(`FY ${y.fy}`))
+    if (!text.includes("NET RECEIPTS") || !text.includes(`FY ${y.fy}`))
       throw new Error(`${doc} p${page}: not the net receipts table for fiscal ${y.fy}`);
     const printedTitle = ebdTitle(ctx, doc, page, 3);
     const name =
@@ -765,7 +765,7 @@ function lsaSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
     notes.push(
       `The State General Fund total includes $${l.amount.toLocaleString("en-US")} appropriated on conditions ("${l.original}"). The Executive Budget lists the Governor's conditional recommendations outside its total.`,
     );
-  if (!/ENACTED/.test(etfSheet.header))
+  if (!etfSheet.header.includes("ENACTED"))
     notes.push(
       `LSA heads the Education Trust Fund sheet's enacted column "${etfSheet.header}": the conference committee's version is the bill both houses passed and the act as enacted (the sheet is titled with Act ${etf.act}).`,
     );

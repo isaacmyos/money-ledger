@@ -40,7 +40,6 @@ import {
   readGroups,
   readTotals,
   readYearCounts,
-  type BalGroup,
   type BalYearRows,
 } from "./read.ts";
 
@@ -91,7 +90,7 @@ async function main(): Promise<void> {
     groups: readGroups(
       r.pages.map((p) => p.path),
       r.year,
-    ) as BalGroup[],
+    ),
   }));
   const names = agencyNames(groupsByYear);
 

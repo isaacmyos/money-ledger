@@ -342,7 +342,7 @@ export function checkScope(files: AncFiles): { note: string; scope: ScopeYear[] 
   const at = (fy: number) => scope.find((s) => s.fiscalYear === fy)!;
   for (let fy = ANC.firstYear; fy <= ANC.lastYear; fy++) {
     const s = at(fy);
-    if (!/ YTD\./.test(s.sourceFile)) throw new Error(`${fy}: not a year-to-date file`);
+    if (!s.sourceFile.includes(" YTD.")) throw new Error(`${fy}: not a year-to-date file`);
     if (Math.abs(s.capitalVendorNamed) > 100_000_000)
       throw new Error(
         `${fy}: capital project funds paid vendors ${millions(s.capitalVendorNamed)}`,
@@ -352,7 +352,8 @@ export function checkScope(files: AncFiles): { note: string; scope: ScopeYear[] 
   }
   for (const fy of ANC_HELD_YEARS) {
     const s = at(fy);
-    if (/ YTD\./.test(s.sourceFile)) throw new Error(`${fy}: held back, but a year-to-date file`);
+    if (s.sourceFile.includes(" YTD."))
+      throw new Error(`${fy}: held back, but a year-to-date file`);
     if (s.capitalVendorNamed < 5_000_000_000 && s.balanceSheet < 5_000_000_000)
       throw new Error(`${fy}: held back, but in the newer scope`);
   }

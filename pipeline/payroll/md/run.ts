@@ -75,7 +75,10 @@ function censusRecords(repoRoot: string): Map<number, WorkforceRecord> {
   );
 }
 
-type Line = { ft: number; pt: number };
+interface Line {
+  ft: number;
+  pt: number;
+}
 function censusHigherEd(r: WorkforceRecord): { people: number; partTime: number } {
   if (r.byFunction.kind !== "value") throw new Error(`Census ${r.year}: no functions`);
   const lines = r.byFunction.lines as Record<string, Line>;

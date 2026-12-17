@@ -66,7 +66,9 @@ export function editionStage(edition: string): { stage: BudgetStage; fiscalYear:
 
 /** A line without control characters (U+0000 to U+001F, tabs included). */
 const stripControls = (line: string) =>
-  [...line].filter((c) => (c.codePointAt(0) ?? 0) >= 0x20).join("");
+  Array.from(line)
+    .filter((c) => (c.codePointAt(0) ?? 0) >= 0x20)
+    .join("");
 
 /** The page's lines, trimmed, without control characters (a running head may end in U+0003). */
 const nonEmpty = (text: string) =>
@@ -173,7 +175,7 @@ export function readSchedule(ctx: PlaceContext, spec: ScheduleSpec): ScheduleRow
     let pending: string[] = [];
     for (let i = startAt + 1; i < lines.length; i++) {
       const text = (lines[i] ?? "").trim();
-      if (text === "" || /^\d{1,4}$/.test(text) || /^\*/.test(text)) continue;
+      if (text === "" || /^\d{1,4}$/.test(text) || text.startsWith("*")) continue;
       const split = splitLine(text);
       // A label may end in a number ("State Route 160"): figures beyond the table's columns,
       // at the left, belong to the label.

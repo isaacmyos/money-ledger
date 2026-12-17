@@ -593,7 +593,7 @@ function recapSnapshot(
         value(s, read.totalCol, read.totalColumn),
         s === generalSource ? cuts : [],
         (c) => c.general,
-        `${s.label}`,
+        s.label,
       );
       const { name, key } = normalizeLabel(s.label);
       return { key, name, original: s.label, amount: v.amount, receipt: v.receipt };
@@ -685,7 +685,7 @@ function proposedSnapshot(ctx: PlaceContext, y: YearSpec): BudgetSnapshot {
   const id = ids(y);
   const recap = readGovRecap((p) => ctx.pageText(id.govPartIa, p), ...y.govRecap);
   const header = ctx.pageText(id.govPartIa, y.govRecap[0]);
-  if (!new RegExp(`${fyLong(y)}\\s+${fyLong(y)}`).test(header) || !/GOVERNOR/.test(header))
+  if (!new RegExp(`${fyLong(y)}\\s+${fyLong(y)}`).test(header) || !header.includes("GOVERNOR"))
     throw new Error(`${id.govPartIa} p${y.govRecap[0]}: column (3) is not "${fyLong(y)} GOVERNOR"`);
   const totalColumn = govColumn(y, "TOTAL FUNDS (3)");
   const generalColumn = govColumn(y, "GENERAL FUNDS (4)");

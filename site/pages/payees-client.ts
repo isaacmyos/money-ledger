@@ -66,8 +66,8 @@ function init(): void {
   const lines = byId("pe-lines");
   const head = byId("pe-h1");
   if (app === null || body === undefined || input === null || yearSel === null) return;
-  const base = app.dataset["base"] ?? "";
-  const pages = app.dataset["pages"] ?? "";
+  const base = app.dataset.base ?? "";
+  const pages = app.dataset.pages ?? "";
 
   let index: Index | null = null;
   let slugs = new Map<number, string>();
@@ -249,7 +249,7 @@ function init(): void {
     b.addEventListener("click", () => {
       for (const o of document.querySelectorAll(".pe-sort button"))
         o.setAttribute("aria-pressed", String(o === b));
-      sortCol = Number(b.dataset["col"] ?? 1);
+      sortCol = Number(b.dataset.col ?? 1);
       render();
     });
   let timer = 0;

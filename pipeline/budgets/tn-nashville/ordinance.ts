@@ -81,7 +81,7 @@ export function joinSplitFigures(words: readonly MarkedWord[]): MarkedWord[] {
   for (const w of words) {
     const prev = out.at(-1);
     if (prev && /^\$?\d{1,3}$/.test(prev.text) && /^,?\d/.test(w.text) && w.x0 - prev.x1 < 1.5) {
-      const text = /^,/.test(w.text) ? prev.text + w.text : `${prev.text}${w.text}`;
+      const text = w.text.startsWith(",") ? prev.text + w.text : `${prev.text}${w.text}`;
       out[out.length - 1] = {
         ...prev,
         text,

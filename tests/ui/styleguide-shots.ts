@@ -68,7 +68,7 @@ async function main(): Promise<void> {
   await mkdir(join(SITE, "sections"), { recursive: true });
   const { url, close } = await serve();
   const browser = await chromium.launch(
-    process.env["CI"] ? {} : { executablePath: "/usr/bin/google-chrome" },
+    process.env.CI ? {} : { executablePath: "/usr/bin/google-chrome" },
   );
   const problems: string[] = [];
   try {

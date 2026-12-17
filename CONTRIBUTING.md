@@ -11,7 +11,8 @@ Thank you for helping. Read [docs/PROJECT.md](docs/PROJECT.md) for what the site
 
 ## Tests
 
-- `npm run check`: types (`npm run typecheck`), lint (`npm run lint`) and format (`npm run format:check`; `npm run format` fixes it). About a minute the first time, half that once its caches are warm.
+- `npm run check`: types (`npm run typecheck`), lint (`npm run lint`) and format (`npm run format:check`; `npm run format` fixes it). About two and a half minutes on 2 cores, most of it the type-aware lint.
+- Lint runs typescript-eslint's strict, type-checked rules. The few the code doesn't meet everywhere yet (non-null assertions `x!` and casts `as T`) warn, and `scripts/lint-baseline.json` holds their count per folder: a change may lower a count, never raise it. After fixing some, `npm run lint -- --update-baseline` writes the new counts; `npm run lint -- <path>` shows a file's warnings.
 - `npm test`: the unit tests (schemas, pipeline logic on fixtures and committed data, components, Ask AI tools). About 2 minutes on 2 cores.
 - `npm run test:site`: the tests that load all of `data/` and render every page. Several minutes, and about 1.8 GB of memory per worker.
 - `npm run test:raw`: the unit tests plus the reconciliations that re-read raw downloads in `data/raw/`. Useful only after a pipeline run, and slow.

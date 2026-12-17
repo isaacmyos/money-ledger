@@ -166,7 +166,7 @@ async function main(): Promise<void> {
     (y) => ({
       headcount: {
         sourceId: OR.sourceId(y.period.year),
-        query: `Salaries of State Agencies (4cmg-5yp4), SoQL: ${rowsQuery(y.period.year)}; each group's n rows counted, with the Lottery's rows for the year (a4i6-ntr6); rows marked "${"Hire Date and Term Date on Same Day"}" and volunteers left out`,
+        query: `Salaries of State Agencies (4cmg-5yp4), SoQL: ${rowsQuery(y.period.year)}; each group's n rows counted, with the Lottery's rows for the year (a4i6-ntr6); rows marked "Hire Date and Term Date on Same Day" and volunteers left out`,
       },
       wages: {
         sourceId: OR.sourceId(y.period.year),

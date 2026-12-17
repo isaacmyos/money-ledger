@@ -21,7 +21,7 @@ type Env = Record<string, string | undefined>;
 
 /** Whether this build shows Ask AI: an API key is set and it isn't turned off. */
 export function askEnabled(env: Env = process.env): boolean {
-  return (env["ANTHROPIC_API_KEY"] ?? "").trim() !== "" && env["ASK_ENABLED"] !== "0";
+  return (env.ANTHROPIC_API_KEY ?? "").trim() !== "" && env.ASK_ENABLED !== "0";
 }
 
 /**

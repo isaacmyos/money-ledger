@@ -220,7 +220,7 @@ export const REC_NET_APPROPRIATION = 8;
  */
 export function recFunctionTable(page: PageText): { lines: Row[]; total: Row } {
   const text = page.text.split("\n");
-  const header = text.findIndex((l) => /% of/.test(l));
+  const header = text.findIndex((l) => l.includes("% of"));
   if (header < 0) throw new Error(`p${page.page}: no "% of" column header`);
   const lines: Row[] = [];
   for (const raw of text.slice(header + 1)) {
@@ -333,7 +333,7 @@ export function jccrRevenue(page: PageText): SourceTable {
     const row: Row = { label, figures, page: page.page };
     const [a, b, c, d] = figures.map(money) as [number, number, number, number];
     if (a + b + c !== d) throw new Error(`p${page.page}: "${label}" does not add across`);
-    if (/^Subtotal/.test(label)) subtotals.push(row);
+    if (label.startsWith("Subtotal")) subtotals.push(row);
     else if (label === "Total - General Fund Revenues") {
       const sum = lines.reduce((acc, l) => acc + money(l.figures[3]), 0);
       if (sum !== d)
@@ -430,9 +430,9 @@ export function jccrFte(pages: PageText[]): SourceTable {
       }
       if (/^(Sub)?[Tt]otal /.test(label)) {
         const sum = group.reduce((acc, l) => acc + cents(l.figures[3]), 0);
-        if (!/^Total Reserves/.test(label) && sum !== d)
+        if (!label.startsWith("Total Reserves") && sum !== d)
           throw new Error(`p${page}: "${label}" is not the sum of its group`);
-        if (!/^Subtotal/.test(label)) group = [];
+        if (!label.startsWith("Subtotal")) group = [];
         continue;
       }
       lines.push(row);

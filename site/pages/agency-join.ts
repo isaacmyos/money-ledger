@@ -239,7 +239,7 @@ function budgetFacts(cycle: BudgetCycleFile, e: AgencyEntry): AgencyBudget | nul
     cycle,
     fiscalYear: fy,
     when: biennium
-      ? `the ${cycle.biennium!.label.replace("-", "–")} biennium, two-year total`
+      ? `the ${cycle.biennium.label.replace("-", "–")} biennium, two-year total`
       : `fiscal ${fy}`,
     stageLabels: { proposed: proposed?.stageLabel ?? null, adopted: adopted?.stageLabel ?? null },
     rows,

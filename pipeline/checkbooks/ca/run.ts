@@ -200,8 +200,14 @@ function buildYear(
   );
   printHeldForReview(fy, payees.heldForReview);
 
-  const spendingUrl = `${CA.pointers.spending.replace(/MonthlySpendingTransactionPointer\/.*$/, "MonthlySpendingTransactionFiles/")}`;
-  const vendorUrl = `${CA.pointers.vendor.replace(/MonthlyVendorTransactionPointer\/.*$/, "MonthlyVendorTransactionFiles/")}`;
+  const spendingUrl = CA.pointers.spending.replace(
+    /MonthlySpendingTransactionPointer\/.*$/,
+    "MonthlySpendingTransactionFiles/",
+  );
+  const vendorUrl = CA.pointers.vendor.replace(
+    /MonthlyVendorTransactionPointer\/.*$/,
+    "MonthlyVendorTransactionFiles/",
+  );
   const files = `${spendingUrl}{${fileList(spendingFiles)}} (12 monthly spending files, all rows)`;
   const receipt = (query: string, note?: string) => ({
     sourceId: sourceId(fy),

@@ -15,8 +15,7 @@ export async function* csvRows(chunks: AsyncIterable<string>): AsyncGenerator<st
       if (chunk.charCodeAt(0) === 0xfeff) chunk = chunk.slice(1);
       first = false;
     }
-    for (let i = 0; i < chunk.length; i++) {
-      const ch = chunk[i]!;
+    for (const ch of chunk) {
       if (pendingCR) {
         pendingCR = false;
         if (ch === "\n") continue;

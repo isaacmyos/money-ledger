@@ -112,7 +112,7 @@ export function departmentRows(text: string, page: number): Section1Row[] {
   for (const [i, line] of lines.entries()) {
     if (header === null && (line.match(FUND_TOKEN) ?? []).length >= 3) header = headerTokens(line);
     const m = DEPARTMENT_TOTAL.exec(line);
-    if (!m || m.index === undefined) continue;
+    if (m?.index === undefined) continue;
     if (header === null) throw new Error(`page ${page}: a TOTAL row before the column header`);
     let name = m[1] as string;
     const labelStart = m.index;
@@ -156,7 +156,7 @@ export function totalsRows(text: string, page: number): Section1Row[] {
       /(TOTAL -- (DEPARTMENTS|HIGHER EDUCATION|PUBLIC EDUCATION)|GRAND TOTAL)(?=\s{2,}|\s*$)/.exec(
         line,
       );
-    if (!m || m.index === undefined) continue;
+    if (m?.index === undefined) continue;
     const label = m[1] as string;
     const where = `page ${page}, ${label}`;
     rows.push({
@@ -209,7 +209,7 @@ export function readSection1(pageText: (page: number) => string, pages: number):
   for (let p = 1; p <= pages && totalsPage === 0; p++) {
     const text = pageText(p);
     if (firstPage === 0 && /\(01-00-00\)\s+LEGISLATIVE/.test(text)) firstPage = p;
-    if (firstPage !== 0 && /GRAND TOTAL/.test(text)) totalsPage = p;
+    if (firstPage !== 0 && text.includes("GRAND TOTAL")) totalsPage = p;
   }
   if (firstPage === 0 || totalsPage === 0) throw new Error("Section 1 not found");
   const departments: Section1Row[] = [];

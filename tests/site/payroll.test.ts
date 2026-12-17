@@ -242,7 +242,7 @@ describe("fields a file doesn't publish", () => {
         // A count whose day isn't published never prints one.
         if (p.fields.headcount.kind === "date" && p.fields.headcount.stated === false) {
           const [yy, mm, dd] = p.years.at(-1)!.headcountDate.split("-").map(Number);
-          const day = new Date(Date.UTC(yy!, mm! - 1, dd!)).toLocaleDateString("en-US", {
+          const day = new Date(Date.UTC(yy!, mm! - 1, dd)).toLocaleDateString("en-US", {
             month: "long",
             day: "numeric",
             timeZone: "UTC",
@@ -355,7 +355,7 @@ describe("fields a file doesn't publish", () => {
       const hc = p.fields.headcount;
       if (hc.kind === "roster") {
         const [yy, mm, dd] = p.years.at(-1)!.headcountDate.split("-").map(Number);
-        const day = new Date(Date.UTC(yy!, mm! - 1, dd!)).toLocaleDateString("en-US", {
+        const day = new Date(Date.UTC(yy!, mm! - 1, dd)).toLocaleDateString("en-US", {
           month: "long",
           day: "numeric",
           year: "numeric",
@@ -571,7 +571,7 @@ describe("breakdowns by county, bargaining unit and tier", () => {
       breakdown_value: "Hennepin County",
     });
     if (isError(out)) throw new Error(out.error);
-    const b = out["breakdown"] as { is: string; rows: { name: string; employees: number }[] };
+    const b = out.breakdown as { is: string; rows: { name: string; employees: number }[] };
     expect(b.is).toBe("work-location county");
     expect(b.rows.map((r) => r.name)).toEqual(["Hennepin"]);
     const said = out.summary.join(" ");
@@ -584,13 +584,13 @@ describe("breakdowns by county, bargaining unit and tier", () => {
       limit: 3,
     });
     if (isError(units)) throw new Error(units.error);
-    expect((units["breakdown"] as { rows: unknown[] }).rows).toHaveLength(3);
+    expect((units.breakdown as { rows: unknown[] }).rows).toHaveLength(3);
     expect(checkNumbers(units.summary.join(" "), allowedFrom([units])).unsupported).toEqual([]);
     // A file without the field says so.
     const sf = runTool(facts, "get_workforce", { place: "San Francisco", breakdown: "union" });
     if (isError(sf)) throw new Error(sf.error);
     expect(sf.summary.join(" ")).toContain("has no bargaining unit field");
-    expect(sf["breakdowns_available"]).toEqual([{ breakdown: "tier", is: "organization group" }]);
+    expect(sf.breakdowns_available).toEqual([{ breakdown: "tier", is: "organization group" }]);
   });
 });
 
@@ -602,9 +602,9 @@ describe("Ask AI: get_workforce", () => {
       list: "agencies_by_overtime",
     });
     if (isError(out)) throw new Error(out.error);
-    expect(out["employees"]).toBe(60_373);
-    expect(out["median_full_time_salary"]).toBe(85_796);
-    const jobs = out["job_title_matches"] as { name: string }[];
+    expect(out.employees).toBe(60_373);
+    expect(out.median_full_time_salary).toBe(85_796);
+    const jobs = out.job_title_matches as { name: string }[];
     expect(jobs.map((j) => j.name)).toContain("Corr Officer 2");
     expect(JSON.stringify(out)).not.toMatch(/\b\d{12}\b/);
     const summary = out.summary.join(" ");
@@ -619,7 +619,7 @@ describe("Ask AI: get_workforce", () => {
     expect(said).toContain("pay so far in the year, through December 13, 2026");
     expect(said).toContain("roster last updated December 13, 2026");
     expect(said).not.toMatch(/wages paid during the year|in wages\b|fiscal 2026/);
-    expect(il["wages_are"]).toMatch(/not a whole year's pay/);
+    expect(il.wages_are).toMatch(/not a whole year's pay/);
     expect(checkNumbers(said, allowedFrom([il])).unsupported).toEqual([]);
     // Austin's count day isn't published: the internal date never shows.
     const aus = runTool(facts, "get_workforce", { place: "Austin" });
@@ -642,7 +642,7 @@ describe("Ask AI: get_workforce", () => {
   it("says when a place has no payroll file, and gives Census's count", () => {
     const out = runTool(facts, "get_workforce", { place: "Milwaukee" });
     if (isError(out)) throw new Error(out.error);
-    expect(out["payroll_file"]).toBe(false);
+    expect(out.payroll_file).toBe(false);
     expect(out.summary.join(" ")).toContain("doesn't allow automated collection");
     expect(out.summary.join(" ")).toContain("Census's survey counted");
   });

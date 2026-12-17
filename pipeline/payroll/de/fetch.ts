@@ -16,7 +16,10 @@ import {
   totalsUrl,
 } from "./config.ts";
 
-type Cached = { path: string; entry: RawFileEntry };
+interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface DeRaw {
   rows: Cached;

@@ -33,7 +33,7 @@ const FIGURE = /^(\(?-?\d[\d,]*\)?|-)$/;
 /** The line of years under the column header, the last header line on every page. */
 const YEARS_LINE = /^\s*(\(\$ in thousands\))?\s*\d{4}\s+\d{4}\s+\d{4}-\d{2}\s/;
 /** The page footer: "January 17, 2025   Minnesota Management and Budget   Page 7 of 105". */
-const FOOTER = /Minnesota Management and Budget/;
+const FOOTER = "Minnesota Management and Budget";
 
 export interface CfsRow {
   label: string;
@@ -81,7 +81,7 @@ export function readCfsRows(ctx: PlaceContext, spec: CfsReadSpec): CfsRow[] {
     }
     started = true;
     for (const line of lines.slice(at + 1)) {
-      if (line.trim() === "" || FOOTER.test(line)) continue;
+      if (line.trim() === "" || line.includes(FOOTER)) continue;
       const { label, figures } = splitRow(line);
       if (figures.length === 0) continue;
       if (figures.length !== CFS_COLUMNS || label === "")

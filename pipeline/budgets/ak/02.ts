@@ -276,7 +276,7 @@ function rowAliases(rows: SummaryRow[]): Record<string, string> {
   const out: Record<string, string> = {};
   for (const r of rows) {
     let name = r.label.replace(/\s*\(\d{1,2}\)$/, "");
-    if (/^Unrestricted General Fund Revenue \(/.test(name))
+    if (name.startsWith("Unrestricted General Fund Revenue ("))
       name = "Unrestricted General Fund Revenue (Department of Revenue forecast)";
     if (name !== r.label) out[r.label.replace(/\s+/g, " ").trim()] = name;
   }

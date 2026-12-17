@@ -114,7 +114,7 @@ function preflight(layer: Layer, mode: FetchMode): string[] {
     unzip: () => has("unzip", ["-v"]),
     python3: () => has("python3", ["--version"]),
     pdfplumber: () => has("python3", ["-I", "-c", "import pdfplumber"]),
-    FAC_API_KEY: () => (process.env["FAC_API_KEY"] ?? "") !== "",
+    FAC_API_KEY: () => (process.env.FAC_API_KEY ?? "") !== "",
   };
   for (const need of layer.needs ?? [])
     if (!checks[need]())

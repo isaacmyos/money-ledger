@@ -132,7 +132,7 @@ describe("Anchorage", () => {
       }[];
     };
     const k12 = place.records.find((r) => r.scope === "city_government" && r.fiscalYear === 2023)!
-      .spending.byFunction["k12_education"]!.amount!;
+      .spending.byFunction.k12_education!.amount!;
     expect(Math.round(k12 / 1e6)).toBe(848);
     expect(band.justification).toContain("$848 million of $1,699 million in 2023");
   });
@@ -431,8 +431,8 @@ describe.runIf(hasRaw(RAW))("Anchorage raw recompute", () => {
         let total = 0;
         for (const f of files.filter((n) => n.startsWith(kind)))
           for (const r of rows(join(dir, f))) {
-            lines += Number(r["lines"] ?? r["LINES"]);
-            total += cents(r["total"] ?? r["TOTAL"]);
+            lines += Number(r.lines ?? r.LINES);
+            total += cents(r.total ?? r.TOTAL);
           }
         expect(lines, `${fy} ${kind}`).toBe(BY_HAND[fy]!.lines);
         expect(total, `${fy} ${kind}`).toBe(BY_HAND[fy]!.cents);
@@ -443,26 +443,24 @@ describe.runIf(hasRaw(RAW))("Anchorage raw recompute", () => {
   it("finds the scope change in the cached sums: 2023-2025 alike, 2018-2022 not, 2023's copy equal", () => {
     const years = rows(join(RAW, "years.json"));
     const pick = (fy: number, dup: string) =>
-      years.filter((r) => r["Fiscal_Year"] === String(fy) && r["Duplicate"] === dup);
+      years.filter((r) => r.Fiscal_Year === String(fy) && r.Duplicate === dup);
     for (const fy of YEARS) {
       const own = pick(fy, "No");
       expect(own).toHaveLength(1);
-      expect(String(own[0]!["SourceFile"])).toMatch(/ YTD\.\d{4}\.xlsx$/);
-      expect(Number(own[0]!["lines"])).toBe(BY_HAND[fy]!.lines);
-      expect(cents(own[0]!["total"])).toBe(BY_HAND[fy]!.cents);
+      expect(String(own[0]!.SourceFile)).toMatch(/ YTD\.\d{4}\.xlsx$/);
+      expect(Number(own[0]!.lines)).toBe(BY_HAND[fy]!.lines);
+      expect(cents(own[0]!.total)).toBe(BY_HAND[fy]!.cents);
     }
     for (const fy of ANC_HELD_YEARS)
-      expect(String(pick(fy, "No")[0]!["SourceFile"])).not.toMatch(/YTD/);
+      expect(String(pick(fy, "No")[0]!.SourceFile)).not.toMatch(/YTD/);
     const yes2023 = pick(2023, "Yes")[0]!;
-    expect(String(yes2023["SourceFile"])).toBe(
-      "OD0606 Unaudited Expenditure Non-Payroll.2023.xlsx",
-    );
-    expect([Number(yes2023["lines"]), cents(yes2023["total"])]).toEqual([
+    expect(String(yes2023.SourceFile)).toBe("OD0606 Unaudited Expenditure Non-Payroll.2023.xlsx");
+    expect([Number(yes2023.lines), cents(yes2023.total)]).toEqual([
       BY_HAND[2023]!.lines,
       BY_HAND[2023]!.cents,
     ]);
     // 2026: more rows than 2025 and rows flagged as duplicates.
-    expect(Number(pick(2026, "No")[0]!["lines"])).toBeGreaterThan(2 * BY_HAND[2025]!.lines * 0.95);
+    expect(Number(pick(2026, "No")[0]!.lines)).toBeGreaterThan(2 * BY_HAND[2025]!.lines * 0.95);
     expect(pick(2026, "Yes")).toHaveLength(1);
 
     const scope = join(RAW, "scope");
@@ -474,16 +472,16 @@ describe.runIf(hasRaw(RAW))("Anchorage raw recompute", () => {
       .flatMap((f) => rows(join(scope, f)));
     const balance = (fy: number) =>
       gl
-        .filter((r) => r["Fiscal_Year"] === String(fy) && /^2\d{5} /.test(String(r["G_L_Account"])))
-        .reduce((s, r) => s + cents(r["total"]), 0);
+        .filter((r) => r.Fiscal_Year === String(fy) && /^2\d{5} /.test(String(r.G_L_Account)))
+        .reduce((s, r) => s + cents(r.total), 0);
     const capital = (fy: number) =>
       vf
         .filter(
           (r) =>
-            r["Fiscal_Year"] === String(fy) &&
-            (/^4\d{5} /.test(String(r["Fund"])) || /\b(CIP|Capital)\b/i.test(String(r["Fund"]))),
+            r.Fiscal_Year === String(fy) &&
+            (/^4\d{5} /.test(String(r.Fund)) || /\b(CIP|Capital)\b/i.test(String(r.Fund))),
         )
-        .reduce((s, r) => s + cents(r["total"]), 0);
+        .reduce((s, r) => s + cents(r.total), 0);
     for (const fy of YEARS) {
       expect(Math.abs(balance(fy)), `${fy}`).toBeLessThan(200_000_000);
       expect(Math.abs(capital(fy)), `${fy}`).toBeLessThan(100_000_000);

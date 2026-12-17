@@ -4,7 +4,7 @@
 // that name it, side by side on a wide screen. Each block says its own year and source; a layer
 // the agency isn't in says so in one line and shows no figure.
 import { MIN_LAYERS, type AgencyCrosswalk } from "../../schema/agencies.ts";
-import type { BudgetLine, ExecutionLine } from "../../schema/budgets.ts";
+import type { BudgetLine } from "../../schema/budgets.ts";
 import { BUDGET_KIND_WORDS } from "./budget-execution.ts";
 import { INDIVIDUALS_LABEL } from "../../schema/checkbook.ts";
 import type { Amount } from "../../schema/types.ts";
@@ -183,7 +183,7 @@ function executionCard(c: Context, a: AgencyFacts): string {
   const mine = e.rows.filter((r) => r.table.scope === scope);
   const enc = mine.some((r) => r.table.columns.encumbered !== null);
   const all = [
-    ...mine.map((r) => ({ t: r.table, l: r.line as ExecutionLine | null })),
+    ...mine.map((r) => ({ t: r.table, l: r.line })),
     ...e.absent.filter((t) => t.scope === scope).map((t) => ({ t, l: null })),
   ].sort((x, y) => y.t.fiscalYear - x.t.fiscalYear);
   const amount = (n: number | null) =>

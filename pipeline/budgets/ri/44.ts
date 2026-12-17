@@ -513,7 +513,7 @@ function sfoSnapshot(ctx: PlaceContext, y: Year, stage: "proposed" | "adopted"):
   const adjusted =
     pages.fte !== null &&
     pages.fte.some((p) =>
-      /elimination of the FTE cap/.test(ctx.pageText(doc, p).replace(/\s+/g, " ")),
+      ctx.pageText(doc, p).replace(/\s+/g, " ").includes("elimination of the FTE cap"),
     );
   if (adjusted) {
     notes.push(
@@ -547,7 +547,7 @@ function sfoSnapshot(ctx: PlaceContext, y: Year, stage: "proposed" | "adopted"):
   const header = sText
     .split("\n")
     .find((l) => new RegExp(`FY${y.fy}( Budget| Enacted| Governor)?\\s*$`).test(l));
-  const surplusTitle = (sText.split("\n").find((l) => /SURPLUS/.test(l)) ?? "").trim();
+  const surplusTitle = (sText.split("\n").find((l) => l.includes("SURPLUS")) ?? "").trim();
   if (!surplusTitle || !header)
     throw new Error(`${doc} p${pages.surplus}: no surplus statement ending in a FY${y.fy} column`);
   const printedHeader = (/FY\d{4}( Budget| Enacted| Governor)?\s*$/.exec(header)?.[0] ?? "").trim();

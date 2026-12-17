@@ -1019,7 +1019,7 @@ function gfSummary(
 ): { table: BudgetTable; revenue: BudgetTotal } {
   const page = w.pages[0] ?? 0;
   const text = ctx.pageText(w.doc.id, page);
-  if (!/GENERAL FUND SUMMARY/.test(text))
+  if (!text.includes("GENERAL FUND SUMMARY"))
     throw new Error(`${w.doc.id} p${page}: no General Fund Summary`);
   const columns = readColumns(text);
   const col = columnIndex(columns, fy, word);
@@ -1331,7 +1331,7 @@ function cycle(ctx: PlaceContext, c: CycleSpec): CycleDraft {
     notes.push(vetoCheck2026(ctx, adopted2027));
   }
   return {
-    cycle: c.cycle as CycleDraft["cycle"],
+    cycle: c.cycle,
     cycleLabel: c.cycleLabel,
     cadence: c.cadence,
     events: events(ctx, c),

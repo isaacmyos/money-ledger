@@ -98,7 +98,9 @@ export function readGeneralBill(pages: string[], numbered: boolean, label: strin
       if (!m) continue;
       const figures = (m[2] ?? "").match(FIGURE) ?? [];
       if (figures.length === 0) continue; // "Appropriation" closing a wrapped "Single Line Item"
-      const key = /^Single/.test(m[1] ?? "") ? "Single Line Item Appropriation" : (m[1] ?? "");
+      const key = (m[1] ?? "").startsWith("Single")
+        ? "Single Line Item Appropriation"
+        : (m[1] ?? "");
       const name = key === "F.T.E" ? "FTE" : key;
       if (!current.rows.has(name))
         current.rows.set(name, { figures, page, printed: (m[1] ?? "").replace(/\s+/g, " ") });
@@ -111,7 +113,7 @@ export function readGeneralBill(pages: string[], numbered: boolean, label: strin
     layout === "2025"
       ? ["GENERAL FUNDS", "FEDERAL FUNDS", "OTHER FUNDS", "TOTAL FUNDS"]
       : ["General", "Federal", "Other", "Total", "FTE"];
-  const built = blocks.map((b) => buildBlock(b, layout as GeneralBill["layout"], columns, label));
+  const built = blocks.map((b) => buildBlock(b, layout, columns, label));
   const states = built.filter((b) => b.department === "STATE");
   const departments = built.filter((b) => b.department !== "STATE");
   const state = states[0];
@@ -304,7 +306,7 @@ export function readGeneralFundBase(page: string, fy: number): BaseBudget {
       .split(/\s{2,}/)
       .at(-1) ?? "";
   const column = [lastWord(start - 2), lastWord(start - 1), lastWord(start)].join(" ").trim();
-  if (!/^TOTAL GENERAL FUND RECOMMEND/.test(column))
+  if (!column.startsWith("TOTAL GENERAL FUND RECOMMEND"))
     throw new Error(`GENERAL FUND BASE BUDGET: last column is "${column}"`);
   const out: SummaryFigure[] = [];
   for (const l of lines.slice(start + 1)) {

@@ -11,9 +11,9 @@ export const MAX_WORDS = 35;
 
 /** The two notices that say a condition could not be summarized (85 + 8 findings). */
 export const isUnsummarized = (summary: string): boolean =>
-  /its condition could not be summarized reliably, so see the official report\.$/.test(summary) ||
-  /is in a table or format that could not be summarized; the official report gives the details\.$/.test(
-    summary,
+  summary.endsWith("its condition could not be summarized reliably, so see the official report.") ||
+  summary.endsWith(
+    "is in a table or format that could not be summarized; the official report gives the details.",
   );
 
 const squash = (s: string): string =>
@@ -556,7 +556,7 @@ function spellOut(s: string, text: string, budget: number): string {
     // "the Medicaid RAC program", "conduct weekly BAM investigations": after a name used as an
     // adjective, or an adverb, "the" doesn't fit.
     const last = before.trim().split(/\s+/).at(-1) ?? "";
-    if (!article && before.trim() !== "" && (/^[A-Z]/.test(last) || /ly$/.test(last))) continue;
+    if (!article && before.trim() !== "" && (/^[A-Z]/.test(last) || last.endsWith("ly"))) continue;
     tryReplace(new RegExp(`\\b${word}\\b`), article ? name : `the ${name}`);
   }
   if (
@@ -794,7 +794,7 @@ function dropParentheses(s: string): string {
     );
   };
   return s.replace(PARENTHESIS, (m, at: number) =>
-    at < subjectEnd && /,/.test(m) && names(m) ? m : "",
+    at < subjectEnd && m.includes(",") && names(m) ? m : "",
   );
 }
 

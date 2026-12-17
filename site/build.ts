@@ -27,9 +27,9 @@ import { renderInbox } from "./feedback/inbox-page.ts";
 import { buildTimeLines, buildTimeReport } from "./build-time.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const DATA = resolve(process.env["ML_DATA"] ?? join(ROOT, "data"));
+const DATA = resolve(process.env.ML_DATA ?? join(ROOT, "data"));
 // ML_DIST builds somewhere else, so a screenshot run can't collide with another build of dist/.
-const DIST = resolve(process.env["ML_DIST"] ?? join(ROOT, "dist"));
+const DIST = resolve(process.env.ML_DIST ?? join(ROOT, "dist"));
 const STATIC = join(ROOT, "site", "static");
 
 export const MAX_JS_BYTES_PER_PAGE = 50 * 1024;
@@ -233,8 +233,8 @@ async function build(): Promise<void> {
   const report = buildTimeReport(ms, pages.length, process.env);
   if (report.error !== null) throw new Error(report.error);
   for (const line of buildTimeLines(report, process.env)) console.warn(line);
-  const summaryFile = process.env["GITHUB_STEP_SUMMARY"];
-  if (summaryFile !== undefined && process.env["ML_DIST"] === undefined)
+  const summaryFile = process.env.GITHUB_STEP_SUMMARY;
+  if (summaryFile !== undefined && process.env.ML_DIST === undefined)
     await appendFile(summaryFile, `Build: ${report.summary}\n`);
 }
 

@@ -216,7 +216,7 @@ function recordsOf(pageText: string, page: number, keyed: boolean, prev: Record 
   let current = prev;
   for (const raw of pageText.split("\n")) {
     // The bill ends here; other acts' appropriations follow.
-    if (/\*\*\*OTHER BILLS\*\*\*/.test(raw)) break;
+    if (raw.includes("***OTHER BILLS***")) break;
     if (!raw.trim() || HEADING.test(raw)) continue;
     const l = splitLine(raw);
     const start = startOf(l, keyed);
@@ -322,7 +322,7 @@ type Kind = "expense" | "total" | "sources" | "source" | "fundTotal";
  * rows add "T" in front, the TOTALS blocks "TT"); the others by the label's first words.
  */
 function kindOf(r: AfdetaRow): Kind {
-  if (/^Source of funds/.test(r.label) && !r.key) return "sources";
+  if (r.label.startsWith("Source of funds") && !r.key) return "sources";
   if (r.key) {
     const k = r.key.replace(/^T{1,2}(?=PS$|OE$|GR$|T1$|T2$)/, "");
     if (k === "PS" || k === "OE" || k === "GR") return "expense";
@@ -332,8 +332,8 @@ function kindOf(r: AfdetaRow): Kind {
     if (/^Total\b/.test(r.label)) return "total";
     return "source";
   }
-  if (/^Source of funds/.test(r.label)) return "sources";
-  if (/^Total \(/.test(r.label)) return "fundTotal";
+  if (r.label.startsWith("Source of funds")) return "sources";
+  if (r.label.startsWith("Total (")) return "fundTotal";
   if (/^Total\b/.test(r.label)) return "total";
   if (EXPENSE.test(r.label)) return "expense";
   return "source";

@@ -266,7 +266,7 @@ function snapshotOf(ctx: PlaceContext, s: SnapshotSpec): BudgetSnapshot {
         `${id}: ${what} column ${s.column} is "${columns[s.column]}", not "${s.columnLabel}"`,
       );
 
-  const allCity = /^ALL CITY FUNDS/.test(funds.heading);
+  const allCity = funds.heading.startsWith("ALL CITY FUNDS");
   const fundBasis = allCity ? BASIS.allCity : BASIS.operating;
   const fundTable = tableOf(
     ctx,

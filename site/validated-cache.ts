@@ -17,7 +17,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = join(ROOT, "node_modules", ".cache", "every-tax-dollar", "validated.json");
 
 const recordSchema = z.object({ code: z.string(), files: z.record(z.string(), z.string()) });
-type Record = z.infer<typeof recordSchema>;
+type CacheRecord = z.infer<typeof recordSchema>;
 
 /** The validators' source: any change to a schema checks every file again. */
 function codeHash(): string {
@@ -35,11 +35,11 @@ function codeHash(): string {
   return hash.digest("hex");
 }
 
-let record: Record | null = null;
+let record: CacheRecord | null = null;
 let changed = false;
-const off = process.env["ML_CHECK_ALL_DATA"] === "1";
+const off = process.env.ML_CHECK_ALL_DATA === "1";
 
-function load(): Record {
+function load(): CacheRecord {
   if (record !== null) return record;
   const code = codeHash();
   try {
@@ -61,8 +61,8 @@ function same(a: unknown, b: unknown): boolean {
   const ka = Object.keys(a);
   const kb = Object.keys(b);
   if (ka.length !== kb.length) return false;
-  const ob = b as { [k: string]: unknown };
-  return ka.every((k) => k in ob && same((a as { [k: string]: unknown })[k], ob[k]));
+  const ob = b as Record<string, unknown>;
+  return ka.every((k) => k in ob && same((a as Record<string, unknown>)[k], ob[k]));
 }
 
 /** Reads a JSON data file and checks it with its validator, unless it passed unchanged before. */

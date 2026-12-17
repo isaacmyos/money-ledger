@@ -107,7 +107,7 @@ export function fakeUpstash(): FakeUpstash {
   const fetchFn = (async (url: string | URL | Request, init?: RequestInit) => {
     if (String(url) !== `${UPSTASH_ENV.UPSTASH_REDIS_REST_URL}/pipeline`)
       throw new Error(`unexpected URL ${String(url)}`);
-    if ((init?.headers as Record<string, string>)["Authorization"] !== "Bearer fake-token")
+    if ((init?.headers as Record<string, string>).Authorization !== "Bearer fake-token")
       return new Response("unauthorized", { status: 401 });
     if (fail !== 0) {
       const status = fail;

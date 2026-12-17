@@ -99,14 +99,14 @@ async function main(): Promise<void> {
     if (SAC_EARNING_CODES.get(c) !== "other") throw new Error(`${c} is "Other Pay"`);
   if (otherPayCodes.length !== 13) throw new Error(`${otherPayCodes.length} "Other Pay" codes`);
 
-  type Kinds = {
+  interface Kinds {
     regular: number;
     overtime: number;
     other: number;
     notPay: number;
     pension: number;
     lines: number;
-  };
+  }
   const server = new Map<number, Kinds>();
   for (const c of codes) {
     const k = server.get(c.year) ?? {
@@ -257,7 +257,7 @@ async function main(): Promise<void> {
     ratios.wage.push(y.wages.total / a.marchPayroll);
     ratios.regular.push(y.wages.regular / a.marchPayroll);
     ratios.extra.push(share);
-    const parks = y.agencies.find((x) => /^Parks/.test(x.name));
+    const parks = y.agencies.find((x) => x.name.startsWith("Parks"));
     console.log(
       `${yr} ASPEP: employees ${f(a.employees)}, March pay ${millions(a.marchPayroll)}; headcount ratio ${(y.headcount / a.employees).toFixed(4)}, paid in the March period ${f(march)} (${(march / a.employees).toFixed(4)}), wage ratio ${(y.wages.total / a.marchPayroll).toFixed(4)}, regular ${(y.wages.regular / a.marchPayroll).toFixed(4)}, per period ${(y.wages.regular / a.marchPayroll / PERIODS.get(yr)!).toFixed(4)}, OT+other / regular ${share.toFixed(4)}; parks ${parks?.n}`,
     );

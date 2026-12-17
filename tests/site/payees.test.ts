@@ -212,20 +212,20 @@ describe("Kansas City's cost centers", () => {
     const kc = { place: "2938000" };
     const book = runTool(facts, "get_checkbook", kc);
     expect(isError(book)).toBe(false);
-    expect(book["payers_are"]).toBe("cost centers");
-    expect(book["payers_note"]).toMatch(/doesn't say which department each cost center/);
-    const summary = (book["summary"] as string[]).join(" ");
+    expect(book.payers_are).toBe("cost centers");
+    expect(book.payers_note).toMatch(/doesn't say which department each cost center/);
+    const summary = (book.summary as string[]).join(" ");
     expect(summary).toMatch(/by [\d,]+ cost centers\. The cost center that paid the most was /);
     expect(summary).not.toMatch(/agenc|department/i);
     const snow = runTool(facts, "agency_payees", { ...kc, agency: "Snow And Ice Removal" });
-    expect(snow["agency"]).toBe("Snow And Ice Removal");
-    expect(snow["payer_is_a"]).toBe("cost center");
+    expect(snow.agency).toBe("Snow And Ice Removal");
+    expect(snow.payer_is_a).toBe("cost center");
     const none = runTool(facts, "agency_payees", { ...kc, agency: "zzzz" });
-    expect(none["error"]).toMatch(/^No cost center of Kansas City/);
+    expect(none.error).toMatch(/^No cost center of Kansas City/);
     // Elsewhere the words stay a state's agencies and a city's departments.
-    expect(runTool(facts, "get_checkbook", { place: "Minnesota" })["payers_are"]).toBe("agencies");
-    expect(runTool(facts, "get_checkbook", { place: "0455000" })["payers_are"]).toBe("departments");
-    expect(runTool(facts, "get_checkbook", { place: "Minnesota" })["payers_note"]).toBeUndefined();
+    expect(runTool(facts, "get_checkbook", { place: "Minnesota" }).payers_are).toBe("agencies");
+    expect(runTool(facts, "get_checkbook", { place: "0455000" }).payers_are).toBe("departments");
+    expect(runTool(facts, "get_checkbook", { place: "Minnesota" }).payers_note).toBeUndefined();
   });
 
   it("leaves other cities' departments and states' agencies as they are", () => {

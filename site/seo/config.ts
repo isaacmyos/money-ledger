@@ -6,7 +6,7 @@
  * SITE_URL (env) wins, for when a custom domain is set. Otherwise it's the Vercel address
  * everytaxdollar.vercel.app. (money-ledger.vercel.app belongs to someone else.)
  */
-export const SITE_URL = (process.env["SITE_URL"] ?? "https://everytaxdollar.vercel.app").replace(
+export const SITE_URL = (process.env.SITE_URL ?? "https://everytaxdollar.vercel.app").replace(
   /\/+$/,
   "",
 );

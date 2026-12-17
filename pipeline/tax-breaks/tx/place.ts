@@ -174,7 +174,7 @@ export const texas: TaxBreaksPlace = {
       "Tax Exemptions and Tax Incidence, January 2025",
     );
     const text = pdfLayoutText(pdf.path);
-    if (!/Tax Exemptions & Tax Incidence January 2025/.test(text))
+    if (!text.includes("Tax Exemptions & Tax Incidence January 2025"))
       throw new Error("Not the January 2025 report");
     // Quotes are checked against the plain text, where two-column pages read in order.
     const flat = execFileSync("pdftotext", [pdf.path, "-"], {

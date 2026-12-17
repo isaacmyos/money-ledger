@@ -103,7 +103,7 @@ const SKIP =
   /^(\|?\s*Appendix|APPENDICES|Figure \d+|Table \d+|Agency$|Higher Education Institution$|Institution$|P a g e|Page|Full-time Equivalent State Employees|A Summary Report on Full|Source|[a-z]$)/;
 const AGENCY_TITLE =
   /Changes in Annual FTE Levels by (General Appropriations Act|GAA) Article and Agency/;
-const HIGHER_TITLE = /Changes in Annual FTE Levels by University System/;
+const HIGHER_TITLE = "Changes in Annual FTE Levels by University System";
 const APPENDIX = /^\|?\s*Appendix \d+$/;
 const TOTAL = /^(Statewide )?Totals?\b|^Statewide/;
 const SUBTOTAL = /^Subtotals? /;
@@ -148,7 +148,7 @@ export function readTables(pages: readonly Block[][]): TableRow[] {
       for (const b of [...blocks].sort((a, c) => a.y0 - c.y0)) {
         if (APPENDIX.test(b.text) && b.x0 < 200 && section === "higher") section = "done";
         if (AGENCY_TITLE.test(b.text)) section = "agencies";
-        if (HIGHER_TITLE.test(b.text) && section === "agencies") section = "higher";
+        if (b.text.includes(HIGHER_TITLE) && section === "agencies") section = "higher";
       }
     if (section !== "agencies" && section !== "higher") return;
     // Each line's first number is the annual average.

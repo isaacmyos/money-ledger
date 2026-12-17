@@ -257,11 +257,11 @@ export function readAcctUnitSummary(
         throw new Error(`TOTAL row of account unit ${code} without its heading`);
       const amount = printedAmount(figure as string, dotted).value;
       if (unit.objects !== amount)
-        objectMismatches.push({ code: code as string, difference: amount - unit.objects });
+        objectMismatches.push({ code: code, difference: amount - unit.objects });
       lines.push({
         label: label as string,
         name: name as string,
-        code: code as string,
+        code: code,
         amount,
         page,
       });

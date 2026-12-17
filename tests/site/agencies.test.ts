@@ -193,11 +193,11 @@ describe("Ask AI's get_agency", () => {
   it("returns the joined facts, with the page as its source", () => {
     const out = runTool(facts, "get_agency", { place: "Minnesota", agency: "human services" });
     if (isError(out)) throw new Error(out.error);
-    expect(out["agency"]).toBe("Department of Human Services");
+    expect(out.agency).toBe("Department of Human Services");
     expect(out.sources[0]!.href).toBe("/mn/agencies/department-of-human-services/");
-    expect(out["checkbook"]).not.toBeNull();
-    expect(out["budget"]).not.toBeNull();
-    expect(out["payroll"]).not.toBeNull();
+    expect(out.checkbook).not.toBeNull();
+    expect(out.budget).not.toBeNull();
+    expect(out.payroll).not.toBeNull();
     expect(out.summary.join(" ")).toMatch(
       /checkbook records \$[\d.]+ billion paid in fiscal 20\d\d/,
     );
@@ -206,11 +206,11 @@ describe("Ask AI's get_agency", () => {
   it("says why a layer is missing, and keeps Kansas City's cost centers apart", () => {
     const kc = runTool(facts, "get_agency", { place: "Kansas City", agency: "fire" });
     if (isError(kc)) throw new Error(kc.error);
-    expect(kc["checkbook"]).toBeNull();
-    expect(JSON.stringify(kc["missing"])).toContain("cost centers, not departments");
+    expect(kc.checkbook).toBeNull();
+    expect(JSON.stringify(kc.missing)).toContain("cost centers, not departments");
     const nyc = runTool(facts, "get_agency", { place: "New York City", agency: "education" });
     if (isError(nyc)) throw new Error(nyc.error);
-    expect(JSON.stringify(nyc["missing"])).toContain("No checkbook");
+    expect(JSON.stringify(nyc.missing)).toContain("No checkbook");
   });
 
   it("errs plainly for a place without a crosswalk or an agency it doesn't have", () => {

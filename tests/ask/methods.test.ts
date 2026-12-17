@@ -46,9 +46,9 @@ describe("site_methods", () => {
   it("finds the section that answers how the site counts Medicaid, with a link to it", () => {
     const r = siteMethods(guide, { topic: "Medicaid" });
     expect("error" in r).toBe(false);
-    const sources = r["sources"] as { href: string }[];
+    const sources = r.sources as { href: string }[];
     expect(sources[0]?.href).toBe("/methods/#mapping");
-    expect((r["summary"] as string[])[0]).toContain("Medicaid is in public welfare");
+    expect((r.summary as string[])[0]).toContain("Medicaid is in public welfare");
   });
 
   it("finds per resident and fiscal years, and words with their plurals", () => {
@@ -64,8 +64,8 @@ describe("site_methods", () => {
 
   it("lists the sections when nothing matches, rather than guessing", () => {
     const r = siteMethods(guide, { topic: "zebras" });
-    expect((r["summary"] as string[])[0]).toMatch(/^How we count has sections on: Sources;/);
-    expect(r["sources"]).toEqual([{ label: "How we count", href: "/methods/" }]);
+    expect((r.summary as string[])[0]).toMatch(/^How we count has sections on: Sources;/);
+    expect(r.sources).toEqual([{ label: "How we count", href: "/methods/" }]);
   });
 });
 

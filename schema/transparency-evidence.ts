@@ -123,7 +123,7 @@ export function validateEvidenceFile(json: unknown, label: string): Evidence[] {
 
 /** Evidence from the Volcker Alliance's FY2019 assessment: stale, so it counts at half weight. */
 export const isVolcker = (e: Pick<Evidence, "url">): boolean =>
-  /^https:\/\/www\.volckeralliance\.org\//.test(e.url);
+  e.url.startsWith("https://www.volckeralliance.org/");
 
 /** Whole days from an ISO date to a later one. */
 export function daysBetween(from: string, to: string): number {

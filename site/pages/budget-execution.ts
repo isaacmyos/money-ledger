@@ -124,7 +124,7 @@ function yearPanel(
         { id: "budget", label: "Largest budget" },
         { id: "share", label: "Share spent" },
       ],
-      limit: { rows: 12, noun: `${unit === "agency" ? "agencies" : `${unit}s`}` },
+      limit: { rows: 12, noun: unit === "agency" ? "agencies" : `${unit}s` },
       lazyOrders: true,
     },
   )}${absent.length === 0 ? "" : `<p class="cap">Not in fiscal ${t.fiscalYear}'s data: ${esc(absent.slice(0, 8).join(", "))}${absent.length > 8 ? `, and ${absent.length - 8} more` : ""}. They are left out, not counted as zero.</p>`}${chips(sourceChip(data, file.documents.find((d) => d.id === t.lines[0]?.doc)?.sourceId ?? "", `${t.title}, fiscal ${t.fiscalYear}`, [], undefined, `fiscal ${t.fiscalYear}`))}</div>`;

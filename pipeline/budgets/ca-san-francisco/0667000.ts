@@ -578,7 +578,7 @@ function readYear(ctx: PlaceContext, e: Edition, fy: number, second: boolean): Y
     header: [both],
     onPage: (p) => [folioLine(p)],
     continuedOn: [{ page: e.pages.dept[1], pageLabel: folio(e.pages.dept[1]) }],
-    rename: (label) => (/^Less /.test(label) ? label : withoutCode(label)),
+    rename: (label) => (label.startsWith("Less ") ? label : withoutCode(label)),
   });
 
   const usesTable = (scope: "all" | "general", page: number) =>
@@ -599,8 +599,8 @@ function readYear(ctx: PlaceContext, e: Edition, fy: number, second: boolean): Y
       header: [yearRe, /Net Recoveries/],
       onPage: (p) => [folioLine(p)],
     });
-  const usesAll = usesTable("all", e.pages.useAll[i] as number);
-  const usesGeneral = usesTable("general", e.pages.useGeneral[i] as number);
+  const usesAll = usesTable("all", e.pages.useAll[i]);
+  const usesGeneral = usesTable("general", e.pages.useGeneral[i]);
   if (!usesGeneral.lines.some((l) => /^Transfer from General Fund$/.test(l.original)))
     throw new Error(`${sid}: the General Fund uses page has no "Transfer from General Fund" row`);
 
@@ -678,8 +678,8 @@ function readYear(ctx: PlaceContext, e: Edition, fy: number, second: boolean): Y
       onPage: (p) => [folioLine(p)],
     });
   if (e.pages.srcAll && e.pages.srcGeneral) {
-    const all = srcTable("all", e.pages.srcAll[i] as number);
-    const general = srcTable("general", e.pages.srcGeneral[i] as number);
+    const all = srcTable("all", e.pages.srcAll[i]);
+    const general = srcTable("general", e.pages.srcGeneral[i]);
     if (!general.lines.some((l) => /^Transfers into General Fund$/i.test(l.original)))
       throw new Error(
         `${sid}: the General Fund sources page has no "Transfers into General Fund" row`,

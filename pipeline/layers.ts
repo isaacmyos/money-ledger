@@ -173,7 +173,7 @@ function output<T>(
   validate: Validate<T>,
   summarize?: (file: T, path: string) => readonly Series[],
 ): Output {
-  return { glob, validate, ...(summarize === undefined ? {} : { summarize }) } as Output;
+  return { glob, validate, ...(summarize === undefined ? {} : { summarize }) };
 }
 
 /** A file with no schema of its own yet: it must be JSON, and the layer's tests read the rest. */

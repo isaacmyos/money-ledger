@@ -877,7 +877,7 @@ function proposed(ctx: PlaceContext, y: Year): BudgetSnapshot {
     });
     for (const page of [6, 30]) {
       const t = ctx.pageText(DOM_BOOK.id, page);
-      if (!/Total Governor's/.test(t) || !/Recommended/.test(t))
+      if (!t.includes("Total Governor's") || !t.includes("Recommended"))
         throw new Error(`${DOM_BOOK.id} p${page}: no "Total Governor's Recommended" column`);
     }
     totals.push(

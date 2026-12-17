@@ -70,7 +70,10 @@ export function zipEntryText(path: string, entry: ZipEntry): AsyncIterable<strin
   } finally {
     closeSync(fd);
   }
-  if (entry.compressedSize === 0) return (async function* () {})();
+  if (entry.compressedSize === 0)
+    return (async function* () {
+      // a stored empty file: no bytes
+    })();
   const raw = createReadStream(path, { start, end: start + entry.compressedSize - 1 });
   if (entry.method === 0) {
     raw.setEncoding("utf8");

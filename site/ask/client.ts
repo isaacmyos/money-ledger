@@ -139,7 +139,11 @@ function init(): void {
         credentials: "same-origin",
         body: JSON.stringify({ q, history: past.slice(-MAX_HISTORY), page: location.pathname }),
       });
-      if (!r.ok || !/event-stream/.test(r.headers.get("Content-Type") ?? "") || r.body === null) {
+      if (
+        !r.ok ||
+        !(r.headers.get("Content-Type") ?? "").includes("event-stream") ||
+        r.body === null
+      ) {
         let d: AnswerEvent = {};
         try {
           d = (await r.json()) as AnswerEvent;
@@ -245,7 +249,7 @@ function init(): void {
     if (chip === null) return;
     // The suggestions hide once a question is asked: focus moves on rather than falling to the
     // page behind (the question box, or the conversation on a touch screen).
-    void ask(chip.dataset["askQ"] ?? "");
+    void ask(chip.dataset.askQ ?? "");
     (fine ? input : log).focus({ preventScroll: true });
   });
   // Focus trap: the modal keeps the page behind it inert, and Tab wraps around inside the drawer

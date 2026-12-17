@@ -3,7 +3,7 @@
 import { rm } from "node:fs/promises";
 
 export default async function teardown(): Promise<void> {
-  const dist = process.env["ML_E2E_DIST"];
-  if (dist === undefined || process.env["ML_E2E_PREBUILT"] !== undefined) return;
+  const dist = process.env.ML_E2E_DIST;
+  if (dist === undefined || process.env.ML_E2E_PREBUILT !== undefined) return;
   await rm(dist, { recursive: true, force: true });
 }

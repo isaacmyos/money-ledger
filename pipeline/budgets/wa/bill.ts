@@ -92,7 +92,7 @@ const LEADERS = /(\s*\.)*\s*\(?\$[\d,]+\)?$/;
 /** A line of prose or a proviso: it ends any account label being read. */
 const PROSE = /^(The |\(\w{1,4}\) )/;
 /** A line that ends a sentence introducing appropriations: "... retirement system:". */
-const INTRO = /:$/;
+const INTRO = ":";
 /** A program heading inside a section, "(2) INSTITUTIONAL SERVICES": it starts a new block. */
 const SUBHEAD = /^\((\d{1,2}|[a-z])\) ([^a-z]+)$/;
 
@@ -153,7 +153,7 @@ export function readBill(pages: string[]): BillReading {
         continue;
       }
       if (!m) {
-        const intro = INTRO.test(line.text) ? [...label, line.text] : null;
+        const intro = line.text.endsWith(INTRO) ? [...label, line.text] : null;
         if (SUBHEAD.test(line.text) || (intro && /^\(\w{1,4}\) /.test(intro[0] as string))) {
           // A program heading, or a subsection that introduces its own appropriations ("(2) There
           // is appropriated for ... retirement system:"), starts a new block.

@@ -121,7 +121,7 @@ export function parseList(html: string, label: string): ManList {
   const header = [...trs[0]!.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => cellText(m[1]!));
   if (JSON.stringify(header) !== JSON.stringify(HEADER))
     throw new Error(`${label}: header ${JSON.stringify(header)}`);
-  if (/Page\$/.test(html)) throw new Error(`${label}: the table is paged`);
+  if (html.includes("Page$")) throw new Error(`${label}: the table is paged`);
   const rows: ManRow[] = [];
   let shifted = 0;
   for (const [i, tr] of trs.slice(1).entries()) {
@@ -379,7 +379,7 @@ async function main(): Promise<void> {
     const list = parseList(readFileSync(path, "utf8"), page.key);
     if (list.intro !== "" && !list.intro.includes("$10,000 and above for fiscal year 2025."))
       throw new Error(`${page.key}: scope "${list.intro}"`);
-    if (!/^2025 /.test(list.title)) throw new Error(`${page.key}: heading "${list.title}"`);
+    if (!list.title.startsWith("2025 ")) throw new Error(`${page.key}: heading "${list.title}"`);
     checkLists.push(list);
   }
   const x = crossCheck(lists.get(2025)!, checkLists);

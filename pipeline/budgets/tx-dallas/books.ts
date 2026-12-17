@@ -224,7 +224,11 @@ export function readBoxTable(words: BoxWord[], spec: BoxTableSpec): BoxRow[] {
   const level = (l: LabelLine, f: FigureLine) =>
     Math.min(l.yMax, f.yMax) - Math.max(l.yMin, f.yMin) >
     0.3 * Math.min(l.yMax - l.yMin, f.yMax - f.yMin);
-  type Cell = { lines: LabelLine[]; figures: FigureLine; top: number };
+  interface Cell {
+    lines: LabelLine[];
+    figures: FigureLine;
+    top: number;
+  }
   const cells: Cell[] = figureLines.map((f) => ({ lines: [], figures: f, top: f.yMin }));
   const loose: LabelLine[] = [];
   for (const l of labels) {

@@ -227,7 +227,7 @@ function adoptedBiennium(ctx: PlaceContext, s: Session): BudgetBienniumSnapshot 
     column,
   });
   const lines = summary.rows.map((r) => lineOf(meta, r.label, r.amount, column));
-  const general = summary.rows.find((r) => /^General Fund/.test(r.label));
+  const general = summary.rows.find((r) => r.label.startsWith("General Fund"));
   if (!general) throw new Error(`${s.year} summary: no General Fund row`);
   const basis = s.gfIncludesTransfers
     ? "Every appropriation and General Fund transfer in the general appropriations act for the biennium, all sources of funds (General Fund, federal funds, the School Foundation Program Account and other funds), as the Legislative Service Office totals them, after the Governor's line-item vetoes that stood"

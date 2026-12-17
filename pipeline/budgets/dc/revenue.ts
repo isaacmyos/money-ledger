@@ -47,7 +47,7 @@ export function table31Page(ctx: PlaceContext, doc: string): number {
   const pages = ctx.doc(doc).document.pages ?? 0;
   for (let p = 1; p <= Math.min(pages, 6); p++) {
     const text = ctx.pageText(doc, p);
-    if (/^\s*Table 3-1\s*$/m.test(text) && /Type of Revenue/.test(text)) return p;
+    if (/^\s*Table 3-1\s*$/m.test(text) && text.includes("Type of Revenue")) return p;
   }
   throw new Error(`${doc}: Table 3-1 not found in the first pages`);
 }

@@ -52,7 +52,7 @@ export function readLaByDepartment(
   const rows = readSodaRows(path);
   return rows.map((r) => ({
     year: Number(r.pay_year),
-    code: String(r.fms_dept ?? ""),
+    code: r.fms_dept ?? "",
     rows: Number(r.rows),
     regular: soqlCents(r.regular) / 100,
     naRows: Number(r.na_rows),

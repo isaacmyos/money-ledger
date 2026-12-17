@@ -415,7 +415,9 @@ function adoptedSnapshot(
     const grandValue = value(toc.grandTotal, "GRAND TOTALS - ALL DEPARTMENTS");
     const gfRow = one(grand.rows, "GENERAL FUND", "GRAND TOTALS");
     gfTotal = value(gfRow, "GRAND TOTALS - ALL DEPARTMENTS: GENERAL FUND");
-    const funds = grand.rows.filter((r) => !/^SUBTOTAL - /.test(r.label) && r.cells[y].value !== 0);
+    const funds = grand.rows.filter(
+      (r) => !r.label.startsWith("SUBTOTAL - ") && r.cells[y].value !== 0,
+    );
     const tAll = table(
       "appropriations-by-department",
       meta("spending", "all_funds", "department", 1, `${title}: DEPARTMENT TOTAL`),

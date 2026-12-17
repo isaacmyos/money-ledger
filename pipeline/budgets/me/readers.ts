@@ -182,7 +182,7 @@ export function readToc(pages: string[], label: string): Toc {
   let grandTotal: TocRow | null = null;
   let started = false;
   for (const [i, text] of pages.entries()) {
-    if (!/Table of Contents/.test(text)) {
+    if (!text.includes("Table of Contents")) {
       if (started) break;
       continue;
     }
@@ -254,7 +254,7 @@ export interface GfStatus {
 /** The status's first page. */
 export function readGfStatus(text: string, label: string): GfStatus {
   const lines = text.split("\n");
-  const titleAt = lines.findIndex((l) => /GENERAL FUND STATUS - FUND BALANCE SUMMARY/.test(l));
+  const titleAt = lines.findIndex((l) => l.includes("GENERAL FUND STATUS - FUND BALANCE SUMMARY"));
   if (titleAt < 0) throw new Error(`${label}: not a General Fund Status page`);
   const edition = collapse((lines[titleAt + 1] ?? "").replace(/\s\d\s*$/, ""));
   if (!edition) throw new Error(`${label}: no edition line under the title`);

@@ -125,19 +125,22 @@ export function trialRevenueRows(
   years: { prior: string; budget: string },
 ): TrialRow[] {
   const lines = pageText.split("\n");
-  const head = lines.findIndex((l) => /GF Revenue/.test(l) && l.includes(years.budget));
+  const head = lines.findIndex((l) => l.includes("GF Revenue") && l.includes(years.budget));
   if (head < 0)
     throw new Error(`trial revenue table: no "GF Revenue" header naming ${years.budget}`);
   const header = lines[head] as string;
-  if (header.indexOf(years.prior) < 0 || header.indexOf(years.prior) > header.indexOf(years.budget))
+  if (!header.includes(years.prior) || header.indexOf(years.prior) > header.indexOf(years.budget))
     throw new Error(
       `trial revenue table: the header does not print ${years.prior} before ${years.budget}`,
     );
-  const unit = lines.findIndex((l, i) => i > head && i <= head + 1 && /\(millions\)/.test(l));
+  const unit = lines.findIndex((l, i) => i > head && i <= head + 1 && l.includes("(millions)"));
   if (unit < 0) throw new Error("trial revenue table: no (millions) line under the header");
   // The figures start where the first of the year columns starts.
   const figureStart = header.indexOf(years.prior) - 2;
-  type Parsed = { label: string; figures: string[] | null };
+  interface Parsed {
+    label: string;
+    figures: string[] | null;
+  }
   const parsed: Parsed[] = [];
   for (const text of lines.slice(unit + 1)) {
     if (text.trim() === "") continue;

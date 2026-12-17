@@ -171,7 +171,7 @@ const CHECKS: Record<string, string> = {
 export function checkExecution(draft: ExecutionDraft, fiscalYearStartMonth: number): BudgetCheck[] {
   const problems: string[] = [];
   for (const t of draft.tables) {
-    const where = `${t.id}`;
+    const where = t.id;
     for (const col of ["budget", "spent", "encumbered"] as const) {
       if (t.columns[col] === null) continue;
       const lines = t.lines.map((l) => l[col] ?? 0);

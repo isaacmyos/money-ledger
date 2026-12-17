@@ -57,13 +57,13 @@ function federalTrend(
       change_percent: round1((to.total / from.total - 1) * 100),
     };
     if (from.afterInflation !== null && to.afterInflation !== null && from.afterInflation > 0)
-      change["change_percent_after_inflation"] = round1(
+      change.change_percent_after_inflation = round1(
         (to.afterInflation / from.afterInflation - 1) * 100,
       );
-    out["change"] = change;
-    const after = change["change_percent_after_inflation"];
+    out.change = change;
+    const after = change.change_percent_after_inflation;
     summary.push(
-      `Federal awards for work in ${name} went from ${dollars(from.total)} in federal ${fy(from.fiscalYear)} to ${dollars(to.total)} in federal ${fy(to.fiscalYear)}: ${pctText(change["change_percent"] as number)} before inflation${typeof after === "number" ? `, ${pctText(after)} after inflation` : ""}.`,
+      `Federal awards for work in ${name} went from ${dollars(from.total)} in federal ${fy(from.fiscalYear)} to ${dollars(to.total)} in federal ${fy(to.fiscalYear)}: ${pctText(change.change_percent as number)} before inflation${typeof after === "number" ? `, ${pctText(after)} after inflation` : ""}.`,
     );
   }
   const open = t.years.find((y) => y.status !== "complete");

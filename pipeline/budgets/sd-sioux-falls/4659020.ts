@@ -474,9 +474,9 @@ function proposed2027(ctx: PlaceContext, adopted: BudgetSnapshot): BudgetSnapsho
     page,
     /Sioux Falls Stadium Improvements by \$([\d,]+) in 2027 within the Entertainment Tax Fund/,
   );
-  const failed = /Flocks Cameras\. Roll call vote to amend\. 2 Yes: Pankonin, Okuwe; 6 No:/;
+  const failed = "Flocks Cameras. Roll call vote to amend. 2 Yes: Pankonin, Okuwe; 6 No:";
   const p7to8 = `${ctx.pageText(m.id, 7)} ${ctx.pageText(m.id, 8)}`.replace(/\s+/g, " ");
-  if (!failed.test(p7to8))
+  if (!p7to8.includes(failed))
     throw new Error("the Police amendment's failed vote is not where expected");
   const find = (scope: "all_funds" | "general_fund") => {
     const t = adopted.totals.find((x) => x.measure === "spending" && x.scope === scope);

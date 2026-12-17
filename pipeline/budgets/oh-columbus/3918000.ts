@@ -438,8 +438,8 @@ function proposedSnapshot(ctx: PlaceContext, year: number): BudgetSnapshot {
       throw new Error(`${year}: the Auditor's statement is not on page ${p.auditor}`);
     // 2022 and 2023 title the statement "Statement of Estimated Available Resources" and head its
     // one column "Original Estimate"; later statements print no title line or column header.
-    const headed = /Original Estimate/.test(page);
-    if (headed && !/Statement of Estimated Available Resources/.test(page))
+    const headed = page.includes("Original Estimate");
+    if (headed && !page.includes("Statement of Estimated Available Resources"))
       throw new Error(`${year}: the Auditor's statement heads a column but has no title line`);
     const title = headed
       ? "Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE"

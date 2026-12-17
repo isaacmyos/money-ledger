@@ -1084,7 +1084,7 @@ function lcbPositions(ctx: PlaceContext, b: Biennium, i: 0 | 1, column: string):
     if (v === null) throw new Error(`${doc}: "${r.label}" prints no FY ${b.years[i]} total`);
     return v;
   };
-  const wanted = rows.slice(0, -1).filter((r) => !/Subtotal/.test(r.label));
+  const wanted = rows.slice(0, -1).filter((r) => !r.label.includes("Subtotal"));
   for (const r of wanted)
     if (!/^(Professional|Classified)$/.test(r.label) && r.figures.length !== l.positionsFigures)
       throw new Error(
@@ -1147,7 +1147,7 @@ function adopted(ctx: PlaceContext, b: Biennium, i: 0 | 1, summary: AdoptedTable
   const year = b.years[i];
   const col = l.approved[i];
   const column = l.summaryHeader[col] ?? "";
-  if (!/ LEGISLATIVELY APPROVED$/.test(column))
+  if (!column.endsWith(" LEGISLATIVELY APPROVED"))
     throw new Error(`${doc}: column ${col} is "${column}", not a LEGISLATIVELY APPROVED column`);
   const label = (page: number) => pageLabelOf(ctx, l.doc, page);
   const title = "Summary of Appropriations and Authorizations";

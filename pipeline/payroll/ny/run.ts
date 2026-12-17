@@ -85,11 +85,13 @@ async function main(): Promise<void> {
   if (summary["Time Period"] !== "Current") throw new Error("The listing is no longer current");
   if (meta.license !== null) throw new Error(`A license is now attached: "${meta.license}"`);
   if (
-    !/job titles under the jurisdiction of the Department of Civil Service/.test(meta.description)
+    !meta.description.includes(
+      "job titles under the jurisdiction of the Department of Civil Service",
+    )
   )
     throw new Error("The description has changed");
   const policeNote = meta.customFields?.Notes?.Notes ?? "";
-  if (!/Positions in the State Police are not included/.test(policeNote))
+  if (!policeNote.includes("Positions in the State Police are not included"))
     throw new Error("The note on the State Police has changed");
 
   // Totals, groups and agencies, all summed on the server, must agree.

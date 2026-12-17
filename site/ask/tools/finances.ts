@@ -66,7 +66,7 @@ function changeOf(
   if (fa !== undefined && fb !== undefined && fb > 0) {
     const before = (a * fa) / fb; // the earlier amount in the later year's dollars
     out["from_in_" + to.year + "_dollars"] = Math.round(before);
-    out["change_percent_after_inflation"] = round1((b / before - 1) * 100);
+    out.change_percent_after_inflation = round1((b / before - 1) * 100);
   }
   return out;
 }
@@ -134,8 +134,8 @@ function run(facts: Facts, input: Input): ToolOutput {
     const s = num(y.spending);
     const r = num(y.revenue);
     if (federal && s !== null && r !== null) row[s >= r ? "deficit" : "surplus"] = Math.abs(s - r);
-    if (y.mostlyEstimated) row["mostly_census_estimate"] = true;
-    if (y.understates) row["census_understates"] = y.understates;
+    if (y.mostlyEstimated) row.mostly_census_estimate = true;
+    if (y.understates) row.census_understates = y.understates;
     return row;
   });
   const changes = (["spending", "revenue", "debt"] as const).flatMap((m) => {
@@ -165,9 +165,9 @@ function run(facts: Facts, input: Input): ToolOutput {
       );
   }
   for (const c of changes) {
-    const after = c["change_percent_after_inflation"];
+    const after = c.change_percent_after_inflation;
     summary.push(
-      `${capitalized(String(c["measure"]))} went from ${dollars(c["from"] as number)} in ${fy(c["from_year"] as number)} to ${dollars(c["to"] as number)} in ${fy(c["to_year"] as number)}: ${pctText(c["change_percent"] as number)} before inflation${typeof after === "number" ? `, ${pctText(after)} after inflation` : ""}.`,
+      `${capitalized(String(c.measure))} went from ${dollars(c.from as number)} in ${fy(c.from_year as number)} to ${dollars(c.to as number)} in ${fy(c.to_year as number)}: ${pctText(c.change_percent as number)} before inflation${typeof after === "number" ? `, ${pctText(after)} after inflation` : ""}.`,
     );
   }
   if (latest.mostlyEstimated)

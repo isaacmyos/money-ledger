@@ -110,7 +110,8 @@ describe("search and Ask", () => {
     expect(rows).toContainEqual(["Tax breaks", "revenue/tax-breaks/"]);
     expect(
       rows.some(
-        ([n, h]) => n === "Food for Home Consumption" && /#tb-sales-and-use-tax-/.test(h ?? ""),
+        ([n, h]) =>
+          n === "Food for Home Consumption" && (h ?? "").includes("#tb-sales-and-use-tax-"),
       ),
     ).toBe(true);
   });
@@ -121,14 +122,14 @@ describe("search and Ask", () => {
     const o = out as Record<string, unknown> & { summary: string[] };
     expect(o.summary.join(" ")).toMatch(/cannot be summed/);
     expect(o.summary.join(" ")).toMatch(/Never add or compare/);
-    expect(JSON.stringify(o["matches"])).toContain("Empire State film production credit");
+    expect(JSON.stringify(o.matches)).toContain("Empire State film production credit");
     const mn = runTool(facts, "get_tax_breaks", { place: "Minnesota", tax: "sales" }) as Record<
       string,
       unknown
     >;
-    expect(JSON.stringify(mn["by_tax"])).toContain("General Sales & Use Tax");
+    expect(JSON.stringify(mn.by_tax)).toContain("General Sales & Use Tax");
     const wa = runTool(facts, "get_tax_breaks", { place: "Washington" }) as Record<string, unknown>;
-    expect(String(wa["why"])).toContain("automated requests");
+    expect(String(wa.why)).toContain("automated requests");
     expect(isError(runTool(facts, "get_tax_breaks", { place: "Chicago" }))).toBe(true);
   });
 });

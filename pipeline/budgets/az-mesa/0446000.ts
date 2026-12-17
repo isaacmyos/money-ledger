@@ -150,7 +150,7 @@ function formsSnapshot(
   const aRow = new RegExp(
     `^\\s*${escape(fyShort(fy))}\\s+${restated ? "Adopted Budgeted" : "Budget"} Expenditures\\s`,
   );
-  if (!/Total All/.test(text(L.a)) || !/Contingency/.test(text(L.a)))
+  if (!text(L.a).includes("Total All") || !text(L.a).includes("Contingency"))
     throw new Error(
       `${d.id}: Schedule A does not print its Contingency and Total All Funds columns`,
     );
@@ -339,7 +339,7 @@ function gTable(
   for (const p of pages) {
     const t = ctx.pageText(d.id, p.page);
     requireEdition(t, d.fiscalYear, d.edition);
-    if (!/Full-Time Employees and Personnel Compensation/.test(t) || !/\(FTE\)/.test(t))
+    if (!t.includes("Full-Time Employees and Personnel Compensation") || !t.includes("(FTE)"))
       throw new Error(`${d.id} p${p.page}: not Schedule G with an FTE column`);
   }
   const columnLabel = `City of Mesa, ${edition}: Full-Time Equivalent (FTE)`;

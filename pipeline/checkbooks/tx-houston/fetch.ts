@@ -66,7 +66,7 @@ export async function* houLines(path: string): AsyncGenerator<HouLine> {
         throw new Error(`${path}: unexpected header ${header.join(", ")}`);
       checked = true;
     }
-    const amount = r["Amount"]!.trim();
+    const amount = r.Amount!.trim();
     if (!/^-?\d+(\.\d{1,2})?$/.test(amount)) throw new Error(`${path}: amount "${amount}"`);
     yield {
       document: r["Payment Document Number"]!.trim(),
@@ -133,7 +133,7 @@ export async function fetchHouYear(options: FetchContext, fy: number): Promise<H
     portalTotal: records.map((x) => ({
       fiscalYear: Number(x.fiscal_year),
       lines: Number(x.lines),
-      cents: parseCents(String(x.total)),
+      cents: parseCents(x.total),
     })),
     totalUrl: totalUrl(fy),
   };

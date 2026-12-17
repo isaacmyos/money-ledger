@@ -62,7 +62,7 @@ export function readGovernorRevenue(
   second: string,
   years: [number, number],
 ): GovernorRevenue {
-  if (!/GENERAL FUND REVENUES/.test(first) || !/\(In Millions\)/i.test(first))
+  if (!first.includes("GENERAL FUND REVENUES") || !/\(In Millions\)/i.test(first))
     throw new Error(
       "Governor's revenue: the first page is not GENERAL FUND REVENUES (In Millions)",
     );
@@ -93,7 +93,12 @@ export function readGovernorRevenue(
   // The second page's last header line: "FY 2027  FY 2027  FY 2027", the explanation's first
   // heading may follow on the same line.
   const headB = /^\s*((?:FY \d{4}\s+)+FY (\d{4}))(?:\s{2,}\S.*)?$/m.exec(second);
-  if (!headB || Number(headB[2]) !== years[1] || !/Net/.test(second) || !/Projected/.test(second))
+  if (
+    !headB ||
+    Number(headB[2]) !== years[1] ||
+    !second.includes("Net") ||
+    !second.includes("Projected")
+  )
     throw new Error(
       "Governor's revenue: the second page does not head the second year's net column",
     );

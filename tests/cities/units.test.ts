@@ -21,7 +21,7 @@ import { fiscalYearEnding } from "../../shared/census-years.ts";
 
 describe("Census directory and item files", () => {
   const pid = (id: string, name: string, place: string, fy: string, yy: string) =>
-    `${id}${name.padEnd(64)}${"County".padEnd(35)}${place}${"   425096"}${"24"}${" ".repeat(13)}${fy}${yy}`;
+    `${id}${name.padEnd(64)}${"County".padEnd(35)}${place}   42509624${" ".repeat(13)}${fy}${yy}`;
 
   it("reads a directory line by position", () => {
     const dir = parseDirectory(

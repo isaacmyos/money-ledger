@@ -101,7 +101,7 @@ function bodies(text: string): Map<string, string[]> {
   let inBody = false;
   for (const l of lines) {
     const s = l.trim();
-    if (/^Major Identifiable Tax Expenditures of \$5 Million or More/.test(s)) {
+    if (s.startsWith("Major Identifiable Tax Expenditures of $5 Million or More")) {
       inBody = false;
       current = null;
       continue;
@@ -113,7 +113,7 @@ function bodies(text: string): Map<string, string[]> {
       continue;
     }
     if (current === null) continue;
-    if (/\b2024-25(\/e)?\s+(State\s+)?(General\s+)?/.test(s) && /2028-29/.test(s)) {
+    if (/\b2024-25(\/e)?\s+(State\s+)?(General\s+)?/.test(s) && s.includes("2028-29")) {
       inBody = true;
       continue;
     }
@@ -129,7 +129,7 @@ function bodies(text: string): Map<string, string[]> {
       inBody = false;
       continue;
     }
-    if (/^\* Due to/.test(s) || /^\d{1,3}$/.test(s)) {
+    if (s.startsWith("* Due to") || /^\d{1,3}$/.test(s)) {
       inBody = false;
       continue;
     }
@@ -166,7 +166,7 @@ export const california: TaxBreaksPlace = {
       "2026-27 Tax Expenditure Report",
     );
     const text = pdfLayoutText(pdf.path);
-    if (!/2026-27 Tax Expenditure Report/.test(text)) throw new Error("Not the 2026-27 report");
+    if (!text.includes("2026-27 Tax Expenditure Report")) throw new Error("Not the 2026-27 report");
     const flat = text.replace(/\s+/g, " ");
     const found = bodies(text);
     const columns = Array.from({ length: 5 }, (_, k) => {

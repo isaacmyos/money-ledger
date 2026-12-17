@@ -49,7 +49,7 @@ let facts: Facts;
 type Out = Record<string, unknown>;
 const ask = (tool: string, input: Record<string, unknown>): Out => {
   const out = runTool(facts, tool, input) as Out;
-  if ("error" in out) throw new Error(`${tool}: ${String(out["error"])}`);
+  if ("error" in out) throw new Error(`${tool}: ${String(out.error)}`);
   return out;
 };
 
@@ -66,7 +66,7 @@ interface Case {
 }
 
 const yearRow = (out: Out, year: number): Out =>
-  (out["years"] as Out[]).find((y) => y["fiscal_year"] === year) ?? {};
+  (out.years as Out[]).find((y) => y.fiscal_year === year) ?? {};
 
 const CASES: Case[] = [
   {
@@ -74,7 +74,7 @@ const CASES: Case[] = [
     tool: "get_finances",
     input: { place: "Minnesota", first_year: 2023, last_year: 2023 },
     expect: (out) =>
-      expect(yearRow(out, 2023)["spending"]).toBe(
+      expect(yearRow(out, 2023).spending).toBe(
         amount(record("27", "state_government", 2023).spending.total),
       ),
   },
@@ -83,7 +83,7 @@ const CASES: Case[] = [
     tool: "get_finances",
     input: { place: "MN", last_year: 2024 },
     expect: (out) =>
-      expect(yearRow(out, 2024)["spending_per_resident"]).toBe(
+      expect(yearRow(out, 2024).spending_per_resident).toBe(
         Math.round(amount(record("27", "state_government", 2024).spending.total) / pop("27", 2024)),
       ),
   },
@@ -92,8 +92,8 @@ const CASES: Case[] = [
     tool: "get_finances",
     input: { place: "California", scope: "state_and_local", first_year: 2022, last_year: 2022 },
     expect: (out) => {
-      expect(out["level_of_government"]).toBe("State and local");
-      expect(yearRow(out, 2022)["debt"]).toBe(
+      expect(out.level_of_government).toBe("State and local");
+      expect(yearRow(out, 2022).debt).toBe(
         amount(record("06", "state_and_local", 2022).debtOutstanding),
       );
     },
@@ -105,8 +105,8 @@ const CASES: Case[] = [
     expect: (out) => {
       const a = amount(record("27", "state_government", 2015).revenue.total);
       const b = amount(record("27", "state_government", 2024).revenue.total);
-      const c = (out["changes"] as Out[]).find((x) => x["measure"] === "revenue");
-      expect(c?.["change_percent"]).toBe(Math.round((b / a - 1) * 1000) / 10);
+      const c = (out.changes as Out[]).find((x) => x.measure === "revenue");
+      expect(c?.change_percent).toBe(Math.round((b / a - 1) * 1000) / 10);
     },
   },
   {
@@ -115,10 +115,8 @@ const CASES: Case[] = [
     input: { place: "the federal government", first_year: 2025, last_year: 2025 },
     expect: (out) => {
       const r = record("us", "federal", 2025);
-      expect(yearRow(out, 2025)["deficit"]).toBe(
-        amount(r.spending.total) - amount(r.revenue.total),
-      );
-      expect(out["debt_kind"]).toBe("held by the public");
+      expect(yearRow(out, 2025).deficit).toBe(amount(r.spending.total) - amount(r.revenue.total));
+      expect(out.debt_kind).toBe("held by the public");
     },
   },
   {
@@ -138,11 +136,11 @@ const CASES: Case[] = [
         })
         .filter((x): x is { name: string; per: number } => x !== null)
         .sort((a, b) => b.per - a.per)[0];
-      const top = (out["rows"] as Out[])[0];
-      expect(top?.["place"]).toBe(best?.name);
-      expect(top?.["value"]).toBe(best?.per);
+      const top = (out.rows as Out[])[0];
+      expect(top?.place).toBe(best?.name);
+      expect(top?.value).toBe(best?.per);
       // One level of government: DC's state and local figures aren't ranked with state governments.
-      expect(out["left_out_other_level_of_government"]).toContain("District of Columbia");
+      expect(out.left_out_other_level_of_government).toContain("District of Columbia");
     },
   },
   {
@@ -161,10 +159,10 @@ const CASES: Case[] = [
       const mn = Math.round(
         amount(record("27", "state_government", 2024).spending.total) / pop("27", 2024),
       );
-      expect((out["rows"] as Out[]).map((r) => r["value"])).toEqual([ia, mn]);
-      const c = (out["comparisons"] as Out[])[0];
-      expect(c?.["difference"]).toBe(mn - ia);
-      expect(c?.["percent_more_or_less"]).toBe(Math.round((mn / ia - 1) * 1000) / 10);
+      expect((out.rows as Out[]).map((r) => r.value)).toEqual([ia, mn]);
+      const c = (out.comparisons as Out[])[0];
+      expect(c?.difference).toBe(mn - ia);
+      expect(c?.percent_more_or_less).toBe(Math.round((mn / ia - 1) * 1000) / 10);
     },
   },
   {
@@ -179,10 +177,10 @@ const CASES: Case[] = [
           payees: { rows: { name: string; amount: number }[] };
         }[];
       }>("checkbooks/27.json").years.find((x) => x.fiscalYear === 2025);
-      const top = (out["largest_payees"] as Out[])[0];
-      expect(top?.["name"]).toBe(y?.payees.rows[0]?.name);
-      expect(top?.["amount"]).toBe(y?.payees.rows[0]?.amount);
-      expect(out["total_paid"]).toBe(y?.total);
+      const top = (out.largest_payees as Out[])[0];
+      expect(top?.name).toBe(y?.payees.rows[0]?.name);
+      expect(top?.amount).toBe(y?.payees.rows[0]?.amount);
+      expect(out.total_paid).toBe(y?.total);
     },
   },
   {
@@ -194,7 +192,7 @@ const CASES: Case[] = [
         years: { fiscalYear: number; byAgency: { name: string; amount: number }[] }[];
       }>("checkbooks/27.json").years.find((x) => x.fiscalYear === 2026);
       const best = [...(y?.byAgency ?? [])].sort((a, b) => b.amount - a.amount)[0];
-      expect((out["largest_agencies"] as Out[])[0]?.["name"]).toBe(best?.name);
+      expect((out.largest_agencies as Out[])[0]?.name).toBe(best?.name);
     },
   },
   {
@@ -203,8 +201,8 @@ const CASES: Case[] = [
     input: { place: "Minneapolis" },
     expect: (out) => {
       const f = raw<{ byType: { total: number }; headline: number }>("flows/2743000.json");
-      expect(out["total_awards"]).toBe(f.byType.total);
-      expect(out["city_government_received"]).toBe(f.headline);
+      expect(out.total_awards).toBe(f.byType.total);
+      expect(out.city_government_received).toBe(f.headline);
     },
   },
   {
@@ -215,7 +213,7 @@ const CASES: Case[] = [
       const f = raw<{ grants: { byProgram: { rows: { name: string; amount: number }[] } } }>(
         "flows/27.json",
       );
-      expect((out["largest_grant_programs"] as Out[])[0]).toEqual({
+      expect((out.largest_grant_programs as Out[])[0]).toEqual({
         name: f.grants.byProgram.rows[0]?.name,
         amount: f.grants.byProgram.rows[0]?.amount,
       });
@@ -234,18 +232,18 @@ const CASES: Case[] = [
       const settled = t.years.filter((y) => y.status === "complete");
       const first = t.years.indexOf(settled[0]!);
       const last = t.years.indexOf(settled.at(-1)!);
-      const rows = out["by_federal_fiscal_year"] as Out[];
-      expect(rows.map((r) => r["total_awards"])).toEqual(totals);
-      const change = out["change"] as Out;
-      expect(change["from"]).toBe(totals[first]);
-      expect(change["to"]).toBe(totals[last]);
-      expect(change["change_percent"]).toBe(
+      const rows = out.by_federal_fiscal_year as Out[];
+      expect(rows.map((r) => r.total_awards)).toEqual(totals);
+      const change = out.change as Out;
+      expect(change.from).toBe(totals[first]);
+      expect(change.to).toBe(totals[last]);
+      expect(change.change_percent).toBe(
         Math.round((totals[last]! / totals[first]! - 1) * 1000) / 10,
       );
       // The year still being reported is marked and never used in the change.
-      const open = rows.find((r) => r["status"] !== "complete");
-      expect(String(open?.["status"])).toMatch(/^still being reported/);
-      expect(change["to_year"]).toBe(settled.at(-1)?.fiscalYear);
+      const open = rows.find((r) => r.status !== "complete");
+      expect(String(open?.status)).toMatch(/^still being reported/);
+      expect(change.to_year).toBe(settled.at(-1)?.fiscalYear);
     },
   },
   {
@@ -256,9 +254,9 @@ const CASES: Case[] = [
       const g = raw<{ gaps: { placeId: string; dataset: string; text: string }[] }>(
         "gaps.json",
       ).gaps.find((x) => x.placeId === "39" && x.dataset === "fiscal");
-      const m = (out["missing"] as Out[])[0];
-      expect(m?.["dataset"]).toBe("fiscal_condition");
-      expect(m?.["explanation"]).toBe(g?.text);
+      const m = (out.missing as Out[])[0];
+      expect(m?.dataset).toBe("fiscal_condition");
+      expect(m?.explanation).toBe(g?.text);
     },
   },
   {
@@ -277,12 +275,12 @@ const CASES: Case[] = [
         .find((s) => s.fiscalYear === 2027 && s.stage === "adopted")
         ?.totals.find((t) => t.measure === "spending" && t.scope === "all_funds")?.value.amount;
       const got = (
-        out["cycles"] as { snapshots: { fiscal_year: number; stage: string; totals: Out[] }[] }[]
+        out.cycles as { snapshots: { fiscal_year: number; stage: string; totals: Out[] }[] }[]
       )
         .flatMap((c) => c.snapshots)
         .filter((s) => s.fiscal_year === 2027)
         .flatMap((s) => s.totals)
-        .map((t) => t["amount"]);
+        .map((t) => t.amount);
       expect(want).toBeDefined();
       expect(got).toContain(want);
     },
@@ -295,10 +293,10 @@ const CASES: Case[] = [
       const g = raw<{ gaps: { placeId: string; dataset: string; text: string }[] }>(
         "gaps.json",
       ).gaps.find((x) => x.placeId === "48" && x.dataset === "checkbook");
-      const m = (out["missing"] as Out[])[0];
-      expect(m?.["explanation"]).toBe(g?.text);
+      const m = (out.missing as Out[])[0];
+      expect(m?.explanation).toBe(g?.text);
       // Dates in words.
-      expect(String(m?.["checked"])).toMatch(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/);
+      expect(String(m?.checked)).toMatch(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/);
     },
   },
   {
@@ -306,10 +304,7 @@ const CASES: Case[] = [
     tool: "find_places",
     input: { query: "Portland" },
     expect: (out) =>
-      expect((out["matches"] as Out[]).map((m) => m["name"])).toEqual([
-        "Portland, ME",
-        "Portland, OR",
-      ]),
+      expect((out.matches as Out[]).map((m) => m.name)).toEqual(["Portland, ME", "Portland, OR"]),
   },
 ];
 
@@ -327,11 +322,10 @@ describe("Ask AI accuracy set", () => {
       const out = ask(c.tool, c.input);
       c.expect(out);
       // Every number the tool's own sentences use passes the number check against its result.
-      const summary = (out["summary"] as string[]).join(" ");
+      const summary = (out.summary as string[]).join(" ");
       expect(checkNumbers(summary, allowedFrom([out])).unsupported).toEqual([]);
       // Every source is one of the site's pages.
-      for (const s of out["sources"] as { href: string }[])
-        expect(s.href).toMatch(/^\/[a-z0-9/-]*$/);
+      for (const s of out.sources as { href: string }[]) expect(s.href).toMatch(/^\/[a-z0-9/-]*$/);
     });
 
   it("never names a person: payee rows are organizations, people are one total", () => {
@@ -344,7 +338,7 @@ describe("Ask AI accuracy set", () => {
       }
     }
     const out = ask("get_checkbook", { place: "Minnesota" });
-    expect((out["payments_to_individuals"] as Out)["label"]).toBe(INDIVIDUALS_LABEL);
+    expect((out.payments_to_individuals as Out).label).toBe(INDIVIDUALS_LABEL);
   });
 
   it("says when a place isn't covered, and asks which one when a name is shared", () => {
@@ -354,13 +348,11 @@ describe("Ask AI accuracy set", () => {
     expect(runTool(facts, "get_finances", { place: "Charleston" })).toMatchObject({
       candidates: ["Charleston, SC", "Charleston, WV"],
     });
-    expect(ask("get_finances", { place: "Charleston, West Virginia" })["place"]).toBe("Charleston");
-    expect(ask("get_finances", { place: "New York City" })["level_of_government"]).toBe(
+    expect(ask("get_finances", { place: "Charleston, West Virginia" }).place).toBe("Charleston");
+    expect(ask("get_finances", { place: "New York City" }).level_of_government).toBe(
       "City government",
     );
-    expect(ask("get_finances", { place: "New York" })["level_of_government"]).toBe(
-      "State government",
-    );
+    expect(ask("get_finances", { place: "New York" }).level_of_government).toBe("State government");
     for (const [q, name] of [
       ["West Virginia", "West Virginia"],
       ["Virginia", "Virginia"],
@@ -372,7 +364,7 @@ describe("Ask AI accuracy set", () => {
       ["state of Minnesota", "Minnesota"],
     ] as const) {
       const r = runTool(facts, "get_finances", { place: q }) as Out;
-      expect(r["place"] ?? null, q).toBe(name);
+      expect(r.place ?? null, q).toBe(name);
     }
   });
 });

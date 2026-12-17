@@ -8,7 +8,10 @@ import { type PayrollFetchOptions, cachePayrollFileWithRetry as cache } from "..
 import { countUrl, departmentsUrl, layerUrl, positionsUrl, rowsUrl, VB } from "./config.ts";
 import { arcgisCount, readArcgis } from "../../lib/arcgis.ts";
 
-export type Cached = { path: string; entry: RawFileEntry };
+export interface Cached {
+  path: string;
+  entry: RawFileEntry;
+}
 
 export interface VbRaw {
   item: Cached;

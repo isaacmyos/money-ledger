@@ -58,9 +58,9 @@ export function readSummaryPage(
   budgetYear: number,
 ): SummaryPage {
   const lines = text.split("\n");
-  if (!/SUMMARY OF OPERATING BUDGET/.test(text))
+  if (!text.includes("SUMMARY OF OPERATING BUDGET"))
     throw new Error("not a Summary of Operating Budget");
-  if (!/\(Amounts in Thousands\)/.test(text)) throw new Error("summary not in thousands");
+  if (!text.includes("(Amounts in Thousands)")) throw new Error("summary not in thousands");
   if (!lines.slice(0, 12).some((l) => FUND_LINES[scope].test(l)))
     throw new Error(`summary page is not the ${scope} table`);
   const heading = /FISCAL YEARS (\d{4}), (\d{4}),? AND (\d{4})/.exec(text);
@@ -253,9 +253,9 @@ export function readHistory(
   let grand: { page: number; figures: string[] } | null = null;
   for (const page of spec.pages) {
     const lines = spec.ctx.pageText(spec.doc, page).split("\n");
-    if (!/Obligation History/.test(lines.slice(0, 6).join(" ")))
+    if (!lines.slice(0, 6).join(" ").includes("Obligation History"))
       throw new Error(`${spec.doc} p${page} is not the Obligation History`);
-    const headAt = lines.findIndex((l) => /Department \/ Agency/.test(l));
+    const headAt = lines.findIndex((l) => l.includes("Department / Agency"));
     if (headAt < 0 || !spec.header.test(lines[headAt - 1] ?? ""))
       throw new Error(`${spec.doc} p${page}: Obligation History header not as expected`);
     let name: string[] = [];

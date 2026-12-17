@@ -219,12 +219,13 @@ export function lfrFolio(ctx: PlaceContext, doc: string, page: number): string {
 /** The folio of an Executive Budget page ("Section A - 14"). */
 export function ebFolio(ctx: PlaceContext, doc: string, page: number): string {
   const text = ctx.pageText(doc, page);
-  const m = text.match(/Section ([ABC])\s*-\s*(\d+)/);
+  const m = /Section ([ABC])\s*-\s*(\d+)/.exec(text);
   if (m) return `printed page ${m[1]}-${m[2]}`;
   // The FY 2025 edition prints a bare number between its footer's words.
-  const bare = text.match(
-    /(?:Budget Summary|Statewide Reports|Agency Summary)\s+(\d+)\s+FY \d{4} Executive Budget/,
-  );
+  const bare =
+    /(?:Budget Summary|Statewide Reports|Agency Summary)\s+(\d+)\s+FY \d{4} Executive Budget/.exec(
+      text,
+    );
   if (bare) return `printed page ${bare[1]}`;
   return `PDF page ${page}`;
 }

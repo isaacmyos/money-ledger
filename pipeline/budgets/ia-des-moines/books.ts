@@ -31,7 +31,8 @@ export interface Printed {
 
 /** A printed figure: "1,234", "(1,234)", a dash ("---"), or a share ("26%", "<1%"). */
 const FIGURE = /^(\(?\d[\d,]*\)?|-+|<?\d+%)$/;
-const SHARE = /%$/;
+/** A share ends in a percent sign. */
+const SHARE = "%";
 
 /** A page number printed alone in the footer: "4", "-4-", "- 10 -". */
 const FOLIO = /^-?\s*(\d{1,3})\s*-?$/;
@@ -59,7 +60,7 @@ export function splitRow(text: string, columns: number): { label: string; figure
 /** The value of a figure: dollars, or null for a dash. Shares and cents are refused. */
 export function dollars(figure: string, where: string): number | null {
   if (/^-+$/.test(figure)) return null;
-  if (SHARE.test(figure)) throw new Error(`${where}: "${figure}" is a share, not dollars`);
+  if (figure.endsWith(SHARE)) throw new Error(`${where}: "${figure}" is a share, not dollars`);
   const value = figureValue(figure);
   if (value === null || !Number.isInteger(value))
     throw new Error(`${where}: "${figure}" is not whole dollars`);
@@ -124,7 +125,7 @@ export function readSummaryBlock(p: PageText, heading: RegExp, column: number): 
     const { label, figures } = splitRow(text, columns.length);
     if (figures.length === 0) continue;
     if (figures.length !== columns.length) {
-      if (figures.some((f) => SHARE.test(f)))
+      if (figures.some((f) => f.endsWith(SHARE)))
         throw new Error(`${where}: the row "${collapse(text)}" leaves a column blank`);
       continue; // a line of the description ending in a number
     }
@@ -187,7 +188,7 @@ export function readDepartmentSubtotals(pages: PageText[], column: number): Depa
         if (amount === null) throw new Error(`${where}: the total prints a dash`);
         return { columns, departments, total: { label, figure, amount, page: p.page } };
       }
-      if (/^Subtotal /.test(label)) {
+      if (label.startsWith("Subtotal ")) {
         const sum = activities.reduce((a, b) => a + b, 0);
         const slack = (activities.length + 1) / 2;
         if (Math.abs(sum - (amount ?? 0)) > slack)

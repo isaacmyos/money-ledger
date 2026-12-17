@@ -1047,7 +1047,7 @@ function proposedEbr(ctx: PlaceContext, e: Ebr): BudgetSnapshot {
     expectOnPage(ctx, doc, rp, [
       "Funding Sources",
       `FY ${e.fy}`,
-      ...(/Funds Available$/.test(e.revenue.header)
+      ...(e.revenue.header.endsWith("Funds Available")
         ? ["Projected Funds", "Available"]
         : ["Projected"]),
     ]);

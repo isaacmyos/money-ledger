@@ -139,10 +139,10 @@ export function readSection1A(pages: { page: number; text: string }[]): Section1
       open = { label: parts.join(" "), figures, page: l.page };
     } else if (open && open.figures.length + figures.length <= columns) {
       // The rest of a row whose last figure was split onto the next lines.
-      (open as Section1ARow).figures.push(...figures);
+      open.figures.push(...figures);
     } else throw new Error(`Section 1A: figures with no row on p${l.page}: "${l.text}"`);
     pending = [];
-    if (open && (open as Section1ARow).figures.length >= columns) close();
+    if (open && open.figures.length >= columns) close();
   }
   close();
   const grand = rows.at(-1);

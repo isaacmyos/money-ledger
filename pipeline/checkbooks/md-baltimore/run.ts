@@ -140,19 +140,19 @@ export async function* balLines(path: string): AsyncGenerator<BalLine> {
       if (missing.length > 0) throw new Error(`${path}: missing ${missing.join(", ")}`);
       checked = true;
     }
-    if (r["Category"] !== "Supplier Payment")
-      throw new Error(`${path}: a row of category "${r["Category"]}"`);
-    const amount = r["Payment_Amount_split"]!.trim();
+    if (r.Category !== "Supplier Payment")
+      throw new Error(`${path}: a row of category "${r.Category}"`);
+    const amount = r.Payment_Amount_split!.trim();
     if (!AMOUNT.test(amount)) throw new Error(`${path}: amount "${amount}"`);
-    const code = r["Spend_Category"]!.trim();
+    const code = r.Spend_Category!.trim();
     if (code === "") throw new Error(`${path}: a row without a spend category`);
     yield {
-      date: paymentDate(r["Payment_Date"]!),
-      payee: r["Supplier_Name"]!,
-      agency: cleanText(r["Agency"]!),
-      fund: cleanText(r["Fund_Description"]!),
+      date: paymentDate(r.Payment_Date!),
+      payee: r.Supplier_Name!,
+      agency: cleanText(r.Agency!),
+      fund: cleanText(r.Fund_Description!),
       code,
-      name: cleanText(r["Spend_Category_Description"]!),
+      name: cleanText(r.Spend_Category_Description!),
       cents: parseCents(amount),
     };
   }

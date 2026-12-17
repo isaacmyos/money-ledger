@@ -82,7 +82,7 @@ const cellsOf = (row: string): { th: boolean; text: string }[] =>
   }));
 
 function columnOf(head: string, kind: YearKind): TaxBreakColumn {
-  const forecast = /^Forecast /.test(head);
+  const forecast = head.startsWith("Forecast ");
   const y = head.replace(/^Forecast /, "");
   const label =
     kind === "fiscal"
@@ -322,7 +322,7 @@ export const newYork: TaxBreaksPlace = {
     );
     const indexHtml = index.bytes.toString("utf8");
     const useHtml = use.bytes.toString("utf8");
-    if (!/Updated: February 17, 2026/.test(decode(indexHtml)))
+    if (!decode(indexHtml).includes("Updated: February 17, 2026"))
       throw new Error("The report's date has changed");
     const tables: TaxBreakTable[] = [];
     const checks: TaxBreakCheck[] = [];

@@ -27,7 +27,7 @@
     "serve": "tsx e2e/serve.ts",
     "check": "npm run -s typecheck && npm run -s lint && npm run -s format:check",
     "typecheck": "tsc",
-    "lint": "eslint .",
+    "lint": "tsx scripts/lint.ts",
     "format": "prettier --write --cache .",
     "format:check": "prettier --check --cache .",
     "test": "vitest run --project unit",

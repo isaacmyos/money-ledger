@@ -233,12 +233,12 @@ export function readFundSummary(
       if (!fund || section === null)
         throw new Error(`${what} p${page} line ${row.line}: a row outside a fund ("${l.text}")`);
       if (section === "appropriations") {
-        if (/Appropriation Totals$/.test(row.label)) {
+        if (row.label.endsWith("Appropriation Totals")) {
           fund.appropriationTotal = figure ?? { label: row.label, amount: 0, page };
           section = null;
         } else if (figure) fund.appropriations.push(figure);
       } else {
-        if (/Totals$/.test(row.label)) {
+        if (row.label.endsWith("Totals")) {
           fund.revenueTotal = figure ?? { label: row.label, amount: 0, page };
           section = null;
         } else if (figure) fund.revenues.push(figure);

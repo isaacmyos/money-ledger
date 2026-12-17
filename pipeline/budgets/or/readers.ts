@@ -192,11 +192,11 @@ export function rowFigures(
  */
 export function headsAdoptedColumn(text: string, biennium: string): boolean {
   const lines = text.split("\n").map((l) => l.trimEnd());
-  const at = lines.findIndex((l) => /STATE OF OREGON TOTAL EXPENDITURES/.test(l));
+  const at = lines.findIndex((l) => l.includes("STATE OF OREGON TOTAL EXPENDITURES"));
   if (at < 0) return false;
   const above = lines.slice(0, at);
   const years = above.findIndex((l) => l.endsWith(biennium));
-  const leg = above.findIndex((l, i) => i > years && /Legislatively$/.test(l));
-  const adopted = above.findIndex((l, i) => i > leg && /Adopted$/.test(l));
+  const leg = above.findIndex((l, i) => i > years && l.endsWith("Legislatively"));
+  const adopted = above.findIndex((l, i) => i > leg && l.endsWith("Adopted"));
   return years >= 0 && leg > years && adopted > leg;
 }

@@ -583,7 +583,7 @@ export function validateBudgetCrosscheck(
 ): BudgetCensusCrosscheck {
   const result = crosscheckFile.safeParse(input);
   if (!result.success) throw new ValidationError(label, result.error);
-  return result.data as BudgetCensusCrosscheck;
+  return result.data;
 }
 
 // ---- execution: budget against actual, and budgets by program ----
