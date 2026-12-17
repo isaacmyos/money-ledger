@@ -25,6 +25,7 @@ import { cities, states, type SiteData } from "./data.ts";
 import { extras, payrollScope } from "./extras-data.ts";
 import { leadYear, localFile, localHref, localPlan, typeWord } from "./local.ts";
 import { placeSearchPath } from "./place-search-path.ts";
+import { grantsFile, grantsHref } from "./grants.ts";
 import { agencyFilterHref, payeeLedger, payeePageHref, payeePlan, payeesHref } from "./payees.ts";
 import {
   agencyHref,
@@ -213,6 +214,14 @@ function buildIndex(data: SiteData, file: PlaceFile): PlaceIndex | null {
       `/${scopeBase(file, "state_and_local")}/`,
     ]);
   if (find.p !== undefined) rows.push(["t", "Every payee", "Payees tab, the whole table", find.p]);
+  // The Grants page; its recipients with a page are payees with pages, listed above.
+  if (grantsFile(data, file.place.id) !== null)
+    rows.push([
+      "t",
+      "Grants to organizations",
+      "Payees tab, grants by year with the largest recipients",
+      grantsHref({ file }),
+    ]);
   if (find.j !== undefined && p !== null)
     rows.push(["t", `Every ${p.labels.job.one}`, "Workforce tab, the whole list", find.j]);
 

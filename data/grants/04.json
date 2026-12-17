@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "placeId": "04",
+  "name": "Arizona",
+  "kind": "state",
+  "checkbook": {
+    "status": "built",
+    "field": "Expense object (object code and name)",
+    "codes": [
+      { "code": "6841", "name": "AID TO OTHER ORGANIZATIONS", "included": true },
+      {
+        "code": "6849",
+        "name": "PAID TO ORGS FOR TECH SVCS ON COMM OR UTILITIES BEHALF",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      }
+    ],
+    "otherExcludedCodes": 0,
+    "years": [
+      {
+        "fiscalYear": 2017,
+        "label": "State fiscal year 2017 (July 2016 to June 2017)",
+        "complete": true,
+        "total": 522192743,
+        "categoryTotal": 522192743,
+        "checkbookTotal": 34243587145,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2018,
+        "label": "State fiscal year 2018 (July 2017 to June 2018)",
+        "complete": true,
+        "total": 509267856,
+        "categoryTotal": 509267856,
+        "checkbookTotal": 35525488845,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2019,
+        "label": "State fiscal year 2019 (July 2018 to June 2019)",
+        "complete": true,
+        "total": 546266372,
+        "categoryTotal": 546266372,
+        "checkbookTotal": 36814429322,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "State fiscal year 2020 (July 2019 to June 2020)",
+        "complete": true,
+        "total": 607636374,
+        "categoryTotal": 607636374,
+        "checkbookTotal": 41378987373,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "State fiscal year 2021 (July 2020 to June 2021)",
+        "complete": true,
+        "total": 800322119,
+        "categoryTotal": 800322119,
+        "checkbookTotal": 47203599797,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "State fiscal year 2022 (July 2021 to June 2022)",
+        "complete": true,
+        "total": 874580528,
+        "categoryTotal": 874580528,
+        "checkbookTotal": 54440061947,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "State fiscal year 2023 (July 2022 to June 2023)",
+        "complete": true,
+        "total": 1008849699,
+        "categoryTotal": 1008849699,
+        "checkbookTotal": 58237038811,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "State fiscal year 2024 (July 2023 to June 2024)",
+        "complete": true,
+        "total": 1178655221,
+        "categoryTotal": 1178655221,
+        "checkbookTotal": 59644984268,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "State fiscal year 2025 (July 2024 to June 2025)",
+        "complete": true,
+        "total": 1598089213,
+        "categoryTotal": 1598430228,
+        "checkbookTotal": 59122813763,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "State fiscal year 2026 (July 2025 to June 2026)",
+        "complete": true,
+        "total": 1015814199,
+        "categoryTotal": 1015921348,
+        "checkbookTotal": 63648646969,
+        "recipients": null,
+        "byAgency": null
+      }
+    ],
+    "sourceIds": [
+      "az-openbooks-fy2017",
+      "az-openbooks-fy2018",
+      "az-openbooks-fy2019",
+      "az-openbooks-fy2020",
+      "az-openbooks-fy2021",
+      "az-openbooks-fy2022",
+      "az-openbooks-fy2023",
+      "az-openbooks-fy2024",
+      "az-openbooks-fy2025",
+      "az-openbooks-fy2026"
+    ],
+    "notes": [
+      "Counted here: payments under the codes whose own name in the source says grant, aid, subsidy, contribution or subrecipient. The checkbook's Grants to organizations category can hold more (codes counted by agency or payee); each such code is listed with why it is left out.",
+      "Recipients and agencies aren't shown: the checkbook run sums these codes without payees."
+    ]
+  },
+  "subawards": {
+    "prime": "state_government",
+    "method": "Grant subawards (prime award types 02 to 05) whose records carry USAspending's state-government recipient tag, to subrecipients located in AZ, by the subaward's date. USAspending's search selects subawards by the recipient tag and the subrecipient's location, not by the prime's name, so this counts subawards the state's agencies made to subrecipients in the state; a few made by another state's agencies to subrecipients here are in it, and subawards the state's agencies made to subrecipients in other states are not.",
+    "years": [
+      {
+        "fiscalYear": 2019,
+        "label": "Federal fiscal year 2019 (October 2018 to September 2019)",
+        "settled": true,
+        "total": 2674151066,
+        "count": 7246,
+        "recipients": {
+          "rows": [
+            { "name": "PHOENIX, CITY OF", "amount": 174788328, "kind": "g" },
+            { "name": "MESA UNIFIED SCHOOL DISTRICT 4", "amount": 115797785, "kind": "g" },
+            { "name": "TUCSON UNIFIED SCHOOL DISTRICT", "amount": 76715939, "kind": "g" },
+            { "name": "GILBERT UNIFIED SCHOOL DISTRICT", "amount": 73388572, "kind": "g" },
+            { "name": "WASHINGTON ELEMENTARY SCHOOL DISTRICT #6", "amount": 67947763, "kind": "g" },
+            { "name": "PHOENIX UNION HIGH SCHOOL DISTRICT", "amount": 67112087, "kind": "g" },
+            { "name": "MARICOPA COUNTY OF", "amount": 67053285, "kind": "g" },
+            { "name": "DEER VALLEY SCHOOL DISTRICT #97", "amount": 56530324, "kind": "g" },
+            {
+              "name": "PARADISE VALLEY UNIFIED SCHOOL DISTRICT #69",
+              "amount": 55197093,
+              "kind": "g"
+            },
+            { "name": "SUNNYSIDE UNIFIED SCHOOL DISTRICT 12", "amount": 51981169, "kind": "g" },
+            { "name": "DYSART UNIFIED SCHOOL DISTRICT 89", "amount": 40253623, "kind": "g" },
+            { "name": "ARIZONA DEPARTMENT OF ECONOMIC SECURITY", "amount": 37820756, "kind": "g" },
+            { "name": "YUMA UNION HIGH SCHOOL DISTRICT", "amount": 37127433, "kind": "g" },
+            { "name": "PEORIA UNIFIED SCHOOL DISTRICT 11", "amount": 36216506, "kind": "g" },
+            { "name": "PIMA COUNTY COMMUNITY SERVICES", "amount": 34806456, "kind": "g" },
+            { "name": "DEPARTMENT OF CHILD SAFETY ARIZONA", "amount": 34400000, "kind": "g" },
+            { "name": "GLENDALE UNION HIGH SCHOOL DISTRICT", "amount": 34040329, "kind": "g" },
+            { "name": "SCOTTSDALE UNIFIED SCHOOL DISTRICT 48", "amount": 33066247, "kind": "g" },
+            { "name": "CHANDLER UNIFIED SCHOOL DISTRICT", "amount": 32861565, "kind": "g" },
+            { "name": "EXECUTIVE OFFICE OF STATE OF ARIZONA", "amount": 32247609, "kind": "g" },
+            { "name": "PIMA COUNTY AMPHITHEATER SCHOOLS", "amount": 31838533, "kind": "g" },
+            { "name": "MOHAVE, COUNTY OF", "amount": 27332338, "kind": "g" },
+            { "name": "GLENDALE ELEMENTARY SCHOOL DISTRICT", "amount": 27288368, "kind": "g" },
+            { "name": "CARTWRIGHT SCHOOL DISTRICT 83", "amount": 26891821, "kind": "g" },
+            { "name": "ROOSEVELT SCHOOL DISTRICT", "amount": 26137306, "kind": "g" }
+          ],
+          "otherNamed": 1217605385,
+          "notNamed": 157704446
+        }
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "Federal fiscal year 2020 (October 2019 to September 2020)",
+        "settled": true,
+        "total": 2159583550,
+        "count": 7850,
+        "recipients": {
+          "rows": [
+            { "name": "TUCSON UNIFIED SCHOOL DISTRICT", "amount": 246850955, "kind": "g" },
+            { "name": "MESA UNIFIED SCHOOL DISTRICT 4", "amount": 214143550, "kind": "g" },
+            { "name": "DEPARTMENT OF CHILD SAFETY ARIZONA", "amount": 192628291, "kind": "g" },
+            { "name": "PHOENIX UNION HIGH SCHOOL DISTRICT", "amount": 167244867, "kind": "g" },
+            { "name": "WASHINGTON ELEMENTARY SCHOOL DISTRICT #6", "amount": 42827706, "kind": "g" },
+            { "name": "MARICOPA COUNTY OF", "amount": 41668756, "kind": "g" },
+            { "name": "PHOENIX, CITY OF", "amount": 38036572, "kind": "g" },
+            {
+              "name": "AREA AGENCY ON AGING, REGION ONE, INCORPORATED",
+              "amount": 33651123,
+              "kind": "o"
+            },
+            { "name": "CARTWRIGHT SCHOOL DISTRICT 83", "amount": 31069973, "kind": "g" },
+            { "name": "ALHAMBRA ELEMENTARY SCHOOL DISTRICT", "amount": 28952072, "kind": "g" },
+            { "name": "DEER VALLEY SCHOOL DISTRICT #97", "amount": 24943914, "kind": "g" },
+            { "name": "ARIZONA DEPARTMENT OF ECONOMIC SECURITY", "amount": 24775072, "kind": "g" },
+            { "name": "SUNNYSIDE UNIFIED SCHOOL DISTRICT 12", "amount": 23498785, "kind": "g" },
+            { "name": "PIMA COUNTY COMMUNITY SERVICES", "amount": 23452370, "kind": "g" },
+            { "name": "PHOENIX ELEMENTARY SCHOOL DISTRICT 1", "amount": 20314570, "kind": "g" },
+            { "name": "CITY OF BUCKEYE", "amount": 19972000, "kind": "g" },
+            { "name": "PIMA COUNTY", "amount": 18000524, "kind": "g" },
+            { "name": "CHANDLER UNIFIED SCHOOL DISTRICT", "amount": 16989088, "kind": "g" },
+            {
+              "name": "PARADISE VALLEY UNIFIED SCHOOL DISTRICT #69",
+              "amount": 16715351,
+              "kind": "g"
+            },
+            { "name": "CITY OF CHANDLER, ARIZONA", "amount": 16354683, "kind": "g" },
+            { "name": "WESTERN ARIZONA COUNCIL OF GOVERNMENTS", "amount": 15015971, "kind": "o" },
+            { "name": "GILBERT UNIFIED SCHOOL DISTRICT", "amount": 14957736, "kind": "g" },
+            { "name": "PIMA COUNTY AMPHITHEATER SCHOOLS", "amount": 14794924, "kind": "g" },
+            { "name": "ARIZONA DEPARTMENT OF HEALTH SERVICES", "amount": 14650047, "kind": "g" },
+            { "name": "DYSART UNIFIED SCHOOL DISTRICT 89", "amount": 14287592, "kind": "g" }
+          ],
+          "otherNamed": 718579101,
+          "notNamed": 125207957
+        }
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "Federal fiscal year 2021 (October 2020 to September 2021)",
+        "settled": true,
+        "total": 3245267718,
+        "count": 10062,
+        "recipients": {
+          "rows": [
+            { "name": "PHOENIX UNION HIGH SCHOOL DISTRICT", "amount": 193078908, "kind": "g" },
+            { "name": "MESA UNIFIED SCHOOL DISTRICT 4", "amount": 167956337, "kind": "g" },
+            { "name": "CARTWRIGHT SCHOOL DISTRICT 83", "amount": 140577209, "kind": "g" },
+            { "name": "TUCSON UNIFIED SCHOOL DISTRICT", "amount": 90692688, "kind": "g" },
+            { "name": "WASHINGTON ELEMENTARY SCHOOL DISTRICT #6", "amount": 74800338, "kind": "g" },
+            { "name": "GILBERT UNIFIED SCHOOL DISTRICT", "amount": 70320511, "kind": "g" },
+            {
+              "name": "PARADISE VALLEY UNIFIED SCHOOL DISTRICT #69",
+              "amount": 48810985,
+              "kind": "g"
+            },
+            { "name": "GLENDALE ELEMENTARY SCHOOL DISTRICT", "amount": 47884065, "kind": "g" },
+            { "name": "SCOTTSDALE UNIFIED SCHOOL DISTRICT 48", "amount": 46513672, "kind": "g" },
+            { "name": "PIMA COUNTY AMPHITHEATER SCHOOLS", "amount": 45354443, "kind": "g" },
+            { "name": "ALHAMBRA ELEMENTARY SCHOOL DISTRICT", "amount": 43704132, "kind": "g" },
+            { "name": "DYSART UNIFIED SCHOOL DISTRICT 89", "amount": 43125732, "kind": "g" },
+            { "name": "ROOSEVELT SCHOOL DISTRICT", "amount": 41045375, "kind": "g" },
+            { "name": "GLENDALE UNION HIGH SCHOOL DISTRICT", "amount": 40255584, "kind": "g" },
+            { "name": "DOUGLAS UNIFIED SCHOOL DISTRICT 27", "amount": 40013664, "kind": "g" },
+            { "name": "DEER VALLEY SCHOOL DISTRICT #97", "amount": 39980751, "kind": "g" },
+            { "name": "CHANDLER UNIFIED SCHOOL DISTRICT", "amount": 38964414, "kind": "g" },
+            { "name": "PENDERGAST SCHOOL DISTRICT 92", "amount": 38827706, "kind": "g" },
+            { "name": "DEPARTMENT OF CHILD SAFETY ARIZONA", "amount": 38032178, "kind": "g" },
+            { "name": "CRANE ELEMENTARY SCHOOL DISTRICT", "amount": 35302142, "kind": "g" },
+            { "name": "PEORIA UNIFIED SCHOOL DISTRICT 11", "amount": 34538851, "kind": "g" },
+            { "name": "CREIGHTON SCHOOL DISTRICT #14", "amount": 34298715, "kind": "g" },
+            {
+              "name": "MARICOPA COUNTY COMMUNITY COLLEGE DISTRICT",
+              "amount": 32116333,
+              "kind": "g"
+            },
+            { "name": "SUNNYSIDE UNIFIED SCHOOL DISTRICT 12", "amount": 31756007, "kind": "g" },
+            { "name": "YUMA ELEMENTARY SCHOOL DISTRICT 1", "amount": 31407721, "kind": "g" }
+          ],
+          "otherNamed": 1477831379,
+          "notNamed": 278077878
+        }
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "Federal fiscal year 2022 (October 2021 to September 2022)",
+        "settled": true,
+        "total": 3233373379,
+        "count": 7060,
+        "recipients": {
+          "rows": [
+            {
+              "name": "WASHINGTON ELEMENTARY SCHOOL DISTRICT #6",
+              "amount": 123136362,
+              "kind": "g"
+            },
+            { "name": "GLENDALE ELEMENTARY SCHOOL DISTRICT", "amount": 105523223, "kind": "g" },
+            { "name": "TUCSON UNIFIED SCHOOL DISTRICT", "amount": 99589198, "kind": "g" },
+            { "name": "ARIZONA COMMERCE AUTHORITY", "amount": 99360039, "kind": "g" },
+            {
+              "name": "PARADISE VALLEY UNIFIED SCHOOL DISTRICT #69",
+              "amount": 94299108,
+              "kind": "g"
+            },
+            { "name": "SUNNYSIDE UNIFIED SCHOOL DISTRICT 12", "amount": 71713259, "kind": "g" },
+            { "name": "YUMA UNION HIGH SCHOOL DISTRICT", "amount": 69703833, "kind": "g" },
+            { "name": "MESA UNIFIED SCHOOL DISTRICT 4", "amount": 69483439, "kind": "g" },
+            { "name": "ROOSEVELT SCHOOL DISTRICT", "amount": 64083900, "kind": "g" },
+            { "name": "PHOENIX ELEMENTARY SCHOOL DISTRICT 1", "amount": 60490183, "kind": "g" },
+            { "name": "CHANDLER UNIFIED SCHOOL DISTRICT", "amount": 59015528, "kind": "g" },
+            {
+              "name": "MARICOPA COUNTY COMMUNITY COLLEGE DISTRICT",
+              "amount": 55479816,
+              "kind": "g"
+            },
+            { "name": "ISAAC ELEMENTARY DISTRICT", "amount": 54316878, "kind": "g" },
+            { "name": "DEER VALLEY SCHOOL DISTRICT #97", "amount": 52802602, "kind": "g" },
+            { "name": "PEORIA UNIFIED SCHOOL DISTRICT 11", "amount": 51889076, "kind": "g" },
+            { "name": "MARICOPA COUNTY OF", "amount": 48653861, "kind": "g" },
+            { "name": "CREIGHTON SCHOOL DISTRICT #14", "amount": 47960208, "kind": "g" },
+            { "name": "SCOTTSDALE UNIFIED SCHOOL DISTRICT 48", "amount": 40575996, "kind": "g" },
+            { "name": "DYSART UNIFIED SCHOOL DISTRICT 89", "amount": 39487055, "kind": "g" },
+            { "name": "PIMA COUNTY AMPHITHEATER SCHOOLS", "amount": 35691358, "kind": "g" },
+            { "name": "TEMPE ELEMENTARY SCHOOL DISTRICT", "amount": 33736435, "kind": "g" },
+            { "name": "PHOENIX, CITY OF", "amount": 33604054, "kind": "g" },
+            { "name": "PHOENIX UNION HIGH SCHOOL DISTRICT", "amount": 32630046, "kind": "g" },
+            { "name": "GLENDALE UNION HIGH SCHOOL DISTRICT", "amount": 30259956, "kind": "g" },
+            {
+              "name": "AREA AGENCY ON AGING, REGION ONE, INCORPORATED",
+              "amount": 29217909,
+              "kind": "o"
+            }
+          ],
+          "otherNamed": 1439482720,
+          "notNamed": 291187337
+        }
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "Federal fiscal year 2023 (October 2022 to September 2023)",
+        "settled": true,
+        "total": 3401196890,
+        "count": 5918,
+        "recipients": {
+          "rows": [
+            { "name": "MESA UNIFIED SCHOOL DISTRICT 4", "amount": 167404956, "kind": "g" },
+            { "name": "TUCSON UNIFIED SCHOOL DISTRICT", "amount": 133895606, "kind": "g" },
+            { "name": "SUNNYSIDE UNIFIED SCHOOL DISTRICT 12", "amount": 123042854, "kind": "g" },
+            { "name": "PHOENIX UNION HIGH SCHOOL DISTRICT", "amount": 105934156, "kind": "g" },
+            { "name": "PEORIA UNIFIED SCHOOL DISTRICT 11", "amount": 83035938, "kind": "g" },
+            { "name": "ROOSEVELT SCHOOL DISTRICT", "amount": 81133717, "kind": "g" },
+            { "name": "DYSART UNIFIED SCHOOL DISTRICT 89", "amount": 75092795, "kind": "g" },
+            { "name": "ALHAMBRA ELEMENTARY SCHOOL DISTRICT", "amount": 70183440, "kind": "g" },
+            { "name": "GLENDALE UNION HIGH SCHOOL DISTRICT", "amount": 70151878, "kind": "g" },
+            { "name": "ISAAC ELEMENTARY DISTRICT", "amount": 64211519, "kind": "g" },
+            { "name": "DEER VALLEY SCHOOL DISTRICT #97", "amount": 59907202, "kind": "g" },
+            {
+              "name": "PARADISE VALLEY UNIFIED SCHOOL DISTRICT #69",
+              "amount": 57604949,
+              "kind": "g"
+            },
+            { "name": "PIMA COUNTY AMPHITHEATER SCHOOLS", "amount": 57284503, "kind": "g" },
+            { "name": "YUMA ELEMENTARY SCHOOL DISTRICT 1", "amount": 50292873, "kind": "g" },
+            { "name": "CARTWRIGHT SCHOOL DISTRICT 83", "amount": 45505745, "kind": "g" },
+            { "name": "PHOENIX ELEMENTARY SCHOOL DISTRICT 1", "amount": 39466494, "kind": "g" },
+            { "name": "CITY OF PRESCOTT", "amount": 35003930, "kind": "g" },
+            { "name": "GILBERT UNIFIED SCHOOL DISTRICT", "amount": 34762359, "kind": "g" },
+            { "name": "YUMA UNION HIGH SCHOOL DISTRICT", "amount": 34741625, "kind": "g" },
+            { "name": "FOWLER ELEMENTARY SCHOOL DISTRICT 45", "amount": 32008784, "kind": "g" },
+            { "name": "WASHINGTON ELEMENTARY SCHOOL DISTRICT #6", "amount": 31053556, "kind": "g" },
+            { "name": "ARIZONA DEPARTMENT OF HEALTH SERVICES", "amount": 29515976, "kind": "g" },
+            { "name": "BALSZ SCHOOL DISTRICT", "amount": 29233902, "kind": "g" },
+            { "name": "MARICOPA ASSOCIATION OF GOVERNMENTS", "amount": 27769460, "kind": "o" },
+            { "name": "PENDERGAST SCHOOL DISTRICT 92", "amount": 25591926, "kind": "g" }
+          ],
+          "otherNamed": 1358947166,
+          "notNamed": 478419581
+        }
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "Federal fiscal year 2024 (October 2023 to September 2024)",
+        "settled": true,
+        "total": 1627173802,
+        "count": 3704,
+        "recipients": {
+          "rows": [
+            { "name": "ARIZONA STATE UNIVERSITY", "amount": 83043724, "kind": "g" },
+            { "name": "TUCSON UNIFIED SCHOOL DISTRICT", "amount": 59198644, "kind": "g" },
+            { "name": "MESA UNIFIED SCHOOL DISTRICT 4", "amount": 57167761, "kind": "g" },
+            { "name": "CITY OF TUCSON", "amount": 33965685, "kind": "g" },
+            { "name": "PHOENIX, CITY OF", "amount": 33545529, "kind": "g" },
+            { "name": "PHOENIX UNION HIGH SCHOOL DISTRICT", "amount": 31479436, "kind": "g" },
+            { "name": "CHINLE UNIFIED SCHOOL DISTRICT #24", "amount": 28994331, "kind": "g" },
+            { "name": "ARIZONA DEPARTMENT OF EDUCATION", "amount": 27453285, "kind": "g" },
+            { "name": "WASHINGTON ELEMENTARY SCHOOL DISTRICT #6", "amount": 27363560, "kind": "g" },
+            { "name": "CITY OF PHOENIX", "amount": 24389234, "kind": "g" },
+            { "name": "PEORIA UNIFIED SCHOOL DISTRICT 11", "amount": 24083542, "kind": "g" },
+            { "name": "CHANDLER UNIFIED SCHOOL DISTRICT", "amount": 22362871, "kind": "g" },
+            { "name": "DEER VALLEY SCHOOL DISTRICT #97", "amount": 20781782, "kind": "g" },
+            {
+              "name": "PARADISE VALLEY UNIFIED SCHOOL DISTRICT #69",
+              "amount": 20129974,
+              "kind": "g"
+            },
+            { "name": "MARANA UNIFIED SCHOOL DISTRICT", "amount": 19258590, "kind": "g" },
+            { "name": "GILBERT UNIFIED SCHOOL DISTRICT", "amount": 18939465, "kind": "g" },
+            { "name": "MARICOPA COUNTY OF", "amount": 18354996, "kind": "g" },
+            { "name": "SUNNYSIDE UNIFIED SCHOOL DISTRICT 12", "amount": 17162430, "kind": "g" },
+            { "name": "SCOTTSDALE UNIFIED SCHOOL DISTRICT 48", "amount": 16387354, "kind": "g" },
+            { "name": "ARIZONA DEPARTMENT OF HEALTH SERVICES", "amount": 15709439, "kind": "g" },
+            { "name": "ALHAMBRA ELEMENTARY SCHOOL DISTRICT", "amount": 15378780, "kind": "g" },
+            { "name": "DYSART UNIFIED SCHOOL DISTRICT 89", "amount": 15299301, "kind": "g" },
+            { "name": "GLENDALE ELEMENTARY SCHOOL DISTRICT", "amount": 14896197, "kind": "g" },
+            { "name": "GLENDALE UNION HIGH SCHOOL DISTRICT", "amount": 14511018, "kind": "g" },
+            { "name": "GADSDEN ELEMENTARY SCHOOL DISTRICT #32", "amount": 14015093, "kind": "g" }
+          ],
+          "otherNamed": 693053705,
+          "notNamed": 260248076
+        }
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "Federal fiscal year 2025 (October 2024 to September 2025)",
+        "settled": true,
+        "total": 1755962788,
+        "count": 3750,
+        "recipients": {
+          "rows": [
+            {
+              "name": "ARIZONA EARLY CHILDHOOD DEVELOPMENT AND HEALTH BOARD",
+              "amount": 213000000,
+              "kind": "g"
+            },
+            { "name": "MESA UNIFIED SCHOOL DISTRICT 4", "amount": 61756526, "kind": "g" },
+            { "name": "TUCSON UNIFIED SCHOOL DISTRICT", "amount": 61435582, "kind": "g" },
+            { "name": "CITY OF PHOENIX", "amount": 40345980, "kind": "g" },
+            { "name": "MARICOPA ASSOCIATION OF GOVERNMENTS", "amount": 40241746, "kind": "o" },
+            { "name": "PHOENIX UNION HIGH SCHOOL DISTRICT", "amount": 37521362, "kind": "g" },
+            { "name": "WASHINGTON ELEMENTARY SCHOOL DISTRICT #6", "amount": 34245243, "kind": "g" },
+            { "name": "PEORIA UNIFIED SCHOOL DISTRICT 11", "amount": 25852758, "kind": "g" },
+            { "name": "MARICOPA COUNTY OF", "amount": 25605516, "kind": "g" },
+            { "name": "CARTWRIGHT SCHOOL DISTRICT 83", "amount": 23002597, "kind": "g" },
+            { "name": "CHANDLER UNIFIED SCHOOL DISTRICT", "amount": 21704068, "kind": "g" },
+            { "name": "SUNNYSIDE UNIFIED SCHOOL DISTRICT 12", "amount": 21669030, "kind": "g" },
+            { "name": "DEER VALLEY SCHOOL DISTRICT #97", "amount": 20103890, "kind": "g" },
+            {
+              "name": "PARADISE VALLEY UNIFIED SCHOOL DISTRICT #69",
+              "amount": 19182829,
+              "kind": "g"
+            },
+            { "name": "ALHAMBRA ELEMENTARY SCHOOL DISTRICT", "amount": 18451464, "kind": "g" },
+            { "name": "PIMA ASSOCIATION OF GOVERNMENTS", "amount": 17825876, "kind": "o" },
+            { "name": "DYSART UNIFIED SCHOOL DISTRICT 89", "amount": 17740299, "kind": "g" },
+            {
+              "name": "SOUTHWEST HUMAN DEVELOPMENT, INCORPORATED",
+              "amount": 17429837,
+              "kind": "o"
+            },
+            { "name": "GILBERT UNIFIED SCHOOL DISTRICT", "amount": 16089352, "kind": "g" },
+            { "name": "GLENDALE UNION HIGH SCHOOL DISTRICT", "amount": 15667018, "kind": "g" },
+            { "name": "GLENDALE ELEMENTARY SCHOOL DISTRICT", "amount": 15542480, "kind": "g" },
+            { "name": "ROOSEVELT SCHOOL DISTRICT", "amount": 15355858, "kind": "g" },
+            { "name": "YUMA ELEMENTARY SCHOOL DISTRICT 1", "amount": 13618347, "kind": "g" },
+            { "name": "YUMA UNION HIGH SCHOOL DISTRICT", "amount": 13077778, "kind": "g" },
+            { "name": "PIMA COUNTY AMPHITHEATER SCHOOLS", "amount": 12674318, "kind": "g" }
+          ],
+          "otherNamed": 737759168,
+          "notNamed": 199063866
+        }
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "Federal fiscal year 2026 (October 2025 to September 2026)",
+        "settled": false,
+        "total": 830536066,
+        "count": 1866,
+        "recipients": {
+          "rows": [
+            { "name": "MESA UNIFIED SCHOOL DISTRICT 4", "amount": 23624770, "kind": "g" },
+            { "name": "TUCSON UNIFIED SCHOOL DISTRICT", "amount": 20788169, "kind": "g" },
+            { "name": "MARICOPA, COUNTY OF", "amount": 20695425, "kind": "g" },
+            { "name": "PIMA COUNTY", "amount": 17377240, "kind": "g" },
+            { "name": "WASHINGTON ELEMENTARY SCHOOL DISTRICT #6", "amount": 16425997, "kind": "g" },
+            { "name": "INTERNATIONAL RESCUE COMMITTEE, INC.", "amount": 11094505, "kind": "o" },
+            { "name": "PEORIA UNIFIED SCHOOL DISTRICT 11", "amount": 10737014, "kind": "g" },
+            { "name": "CITY OF SCOTTSDALE", "amount": 10613418, "kind": "g" },
+            { "name": "CARTWRIGHT SCHOOL DISTRICT 83", "amount": 10538613, "kind": "g" },
+            { "name": "PHOENIX UNION HIGH SCHOOL DISTRICT", "amount": 10510700, "kind": "g" },
+            { "name": "CITY OF CHANDLER, ARIZONA", "amount": 9788001, "kind": "g" },
+            { "name": "SUNNYSIDE UNIFIED SCHOOL DISTRICT 12", "amount": 9752627, "kind": "g" },
+            { "name": "PRESCOTT VALLEY, TOWN OF", "amount": 8918184, "kind": "g" },
+            { "name": "CHANDLER UNIFIED SCHOOL DISTRICT", "amount": 8550711, "kind": "g" },
+            { "name": "CITY OF PHOENIX", "amount": 8384614, "kind": "g" },
+            { "name": "DYSART UNIFIED SCHOOL DISTRICT 89", "amount": 7735065, "kind": "g" },
+            { "name": "ALHAMBRA ELEMENTARY SCHOOL DISTRICT", "amount": 7620117, "kind": "g" },
+            { "name": "DEER VALLEY SCHOOL DISTRICT #97", "amount": 7270114, "kind": "g" },
+            { "name": "YUMA UNION HIGH SCHOOL DISTRICT", "amount": 6945356, "kind": "g" },
+            { "name": "GLENDALE ELEMENTARY SCHOOL DISTRICT", "amount": 6844039, "kind": "g" },
+            { "name": "YUMA ELEMENTARY SCHOOL DISTRICT 1", "amount": 6757300, "kind": "g" },
+            { "name": "PENDERGAST SCHOOL DISTRICT 92", "amount": 6636941, "kind": "g" },
+            { "name": "ROOSEVELT SCHOOL DISTRICT", "amount": 6636034, "kind": "g" },
+            { "name": "TEMPE ELEMENTARY SCHOOL DISTRICT", "amount": 6273367, "kind": "g" },
+            { "name": "MOUNTAIN PARK HEALTH CENTER", "amount": 6172095, "kind": "o" }
+          ],
+          "otherNamed": 344928298,
+          "notNamed": 218917352
+        }
+      }
+    ],
+    "sourceIds": ["usaspending-subawards-az"],
+    "notes": []
+  },
+  "portals": [],
+  "notes": [
+    "The feeders cover different money and can overlap: a federal subaward a state passes to a nonprofit is also a payment in the state's checkbook, and a state grant program can appear in its own grant dataset and in the checkbook. They are shown side by side and never added together."
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "placeId": "37",
+  "name": "North Carolina",
+  "kind": "state",
+  "checkbook": {
+    "status": "built",
+    "field": "Account description and major category of spending",
+    "codes": [
+      { "code": "OTHER AIDS AND GRANTS", "name": "OTHER AIDS AND GRANTS", "included": true },
+      { "code": "DISCRETIONARY GRANTS", "name": "DISCRETIONARY GRANTS", "included": true },
+      { "code": "DIRECTED GRANTS", "name": "DIRECTED GRANTS", "included": true },
+      {
+        "code": "COST REIMBURSEMENTS",
+        "name": "COST REIMBURSEMENTS",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      },
+      {
+        "code": "STATUTORY DISTRIBUTIONS",
+        "name": "STATUTORY DISTRIBUTIONS",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      },
+      {
+        "code": "5364CC",
+        "name": "5364CC",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      },
+      {
+        "code": "5364A1",
+        "name": "5364A1",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      },
+      {
+        "code": "5366AH",
+        "name": "5366AH",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      },
+      {
+        "code": "5361CT",
+        "name": "5361CT",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      },
+      {
+        "code": "5362F1",
+        "name": "5362F1",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      }
+    ],
+    "otherExcludedCodes": 0,
+    "years": [
+      {
+        "fiscalYear": 2020,
+        "label": "State fiscal year 2020 (July 2019 to June 2020)",
+        "complete": true,
+        "total": 131252071,
+        "categoryTotal": 155943312,
+        "checkbookTotal": 11405608227,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "State fiscal year 2021 (July 2020 to June 2021)",
+        "complete": true,
+        "total": 90200540,
+        "categoryTotal": 124717162,
+        "checkbookTotal": 10613373916,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "State fiscal year 2022 (July 2021 to June 2022)",
+        "complete": true,
+        "total": 70648114,
+        "categoryTotal": 104766730,
+        "checkbookTotal": 10278211278,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "State fiscal year 2023 (July 2022 to June 2023)",
+        "complete": true,
+        "total": 58941608,
+        "categoryTotal": 84841782,
+        "checkbookTotal": 9460526944,
+        "recipients": null,
+        "byAgency": null
+      }
+    ],
+    "sourceIds": [
+      "nc-osbm-vendor-payments-fy2020",
+      "nc-osbm-vendor-payments-fy2021",
+      "nc-osbm-vendor-payments-fy2022",
+      "nc-osbm-vendor-payments-fy2023"
+    ],
+    "notes": [
+      "Counted here: payments under the codes whose own name in the source says grant, aid, subsidy, contribution or subrecipient. The checkbook's Grants to organizations category can hold more (codes counted by agency or payee); each such code is listed with why it is left out.",
+      "Recipients and agencies aren't shown: the checkbook run sums these codes without payees."
+    ]
+  },
+  "subawards": {
+    "prime": "state_government",
+    "method": "Grant subawards (prime award types 02 to 05) whose records carry USAspending's state-government recipient tag, to subrecipients located in NC, by the subaward's date. USAspending's search selects subawards by the recipient tag and the subrecipient's location, not by the prime's name, so this counts subawards the state's agencies made to subrecipients in the state; a few made by another state's agencies to subrecipients here are in it, and subawards the state's agencies made to subrecipients in other states are not.",
+    "years": [
+      {
+        "fiscalYear": 2019,
+        "label": "Federal fiscal year 2019 (October 2018 to September 2019)",
+        "settled": true,
+        "total": 1227830904,
+        "count": 9701,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF WINSTON-SALEM", "amount": 102853103, "kind": "g" },
+            { "name": "MECKLENBURG COUNTY", "amount": 54231652, "kind": "g" },
+            { "name": "TOWN OF MANTEO TOWN HALL", "amount": 42404368, "kind": "g" },
+            { "name": "WAKE COUNTY HUMAN SERVICES", "amount": 34201106, "kind": "g" },
+            { "name": "COUNTY OF GUILFORD", "amount": 32722275, "kind": "g" },
+            { "name": "COUNTY OF CUMBERLAND", "amount": 24083190, "kind": "g" },
+            { "name": "COUNTY OF DAVIE", "amount": 19869240, "kind": "g" },
+            { "name": "BUNCOMBE, COUNTY OF", "amount": 18850852, "kind": "g" },
+            { "name": "DURHAM COUNTY", "amount": 18243227, "kind": "g" },
+            { "name": "COUNTY OF FORSYTH", "amount": 17836361, "kind": "g" },
+            { "name": "GASTON COUNTY", "amount": 16108817, "kind": "g" },
+            { "name": "CITY OF HICKORY", "amount": 13986539, "kind": "g" },
+            { "name": "COUNTY OF NEW HANOVER", "amount": 13200476, "kind": "g" },
+            { "name": "COUNTY OF ROBESON", "amount": 12439538, "kind": "g" },
+            { "name": "CITY OF GREENSBORO", "amount": 10758901, "kind": "g" },
+            { "name": "COUNTY OF PITT", "amount": 10655221, "kind": "g" },
+            { "name": "CITY OF CHARLOTTE", "amount": 10587683, "kind": "g" },
+            { "name": "COUNTY OF WASHINGTON", "amount": 10009220, "kind": "g" },
+            { "name": "COUNTY OF JOHNSTON", "amount": 9554170, "kind": "g" },
+            {
+              "name": "NORTH CAROLINA DEPARTMENT OF PUBLIC SAFETY",
+              "amount": 9040654,
+              "kind": "g"
+            },
+            { "name": "LEGAL AID OF NORTH CAROLINA, INC.", "amount": 8728238, "kind": "o" },
+            { "name": "COUNTY OF DAVIDSON", "amount": 8630224, "kind": "g" },
+            { "name": "COUNTY OF ONSLOW", "amount": 8571772, "kind": "g" },
+            { "name": "COUNTY OF CLEVELAND NC", "amount": 8147222, "kind": "g" },
+            { "name": "CABARRUS, COUNTY OF", "amount": 8135387, "kind": "g" }
+          ],
+          "otherNamed": 539143698,
+          "notNamed": 164837770
+        }
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "Federal fiscal year 2020 (October 2019 to September 2020)",
+        "settled": true,
+        "total": 1300639628,
+        "count": 5035,
+        "recipients": {
+          "rows": [
+            {
+              "name": "NORTH CAROLINA DEPARTMENT OF PUBLIC SAFETY",
+              "amount": 387488635,
+              "kind": "g"
+            },
+            { "name": "MECKLENBURG COUNTY", "amount": 42465335, "kind": "g" },
+            { "name": "GREENVILLE UTILITIES COMMISSION", "amount": 40000000, "kind": "g" },
+            { "name": "WAKE COUNTY HUMAN SERVICES", "amount": 24630139, "kind": "g" },
+            { "name": "COUNTY OF GUILFORD", "amount": 23599436, "kind": "g" },
+            { "name": "HENDERSONVILLE, CITY OF", "amount": 20007020, "kind": "g" },
+            { "name": "FAYETTEVILLE PUBLIC WORKS COMMISSION", "amount": 17912000, "kind": "g" },
+            { "name": "CITY OF HICKORY", "amount": 17092608, "kind": "g" },
+            { "name": "COUNTY OF LINCOLN", "amount": 16807636, "kind": "g" },
+            { "name": "COUNTY OF CUMBERLAND", "amount": 16075500, "kind": "g" },
+            { "name": "DURHAM COUNTY", "amount": 13571236, "kind": "g" },
+            { "name": "BUNCOMBE, COUNTY OF", "amount": 13086305, "kind": "g" },
+            { "name": "GASTON COUNTY", "amount": 12039290, "kind": "g" },
+            { "name": "COUNTY OF FORSYTH", "amount": 11935607, "kind": "g" },
+            { "name": "COUNTY OF NEW HANOVER", "amount": 9725411, "kind": "g" },
+            { "name": "COUNTY OF ROBESON", "amount": 9334680, "kind": "g" },
+            { "name": "COUNTY OF PITT", "amount": 7724888, "kind": "g" },
+            { "name": "COUNTY OF JOHNSTON", "amount": 6695680, "kind": "g" },
+            { "name": "CITY OF WINSTON-SALEM", "amount": 6679288, "kind": "g" },
+            { "name": "WILKES COUNTY", "amount": 6465132, "kind": "g" },
+            { "name": "IREDELL COUNTY", "amount": 6366078, "kind": "g" },
+            { "name": "WAYNE COUNTY GOVERNMENT", "amount": 6309304, "kind": "g" },
+            { "name": "COUNTY OF DAVIDSON", "amount": 6227541, "kind": "g" },
+            { "name": "TOWN OF CARY", "amount": 6175307, "kind": "g" },
+            { "name": "CITY OF GREENSBORO", "amount": 6029103, "kind": "g" }
+          ],
+          "otherNamed": 419797869,
+          "notNamed": 146398600
+        }
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "Federal fiscal year 2021 (October 2020 to September 2021)",
+        "settled": true,
+        "total": 3669231497,
+        "count": 8930,
+        "recipients": {
+          "rows": [
+            {
+              "name": "CHARLOTTE-MECKLENBURG BOARD OF EDUCATION",
+              "amount": 488686954,
+              "kind": "g"
+            },
+            {
+              "name": "THE NORTH CAROLINA PARTNERSHIP FOR CHILDREN, INC.",
+              "amount": 225259515,
+              "kind": "o"
+            },
+            { "name": "WAKE COUNTY PUBLIC SCHOOLS", "amount": 106012120, "kind": "g" },
+            { "name": "GUILFORD COUNTY BOARD OF EDUCATION", "amount": 93480907, "kind": "g" },
+            { "name": "HARNETT COUNTY BOARD OF EDUCATION", "amount": 73052202, "kind": "g" },
+            { "name": "WINSTON-SALEM/FORSYTH COUNTY SCHOOLS", "amount": 69548483, "kind": "g" },
+            { "name": "MECKLENBURG COUNTY", "amount": 60895512, "kind": "g" },
+            { "name": "CUMBERLAND COUNTY BOARD OF", "amount": 59832904, "kind": "g" },
+            { "name": "DURHAM PUBLIC SCHOOLS", "amount": 48759840, "kind": "o" },
+            { "name": "PUBLIC SCHOOLS OF ROBESON COUNTY", "amount": 45988936, "kind": "g" },
+            { "name": "NASH COUNTY PUBLIC SCHOOL", "amount": 38705574, "kind": "g" },
+            { "name": "COUNTY OF GUILFORD", "amount": 38075762, "kind": "g" },
+            { "name": "WAKE COUNTY HUMAN SERVICES", "amount": 37705892, "kind": "g" },
+            { "name": "GASTON CO SCHOOL DISTRICT", "amount": 34484495, "kind": "o" },
+            { "name": "IREDELL-STATESVILLE SCHOOLS", "amount": 34365992, "kind": "o" },
+            {
+              "name": "HENDERSON COUNTY BOARD OF PUBLIC EDUCATION",
+              "amount": 34335406,
+              "kind": "g"
+            },
+            { "name": "LENOIR COUNTY BOARD OF EDUCATION", "amount": 32774690, "kind": "g" },
+            { "name": "PITT COUNTY BOE", "amount": 31985060, "kind": "g" },
+            { "name": "FAYETTEVILLE PUBLIC WORKS COMMISSION", "amount": 31475462, "kind": "g" },
+            { "name": "COUNTY OF ROWAN", "amount": 31203789, "kind": "g" },
+            { "name": "HOKE COUNTY BOARD OF EDUCATION", "amount": 31029163, "kind": "g" },
+            { "name": "COUNTY OF CUMBERLAND", "amount": 26238498, "kind": "g" },
+            { "name": "WAYNE COUNTY PUBLIC SCHOOLS", "amount": 26038369, "kind": "g" },
+            { "name": "MARTIN MARIETTA MATERIALS, INC", "amount": 24678422, "kind": "o" },
+            { "name": "BUNCOMBE COUNTY SCHOOL DISTRICT", "amount": 23736228, "kind": "g" }
+          ],
+          "otherNamed": 1556735878,
+          "notNamed": 364145444
+        }
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "Federal fiscal year 2022 (October 2021 to September 2022)",
+        "settled": true,
+        "total": 934577066,
+        "count": 4986,
+        "recipients": {
+          "rows": [
+            { "name": "MECKLENBURG COUNTY", "amount": 19111833, "kind": "g" },
+            { "name": "VAYA HEALTH", "amount": 16859383, "kind": "o" },
+            { "name": "ALLIANCE HEALTH", "amount": 13704815, "kind": "o" },
+            { "name": "TOWN OF WAYNESVILLE", "amount": 13538000, "kind": "g" },
+            { "name": "WAKE COUNTY", "amount": 13104979, "kind": "g" },
+            { "name": "TRILLIUM HEALTH RESOURCES", "amount": 12806172, "kind": "o" },
+            { "name": "CITY OF CHARLOTTE", "amount": 11655507, "kind": "g" },
+            { "name": "COUNTY OF GUILFORD", "amount": 10769201, "kind": "g" },
+            { "name": "PARTNERS BEHAVIORAL HEALTH MANAGEMENT", "amount": 10435629, "kind": "o" },
+            { "name": "BUNCOMBE, COUNTY OF", "amount": 9487896, "kind": "g" },
+            {
+              "name": "NORTH CAROLINA DEPARTMENT OF TRANSPORTATION",
+              "amount": 9181203,
+              "kind": "g"
+            },
+            {
+              "name": "UNIVERSITY OF NORTH CAROLINA AT CHAPEL HILL",
+              "amount": 8505272,
+              "kind": "o"
+            },
+            { "name": "GASTON COUNTY", "amount": 8290298, "kind": "g" },
+            { "name": "COUNTY OF FRANKLIN", "amount": 8124402, "kind": "g" },
+            { "name": "MARTIN MARIETTA MATERIALS, INC", "amount": 7648520, "kind": "o" },
+            { "name": "CITY OF HICKORY", "amount": 7227934, "kind": "g" },
+            { "name": "CITY OF GREENSBORO", "amount": 5780112, "kind": "g" },
+            { "name": "COUNTY OF CATAWBA", "amount": 5774626, "kind": "g" },
+            { "name": "CITY OF RALEIGH", "amount": 5761567, "kind": "g" },
+            { "name": "COUNTY OF ROBESON", "amount": 5668339, "kind": "g" },
+            { "name": "DURHAM COUNTY", "amount": 5602629, "kind": "g" },
+            { "name": "CRAVEN COUNTY GOVERNMENT", "amount": 5434903, "kind": "g" },
+            { "name": "CHARLOTTE-MECKLENBURG BOARD OF EDUCATION", "amount": 5161829, "kind": "g" },
+            { "name": "COUNTY OF MARTIN", "amount": 4955025, "kind": "g" },
+            { "name": "WILSON COUNTY", "amount": 4889038, "kind": "g" }
+          ],
+          "otherNamed": 334949512,
+          "notNamed": 370148442
+        }
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "Federal fiscal year 2023 (October 2022 to September 2023)",
+        "settled": true,
+        "total": 919287479,
+        "count": 3368,
+        "recipients": {
+          "rows": [
+            { "name": "TOWN OF WILKESBORO", "amount": 52944000, "kind": "g" },
+            { "name": "WAKE COUNTY PUBLIC SCHOOLS", "amount": 28154422, "kind": "g" },
+            {
+              "name": "NORTH CAROLINA DEPARTMENT OF TRANSPORTATION",
+              "amount": 22668819,
+              "kind": "g"
+            },
+            { "name": "PUBLIC SCHOOLS OF ROBESON COUNTY", "amount": 17915085, "kind": "g" },
+            {
+              "name": "NORTH CAROLINA DEPARTMENT OF HEALTH & HUMAN SERVICES",
+              "amount": 17665000,
+              "kind": "g"
+            },
+            { "name": "VAYA HEALTH", "amount": 16312040, "kind": "o" },
+            { "name": "CHILD CARE RESOURCES INC", "amount": 13043733, "kind": "o" },
+            { "name": "CITY OF HICKORY", "amount": 12401277, "kind": "g" },
+            { "name": "COUNTY OF ROWAN", "amount": 11328326, "kind": "g" },
+            { "name": "PITT COUNTY BOE", "amount": 11204501, "kind": "g" },
+            { "name": "ALLIANCE HEALTH", "amount": 10870344, "kind": "o" },
+            { "name": "TRANSPORTATION NORTH CAROLINA DEPARTMENT", "amount": 10743565, "kind": "g" },
+            { "name": "MECKLENBURG COUNTY", "amount": 10594079, "kind": "g" },
+            {
+              "name": "UNIVERSITY OF NORTH CAROLINA SYSTEM OFFICE",
+              "amount": 10461942,
+              "kind": "o"
+            },
+            { "name": "NASH COUNTY PUBLIC SCHOOL", "amount": 9163468, "kind": "g" },
+            { "name": "NEW HANOVER COUNTY SCHOOLS", "amount": 8965259, "kind": "g" },
+            { "name": "WAYNE COUNTY PUBLIC SCHOOLS", "amount": 8773647, "kind": "g" },
+            { "name": "ONSLOW COUNTY SCHOOLS", "amount": 7810772, "kind": "g" },
+            { "name": "CAROLINA FARM STEWARDSHIP ASSOCIATION", "amount": 7581684, "kind": "o" },
+            { "name": "TOWN OF ROLESVILLE TOWN HALL", "amount": 7201484, "kind": "g" },
+            { "name": "WILSON COUNTY SCHOOLS", "amount": 6983842, "kind": "g" },
+            { "name": "DUKE UNIVERSITY", "amount": 6961365, "kind": "o" },
+            { "name": "CITY OF GREENSBORO", "amount": 6690985, "kind": "g" },
+            { "name": "NORTH CAROLINA GLOBAL TRANSPARK AUTHORITY", "amount": 6243875, "kind": "g" },
+            { "name": "WAKE COUNTY", "amount": 6230486, "kind": "g" }
+          ],
+          "otherNamed": 401875471,
+          "notNamed": 188498008
+        }
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "Federal fiscal year 2024 (October 2023 to September 2024)",
+        "settled": true,
+        "total": 619790444,
+        "count": 1580,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF SAN FORD NC", "amount": 57359000, "kind": "g" },
+            { "name": "TOWN OF FUQUAY VARINA", "amount": 39822863, "kind": "g" },
+            { "name": "TRILLIUM HEALTH RESOURCES", "amount": 19144749, "kind": "o" },
+            { "name": "ALLIANCE HEALTH", "amount": 15051342, "kind": "o" },
+            {
+              "name": "UNIVERSITY OF NORTH CAROLINA AT CHAPEL HILL",
+              "amount": 14030001,
+              "kind": "o"
+            },
+            { "name": "CAPE FEAR PUBLIC UTILITY AUTHORITY", "amount": 13785980, "kind": "g" },
+            { "name": "VAYA HEALTH", "amount": 13611340, "kind": "o" },
+            { "name": "CITY OF GREENSBORO", "amount": 10661230, "kind": "g" },
+            { "name": "SKYRUNNER, INC", "amount": 10030434, "kind": "o" },
+            { "name": "CITY OF CHARLOTTE", "amount": 9970007, "kind": "g" },
+            {
+              "name": "NORTH CAROLINA DEPARTMENT OF HEALTH & HUMAN SERVICES",
+              "amount": 7004829,
+              "kind": "g"
+            },
+            { "name": "WAKE COUNTY NORTH CAROLINA", "amount": 6803028, "kind": "g" },
+            {
+              "name": "NORTH CAROLINA DEPARTMENT OF TRANSPORTATION",
+              "amount": 6632437,
+              "kind": "g"
+            },
+            { "name": "MECKLENBURG COUNTY", "amount": 5913063, "kind": "g" },
+            { "name": "ATLANTIC TELEPHONE MEMBERSHIP CORPORATION", "amount": 5759702, "kind": "o" },
+            { "name": "CITY HENDERSON", "amount": 5705079, "kind": "g" },
+            { "name": "PIEDMONT TRIAD REGIONAL COUNCIL", "amount": 5567957, "kind": "o" },
+            { "name": "TOWN OF ELIZABETHTOWN", "amount": 5110622, "kind": "g" },
+            { "name": "PARTNERS BEHAVIORAL HEALTH MANAGEMENT", "amount": 5024011, "kind": "o" },
+            { "name": "BUNCOMBE, COUNTY OF", "amount": 4075122, "kind": "g" },
+            { "name": "STARVISION INC", "amount": 4038770, "kind": "o" },
+            { "name": "COUNTY OF GUILFORD", "amount": 3830819, "kind": "g" },
+            { "name": "GASTON COUNTY", "amount": 3823195, "kind": "g" },
+            { "name": "MID-CAROLINA COUNCIL OF GOVERNMENTS, INC.", "amount": 3747833, "kind": "o" },
+            { "name": "ROANOKE CONNECT HOLDINGS LLC", "amount": 3600000, "kind": "o" }
+          ],
+          "otherNamed": 194410716,
+          "notNamed": 145276315
+        }
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "Federal fiscal year 2025 (October 2024 to September 2025)",
+        "settled": true,
+        "total": 673911054,
+        "count": 1426,
+        "recipients": {
+          "rows": [
+            { "name": "IEM INTERNATIONAL, INC.", "amount": 39833410, "kind": "o" },
+            { "name": "VAYA HEALTH", "amount": 11091343, "kind": "o" },
+            { "name": "ALLIANCE HEALTH", "amount": 10151238, "kind": "o" },
+            { "name": "ATLANTIC TELEPHONE MEMBERSHIP CORPORATION", "amount": 8818535, "kind": "o" },
+            { "name": "MECKLENBURG COUNTY", "amount": 7163982, "kind": "g" },
+            { "name": "WILKES COMMUNICATIONS, INC.", "amount": 7018611, "kind": "o" },
+            { "name": "CITY OF LUMBERTON", "amount": 6450000, "kind": "g" },
+            { "name": "COUNTY OF FORSYTH", "amount": 6128524, "kind": "g" },
+            {
+              "name": "UNIVERSITY OF NORTH CAROLINA AT CHAPEL HILL",
+              "amount": 5676307,
+              "kind": "o"
+            },
+            { "name": "PIEDMONT TRIAD REGIONAL COUNCIL", "amount": 5673197, "kind": "o" },
+            { "name": "WAKE COUNTY", "amount": 5549338, "kind": "g" },
+            { "name": "CITY OF GREENSBORO", "amount": 5331581, "kind": "g" },
+            { "name": "SKYBEST COMMUNICATIONS INC", "amount": 5056151, "kind": "o" },
+            { "name": "CHILD CARE RESOURCES INC", "amount": 4998490, "kind": "o" },
+            { "name": "COUNTY OF GUILFORD", "amount": 4749867, "kind": "g" },
+            {
+              "name": "THE YADKIN VALLEY TELEPHONE MEMBERSHIP CORPORATION",
+              "amount": 4659432,
+              "kind": "o"
+            },
+            { "name": "COUNTY OF NASH", "amount": 4601603, "kind": "g" },
+            { "name": "ALBEMARLE REGIONAL HEALTH SERVICES", "amount": 4561252, "kind": "o" },
+            { "name": "BUNCOMBE, COUNTY OF", "amount": 4481415, "kind": "g" },
+            { "name": "COUNTY OF NEW HANOVER", "amount": 4353462, "kind": "g" },
+            { "name": "GASTON COUNTY", "amount": 4215819, "kind": "g" },
+            { "name": "COUNTY OF YANCEY", "amount": 4000000, "kind": "g" },
+            { "name": "CITY OF CHARLOTTE", "amount": 3955450, "kind": "g" },
+            {
+              "name": "THE NORTH CAROLINA PARTNERSHIP FOR CHILDREN, INC.",
+              "amount": 3800000,
+              "kind": "o"
+            },
+            { "name": "CENTRALINA COUNCIL OF GOVERNMENTS", "amount": 3462057, "kind": "o" }
+          ],
+          "otherNamed": 211784116,
+          "notNamed": 286345874
+        }
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "Federal fiscal year 2026 (October 2025 to September 2026)",
+        "settled": false,
+        "total": 663474868,
+        "count": 1139,
+        "recipients": {
+          "rows": [
+            { "name": "NORTH CAROLINA HOUSING FINANCE AGENCY", "amount": 69139800, "kind": "o" },
+            { "name": "PIEDMONT TRIAD REGIONAL COUNCIL", "amount": 28839337, "kind": "o" },
+            { "name": "DARE COUNTY OF COUNTY GOVERNMENT", "amount": 24139451, "kind": "g" },
+            { "name": "CITY OF HICKORY", "amount": 21009413, "kind": "g" },
+            { "name": "CHILD CARE RESOURCES INC", "amount": 17995843, "kind": "o" },
+            { "name": "FAYETTEVILLE PUBLIC WORKS COMMISSION", "amount": 12991000, "kind": "g" },
+            { "name": "CENTRAL PINES REGIONAL COUNCIL", "amount": 11295645, "kind": "o" },
+            { "name": "MOUNTAIN BIZCAPITAL INC", "amount": 10000000, "kind": "o" },
+            { "name": "CITY OF GREENSBORO", "amount": 8700743, "kind": "g" },
+            { "name": "ASHEVILLE, CITY OF", "amount": 7973877, "kind": "g" },
+            { "name": "TOWN OF APEX", "amount": 7022273, "kind": "g" },
+            { "name": "COUNTY OF JACKSON", "amount": 6061311, "kind": "g" },
+            { "name": "VAYA HEALTH", "amount": 5911090, "kind": "o" },
+            { "name": "MECKLENBURG COUNTY", "amount": 5706281, "kind": "g" },
+            { "name": "COUNTY OF AVERY", "amount": 5674448, "kind": "g" },
+            { "name": "TOWN OF EDENTON", "amount": 5399433, "kind": "g" },
+            { "name": "BUNCOMBE, COUNTY OF", "amount": 5295616, "kind": "g" },
+            { "name": "COUNTY OF FORSYTH", "amount": 5168985, "kind": "g" },
+            { "name": "COMMUNITY ACTION OPPORTUNITIES", "amount": 4873017, "kind": "o" },
+            { "name": "WAKE COUNTY", "amount": 4804732, "kind": "g" },
+            {
+              "name": "NORTH CAROLINA DEPARTMENT OF AGRICULTURE & CONSUMER SERVICES",
+              "amount": 4349438,
+              "kind": "g"
+            },
+            { "name": "TRANSPORTATION NORTH CAROLINA DEPARTMENT", "amount": 4235034, "kind": "g" },
+            { "name": "CITY OF SHELBY", "amount": 4160000, "kind": "g" },
+            { "name": "COUNTY OF GUILFORD", "amount": 3685899, "kind": "g" },
+            { "name": "ALBEMARLE COMMISSION", "amount": 3642006, "kind": "g" }
+          ],
+          "otherNamed": 179241180,
+          "notNamed": 196159016
+        }
+      }
+    ],
+    "sourceIds": ["usaspending-subawards-nc"],
+    "notes": []
+  },
+  "portals": [],
+  "notes": [
+    "The feeders cover different money and can overlap: a federal subaward a state passes to a nonprofit is also a payment in the state's checkbook, and a state grant program can appear in its own grant dataset and in the checkbook. They are shown side by side and never added together."
+  ]
+}

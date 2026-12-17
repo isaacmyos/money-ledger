@@ -63,6 +63,7 @@ import { extras, payrollScope, type PensionFile } from "./extras-data.ts";
 import { payrollGapNote, payrollTab } from "./payroll.ts";
 import { capitalFirst, possessiveName } from "./names.ts";
 import { payeeLinks } from "./payees.ts";
+import { grantsHref, grantsFile } from "./grants.ts";
 import { agencyWords, capitalWord } from "./agency-words.ts";
 import { agencyPageFor } from "./agencies-paths.ts";
 import { deflator } from "./inflation.ts";
@@ -261,6 +262,11 @@ export function agenciesTab(c: Context): string {
             receipt: checkbookRows(data, y.receipts.byCategory),
             bar: max > 0 && x.amount > 0 ? x.amount / max : null,
             quiet: x.category === "transfers_within_government",
+            // Grants open the Grants page: by year, with the largest recipients (pages/grants.ts).
+            href:
+              x.category === "grants_to_organizations" && grantsFile(data, c.file.place.id) !== null
+                ? grantsHref(c)
+                : undefined,
           };
         });
         const zero = y.byCategory.filter((x) => x.amount === 0).map((x) => catLabel(x.category));

@@ -9,6 +9,7 @@ import { date } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import type { Context } from "./place.ts";
 import { cityGovernment, possessiveName } from "./names.ts";
+import { grantsFile, grantsHref } from "./grants.ts";
 import { tabsFor, type TabKey } from "./tabs.ts";
 
 /** The reader-facing reason a place has no checkbook, budget or payroll file, if one is recorded. */
@@ -23,6 +24,7 @@ export const WHY_TITLE: Record<GapDataset, string> = {
   payroll: "Why there's no payroll file here",
   local: "Why there are no local governments here yet",
   fiscal: "Why there are no General Fund or rainy-day fund balances here",
+  grants: "Why its own grant data isn't here",
 };
 
 /** "See it yourself: <a>A</a> or <a>B</a>." */
@@ -95,6 +97,11 @@ function instead(c: Context, dataset: GapDataset): string {
             ".",
           ),
         ];
+  // Federal subawards cover every place, so the Grants page is there without a checkbook.
+  if (dataset === "checkbook" && grantsFile(c.data, c.file.place.id) !== null)
+    items.unshift(
+      `<li>Federal grant money ${esc(government(c))} passed on to organizations, from its reports to USAspending: <a href="${esc(grantsHref(c))}">Grants to organizations</a>.</li>`,
+    );
   items.push(
     link("sources", "Sources", "Every dataset behind these pages, and what each covers: ", "."),
   );

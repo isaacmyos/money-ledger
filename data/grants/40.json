@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "placeId": "40",
+  "name": "Oklahoma",
+  "kind": "state",
+  "checkbook": {
+    "status": "built",
+    "field": "Account and account name",
+    "codes": [
+      { "code": "552140", "name": "Incentive Awards", "included": true },
+      { "code": "552170", "name": "Incentive Pmts-OK Film Enh Reb", "included": true },
+      { "code": "561250", "name": "OCAST Program Award Payments", "included": true },
+      { "code": "530300000", "name": "GRANT PGM HOPWA EXPENDITURES", "included": true },
+      { "code": "551600", "name": "Social Services Grants", "included": true },
+      {
+        "code": "555140",
+        "name": "Pmts-Local Gov't-Hlth,Soc Svc",
+        "included": false,
+        "reason": "Its name in the source says aid to local governments; the checkbook counts the organizations among its payees as grants."
+      },
+      {
+        "code": "554120",
+        "name": "Approved Program Reimbursement",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      },
+      {
+        "code": "555110",
+        "name": "Pmts-Local Gov't-Gen Govt",
+        "included": false,
+        "reason": "Its name in the source says aid to local governments; the checkbook counts the organizations among its payees as grants."
+      },
+      {
+        "code": "554230",
+        "name": "Reimbursement & Repayment -Oth",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      },
+      {
+        "code": "555250",
+        "name": "CRF-Pmts-Local Gov't",
+        "included": false,
+        "reason": "Its name in the source says aid to local governments; the checkbook counts the organizations among its payees as grants."
+      },
+      {
+        "code": "555160",
+        "name": "Pmts-Local Gov't-Sts,Rds,Hwys",
+        "included": false,
+        "reason": "Its name in the source says aid to local governments; the checkbook counts the organizations among its payees as grants."
+      },
+      {
+        "code": "555170",
+        "name": "Pmts-Local Gov't-Nat.Resources",
+        "included": false,
+        "reason": "Its name in the source says aid to local governments; the checkbook counts the organizations among its payees as grants."
+      },
+      {
+        "code": "555180",
+        "name": "Pmts-Local Gov't-Const.Pub.Fac",
+        "included": false,
+        "reason": "Its name in the source says aid to local governments; the checkbook counts the organizations among its payees as grants."
+      },
+      {
+        "code": "555150",
+        "name": "Pmts-Local Gov't-Law Enf,Saf.",
+        "included": false,
+        "reason": "Its name in the source says aid to local governments; the checkbook counts the organizations among its payees as grants."
+      },
+      {
+        "code": "554220",
+        "name": "PH Prep & Resp - Pmt & Reimb",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      }
+    ],
+    "otherExcludedCodes": 6,
+    "years": [
+      {
+        "fiscalYear": 2017,
+        "label": "State fiscal year 2017 (July 2016 to June 2017)",
+        "complete": true,
+        "total": 7095312,
+        "categoryTotal": 226967414,
+        "checkbookTotal": 8785350454,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2018,
+        "label": "State fiscal year 2018 (July 2017 to June 2018)",
+        "complete": true,
+        "total": 8379838,
+        "categoryTotal": 219776808,
+        "checkbookTotal": 8381289000,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2019,
+        "label": "State fiscal year 2019 (July 2018 to June 2019)",
+        "complete": true,
+        "total": 9015392,
+        "categoryTotal": 230646545,
+        "checkbookTotal": 7812495625,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "State fiscal year 2020 (July 2019 to June 2020)",
+        "complete": true,
+        "total": 9108088,
+        "categoryTotal": 260409346,
+        "checkbookTotal": 8352086161,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "State fiscal year 2021 (July 2020 to June 2021)",
+        "complete": true,
+        "total": 157142875,
+        "categoryTotal": 544776515,
+        "checkbookTotal": 11478135944,
+        "recipients": null,
+        "byAgency": null
+      }
+    ],
+    "sourceIds": [
+      "ok-vendor-payments-fy2017",
+      "ok-vendor-payments-fy2018",
+      "ok-vendor-payments-fy2019",
+      "ok-vendor-payments-fy2020",
+      "ok-vendor-payments-fy2021"
+    ],
+    "notes": [
+      "Counted here: payments under the codes whose own name in the source says grant, aid, subsidy, contribution or subrecipient. The checkbook's Grants to organizations category can hold more (codes counted by agency or payee); each such code is listed with why it is left out.",
+      "Recipients and agencies aren't shown: the checkbook run sums these codes without payees."
+    ]
+  },
+  "subawards": {
+    "prime": "state_government",
+    "method": "Grant subawards (prime award types 02 to 05) whose records carry USAspending's state-government recipient tag, to subrecipients located in OK, by the subaward's date. USAspending's search selects subawards by the recipient tag and the subrecipient's location, not by the prime's name, so this counts subawards the state's agencies made to subrecipients in the state; a few made by another state's agencies to subrecipients here are in it, and subawards the state's agencies made to subrecipients in other states are not.",
+    "years": [
+      {
+        "fiscalYear": 2019,
+        "label": "Federal fiscal year 2019 (October 2018 to September 2019)",
+        "settled": true,
+        "total": 963545230,
+        "count": 5431,
+        "recipients": {
+          "rows": [
+            { "name": "NORTHWESTERN ELECTRIC COOPERATIVE INC", "amount": 67477255, "kind": "o" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT 1 OF TULSA COUNTY",
+              "amount": 56811925,
+              "kind": "g"
+            },
+            { "name": "OKLAHOMA CITY BOARD OF EDUCATION", "amount": 46038314, "kind": "g" },
+            {
+              "name": "PUTNAM CITY SCHOOL DISTRICT I-001, OKLAHOMA COUNTY",
+              "amount": 21481118,
+              "kind": "g"
+            },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT #9 TULSA COUNTY OK",
+              "amount": 16343590,
+              "kind": "g"
+            },
+            { "name": "MOORE INDEPENDENT SCHOOL DISTRICT", "amount": 16180499, "kind": "g" },
+            { "name": "LAWTON PUBLIC SCHOOL", "amount": 15760995, "kind": "o" },
+            { "name": "EDMOND PUBLIC SCHOOLS", "amount": 14010771, "kind": "o" },
+            { "name": "MIDWEST CITY PUBLIC SCHOOLS I-52", "amount": 13684730, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I3", "amount": 13367475, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I-29", "amount": 12840690, "kind": "g" },
+            { "name": "WANETTE SCHOOL DISTRICT 115", "amount": 11864561, "kind": "g" },
+            { "name": "COMMUNITY STRATEGIES, INC.", "amount": 10079242, "kind": "o" },
+            {
+              "name": "CENTRAL OKLAHOMA WORKFORCE INVESTMENT BOARD, INC.",
+              "amount": 9500023,
+              "kind": "o"
+            },
+            { "name": "JENKS INDEPENDENT SCHOOL", "amount": 8969165, "kind": "o" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 57 OF GARFIELD COUNTY",
+              "amount": 8870018,
+              "kind": "g"
+            },
+            { "name": "UNIVERSITY OF OKLAHOMA", "amount": 7798987, "kind": "o" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 20 OF MUSKOGEE COUNTY OK",
+              "amount": 7591272,
+              "kind": "g"
+            },
+            { "name": "OKLAHOMA STATE UNIVERSITY", "amount": 6442221, "kind": "g" },
+            { "name": "MUSTANG PUBLIC SCHOOLS", "amount": 6296216, "kind": "o" },
+            { "name": "OK DEPT OF EMERGENCY MGMT", "amount": 5779232, "kind": "g" },
+            { "name": "YUKON SCHOOL DISTRICT", "amount": 5468584, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 30", "amount": 5319087, "kind": "g" },
+            { "name": "PONCA CITY", "amount": 5204705, "kind": "g" },
+            { "name": "KI BOIS COMMUNITY ACTION FOUNDATION INC", "amount": 5156967, "kind": "o" }
+          ],
+          "otherNamed": 426580982,
+          "notNamed": 138626606
+        }
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "Federal fiscal year 2020 (October 2019 to September 2020)",
+        "settled": true,
+        "total": 378885392,
+        "count": 3251,
+        "recipients": {
+          "rows": [
+            { "name": "STATE DEPARTMENT OF EDUCATION", "amount": 10902345, "kind": "g" },
+            { "name": "UNIVERSITY OF OKLAHOMA", "amount": 9013434, "kind": "o" },
+            { "name": "OK DEPT OF EMERGENCY MGMT", "amount": 7464731, "kind": "g" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT 1 OF TULSA COUNTY",
+              "amount": 6560464,
+              "kind": "g"
+            },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT #9 TULSA COUNTY OK",
+              "amount": 6254151,
+              "kind": "g"
+            },
+            { "name": "OKLAHOMA, STATE OF", "amount": 5082000, "kind": "g" },
+            { "name": "OKLAHOMA STATE UNIVERSITY", "amount": 4528599, "kind": "g" },
+            { "name": "COUNTY OF OKLAHOMA", "amount": 4457902, "kind": "g" },
+            { "name": "INDIAN NATIONS COUNCIL OF GOVERMENTS", "amount": 3749846, "kind": "o" },
+            { "name": "OKLAHOMA CITY BOARD OF EDUCATION", "amount": 3491253, "kind": "g" },
+            { "name": "LAWTON PUBLIC SCHOOL", "amount": 3324616, "kind": "o" },
+            { "name": "THE OKLAHOMA MENTAL HEALTH COUNCIL", "amount": 3309928, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I-29", "amount": 3205079, "kind": "g" },
+            {
+              "name": "SHAWNEE INDEPENDENT SCHOOL DISTRICT NO. 93",
+              "amount": 3020104,
+              "kind": "g"
+            },
+            {
+              "name": "COUNTY OF CHEROKEE SCHOOL DISTRICT 35 INDEPENDENT",
+              "amount": 2839477,
+              "kind": "g"
+            },
+            { "name": "EASTERN OKLAHOMA DEVELOPMENT DISTRICT", "amount": 2702893, "kind": "g" },
+            { "name": "WANETTE SCHOOL DISTRICT 115", "amount": 2609429, "kind": "g" },
+            { "name": "DEPARTMENT OF ENVIRONMENTAL QUALITY", "amount": 2582332, "kind": "g" },
+            { "name": "ATOKA MUNICIPAL AUTHORITY", "amount": 2473000, "kind": "g" },
+            { "name": "GRAND LAKE MENTAL HEALTH CENTER, INC.", "amount": 2329319, "kind": "o" },
+            { "name": "MOORE INDEPENDENT SCHOOL DISTRICT", "amount": 2253420, "kind": "g" },
+            {
+              "name": "ASSOCIATION OF SOUTH CENTRAL OKLAHOMA GOVERNMENTS",
+              "amount": 2220330,
+              "kind": "o"
+            },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 57 OF GARFIELD COUNTY",
+              "amount": 2216744,
+              "kind": "g"
+            },
+            {
+              "name": "DOMESTIC VIOLENCE INTERVENTION SERVICES, INC.",
+              "amount": 2151953,
+              "kind": "o"
+            },
+            { "name": "EDMOND PUBLIC SCHOOLS", "amount": 2144484, "kind": "o" }
+          ],
+          "otherNamed": 181315445,
+          "notNamed": 96682114
+        }
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "Federal fiscal year 2021 (October 2020 to September 2021)",
+        "settled": true,
+        "total": 3065929942,
+        "count": 6714,
+        "recipients": {
+          "rows": [
+            { "name": "OKLAHOMA CITY BOARD OF EDUCATION", "amount": 317075794, "kind": "g" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT 1 OF TULSA COUNTY",
+              "amount": 253004447,
+              "kind": "g"
+            },
+            {
+              "name": "PUTNAM CITY SCHOOL DISTRICT I-001, OKLAHOMA COUNTY",
+              "amount": 95395833,
+              "kind": "g"
+            },
+            { "name": "COMMUNITY STRATEGIES, INC.", "amount": 88495422, "kind": "o" },
+            { "name": "LAWTON PUBLIC SCHOOL", "amount": 68689185, "kind": "o" },
+            { "name": "MIDWEST CITY PUBLIC SCHOOLS I-52", "amount": 59536427, "kind": "g" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT #9 TULSA COUNTY OK",
+              "amount": 55452399,
+              "kind": "g"
+            },
+            { "name": "MOORE INDEPENDENT SCHOOL DISTRICT", "amount": 47084699, "kind": "g" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 20 OF MUSKOGEE COUNTY OK",
+              "amount": 44724949,
+              "kind": "g"
+            },
+            { "name": "EDMOND PUBLIC SCHOOLS", "amount": 42797347, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I3", "amount": 39935022, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I-29", "amount": 38648462, "kind": "g" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 57 OF GARFIELD COUNTY",
+              "amount": 25734438,
+              "kind": "g"
+            },
+            { "name": "JENKS INDEPENDENT SCHOOL", "amount": 24763594, "kind": "o" },
+            { "name": "PONCA CITY", "amount": 22828142, "kind": "g" },
+            {
+              "name": "SHAWNEE INDEPENDENT SCHOOL DISTRICT NO. 93",
+              "amount": 21887099,
+              "kind": "g"
+            },
+            { "name": "WESTERN HEIGHTS SCHOOL DISTRICT 41", "amount": 21510163, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 30", "amount": 19768858, "kind": "g" },
+            { "name": "SANTA FE SOUTH SCHOOLS", "amount": 19001030, "kind": "o" },
+            {
+              "name": "COUNTY OF CHEROKEE SCHOOL DISTRICT 35 INDEPENDENT",
+              "amount": 17671779,
+              "kind": "g"
+            },
+            { "name": "MUSTANG PUBLIC SCHOOLS", "amount": 16738837, "kind": "o" },
+            { "name": "STILLWATER SCHOOL DISTRICT 16", "amount": 16591346, "kind": "g" },
+            { "name": "ALTUS PUBLIC SCHOOLS", "amount": 16320124, "kind": "o" },
+            { "name": "ARDMORE CITY SCHOOLS", "amount": 15911774, "kind": "g" },
+            { "name": "DUNCAN SCHOOL DISTRICT I-1", "amount": 14973987, "kind": "g" }
+          ],
+          "otherNamed": 1535793853,
+          "notNamed": 125594932
+        }
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "Federal fiscal year 2022 (October 2021 to September 2022)",
+        "settled": true,
+        "total": 1044078646,
+        "count": 5783,
+        "recipients": {
+          "rows": [
+            { "name": "ADA CITY SCHOOLS", "amount": 82140617, "kind": "g" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT 1 OF TULSA COUNTY",
+              "amount": 49877504,
+              "kind": "g"
+            },
+            { "name": "OKLAHOMA CITY BOARD OF EDUCATION", "amount": 46195494, "kind": "g" },
+            { "name": "NORTHWESTERN ELECTRIC COOPERATIVE INC", "amount": 27582315, "kind": "o" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT #9 TULSA COUNTY OK",
+              "amount": 19751310,
+              "kind": "g"
+            },
+            { "name": "MOORE INDEPENDENT SCHOOL DISTRICT", "amount": 19651977, "kind": "g" },
+            { "name": "EDMOND PUBLIC SCHOOLS", "amount": 18273335, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I3", "amount": 17471202, "kind": "g" },
+            {
+              "name": "PUTNAM CITY SCHOOL DISTRICT I-001, OKLAHOMA COUNTY",
+              "amount": 16419943,
+              "kind": "g"
+            },
+            { "name": "COMMUNITY STRATEGIES, INC.", "amount": 13784100, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I-29", "amount": 13737014, "kind": "g" },
+            { "name": "LAWTON PUBLIC SCHOOL", "amount": 13423066, "kind": "o" },
+            { "name": "MIDWEST CITY PUBLIC SCHOOLS I-52", "amount": 10822355, "kind": "g" },
+            { "name": "JENKS INDEPENDENT SCHOOL", "amount": 10724516, "kind": "o" },
+            { "name": "MUSTANG PUBLIC SCHOOLS", "amount": 9280128, "kind": "o" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 57 OF GARFIELD COUNTY",
+              "amount": 8932882,
+              "kind": "g"
+            },
+            { "name": "GRAND LAKE MENTAL HEALTH CENTER, INC.", "amount": 8482219, "kind": "o" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 20 OF MUSKOGEE COUNTY OK",
+              "amount": 8454532,
+              "kind": "g"
+            },
+            { "name": "WANETTE SCHOOL DISTRICT 115", "amount": 8021932, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT NO 11", "amount": 7014913, "kind": "g" },
+            {
+              "name": "SUPPORTERS OF FAMILIES WITH SICKLE CELL DISEASE INC",
+              "amount": 6000000,
+              "kind": "o"
+            },
+            { "name": "PONCA CITY", "amount": 5828747, "kind": "g" },
+            { "name": "STILLWATER SCHOOL DISTRICT 16", "amount": 5496293, "kind": "g" },
+            { "name": "OK DEPT OF EMERGENCY MGMT", "amount": 5283560, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 30", "amount": 5275969, "kind": "g" }
+          ],
+          "otherNamed": 496382409,
+          "notNamed": 109770314
+        }
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "Federal fiscal year 2023 (October 2022 to September 2023)",
+        "settled": true,
+        "total": 722212905,
+        "count": 4666,
+        "recipients": {
+          "rows": [
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT 1 OF TULSA COUNTY",
+              "amount": 45888747,
+              "kind": "g"
+            },
+            { "name": "OKLAHOMA CITY BOARD OF EDUCATION", "amount": 35671113, "kind": "g" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT #9 TULSA COUNTY OK",
+              "amount": 20818801,
+              "kind": "g"
+            },
+            { "name": "MOORE INDEPENDENT SCHOOL DISTRICT", "amount": 18759867, "kind": "g" },
+            {
+              "name": "PUTNAM CITY SCHOOL DISTRICT I-001, OKLAHOMA COUNTY",
+              "amount": 14871639,
+              "kind": "g"
+            },
+            { "name": "COMMUNITY STRATEGIES, INC.", "amount": 14534832, "kind": "o" },
+            { "name": "OKLAHOMA STATE UNIVERSITY", "amount": 13754831, "kind": "g" },
+            { "name": "EDMOND PUBLIC SCHOOLS", "amount": 13633848, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I3", "amount": 12154751, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I-29", "amount": 10395918, "kind": "g" },
+            { "name": "KI BOIS COMMUNITY ACTION FOUNDATION INC", "amount": 9165252, "kind": "o" },
+            { "name": "JENKS INDEPENDENT SCHOOL", "amount": 9004522, "kind": "o" },
+            { "name": "LAWTON PUBLIC SCHOOL", "amount": 7788318, "kind": "o" },
+            { "name": "GRAND LAKE MENTAL HEALTH CENTER, INC.", "amount": 7274255, "kind": "o" },
+            { "name": "COMMUNITY ACTION DEVELOPMENT CORP", "amount": 7114695, "kind": "o" },
+            { "name": "MIDWEST CITY PUBLIC SCHOOLS I-52", "amount": 6642046, "kind": "g" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 57 OF GARFIELD COUNTY",
+              "amount": 6432905,
+              "kind": "g"
+            },
+            { "name": "MUSTANG PUBLIC SCHOOLS", "amount": 5822921, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT NO 11", "amount": 5704684, "kind": "g" },
+            { "name": "YUKON SCHOOL DISTRICT", "amount": 4568215, "kind": "g" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 20 OF MUSKOGEE COUNTY OK",
+              "amount": 4110049,
+              "kind": "g"
+            },
+            { "name": "STILLWATER SCHOOL DISTRICT 16", "amount": 4088550, "kind": "g" },
+            {
+              "name": "COUNTY OF CHEROKEE SCHOOL DISTRICT 35 INDEPENDENT",
+              "amount": 4016441,
+              "kind": "g"
+            },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 2 OF TULSA COUNTY OKLAHOMA",
+              "amount": 3290912,
+              "kind": "g"
+            },
+            { "name": "TOTAH COMMUNICATIONS INC", "amount": 3244793, "kind": "o" }
+          ],
+          "otherNamed": 329981240,
+          "notNamed": 103478760
+        }
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "Federal fiscal year 2024 (October 2023 to September 2024)",
+        "settled": true,
+        "total": 682670149,
+        "count": 4344,
+        "recipients": {
+          "rows": [
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT 1 OF TULSA COUNTY",
+              "amount": 44645106,
+              "kind": "g"
+            },
+            { "name": "OKLAHOMA CITY BOARD OF EDUCATION", "amount": 43263156, "kind": "g" },
+            { "name": "THE EDMOND PUBLIC WORKS AUTHORITY", "amount": 29920130, "kind": "g" },
+            { "name": "CITY OF LAWTON", "amount": 26339857, "kind": "g" },
+            {
+              "name": "PUTNAM CITY SCHOOL DISTRICT I-001, OKLAHOMA COUNTY",
+              "amount": 18205376,
+              "kind": "g"
+            },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT #9 TULSA COUNTY OK",
+              "amount": 12905123,
+              "kind": "g"
+            },
+            { "name": "LAWTON PUBLIC SCHOOL", "amount": 12706753, "kind": "o" },
+            { "name": "KI BOIS COMMUNITY ACTION FOUNDATION INC", "amount": 12174096, "kind": "o" },
+            { "name": "OKLAHOMA STATE UNIVERSITY", "amount": 10677567, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I3", "amount": 10363246, "kind": "g" },
+            { "name": "MOORE INDEPENDENT SCHOOL DISTRICT", "amount": 10242300, "kind": "g" },
+            { "name": "MIDWEST CITY PUBLIC SCHOOLS I-52", "amount": 9618659, "kind": "g" },
+            { "name": "EDMOND PUBLIC SCHOOLS", "amount": 9346147, "kind": "o" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 57 OF GARFIELD COUNTY",
+              "amount": 7288768,
+              "kind": "g"
+            },
+            { "name": "COMMUNITY STRATEGIES, INC.", "amount": 7035724, "kind": "o" },
+            { "name": "JENKS INDEPENDENT SCHOOL", "amount": 5442695, "kind": "o" },
+            { "name": "COMMUNITY ACTION DEVELOPMENT CORP", "amount": 5260509, "kind": "o" },
+            { "name": "OK DEPT OF EMERGENCY MGMT", "amount": 5150772, "kind": "g" },
+            { "name": "MUSTANG PUBLIC SCHOOLS", "amount": 4335142, "kind": "o" },
+            {
+              "name": "SHAWNEE INDEPENDENT SCHOOL DISTRICT NO. 93",
+              "amount": 4145597,
+              "kind": "g"
+            },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 30", "amount": 3852907, "kind": "g" },
+            { "name": "REGIONAL FOOD BANK OF OKLAHOMA, INC.", "amount": 3789256, "kind": "o" },
+            { "name": "UNIVERSITY OF OKLAHOMA", "amount": 3694183, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT NO 11", "amount": 3662060, "kind": "g" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 2 OF TULSA COUNTY OKLAHOMA",
+              "amount": 3638406,
+              "kind": "g"
+            }
+          ],
+          "otherNamed": 308916334,
+          "notNamed": 66050280
+        }
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "Federal fiscal year 2025 (October 2024 to September 2025)",
+        "settled": true,
+        "total": 348743704,
+        "count": 1888,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF LAWTON", "amount": 21000000, "kind": "g" },
+            { "name": "OKLAHOMA STATE UNIVERSITY", "amount": 16119855, "kind": "g" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT 1 OF TULSA COUNTY",
+              "amount": 9985700,
+              "kind": "g"
+            },
+            { "name": "THE EDMOND PUBLIC WORKS AUTHORITY", "amount": 9335000, "kind": "g" },
+            { "name": "GRAND LAKE MENTAL HEALTH CENTER, INC.", "amount": 8336048, "kind": "o" },
+            { "name": "KI BOIS COMMUNITY ACTION FOUNDATION INC", "amount": 7464036, "kind": "o" },
+            { "name": "OKLAHOMA CITY BOARD OF EDUCATION", "amount": 7022231, "kind": "g" },
+            { "name": "OK DEPT OF EMERGENCY MGMT", "amount": 6645117, "kind": "g" },
+            { "name": "CITY OF CLAREMORE", "amount": 5374932, "kind": "g" },
+            {
+              "name": "PUTNAM CITY SCHOOL DISTRICT I-001, OKLAHOMA COUNTY",
+              "amount": 5318205,
+              "kind": "g"
+            },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT #9 TULSA COUNTY OK",
+              "amount": 5241234,
+              "kind": "g"
+            },
+            { "name": "COMMUNITY ACTION DEVELOPMENT CORP", "amount": 5084598, "kind": "o" },
+            { "name": "UNIVERSITY OF OKLAHOMA", "amount": 4507631, "kind": "o" },
+            { "name": "LAWTON PUBLIC SCHOOL", "amount": 3667655, "kind": "o" },
+            { "name": "MOORE INDEPENDENT SCHOOL DISTRICT", "amount": 3494069, "kind": "g" },
+            { "name": "COUNTY OF TULSA", "amount": 3447292, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I3", "amount": 3360612, "kind": "g" },
+            { "name": "UNITED COMMUNITY ACTION PROGRAM INC", "amount": 3051457, "kind": "o" },
+            { "name": "CITY OF SAPULPA", "amount": 2990000, "kind": "g" },
+            { "name": "INDIAN NATIONS COUNCIL OF GOVERMENTS", "amount": 2735386, "kind": "o" },
+            { "name": "EDMOND PUBLIC SCHOOLS", "amount": 2458581, "kind": "o" },
+            { "name": "MIDWEST CITY PUBLIC SCHOOLS I-52", "amount": 2441611, "kind": "g" },
+            { "name": "DURANT SCHOOL DISTRICT 72", "amount": 2259283, "kind": "g" },
+            {
+              "name": "OKTEP: OKLAHOMA TRIBAL ENGAGEMENT PARTNERS LLC",
+              "amount": 2216169,
+              "kind": "o"
+            },
+            {
+              "name": "ASSOCIATION OF SOUTH CENTRAL OKLAHOMA GOVERNMENTS",
+              "amount": 1924296,
+              "kind": "o"
+            }
+          ],
+          "otherNamed": 140061515,
+          "notNamed": 63201191
+        }
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "Federal fiscal year 2026 (October 2025 to September 2026)",
+        "settled": false,
+        "total": 448257704,
+        "count": 1273,
+        "recipients": {
+          "rows": [
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT 1 OF TULSA COUNTY",
+              "amount": 19644091,
+              "kind": "g"
+            },
+            { "name": "TEXHOMA FIBER LLC", "amount": 19410312, "kind": "o" },
+            { "name": "OKLAHOMA CITY BOARD OF EDUCATION", "amount": 17751405, "kind": "g" },
+            {
+              "name": "PUTNAM CITY SCHOOL DISTRICT I-001, OKLAHOMA COUNTY",
+              "amount": 10164676,
+              "kind": "g"
+            },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT #9 TULSA COUNTY OK",
+              "amount": 8108697,
+              "kind": "g"
+            },
+            { "name": "LAWTON PUBLIC SCHOOL", "amount": 7789693, "kind": "o" },
+            { "name": "MOORE INDEPENDENT SCHOOL DISTRICT", "amount": 5640893, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT I3", "amount": 5294779, "kind": "g" },
+            { "name": "MIDWEST CITY PUBLIC SCHOOLS I-52", "amount": 4887842, "kind": "g" },
+            { "name": "KI BOIS COMMUNITY ACTION FOUNDATION INC", "amount": 4695479, "kind": "o" },
+            { "name": "EDMOND PUBLIC SCHOOLS", "amount": 4027395, "kind": "o" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 57 OF GARFIELD COUNTY",
+              "amount": 3756619,
+              "kind": "g"
+            },
+            { "name": "OKLAHOMA STATE UNIVERSITY", "amount": 3711939, "kind": "g" },
+            { "name": "UNIVERSITY OF OKLAHOMA", "amount": 3693416, "kind": "o" },
+            { "name": "JENKS INDEPENDENT SCHOOL", "amount": 3215849, "kind": "o" },
+            { "name": "UNITED COMMUNITY ACTION PROGRAM INC", "amount": 3162125, "kind": "o" },
+            {
+              "name": "INDEPENDENT SCHOOL DISTRICT NO 20 OF MUSKOGEE COUNTY OK",
+              "amount": 3102676,
+              "kind": "g"
+            },
+            { "name": "COMMUNITY ACTION DEVELOPMENT CORP", "amount": 2778751, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 30", "amount": 2601974, "kind": "g" },
+            { "name": "LIFT COMMUNITY ACTION AGENCY INC", "amount": 2465763, "kind": "o" },
+            { "name": "YUKON SCHOOL DISTRICT", "amount": 2320247, "kind": "g" },
+            { "name": "BETHEL PUBLIC SCHOOLS", "amount": 2130811, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT NO 11", "amount": 2012093, "kind": "g" },
+            {
+              "name": "COUNTY OF CHEROKEE SCHOOL DISTRICT 35 INDEPENDENT",
+              "amount": 2006045,
+              "kind": "g"
+            },
+            { "name": "PONCA CITY", "amount": 1981411, "kind": "g" }
+          ],
+          "otherNamed": 160086278,
+          "notNamed": 141816445
+        }
+      }
+    ],
+    "sourceIds": ["usaspending-subawards-ok"],
+    "notes": []
+  },
+  "portals": [],
+  "notes": [
+    "The feeders cover different money and can overlap: a federal subaward a state passes to a nonprofit is also a payment in the state's checkbook, and a state grant program can appear in its own grant dataset and in the checkbook. They are shown side by side and never added together."
+  ]
+}

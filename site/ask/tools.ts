@@ -17,6 +17,7 @@ import type {
   Fig,
 } from "./facts.ts";
 import { getLocal, LOCAL_TOOL } from "./local.ts";
+import { grantsResult } from "./grants-tool.ts";
 import { AGENCY_TOOL, getAgency } from "./agency.ts";
 import type { AskAgencies } from "./agency-facts.ts";
 import type { AskLocal } from "./local-facts.ts";
@@ -567,6 +568,17 @@ export function getCheckbook(facts: Facts, input: Record<string, unknown>): Tool
     summary,
     sources: [{ label: `${place.name}: payees`, href: place.checkbook.href }],
   };
+}
+
+// ---------- grants to organizations ----------
+
+export function getGrants(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const place = load(facts, input["place"]);
+  if ("error" in place) return place;
+  if (place.kind === "federal" || place.grants === undefined || place.grants === null)
+    return { error: `The site has no grants file for ${place.name}.` };
+  const fy = clampInt(input["fiscal_year"], 1900, 2100, 0);
+  return grantsResult(place.name, place.grants, fy === 0 ? null : fy, dollars);
 }
 
 // ---------- every payee (the payee ledger) ----------
@@ -1489,6 +1501,16 @@ export const TOOL_DEFS: readonly ToolDef[] = [
   LOCAL_TOOL,
   AGENCY_TOOL,
   {
+    name: "get_grants",
+    description:
+      "Grants to organizations (nonprofits, businesses and others) a state or city government made, from each record that shows them, kept apart: its checkbook under the source's own grant codes, federal grant money it passed on (subawards reported to USAspending, incomplete), and its own grant dataset where one is published. By year, with the largest recipients and, for the checkbook, the paying agencies. People are never named. The records overlap: never add them together.",
+    input_schema: {
+      type: "object",
+      properties: { place, fiscal_year: { type: "integer" } },
+      required: ["place"],
+    },
+  },
+  {
     name: "get_federal_money",
     description:
       "Federal awards (grants, contracts, loans) obligated for work in a state or city, with per-resident figures, the largest grant programs and agencies, and for a city how much went to the city government itself. Also every federal fiscal year since 2019 by type of award, with the change between two years before and after inflation.",
@@ -1568,6 +1590,7 @@ const RUN: Record<string, (facts: Facts, input: Record<string, unknown>) => Tool
   agency_payees: agencyPayees,
   get_workforce: getWorkforce,
   get_federal_money: getFederalMoney,
+  get_grants: getGrants,
   compare_places: comparePlaces,
   rank_places: rankPlaces,
   why_missing: whyMissing,
@@ -1594,6 +1617,8 @@ export function stepLabel(name: string, input: Record<string, unknown>): string 
       return `Looked up ${str(input["agency"], 30)} in ${p}'s records`;
     case "get_workforce":
       return `Looked up ${p}'s workforce`;
+    case "get_grants":
+      return `Looked up grants ${p} made to organizations`;
     case "get_federal_money":
       return `Looked up federal money for ${p}`;
     case "compare_places":

@@ -5,6 +5,7 @@
 import type { AgencyCrosswalk } from "../../schema/agencies.ts";
 import type { BudgetCensusCrosscheck, BudgetCycleFile } from "../../schema/budgets.ts";
 import type { PayeeLedgerFile } from "../../schema/checkbook-payees.ts";
+import type { GrantsFile } from "../../schema/grants.ts";
 import type { CheckbookFile } from "../../schema/checkbook.ts";
 import type { LocalFile } from "../../schema/local.ts";
 import type { PayrollFile } from "../../schema/payroll.ts";
@@ -31,6 +32,8 @@ export interface ExtraData {
   payroll?: ReadonlyMap<string, PayrollFile>;
   /** Every payee a checkbook paid (data/checkbooks/payees/), where the run wrote a ledger. */
   payees?: ReadonlyMap<string, PayeeLedgerFile>;
+  /** Grants to organizations from up to three records (data/grants/), every state and city. */
+  grants?: ReadonlyMap<string, GrantsFile>;
   /** A state's local governments (data/local/), keyed by state id. */
   local?: ReadonlyMap<string, LocalFile>;
   /** Which checkbook, budget and payroll names are one agency (data/agencies/). */

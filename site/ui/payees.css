@@ -164,3 +164,52 @@
 .pe-h3:first-child {
   margin-top: 0;
 }
+
+/* ---------- Grants (site/pages/grants.ts), under the Payees tab ---------- */
+
+.gr-h2 {
+  margin: var(--space-8) 0 4px;
+  font-size: var(--text-20);
+}
+
+.gr-codes {
+  margin: var(--space-8) 0;
+  padding-left: 1.1em;
+  font-size: var(--text-13);
+}
+
+.gr-codes li + li {
+  margin-top: 2px;
+}
+
+.gr-more summary {
+  margin-top: var(--space-8);
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  cursor: pointer;
+}
+
+/* Three cards to a row on a desktop: the tables fit their card, figures stay on one line. */
+.gr .g2,
+.gr .g3 {
+  align-items: start;
+}
+
+.gr .gr-table {
+  min-width: 0;
+}
+
+.gr .gr-table td {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.gr .gr-summary td {
+  white-space: normal;
+  text-align: left;
+}
+
+.gr .gr-summary td:nth-child(3) {
+  white-space: nowrap;
+  text-align: right;
+}

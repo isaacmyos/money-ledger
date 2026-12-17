@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "placeId": "09",
+  "name": "Connecticut",
+  "kind": "state",
+  "checkbook": {
+    "status": "built",
+    "field": "Account and expense category",
+    "codes": [
+      { "code": "55050", "name": "Pass thru Grant Non-State", "included": true },
+      { "code": "55070", "name": "State Aid Grants", "included": true },
+      { "code": "55054", "name": "ARPA Beneficiary Award", "included": true },
+      { "code": "55051", "name": "Representative Campaign grants", "included": true },
+      { "code": "55052", "name": "Senate Campaign grants", "included": true },
+      { "code": "55053", "name": "Statewide Campaign grants", "included": true }
+    ],
+    "otherExcludedCodes": 0,
+    "years": [
+      {
+        "fiscalYear": 2020,
+        "label": "State fiscal year 2020 (July 2019 to June 2020)",
+        "complete": true,
+        "total": 789870209,
+        "categoryTotal": 789870209,
+        "checkbookTotal": 29423877035,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "State fiscal year 2021 (July 2020 to June 2021)",
+        "complete": true,
+        "total": 1168869848,
+        "categoryTotal": 1168869848,
+        "checkbookTotal": 31352495975,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "State fiscal year 2022 (July 2021 to June 2022)",
+        "complete": true,
+        "total": 1144515769,
+        "categoryTotal": 1144515769,
+        "checkbookTotal": 32684615659,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "State fiscal year 2023 (July 2022 to June 2023)",
+        "complete": true,
+        "total": 1183597502,
+        "categoryTotal": 1183597502,
+        "checkbookTotal": 35188884078,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "State fiscal year 2024 (July 2023 to June 2024)",
+        "complete": true,
+        "total": 1075583903,
+        "categoryTotal": 1075583903,
+        "checkbookTotal": 36102739761,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "State fiscal year 2025 (July 2024 to June 2025)",
+        "complete": true,
+        "total": 1094346466,
+        "categoryTotal": 1094346466,
+        "checkbookTotal": 37989260753,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "State fiscal year 2026 (July 2025 to June 2026)",
+        "complete": true,
+        "total": 1029864332,
+        "categoryTotal": 1029864332,
+        "checkbookTotal": 39832981488,
+        "recipients": null,
+        "byAgency": null
+      }
+    ],
+    "sourceIds": [
+      "ct-open-expenditures-fy2020",
+      "ct-open-expenditures-fy2021",
+      "ct-open-expenditures-fy2022",
+      "ct-open-expenditures-fy2023",
+      "ct-open-expenditures-fy2024",
+      "ct-open-expenditures-fy2025",
+      "ct-open-expenditures-fy2026"
+    ],
+    "notes": [
+      "Counted here: payments under the codes whose own name in the source says grant, aid, subsidy, contribution or subrecipient. The checkbook's Grants to organizations category can hold more (codes counted by agency or payee); each such code is listed with why it is left out.",
+      "Recipients and agencies aren't shown: the checkbook run sums these codes without payees."
+    ]
+  },
+  "subawards": {
+    "prime": "state_government",
+    "method": "Grant subawards (prime award types 02 to 05) whose records carry USAspending's state-government recipient tag, to subrecipients located in CT, by the subaward's date. USAspending's search selects subawards by the recipient tag and the subrecipient's location, not by the prime's name, so this counts subawards the state's agencies made to subrecipients in the state; a few made by another state's agencies to subrecipients here are in it, and subawards the state's agencies made to subrecipients in other states are not.",
+    "years": [
+      {
+        "fiscalYear": 2019,
+        "label": "Federal fiscal year 2019 (October 2018 to September 2019)",
+        "settled": true,
+        "total": 337007181,
+        "count": 863,
+        "recipients": {
+          "rows": [
+            { "name": "CONNECTICUT OFFICE OF EARLY CHILDHOOD", "amount": 27671316, "kind": "o" },
+            { "name": "TORRINGTON, CITY OF", "amount": 20432075, "kind": "g" },
+            { "name": "TOWN OF VERNON", "amount": 19494900, "kind": "g" },
+            { "name": "COMMUNITY RENEWAL TEAM, INC.", "amount": 17952386, "kind": "o" },
+            { "name": "NEW OPPORTUNITIES INC", "amount": 11174587, "kind": "o" },
+            {
+              "name": "THAMES VALLEY COUNCIL FOR COMMUNITY ACTION, INC.",
+              "amount": 10342797,
+              "kind": "o"
+            },
+            { "name": "ALLIANCE FOR COMMUNITY EMPOWERMENT, INC.", "amount": 8105493, "kind": "o" },
+            { "name": "CITY OF NEW HAVEN", "amount": 7588433, "kind": "g" },
+            { "name": "ACCESS AGENCY, INC. THE", "amount": 6652636, "kind": "o" },
+            { "name": "STATE OF CONN DEPARTMENT OF HOUSING", "amount": 6500745, "kind": "g" },
+            { "name": "SAVE THE CHILDREN FEDERATION, INC.", "amount": 6287583, "kind": "o" },
+            {
+              "name": "CONNECTICUT ALLIANCE TO END SEXUAL VIOLENCE, INC.",
+              "amount": 5472973,
+              "kind": "o"
+            },
+            {
+              "name": "CONNECTICUT COALITION AGAINST DOMESTIC VIOLENCE INC",
+              "amount": 5465305,
+              "kind": "o"
+            },
+            { "name": "POMFRET TOWN HALL INC", "amount": 5159600, "kind": "o" },
+            {
+              "name": "THE COMMUNITY ACTION AGENCY OF WESTERN CONNECTICUT, INC.",
+              "amount": 5159338,
+              "kind": "o"
+            },
+            {
+              "name": "HUMAN RESOURCES AGENCY OF NEW BRITAIN, INC.",
+              "amount": 5132308,
+              "kind": "o"
+            },
+            {
+              "name": "EMERGENCY SERVICES AND PUBLIC PROTECTION, DEPARTMENT OF",
+              "amount": 5046787,
+              "kind": "g"
+            },
+            { "name": "CITY OF HARTFORD", "amount": 4072673, "kind": "g" },
+            { "name": "NORWALK, CITY OF", "amount": 3487004, "kind": "g" },
+            { "name": "CITY OF STAMFORD", "amount": 3374459, "kind": "g" },
+            { "name": "TEAM INC", "amount": 3302510, "kind": "o" },
+            {
+              "name": "YALE NEW HAVEN HEALTH SERVICES CORPORATION",
+              "amount": 3250625,
+              "kind": "o"
+            },
+            {
+              "name": "WESTERN CONNECTICUT AREA AGENCY ON AGING, INC.",
+              "amount": 3228650,
+              "kind": "o"
+            },
+            {
+              "name": "AGENCY ON AGING OF SOUTH CENTRAL CONNECTICUT, INC",
+              "amount": 3213113,
+              "kind": "o"
+            },
+            {
+              "name": "EASTERN CONNECTICUT AREA AGENCY ON AGING, INC.",
+              "amount": 3140162,
+              "kind": "o"
+            }
+          ],
+          "otherNamed": 77425654,
+          "notNamed": 58873069
+        }
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "Federal fiscal year 2020 (October 2019 to September 2020)",
+        "settled": true,
+        "total": 393660739,
+        "count": 947,
+        "recipients": {
+          "rows": [
+            { "name": "METROPOLITAN DISTRICT COMMISSION", "amount": 62296000, "kind": "g" },
+            { "name": "CONNECTICUT OFFICE OF EARLY CHILDHOOD", "amount": 26678810, "kind": "o" },
+            { "name": "CITY OF NEW HAVEN", "amount": 11341411, "kind": "g" },
+            {
+              "name": "CONNECTICUT COALITION AGAINST DOMESTIC VIOLENCE INC",
+              "amount": 8738894,
+              "kind": "o"
+            },
+            { "name": "GREATER HARTFORD TRANSIT DISTRICT", "amount": 8147915, "kind": "g" },
+            { "name": "SAVE THE CHILDREN FEDERATION, INC.", "amount": 7974784, "kind": "o" },
+            { "name": "TOWN OF EAST LYME", "amount": 7718424, "kind": "g" },
+            { "name": "HARTFORD SCHOOL DISTRICT", "amount": 6729228, "kind": "g" },
+            { "name": "COMMUNITY RENEWAL TEAM, INC.", "amount": 6638705, "kind": "o" },
+            { "name": "STATE OF CONN DEPARTMENT OF HOUSING", "amount": 6500745, "kind": "g" },
+            {
+              "name": "CONNECTICUT ALLIANCE TO END SEXUAL VIOLENCE, INC.",
+              "amount": 6452403,
+              "kind": "o"
+            },
+            { "name": "BRIDGEPORT SCHOOL DIST", "amount": 5797457, "kind": "g" },
+            {
+              "name": "AGENCY ON AGING OF SOUTH CENTRAL CONNECTICUT, INC",
+              "amount": 5176962,
+              "kind": "o"
+            },
+            {
+              "name": "EASTERN CONNECTICUT AREA AGENCY ON AGING, INC.",
+              "amount": 5136975,
+              "kind": "o"
+            },
+            {
+              "name": "WESTERN CONNECTICUT AREA AGENCY ON AGING, INC.",
+              "amount": 5112868,
+              "kind": "o"
+            },
+            { "name": "UNIVERSITY OF CONNECTICUT", "amount": 4851121, "kind": "o" },
+            { "name": "BRISTOL, CITY OF", "amount": 4746060, "kind": "g" },
+            { "name": "STAMFORD SCHOOLS", "amount": 4020781, "kind": "o" },
+            {
+              "name": "EMERGENCY SERVICES AND PUBLIC PROTECTION, DEPARTMENT OF",
+              "amount": 3966262,
+              "kind": "g"
+            },
+            { "name": "GREATER NEW HAVEN TRANSIT DISTRICT", "amount": 3805596, "kind": "g" },
+            {
+              "name": "CONSOLIDATED SCHOOL DISTRICT OF NEW BRITAIN",
+              "amount": 3308761,
+              "kind": "g"
+            },
+            { "name": "TOWN OF WEST HARTFORD", "amount": 3253179, "kind": "g" },
+            { "name": "CITY OF DANBURY CT", "amount": 2683687, "kind": "g" },
+            { "name": "NORWALK PUBLIC SCHOOLS", "amount": 2470279, "kind": "o" },
+            {
+              "name": "CONNECTICUT ASSOCIATION FOR COMMUNITY ACTION, INC.",
+              "amount": 2462834,
+              "kind": "o"
+            }
+          ],
+          "otherNamed": 112387129,
+          "notNamed": 65263469
+        }
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "Federal fiscal year 2021 (October 2020 to September 2021)",
+        "settled": true,
+        "total": 1450783909,
+        "count": 2345,
+        "recipients": {
+          "rows": [
+            { "name": "HARTFORD SCHOOL DISTRICT", "amount": 162462826, "kind": "g" },
+            {
+              "name": "CONSOLIDATED SCHOOL DISTRICT OF NEW BRITAIN",
+              "amount": 82529316,
+              "kind": "g"
+            },
+            { "name": "BRIDGEPORT SCHOOL DIST", "amount": 64545345, "kind": "g" },
+            { "name": "STAMFORD SCHOOLS", "amount": 57774667, "kind": "o" },
+            { "name": "CITY OF NEW HAVEN", "amount": 54118366, "kind": "g" },
+            { "name": "WATERBURY SCHOOL DISTRICT", "amount": 48160543, "kind": "g" },
+            { "name": "CAPITOL REGION EDUCATION COUNCIL", "amount": 36440413, "kind": "o" },
+            { "name": "EAST HARTFORD PUBLIC SCHOOLS", "amount": 35473692, "kind": "o" },
+            { "name": "NORWICH BOARD OF EDUCATION", "amount": 27051895, "kind": "g" },
+            { "name": "TOWN OF WINDHAM BOARD OF EDUCATION", "amount": 21345541, "kind": "g" },
+            { "name": "NORWALK PUBLIC SCHOOLS", "amount": 20269334, "kind": "o" },
+            { "name": "CONNECTICUT OFFICE OF EARLY CHILDHOOD", "amount": 20009108, "kind": "o" },
+            { "name": "METROPOLITAN DISTRICT COMMISSION", "amount": 13821606, "kind": "g" },
+            { "name": "CITY OF WEST HAVEN", "amount": 13556183, "kind": "g" },
+            { "name": "BRISTOL, CITY OF", "amount": 13202422, "kind": "g" },
+            { "name": "CITY OF BRIDGEPORT", "amount": 12935233, "kind": "g" },
+            {
+              "name": "CONNECTICUT COALITION AGAINST DOMESTIC VIOLENCE INC",
+              "amount": 12390627,
+              "kind": "o"
+            },
+            { "name": "NEW LONDON PUBLIC SCHOOL DISTRICT", "amount": 12332600, "kind": "g" },
+            { "name": "TOWN OF WEST HARTFORD", "amount": 11966508, "kind": "g" },
+            { "name": "MANCHESTER BOARD OF EDUCATION", "amount": 11486611, "kind": "g" },
+            { "name": "TORRINGTON SCHOOL DISTRICT", "amount": 10643985, "kind": "g" },
+            { "name": "STRATFORD BOARD OF EDUCATION", "amount": 10042762, "kind": "g" },
+            {
+              "name": "CITY OF SHELTON, CT, SHELTON CITY SCHOOL DISTRICT",
+              "amount": 8729092,
+              "kind": "g"
+            },
+            { "name": "NAUGATUCK BOROUGH OF", "amount": 8021375, "kind": "g" },
+            { "name": "NAUGATUCK VALLEY HEALTH DISTRICT", "amount": 7035131, "kind": "g" }
+          ],
+          "otherNamed": 381184791,
+          "notNamed": 293253937
+        }
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "Federal fiscal year 2022 (October 2021 to September 2022)",
+        "settled": true,
+        "total": 1526528585,
+        "count": 3141,
+        "recipients": {
+          "rows": [
+            { "name": "CONNECTICUT DEPARTMENT OF EDUCATION", "amount": 175760583, "kind": "g" },
+            { "name": "BRIDGEPORT SCHOOL DIST", "amount": 128376537, "kind": "g" },
+            { "name": "WATERBURY SCHOOL DISTRICT", "amount": 109855373, "kind": "g" },
+            { "name": "CITY OF NEW HAVEN", "amount": 99426255, "kind": "g" },
+            { "name": "CITY OF DANBURY CT", "amount": 36561016, "kind": "g" },
+            { "name": "NORWALK PUBLIC SCHOOLS", "amount": 36167826, "kind": "o" },
+            { "name": "CONNECTICUT OFFICE OF EARLY CHILDHOOD", "amount": 33348513, "kind": "o" },
+            { "name": "BRISTOL, CITY OF", "amount": 27224223, "kind": "g" },
+            { "name": "CITY OF WEST HAVEN", "amount": 26908819, "kind": "g" },
+            { "name": "HARTFORD SCHOOL DISTRICT", "amount": 24848771, "kind": "g" },
+            { "name": "MANCHESTER BOARD OF EDUCATION", "amount": 23836634, "kind": "g" },
+            { "name": "FRONTIER COMMUNICATIONS OF INDIANA LLC", "amount": 23648921, "kind": "o" },
+            { "name": "STRATFORD BOARD OF EDUCATION", "amount": 22392898, "kind": "g" },
+            { "name": "TOWN OF WEST HARTFORD", "amount": 18259899, "kind": "g" },
+            { "name": "STAMFORD SCHOOLS", "amount": 15946008, "kind": "o" },
+            {
+              "name": "CONSOLIDATED SCHOOL DISTRICT OF NEW BRITAIN",
+              "amount": 13354859,
+              "kind": "g"
+            },
+            { "name": "MIDDLETOWN PUBLIC SCHOOLS", "amount": 12831689, "kind": "o" },
+            { "name": "TOWN OF ENFIELD BOARD OF EDUCATION", "amount": 12483326, "kind": "g" },
+            { "name": "GROTON BOARD OF EDUCATION", "amount": 11381530, "kind": "g" },
+            { "name": "GREENWICH, TOWN OF", "amount": 10415924, "kind": "g" },
+            { "name": "FAIRFIELD PUBLIC SCHOOLS", "amount": 10380635, "kind": "o" },
+            { "name": "THE WORKPLACE INC", "amount": 10288439, "kind": "o" },
+            { "name": "MILFORD BOARD OF EDUCATION", "amount": 10016223, "kind": "g" },
+            { "name": "SOUTHINGTON BOARD OF EDUCATION", "amount": 9220371, "kind": "g" },
+            { "name": "EAST HARTFORD PUBLIC SCHOOLS", "amount": 9139527, "kind": "o" }
+          ],
+          "otherNamed": 396706674,
+          "notNamed": 217747112
+        }
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "Federal fiscal year 2023 (October 2022 to September 2023)",
+        "settled": true,
+        "total": 886067969,
+        "count": 1920,
+        "recipients": {
+          "rows": [
+            { "name": "CONNECTICUT DEPARTMENT OF EDUCATION", "amount": 186929819, "kind": "g" },
+            { "name": "CONNECTICUT OFFICE OF EARLY CHILDHOOD", "amount": 26678810, "kind": "o" },
+            { "name": "BRIDGEPORT SCHOOL DIST", "amount": 26001490, "kind": "g" },
+            { "name": "CITY OF NEW HAVEN", "amount": 25128663, "kind": "g" },
+            { "name": "HARTFORD SCHOOL DISTRICT", "amount": 23889235, "kind": "g" },
+            { "name": "WATERBURY SCHOOL DISTRICT", "amount": 19863446, "kind": "g" },
+            { "name": "TOWN OF NORTH HAVEN", "amount": 15246671, "kind": "g" },
+            { "name": "COMMUNITY RENEWAL TEAM, INC.", "amount": 13168507, "kind": "o" },
+            { "name": "BRISTOL, CITY OF", "amount": 12734260, "kind": "g" },
+            { "name": "STAMFORD SCHOOLS", "amount": 12711855, "kind": "o" },
+            {
+              "name": "CONSOLIDATED SCHOOL DISTRICT OF NEW BRITAIN",
+              "amount": 11787686,
+              "kind": "g"
+            },
+            {
+              "name": "THAMES VALLEY COUNCIL FOR COMMUNITY ACTION, INC.",
+              "amount": 11754407,
+              "kind": "o"
+            },
+            { "name": "NEW OPPORTUNITIES INC", "amount": 11428513, "kind": "o" },
+            { "name": "CITY OF DANBURY CT", "amount": 9479357, "kind": "g" },
+            { "name": "NORWALK PUBLIC SCHOOLS", "amount": 8097593, "kind": "o" },
+            { "name": "ACCESS AGENCY, INC. THE", "amount": 7733979, "kind": "o" },
+            { "name": "CITY OF WEST HAVEN", "amount": 6421850, "kind": "g" },
+            { "name": "ALLIANCE FOR COMMUNITY EMPOWERMENT, INC.", "amount": 6393265, "kind": "o" },
+            {
+              "name": "EMERGENCY SERVICES AND PUBLIC PROTECTION, DEPARTMENT OF",
+              "amount": 5888652,
+              "kind": "g"
+            },
+            { "name": "STRATFORD BOARD OF EDUCATION", "amount": 5637667, "kind": "g" },
+            {
+              "name": "THE COMMUNITY ACTION AGENCY OF WESTERN CONNECTICUT, INC.",
+              "amount": 5353518,
+              "kind": "o"
+            },
+            {
+              "name": "CONNECTICUT COALITION AGAINST DOMESTIC VIOLENCE INC",
+              "amount": 5065475,
+              "kind": "o"
+            },
+            { "name": "CAPITAL WORKFORCE PARTNERS, INC.", "amount": 4891117, "kind": "o" },
+            { "name": "TEAM INC", "amount": 4858259, "kind": "o" },
+            { "name": "TOWN OF WEST HARTFORD", "amount": 4852483, "kind": "g" }
+          ],
+          "otherNamed": 207355068,
+          "notNamed": 206716324
+        }
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "Federal fiscal year 2024 (October 2023 to September 2024)",
+        "settled": true,
+        "total": 651001031,
+        "count": 1877,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF NORWICH", "amount": 47339000, "kind": "g" },
+            { "name": "CITY OF NEW HAVEN", "amount": 39070511, "kind": "g" },
+            { "name": "WATERBURY SCHOOL DISTRICT", "amount": 20621829, "kind": "g" },
+            { "name": "STAMFORD SCHOOLS", "amount": 12453526, "kind": "o" },
+            {
+              "name": "CONNECTICUT TECHNICAL EDUCATION AND CAREER SYSTEM",
+              "amount": 9925928,
+              "kind": "o"
+            },
+            { "name": "CITY OF DANBURY CT", "amount": 9787834, "kind": "g" },
+            { "name": "NORWALK PUBLIC SCHOOLS", "amount": 9752838, "kind": "o" },
+            { "name": "CAPITAL WORKFORCE PARTNERS, INC.", "amount": 9034554, "kind": "o" },
+            { "name": "HARTFORD SCHOOL DISTRICT", "amount": 7657643, "kind": "g" },
+            { "name": "BRISTOL, CITY OF", "amount": 7579074, "kind": "g" },
+            { "name": "BRIDGEPORT SCHOOL DIST", "amount": 7381210, "kind": "g" },
+            { "name": "CITY OF WEST HAVEN", "amount": 6419236, "kind": "g" },
+            { "name": "CITY OF NEW LONDON", "amount": 6375590, "kind": "g" },
+            {
+              "name": "CONNECTICUT ALLIANCE TO END SEXUAL VIOLENCE, INC.",
+              "amount": 6336900,
+              "kind": "o"
+            },
+            { "name": "CITY OF NEW BRITAIN", "amount": 5970772, "kind": "g" },
+            { "name": "CAPITOL REGION EDUCATION COUNCIL", "amount": 5924773, "kind": "o" },
+            { "name": "UNIVERSITY OF CONNECTICUT", "amount": 5894437, "kind": "o" },
+            { "name": "STRATFORD BOARD OF EDUCATION", "amount": 5655972, "kind": "g" },
+            { "name": "WORKFORCE ALLIANCE, INC.", "amount": 5477933, "kind": "o" },
+            { "name": "THE WORKPLACE INC", "amount": 5371087, "kind": "o" },
+            { "name": "MIDDLETOWN PUBLIC SCHOOLS", "amount": 5075811, "kind": "o" },
+            { "name": "TOWN OF WINDHAM BOARD OF EDUCATION", "amount": 4659910, "kind": "g" },
+            { "name": "TOWN OF WEST HARTFORD", "amount": 4658480, "kind": "g" },
+            { "name": "NAUGATUCK VALLEY HEALTH DISTRICT", "amount": 4377734, "kind": "g" },
+            {
+              "name": "SOUTH CENTRAL CONNECTICUT REGIONAL WATER AUTHORITY",
+              "amount": 4374240,
+              "kind": "g"
+            }
+          ],
+          "otherNamed": 183096932,
+          "notNamed": 210727277
+        }
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "Federal fiscal year 2025 (October 2024 to September 2025)",
+        "settled": true,
+        "total": 788676446,
+        "count": 1564,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF NORWICH", "amount": 27860000, "kind": "g" },
+            { "name": "CONNECTICUT OFFICE OF EARLY CHILDHOOD", "amount": 26678810, "kind": "o" },
+            { "name": "CITY OF NEW HAVEN", "amount": 24282054, "kind": "g" },
+            { "name": "WATERBURY SCHOOL DISTRICT", "amount": 20452773, "kind": "g" },
+            { "name": "NEW OPPORTUNITIES INC", "amount": 20166850, "kind": "o" },
+            { "name": "COMMUNITY RENEWAL TEAM, INC.", "amount": 16460386, "kind": "o" },
+            { "name": "CITY OF WATERBURY", "amount": 15411158, "kind": "g" },
+            {
+              "name": "THAMES VALLEY COUNCIL FOR COMMUNITY ACTION, INC.",
+              "amount": 12473128,
+              "kind": "o"
+            },
+            { "name": "STAMFORD SCHOOLS", "amount": 12194334, "kind": "o" },
+            {
+              "name": "CONNECTICUT TECHNICAL EDUCATION AND CAREER SYSTEM",
+              "amount": 10444534,
+              "kind": "o"
+            },
+            { "name": "CITY OF DANBURY CT", "amount": 9899585, "kind": "g" },
+            { "name": "ALLIANCE FOR COMMUNITY EMPOWERMENT, INC.", "amount": 9704185, "kind": "o" },
+            { "name": "AQUARION WATER CO OF CONNECTICUT", "amount": 8691218, "kind": "o" },
+            { "name": "NORWALK PUBLIC SCHOOLS", "amount": 8433008, "kind": "o" },
+            { "name": "BRISTOL, CITY OF", "amount": 7580444, "kind": "g" },
+            { "name": "COMMUNITY HEALTH RESOURCES INC", "amount": 7553384, "kind": "o" },
+            { "name": "STATE OF CONN DEPARTMENT OF HOUSING", "amount": 7478584, "kind": "g" },
+            {
+              "name": "HUMAN RESOURCES AGENCY OF NEW BRITAIN, INC.",
+              "amount": 7191456,
+              "kind": "o"
+            },
+            { "name": "TEAM INC", "amount": 6560405, "kind": "o" },
+            { "name": "CITY OF WEST HAVEN", "amount": 6071232, "kind": "g" },
+            {
+              "name": "THE COMMUNITY ACTION AGENCY OF WESTERN CONNECTICUT, INC.",
+              "amount": 5714629,
+              "kind": "o"
+            },
+            { "name": "ACCESS AGENCY, INC. THE", "amount": 5630626, "kind": "o" },
+            { "name": "CAPITOL REGION EDUCATION COUNCIL", "amount": 5519131, "kind": "o" },
+            { "name": "CITY OF NEW LONDON", "amount": 5343146, "kind": "g" },
+            { "name": "STRATFORD BOARD OF EDUCATION", "amount": 5297587, "kind": "g" }
+          ],
+          "otherNamed": 207219568,
+          "notNamed": 288364231
+        }
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "Federal fiscal year 2026 (October 2025 to September 2026)",
+        "settled": false,
+        "total": 445165107,
+        "count": 2414,
+        "recipients": {
+          "rows": [
+            {
+              "name": "CITY OF NORWICH DEPARTMENT OF PUBLIC UTILITIES",
+              "amount": 30179000,
+              "kind": "g"
+            },
+            { "name": "CITY OF NEW HAVEN", "amount": 16029891, "kind": "g" },
+            { "name": "WATERBURY SCHOOL DISTRICT", "amount": 9837926, "kind": "g" },
+            { "name": "CITY OF NEW LONDON", "amount": 8056681, "kind": "g" },
+            { "name": "CITY OF DANBURY CT", "amount": 8023899, "kind": "g" },
+            { "name": "STAMFORD SCHOOLS", "amount": 6967955, "kind": "o" },
+            {
+              "name": "CONNECTICUT TECHNICAL EDUCATION AND CAREER SYSTEM",
+              "amount": 5877890,
+              "kind": "o"
+            },
+            {
+              "name": "CONNECTICUT ALLIANCE TO END SEXUAL VIOLENCE, INC.",
+              "amount": 5375061,
+              "kind": "o"
+            },
+            { "name": "CAPITOL REGION EDUCATION COUNCIL", "amount": 5093924, "kind": "o" },
+            {
+              "name": "CONNECTICUT COALITION AGAINST DOMESTIC VIOLENCE INC",
+              "amount": 4964514,
+              "kind": "o"
+            },
+            { "name": "BRISTOL, CITY OF", "amount": 4506786, "kind": "g" },
+            { "name": "NORWALK PUBLIC SCHOOLS", "amount": 4444497, "kind": "o" },
+            { "name": "TOWN OF WINDHAM", "amount": 3818454, "kind": "g" },
+            { "name": "CAPITAL WORKFORCE PARTNERS, INC.", "amount": 3476862, "kind": "o" },
+            { "name": "HAMDEN POLICE DEPARTMENT", "amount": 3384080, "kind": "g" },
+            { "name": "THE WORKPLACE INC", "amount": 3162489, "kind": "o" },
+            { "name": "CAPITAL PREP CHARTER SCHOOLS NY", "amount": 3018760, "kind": "o" },
+            { "name": "WORKFORCE ALLIANCE, INC.", "amount": 2926054, "kind": "o" },
+            { "name": "CITY OF HARTFORD", "amount": 2831885, "kind": "g" },
+            { "name": "CITY OF WEST HAVEN", "amount": 2817967, "kind": "g" },
+            { "name": "STRATFORD BOARD OF EDUCATION", "amount": 2734258, "kind": "g" },
+            {
+              "name": "EMERGENCY SERVICES AND PUBLIC PROTECTION, DEPARTMENT OF",
+              "amount": 2733688,
+              "kind": "g"
+            },
+            { "name": "TOWN OF WATERTOWN", "amount": 2697168, "kind": "g" },
+            {
+              "name": "NORTHWEST REGIONAL WORKFORCE INVESTMENT BOARD, INC",
+              "amount": 2530738,
+              "kind": "o"
+            },
+            { "name": "NAUGATUCK VALLEY HEALTH DISTRICT", "amount": 2530367, "kind": "g" }
+          ],
+          "otherNamed": 66575153,
+          "notNamed": 230569160
+        }
+      }
+    ],
+    "sourceIds": ["usaspending-subawards-ct"],
+    "notes": []
+  },
+  "portals": [],
+  "notes": [
+    "The feeders cover different money and can overlap: a federal subaward a state passes to a nonprofit is also a payment in the state's checkbook, and a state grant program can appear in its own grant dataset and in the checkbook. They are shown side by side and never added together."
+  ]
+}

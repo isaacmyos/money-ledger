@@ -35,6 +35,7 @@ import { validateCityPensionFile, validateStatePensionFile } from "../schema/pen
 import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.ts";
 import { validatePayrollFile, type PayrollFile } from "../schema/payroll.ts";
 import { validateLocalFile } from "../schema/local.ts";
+import { validateGrantsFile, type GrantsFile } from "../schema/grants.ts";
 import { validateAgencyCrosswalk, type AgencyCrosswalk } from "../schema/agencies.ts";
 import { LocalFiles } from "./local-files.ts";
 import type { ExtraData, PensionFile, PlaceBudgets } from "./pages/extras-data.ts";
@@ -300,6 +301,8 @@ async function loadExtras(
     );
   // The payee ledgers beside the checkbooks (data/checkbooks/payees/), read alongside them.
   const ledgers = read<PayeeLedgerFile>(join("checkbooks", "payees"), validatePayeeLedger);
+  // Grants to organizations (data/grants/), for the Grants page under the Payees tab.
+  const grantFiles = read<GrantsFile>("grants", validateGrantsFile);
   ledgers.catch(() => undefined);
   // A state's local governments (data/local/<fips>.json), for its Local tab: read alongside too.
   // Checked one at a time and then let go (site/local-files.ts reads each again when needed):
@@ -356,6 +359,7 @@ async function loadExtras(
   return {
     checkbooks: new Map(checkbooks),
     payees: new Map(payees),
+    grants: new Map(await grantFiles),
     workforce: new Map(workforce),
     payroll: new Map(payroll),
     local,

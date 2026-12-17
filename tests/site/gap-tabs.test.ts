@@ -276,6 +276,11 @@ describe("data/gaps.json", () => {
         // A newly blocked route needs a reader-facing reason in data/gaps.json.
         if (data.gaps?.get(`${id} ${dataset}`) === undefined) missing.push(`${id} ${dataset}`);
       }
+      // A place's own grant dataset that isn't built says why on its Grants page.
+      if (inv.items["grants"]?.blocked === true) {
+        blocked.add(`${id} grants`);
+        if (data.gaps?.get(`${id} grants`) === undefined) missing.push(`${id} grants`);
+      }
     }
     expect(missing).toEqual([]);
     // And every reason is for a route the inventory marks blocked. Local-government reasons

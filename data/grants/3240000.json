@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3240000",
+  "name": "Las Vegas",
+  "kind": "city",
+  "checkbook": {
+    "status": "built",
+    "field": "Activity",
+    "codes": [
+      { "code": "General Contributions", "name": "General Contributions", "included": true },
+      { "code": "Loans / Grants", "name": "Loans / Grants", "included": true },
+      { "code": "Other Contributions", "name": "Other Contributions", "included": true },
+      { "code": "Sponsorships", "name": "Sponsorships", "included": true },
+      { "code": "Donations", "name": "Donations", "included": true },
+      { "code": "Non- Governmental Grants", "name": "Non- Governmental Grants", "included": true },
+      {
+        "code": "Drawdown Requests",
+        "name": "Drawdown Requests",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      },
+      {
+        "code": "N.R.S 19.031 Senior Citizens",
+        "name": "N.R.S 19.031 Senior Citizens",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      }
+    ],
+    "otherExcludedCodes": 0,
+    "years": [
+      {
+        "fiscalYear": 2015,
+        "label": "City fiscal year 2015 (July 2014 to June 2015)",
+        "complete": true,
+        "total": 800681,
+        "categoryTotal": 9045875,
+        "checkbookTotal": 240164607,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2016,
+        "label": "City fiscal year 2016 (July 2015 to June 2016)",
+        "complete": true,
+        "total": 862639,
+        "categoryTotal": 8763577,
+        "checkbookTotal": 278932252,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2017,
+        "label": "City fiscal year 2017 (July 2016 to June 2017)",
+        "complete": true,
+        "total": 879829,
+        "categoryTotal": 7227178,
+        "checkbookTotal": 260153711,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2018,
+        "label": "City fiscal year 2018 (July 2017 to June 2018)",
+        "complete": true,
+        "total": 506581,
+        "categoryTotal": 4688430,
+        "checkbookTotal": 284381834,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2019,
+        "label": "City fiscal year 2019 (July 2018 to June 2019)",
+        "complete": true,
+        "total": 343395,
+        "categoryTotal": 7114235,
+        "checkbookTotal": 286582584,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "City fiscal year 2020 (July 2019 to June 2020)",
+        "complete": true,
+        "total": 107544,
+        "categoryTotal": 3804201,
+        "checkbookTotal": 383866732,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "City fiscal year 2021 (July 2020 to June 2021)",
+        "complete": true,
+        "total": 695741,
+        "categoryTotal": 8174209,
+        "checkbookTotal": 347217350,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "City fiscal year 2022 (July 2021 to June 2022)",
+        "complete": true,
+        "total": 1635742,
+        "categoryTotal": 7452330,
+        "checkbookTotal": 365698055,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "City fiscal year 2023 (July 2022 to June 2023)",
+        "complete": true,
+        "total": 2304066,
+        "categoryTotal": 8083240,
+        "checkbookTotal": 410126229,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "City fiscal year 2024 (July 2023 to June 2024)",
+        "complete": true,
+        "total": 10762229,
+        "categoryTotal": 15425850,
+        "checkbookTotal": 455826429,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "City fiscal year 2025 (July 2024 to June 2025)",
+        "complete": true,
+        "total": 7257876,
+        "categoryTotal": 13069977,
+        "checkbookTotal": 616821558,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "City fiscal year 2026 (July 2025 to June 2026)",
+        "complete": true,
+        "total": 6924005,
+        "categoryTotal": 18003330,
+        "checkbookTotal": 442230724,
+        "recipients": null,
+        "byAgency": null
+      }
+    ],
+    "sourceIds": [
+      "lasvegas-open-checkbook-fy2015",
+      "lasvegas-open-checkbook-fy2016",
+      "lasvegas-open-checkbook-fy2017",
+      "lasvegas-open-checkbook-fy2018",
+      "lasvegas-open-checkbook-fy2019",
+      "lasvegas-open-checkbook-fy2020",
+      "lasvegas-open-checkbook-fy2021",
+      "lasvegas-open-checkbook-fy2022",
+      "lasvegas-open-checkbook-fy2023",
+      "lasvegas-open-checkbook-fy2024",
+      "lasvegas-open-checkbook-fy2025",
+      "lasvegas-open-checkbook-fy2026"
+    ],
+    "notes": [
+      "Counted here: payments under the codes whose own name in the source says grant, aid, subsidy, contribution or subrecipient. The checkbook's Grants to organizations category can hold more (codes counted by agency or payee); each such code is listed with why it is left out.",
+      "Recipients and agencies aren't shown: the checkbook run sums these codes without payees."
+    ]
+  },
+  "subawards": {
+    "prime": "city_government",
+    "method": "Grant subawards (prime award types 02 to 05) under the city government's own prime grants: its 152 prime grants found by its 1 UEI in USAspending (the city-government UEIs on the Federal money tab), and every subaward reported under them listed one by one, by the subaward's date.",
+    "years": [
+      {
+        "fiscalYear": 2019,
+        "label": "Federal fiscal year 2019 (October 2018 to September 2019)",
+        "settled": true,
+        "total": 4529354,
+        "count": 26,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF LAS VEGAS", "amount": 2673811, "kind": "g" },
+            { "name": "WOMEN'S DEVELOPMENT CENTER", "amount": 200000, "kind": "o" },
+            { "name": "AFFORDABLE HOUSING PROGRAMS INC", "amount": 193287, "kind": "o" },
+            { "name": "GOLDEN RAINBOW OF NEVADA, INC.", "amount": 150000, "kind": "o" },
+            { "name": "REBUILDING TOGETHER SOUTHERN NEVADA", "amount": 150000, "kind": "o" },
+            { "name": "COMMUNITY COUNSELING CENTER", "amount": 100000, "kind": "o" },
+            {
+              "name": "GAY AND LESBIAN COMMUNITY CENTER OF SOUTHERN NEVADA, INC.",
+              "amount": 100000,
+              "kind": "o"
+            },
+            { "name": "CATHOLIC CHARITIES OF SOUTHERN NEVADA", "amount": 92000, "kind": "o" },
+            { "name": "BOYS TOWN NEVADA, INC.", "amount": 82018, "kind": "o" },
+            { "name": "LUTHERAN SOCIAL SERVICES OF NEVADA", "amount": 81727, "kind": "o" },
+            { "name": "HELP OF SOUTHERN NEVADA", "amount": 78500, "kind": "o" },
+            {
+              "name": "ST JUDES RANCH FOR CHILDREN - NEVADA REGION INC",
+              "amount": 68250,
+              "kind": "o"
+            },
+            { "name": "THE SHADE TREE, INCORPORATED", "amount": 60577, "kind": "o" },
+            { "name": "NEVADA PARTNERSHIP FOR HOMELESS YOUTH", "amount": 54217, "kind": "o" },
+            { "name": "HELPING HANDS OF VEGAS VALLEY", "amount": 49500, "kind": "o" },
+            { "name": "JEWISH FAMILY SERVICE AGENCY", "amount": 37000, "kind": "o" },
+            {
+              "name": "CLARK COUNTY PUBLIC EDUCATION FOUNDATION, INC",
+              "amount": 24067,
+              "kind": "o"
+            },
+            { "name": "CLARK COUNTY LAW FOUNDATION", "amount": 18000, "kind": "o" },
+            { "name": "TECH IMPACT", "amount": 17000, "kind": "o" }
+          ],
+          "otherNamed": 0,
+          "notNamed": 299400
+        }
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "Federal fiscal year 2020 (October 2019 to September 2020)",
+        "settled": true,
+        "total": 5357478,
+        "count": 23,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF LAS VEGAS", "amount": 1974582, "kind": "g" },
+            { "name": "CPLC NEVADA INC", "amount": 695438, "kind": "o" },
+            { "name": "WOMEN'S DEVELOPMENT CENTER", "amount": 500000, "kind": "o" },
+            { "name": "REBUILDING TOGETHER SOUTHERN NEVADA", "amount": 400000, "kind": "o" },
+            { "name": "ACCESS TO HEALTHCARE NETWORK, INC.", "amount": 340000, "kind": "o" },
+            { "name": "ECONOMIC OPPORTUNITY BOARD OF CLARK COUNTY", "amount": 200000, "kind": "g" },
+            { "name": "HORIZON RIDGE CLINIC LLC", "amount": 150000, "kind": "o" },
+            { "name": "GOLDEN RAINBOW OF NEVADA, INC.", "amount": 110000, "kind": "o" },
+            {
+              "name": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF SOUTHERN NEVADA",
+              "amount": 95353,
+              "kind": "o"
+            },
+            { "name": "HELP OF SOUTHERN NEVADA", "amount": 80000, "kind": "o" },
+            {
+              "name": "NEIGHBORHOOD HOUSING SERVICE OF SOUTHERN NAVADA INC",
+              "amount": 71950,
+              "kind": "o"
+            },
+            { "name": "NEVADA PARTNERSHIP FOR HOMELESS YOUTH", "amount": 54500, "kind": "o" }
+          ],
+          "otherNamed": -1,
+          "notNamed": 685656
+        }
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "Federal fiscal year 2021 (October 2020 to September 2021)",
+        "settled": true,
+        "total": 5701915,
+        "count": 16,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF LAS VEGAS", "amount": 3382216, "kind": "g" },
+            { "name": "NEVADA HAND INC", "amount": 1206713, "kind": "o" },
+            {
+              "name": "ROCHESTER VOLUNTEERS OF AMERICA ELDERLY HOUSING II INC",
+              "amount": 291704,
+              "kind": "o"
+            },
+            { "name": "REBUILDING TOGETHER SOUTHERN NEVADA", "amount": 150000, "kind": "o" },
+            {
+              "name": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF SOUTHERN NEVADA",
+              "amount": 95353,
+              "kind": "o"
+            },
+            { "name": "HELP OF SOUTHERN NEVADA", "amount": 80000, "kind": "o" },
+            { "name": "NEVADA PARTNERSHIP FOR HOMELESS YOUTH", "amount": 54500, "kind": "o" },
+            { "name": "CATHOLIC CHARITIES OF SOUTHERN NEVADA", "amount": 50000, "kind": "o" },
+            { "name": "GOODWILL INDUSTRIES OF SOUTHERN NEVADA INC", "amount": 50000, "kind": "o" },
+            { "name": "JEWISH FAMILY SERVICE AGENCY", "amount": 50000, "kind": "o" }
+          ],
+          "otherNamed": 0,
+          "notNamed": 291429
+        }
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "Federal fiscal year 2022 (October 2021 to September 2022)",
+        "settled": true,
+        "total": 11552657,
+        "count": 7,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF LAS VEGAS", "amount": 11290204, "kind": "g" },
+            { "name": "WOMEN'S DEVELOPMENT CENTER", "amount": 208989, "kind": "o" },
+            {
+              "name": "NEIGHBORHOOD HOUSING SERVICE OF SOUTHERN NAVADA INC",
+              "amount": 53465,
+              "kind": "o"
+            }
+          ],
+          "otherNamed": -1,
+          "notNamed": 0
+        }
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "Federal fiscal year 2023 (October 2022 to September 2023)",
+        "settled": true,
+        "total": 9100589,
+        "count": 23,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF LAS VEGAS", "amount": 8097585, "kind": "g" },
+            { "name": "REBUILDING TOGETHER SOUTHERN NEVADA", "amount": 150000, "kind": "o" },
+            { "name": "HELPING HANDS OF VEGAS VALLEY", "amount": 104980, "kind": "o" },
+            { "name": "CARIDAD INC.", "amount": 100000, "kind": "o" },
+            { "name": "CATHOLIC CHARITIES OF SOUTHERN NEVADA", "amount": 63480, "kind": "o" },
+            { "name": "JEWISH FAMILY SERVICE AGENCY", "amount": 63480, "kind": "o" },
+            {
+              "name": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF SOUTHERN NEVADA",
+              "amount": 63480,
+              "kind": "o"
+            },
+            { "name": "HELP OF SOUTHERN NEVADA", "amount": 62480, "kind": "o" },
+            { "name": "GOODWILL INDUSTRIES OF SOUTHERN NEVADA INC", "amount": 50000, "kind": "o" },
+            { "name": "NEVADA PARTNERSHIP FOR HOMELESS YOUTH", "amount": 50000, "kind": "o" },
+            { "name": "THE JUST ONE PROJECT", "amount": 50000, "kind": "o" },
+            {
+              "name": "EL-SHADDAI REFUGE HOME COMMUNITY DEVELOPMENT CORP",
+              "amount": 42500,
+              "kind": "o"
+            }
+          ],
+          "otherNamed": 0,
+          "notNamed": 202604
+        }
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "Federal fiscal year 2024 (October 2023 to September 2024)",
+        "settled": true,
+        "total": 10569610,
+        "count": 9,
+        "recipients": {
+          "rows": [{ "name": "CITY OF LAS VEGAS", "amount": 10569610, "kind": "g" }],
+          "otherNamed": 0,
+          "notNamed": 0
+        }
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "Federal fiscal year 2025 (October 2024 to September 2025)",
+        "settled": true,
+        "total": 6805996,
+        "count": 20,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF LAS VEGAS", "amount": 1946958, "kind": "g" },
+            { "name": "NEVADA HAND INC", "amount": 1000000, "kind": "o" },
+            { "name": "ACCESS TO HEALTHCARE NETWORK, INC.", "amount": 965650, "kind": "o" },
+            {
+              "name": "MCKNIGHT SENIOR VILLAGE IV LIMITED PARTNERSHIP",
+              "amount": 583745,
+              "kind": "o"
+            },
+            { "name": "OGDEN PINES LP", "amount": 414860, "kind": "o" },
+            { "name": "CPLC NEVADA INC", "amount": 319783, "kind": "o" },
+            { "name": "GOLDEN RAINBOW OF NEVADA, INC", "amount": 300000, "kind": "o" },
+            { "name": "CATHOLIC CHARITIES OF SOUTHERN NEVADA", "amount": 200000, "kind": "o" },
+            { "name": "REBUILDING TOGETHER SOUTHERN NEVADA", "amount": 150000, "kind": "o" },
+            { "name": "SHINE A LIGHT FOUNDATION", "amount": 150000, "kind": "o" },
+            { "name": "THE SHADE TREE, INCORPORATED", "amount": 100000, "kind": "o" },
+            { "name": "JEWISH FAMILY SERVICE AGENCY", "amount": 77700, "kind": "o" },
+            { "name": "DESERT SPRING COMMUNITY RESOURCE CENTER", "amount": 67300, "kind": "o" },
+            { "name": "SUNRISE CHILDRENS FOUNDATION", "amount": 60000, "kind": "o" },
+            {
+              "name": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF SOUTHERN NEVADA",
+              "amount": 50000,
+              "kind": "o"
+            }
+          ],
+          "otherNamed": 0,
+          "notNamed": 420000
+        }
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "Federal fiscal year 2026 (October 2025 to September 2026)",
+        "settled": false,
+        "total": 5582749,
+        "count": 19,
+        "recipients": {
+          "rows": [
+            { "name": "TROPICANA TRAILS LLC", "amount": 1000000, "kind": "o" },
+            { "name": "THE JUST ONE PROJECT", "amount": 948955, "kind": "o" },
+            { "name": "ACCESS TO HEALTHCARE NETWORK, INC.", "amount": 939118, "kind": "o" },
+            { "name": "WOMEN'S DEVELOPMENT CENTER", "amount": 645569, "kind": "o" },
+            { "name": "GOLDEN RAINBOW OF NEVADA, INC", "amount": 642479, "kind": "o" },
+            { "name": "CPLC NEVADA INC", "amount": 429813, "kind": "o" },
+            { "name": "MARBLE MANOR 1, LLC", "amount": 370353, "kind": "o" },
+            { "name": "REBUILDING TOGETHER SOUTHERN NEVADA", "amount": 150000, "kind": "o" },
+            { "name": "JEWISH FAMILY SERVICE AGENCY", "amount": 77700, "kind": "o" },
+            { "name": "AID FOR AIDS OF NEVADA INC", "amount": 70962, "kind": "o" },
+            { "name": "DESERT SPRING COMMUNITY RESOURCE CENTER", "amount": 67300, "kind": "o" },
+            {
+              "name": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF SOUTHERN NEVADA",
+              "amount": 60500,
+              "kind": "o"
+            },
+            { "name": "SUNRISE CHILDRENS FOUNDATION", "amount": 60000, "kind": "o" },
+            { "name": "HELP OF SOUTHERN NEVADA", "amount": 50000, "kind": "o" }
+          ],
+          "otherNamed": 0,
+          "notNamed": 70000
+        }
+      }
+    ],
+    "sourceIds": ["usaspending-subawards-3240000"],
+    "notes": []
+  },
+  "portals": [],
+  "notes": [
+    "The feeders cover different money and can overlap: a federal subaward a state passes to a nonprofit is also a payment in the state's checkbook, and a state grant program can appear in its own grant dataset and in the checkbook. They are shown side by side and never added together."
+  ]
+}

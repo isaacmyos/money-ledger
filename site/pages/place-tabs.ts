@@ -105,6 +105,7 @@ import {
 } from "./extra-tabs.ts";
 import { payrollPages } from "./payroll.ts";
 import { payeePages } from "./payees.ts";
+import { grantsPage } from "./grants.ts";
 import { agencyPages } from "./agencies.ts";
 import { localGapTab, localPages, localTab } from "./local.ts";
 import { agenciesGapTab, budgetGapTab, gapFor, gapSentence, seeIt } from "./gap-tabs.ts";
@@ -1331,6 +1332,13 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
         if (cities(data).some((x) => x.place.stateId === file.place.id))
           pages.push({ path: `${file.place.slug}/cities`, html: renderCities(c) });
       }
+      // Grants to organizations, under the Payees tab: every state and city (pages/grants.ts).
+      const grants = tab.key === "agencies" && html !== "" ? grantsPage(c) : null;
+      if (grants !== null)
+        pages.push({
+          path: grants.path,
+          html: frame(c, "agencies", grants.title, grants.description, grants.body),
+        });
       // The payee ledger's pages under the Payees tab: every payee, and the largest payees.
       const checkbook = tab.key === "agencies" ? extras(data, file).checkbook : null;
       if (checkbook !== null && html !== "")

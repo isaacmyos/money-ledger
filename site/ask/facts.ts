@@ -13,6 +13,7 @@ import { agencyWords } from "../pages/agency-words.ts";
 import { extras, payrollScope } from "../pages/extras-data.ts";
 import { pagePlan } from "../pages/payroll.ts";
 import { payeeLedger, payeePlan, payeesHref } from "../pages/payees.ts";
+import { askGrants, type AskGrants } from "./grants-facts.ts";
 import { askLocal, type AskLocal } from "./local-facts.ts";
 import { askAgencies, type AskAgencies } from "./agency-facts.ts";
 import { deflator } from "../pages/inflation.ts";
@@ -266,6 +267,8 @@ export interface AskPlace extends AskIndexEntry {
   gaps: AskGap[];
   /** Tab addresses for the gaps: "/tx/agencies/" and "/tx/budget/". */
   gapPages: { checkbook: string; budget: string } | null;
+  /** Grants to organizations from each record that shows them (get_grants). */
+  grants?: AskGrants | null;
   sourcesPage: string;
 }
 
@@ -846,6 +849,7 @@ function placeOf(data: SiteData, file: PlaceFile, entry: AskIndexEntry): AskPlac
         ? null
         : { checkbook: `/${file.place.slug}/agencies/`, budget: `/${file.place.slug}/budget/` },
     sourcesPage: tabPage("sources") ?? `/${file.place.slug}/sources/`,
+    grants: file.place.kind === "federal" ? null : askGrants(data, file),
   };
 }
 

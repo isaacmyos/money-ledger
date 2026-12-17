@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "placeId": "27",
+  "name": "Minnesota",
+  "kind": "state",
+  "checkbook": {
+    "status": "built",
+    "field": "Category, as the Minnesota Money Ledger's export groups Minnesota Management and Budget's expense types",
+    "codes": [{ "code": "Grants to nonprofits", "name": "Grants to nonprofits", "included": true }],
+    "otherExcludedCodes": 0,
+    "years": [
+      {
+        "fiscalYear": 2019,
+        "label": "State fiscal year 2019 (July 2018 to June 2019)",
+        "complete": true,
+        "total": 983500000,
+        "categoryTotal": 983500000,
+        "checkbookTotal": 46412500000,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "State fiscal year 2020 (July 2019 to June 2020)",
+        "complete": true,
+        "total": 1433300000,
+        "categoryTotal": 1433300000,
+        "checkbookTotal": 50129800000,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "State fiscal year 2021 (July 2020 to June 2021)",
+        "complete": true,
+        "total": 1940100000,
+        "categoryTotal": 1940100000,
+        "checkbookTotal": 54356900000,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "State fiscal year 2022 (July 2021 to June 2022)",
+        "complete": true,
+        "total": 2216100000,
+        "categoryTotal": 2216100000,
+        "checkbookTotal": 59158600000,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "State fiscal year 2023 (July 2022 to June 2023)",
+        "complete": true,
+        "total": 1822800000,
+        "categoryTotal": 1822800000,
+        "checkbookTotal": 62108700000,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "State fiscal year 2024 (July 2023 to June 2024)",
+        "complete": true,
+        "total": 2600000000,
+        "categoryTotal": 2600000000,
+        "checkbookTotal": 64516600000,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "State fiscal year 2025 (July 2024 to June 2025)",
+        "complete": true,
+        "total": 2551300000,
+        "categoryTotal": 2551300000,
+        "checkbookTotal": 66903000000,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "State fiscal year 2026 (July 2025 to June 2026)",
+        "complete": true,
+        "total": 1888800000,
+        "categoryTotal": 1888800000,
+        "checkbookTotal": 69633000000,
+        "recipients": null,
+        "byAgency": null
+      }
+    ],
+    "sourceIds": ["mn-site-checkbook-summary"],
+    "notes": [
+      "Counted here: payments under the codes whose own name in the source says grant, aid, subsidy, contribution or subrecipient. The checkbook's Grants to organizations category can hold more (codes counted by agency or payee); each such code is listed with why it is left out.",
+      "Recipients and agencies aren't shown: the checkbook run sums these codes without payees."
+    ]
+  },
+  "subawards": {
+    "prime": "state_government",
+    "method": "Grant subawards (prime award types 02 to 05) whose records carry USAspending's state-government recipient tag, to subrecipients located in MN, by the subaward's date. USAspending's search selects subawards by the recipient tag and the subrecipient's location, not by the prime's name, so this counts subawards the state's agencies made to subrecipients in the state; a few made by another state's agencies to subrecipients here are in it, and subawards the state's agencies made to subrecipients in other states are not.",
+    "years": [
+      {
+        "fiscalYear": 2019,
+        "label": "Federal fiscal year 2019 (October 2018 to September 2019)",
+        "settled": true,
+        "total": 442391138,
+        "count": 2534,
+        "recipients": {
+          "rows": [
+            { "name": "WESTERN LAKE SUPERIOR SANITARY DISTRICT", "amount": 24219219, "kind": "g" },
+            { "name": "CITY OF MINNEAPOLIS", "amount": 14770129, "kind": "g" },
+            { "name": "NEW FLYER OF AMERICA INC.", "amount": 13609191, "kind": "o" },
+            {
+              "name": "COMMUNITY ACTION PARTNERSHIP OF RAMSEY AND WASHINGTON COUNTIES",
+              "amount": 8857332,
+              "kind": "g"
+            },
+            { "name": "ANOKA COUNTY", "amount": 8079498, "kind": "g" },
+            { "name": "DAKOTA COUNTY ADMINISTRATION", "amount": 7614310, "kind": "g" },
+            { "name": "CITY OF BROOKLYN CENTER CITY HALL", "amount": 7436200, "kind": "g" },
+            { "name": "CITY OF DULUTH", "amount": 5889239, "kind": "g" },
+            { "name": "ARROWHEAD ECONOMIC OPPORTUNITY AGENCY INC", "amount": 5509607, "kind": "o" },
+            { "name": "JEFFERSON PARTNERS LP", "amount": 5443990, "kind": "o" },
+            {
+              "name": "COMMUNITY ACTION PARTNERSHIP OF HENNEPIN COUNTY",
+              "amount": 5433806,
+              "kind": "g"
+            },
+            { "name": "PUBLIC SAFETY, MINNESOTA DEPARTMENT OF", "amount": 5311829, "kind": "g" },
+            { "name": "BUFFALO-RED RIVER WATERSHED", "amount": 4980000, "kind": "o" },
+            { "name": "HENNEPIN COUNTY", "amount": 4008417, "kind": "g" },
+            { "name": "CORNERSTONE ADVOCACY SERVICE", "amount": 3818037, "kind": "o" },
+            { "name": "WRIGHT, COUNTY OF", "amount": 3539613, "kind": "g" },
+            { "name": "TRI-COUNTY ACTION PROGRAM INC", "amount": 3451625, "kind": "o" },
+            { "name": "CITY OF ORTONVILLE", "amount": 3419191, "kind": "g" },
+            { "name": "MAHUBE-OTWA COMMUNITY ACT PART", "amount": 3368954, "kind": "o" },
+            { "name": "COUNTY SHERBURNE", "amount": 3259998, "kind": "g" },
+            {
+              "name": "LAKES & PINES COMMUNITY ACTION COUNCIL INC",
+              "amount": 3223932,
+              "kind": "o"
+            },
+            { "name": "MINNESOTA VALLEY ACTION COUNCIL, INC.", "amount": 3033597, "kind": "o" },
+            { "name": "THE SCIENCE MUSEUM OF MINNESOTA", "amount": 2905668, "kind": "o" },
+            {
+              "name": "SAINT LOUIS COUNTY ADMINISTRATION BUILDING",
+              "amount": 2817886,
+              "kind": "g"
+            },
+            {
+              "name": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF THE NORTH",
+              "amount": 2750063,
+              "kind": "o"
+            }
+          ],
+          "otherNamed": 155897601,
+          "notNamed": 129742206
+        }
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "Federal fiscal year 2020 (October 2019 to September 2020)",
+        "settled": true,
+        "total": 908293546,
+        "count": 3283,
+        "recipients": {
+          "rows": [
+            { "name": "METROPOLITAN COUNCIL", "amount": 49012218, "kind": "o" },
+            { "name": "CITY OF MOORHEAD", "amount": 36096160, "kind": "g" },
+            {
+              "name": "MINNEAPOLIS PUBLIC SCHOOLS SPECIAL SCHOOL DISTRICT #1",
+              "amount": 25188619,
+              "kind": "g"
+            },
+            { "name": "CITY OF ST CLOUD", "amount": 16859325, "kind": "g" },
+            { "name": "EDMENTUM, INC.", "amount": 12180315, "kind": "o" },
+            { "name": "PUBLIC SAFETY, MINNESOTA DEPARTMENT OF", "amount": 11848149, "kind": "g" },
+            { "name": "JEFFERSON PARTNERS LP", "amount": 10979293, "kind": "o" },
+            { "name": "ANOKA-HENNEPIN SCHOOL DISTRICT 11", "amount": 10325547, "kind": "g" },
+            { "name": "ARROWHEAD ECONOMIC OPPORTUNITY AGENCY INC", "amount": 9535257, "kind": "o" },
+            { "name": "WESTERN LAKE SUPERIOR SANITARY DISTRICT", "amount": 9395782, "kind": "g" },
+            { "name": "CITY OF MINNEAPOLIS", "amount": 8950094, "kind": "g" },
+            { "name": "MINNESOTA DEPARTMENT OF HEALTH", "amount": 8697625, "kind": "g" },
+            {
+              "name": "COUNTY OF HENNEPIN INDEPENDENT SCHOOL DISTRICT 279",
+              "amount": 7900846,
+              "kind": "g"
+            },
+            {
+              "name": "COMMUNITY ACTION PARTNERSHIP OF RAMSEY AND WASHINGTON COUNTIES",
+              "amount": 7258060,
+              "kind": "g"
+            },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 742", "amount": 6955052, "kind": "g" },
+            { "name": "FREEBORN COUNTY GOVERNMENT CENTER", "amount": 6903800, "kind": "g" },
+            {
+              "name": "SAINT LOUIS COUNTY ADMINISTRATION BUILDING",
+              "amount": 6828611,
+              "kind": "g"
+            },
+            { "name": "INDEPENDENT SCHOOL DISTRICT #281", "amount": 6827654, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 79", "amount": 6423778, "kind": "g" },
+            { "name": "WRIGHT, COUNTY OF", "amount": 6115468, "kind": "g" },
+            { "name": "REGENTS OF THE UNIVERSITY OF MINNESOTA", "amount": 6100000, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 196", "amount": 5899281, "kind": "g" },
+            { "name": "METROPOLITAN AREA AGENCY ON AGING, INC.", "amount": 5838805, "kind": "o" },
+            { "name": "THE ISD 622 EDUCATION CENTER", "amount": 5540954, "kind": "g" },
+            { "name": "SUSTAINABLE RESOURCES CENTER", "amount": 5393386, "kind": "o" }
+          ],
+          "otherNamed": 378141998,
+          "notNamed": 237097469
+        }
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "Federal fiscal year 2021 (October 2020 to September 2021)",
+        "settled": true,
+        "total": 1974549464,
+        "count": 3097,
+        "recipients": {
+          "rows": [
+            { "name": "INDEPENDENT SCHOOL DIST # 625", "amount": 263913481, "kind": "g" },
+            {
+              "name": "MINNEAPOLIS PUBLIC SCHOOLS SPECIAL SCHOOL DISTRICT #1",
+              "amount": 257622344,
+              "kind": "g"
+            },
+            { "name": "ANOKA-HENNEPIN SCHOOL DISTRICT 11", "amount": 45705362, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 742", "amount": 31400189, "kind": "g" },
+            { "name": "CITY OF WORTHINGTON, MINNESOTA", "amount": 29204000, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT #281", "amount": 25771678, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT", "amount": 25045567, "kind": "g" },
+            {
+              "name": "COUNTY OF HENNEPIN INDEPENDENT SCHOOL DISTRICT 279",
+              "amount": 23555598,
+              "kind": "g"
+            },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 535", "amount": 22400160, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 79", "amount": 20241588, "kind": "g" },
+            { "name": "METROPOLITAN COUNCIL", "amount": 20137738, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 196", "amount": 19274915, "kind": "g" },
+            { "name": "THE ISD 622 EDUCATION CENTER", "amount": 19236589, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 271", "amount": 17634733, "kind": "g" },
+            { "name": "BEMIDJI INDEPENDENT SCHOOL DISTRICT 31", "amount": 17110958, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT NO. 181", "amount": 16171001, "kind": "g" },
+            { "name": "BURNSVILLE SCHOOL DISTRICT", "amount": 16141531, "kind": "g" },
+            { "name": "MINNESOTA DEPARTMENT OF HEALTH", "amount": 13133235, "kind": "g" },
+            { "name": "MOUNDS VIEW SCHOOL DISTRICT 621", "amount": 12548178, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 347", "amount": 11431003, "kind": "g" },
+            { "name": "RED LAKE PUBLIC SCHOOLS", "amount": 10852477, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT #492", "amount": 10277688, "kind": "g" },
+            { "name": "EDEN PRAIRIE SCHOOLS", "amount": 10143407, "kind": "o" },
+            { "name": "FARIBAULT PUBLIC SCHOOLS DISTRICT OFFICE", "amount": 10072336, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT NO. 270", "amount": 9769738, "kind": "g" }
+          ],
+          "otherNamed": 781321896,
+          "notNamed": 234432074
+        }
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "Federal fiscal year 2022 (October 2021 to September 2022)",
+        "settled": true,
+        "total": 967589139,
+        "count": 3398,
+        "recipients": {
+          "rows": [
+            { "name": "INDEPENDENT SCHOOL DIST # 625", "amount": 68573114, "kind": "g" },
+            { "name": "DAKOTA COUNTY ADMINISTRATION", "amount": 39775757, "kind": "g" },
+            { "name": "NEW FLYER OF AMERICA INC.", "amount": 22932726, "kind": "o" },
+            { "name": "RAMSEY COUNTY", "amount": 20547832, "kind": "g" },
+            { "name": "CITY OF SAINT PAUL", "amount": 17846000, "kind": "g" },
+            { "name": "CITY OF MORRIS", "amount": 17302340, "kind": "g" },
+            { "name": "COUNTY OF ANOKA", "amount": 16407136, "kind": "g" },
+            { "name": "MINNESOTA DEPARTMENT OF HEALTH", "amount": 10590966, "kind": "g" },
+            { "name": "HENNEPIN COUNTY", "amount": 10429557, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT # 152", "amount": 9142747, "kind": "g" },
+            { "name": "ANOKA-HENNEPIN SCHOOL DISTRICT 11", "amount": 8791502, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 535", "amount": 7556195, "kind": "g" },
+            { "name": "COUNTY OF STEARNS", "amount": 7307786, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT #281", "amount": 7274194, "kind": "g" },
+            { "name": "COUNTY OF SCOTT", "amount": 6417243, "kind": "g" },
+            { "name": "REGENTS OF THE UNIVERSITY OF MINNESOTA", "amount": 6130000, "kind": "o" },
+            {
+              "name": "SAINT LOUIS COUNTY ADMINISTRATION BUILDING",
+              "amount": 5729682,
+              "kind": "g"
+            },
+            { "name": "JEFFERSON PARTNERS LP", "amount": 5193123, "kind": "o" },
+            { "name": "CITY OF MINNEAPOLIS", "amount": 5061108, "kind": "g" },
+            { "name": "CITY OF BLOOMINGTON", "amount": 4992333, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT", "amount": 4610203, "kind": "g" },
+            { "name": "ROCK RIDGE PUBLIC SCHOOLS", "amount": 4469177, "kind": "o" },
+            { "name": "COLLEGE POSSIBLE", "amount": 4430239, "kind": "o" },
+            { "name": "THE ISD 622 EDUCATION CENTER", "amount": 4266253, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 833", "amount": 4260211, "kind": "g" }
+          ],
+          "otherNamed": 378839802,
+          "notNamed": 268711913
+        }
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "Federal fiscal year 2023 (October 2022 to September 2023)",
+        "settled": true,
+        "total": 1161523848,
+        "count": 3317,
+        "recipients": {
+          "rows": [
+            { "name": "INDEPENDENT SCHOOL DIST # 625", "amount": 128147141, "kind": "g" },
+            { "name": "HENNEPIN COUNTY", "amount": 40547992, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 742", "amount": 23532692, "kind": "g" },
+            { "name": "CITY OF SAINT PAUL", "amount": 23356600, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 196", "amount": 17953164, "kind": "g" },
+            { "name": "CITY OF MINNEAPOLIS", "amount": 17243241, "kind": "g" },
+            {
+              "name": "COUNTY OF HENNEPIN INDEPENDENT SCHOOL DISTRICT 279",
+              "amount": 14698010,
+              "kind": "g"
+            },
+            {
+              "name": "MINNEAPOLIS PUBLIC SCHOOLS SPECIAL SCHOOL DISTRICT #1",
+              "amount": 13688264,
+              "kind": "g"
+            },
+            { "name": "BURNSVILLE SCHOOL DISTRICT", "amount": 11313572, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 79", "amount": 11301390, "kind": "g" },
+            { "name": "SAINT PAUL, CITY OF", "amount": 10568527, "kind": "g" },
+            { "name": "DAKOTA COUNTY ADMINISTRATION", "amount": 8907278, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 535", "amount": 8283559, "kind": "g" },
+            {
+              "name": "SAINT LOUIS COUNTY ADMINISTRATION BUILDING",
+              "amount": 7854659,
+              "kind": "g"
+            },
+            { "name": "SW/WC SERVICE COOPERATIVE", "amount": 7565535, "kind": "o" },
+            {
+              "name": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF THE NORTH",
+              "amount": 7074915,
+              "kind": "o"
+            },
+            { "name": "COUNTY OF OLMSTED", "amount": 6985628, "kind": "g" },
+            { "name": "COUNTY OF STEARNS", "amount": 6587174, "kind": "g" },
+            { "name": "RAMSEY COUNTY", "amount": 6217612, "kind": "g" },
+            { "name": "MINNESOTA DEPARTMENT OF HEALTH", "amount": 5804939, "kind": "g" },
+            { "name": "MINNESOTA TRANSITIONS CHARTER SCHOOL", "amount": 5608965, "kind": "o" },
+            { "name": "RED LAKE PUBLIC SCHOOLS", "amount": 5319130, "kind": "o" },
+            { "name": "SUSTAINABLE RESOURCES CENTER", "amount": 5236050, "kind": "o" },
+            { "name": "ARROWHEAD ECONOMIC OPPORTUNITY AGENCY INC", "amount": 5100028, "kind": "o" },
+            { "name": "METROPOLITAN AREA AGENCY ON AGING, INC.", "amount": 4941800, "kind": "o" }
+          ],
+          "otherNamed": 474461418,
+          "notNamed": 283224565
+        }
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "Federal fiscal year 2024 (October 2023 to September 2024)",
+        "settled": true,
+        "total": 1132813465,
+        "count": 4632,
+        "recipients": {
+          "rows": [
+            { "name": "COMCAST CABLE COMMUNICATIONS, LLC", "amount": 60677876, "kind": "o" },
+            {
+              "name": "MINNEAPOLIS PUBLIC SCHOOLS SPECIAL SCHOOL DISTRICT #1",
+              "amount": 42210380,
+              "kind": "g"
+            },
+            { "name": "INDEPENDENT SCHOOL DIST # 625", "amount": 40460487, "kind": "g" },
+            { "name": "EAST CENTRAL ENERGY", "amount": 29773302, "kind": "o" },
+            { "name": "CITY OF SAINT PAUL", "amount": 23569000, "kind": "g" },
+            { "name": "ANOKA-HENNEPIN SCHOOL DISTRICT 11", "amount": 12926918, "kind": "g" },
+            { "name": "RAMSEY COUNTY", "amount": 12730335, "kind": "g" },
+            { "name": "HENNEPIN COUNTY", "amount": 12359597, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 535", "amount": 11299024, "kind": "g" },
+            { "name": "DAKOTA COUNTY ADMINISTRATION", "amount": 11289768, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 742", "amount": 10149068, "kind": "g" },
+            { "name": "SOUTH SAINT PAUL, CITY OF", "amount": 9935000, "kind": "g" },
+            {
+              "name": "COUNTY OF HENNEPIN INDEPENDENT SCHOOL DISTRICT 279",
+              "amount": 9621582,
+              "kind": "g"
+            },
+            { "name": "CITY OF MINNEAPOLIS", "amount": 9344588, "kind": "g" },
+            { "name": "METROPOLITAN COUNCIL MINNESOTA", "amount": 9287000, "kind": "o" },
+            {
+              "name": "SAINT LOUIS COUNTY ADMINISTRATION BUILDING",
+              "amount": 8674293,
+              "kind": "g"
+            },
+            { "name": "NUVERA COMMUNICATIONS, INC", "amount": 8594688, "kind": "o" },
+            { "name": "ARROWHEAD ECONOMIC OPPORTUNITY AGENCY INC", "amount": 8435037, "kind": "o" },
+            {
+              "name": "COMMUNITY ACTION PARTNERSHIP OF RAMSEY AND WASHINGTON COUNTIES",
+              "amount": 7621687,
+              "kind": "g"
+            },
+            { "name": "RUNESTONE TELECOM ASSOCIATION", "amount": 7293637, "kind": "o" },
+            { "name": "FEDERATED RURAL ELECTRIC ASSOCIATION", "amount": 7130485, "kind": "o" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 79", "amount": 6983598, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 196", "amount": 6746915, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT #281", "amount": 6597517, "kind": "g" },
+            { "name": "CASS COUNTY", "amount": 6245325, "kind": "g" }
+          ],
+          "otherNamed": 501603753,
+          "notNamed": 251252605
+        }
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "Federal fiscal year 2025 (October 2024 to September 2025)",
+        "settled": true,
+        "total": 1219058995,
+        "count": 4264,
+        "recipients": {
+          "rows": [
+            { "name": "CITY OF DULUTH", "amount": 60038913, "kind": "g" },
+            { "name": "CITY OF ROCHESTER", "amount": 57816000, "kind": "g" },
+            { "name": "CITY OF SAINT PAUL", "amount": 50772209, "kind": "g" },
+            {
+              "name": "MINNEAPOLIS PUBLIC SCHOOLS SPECIAL SCHOOL DISTRICT #1",
+              "amount": 40142971,
+              "kind": "g"
+            },
+            { "name": "METROPOLITAN COUNCIL MINNESOTA", "amount": 32000000, "kind": "o" },
+            { "name": "CITY OF MINNEAPOLIS", "amount": 29357091, "kind": "g" },
+            { "name": "AGRICULTURE, MINNESOTA DEPARTMENT OF", "amount": 27500000, "kind": "g" },
+            { "name": "SAINT PAUL, CITY OF", "amount": 16154599, "kind": "g" },
+            { "name": "DAKOTA COUNTY ADMINISTRATION", "amount": 14251856, "kind": "g" },
+            { "name": "SW/WC SERVICE COOPERATIVE", "amount": 12000009, "kind": "o" },
+            {
+              "name": "MINNESOTA DEPARTMENT OF NATURAL RESOURCES",
+              "amount": 12000000,
+              "kind": "g"
+            },
+            { "name": "ANOKA-HENNEPIN SCHOOL DISTRICT 11", "amount": 11842612, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 196", "amount": 10095069, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 742", "amount": 9201094, "kind": "g" },
+            { "name": "FIRST CHILDRENS FINANCE", "amount": 9053368, "kind": "o" },
+            {
+              "name": "COMMUNITY ACTION PARTNERSHIP OF RAMSEY AND WASHINGTON COUNTIES",
+              "amount": 8804209,
+              "kind": "g"
+            },
+            {
+              "name": "COUNTY OF HENNEPIN INDEPENDENT SCHOOL DISTRICT 279",
+              "amount": 8118723,
+              "kind": "g"
+            },
+            {
+              "name": "MINNESOTA BOARD OF WATER AND SOIL RESOURCES",
+              "amount": 8000000,
+              "kind": "g"
+            },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 535", "amount": 7993590, "kind": "g" },
+            { "name": "CITY OF BLUE EARTH", "amount": 7594022, "kind": "g" },
+            { "name": "CITY OF ST LOUIS PARK", "amount": 6997000, "kind": "g" },
+            { "name": "INDEPENDENT SCHOOL DISTRICT #281", "amount": 6444229, "kind": "g" },
+            { "name": "ARROWHEAD ECONOMIC OPPORTUNITY AGENCY INC", "amount": 6291693, "kind": "o" },
+            { "name": "CITY OF AUSTIN", "amount": 5879000, "kind": "g" },
+            { "name": "COUNTY OF SCOTT", "amount": 5864244, "kind": "g" }
+          ],
+          "otherNamed": 406039150,
+          "notNamed": 348807344
+        }
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "Federal fiscal year 2026 (October 2025 to September 2026)",
+        "settled": false,
+        "total": 791345217,
+        "count": 3042,
+        "recipients": {
+          "rows": [
+            { "name": "OTTER TAIL POWER CO", "amount": 124908961, "kind": "o" },
+            { "name": "EAST CENTRAL ENERGY", "amount": 17755879, "kind": "o" },
+            { "name": "COUNTY OF BLUE EARTH", "amount": 14450000, "kind": "g" },
+            { "name": "DAKOTA COUNTY ADMINISTRATION", "amount": 13571757, "kind": "g" },
+            { "name": "SW/WC SERVICE COOPERATIVE", "amount": 11186443, "kind": "o" },
+            { "name": "CITY OF FRIDLEY", "amount": 8943360, "kind": "g" },
+            { "name": "CITY OF MINNEAPOLIS", "amount": 8580427, "kind": "g" },
+            { "name": "CITY OF MANKATO", "amount": 7113177, "kind": "g" },
+            { "name": "METROPOLITAN COUNCIL", "amount": 6214103, "kind": "o" },
+            { "name": "COUNTY OF FILLMORE", "amount": 6114791, "kind": "g" },
+            { "name": "CITY OF MARBLE", "amount": 6016130, "kind": "g" },
+            { "name": "TEKSTAR COMMUNICATIONS INC", "amount": 5534905, "kind": "o" },
+            { "name": "ANOKA-HENNEPIN SCHOOL DISTRICT 11", "amount": 5404341, "kind": "g" },
+            {
+              "name": "MINNEAPOLIS PUBLIC SCHOOLS SPECIAL SCHOOL DISTRICT #1",
+              "amount": 5338877,
+              "kind": "g"
+            },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 535", "amount": 4576698, "kind": "g" },
+            { "name": "CHISAGO COUNTY", "amount": 4517300, "kind": "g" },
+            { "name": "COUNTY OF COOK", "amount": 4286551, "kind": "g" },
+            {
+              "name": "SAINT LOUIS COUNTY ADMINISTRATION BUILDING",
+              "amount": 3966159,
+              "kind": "g"
+            },
+            { "name": "INDEPENDENT SCHOOL DISTRICT 196", "amount": 3893176, "kind": "g" },
+            {
+              "name": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF THE NORTH",
+              "amount": 3816106,
+              "kind": "o"
+            },
+            { "name": "CITY OF LESUEUR", "amount": 3724256, "kind": "g" },
+            { "name": "CITY OF INTERNATIONAL FALLS", "amount": 3336471, "kind": "g" },
+            { "name": "CITY OF ORTONVILLE", "amount": 3333195, "kind": "g" },
+            {
+              "name": "COUNTY OF HENNEPIN INDEPENDENT SCHOOL DISTRICT 279",
+              "amount": 3244108,
+              "kind": "g"
+            },
+            { "name": "CITY OF FAIRMONT", "amount": 3128480, "kind": "g" }
+          ],
+          "otherNamed": 215674540,
+          "notNamed": 292715026
+        }
+      }
+    ],
+    "sourceIds": ["usaspending-subawards-mn"],
+    "notes": []
+  },
+  "portals": [],
+  "notes": [
+    "The feeders cover different money and can overlap: a federal subaward a state passes to a nonprofit is also a payment in the state's checkbook, and a state grant program can appear in its own grant dataset and in the checkbook. They are shown side by side and never added together."
+  ]
+}

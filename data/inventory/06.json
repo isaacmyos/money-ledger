@@ -73,14 +73,16 @@
       "reachable_from_workspace": true,
       "years": "FY2022-23 through FY2025-26 award datasets",
       "update_frequency": "unknown",
-      "notes": "California Grants Portal (State Library), https://grants.ca.gov/ reachable. 2025-26 CSV: https://publish.data.ca.gov/dataset/270d2b0c-8042-4f2b-ba5a-4ffa1498960b/resource/3b2bd98d-2151-4474-82ad-70741c588b42/download/grant-awards-fiscal-year-2025-2026.csv . Companion datasets: california-grants-portal-grant-awards-2024-2025, -2023-2024, -2022-2023, and california-grants-portal (grants offered). Awards only partially cover all state grants.",
+      "notes": "California Grants Portal (State Library), https://grants.ca.gov/ reachable. 2025-26 CSV: https://publish.data.ca.gov/dataset/270d2b0c-8042-4f2b-ba5a-4ffa1498960b/resource/3b2bd98d-2151-4474-82ad-70741c588b42/download/grant-awards-fiscal-year-2025-2026.csv . Companion datasets: california-grants-portal-grant-awards-2024-2025, -2023-2024, -2022-2023, and california-grants-portal (grants offered). Awards only partially cover all state grants. Triaged 2026-12-16: robots.txt allows the CSV downloads on publish.data.ca.gov (only /api/ and /datastore/ are disallowed), the files are clean CSV, but the portal's conditions of use bind by visiting; held.",
       "dataset_ids": [
         "california-grants-portal",
         "california-grants-portal-grant-awards-2025-2026",
         "california-grants-portal-grant-awards-2024-2025",
         "california-grants-portal-grant-awards-2023-2024",
         "california-grants-portal-grant-awards-2022-2023"
-      ]
+      ],
+      "blocked": true,
+      "blockedReason": "data.ca.gov's conditions of use say that by visiting the site 'you are accepting the policies and practices described in this Notice' (terms binding by use), and the grant-award datasets carry 'License not specified'; held, as NASBO's terms were held. Triaged 2026-12-16 (docs/grants-method.md)."
     },
     "contracts": {
       "exists": "yes",

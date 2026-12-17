@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "placeId": "53",
+  "name": "Washington",
+  "kind": "state",
+  "checkbook": {
+    "status": "built",
+    "field": "Object and sub-object",
+    "codes": [{ "code": "NZ", "name": "Other Grants/Benefits/Client Svcs", "included": true }],
+    "otherExcludedCodes": 0,
+    "years": [
+      {
+        "fiscalYear": 2014,
+        "label": "State fiscal year 2014 (July 2013 to June 2014)",
+        "complete": true,
+        "total": 272235706,
+        "categoryTotal": 272235706,
+        "checkbookTotal": 15706773288,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2015,
+        "label": "State fiscal year 2015 (July 2014 to June 2015)",
+        "complete": true,
+        "total": 285204023,
+        "categoryTotal": 285204023,
+        "checkbookTotal": 18142180047,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2016,
+        "label": "State fiscal year 2016 (July 2015 to June 2016)",
+        "complete": true,
+        "total": 323588012,
+        "categoryTotal": 323588012,
+        "checkbookTotal": 18419780570,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2017,
+        "label": "State fiscal year 2017 (July 2016 to June 2017)",
+        "complete": true,
+        "total": 333504147,
+        "categoryTotal": 333504147,
+        "checkbookTotal": 20086138242,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2018,
+        "label": "State fiscal year 2018 (July 2017 to June 2018)",
+        "complete": true,
+        "total": 326494772,
+        "categoryTotal": 326494772,
+        "checkbookTotal": 20431537993,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2019,
+        "label": "State fiscal year 2019 (July 2018 to June 2019)",
+        "complete": true,
+        "total": 396080182,
+        "categoryTotal": 396080182,
+        "checkbookTotal": 21701079323,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "State fiscal year 2020 (July 2019 to June 2020)",
+        "complete": true,
+        "total": 437694332,
+        "categoryTotal": 437694332,
+        "checkbookTotal": 23381861247,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "State fiscal year 2021 (July 2020 to June 2021)",
+        "complete": true,
+        "total": 1061989578,
+        "categoryTotal": 1061989578,
+        "checkbookTotal": 28615073000,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "State fiscal year 2022 (July 2021 to June 2022)",
+        "complete": true,
+        "total": 662987427,
+        "categoryTotal": 662987427,
+        "checkbookTotal": 29535369460,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "State fiscal year 2023 (July 2022 to June 2023)",
+        "complete": true,
+        "total": 1120342388,
+        "categoryTotal": 1120342388,
+        "checkbookTotal": 33711812451,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "State fiscal year 2024 (July 2023 to June 2024)",
+        "complete": true,
+        "total": 1315508771,
+        "categoryTotal": 1315508771,
+        "checkbookTotal": 34960860262,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "State fiscal year 2025 (July 2024 to June 2025)",
+        "complete": true,
+        "total": 1655412890,
+        "categoryTotal": 1655412890,
+        "checkbookTotal": 40879535891,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "State fiscal year 2026 (July 2025 to June 2026)",
+        "complete": true,
+        "total": 1636131091,
+        "categoryTotal": 1636131091,
+        "checkbookTotal": 41745707965,
+        "recipients": null,
+        "byAgency": null
+      }
+    ],
+    "sourceIds": [
+      "wa-leap-vendor-payments-fy2014",
+      "wa-leap-vendor-payments-fy2015",
+      "wa-leap-vendor-payments-fy2016",
+      "wa-leap-vendor-payments-fy2017",
+      "wa-leap-vendor-payments-fy2018",
+      "wa-leap-vendor-payments-fy2019",
+      "wa-leap-vendor-payments-fy2020",
+      "wa-leap-vendor-payments-fy2021",
+      "wa-leap-vendor-payments-fy2022",
+      "wa-leap-vendor-payments-fy2023",
+      "wa-leap-vendor-payments-fy2024",
+      "wa-leap-vendor-payments-fy2025",
+      "wa-leap-vendor-payments-fy2026"
+    ],
+    "notes": [
+      "Counted here: payments under the codes whose own name in the source says grant, aid, subsidy, contribution or subrecipient. The checkbook's Grants to organizations category can hold more (codes counted by agency or payee); each such code is listed with why it is left out.",
+      "Recipients and agencies aren't shown: the checkbook run sums these codes without payees."
+    ]
+  },
+  "subawards": {
+    "prime": "state_government",
+    "method": "Grant subawards (prime award types 02 to 05) whose records carry USAspending's state-government recipient tag, to subrecipients located in WA, by the subaward's date. USAspending's search selects subawards by the recipient tag and the subrecipient's location, not by the prime's name, so this counts subawards the state's agencies made to subrecipients in the state; a few made by another state's agencies to subrecipients here are in it, and subawards the state's agencies made to subrecipients in other states are not.",
+    "years": [
+      {
+        "fiscalYear": 2019,
+        "label": "Federal fiscal year 2019 (October 2018 to September 2019)",
+        "settled": true,
+        "total": 1540589910,
+        "count": 5720,
+        "recipients": {
+          "rows": [
+            { "name": "BETHEL SCHOOL DISTRICT 403", "amount": 62096200, "kind": "g" },
+            { "name": "CITY OF SEATTLE", "amount": 48136747, "kind": "g" },
+            { "name": "SEATTLE SCHOOL DISTRICT NO 1", "amount": 41381106, "kind": "g" },
+            { "name": "COUNTY OF SNOHOMISH", "amount": 30471923, "kind": "g" },
+            { "name": "TACOMA COMMUNITY HOUSE", "amount": 28227313, "kind": "o" },
+            { "name": "KENT SCHOOL DISTRICT", "amount": 25176483, "kind": "g" },
+            { "name": "HIGHLINE PUBLIC SCHOOLS", "amount": 22819328, "kind": "o" },
+            { "name": "KENNEWICK SCHOOL DISTRICT", "amount": 18646599, "kind": "g" },
+            { "name": "YAKIMA PUBLIC SCHOOLS", "amount": 18498392, "kind": "o" },
+            { "name": "TACOMA PUBLIC SCHOOLS", "amount": 17794564, "kind": "o" },
+            { "name": "CITY OF TACOMA WASHINGTON", "amount": 17057672, "kind": "g" },
+            {
+              "name": "COMMUNITY & TECHNICAL COLLEGES, WASHINGTION STATE BOARD FOR",
+              "amount": 16220413,
+              "kind": "g"
+            },
+            { "name": "AUBURN SCHOOL DISTRICT", "amount": 15657477, "kind": "g" },
+            { "name": "VANCOUVER SCHOOL DISTRICT 37", "amount": 15151352, "kind": "g" },
+            { "name": "PASCO SCHOOL DISTRICT 1", "amount": 14831263, "kind": "g" },
+            { "name": "SUPERINTENDENT OF PUBLIC INSTRUCTION", "amount": 14522286, "kind": "o" },
+            { "name": "FEDERAL WAY SCHOOL DISTRICT", "amount": 14476379, "kind": "g" },
+            { "name": "EVERGREEN SCHOOL DISTRICT # 114", "amount": 14084796, "kind": "g" },
+            { "name": "EDMONDS SCHOOL DISTRICT 15", "amount": 12326764, "kind": "g" },
+            { "name": "CLOVER PARK SCHOOL DISTRICT", "amount": 11565017, "kind": "g" },
+            { "name": "RENTON SCHOOL DISTRICT 403", "amount": 11109709, "kind": "g" },
+            { "name": "EVERETT SCHOOL DISTRICT 2", "amount": 10826745, "kind": "g" },
+            {
+              "name": "THE WASHINGTON STATE CHILD CARE RESOURCE AND REFERRAL NETWORK",
+              "amount": 10086643,
+              "kind": "g"
+            },
+            { "name": "PUYALLUP, CITY OF", "amount": 9772819, "kind": "g" },
+            { "name": "SEATTLE, CITY OF", "amount": 9670144, "kind": "g" }
+          ],
+          "otherNamed": 815136753,
+          "notNamed": 214845023
+        }
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "Federal fiscal year 2020 (October 2019 to September 2020)",
+        "settled": true,
+        "total": 1338855693,
+        "count": 3889,
+        "recipients": {
+          "rows": [
+            { "name": "SEATTLE SCHOOL DISTRICT NO 1", "amount": 40704163, "kind": "g" },
+            { "name": "CITY OF SEATTLE", "amount": 38674820, "kind": "g" },
+            { "name": "SPOKANE SCHOOL DISTRICT 81", "amount": 35617108, "kind": "g" },
+            { "name": "TACOMA PUBLIC SCHOOLS", "amount": 28273147, "kind": "o" },
+            { "name": "KING COUNTY DEPARTMENT OF FINANCE", "amount": 27631000, "kind": "g" },
+            { "name": "YAKIMA PUBLIC SCHOOLS", "amount": 27143969, "kind": "o" },
+            { "name": "KENT SCHOOL DISTRICT", "amount": 19826597, "kind": "g" },
+            {
+              "name": "WASHINGTON STATE DEPARTMENT OF NATURAL RESOURCES",
+              "amount": 18532512,
+              "kind": "g"
+            },
+            { "name": "EVERGREEN SCHOOL DISTRICT # 114", "amount": 18128282, "kind": "g" },
+            {
+              "name": "THE WASHINGTON STATE CHILD CARE RESOURCE AND REFERRAL NETWORK",
+              "amount": 17772163,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF SNOHOMISH", "amount": 17264228, "kind": "g" },
+            { "name": "CITY OF RENTON", "amount": 15729862, "kind": "g" },
+            { "name": "FEDERAL WAY SCHOOL DISTRICT", "amount": 15214425, "kind": "g" },
+            { "name": "BETHEL SCHOOL DISTRICT 403", "amount": 14870584, "kind": "g" },
+            { "name": "COUNTY OF PIERCE", "amount": 13643934, "kind": "g" },
+            { "name": "KING COUNTY", "amount": 12476850, "kind": "g" },
+            { "name": "PASCO SCHOOL DISTRICT 1", "amount": 11082163, "kind": "g" },
+            { "name": "CHELAN COUNTY", "amount": 10951470, "kind": "g" },
+            { "name": "CLOVER PARK SCHOOL DISTRICT", "amount": 10803341, "kind": "g" },
+            { "name": "KENNEWICK SCHOOL DISTRICT", "amount": 10055682, "kind": "g" },
+            { "name": "MUKILTEO SCHOOL DISTRICT NO6", "amount": 9990762, "kind": "g" },
+            { "name": "RENTON SCHOOL DISTRICT 403", "amount": 9820504, "kind": "g" },
+            { "name": "CITY OF SPOKANE VALLEY", "amount": 9422991, "kind": "g" },
+            { "name": "PUYALLUP SCHOOL DISTRICT", "amount": 9403286, "kind": "g" },
+            { "name": "CENTRAL VALLEY SCHOOL DISTRICT 356", "amount": 8752518, "kind": "g" }
+          ],
+          "otherNamed": 699817764,
+          "notNamed": 187251568
+        }
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "Federal fiscal year 2021 (October 2020 to September 2021)",
+        "settled": true,
+        "total": 6252431653,
+        "count": 9510,
+        "recipients": {
+          "rows": [
+            { "name": "SKAGIT COUNTY PUBLIC HOSPITAL DIST 304", "amount": 982844327, "kind": "g" },
+            { "name": "SEATTLE SCHOOL DISTRICT NO 1", "amount": 215011080, "kind": "g" },
+            { "name": "TACOMA PUBLIC SCHOOLS", "amount": 147826319, "kind": "o" },
+            { "name": "SPOKANE SCHOOL DISTRICT 81", "amount": 138176516, "kind": "g" },
+            { "name": "KENNEWICK SCHOOL DISTRICT", "amount": 122360776, "kind": "g" },
+            { "name": "KENT SCHOOL DISTRICT", "amount": 119137188, "kind": "g" },
+            { "name": "PASCO SCHOOL DISTRICT 1", "amount": 111658540, "kind": "g" },
+            { "name": "HIGHLINE PUBLIC SCHOOLS", "amount": 110285643, "kind": "o" },
+            { "name": "FEDERAL WAY SCHOOL DISTRICT", "amount": 110237045, "kind": "g" },
+            { "name": "YAKIMA PUBLIC SCHOOLS", "amount": 102007085, "kind": "o" },
+            { "name": "VANCOUVER SCHOOL DISTRICT 37", "amount": 101714901, "kind": "g" },
+            { "name": "EVERETT SCHOOL DISTRICT 2", "amount": 95133429, "kind": "g" },
+            { "name": "AUBURN SCHOOL DISTRICT", "amount": 93632841, "kind": "g" },
+            { "name": "BELLEVUE SCHOOL DISTRICT 405", "amount": 80014696, "kind": "g" },
+            { "name": "CLOVER PARK SCHOOL DISTRICT", "amount": 78980950, "kind": "g" },
+            { "name": "EDMONDS SCHOOL DISTRICT 15", "amount": 77650036, "kind": "g" },
+            { "name": "PUYALLUP SCHOOL DISTRICT", "amount": 72128075, "kind": "g" },
+            { "name": "NORTH THURSTON PUBLIC SCHOOLS", "amount": 70556824, "kind": "o" },
+            { "name": "RENTON SCHOOL DISTRICT 403", "amount": 68241395, "kind": "g" },
+            { "name": "NORTHSHORE SCHOOL DISTRICT 417", "amount": 67802965, "kind": "g" },
+            { "name": "MUKILTEO SCHOOL DISTRICT NO6", "amount": 66931989, "kind": "g" },
+            { "name": "CENTRAL VALLEY SCHOOL DISTRICT 356", "amount": 64455034, "kind": "g" },
+            { "name": "BELLINGHAM SCHOOL DISTRICT 501", "amount": 51484918, "kind": "g" },
+            { "name": "SEATTLE, CITY OF", "amount": 50672275, "kind": "g" },
+            { "name": "CITY OF SEATTLE", "amount": 50471620, "kind": "g" }
+          ],
+          "otherNamed": 2600525972,
+          "notNamed": 402489214
+        }
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "Federal fiscal year 2022 (October 2021 to September 2022)",
+        "settled": true,
+        "total": 3998043010,
+        "count": 6274,
+        "recipients": {
+          "rows": [
+            { "name": "SPOKANE SCHOOL DISTRICT 81", "amount": 154851090, "kind": "g" },
+            { "name": "TACOMA PUBLIC SCHOOLS", "amount": 119122993, "kind": "o" },
+            { "name": "YAKIMA PUBLIC SCHOOLS", "amount": 95853155, "kind": "o" },
+            { "name": "PASCO SCHOOL DISTRICT 1", "amount": 93490257, "kind": "g" },
+            { "name": "FEDERAL WAY SCHOOL DISTRICT", "amount": 88043394, "kind": "g" },
+            { "name": "SEATTLE SCHOOL DISTRICT NO 1", "amount": 87844022, "kind": "g" },
+            { "name": "KENT SCHOOL DISTRICT", "amount": 87202150, "kind": "g" },
+            { "name": "KENNEWICK SCHOOL DISTRICT", "amount": 84076272, "kind": "g" },
+            { "name": "AUBURN SCHOOL DISTRICT", "amount": 80735387, "kind": "g" },
+            { "name": "HIGHLINE PUBLIC SCHOOLS", "amount": 78373536, "kind": "o" },
+            { "name": "BETHEL SCHOOL DISTRICT 403", "amount": 70086525, "kind": "g" },
+            { "name": "CLOVER PARK SCHOOL DISTRICT", "amount": 59103259, "kind": "g" },
+            { "name": "VANCOUVER SCHOOL DISTRICT 37", "amount": 56827213, "kind": "g" },
+            { "name": "EVERETT SCHOOL DISTRICT 2", "amount": 54888880, "kind": "g" },
+            { "name": "EDMONDS SCHOOL DISTRICT 15", "amount": 43915053, "kind": "g" },
+            { "name": "SUNNYSIDE SCHOOL DISTRICT", "amount": 42617371, "kind": "g" },
+            { "name": "RENTON SCHOOL DISTRICT 403", "amount": 42425475, "kind": "g" },
+            { "name": "MOSES LAKE SCHOOL DISTRICT 161", "amount": 42256083, "kind": "g" },
+            { "name": "CITY OF SEATTLE", "amount": 42190331, "kind": "g" },
+            { "name": "MUKILTEO SCHOOL DISTRICT NO6", "amount": 41113242, "kind": "g" },
+            { "name": "PUYALLUP SCHOOL DISTRICT", "amount": 37885518, "kind": "g" },
+            { "name": "MARYSVILLE SCHOOL DISTRICT 25", "amount": 37259706, "kind": "g" },
+            { "name": "MOUNT VERNON SCHOOL DISTRICT", "amount": 33587785, "kind": "g" },
+            { "name": "CENTRAL VALLEY SCHOOL DISTRICT 356", "amount": 32966790, "kind": "g" },
+            { "name": "FRANKLIN PIERCE SCHOOL", "amount": 32707692, "kind": "o" }
+          ],
+          "otherNamed": 2141401639,
+          "notNamed": 217218192
+        }
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "Federal fiscal year 2023 (October 2022 to September 2023)",
+        "settled": true,
+        "total": 2617342269,
+        "count": 7728,
+        "recipients": {
+          "rows": [
+            { "name": "SPOKANE SCHOOL DISTRICT 81", "amount": 61098071, "kind": "g" },
+            { "name": "TACOMA PUBLIC SCHOOLS", "amount": 55512208, "kind": "o" },
+            { "name": "SEATTLE SCHOOL DISTRICT NO 1", "amount": 47728220, "kind": "g" },
+            { "name": "YAKIMA PUBLIC SCHOOLS", "amount": 41288138, "kind": "o" },
+            { "name": "FEDERAL WAY SCHOOL DISTRICT", "amount": 40529967, "kind": "g" },
+            { "name": "PASCO SCHOOL DISTRICT 1", "amount": 36974007, "kind": "g" },
+            { "name": "VANCOUVER SCHOOL DISTRICT 37", "amount": 35928448, "kind": "g" },
+            { "name": "KENNEWICK SCHOOL DISTRICT", "amount": 34195008, "kind": "g" },
+            { "name": "SEATTLE, CITY OF", "amount": 34177124, "kind": "g" },
+            { "name": "AUBURN SCHOOL DISTRICT", "amount": 31666358, "kind": "g" },
+            { "name": "HIGHLINE PUBLIC SCHOOLS", "amount": 30298685, "kind": "o" },
+            { "name": "KENT SCHOOL DISTRICT", "amount": 28958499, "kind": "g" },
+            { "name": "EVERGREEN SCHOOL DISTRICT # 114", "amount": 25913536, "kind": "g" },
+            { "name": "RENTON SCHOOL DISTRICT 403", "amount": 25006504, "kind": "g" },
+            {
+              "name": "CATHOLIC CHARITIES OF THE DIOCESE OF YAKIMA",
+              "amount": 24626559,
+              "kind": "o"
+            },
+            { "name": "BETHEL SCHOOL DISTRICT 403", "amount": 23417656, "kind": "g" },
+            { "name": "EVERETT SCHOOL DISTRICT 2", "amount": 22680807, "kind": "g" },
+            { "name": "EDMONDS SCHOOL DISTRICT 15", "amount": 21380414, "kind": "g" },
+            { "name": "CLOVER PARK SCHOOL DISTRICT", "amount": 21363234, "kind": "g" },
+            { "name": "CITY OF SEATTLE", "amount": 19145862, "kind": "g" },
+            { "name": "PUYALLUP SCHOOL DISTRICT", "amount": 18818362, "kind": "g" },
+            { "name": "CITY OF SHORELINE", "amount": 18736900, "kind": "g" },
+            { "name": "MUKILTEO SCHOOL DISTRICT NO6", "amount": 18735358, "kind": "g" },
+            { "name": "CITY OF BELLEVUE", "amount": 18731319, "kind": "g" },
+            { "name": "SUNNYSIDE SCHOOL DISTRICT", "amount": 17627894, "kind": "g" }
+          ],
+          "otherNamed": 1523709678,
+          "notNamed": 339093453
+        }
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "Federal fiscal year 2024 (October 2023 to September 2024)",
+        "settled": true,
+        "total": 3199943741,
+        "count": 7687,
+        "recipients": {
+          "rows": [
+            { "name": "WATERVILLE SCHOOL DST#209", "amount": 988598003, "kind": "o" },
+            { "name": "SEATTLE, CITY OF", "amount": 45367624, "kind": "g" },
+            { "name": "SEATTLE SCHOOL DISTRICT NO 1", "amount": 45037577, "kind": "g" },
+            { "name": "MULTICARE HEALTH SYSTEM", "amount": 44060729, "kind": "o" },
+            { "name": "SPOKANE SCHOOL DISTRICT 81", "amount": 43027974, "kind": "g" },
+            { "name": "CITY OF PASCO", "amount": 34222266, "kind": "g" },
+            { "name": "CITY OF WENATCHEE", "amount": 29730840, "kind": "g" },
+            { "name": "KENT SCHOOL DISTRICT", "amount": 28574442, "kind": "g" },
+            { "name": "YAKIMA PUBLIC SCHOOLS", "amount": 27599542, "kind": "o" },
+            { "name": "TACOMA PUBLIC SCHOOLS", "amount": 26424256, "kind": "o" },
+            { "name": "PASCO SCHOOL DISTRICT 1", "amount": 25258342, "kind": "g" },
+            { "name": "KENNEWICK SCHOOL DISTRICT", "amount": 24897672, "kind": "g" },
+            { "name": "CITY OF EVERETT", "amount": 24510430, "kind": "g" },
+            { "name": "CITY OF TACOMA WASHINGTON", "amount": 23616980, "kind": "g" },
+            { "name": "HIGHLINE PUBLIC SCHOOLS", "amount": 22854013, "kind": "o" },
+            { "name": "KING, COUNTY OF", "amount": 22224649, "kind": "g" },
+            { "name": "FEDERAL WAY SCHOOL DISTRICT", "amount": 22059378, "kind": "g" },
+            { "name": "KING COUNTY", "amount": 21441437, "kind": "g" },
+            { "name": "CITY OF SHORELINE", "amount": 21040134, "kind": "g" },
+            { "name": "DEPARTMENT OF SOCIAL & HEALTH SERVICES", "amount": 19412014, "kind": "g" },
+            { "name": "CITY OF BELLINGHAM", "amount": 18943790, "kind": "g" },
+            { "name": "CLOVER PARK SCHOOL DISTRICT", "amount": 17951230, "kind": "g" },
+            { "name": "AUBURN SCHOOL DISTRICT", "amount": 17568369, "kind": "g" },
+            { "name": "BETHEL SCHOOL DISTRICT 403", "amount": 17353038, "kind": "g" },
+            { "name": "CITY OF VANCOUVER", "amount": 16940909, "kind": "g" }
+          ],
+          "otherNamed": 1225329714,
+          "notNamed": 345898389
+        }
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "Federal fiscal year 2025 (October 2024 to September 2025)",
+        "settled": true,
+        "total": 1588297528,
+        "count": 4223,
+        "recipients": {
+          "rows": [
+            { "name": "COUNTY OF SNOHOMISH", "amount": 42206687, "kind": "g" },
+            {
+              "name": "WASHINGTON ST DEPARTMENT OF TRANSPORTATION",
+              "amount": 38992778,
+              "kind": "g"
+            },
+            { "name": "SEATTLE SCHOOL DISTRICT NO 1", "amount": 35410222, "kind": "g" },
+            { "name": "YAKIMA PUBLIC SCHOOLS", "amount": 27995584, "kind": "o" },
+            { "name": "SPOKANE SCHOOL DISTRICT 81", "amount": 25803261, "kind": "g" },
+            { "name": "KENNEWICK SCHOOL DISTRICT", "amount": 24421648, "kind": "g" },
+            { "name": "TACOMA PUBLIC SCHOOLS", "amount": 21267999, "kind": "o" },
+            { "name": "BETHEL SCHOOL DISTRICT 403", "amount": 20401106, "kind": "g" },
+            { "name": "CITY OF SEATTLE", "amount": 19743012, "kind": "g" },
+            { "name": "KENT SCHOOL DISTRICT", "amount": 19317474, "kind": "g" },
+            { "name": "MUKILTEO SCHOOL DISTRICT NO6", "amount": 18010703, "kind": "g" },
+            {
+              "name": "WASHINGTON STATE DEPARTMENT OF NATURAL RESOURCES",
+              "amount": 17945369,
+              "kind": "g"
+            },
+            { "name": "FEDERAL WAY SCHOOL DISTRICT", "amount": 17636430, "kind": "g" },
+            { "name": "BELLEVUE SCHOOL DISTRICT 405", "amount": 16285007, "kind": "g" },
+            { "name": "EDMONDS SCHOOL DISTRICT 15", "amount": 15069675, "kind": "g" },
+            { "name": "PUYALLUP SCHOOL DISTRICT", "amount": 14709616, "kind": "g" },
+            { "name": "HIGHLINE PUBLIC SCHOOLS", "amount": 14569866, "kind": "o" },
+            { "name": "BERING SEA FISHERIES RESEARCH FOUNDATION", "amount": 14348896, "kind": "o" },
+            { "name": "PACIFIC CONSERVATION DISTRICT", "amount": 14040783, "kind": "g" },
+            { "name": "CITY OF WESTPORT", "amount": 13735823, "kind": "g" },
+            { "name": "PASCO SCHOOL DISTRICT 1", "amount": 13417403, "kind": "g" },
+            { "name": "VANCOUVER SCHOOL DISTRICT 37", "amount": 13022944, "kind": "g" },
+            { "name": "EVERGREEN SCHOOL DISTRICT # 114", "amount": 12760285, "kind": "g" },
+            { "name": "KING COUNTY", "amount": 12642109, "kind": "g" },
+            { "name": "AUBURN SCHOOL DISTRICT", "amount": 12405648, "kind": "g" }
+          ],
+          "otherNamed": 822282790,
+          "notNamed": 269854410
+        }
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "Federal fiscal year 2026 (October 2025 to September 2026)",
+        "settled": false,
+        "total": 1578249014,
+        "count": 2786,
+        "recipients": {
+          "rows": [
+            { "name": "SEATTLE SCHOOL DISTRICT NO 1", "amount": 44368298, "kind": "g" },
+            { "name": "SPOKANE SCHOOL DISTRICT 81", "amount": 42140548, "kind": "g" },
+            { "name": "CITY OF HOQUIAM", "amount": 34650746, "kind": "g" },
+            { "name": "TACOMA PUBLIC SCHOOLS", "amount": 34427007, "kind": "o" },
+            { "name": "KENT SCHOOL DISTRICT", "amount": 30636126, "kind": "g" },
+            { "name": "FEDERAL WAY SCHOOL DISTRICT", "amount": 30541962, "kind": "g" },
+            { "name": "HIGHLINE PUBLIC SCHOOLS", "amount": 25880700, "kind": "o" },
+            { "name": "CITY OF LYNNWOOD", "amount": 25000000, "kind": "g" },
+            { "name": "PASCO SCHOOL DISTRICT 1", "amount": 24951473, "kind": "g" },
+            { "name": "AUBURN SCHOOL DISTRICT", "amount": 22380660, "kind": "g" },
+            { "name": "EVERGREEN SCHOOL DISTRICT # 114", "amount": 20801304, "kind": "g" },
+            { "name": "YAKIMA PUBLIC SCHOOLS", "amount": 18981163, "kind": "o" },
+            { "name": "NORTHWEST FIBER LLC", "amount": 17833025, "kind": "o" },
+            { "name": "CLOVER PARK SCHOOL DISTRICT", "amount": 15008782, "kind": "g" },
+            { "name": "KENNEWICK SCHOOL DISTRICT", "amount": 14913425, "kind": "g" },
+            { "name": "EDMONDS SCHOOL DISTRICT 15", "amount": 12655257, "kind": "g" },
+            { "name": "CENTRAL VALLEY SCHOOL DISTRICT 356", "amount": 12605578, "kind": "g" },
+            { "name": "KING, COUNTY OF", "amount": 11978020, "kind": "g" },
+            { "name": "KING COUNTY SHERIFFS OFFICE", "amount": 11527689, "kind": "g" },
+            { "name": "BETHEL SCHOOL DISTRICT 403", "amount": 11143876, "kind": "g" },
+            { "name": "PUYALLUP SCHOOL DISTRICT", "amount": 10812628, "kind": "g" },
+            { "name": "MOSES LAKE SCHOOL DISTRICT 161", "amount": 10690666, "kind": "g" },
+            { "name": "CITY OF BOTHELL", "amount": 10510000, "kind": "g" },
+            { "name": "FRANKLIN PIERCE SCHOOL", "amount": 10004701, "kind": "o" },
+            { "name": "COLUMBIA LAND TRUST", "amount": 9672839, "kind": "o" }
+          ],
+          "otherNamed": 572927505,
+          "notNamed": 491205036
+        }
+      }
+    ],
+    "sourceIds": ["usaspending-subawards-wa"],
+    "notes": []
+  },
+  "portals": [],
+  "notes": [
+    "The feeders cover different money and can overlap: a federal subaward a state passes to a nonprofit is also a payment in the state's checkbook, and a state grant program can appear in its own grant dataset and in the checkbook. They are shown side by side and never added together."
+  ]
+}

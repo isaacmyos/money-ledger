@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "placeId": "06",
+  "name": "California",
+  "kind": "state",
+  "checkbook": {
+    "status": "built",
+    "field": "Account and account description",
+    "codes": [
+      { "code": "5432500", "name": "Grants & Subventions - Non-Gov", "included": true },
+      { "code": "5432600", "name": "Grnt&Subven-Other Msc Pmts&Svc", "included": true },
+      {
+        "code": "5432500",
+        "name": "(no account name)",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      },
+      {
+        "code": "5430000",
+        "name": "Evidence",
+        "included": false,
+        "reason": "Its name in the source doesn't say grant or aid; the checkbook counts it as grants to organizations by its agency, program or payee."
+      }
+    ],
+    "otherExcludedCodes": 0,
+    "years": [
+      {
+        "fiscalYear": 2020,
+        "label": "State fiscal year 2020 (July 2019 to June 2020)",
+        "complete": true,
+        "total": 1942862084,
+        "categoryTotal": 1930194690,
+        "checkbookTotal": 315228035045,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "State fiscal year 2021 (July 2020 to June 2021)",
+        "complete": true,
+        "total": 6744500669,
+        "categoryTotal": 6744491282,
+        "checkbookTotal": 490748928244,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "State fiscal year 2022 (July 2021 to June 2022)",
+        "complete": true,
+        "total": 6570007399,
+        "categoryTotal": 6585645647,
+        "checkbookTotal": 393631637906,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "State fiscal year 2023 (July 2022 to June 2023)",
+        "complete": true,
+        "total": 5677105472,
+        "categoryTotal": 5677116988,
+        "checkbookTotal": 394755305169,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "State fiscal year 2024 (July 2023 to June 2024)",
+        "complete": true,
+        "total": 5985546558,
+        "categoryTotal": 5986334059,
+        "checkbookTotal": 441451387787,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "State fiscal year 2025 (July 2024 to June 2025)",
+        "complete": true,
+        "total": 6343831851,
+        "categoryTotal": 6403844224,
+        "checkbookTotal": 472370401802,
+        "recipients": null,
+        "byAgency": null
+      }
+    ],
+    "sourceIds": [
+      "ca-open-fiscal-fy2020",
+      "ca-open-fiscal-fy2021",
+      "ca-open-fiscal-fy2022",
+      "ca-open-fiscal-fy2023",
+      "ca-open-fiscal-fy2024",
+      "ca-open-fiscal-fy2025"
+    ],
+    "notes": [
+      "Counted here: payments under the codes whose own name in the source says grant, aid, subsidy, contribution or subrecipient. The checkbook's Grants to organizations category can hold more (codes counted by agency or payee); each such code is listed with why it is left out.",
+      "Recipients and agencies aren't shown: the checkbook run sums these codes without payees."
+    ]
+  },
+  "subawards": {
+    "prime": "state_government",
+    "method": "Grant subawards (prime award types 02 to 05) whose records carry USAspending's state-government recipient tag, to subrecipients located in CA, by the subaward's date. USAspending's search selects subawards by the recipient tag and the subrecipient's location, not by the prime's name, so this counts subawards the state's agencies made to subrecipients in the state; a few made by another state's agencies to subrecipients here are in it, and subawards the state's agencies made to subrecipients in other states are not.",
+    "years": [
+      {
+        "fiscalYear": 2019,
+        "label": "Federal fiscal year 2019 (October 2018 to September 2019)",
+        "settled": true,
+        "total": 14621464380,
+        "count": 4713,
+        "recipients": {
+          "rows": [
+            { "name": "COUNTY OF LOS ANGELES", "amount": 1697492004, "kind": "g" },
+            { "name": "COUNTY OF SACRAMENTO", "amount": 300598821, "kind": "g" },
+            { "name": "RIVERSIDE, COUNTY OF", "amount": 243595742, "kind": "g" },
+            {
+              "name": "CALIFORNIA DEPARTMENT OF DEVELOPMENTAL SERVICES",
+              "amount": 213420205,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF ALAMEDA", "amount": 205424012, "kind": "g" },
+            { "name": "COUNTY OF SANTA CLARA", "amount": 183071866, "kind": "g" },
+            { "name": "COUNTY OF KERN", "amount": 179885482, "kind": "g" },
+            { "name": "COUNTY OF FRESNO", "amount": 176645958, "kind": "g" },
+            { "name": "CITY & COUNTY OF SAN FRANCISCO", "amount": 154178343, "kind": "g" },
+            { "name": "COUNTY OF SAN JOAQUIN", "amount": 122801685, "kind": "g" },
+            { "name": "WEAVE INC.", "amount": 114432420, "kind": "o" },
+            {
+              "name": "CALIFORNIA DEPARTMENT OF FORESTRY AND FIRE PROTECTION",
+              "amount": 113093309,
+              "kind": "g"
+            },
+            { "name": "CITY OF BAKERSFIELD", "amount": 106589298, "kind": "g" },
+            { "name": "DEPARTMENT OF EDUCATION CALIFORNIA", "amount": 101828299, "kind": "g" },
+            { "name": "LOS ANGELES DEPARTMENT OF WATER & POWER", "amount": 97991000, "kind": "g" },
+            { "name": "PUBLIC HEALTH, CALIFORNIA DEPARTMENT OF", "amount": 88524343, "kind": "g" },
+            { "name": "COUNTY OF STANISLAUS", "amount": 77033611, "kind": "g" },
+            { "name": "VENTURA, COUNTY OF", "amount": 76274946, "kind": "g" },
+            { "name": "LOS ANGELES, CITY OF", "amount": 66476855, "kind": "g" },
+            {
+              "name": "GOLDEN GATE BRIDGE, HIGHWAY & TRANSPORTATION DISTRICT",
+              "amount": 64043621,
+              "kind": "g"
+            },
+            {
+              "name": "SAN BERNARDINO COUNTY TRANSPORTATION AUTHORITY",
+              "amount": 58722349,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF MERCED", "amount": 55179876, "kind": "g" },
+            { "name": "SONOMA, COUNTY OF", "amount": 55038880, "kind": "g" },
+            {
+              "name": "PUBLIC HEALTH FOUNDATION ENTERPRISES, INC.",
+              "amount": 53835872,
+              "kind": "o"
+            },
+            { "name": "CITY OF SOUTH SAN FRANCISCO", "amount": 53403000, "kind": "g" }
+          ],
+          "otherNamed": 2160466803,
+          "notNamed": 7801415780
+        }
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "Federal fiscal year 2020 (October 2019 to September 2020)",
+        "settled": true,
+        "total": 12845396087,
+        "count": 16362,
+        "recipients": {
+          "rows": [
+            { "name": "COUNTY OF LOS ANGELES", "amount": 1903433563, "kind": "g" },
+            { "name": "CITY & COUNTY OF SAN FRANCISCO", "amount": 309835207, "kind": "g" },
+            { "name": "COUNTY OF SACRAMENTO", "amount": 293745182, "kind": "g" },
+            { "name": "RIVERSIDE, COUNTY OF", "amount": 289240449, "kind": "g" },
+            { "name": "LOS ANGELES UNIFIED SCHOOL DISTRICT", "amount": 270130510, "kind": "g" },
+            { "name": "COUNTY OF FRESNO", "amount": 230514398, "kind": "g" },
+            {
+              "name": "CALIFORNIA DEPARTMENT OF DEVELOPMENTAL SERVICES",
+              "amount": 213420205,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF ALAMEDA", "amount": 210324237, "kind": "g" },
+            { "name": "COUNTY OF SANTA CLARA", "amount": 207293933, "kind": "g" },
+            { "name": "COUNTY OF KERN", "amount": 195735163, "kind": "g" },
+            { "name": "COUNTY OF SAN JOAQUIN", "amount": 141046623, "kind": "g" },
+            { "name": "CITY OF SANTA CRUZ", "amount": 103453000, "kind": "g" },
+            { "name": "DEPARTMENT OF EDUCATION CALIFORNIA", "amount": 90568299, "kind": "g" },
+            { "name": "VENTURA, COUNTY OF", "amount": 88868902, "kind": "g" },
+            { "name": "COUNTY OF STANISLAUS", "amount": 86392258, "kind": "g" },
+            { "name": "SONOMA, COUNTY OF", "amount": 75977269, "kind": "g" },
+            {
+              "name": "LOS ANGELES COUNTY METROPOLITAN TRANSPORTATION AUTHORITY",
+              "amount": 72673700,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF MERCED", "amount": 59738729, "kind": "g" },
+            { "name": "COUNTY OF SANTA BARBARA", "amount": 59625522, "kind": "g" },
+            { "name": "SACRAMENTO, COUNTY OF", "amount": 53882161, "kind": "g" },
+            { "name": "DEPARTMENT OF SOCIAL SERVICES CALIFORNIA", "amount": 53840000, "kind": "g" },
+            {
+              "name": "PUBLIC HEALTH FOUNDATION ENTERPRISES, INC.",
+              "amount": 52108100,
+              "kind": "o"
+            },
+            { "name": "CHILD CARE RESOURCE CENTER INC", "amount": 50016590, "kind": "o" },
+            {
+              "name": "CALIFORNIA DEPARTMENT OF FORESTRY AND FIRE PROTECTION",
+              "amount": 49675264,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF SHASTA", "amount": 49042541, "kind": "g" }
+          ],
+          "otherNamed": 3733831995,
+          "notNamed": 3900982287
+        }
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "Federal fiscal year 2021 (October 2020 to September 2021)",
+        "settled": true,
+        "total": 15606648271,
+        "count": 18072,
+        "recipients": {
+          "rows": [
+            { "name": "COUNTY OF LOS ANGELES", "amount": 2280269334, "kind": "g" },
+            { "name": "RIVERSIDE, COUNTY OF", "amount": 404709525, "kind": "g" },
+            { "name": "COUNTY OF SACRAMENTO", "amount": 387026492, "kind": "g" },
+            { "name": "CITY & COUNTY OF SAN FRANCISCO", "amount": 360173068, "kind": "g" },
+            { "name": "COUNTY OF FRESNO", "amount": 324386633, "kind": "g" },
+            { "name": "COUNTY OF ALAMEDA", "amount": 265988640, "kind": "g" },
+            { "name": "COUNTY OF SANTA CLARA", "amount": 262403624, "kind": "g" },
+            { "name": "COUNTY OF KERN", "amount": 248825438, "kind": "g" },
+            { "name": "DEPARTMENT OF EDUCATION CALIFORNIA", "amount": 201124598, "kind": "g" },
+            { "name": "LOS ANGELES UNIFIED SCHOOL DISTRICT", "amount": 168503006, "kind": "g" },
+            { "name": "COUNTY OF SAN JOAQUIN", "amount": 158814203, "kind": "g" },
+            {
+              "name": "CALIFORNIA DEPARTMENT OF DEVELOPMENTAL SERVICES",
+              "amount": 154314000,
+              "kind": "g"
+            },
+            {
+              "name": "CALIFORNIA DEPARTMENT OF FORESTRY AND FIRE PROTECTION",
+              "amount": 147262224,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF STANISLAUS", "amount": 120950790, "kind": "g" },
+            { "name": "VENTURA, COUNTY OF", "amount": 105989865, "kind": "g" },
+            { "name": "COUNTY OF MERCED", "amount": 90589979, "kind": "g" },
+            { "name": "CHILD CARE RESOURCE CENTER INC", "amount": 82992241, "kind": "o" },
+            { "name": "SONOMA, COUNTY OF", "amount": 75415095, "kind": "g" },
+            { "name": "COUNTY OF SANTA BARBARA", "amount": 71005048, "kind": "g" },
+            {
+              "name": "SOLANO COUNTY HEALTH & SOCIAL SERVICES DEPARTMENT",
+              "amount": 69406685,
+              "kind": "g"
+            },
+            { "name": "SACRAMENTO, COUNTY OF", "amount": 66058880, "kind": "g" },
+            { "name": "OAKLAND UNIFIED SCHOOL DISTRICT", "amount": 60732561, "kind": "g" },
+            { "name": "IMPERIAL COUNTY", "amount": 59708230, "kind": "g" },
+            {
+              "name": "LOS ANGELES COUNTY METROPOLITAN TRANSPORTATION AUTHORITY",
+              "amount": 59252449,
+              "kind": "g"
+            },
+            { "name": "SANTA CRUZ, COUNTY OF", "amount": 59066774, "kind": "g" }
+          ],
+          "otherNamed": 4227252576,
+          "notNamed": 5094426313
+        }
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "Federal fiscal year 2022 (October 2021 to September 2022)",
+        "settled": true,
+        "total": 10475205905,
+        "count": 8563,
+        "recipients": {
+          "rows": [
+            { "name": "COUNTY OF LOS ANGELES", "amount": 1827445656, "kind": "g" },
+            { "name": "CITY & COUNTY OF SAN FRANCISCO", "amount": 417588121, "kind": "g" },
+            { "name": "RIVERSIDE, COUNTY OF", "amount": 320041012, "kind": "g" },
+            { "name": "COUNTY OF SACRAMENTO", "amount": 220944843, "kind": "g" },
+            {
+              "name": "CALIFORNIA DEPARTMENT OF DEVELOPMENTAL SERVICES",
+              "amount": 213420205,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF FRESNO", "amount": 209826506, "kind": "g" },
+            { "name": "COUNTY OF SANTA CLARA", "amount": 204194078, "kind": "g" },
+            { "name": "COUNTY OF ALAMEDA", "amount": 184745235, "kind": "g" },
+            { "name": "COUNTY OF KERN", "amount": 171917137, "kind": "g" },
+            { "name": "COUNTY OF SAN JOAQUIN", "amount": 126198407, "kind": "g" },
+            {
+              "name": "ELSINORE VALLEY MUNICIPAL WATER DISTRICT",
+              "amount": 113637000,
+              "kind": "g"
+            },
+            { "name": "SANTA CLARA COUNTY OFFICE OF EDUCATION", "amount": 104972057, "kind": "g" },
+            {
+              "name": "SAN BERNARDINO COUNTY TRANSPORTATION AUTHORITY",
+              "amount": 103494138,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF STANISLAUS", "amount": 95811009, "kind": "g" },
+            {
+              "name": "CITY OF SAN DIEGO PUBLIC UTILITIES DEPARTMENT",
+              "amount": 80036840,
+              "kind": "g"
+            },
+            { "name": "VENTURA, COUNTY OF", "amount": 76067116, "kind": "g" },
+            { "name": "PUBLIC HEALTH, CALIFORNIA DEPARTMENT OF", "amount": 71800000, "kind": "g" },
+            { "name": "COUNTY OF SANTA BARBARA", "amount": 70368673, "kind": "g" },
+            { "name": "KINGS COUNTY", "amount": 60624492, "kind": "g" },
+            { "name": "COUNTY OF MERCED", "amount": 60040595, "kind": "g" },
+            {
+              "name": "SOLANO COUNTY HEALTH & SOCIAL SERVICES DEPARTMENT",
+              "amount": 58502610,
+              "kind": "g"
+            },
+            { "name": "SONOMA, COUNTY OF", "amount": 55693502, "kind": "g" },
+            { "name": "ORANGE COUNTY TRANSPORTATION AUTHORITY", "amount": 54381312, "kind": "g" },
+            {
+              "name": "PUBLIC HEALTH FOUNDATION ENTERPRISES, INC.",
+              "amount": 52586563,
+              "kind": "o"
+            },
+            { "name": "LOS ANGELES UNIFIED SCHOOL DISTRICT", "amount": 51062177, "kind": "g" }
+          ],
+          "otherNamed": 2972505098,
+          "notNamed": 2497301523
+        }
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "Federal fiscal year 2023 (October 2022 to September 2023)",
+        "settled": true,
+        "total": 8525237184,
+        "count": 8591,
+        "recipients": {
+          "rows": [
+            { "name": "COUNTY OF LOS ANGELES", "amount": 904646830, "kind": "g" },
+            {
+              "name": "FOUNDATION FOR CALIFORNIA COMMUNITY COLLEGES",
+              "amount": 432971422,
+              "kind": "o"
+            },
+            { "name": "CALIFORNIA STUDENT AID COMMISSION", "amount": 400000000, "kind": "g" },
+            { "name": "SAN BERNARDINO, COUNTY OF", "amount": 251984162, "kind": "g" },
+            { "name": "CITY OF SUNNYVALE", "amount": 186726294, "kind": "g" },
+            {
+              "name": "SAN BERNARDINO COUNTY TRANSPORTATION AUTHORITY",
+              "amount": 143456078,
+              "kind": "g"
+            },
+            { "name": "FRESNO COUNTY OF", "amount": 140195741, "kind": "g" },
+            { "name": "COUNTY OF SACRAMENTO", "amount": 129011102, "kind": "g" },
+            { "name": "COUNTY OF SANTA CLARA", "amount": 110763933, "kind": "g" },
+            { "name": "COUNTY OF KERN", "amount": 108193733, "kind": "g" },
+            { "name": "COUNTY OF ALAMEDA", "amount": 106601666, "kind": "g" },
+            { "name": "CITY OF LOS ANGELES", "amount": 101561564, "kind": "g" },
+            { "name": "CITY OF TEMECULA", "amount": 99444579, "kind": "g" },
+            { "name": "CITY & COUNTY OF SAN FRANCISCO", "amount": 88246226, "kind": "g" },
+            {
+              "name": "RIVERSIDE COUNTY TRANSPORTATION COMMISSION",
+              "amount": 77686870,
+              "kind": "g"
+            },
+            {
+              "name": "CALIFORNIA DEPARTMENT OF DEVELOPMENTAL SERVICES",
+              "amount": 77157000,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF SAN JOAQUIN", "amount": 74317233, "kind": "g" },
+            { "name": "PUBLIC HEALTH, CALIFORNIA DEPARTMENT OF", "amount": 68600000, "kind": "g" },
+            { "name": "METROPOLITAN TRANSPORTATION COMMISSION", "amount": 68012748, "kind": "g" },
+            { "name": "LOS ANGELES UNIFIED SCHOOL DISTRICT", "amount": 67563596, "kind": "g" },
+            { "name": "CHILD CARE RESOURCE CENTER INC", "amount": 66011731, "kind": "o" },
+            { "name": "OPTIONS FOR LEARNING", "amount": 54766364, "kind": "o" },
+            { "name": "COUNTY OF EL DORADO", "amount": 48712383, "kind": "g" },
+            { "name": "ORANGE COUNTY TRANSPORTATION AUTHORITY", "amount": 46494449, "kind": "g" },
+            { "name": "COUNTY OF TULARE", "amount": 46372221, "kind": "g" }
+          ],
+          "otherNamed": 2941897917,
+          "notNamed": 1683841342
+        }
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "Federal fiscal year 2024 (October 2023 to September 2024)",
+        "settled": true,
+        "total": 7923090977,
+        "count": 5025,
+        "recipients": {
+          "rows": [
+            {
+              "name": "FOUNDATION FOR CALIFORNIA COMMUNITY COLLEGES",
+              "amount": 460369016,
+              "kind": "o"
+            },
+            {
+              "name": "SAN BERNARDINO COUNTY TRANSPORTATION AUTHORITY",
+              "amount": 394440760,
+              "kind": "g"
+            },
+            {
+              "name": "RIVERSIDE COUNTY TRANSPORTATION COMMISSION",
+              "amount": 202306887,
+              "kind": "g"
+            },
+            { "name": "CITY OF LOS ANGELES", "amount": 126280794, "kind": "g" },
+            { "name": "COUNTY OF EL DORADO", "amount": 109654101, "kind": "g" },
+            { "name": "CITY OF BAKERSFIELD", "amount": 109448243, "kind": "g" },
+            {
+              "name": "CALIFORNIA DEPARTMENT OF FORESTRY AND FIRE PROTECTION",
+              "amount": 104953065,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF SAN DIEGO", "amount": 103690803, "kind": "g" },
+            { "name": "COUNTY OF STANISLAUS", "amount": 101339421, "kind": "g" },
+            { "name": "METROPOLITAN TRANSPORTATION COMMISSION", "amount": 96080533, "kind": "g" },
+            { "name": "SAN BENITO, COUNTY OF", "amount": 89101785, "kind": "g" },
+            { "name": "SAN BERNARDINO, COUNTY OF", "amount": 82050747, "kind": "g" },
+            { "name": "LOS ANGELES UNIFIED SCHOOL DISTRICT", "amount": 78622117, "kind": "g" },
+            { "name": "COUNTY OF SANTA CLARA", "amount": 75919108, "kind": "g" },
+            { "name": "PUBLIC HEALTH, CALIFORNIA DEPARTMENT OF", "amount": 68200000, "kind": "g" },
+            { "name": "CITY OF YUBA CITY", "amount": 67479900, "kind": "g" },
+            {
+              "name": "SAN FRANCISCO COUNTY TRANSPORTATION AUTHORITY",
+              "amount": 64777873,
+              "kind": "g"
+            },
+            { "name": "SONOMA COUNTY PUBLIC INFRASTRUCTURE", "amount": 63495744, "kind": "g" },
+            { "name": "SACRAMENTO EMPLOYMENT TRAINING AGENCY", "amount": 59091602, "kind": "o" },
+            { "name": "CITY & COUNTY OF SAN FRANCISCO", "amount": 58260771, "kind": "g" },
+            { "name": "COUNTY OF SAN LUIS OBISPO", "amount": 55738155, "kind": "g" },
+            { "name": "JURUPA COMMUNITY SERVICES DISTRICT", "amount": 54183000, "kind": "g" },
+            { "name": "CITY OF SAN DIEGO", "amount": 52534000, "kind": "g" },
+            {
+              "name": "LOS ANGELES COUNTY METROPOLITAN TRANSPORTATION AUTHORITY",
+              "amount": 47000000,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF ALAMEDA", "amount": 44794300, "kind": "g" }
+          ],
+          "otherNamed": 2509027622,
+          "notNamed": 2644250630
+        }
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "Federal fiscal year 2025 (October 2024 to September 2025)",
+        "settled": true,
+        "total": 11222247384,
+        "count": 5707,
+        "recipients": {
+          "rows": [
+            { "name": "MADERA COUNTY", "amount": 525626129, "kind": "g" },
+            {
+              "name": "FOUNDATION FOR CALIFORNIA COMMUNITY COLLEGES",
+              "amount": 467931366,
+              "kind": "o"
+            },
+            { "name": "LOS ANGELES UNIFIED SCHOOL DISTRICT", "amount": 362498613, "kind": "g" },
+            { "name": "SAN BERNARDINO, COUNTY OF", "amount": 240654606, "kind": "g" },
+            {
+              "name": "CALIFORNIA DEPARTMENT OF DEVELOPMENTAL SERVICES",
+              "amount": 213425801,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF SAN JOAQUIN", "amount": 155735305, "kind": "g" },
+            { "name": "COUNTY OF SAN DIEGO", "amount": 149085741, "kind": "g" },
+            { "name": "FRESNO COUNTY OF", "amount": 137985055, "kind": "g" },
+            { "name": "CITY OF SAN DIEGO", "amount": 127150000, "kind": "g" },
+            { "name": "CITY & COUNTY OF SAN FRANCISCO", "amount": 126100772, "kind": "g" },
+            { "name": "COUNTY OF SAN LUIS OBISPO", "amount": 124456580, "kind": "g" },
+            { "name": "COUNTY OF KERN", "amount": 124334176, "kind": "g" },
+            { "name": "SACRAMENTO EMPLOYMENT TRAINING AGENCY", "amount": 120344898, "kind": "o" },
+            {
+              "name": "SAN BERNARDINO COUNTY TRANSPORTATION AUTHORITY",
+              "amount": 119380822,
+              "kind": "g"
+            },
+            { "name": "COUNTY OF ALAMEDA", "amount": 110697922, "kind": "g" },
+            { "name": "LOS ANGELES DEPARTMENT OF WATER & POWER", "amount": 100000000, "kind": "g" },
+            { "name": "PUBLIC HEALTH, CALIFORNIA DEPARTMENT OF", "amount": 95000000, "kind": "g" },
+            { "name": "COUNTY OF SAN BENITO", "amount": 86928447, "kind": "g" },
+            {
+              "name": "PUBLIC HEALTH FOUNDATION ENTERPRISES, INC.",
+              "amount": 84521504,
+              "kind": "o"
+            },
+            { "name": "COUNTY OF LOS ANGELES", "amount": 81274772, "kind": "g" },
+            { "name": "COUNTY OF SAN MATEO HUMAN SERVICES", "amount": 79913299, "kind": "g" },
+            { "name": "CONTRA COSTA COUNTY", "amount": 78368651, "kind": "g" },
+            { "name": "COUNTY OF SANTA CLARA", "amount": 75879741, "kind": "g" },
+            { "name": "COUNTY OF TULARE", "amount": 72591618, "kind": "g" },
+            { "name": "PACIFIC BELL TELEPHONE COMPANY", "amount": 67358323, "kind": "o" }
+          ],
+          "otherNamed": 4049765417,
+          "notNamed": 3245237826
+        }
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "Federal fiscal year 2026 (October 2025 to September 2026)",
+        "settled": false,
+        "total": 3264282290,
+        "count": 4667,
+        "recipients": {
+          "rows": [
+            { "name": "COUNTY OF LOS ANGELES", "amount": 421067650, "kind": "g" },
+            { "name": "LOS ANGELES DEPARTMENT OF WATER & POWER", "amount": 174041000, "kind": "g" },
+            { "name": "CITY & COUNTY OF SAN FRANCISCO", "amount": 116307597, "kind": "g" },
+            { "name": "ELSINORE VALLEY MUNICIPAL WATER DISTRICT", "amount": 75000000, "kind": "g" },
+            { "name": "COUNTY OF SANTA CLARA", "amount": 73682961, "kind": "g" },
+            { "name": "SAN BERNARDINO, COUNTY OF", "amount": 71300524, "kind": "g" },
+            { "name": "CITY OF CHINO", "amount": 60000000, "kind": "g" },
+            { "name": "COUNTY OF ALAMEDA", "amount": 55342934, "kind": "g" },
+            { "name": "SACRAMENTO EMPLOYMENT TRAINING AGENCY", "amount": 51176062, "kind": "o" },
+            { "name": "CITY OF MERCED", "amount": 50000000, "kind": "g" },
+            { "name": "CITY OF RIVERBANK", "amount": 50000000, "kind": "g" },
+            { "name": "CITY OF SUNNYVALE", "amount": 50000000, "kind": "g" },
+            { "name": "FRESNO COUNTY OF", "amount": 49077266, "kind": "g" },
+            { "name": "CITY OF SAN DIEGO", "amount": 45000000, "kind": "g" },
+            {
+              "name": "PUBLIC HEALTH FOUNDATION ENTERPRISES, INC.",
+              "amount": 43559682,
+              "kind": "o"
+            },
+            { "name": "SACRAMENTO MUNICIPAL UTILITY DISTRICT", "amount": 25463040, "kind": "g" },
+            { "name": "COUNTY OF KERN", "amount": 25076928, "kind": "g" },
+            { "name": "COUNTY OF VENTURA", "amount": 24188910, "kind": "g" },
+            { "name": "CASITAS MUNICIPAL WATER DISTRICT", "amount": 24057739, "kind": "g" },
+            { "name": "COUNTY OF TULARE", "amount": 21926089, "kind": "g" },
+            { "name": "YUROK TELECOMMUNICATIONS CORP", "amount": 19602036, "kind": "o" },
+            { "name": "COUNTY OF SAN JOAQUIN", "amount": 19484468, "kind": "g" },
+            { "name": "COUNTY OF SANTA BARBARA", "amount": 19226117, "kind": "g" },
+            { "name": "SONOMA, COUNTY OF", "amount": 17068344, "kind": "g" },
+            {
+              "name": "SOLANO COUNTY HEALTH & SOCIAL SERVICES DEPARTMENT",
+              "amount": 16376819,
+              "kind": "g"
+            }
+          ],
+          "otherNamed": 733254235,
+          "notNamed": 933001889
+        }
+      }
+    ],
+    "sourceIds": ["usaspending-subawards-ca"],
+    "notes": []
+  },
+  "portals": [],
+  "notes": [
+    "The feeders cover different money and can overlap: a federal subaward a state passes to a nonprofit is also a payment in the state's checkbook, and a state grant program can appear in its own grant dataset and in the checkbook. They are shown side by side and never added together."
+  ]
+}

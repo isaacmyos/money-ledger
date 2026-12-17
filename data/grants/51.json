@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "placeId": "51",
+  "name": "Virginia",
+  "kind": "state",
+  "checkbook": {
+    "status": "built",
+    "field": "Category name and expense",
+    "codes": [
+      {
+        "code": "Grnt-Nongovernmental Org",
+        "name": "TRANSFER PAYMENTS: Grnt-Nongovernmental Org",
+        "included": true
+      },
+      {
+        "code": "GRANTS TO NONGOVERNMENTAL ORGANIZATIONS",
+        "name": "GRANTS TO NONGOVERNMENTAL ORGANIZATIONS",
+        "included": true
+      },
+      {
+        "code": "DISASTER RECOVERY GRANTS TO NONGOVERNMENTAL ORGAN.",
+        "name": "DISASTER RECOVERY GRANTS TO NONGOVERNMENTAL ORGAN.",
+        "included": true
+      }
+    ],
+    "otherExcludedCodes": 0,
+    "years": [
+      {
+        "fiscalYear": 2015,
+        "label": "State fiscal year 2015 (July 2014 to June 2015)",
+        "complete": true,
+        "total": 678164034,
+        "categoryTotal": 678164034,
+        "checkbookTotal": 49462530190,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2016,
+        "label": "State fiscal year 2016 (July 2015 to June 2016)",
+        "complete": true,
+        "total": 753797459,
+        "categoryTotal": 753797459,
+        "checkbookTotal": 49732452808,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2017,
+        "label": "State fiscal year 2017 (July 2016 to June 2017)",
+        "complete": true,
+        "total": 789700459,
+        "categoryTotal": 789700459,
+        "checkbookTotal": 52112947205,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2018,
+        "label": "State fiscal year 2018 (July 2017 to June 2018)",
+        "complete": true,
+        "total": 805812853,
+        "categoryTotal": 805812853,
+        "checkbookTotal": 54990355869,
+        "recipients": null,
+        "byAgency": null
+      },
+      {
+        "fiscalYear": 2019,
+        "label": "State fiscal year 2019 (July 2018 to June 2019)",
+        "complete": true,
+        "total": 783534305,
+        "categoryTotal": 783534305,
+        "checkbookTotal": 57533013007,
+        "recipients": null,
+        "byAgency": null
+      }
+    ],
+    "sourceIds": [
+      "va-datapoint-expenditures-fy2015",
+      "va-datapoint-expenditures-fy2016",
+      "va-datapoint-expenditures-fy2017",
+      "va-datapoint-expenditures-fy2018",
+      "va-datapoint-expenditures-fy2019"
+    ],
+    "notes": [
+      "Counted here: payments under the codes whose own name in the source says grant, aid, subsidy, contribution or subrecipient. The checkbook's Grants to organizations category can hold more (codes counted by agency or payee); each such code is listed with why it is left out.",
+      "Recipients and agencies aren't shown: the checkbook run sums these codes without payees."
+    ]
+  },
+  "subawards": {
+    "prime": "state_government",
+    "method": "Grant subawards (prime award types 02 to 05) whose records carry USAspending's state-government recipient tag, to subrecipients located in VA, by the subaward's date. USAspending's search selects subawards by the recipient tag and the subrecipient's location, not by the prime's name, so this counts subawards the state's agencies made to subrecipients in the state; a few made by another state's agencies to subrecipients here are in it, and subawards the state's agencies made to subrecipients in other states are not.",
+    "years": [
+      {
+        "fiscalYear": 2019,
+        "label": "Federal fiscal year 2019 (October 2018 to September 2019)",
+        "settled": true,
+        "total": 17929519793,
+        "count": 26180,
+        "recipients": {
+          "rows": [
+            { "name": "FAIRFAX COUNTY PUBLIC SCHOOLS", "amount": 1897681389, "kind": "g" },
+            { "name": "PRINCE WILLIAM COUNTY SCHOOL BOARD", "amount": 914253427, "kind": "g" },
+            {
+              "name": "SCHOOL BOARD OF THE CITY OF VIRGINIA BEACH",
+              "amount": 884776765,
+              "kind": "g"
+            },
+            { "name": "SCHOOL BOARD OF THE CITY OF NORFOLK", "amount": 775753027, "kind": "g" },
+            { "name": "COUNTY OF HENRICO", "amount": 746447693, "kind": "g" },
+            {
+              "name": "THE SCHOOL BOARD OF THE CITY OF RICHMOND",
+              "amount": 745492078,
+              "kind": "g"
+            },
+            { "name": "NEWPORT NEWS PUBLIC SCHOOLS", "amount": 612835821, "kind": "o" },
+            { "name": "CHESTERFIELD COUNTY PUBLIC SCHOOLS", "amount": 554560493, "kind": "g" },
+            { "name": "CHESAPEAKE PUBLIC SCHOOLS", "amount": 524038032, "kind": "o" },
+            { "name": "LOUDOUN COUNTY PUBLIC SCHOOL DISTRICT", "amount": 467704618, "kind": "g" },
+            { "name": "PORTSMOUTH CITY SCHOOL BOARD", "amount": 371944180, "kind": "g" },
+            { "name": "HAMPTON CITY PUBLIC SCHOOLS", "amount": 361905674, "kind": "g" },
+            { "name": "ROANOKE CITY PUBLIC SCHOOL DISTRICT", "amount": 347552919, "kind": "g" },
+            { "name": "ARLINGTON COUNTY SCHOOL BOARD", "amount": 258789339, "kind": "g" },
+            { "name": "ALEXANDRIA CITY PUBLIC SCHOOLS", "amount": 247608391, "kind": "g" },
+            { "name": "SUFFOLK, CITY OF PUBLIC SCHOOLS", "amount": 245021173, "kind": "g" },
+            { "name": "SPOTSYLVANIA COUNTY SCHOOL BOARD", "amount": 240190940, "kind": "g" },
+            { "name": "LYNCHBURG CITY PUBLIC SCHOOLS", "amount": 231892009, "kind": "g" },
+            { "name": "PETERSBURG PUBLIC SCHOOLS", "amount": 231122129, "kind": "o" },
+            { "name": "STAFFORD COUNTY PUBLIC SCHOOLS", "amount": 209999174, "kind": "g" },
+            { "name": "DANVILLE CITY SCHOOL DISTRICT", "amount": 166983118, "kind": "g" },
+            { "name": "COUNTY OF ALBEMARLE", "amount": 146509850, "kind": "g" },
+            { "name": "ROANOKE COUNTY SCHOOLS", "amount": 142394502, "kind": "g" },
+            { "name": "FREDERICK COUNTY PUBLIC SCHOOL", "amount": 133179754, "kind": "g" },
+            { "name": "HENRY COUNTY SCHOOL DISTRICT", "amount": 128294925, "kind": "g" }
+          ],
+          "otherNamed": 4699725831,
+          "notNamed": 1642862542
+        }
+      },
+      {
+        "fiscalYear": 2020,
+        "label": "Federal fiscal year 2020 (October 2019 to September 2020)",
+        "settled": true,
+        "total": 15410676500,
+        "count": 23236,
+        "recipients": {
+          "rows": [
+            { "name": "FAIRFAX COUNTY PUBLIC SCHOOLS", "amount": 1654580133, "kind": "g" },
+            { "name": "PRINCE WILLIAM COUNTY SCHOOL BOARD", "amount": 756453703, "kind": "g" },
+            {
+              "name": "THE SCHOOL BOARD OF THE CITY OF RICHMOND",
+              "amount": 710886599,
+              "kind": "g"
+            },
+            {
+              "name": "SCHOOL BOARD OF THE CITY OF VIRGINIA BEACH",
+              "amount": 681187437,
+              "kind": "g"
+            },
+            { "name": "SCHOOL BOARD OF THE CITY OF NORFOLK", "amount": 595807588, "kind": "g" },
+            { "name": "COUNTY OF HENRICO", "amount": 588051124, "kind": "g" },
+            { "name": "CHESTERFIELD COUNTY PUBLIC SCHOOLS", "amount": 521271819, "kind": "g" },
+            { "name": "NEWPORT NEWS PUBLIC SCHOOLS", "amount": 509630778, "kind": "o" },
+            { "name": "CHESAPEAKE PUBLIC SCHOOLS", "amount": 369934145, "kind": "o" },
+            { "name": "LOUDOUN COUNTY PUBLIC SCHOOL DISTRICT", "amount": 350693771, "kind": "g" },
+            { "name": "PORTSMOUTH CITY SCHOOL BOARD", "amount": 344035864, "kind": "g" },
+            { "name": "HAMPTON CITY PUBLIC SCHOOLS", "amount": 321752561, "kind": "g" },
+            { "name": "ROANOKE CITY PUBLIC SCHOOL DISTRICT", "amount": 308804300, "kind": "g" },
+            { "name": "ARLINGTON COUNTY SCHOOL BOARD", "amount": 246950828, "kind": "g" },
+            { "name": "ALEXANDRIA CITY PUBLIC SCHOOLS", "amount": 235863482, "kind": "g" },
+            { "name": "LYNCHBURG CITY PUBLIC SCHOOLS", "amount": 209156545, "kind": "g" },
+            { "name": "PETERSBURG PUBLIC SCHOOLS", "amount": 173393018, "kind": "o" },
+            { "name": "SPOTSYLVANIA COUNTY SCHOOL BOARD", "amount": 164606224, "kind": "g" },
+            { "name": "STAFFORD COUNTY PUBLIC SCHOOLS", "amount": 151522924, "kind": "g" },
+            { "name": "DANVILLE CITY SCHOOL DISTRICT", "amount": 147851463, "kind": "g" },
+            { "name": "SUFFOLK, CITY OF PUBLIC SCHOOLS", "amount": 145722038, "kind": "g" },
+            { "name": "HANOVER COUNTY PUBLIC SCHOOLS", "amount": 114766626, "kind": "g" },
+            { "name": "ROANOKE COUNTY SCHOOLS", "amount": 108699263, "kind": "g" },
+            { "name": "MONTGOMERY COUNTY PUBLIC SCHOOLS", "amount": 103398187, "kind": "g" },
+            {
+              "name": "WILLIAMSBURG-JAMES CITY COUNTY PUBLIC SCHOOLS",
+              "amount": 102941820,
+              "kind": "g"
+            }
+          ],
+          "otherNamed": 4252140856,
+          "notNamed": 1540573404
+        }
+      },
+      {
+        "fiscalYear": 2021,
+        "label": "Federal fiscal year 2021 (October 2020 to September 2021)",
+        "settled": true,
+        "total": 9609677610,
+        "count": 11033,
+        "recipients": {
+          "rows": [
+            { "name": "FAIRFAX COUNTY PUBLIC SCHOOLS", "amount": 803663715, "kind": "g" },
+            { "name": "PRINCE WILLIAM COUNTY SCHOOL BOARD", "amount": 499367114, "kind": "g" },
+            {
+              "name": "SCHOOL BOARD OF THE CITY OF VIRGINIA BEACH",
+              "amount": 414916728,
+              "kind": "g"
+            },
+            { "name": "SCHOOL BOARD OF THE CITY OF NORFOLK", "amount": 346102541, "kind": "g" },
+            { "name": "CHESTERFIELD COUNTY PUBLIC SCHOOLS", "amount": 340287432, "kind": "g" },
+            {
+              "name": "THE SCHOOL BOARD OF THE CITY OF RICHMOND",
+              "amount": 332369939,
+              "kind": "g"
+            },
+            { "name": "MAXIMUS HUMAN SERVICES, INC", "amount": 264075854, "kind": "o" },
+            { "name": "NEWPORT NEWS PUBLIC SCHOOLS", "amount": 253053726, "kind": "o" },
+            { "name": "LOUDOUN COUNTY PUBLIC SCHOOL DISTRICT", "amount": 220305385, "kind": "g" },
+            { "name": "COUNTY OF HENRICO", "amount": 213676816, "kind": "g" },
+            { "name": "CHESAPEAKE PUBLIC SCHOOLS", "amount": 202763869, "kind": "o" },
+            { "name": "HAMPTON CITY PUBLIC SCHOOLS", "amount": 164729906, "kind": "g" },
+            { "name": "ROANOKE CITY PUBLIC SCHOOL DISTRICT", "amount": 159528144, "kind": "g" },
+            { "name": "PORTSMOUTH CITY SCHOOL BOARD", "amount": 144867855, "kind": "g" },
+            { "name": "ALEXANDRIA CITY PUBLIC SCHOOLS", "amount": 141196744, "kind": "g" },
+            { "name": "SPOTSYLVANIA COUNTY SCHOOL BOARD", "amount": 128869916, "kind": "g" },
+            { "name": "SUFFOLK, CITY OF PUBLIC SCHOOLS", "amount": 94797231, "kind": "g" },
+            { "name": "LYNCHBURG CITY PUBLIC SCHOOLS", "amount": 93488711, "kind": "g" },
+            { "name": "ARLINGTON COUNTY SCHOOL BOARD", "amount": 88488646, "kind": "g" },
+            { "name": "DANVILLE CITY SCHOOL DISTRICT", "amount": 76507467, "kind": "g" },
+            { "name": "COUNTY OF ALBEMARLE", "amount": 72338339, "kind": "g" },
+            { "name": "STAFFORD COUNTY PUBLIC SCHOOLS", "amount": 65057943, "kind": "g" },
+            { "name": "ROANOKE COUNTY SCHOOLS", "amount": 58885199, "kind": "g" },
+            { "name": "FREDERICK COUNTY PUBLIC SCHOOL", "amount": 52988960, "kind": "g" },
+            { "name": "HANOVER COUNTY PUBLIC SCHOOLS", "amount": 52706331, "kind": "g" }
+          ],
+          "otherNamed": 2382911855,
+          "notNamed": 1941731244
+        }
+      },
+      {
+        "fiscalYear": 2022,
+        "label": "Federal fiscal year 2022 (October 2021 to September 2022)",
+        "settled": true,
+        "total": 3969995111,
+        "count": 6221,
+        "recipients": {
+          "rows": [
+            { "name": "GRAYSON COUNTY COURTHOUSE", "amount": 243519172, "kind": "g" },
+            { "name": "CHARLOTTE COUNTY SCHOOL BOARD", "amount": 239283883, "kind": "g" },
+            { "name": "FAIRFAX COUNTY PUBLIC SCHOOLS", "amount": 205074746, "kind": "g" },
+            { "name": "MAXIMUS HUMAN SERVICES, INC", "amount": 110526881, "kind": "o" },
+            { "name": "PRINCE WILLIAM COUNTY SCHOOL BOARD", "amount": 107170503, "kind": "g" },
+            { "name": "THE SCHOOL BOARD OF THE CITY OF RICHMOND", "amount": 69415948, "kind": "g" },
+            {
+              "name": "SCHOOL BOARD OF THE CITY OF VIRGINIA BEACH",
+              "amount": 69010870,
+              "kind": "g"
+            },
+            { "name": "SCHOOL BOARD OF THE CITY OF NORFOLK", "amount": 67404039, "kind": "g" },
+            { "name": "MOUNT ROGERS PLANNING DISTRICT COMMISSIO", "amount": 65883228, "kind": "g" },
+            { "name": "MAXIMUS INC", "amount": 65196691, "kind": "o" },
+            { "name": "NEWPORT NEWS PUBLIC SCHOOLS", "amount": 48550601, "kind": "o" },
+            { "name": "COUNTY OF FAIRFAX VIRGINIA", "amount": 45691321, "kind": "g" },
+            { "name": "CHESTERFIELD COUNTY PUBLIC SCHOOLS", "amount": 45245053, "kind": "g" },
+            { "name": "STAFFORD COUNTY VIRGINIA", "amount": 44498166, "kind": "g" },
+            { "name": "LOUDOUN COUNTY PUBLIC SCHOOL DISTRICT", "amount": 42611947, "kind": "g" },
+            { "name": "HENRICO COUNTY PUBLIC SCHOOLS", "amount": 42222720, "kind": "g" },
+            { "name": "CHESAPEAKE PUBLIC SCHOOLS", "amount": 41408786, "kind": "o" },
+            { "name": "WEST PIEDMONT PLANNING DISTRICT COMMISSI", "amount": 35128458, "kind": "g" },
+            { "name": "COUNTY OF HENRICO", "amount": 34622139, "kind": "g" },
+            { "name": "CITY OF NORFOLK", "amount": 31348130, "kind": "g" },
+            { "name": "ROANOKE CITY PUBLIC SCHOOL DISTRICT", "amount": 27714252, "kind": "g" },
+            { "name": "PORTSMOUTH CITY SCHOOL BOARD", "amount": 26656371, "kind": "g" },
+            { "name": "HAMPTON CITY PUBLIC SCHOOLS", "amount": 26260669, "kind": "g" },
+            { "name": "RICHMOND, CITY OF", "amount": 24113427, "kind": "g" },
+            { "name": "ALEXANDRIA CITY PUBLIC SCHOOLS", "amount": 23697495, "kind": "g" }
+          ],
+          "otherNamed": 1315296316,
+          "notNamed": 872443299
+        }
+      },
+      {
+        "fiscalYear": 2023,
+        "label": "Federal fiscal year 2023 (October 2022 to September 2023)",
+        "settled": true,
+        "total": 1707940202,
+        "count": 5147,
+        "recipients": {
+          "rows": [
+            { "name": "FAIRFAX COUNTY PUBLIC SCHOOLS", "amount": 98595074, "kind": "g" },
+            { "name": "NEW RIVER VALLEY REGIONAL COMMISSION", "amount": 68335335, "kind": "g" },
+            { "name": "SOCIAL SERVICES, VIRGINIA DEPARTMENT OF", "amount": 64568553, "kind": "g" },
+            { "name": "HAMPTON ROADS SANITATION DISTRICT", "amount": 62362000, "kind": "g" },
+            { "name": "MAXIMUS INC", "amount": 48360143, "kind": "o" },
+            { "name": "PRINCE WILLIAM COUNTY GOVERNMENT", "amount": 43783443, "kind": "g" },
+            {
+              "name": "SCHOOL BOARD OF THE CITY OF VIRGINIA BEACH",
+              "amount": 42641350,
+              "kind": "g"
+            },
+            { "name": "PRINCE WILLIAM COUNTY SCHOOL BOARD", "amount": 41973914, "kind": "g" },
+            { "name": "CITY OF VIRGINIA BEACH", "amount": 34832381, "kind": "g" },
+            { "name": "SCHOOL BOARD OF THE CITY OF NORFOLK", "amount": 31510416, "kind": "g" },
+            { "name": "CHESTERFIELD COUNTY PUBLIC SCHOOLS", "amount": 28495726, "kind": "g" },
+            { "name": "RICHMOND, CITY OF", "amount": 28211017, "kind": "g" },
+            { "name": "HENRICO COUNTY PUBLIC SCHOOLS", "amount": 27165965, "kind": "g" },
+            { "name": "THE SCHOOL BOARD OF THE CITY OF RICHMOND", "amount": 26622445, "kind": "g" },
+            { "name": "NEWPORT NEWS PUBLIC SCHOOLS", "amount": 25332085, "kind": "o" },
+            { "name": "LOUDOUN COUNTY PUBLIC SCHOOL DISTRICT", "amount": 23854441, "kind": "g" },
+            { "name": "CHESAPEAKE PUBLIC SCHOOLS", "amount": 23771655, "kind": "o" },
+            { "name": "CHESTERFIELD, COUNTY OF", "amount": 23353626, "kind": "g" },
+            { "name": "COUNTY OF FAIRFAX VIRGINIA", "amount": 21973071, "kind": "g" },
+            { "name": "VIRGINIA DEPARTMENT OF TRANSPORTATION", "amount": 21186011, "kind": "g" },
+            { "name": "CITY OF SUFFOLK", "amount": 19060046, "kind": "g" },
+            { "name": "ROANOKE CITY PUBLIC SCHOOL DISTRICT", "amount": 17124896, "kind": "g" },
+            { "name": "HAMPTON CITY SCHOOL DISTRICT", "amount": 15588610, "kind": "g" },
+            { "name": "VIRGINIA COMMONWEALTH UNIVERSITY", "amount": 14493841, "kind": "o" },
+            { "name": "COUNTY OF HENRICO", "amount": 12733024, "kind": "g" }
+          ],
+          "otherNamed": 676135538,
+          "notNamed": 165875596
+        }
+      },
+      {
+        "fiscalYear": 2024,
+        "label": "Federal fiscal year 2024 (October 2023 to September 2024)",
+        "settled": true,
+        "total": 2870157284,
+        "count": 8503,
+        "recipients": {
+          "rows": [
+            { "name": "ESSEX COUNTY SCHOOL BOARD", "amount": 226011024, "kind": "g" },
+            { "name": "FAIRFAX COUNTY PUBLIC SCHOOLS", "amount": 135751492, "kind": "g" },
+            { "name": "PRINCE WILLIAM COUNTY SCHOOL BOARD", "amount": 73996074, "kind": "g" },
+            { "name": "COUNTY OF FAIRFAX VIRGINIA", "amount": 71009502, "kind": "g" },
+            { "name": "RICHMOND, CITY OF", "amount": 65219922, "kind": "g" },
+            {
+              "name": "SCHOOL BOARD OF THE CITY OF VIRGINIA BEACH",
+              "amount": 62121855,
+              "kind": "g"
+            },
+            { "name": "SOCIAL SERVICES, VIRGINIA DEPARTMENT OF", "amount": 52061172, "kind": "g" },
+            { "name": "CHESTERFIELD COUNTY PUBLIC SCHOOLS", "amount": 51422598, "kind": "g" },
+            { "name": "HAMPTON ROADS SANITATION DISTRICT", "amount": 50932000, "kind": "g" },
+            { "name": "SCHOOL BOARD OF THE CITY OF NORFOLK", "amount": 49820100, "kind": "g" },
+            { "name": "HENRICO COUNTY PUBLIC SCHOOLS", "amount": 49126195, "kind": "g" },
+            { "name": "THE SCHOOL BOARD OF THE CITY OF RICHMOND", "amount": 44934724, "kind": "g" },
+            { "name": "CITY OF VIRGINIA BEACH", "amount": 43309313, "kind": "g" },
+            { "name": "NEWPORT NEWS PUBLIC SCHOOLS", "amount": 41236388, "kind": "o" },
+            { "name": "CITY OF NORFOLK", "amount": 39619932, "kind": "g" },
+            { "name": "COUNTY OF HENRICO", "amount": 39032717, "kind": "g" },
+            { "name": "CITY OF NEWPORT NEWS", "amount": 37837772, "kind": "g" },
+            { "name": "CHESAPEAKE PUBLIC SCHOOLS", "amount": 34228388, "kind": "o" },
+            { "name": "LOUDOUN COUNTY PUBLIC SCHOOL DISTRICT", "amount": 34210117, "kind": "g" },
+            { "name": "CITY OF ROANOKE", "amount": 27648014, "kind": "g" },
+            { "name": "ROANOKE CITY PUBLIC SCHOOL DISTRICT", "amount": 25014787, "kind": "g" },
+            { "name": "CITY OF ALEXANDRIA, VIRGINIA", "amount": 24256974, "kind": "g" },
+            { "name": "COUNTY OF CHESTERFIELD", "amount": 23207636, "kind": "g" },
+            { "name": "PORTSMOUTH CITY SCHOOL BOARD", "amount": 22578994, "kind": "g" },
+            { "name": "COUNTY OF ALBEMARLE", "amount": 22124518, "kind": "g" }
+          ],
+          "otherNamed": 1261952750,
+          "notNamed": 261492326
+        }
+      },
+      {
+        "fiscalYear": 2025,
+        "label": "Federal fiscal year 2025 (October 2024 to September 2025)",
+        "settled": true,
+        "total": 2595759991,
+        "count": 6512,
+        "recipients": {
+          "rows": [
+            { "name": "SOCIAL SERVICES, VIRGINIA DEPARTMENT OF", "amount": 164075002, "kind": "g" },
+            { "name": "FAIRFAX COUNTY PUBLIC SCHOOLS", "amount": 124864436, "kind": "g" },
+            { "name": "THE VIRGINIA DEPARTMENT OF ENERGY", "amount": 80704484, "kind": "g" },
+            { "name": "PRINCE WILLIAM COUNTY SCHOOL BOARD", "amount": 70725843, "kind": "g" },
+            {
+              "name": "SCHOOL BOARD OF THE CITY OF VIRGINIA BEACH",
+              "amount": 51064711,
+              "kind": "g"
+            },
+            { "name": "CHESTERFIELD COUNTY PUBLIC SCHOOLS", "amount": 45682493, "kind": "g" },
+            { "name": "COUNTY OF FAIRFAX VIRGINIA", "amount": 44634896, "kind": "g" },
+            { "name": "SCHOOL BOARD OF THE CITY OF NORFOLK", "amount": 41166561, "kind": "g" },
+            { "name": "RICHMOND, CITY OF", "amount": 40106227, "kind": "g" },
+            { "name": "NEWPORT NEWS PUBLIC SCHOOLS", "amount": 37896892, "kind": "o" },
+            { "name": "HENRICO COUNTY PUBLIC SCHOOLS", "amount": 36996281, "kind": "g" },
+            { "name": "THE SCHOOL BOARD OF THE CITY OF RICHMOND", "amount": 35294935, "kind": "g" },
+            { "name": "PRINCE WILLIAM COUNTY GOVERNMENT", "amount": 31484219, "kind": "g" },
+            { "name": "CHESAPEAKE PUBLIC SCHOOLS", "amount": 27927973, "kind": "o" },
+            {
+              "name": "VIRGINIA POLYTECHNIC INSTITUTE & STATE UNIVERSITY",
+              "amount": 26604215,
+              "kind": "g"
+            },
+            { "name": "CITY OF NORFOLK, VIRGINIA", "amount": 26000000, "kind": "g" },
+            { "name": "LOUDOUN COUNTY PUBLIC SCHOOL DISTRICT", "amount": 25171274, "kind": "g" },
+            { "name": "CITY OF VIRGINIA BEACH", "amount": 22870053, "kind": "g" },
+            { "name": "ROANOKE CITY PUBLIC SCHOOL DISTRICT", "amount": 21718073, "kind": "g" },
+            { "name": "STAFFORD COUNTY PUBLIC SCHOOLS", "amount": 21590836, "kind": "g" },
+            { "name": "HAMPTON CITY PUBLIC SCHOOLS", "amount": 21485300, "kind": "g" },
+            { "name": "PORTSMOUTH CITY SCHOOL BOARD", "amount": 19875721, "kind": "g" },
+            { "name": "SPOTSYLVANIA COUNTY SCHOOL BOARD", "amount": 19536796, "kind": "g" },
+            { "name": "ALEXANDRIA CITY PUBLIC SCHOOLS", "amount": 19383625, "kind": "g" },
+            {
+              "name": "VIRGINIA DEPARTMENT OF CONSERVATION AND RECREATION",
+              "amount": 18312075,
+              "kind": "g"
+            }
+          ],
+          "otherNamed": 923850801,
+          "notNamed": 596736269
+        }
+      },
+      {
+        "fiscalYear": 2026,
+        "label": "Federal fiscal year 2026 (October 2025 to September 2026)",
+        "settled": false,
+        "total": 2260195148,
+        "count": 5161,
+        "recipients": {
+          "rows": [
+            { "name": "FAIRFAX COUNTY PUBLIC SCHOOLS", "amount": 139315546, "kind": "g" },
+            { "name": "SOCIAL SERVICES, VIRGINIA DEPARTMENT OF", "amount": 90546811, "kind": "g" },
+            { "name": "PRINCE WILLIAM COUNTY SCHOOL BOARD", "amount": 88788526, "kind": "g" },
+            {
+              "name": "SCHOOL BOARD OF THE CITY OF VIRGINIA BEACH",
+              "amount": 72125544,
+              "kind": "g"
+            },
+            { "name": "SCHOOL BOARD OF THE CITY OF NORFOLK", "amount": 62164300, "kind": "g" },
+            { "name": "CHESTERFIELD COUNTY PUBLIC SCHOOLS", "amount": 57277721, "kind": "g" },
+            { "name": "THE SCHOOL BOARD OF THE CITY OF RICHMOND", "amount": 54726850, "kind": "g" },
+            { "name": "CITY OF VIRGINIA BEACH", "amount": 54257642, "kind": "g" },
+            { "name": "NEWPORT NEWS PUBLIC SCHOOLS", "amount": 53604818, "kind": "o" },
+            { "name": "HENRICO COUNTY PUBLIC SCHOOLS", "amount": 48717782, "kind": "g" },
+            { "name": "HAMPTON CITY PUBLIC SCHOOLS", "amount": 40814020, "kind": "g" },
+            { "name": "RICHMOND, CITY OF", "amount": 39103638, "kind": "g" },
+            { "name": "LOUDOUN COUNTY PUBLIC SCHOOL DISTRICT", "amount": 36434584, "kind": "g" },
+            { "name": "PRINCE WILLIAM COUNTY GOVERNMENT", "amount": 35386045, "kind": "g" },
+            { "name": "CHESAPEAKE PUBLIC SCHOOLS", "amount": 34284657, "kind": "o" },
+            { "name": "COUNTY OF HENRICO", "amount": 33427983, "kind": "g" },
+            { "name": "COUNTY OF FAIRFAX VIRGINIA", "amount": 32506865, "kind": "g" },
+            { "name": "ROANOKE CITY PUBLIC SCHOOL DISTRICT", "amount": 30537288, "kind": "g" },
+            { "name": "PORTSMOUTH CITY SCHOOL BOARD", "amount": 23489767, "kind": "g" },
+            { "name": "SPOTSYLVANIA COUNTY SCHOOL BOARD", "amount": 21452981, "kind": "g" },
+            { "name": "CITY OF NORFOLK", "amount": 21283184, "kind": "g" },
+            { "name": "STAFFORD COUNTY PUBLIC SCHOOLS", "amount": 20460547, "kind": "g" },
+            { "name": "ALEXANDRIA CITY PUBLIC SCHOOLS", "amount": 20091961, "kind": "g" },
+            { "name": "CITY OF ALEXANDRIA, VIRGINIA", "amount": 19167160, "kind": "g" },
+            { "name": "COUNTY OF CHESTERFIELD", "amount": 17309058, "kind": "g" }
+          ],
+          "otherNamed": 807869444,
+          "notNamed": 305050426
+        }
+      }
+    ],
+    "sourceIds": ["usaspending-subawards-va"],
+    "notes": []
+  },
+  "portals": [],
+  "notes": [
+    "The feeders cover different money and can overlap: a federal subaward a state passes to a nonprofit is also a payment in the state's checkbook, and a state grant program can appear in its own grant dataset and in the checkbook. They are shown side by side and never added together."
+  ]
+}
