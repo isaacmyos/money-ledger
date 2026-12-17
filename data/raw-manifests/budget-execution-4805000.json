@@ -1,0 +1,53 @@
+{
+  "worker": "budget-execution-4805000",
+  "entries": [
+    {
+      "url": "https://data.austintexas.gov/api/views/g5k8-8sud.json",
+      "label": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): the dataset's description, column definitions and the time its rows were last updated",
+      "path": "data/raw/budgets/4805000/execution/metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "f9ed6397f01e4f14d196e5b5fc0c017fab8892074a14fc0525a200e5074d4e83",
+      "bytes": 45597
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/g5k8-8sud.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28budget%29%20AS%20budget%2C%20sum%28expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2026%20AND%20thru_quarter%3D%274%27%20AND%20fund_code%3D%271000%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): Operating budget and expenditures by department, General Fund, fiscal year 2026, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/4805000/execution/fy2026-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "2ec9fc4d449c7621b170850a0e9ce8c877f42353e923aca49063f4d5690ad8b7",
+      "bytes": 1874
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/g5k8-8sud.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28budget%29%20AS%20budget%2C%20sum%28expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2026%20AND%20thru_quarter%3D%274%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): Operating budget and expenditures by department, all funds, fiscal year 2026, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/4805000/execution/fy2026-all-funds-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "d8728bda2ab11ace3fa3af4e297cdbefece4286139f4d78b231f7907ea5aacb0",
+      "bytes": 5778
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/g5k8-8sud.json?%24query=SELECT%20department_name%20AS%20parent%2C%20program_name%20AS%20label%2C%20sum%28budget%29%20AS%20budget%2C%20sum%28expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2026%20AND%20thru_quarter%3D%274%27%20GROUP%20BY%20department_name%2C%20program_name%20ORDER%20BY%20department_name%2C%20program_name%20LIMIT%2050000",
+      "label": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): Operating budget and expenditures by program, all funds, fiscal year 2026, sums by department_name and program_name (SoQL query)",
+      "path": "data/raw/budgets/4805000/execution/fy2026-all-funds-program-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "99a14e49832c73f64283bde355e9d243710a1099ac721cd9a0362e2ad15dd8e0",
+      "bytes": 39430
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/g5k8-8sud.json?%24query=SELECT%20sum%28budget%29%20AS%20budget%2C%20sum%28expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2026%20AND%20thru_quarter%3D%274%27",
+      "label": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): Operating budget and expenditures by program, all funds, fiscal year 2026, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/4805000/execution/fy2026-all-funds-program-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "b063c3799f78086aa91e20076814abe48c17b6f67fb0570d65249be336d92e3a",
+      "bytes": 68
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/g5k8-8sud.json?%24query=SELECT%20sum%28budget%29%20AS%20budget%2C%20sum%28expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2026%20AND%20thru_quarter%3D%274%27%20AND%20fund_code%3D%271000%27",
+      "label": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): Operating budget and expenditures by department, General Fund, fiscal year 2026, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/4805000/execution/fy2026-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "42fe20fc46191d628196edba589aa0f17fa70104aa14f333014eae0903564cae",
+      "bytes": 67
+    }
+  ]
+}

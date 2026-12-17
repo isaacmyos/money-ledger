@@ -585,3 +585,308 @@ export function validateBudgetCrosscheck(
   if (!result.success) throw new ValidationError(label, result.error);
   return result.data as BudgetCensusCrosscheck;
 }
+
+// ---- execution: budget against actual, and budgets by program ----
+//
+// data/budgets/<placeId>/execution.json: how much of a budget has been spent, by agency or fund
+// and fiscal year, where the government publishes its budget and its actual spending side by side
+// in one machine-readable dataset (pipeline/budgets/run-execution.ts; docs/budgets-method.md,
+// "Budget and spending so far"). Every figure is a sum the publisher's own portal computed, with
+// the query's URL and sha256 as its receipt. The budget figure is the one the source states, under
+// the source's own name and definition; nothing here is compared with the budget books' figures.
+// A program table splits the same figures (or, where the source publishes no actuals by program,
+// the budget alone) by program within each agency.
+
+export const EXECUTION_SCHEMA_VERSION = 1;
+
+/** How an execution table splits its total. Program lines name the agency they belong to. */
+export const EXECUTION_DIMENSIONS = ["department", "fund", "program"] as const;
+export type ExecutionDimension = (typeof EXECUTION_DIMENSIONS)[number];
+
+/**
+ * Which budget figure the source states: "adopted" is the budget as adopted, unchanged;
+ * "revised" is the adopted budget with the year's amendments and transfers; "available" is all
+ * the spending authority the year has (revised budget plus carried-forward and other authority);
+ * "unstated" is a budget column the source names without saying which of these it is.
+ */
+export const EXECUTION_BUDGET_KINDS = ["adopted", "revised", "available", "unstated"] as const;
+export type ExecutionBudgetKind = (typeof EXECUTION_BUDGET_KINDS)[number];
+
+/**
+ * in_progress: the data runs to a date before the fiscal year ended, so the spending is the year
+ * so far. ended: the data runs past the year's last day (the publisher may still post closing
+ * entries; the audited figure is the annual report's).
+ */
+export const EXECUTION_STATUSES = ["in_progress", "ended"] as const;
+export type ExecutionStatus = (typeof EXECUTION_STATUSES)[number];
+
+/** One of the source's amount columns, under its own name and definition. */
+export interface ExecutionColumn {
+  /** The column (field) the publisher's dataset names: "total_budget". */
+  field: string;
+  /** Its name as the publisher labels it: "Total Budget". */
+  label: string;
+  /** The publisher's definition, quoted; null where the publisher defines no such column. */
+  definition: string | null;
+}
+
+/**
+ * Whole dollars. A null amount is one the source doesn't state for that row (never zero); `share`
+ * is spent divided by budget to four decimals, null where either is null or the budget isn't
+ * positive.
+ */
+export interface ExecutionAmounts {
+  budget: number | null;
+  spent: number | null;
+  encumbered: number | null;
+  share: number | null;
+  /** The receipt: the query document whose answer holds the figure (a line's row is its `original`). */
+  doc: string;
+}
+
+export interface ExecutionLine extends ExecutionAmounts {
+  /** Unique within the table; a program's key starts with its agency's key. */
+  key: string;
+  name: string;
+  /** The label exactly as the source writes it. */
+  original: string;
+  /** Program lines only: the agency the program belongs to. */
+  parent?: { key: string; name: string; original: string } | undefined;
+}
+
+export interface ExecutionTable {
+  /** Unique within the file: "fy2026-general-fund-department". */
+  id: string;
+  /** The year the fiscal year ends. */
+  fiscalYear: number;
+  status: ExecutionStatus;
+  /** YYYY-MM-DD: the date the data runs to, as the publisher states it. */
+  asOf: string;
+  /** How that date is known: "the portal's last update of the dataset's data". */
+  asOfBasis: string;
+  scope: BudgetScope;
+  basisKey: string;
+  /** Plain English: which funds and which rows the sums cover. */
+  basis: string;
+  dimension: ExecutionDimension;
+  title: string;
+  budgetKind: ExecutionBudgetKind;
+  columns: {
+    budget: ExecutionColumn;
+    /** Null where the source publishes no actual spending for this split (a budget-only program table). */
+    spent: ExecutionColumn | null;
+    encumbered: ExecutionColumn | null;
+  };
+  total: ExecutionAmounts;
+  lines: ExecutionLine[];
+  notes: string[];
+}
+
+/** A table's total set against a second published figure for the same year. */
+export interface ExecutionReconciliation {
+  id: string;
+  fiscalYear: number;
+  /** The execution table whose total is compared. */
+  table: string;
+  measure: "budget" | "spent";
+  /** The table's figure (for "spent" plus encumbered, where `withEncumbered`). */
+  ours: number;
+  withEncumbered: boolean;
+  other: {
+    amount: number;
+    /** What the other figure is: "ACFR, General Fund budgetary comparison, actual expenditures and transfers out". */
+    label: string;
+    sourceId: string;
+    /** Where it is printed or computed: page, table, row, column, or the query. */
+    where: string;
+  };
+  /** ours minus other. */
+  difference: number;
+  /** difference / other, to four decimals. */
+  share: number;
+  /** Why the two differ, in the publishers' own terms. */
+  explanation: string[];
+}
+
+/** A year, scope or agency the source doesn't cover, said so instead of shown as zero. */
+export interface ExecutionGap {
+  fiscalYear: number;
+  scope: BudgetScope;
+  /** "year", or the agency's name. */
+  what: string;
+  reason: string;
+}
+
+/** data/budgets/<placeId>/execution.json */
+export interface BudgetExecutionFile {
+  schemaVersion: typeof EXECUTION_SCHEMA_VERSION;
+  placeId: string;
+  placeName: string;
+  fiscalYearStartMonth: number;
+  publisher: string;
+  /** The dataset's own page, for readers. */
+  dataset: { title: string; url: string };
+  documents: BudgetDocument[];
+  tables: ExecutionTable[];
+  reconciliations: ExecutionReconciliation[];
+  missing: ExecutionGap[];
+  checks: BudgetCheck[];
+  notes: string[];
+}
+
+/** The last day of a fiscal year, YYYY-MM-DD. */
+export function fiscalYearEnd(fiscalYear: number, startMonth: number): string {
+  // A year is named for the calendar year it ends in, so it ends in the month before it starts.
+  const month = startMonth === 1 ? 12 : startMonth - 1;
+  const last = new Date(Date.UTC(fiscalYear, month, 0)).getUTCDate();
+  return `${fiscalYear}-${String(month).padStart(2, "0")}-${String(last).padStart(2, "0")}`;
+}
+
+/** spent / budget to four decimals, or null. */
+export function executionShare(budget: number | null, spent: number | null): number | null {
+  if (budget === null || spent === null || budget <= 0) return null;
+  return Math.round((spent / budget) * 10000) / 10000;
+}
+
+const executionColumn = z.strictObject({
+  field: z.string().min(1),
+  label: z.string().min(1),
+  definition: z.string().min(1).nullable(),
+});
+
+const executionAmounts = {
+  budget: z.number().int().nullable(),
+  spent: z.number().int().nullable(),
+  encumbered: z.number().int().nullable(),
+  share: z.number().finite().nullable(),
+  doc: id,
+};
+
+const executionLine = z.strictObject({
+  ...executionAmounts,
+  key: id,
+  name: z.string().min(1),
+  original: z.string().min(1),
+  parent: z
+    .strictObject({ key: id, name: z.string().min(1), original: z.string().min(1) })
+    .optional(),
+});
+
+const executionTable = z.strictObject({
+  id,
+  fiscalYear: z.number().int().min(1990).max(2100),
+  status: z.enum(EXECUTION_STATUSES),
+  asOf: isoDate,
+  asOfBasis: z.string().min(1),
+  scope,
+  basisKey: id,
+  basis: z.string().min(1),
+  dimension: z.enum(EXECUTION_DIMENSIONS),
+  title: z.string().min(1),
+  budgetKind: z.enum(EXECUTION_BUDGET_KINDS),
+  columns: z.strictObject({
+    budget: executionColumn,
+    spent: executionColumn.nullable(),
+    encumbered: executionColumn.nullable(),
+  }),
+  total: z.strictObject(executionAmounts),
+  lines: z.array(executionLine).min(1),
+  notes: z.array(z.string().min(1)),
+});
+
+const executionFile = z
+  .strictObject({
+    schemaVersion: z.literal(EXECUTION_SCHEMA_VERSION),
+    placeId: z.string().regex(/^(\d{2}|\d{7})$/),
+    placeName: z.string().min(1),
+    fiscalYearStartMonth: z.number().int().min(1).max(12),
+    publisher: z.string().min(1),
+    dataset: z.strictObject({
+      title: z.string().min(1),
+      url: z.string().url().startsWith("https://"),
+    }),
+    documents: z.array(document).min(1),
+    tables: z.array(executionTable).min(1),
+    reconciliations: z.array(
+      z.strictObject({
+        id,
+        fiscalYear: z.number().int(),
+        table: id,
+        measure: z.enum(["budget", "spent"]),
+        ours: z.number().int(),
+        withEncumbered: z.boolean(),
+        other: z.strictObject({
+          amount: z.number().int(),
+          label: z.string().min(1),
+          sourceId: z.string().min(1),
+          where: z.string().min(1),
+        }),
+        difference: z.number().int(),
+        share: z.number().finite(),
+        explanation: z.array(z.string().min(1)).min(1),
+      }),
+    ),
+    missing: z.array(
+      z.strictObject({
+        fiscalYear: z.number().int(),
+        scope,
+        what: z.string().min(1),
+        reason: z.string().min(1),
+      }),
+    ),
+    checks: z.array(check).min(1),
+    notes: z.array(z.string().min(1)),
+  })
+  .superRefine((file, ctx) => {
+    const issue = (message: string) => ctx.addIssue({ code: "custom", message });
+    const docs = new Set(file.documents.map((d) => d.id));
+    const ids = new Set<string>();
+    for (const t of file.tables) {
+      const where = `table ${t.id}`;
+      if (ids.has(t.id)) issue(`${where}: duplicate id`);
+      ids.add(t.id);
+      const end = fiscalYearEnd(t.fiscalYear, file.fiscalYearStartMonth);
+      if (t.asOf <= end !== (t.status === "in_progress"))
+        issue(
+          `${where}: status ${t.status} but the data runs to ${t.asOf} and the year ends ${end}`,
+        );
+      const keys = new Set<string>();
+      for (const row of [t.total, ...t.lines]) {
+        if (!docs.has(row.doc)) issue(`${where}: unknown document "${row.doc}"`);
+        if (t.columns.spent === null && row.spent !== null)
+          issue(`${where}: spent without a column`);
+        if (t.columns.encumbered === null && row.encumbered !== null)
+          issue(`${where}: encumbered without a column`);
+        if (row.share !== executionShare(row.budget, row.spent))
+          issue(`${where}: share ${row.share} is not spent / budget`);
+      }
+      for (const l of t.lines) {
+        if (keys.has(l.key)) issue(`${where}: duplicate line ${l.key}`);
+        keys.add(l.key);
+        if ((t.dimension === "program") !== (l.parent !== undefined))
+          issue(`${where}: ${l.key}: only program lines name an agency`);
+        if (l.parent !== undefined && !l.key.startsWith(`${l.parent.key}--`))
+          issue(`${where}: ${l.key}: a program's key starts with its agency's`);
+      }
+    }
+    for (const r of file.reconciliations) {
+      if (!ids.has(r.table)) issue(`reconciliation ${r.id}: unknown table ${r.table}`);
+      if (r.difference !== r.ours - r.other.amount) issue(`reconciliation ${r.id}: difference`);
+    }
+    for (const g of file.missing)
+      if (
+        file.tables.some(
+          (t) => t.fiscalYear === g.fiscalYear && t.scope === g.scope && g.what === "year",
+        )
+      )
+        issue(`missing ${g.fiscalYear} ${g.scope}: the year has a table`);
+  });
+
+export function validateBudgetExecution(
+  input: unknown,
+  label = "budget execution",
+): BudgetExecutionFile {
+  const result = executionFile.safeParse(input);
+  if (!result.success) throw new ValidationError(label, result.error);
+  return result.data as BudgetExecutionFile;
+}

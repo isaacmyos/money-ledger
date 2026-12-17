@@ -1,0 +1,3348 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0644000",
+  "placeName": "Los Angeles",
+  "fiscalYearStartMonth": 7,
+  "publisher": "City of Los Angeles, Office of the Controller",
+  "dataset": {
+    "title": "City Budget and Expenditures (data.lacity.org)",
+    "url": "https://data.lacity.org/d/uyzw-yi8n"
+  },
+  "documents": [
+    {
+      "id": "metadata",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): the dataset's description, column definitions and the time its rows were last updated",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/api/views/uyzw-yi8n.json",
+      "format": "json",
+      "sha256": "d171c9fa850f48463f8a73da8dfa6608ae890619fad9c0ac23bb9a4aaa38d5f3",
+      "bytes": 36080,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-metadata"
+    },
+    {
+      "id": "fy2022-general-fund-department-lines",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2022, sums by department_name (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272022%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "09a59c0232d63b81d1eb9c50d1326e333f880a97fcc7d7203c985a2538e5aa17",
+      "bytes": 5505,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2022-general-fund-department-lines"
+    },
+    {
+      "id": "fy2022-general-fund-department-total",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2022, sums over the same rows (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272022%27%20AND%20fund%3D%27100%27",
+      "format": "json",
+      "sha256": "419b3c4f9684a5770dc8694ce9e4bbb60a8b91f7a652854f2a56545cb3e04827",
+      "bytes": 93,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2022-general-fund-department-total"
+    },
+    {
+      "id": "fy2023-general-fund-department-lines",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2023, sums by department_name (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272023%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "80ec2e25eef1032a669a7b4ed87f7cee3bd597383491f4889304b98d8a01f324",
+      "bytes": 5571,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2023-general-fund-department-lines"
+    },
+    {
+      "id": "fy2023-general-fund-department-total",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2023, sums over the same rows (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272023%27%20AND%20fund%3D%27100%27",
+      "format": "json",
+      "sha256": "9e7c78a912789c8fb368b9647079ace44bdbc77910806b58cd57a680ac25d6c9",
+      "bytes": 93,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2023-general-fund-department-total"
+    },
+    {
+      "id": "fy2024-general-fund-department-lines",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2024, sums by department_name (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272024%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "6927cfc16c1eaf27936742618d605bb184d533d2193b68e988694cf91979b978",
+      "bytes": 5644,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2024-general-fund-department-lines"
+    },
+    {
+      "id": "fy2024-general-fund-department-total",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2024, sums over the same rows (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272024%27%20AND%20fund%3D%27100%27",
+      "format": "json",
+      "sha256": "72ba4cbac6e6d946330d1361cd4d2f1a93395dae21d69d7c327f876e7dd35f7d",
+      "bytes": 94,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2024-general-fund-department-total"
+    },
+    {
+      "id": "fy2025-general-fund-department-lines",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2025, sums by department_name (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272025%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "d47b123e85b87ebbf4a942cac6d414dd2afdff4fafa44383b1b8273914daba0f",
+      "bytes": 5653,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2025-general-fund-department-lines"
+    },
+    {
+      "id": "fy2025-general-fund-department-total",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2025, sums over the same rows (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272025%27%20AND%20fund%3D%27100%27",
+      "format": "json",
+      "sha256": "bb2c633f224bec15d85ebc010738fca03f27047e67f7ce79d2eaa05687366f4c",
+      "bytes": 94,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2025-general-fund-department-total"
+    },
+    {
+      "id": "fy2026-general-fund-department-lines",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2026, sums by department_name (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272026%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "d745076e81c56e4420e4f8895eecabdb14ac1f6f08094d3f8dd15ab9d08de941",
+      "bytes": 5856,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2026-general-fund-department-lines"
+    },
+    {
+      "id": "fy2026-general-fund-department-total",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2026, sums over the same rows (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272026%27%20AND%20fund%3D%27100%27",
+      "format": "json",
+      "sha256": "1dff5dc42b1526903e6d9c65fbbe88655731d6d2ecbdc2f6bcc8a83efa486b14",
+      "bytes": 95,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2026-general-fund-department-total"
+    },
+    {
+      "id": "fy2027-general-fund-department-lines",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2027, sums by department_name (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272027%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "9a0dfad8e564191f0b68db51f03f98847ebcececfd8278048933beda82222962",
+      "bytes": 5466,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2027-general-fund-department-lines"
+    },
+    {
+      "id": "fy2027-general-fund-department-total",
+      "title": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2027, sums over the same rows (SoQL query)",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272027%27%20AND%20fund%3D%27100%27",
+      "format": "json",
+      "sha256": "938618c21998d3ff12e3a5a43940411e304bf86e097eddca77770722d4dc2b72",
+      "bytes": 95,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0644000-fy2027-general-fund-department-total"
+    },
+    {
+      "id": "acfr-fy2025",
+      "title": "City of Los Angeles, Annual Comprehensive Financial Report, fiscal year ended June 30, 2025",
+      "publisher": "City of Los Angeles, Office of the Controller",
+      "url": "https://pafr25.lacontroller.app/documents/City_of_LA_-_FY25_ACFR_Final.pdf",
+      "format": "pdf",
+      "sha256": "3f968c4b19e33a0a52a69327ee725a9cbdc6849dbe124c019c6b053ac1927464",
+      "bytes": 11070162,
+      "retrieved": "2026-12-14",
+      "pages": 456,
+      "sourceId": "budget-execution-0644000-acfr-fy2025"
+    }
+  ],
+  "tables": [
+    {
+      "id": "fy2022-general-fund-department",
+      "fiscalYear": 2022,
+      "status": "ended",
+      "asOf": "2026-12-14",
+      "asOfBasis": "the date data.lacity.org last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "la-general-fund-total-budget",
+      "basis": "The General Fund (fund 100, \"General Fund (General Budget)\") only: each account's total budget and its spending to date, by the budget fiscal year the appropriation belongs to.",
+      "dimension": "department",
+      "title": "General Fund budget and spending by department",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "total_budget",
+          "label": "Total Budget",
+          "definition": "Appropriation account amount net of changes and transfers to/from the original budgeted amount"
+        },
+        "spent": {
+          "field": "total_expenditures",
+          "label": "Total Expenditures",
+          "definition": "Total Budget Fiscal Year amount expended from account to date"
+        },
+        "encumbered": {
+          "field": "encumbrance_amount",
+          "label": "Encumbrance Amount",
+          "definition": "Obligation or commitment to pay for a good or service"
+        }
+      },
+      "total": {
+        "budget": 9150983977,
+        "spent": 8466035665,
+        "encumbered": 11468110,
+        "share": 0.9252,
+        "doc": "fy2022-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 20163679,
+          "spent": 12190514,
+          "encumbered": 0,
+          "share": 0.6046,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "aging",
+          "name": "Aging",
+          "original": "AGING"
+        },
+        {
+          "budget": 26431182,
+          "spent": 25742297,
+          "encumbered": 0,
+          "share": 0.9739,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "animal-services",
+          "name": "Animal Services",
+          "original": "ANIMAL SERVICES"
+        },
+        {
+          "budget": 134997297,
+          "spent": 111983277,
+          "encumbered": 0,
+          "share": 0.8295,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "building-and-safety",
+          "name": "Building and Safety",
+          "original": "BUILDING AND SAFETY"
+        },
+        {
+          "budget": 5508036,
+          "spent": 3906629,
+          "encumbered": 343,
+          "share": 0.7093,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "cannabis-regulation",
+          "name": "Cannabis Regulation",
+          "original": "CANNABIS REGULATION"
+        },
+        {
+          "budget": 30861407,
+          "spent": 26063033,
+          "encumbered": 0,
+          "share": 0.8445,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "city-administrative-officer",
+          "name": "City Administrative Officer",
+          "original": "CITY ADMINISTRATIVE OFFICER"
+        },
+        {
+          "budget": 162964369,
+          "spent": 159329977,
+          "encumbered": 0,
+          "share": 0.9777,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "CITY ATTORNEY"
+        },
+        {
+          "budget": 18463067,
+          "spent": 15605529,
+          "encumbered": 0,
+          "share": 0.8452,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "CITY CLERK"
+        },
+        {
+          "budget": 4098836,
+          "spent": 3948650,
+          "encumbered": 9000,
+          "share": 0.9634,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "city-ethics-commission",
+          "name": "City Ethics Commission",
+          "original": "CITY ETHICS COMMISSION"
+        },
+        {
+          "budget": 64608639,
+          "spent": 53651468,
+          "encumbered": 1629182,
+          "share": 0.8304,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "city-planning",
+          "name": "City Planning",
+          "original": "CITY PLANNING"
+        },
+        {
+          "budget": 3699896,
+          "spent": 2144830,
+          "encumbered": 588,
+          "share": 0.5797,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "civil-human-rights-and-equity-department",
+          "name": "Civil, Human Rights, and Equity Department",
+          "original": "CIVIL, HUMAN RIGHTS, AND EQUITY DEPARTMENT"
+        },
+        {
+          "budget": 20919504,
+          "spent": 14257803,
+          "encumbered": 0,
+          "share": 0.6816,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "community-investment-department",
+          "name": "Community Investment Department",
+          "original": "COMMUNITY INVESTMENT DEPARTMENT"
+        },
+        {
+          "budget": 19769991,
+          "spent": 17727536,
+          "encumbered": 0,
+          "share": 0.8967,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "controller",
+          "name": "Controller",
+          "original": "CONTROLLER"
+        },
+        {
+          "budget": 59348083,
+          "spent": 41602142,
+          "encumbered": 106695,
+          "share": 0.701,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "council",
+          "name": "Council",
+          "original": "COUNCIL"
+        },
+        {
+          "budget": 24136189,
+          "spent": 14005067,
+          "encumbered": 362,
+          "share": 0.5803,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "cultural-affairs",
+          "name": "Cultural Affairs",
+          "original": "CULTURAL AFFAIRS"
+        },
+        {
+          "budget": 5300489,
+          "spent": 4546226,
+          "encumbered": 148655,
+          "share": 0.8577,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "disability",
+          "name": "Disability",
+          "original": "DISABILITY"
+        },
+        {
+          "budget": 20307601,
+          "spent": 14659513,
+          "encumbered": 0,
+          "share": 0.7219,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "economic-and-workforce-development-department",
+          "name": "Economic and Workforce Development Department",
+          "original": "ECONOMIC AND WORKFORCE DEVELOPMENT DEPARTMENT"
+        },
+        {
+          "budget": 1946874,
+          "spent": 1736282,
+          "encumbered": 0,
+          "share": 0.8918,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "el-pueblo-de-los-angeles-historical-monument-authority",
+          "name": "El Pueblo De Los Angeles Historical Monument Authority",
+          "original": "EL PUEBLO DE LOS ANGELES HISTORICAL MONUMENT AUTHORITY"
+        },
+        {
+          "budget": 3778615,
+          "spent": 2924712,
+          "encumbered": 0,
+          "share": 0.774,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "emergency-management",
+          "name": "Emergency Management",
+          "original": "EMERGENCY MANAGEMENT"
+        },
+        {
+          "budget": 455102,
+          "spent": 426746,
+          "encumbered": 0,
+          "share": 0.9377,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "employee-relations-board",
+          "name": "Employee Relations Board",
+          "original": "EMPLOYEE RELATIONS BOARD"
+        },
+        {
+          "budget": 800379480,
+          "spent": 778642401,
+          "encumbered": 7970,
+          "share": 0.9728,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "fire",
+          "name": "Fire",
+          "original": "FIRE"
+        },
+        {
+          "budget": 349684659,
+          "spent": 291882287,
+          "encumbered": 325724,
+          "share": 0.8347,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "general-services",
+          "name": "General Services",
+          "original": "GENERAL SERVICES"
+        },
+        {
+          "budget": 136669429,
+          "spent": 121372502,
+          "encumbered": 23302,
+          "share": 0.8881,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "information-technology-agency",
+          "name": "Information Technology Agency",
+          "original": "INFORMATION TECHNOLOGY AGENCY"
+        },
+        {
+          "budget": 6459191,
+          "spent": 6278612,
+          "encumbered": 0,
+          "share": 0.972,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "los-angeles-city-tourism-department",
+          "name": "Los Angeles City Tourism Department",
+          "original": "LOS ANGELES CITY TOURISM DEPARTMENT"
+        },
+        {
+          "budget": 83762266,
+          "spent": 69103928,
+          "encumbered": 0,
+          "share": 0.825,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "los-angeles-housing",
+          "name": "Los Angeles Housing",
+          "original": "LOS ANGELES HOUSING"
+        },
+        {
+          "budget": 110003834,
+          "spent": 94618027,
+          "encumbered": 3212344,
+          "share": 0.8601,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "mayor",
+          "name": "Mayor",
+          "original": "MAYOR"
+        },
+        {
+          "budget": 3054372,
+          "spent": 2672974,
+          "encumbered": 2108,
+          "share": 0.8751,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "neighborhood-empowerment",
+          "name": "Neighborhood Empowerment",
+          "original": "NEIGHBORHOOD EMPOWERMENT"
+        },
+        {
+          "budget": 252214640,
+          "spent": 243774091,
+          "encumbered": 0,
+          "share": 0.9665,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "non-departmental-capital-finance-administration",
+          "name": "Non-Departmental - Capital Finance Administration",
+          "original": "NON-DEPARTMENTAL - CAPITAL FINANCE ADMINISTRATION"
+        },
+        {
+          "budget": 58117869,
+          "spent": 53183016,
+          "encumbered": 1432254,
+          "share": 0.9151,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "non-departmental-capital-improvement-expense-program",
+          "name": "Non-Departmental - Capital Improvement Expense Program",
+          "original": "NON-DEPARTMENTAL - CAPITAL IMPROVEMENT EXPENSE PROGRAM"
+        },
+        {
+          "budget": 2297424329,
+          "spent": 2290343778,
+          "encumbered": 0,
+          "share": 0.9969,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "non-departmental-general",
+          "name": "Non-Departmental - General",
+          "original": "NON-DEPARTMENTAL - GENERAL"
+        },
+        {
+          "budget": 267783387,
+          "spent": 118801205,
+          "encumbered": 1486681,
+          "share": 0.4436,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "non-departmental-general-city-purposes",
+          "name": "Non-Departmental - General City Purposes",
+          "original": "NON-DEPARTMENTAL - GENERAL CITY PURPOSES"
+        },
+        {
+          "budget": 774377710,
+          "spent": 766748525,
+          "encumbered": 0,
+          "share": 0.9901,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "non-departmental-human-resources-benefits",
+          "name": "Non-Departmental - Human Resources Benefits",
+          "original": "NON-DEPARTMENTAL - HUMAN RESOURCES BENEFITS"
+        },
+        {
+          "budget": 78265219,
+          "spent": 76183138,
+          "encumbered": 0,
+          "share": 0.9734,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "non-departmental-leasing",
+          "name": "Non-Departmental - Leasing",
+          "original": "NON-DEPARTMENTAL - LEASING"
+        },
+        {
+          "budget": 108480574,
+          "spent": 103449236,
+          "encumbered": 0,
+          "share": 0.9536,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "non-departmental-liability-claims",
+          "name": "Non-Departmental - Liability Claims",
+          "original": "NON-DEPARTMENTAL - LIABILITY CLAIMS"
+        },
+        {
+          "budget": 81848589,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "non-departmental-unappropriated-balance",
+          "name": "Non-Departmental - Unappropriated Balance",
+          "original": "NON-DEPARTMENTAL - UNAPPROPRIATED BALANCE"
+        },
+        {
+          "budget": 48798758,
+          "spent": 47580953,
+          "encumbered": 2300000,
+          "share": 0.975,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "non-departmental-water-and-electricity",
+          "name": "Non-Departmental - Water and Electricity",
+          "original": "NON-DEPARTMENTAL - WATER AND ELECTRICITY"
+        },
+        {
+          "budget": 44320305,
+          "spent": 38361107,
+          "encumbered": 0,
+          "share": 0.8655,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "office-of-finance",
+          "name": "Office of Finance",
+          "original": "OFFICE OF FINANCE"
+        },
+        {
+          "budget": 82098457,
+          "spent": 76925914,
+          "encumbered": 9154,
+          "share": 0.937,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "personnel",
+          "name": "Personnel",
+          "original": "PERSONNEL"
+        },
+        {
+          "budget": 1819467469,
+          "spent": 1773290372,
+          "encumbered": 65419,
+          "share": 0.9746,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "POLICE"
+        },
+        {
+          "budget": 3347410,
+          "spent": 869009,
+          "encumbered": 0,
+          "share": 0.2596,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "public-accountability",
+          "name": "Public Accountability",
+          "original": "PUBLIC ACCOUNTABILITY"
+        },
+        {
+          "budget": 77831051,
+          "spent": 55539977,
+          "encumbered": 112141,
+          "share": 0.7136,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "public-works-board-of-public-works",
+          "name": "Public Works - Board of Public Works",
+          "original": "PUBLIC WORKS - BOARD OF PUBLIC WORKS"
+        },
+        {
+          "budget": 45418723,
+          "spent": 37659819,
+          "encumbered": 0,
+          "share": 0.8292,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "public-works-contract-administration",
+          "name": "Public Works - Contract Administration",
+          "original": "PUBLIC WORKS - CONTRACT ADMINISTRATION"
+        },
+        {
+          "budget": 110747545,
+          "spent": 101236997,
+          "encumbered": 19467,
+          "share": 0.9141,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "public-works-engineering",
+          "name": "Public Works - Engineering",
+          "original": "PUBLIC WORKS - ENGINEERING"
+        },
+        {
+          "budget": 361811222,
+          "spent": 326310526,
+          "encumbered": 94245,
+          "share": 0.9019,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "public-works-sanitation",
+          "name": "Public Works - Sanitation",
+          "original": "PUBLIC WORKS - SANITATION"
+        },
+        {
+          "budget": 46033666,
+          "spent": 41200743,
+          "encumbered": 321622,
+          "share": 0.895,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "public-works-street-lighting",
+          "name": "Public Works - Street Lighting",
+          "original": "PUBLIC WORKS - STREET LIGHTING"
+        },
+        {
+          "budget": 232678822,
+          "spent": 222244805,
+          "encumbered": 155724,
+          "share": 0.9552,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "public-works-street-services",
+          "name": "Public Works - Street Services",
+          "original": "PUBLIC WORKS - STREET SERVICES"
+        },
+        {
+          "budget": 213403696,
+          "spent": 175440941,
+          "encumbered": 5128,
+          "share": 0.8221,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "TRANSPORTATION"
+        },
+        {
+          "budget": 2189316,
+          "spent": 462885,
+          "encumbered": 0,
+          "share": 0.2114,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "youth-development-department",
+          "name": "Youth Development Department",
+          "original": "YOUTH DEVELOPMENT DEPARTMENT"
+        },
+        {
+          "budget": 26553134,
+          "spent": 25405663,
+          "encumbered": 0,
+          "share": 0.9568,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "zoo",
+          "name": "Zoo",
+          "original": "ZOO"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2023-general-fund-department",
+      "fiscalYear": 2023,
+      "status": "ended",
+      "asOf": "2026-12-14",
+      "asOfBasis": "the date data.lacity.org last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "la-general-fund-total-budget",
+      "basis": "The General Fund (fund 100, \"General Fund (General Budget)\") only: each account's total budget and its spending to date, by the budget fiscal year the appropriation belongs to.",
+      "dimension": "department",
+      "title": "General Fund budget and spending by department",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "total_budget",
+          "label": "Total Budget",
+          "definition": "Appropriation account amount net of changes and transfers to/from the original budgeted amount"
+        },
+        "spent": {
+          "field": "total_expenditures",
+          "label": "Total Expenditures",
+          "definition": "Total Budget Fiscal Year amount expended from account to date"
+        },
+        "encumbered": {
+          "field": "encumbrance_amount",
+          "label": "Encumbrance Amount",
+          "definition": "Obligation or commitment to pay for a good or service"
+        }
+      },
+      "total": {
+        "budget": 9325946586,
+        "spent": 8603570597,
+        "encumbered": 18812217,
+        "share": 0.9225,
+        "doc": "fy2023-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 19573279,
+          "spent": 17126269,
+          "encumbered": 0,
+          "share": 0.875,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "aging",
+          "name": "Aging",
+          "original": "AGING"
+        },
+        {
+          "budget": 27679644,
+          "spent": 26952901,
+          "encumbered": 4592,
+          "share": 0.9737,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "animal-services",
+          "name": "Animal Services",
+          "original": "ANIMAL SERVICES"
+        },
+        {
+          "budget": 141800806,
+          "spent": 118291757,
+          "encumbered": 48,
+          "share": 0.8342,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "building-and-safety",
+          "name": "Building and Safety",
+          "original": "BUILDING AND SAFETY"
+        },
+        {
+          "budget": 7514169,
+          "spent": 4845769,
+          "encumbered": 3266,
+          "share": 0.6449,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "cannabis-regulation",
+          "name": "Cannabis Regulation",
+          "original": "CANNABIS REGULATION"
+        },
+        {
+          "budget": 40901736,
+          "spent": 29486995,
+          "encumbered": 0,
+          "share": 0.7209,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "city-administrative-officer",
+          "name": "City Administrative Officer",
+          "original": "CITY ADMINISTRATIVE OFFICER"
+        },
+        {
+          "budget": 175714316,
+          "spent": 172024109,
+          "encumbered": 184340,
+          "share": 0.979,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "CITY ATTORNEY"
+        },
+        {
+          "budget": 38052892,
+          "spent": 34027560,
+          "encumbered": 0,
+          "share": 0.8942,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "CITY CLERK"
+        },
+        {
+          "budget": 4419275,
+          "spent": 4402423,
+          "encumbered": 6380,
+          "share": 0.9962,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "city-ethics-commission",
+          "name": "City Ethics Commission",
+          "original": "CITY ETHICS COMMISSION"
+        },
+        {
+          "budget": 62757078,
+          "spent": 53429705,
+          "encumbered": 242306,
+          "share": 0.8514,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "city-planning",
+          "name": "City Planning",
+          "original": "CITY PLANNING"
+        },
+        {
+          "budget": 5492404,
+          "spent": 4399008,
+          "encumbered": 4056,
+          "share": 0.8009,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "civil-human-rights-and-equity-department",
+          "name": "Civil, Human Rights, and Equity Department",
+          "original": "CIVIL, HUMAN RIGHTS, AND EQUITY DEPARTMENT"
+        },
+        {
+          "budget": 23548893,
+          "spent": 18960827,
+          "encumbered": 0,
+          "share": 0.8052,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "community-investment-department",
+          "name": "Community Investment Department",
+          "original": "COMMUNITY INVESTMENT DEPARTMENT"
+        },
+        {
+          "budget": 23499277,
+          "spent": 20149811,
+          "encumbered": 0,
+          "share": 0.8575,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "controller",
+          "name": "Controller",
+          "original": "CONTROLLER"
+        },
+        {
+          "budget": 63843991,
+          "spent": 45393668,
+          "encumbered": 250332,
+          "share": 0.711,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "council",
+          "name": "Council",
+          "original": "COUNCIL"
+        },
+        {
+          "budget": 24514603,
+          "spent": 15197484,
+          "encumbered": 52484,
+          "share": 0.6199,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "cultural-affairs",
+          "name": "Cultural Affairs",
+          "original": "CULTURAL AFFAIRS"
+        },
+        {
+          "budget": 5635413,
+          "spent": 4808802,
+          "encumbered": 116114,
+          "share": 0.8533,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "disability",
+          "name": "Disability",
+          "original": "DISABILITY"
+        },
+        {
+          "budget": 23918021,
+          "spent": 16661083,
+          "encumbered": 0,
+          "share": 0.6966,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "economic-and-workforce-development-department",
+          "name": "Economic and Workforce Development Department",
+          "original": "ECONOMIC AND WORKFORCE DEVELOPMENT DEPARTMENT"
+        },
+        {
+          "budget": 2429159,
+          "spent": 1735047,
+          "encumbered": 5679,
+          "share": 0.7143,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "el-pueblo-de-los-angeles-historical-monument-authority",
+          "name": "El Pueblo De Los Angeles Historical Monument Authority",
+          "original": "EL PUEBLO DE LOS ANGELES HISTORICAL MONUMENT AUTHORITY"
+        },
+        {
+          "budget": 3600993,
+          "spent": 3219981,
+          "encumbered": 0,
+          "share": 0.8942,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "emergency-management",
+          "name": "Emergency Management",
+          "original": "EMERGENCY MANAGEMENT"
+        },
+        {
+          "budget": 511917,
+          "spent": 482915,
+          "encumbered": 0,
+          "share": 0.9433,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "employee-relations-board",
+          "name": "Employee Relations Board",
+          "original": "EMPLOYEE RELATIONS BOARD"
+        },
+        {
+          "budget": 862716764,
+          "spent": 842193077,
+          "encumbered": 178649,
+          "share": 0.9762,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "fire",
+          "name": "Fire",
+          "original": "FIRE"
+        },
+        {
+          "budget": 386244539,
+          "spent": 315963569,
+          "encumbered": 639205,
+          "share": 0.818,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "general-services",
+          "name": "General Services",
+          "original": "GENERAL SERVICES"
+        },
+        {
+          "budget": 138266589,
+          "spent": 123044663,
+          "encumbered": 155562,
+          "share": 0.8899,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "information-technology-agency",
+          "name": "Information Technology Agency",
+          "original": "INFORMATION TECHNOLOGY AGENCY"
+        },
+        {
+          "budget": 1591573,
+          "spent": 1258488,
+          "encumbered": 0,
+          "share": 0.7907,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "los-angeles-city-tourism-department",
+          "name": "Los Angeles City Tourism Department",
+          "original": "LOS ANGELES CITY TOURISM DEPARTMENT"
+        },
+        {
+          "budget": 94080436,
+          "spent": 77009232,
+          "encumbered": 30111,
+          "share": 0.8185,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "los-angeles-housing",
+          "name": "Los Angeles Housing",
+          "original": "LOS ANGELES HOUSING"
+        },
+        {
+          "budget": 68243836,
+          "spent": 54675475,
+          "encumbered": 3212814,
+          "share": 0.8012,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "mayor",
+          "name": "Mayor",
+          "original": "MAYOR"
+        },
+        {
+          "budget": 3897583,
+          "spent": 3422373,
+          "encumbered": 0,
+          "share": 0.8781,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "neighborhood-empowerment",
+          "name": "Neighborhood Empowerment",
+          "original": "NEIGHBORHOOD EMPOWERMENT"
+        },
+        {
+          "budget": 256139581,
+          "spent": 231581336,
+          "encumbered": 0,
+          "share": 0.9041,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "non-departmental-capital-finance-administration",
+          "name": "Non-Departmental - Capital Finance Administration",
+          "original": "NON-DEPARTMENTAL - CAPITAL FINANCE ADMINISTRATION"
+        },
+        {
+          "budget": 39491449,
+          "spent": 23778795,
+          "encumbered": 2105280,
+          "share": 0.6021,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "non-departmental-capital-improvement-expense-program",
+          "name": "Non-Departmental - Capital Improvement Expense Program",
+          "original": "NON-DEPARTMENTAL - CAPITAL IMPROVEMENT EXPENSE PROGRAM"
+        },
+        {
+          "budget": 2073606640,
+          "spent": 2072884818,
+          "encumbered": 0,
+          "share": 0.9997,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "non-departmental-general",
+          "name": "Non-Departmental - General",
+          "original": "NON-DEPARTMENTAL - GENERAL"
+        },
+        {
+          "budget": 257004895,
+          "spent": 108714480,
+          "encumbered": 707137,
+          "share": 0.423,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "non-departmental-general-city-purposes",
+          "name": "Non-Departmental - General City Purposes",
+          "original": "NON-DEPARTMENTAL - GENERAL CITY PURPOSES"
+        },
+        {
+          "budget": 815868918,
+          "spent": 814524476,
+          "encumbered": 0,
+          "share": 0.9984,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "non-departmental-human-resources-benefits",
+          "name": "Non-Departmental - Human Resources Benefits",
+          "original": "NON-DEPARTMENTAL - HUMAN RESOURCES BENEFITS"
+        },
+        {
+          "budget": 55852796,
+          "spent": 54561245,
+          "encumbered": 40357,
+          "share": 0.9769,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "non-departmental-leasing",
+          "name": "Non-Departmental - Leasing",
+          "original": "NON-DEPARTMENTAL - LEASING"
+        },
+        {
+          "budget": 175642140,
+          "spent": 172543117,
+          "encumbered": 0,
+          "share": 0.9824,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "non-departmental-liability-claims",
+          "name": "Non-Departmental - Liability Claims",
+          "original": "NON-DEPARTMENTAL - LIABILITY CLAIMS"
+        },
+        {
+          "budget": 119951806,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "non-departmental-unappropriated-balance",
+          "name": "Non-Departmental - Unappropriated Balance",
+          "original": "NON-DEPARTMENTAL - UNAPPROPRIATED BALANCE"
+        },
+        {
+          "budget": 48798758,
+          "spent": 48798758,
+          "encumbered": 2600000,
+          "share": 1,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "non-departmental-water-and-electricity",
+          "name": "Non-Departmental - Water and Electricity",
+          "original": "NON-DEPARTMENTAL - WATER AND ELECTRICITY"
+        },
+        {
+          "budget": 45047482,
+          "spent": 41925617,
+          "encumbered": 305,
+          "share": 0.9307,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "office-of-finance",
+          "name": "Office of Finance",
+          "original": "OFFICE OF FINANCE"
+        },
+        {
+          "budget": 81442821,
+          "spent": 75787374,
+          "encumbered": 7226,
+          "share": 0.9306,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "personnel",
+          "name": "Personnel",
+          "original": "PERSONNEL"
+        },
+        {
+          "budget": 1908282693,
+          "spent": 1878263970,
+          "encumbered": 7140305,
+          "share": 0.9843,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "POLICE"
+        },
+        {
+          "budget": 3603619,
+          "spent": 1575908,
+          "encumbered": 0,
+          "share": 0.4373,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "public-accountability",
+          "name": "Public Accountability",
+          "original": "PUBLIC ACCOUNTABILITY"
+        },
+        {
+          "budget": 72057353,
+          "spent": 55353395,
+          "encumbered": 142200,
+          "share": 0.7682,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "public-works-board-of-public-works",
+          "name": "Public Works - Board of Public Works",
+          "original": "PUBLIC WORKS - BOARD OF PUBLIC WORKS"
+        },
+        {
+          "budget": 47631205,
+          "spent": 38672569,
+          "encumbered": 332,
+          "share": 0.8119,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "public-works-contract-administration",
+          "name": "Public Works - Contract Administration",
+          "original": "PUBLIC WORKS - CONTRACT ADMINISTRATION"
+        },
+        {
+          "budget": 109411540,
+          "spent": 104683700,
+          "encumbered": 20084,
+          "share": 0.9568,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "public-works-engineering",
+          "name": "Public Works - Engineering",
+          "original": "PUBLIC WORKS - ENGINEERING"
+        },
+        {
+          "budget": 392812028,
+          "spent": 353294244,
+          "encumbered": 102759,
+          "share": 0.8994,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "public-works-sanitation",
+          "name": "Public Works - Sanitation",
+          "original": "PUBLIC WORKS - SANITATION"
+        },
+        {
+          "budget": 64804168,
+          "spent": 48466918,
+          "encumbered": 57083,
+          "share": 0.7479,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "public-works-street-lighting",
+          "name": "Public Works - Street Lighting",
+          "original": "PUBLIC WORKS - STREET LIGHTING"
+        },
+        {
+          "budget": 270372948,
+          "spent": 255242022,
+          "encumbered": 802439,
+          "share": 0.944,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "public-works-street-services",
+          "name": "Public Works - Street Services",
+          "original": "PUBLIC WORKS - STREET SERVICES"
+        },
+        {
+          "budget": 206183702,
+          "spent": 186378394,
+          "encumbered": 770,
+          "share": 0.9039,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "TRANSPORTATION"
+        },
+        {
+          "budget": 3702189,
+          "spent": 1994131,
+          "encumbered": 0,
+          "share": 0.5386,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "youth-development-department",
+          "name": "Youth Development Department",
+          "original": "YOUTH DEVELOPMENT DEPARTMENT"
+        },
+        {
+          "budget": 27788672,
+          "spent": 25382339,
+          "encumbered": 0,
+          "share": 0.9134,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "zoo",
+          "name": "Zoo",
+          "original": "ZOO"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2024-general-fund-department",
+      "fiscalYear": 2024,
+      "status": "ended",
+      "asOf": "2026-12-14",
+      "asOfBasis": "the date data.lacity.org last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "la-general-fund-total-budget",
+      "basis": "The General Fund (fund 100, \"General Fund (General Budget)\") only: each account's total budget and its spending to date, by the budget fiscal year the appropriation belongs to.",
+      "dimension": "department",
+      "title": "General Fund budget and spending by department",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "total_budget",
+          "label": "Total Budget",
+          "definition": "Appropriation account amount net of changes and transfers to/from the original budgeted amount"
+        },
+        "spent": {
+          "field": "total_expenditures",
+          "label": "Total Expenditures",
+          "definition": "Total Budget Fiscal Year amount expended from account to date"
+        },
+        "encumbered": {
+          "field": "encumbrance_amount",
+          "label": "Encumbrance Amount",
+          "definition": "Obligation or commitment to pay for a good or service"
+        }
+      },
+      "total": {
+        "budget": 10086324674,
+        "spent": 9333604544,
+        "encumbered": 25662311,
+        "share": 0.9254,
+        "doc": "fy2024-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 23274060,
+          "spent": 16268921,
+          "encumbered": 0,
+          "share": 0.699,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "aging",
+          "name": "Aging",
+          "original": "AGING"
+        },
+        {
+          "budget": 31938927,
+          "spent": 30136067,
+          "encumbered": 28085,
+          "share": 0.9436,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "animal-services",
+          "name": "Animal Services",
+          "original": "ANIMAL SERVICES"
+        },
+        {
+          "budget": 149785894,
+          "spent": 124722161,
+          "encumbered": 1154,
+          "share": 0.8327,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "building-and-safety",
+          "name": "Building and Safety",
+          "original": "BUILDING AND SAFETY"
+        },
+        {
+          "budget": 8611375,
+          "spent": 7404997,
+          "encumbered": 30566,
+          "share": 0.8599,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "cannabis-regulation",
+          "name": "Cannabis Regulation",
+          "original": "CANNABIS REGULATION"
+        },
+        {
+          "budget": 57538279,
+          "spent": 47161793,
+          "encumbered": 1698288,
+          "share": 0.8197,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "city-administrative-officer",
+          "name": "City Administrative Officer",
+          "original": "CITY ADMINISTRATIVE OFFICER"
+        },
+        {
+          "budget": 195777616,
+          "spent": 191953818,
+          "encumbered": 589149,
+          "share": 0.9805,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "CITY ATTORNEY"
+        },
+        {
+          "budget": 32433070,
+          "spent": 17971469,
+          "encumbered": 17252,
+          "share": 0.5541,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "CITY CLERK"
+        },
+        {
+          "budget": 5405058,
+          "spent": 5164847,
+          "encumbered": 5577,
+          "share": 0.9556,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "city-ethics-commission",
+          "name": "City Ethics Commission",
+          "original": "CITY ETHICS COMMISSION"
+        },
+        {
+          "budget": 69088145,
+          "spent": 59655289,
+          "encumbered": 673000,
+          "share": 0.8635,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "city-planning",
+          "name": "City Planning",
+          "original": "CITY PLANNING"
+        },
+        {
+          "budget": 6052870,
+          "spent": 4905854,
+          "encumbered": 15583,
+          "share": 0.8105,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "civil-human-rights-and-equity-department",
+          "name": "Civil, Human Rights, and Equity Department",
+          "original": "CIVIL, HUMAN RIGHTS, AND EQUITY DEPARTMENT"
+        },
+        {
+          "budget": 38160379,
+          "spent": 31926471,
+          "encumbered": 3462,
+          "share": 0.8366,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "community-investment-department",
+          "name": "Community Investment Department",
+          "original": "COMMUNITY INVESTMENT DEPARTMENT"
+        },
+        {
+          "budget": 24712937,
+          "spent": 22976512,
+          "encumbered": 129796,
+          "share": 0.9297,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "controller",
+          "name": "Controller",
+          "original": "CONTROLLER"
+        },
+        {
+          "budget": 66336191,
+          "spent": 50566608,
+          "encumbered": 358940,
+          "share": 0.7623,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "council",
+          "name": "Council",
+          "original": "COUNCIL"
+        },
+        {
+          "budget": 26448854,
+          "spent": 16621325,
+          "encumbered": 279394,
+          "share": 0.6284,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "cultural-affairs",
+          "name": "Cultural Affairs",
+          "original": "CULTURAL AFFAIRS"
+        },
+        {
+          "budget": 6579845,
+          "spent": 5407443,
+          "encumbered": 113499,
+          "share": 0.8218,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "disability",
+          "name": "Disability",
+          "original": "DISABILITY"
+        },
+        {
+          "budget": 24707216,
+          "spent": 17080356,
+          "encumbered": 50652,
+          "share": 0.6913,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "economic-and-workforce-development-department",
+          "name": "Economic and Workforce Development Department",
+          "original": "ECONOMIC AND WORKFORCE DEVELOPMENT DEPARTMENT"
+        },
+        {
+          "budget": 2358000,
+          "spent": 2115325,
+          "encumbered": 10716,
+          "share": 0.8971,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "el-pueblo-de-los-angeles-historical-monument-authority",
+          "name": "El Pueblo De Los Angeles Historical Monument Authority",
+          "original": "EL PUEBLO DE LOS ANGELES HISTORICAL MONUMENT AUTHORITY"
+        },
+        {
+          "budget": 4114200,
+          "spent": 3920181,
+          "encumbered": 237,
+          "share": 0.9528,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "emergency-management",
+          "name": "Emergency Management",
+          "original": "EMERGENCY MANAGEMENT"
+        },
+        {
+          "budget": 494481,
+          "spent": 463473,
+          "encumbered": 3411,
+          "share": 0.9373,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "employee-relations-board",
+          "name": "Employee Relations Board",
+          "original": "EMPLOYEE RELATIONS BOARD"
+        },
+        {
+          "budget": 912367232,
+          "spent": 893072540,
+          "encumbered": 1125483,
+          "share": 0.9789,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "fire",
+          "name": "Fire",
+          "original": "FIRE"
+        },
+        {
+          "budget": 467707269,
+          "spent": 370953977,
+          "encumbered": 2658523,
+          "share": 0.7931,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "general-services",
+          "name": "General Services",
+          "original": "GENERAL SERVICES"
+        },
+        {
+          "budget": 132365255,
+          "spent": 113262733,
+          "encumbered": 113336,
+          "share": 0.8557,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "information-technology-agency",
+          "name": "Information Technology Agency",
+          "original": "INFORMATION TECHNOLOGY AGENCY"
+        },
+        {
+          "budget": 1721275,
+          "spent": 1364621,
+          "encumbered": 0,
+          "share": 0.7928,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "los-angeles-city-tourism-department",
+          "name": "Los Angeles City Tourism Department",
+          "original": "LOS ANGELES CITY TOURISM DEPARTMENT"
+        },
+        {
+          "budget": 94654187,
+          "spent": 79640602,
+          "encumbered": 46845,
+          "share": 0.8414,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "los-angeles-housing",
+          "name": "Los Angeles Housing",
+          "original": "LOS ANGELES HOUSING"
+        },
+        {
+          "budget": 87151296,
+          "spent": 65465013,
+          "encumbered": 3009531,
+          "share": 0.7512,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "mayor",
+          "name": "Mayor",
+          "original": "MAYOR"
+        },
+        {
+          "budget": 4077767,
+          "spent": 3597704,
+          "encumbered": 13357,
+          "share": 0.8823,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "neighborhood-empowerment",
+          "name": "Neighborhood Empowerment",
+          "original": "NEIGHBORHOOD EMPOWERMENT"
+        },
+        {
+          "budget": 225337631,
+          "spent": 224772014,
+          "encumbered": 0,
+          "share": 0.9975,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "non-departmental-capital-finance-administration",
+          "name": "Non-Departmental - Capital Finance Administration",
+          "original": "NON-DEPARTMENTAL - CAPITAL FINANCE ADMINISTRATION"
+        },
+        {
+          "budget": 47766949,
+          "spent": 37660821,
+          "encumbered": 2512400,
+          "share": 0.7884,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "non-departmental-capital-improvement-expense-program",
+          "name": "Non-Departmental - Capital Improvement Expense Program",
+          "original": "NON-DEPARTMENTAL - CAPITAL IMPROVEMENT EXPENSE PROGRAM"
+        },
+        {
+          "budget": 2203868212,
+          "spent": 2203868212,
+          "encumbered": 0,
+          "share": 1,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "non-departmental-general",
+          "name": "Non-Departmental - General",
+          "original": "NON-DEPARTMENTAL - GENERAL"
+        },
+        {
+          "budget": 368614814,
+          "spent": 194441625,
+          "encumbered": 5478033,
+          "share": 0.5275,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "non-departmental-general-city-purposes",
+          "name": "Non-Departmental - General City Purposes",
+          "original": "NON-DEPARTMENTAL - GENERAL CITY PURPOSES"
+        },
+        {
+          "budget": 874095660,
+          "spent": 872511423,
+          "encumbered": 0,
+          "share": 0.9982,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "non-departmental-human-resources-benefits",
+          "name": "Non-Departmental - Human Resources Benefits",
+          "original": "NON-DEPARTMENTAL - HUMAN RESOURCES BENEFITS"
+        },
+        {
+          "budget": 61302582,
+          "spent": 50812758,
+          "encumbered": 6123,
+          "share": 0.8289,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "non-departmental-leasing",
+          "name": "Non-Departmental - Leasing",
+          "original": "NON-DEPARTMENTAL - LEASING"
+        },
+        {
+          "budget": 242615944,
+          "spent": 240181952,
+          "encumbered": 0,
+          "share": 0.99,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "non-departmental-liability-claims",
+          "name": "Non-Departmental - Liability Claims",
+          "original": "NON-DEPARTMENTAL - LIABILITY CLAIMS"
+        },
+        {
+          "budget": 114425444,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "non-departmental-unappropriated-balance",
+          "name": "Non-Departmental - Unappropriated Balance",
+          "original": "NON-DEPARTMENTAL - UNAPPROPRIATED BALANCE"
+        },
+        {
+          "budget": 48798758,
+          "spent": 48798758,
+          "encumbered": 0,
+          "share": 1,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "non-departmental-water-and-electricity",
+          "name": "Non-Departmental - Water and Electricity",
+          "original": "NON-DEPARTMENTAL - WATER AND ELECTRICITY"
+        },
+        {
+          "budget": 48626395,
+          "spent": 44124580,
+          "encumbered": 1881,
+          "share": 0.9074,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "office-of-finance",
+          "name": "Office of Finance",
+          "original": "OFFICE OF FINANCE"
+        },
+        {
+          "budget": 81744695,
+          "spent": 78165145,
+          "encumbered": 62645,
+          "share": 0.9562,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "personnel",
+          "name": "Personnel",
+          "original": "PERSONNEL"
+        },
+        {
+          "budget": 2018721014,
+          "spent": 1981931224,
+          "encumbered": 1950830,
+          "share": 0.9818,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "POLICE"
+        },
+        {
+          "budget": 3625338,
+          "spent": 864236,
+          "encumbered": 305,
+          "share": 0.2384,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "public-accountability",
+          "name": "Public Accountability",
+          "original": "PUBLIC ACCOUNTABILITY"
+        },
+        {
+          "budget": 71759650,
+          "spent": 59344203,
+          "encumbered": 502125,
+          "share": 0.827,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "public-works-board-of-public-works",
+          "name": "Public Works - Board of Public Works",
+          "original": "PUBLIC WORKS - BOARD OF PUBLIC WORKS"
+        },
+        {
+          "budget": 51707981,
+          "spent": 42440742,
+          "encumbered": 181037,
+          "share": 0.8208,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "public-works-contract-administration",
+          "name": "Public Works - Contract Administration",
+          "original": "PUBLIC WORKS - CONTRACT ADMINISTRATION"
+        },
+        {
+          "budget": 115394662,
+          "spent": 111612245,
+          "encumbered": 129775,
+          "share": 0.9672,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "public-works-engineering",
+          "name": "Public Works - Engineering",
+          "original": "PUBLIC WORKS - ENGINEERING"
+        },
+        {
+          "budget": 423775865,
+          "spent": 393729978,
+          "encumbered": 1050139,
+          "share": 0.9291,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "public-works-sanitation",
+          "name": "Public Works - Sanitation",
+          "original": "PUBLIC WORKS - SANITATION"
+        },
+        {
+          "budget": 62178683,
+          "spent": 51040141,
+          "encumbered": 312485,
+          "share": 0.8209,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "public-works-street-lighting",
+          "name": "Public Works - Street Lighting",
+          "original": "PUBLIC WORKS - STREET LIGHTING"
+        },
+        {
+          "budget": 291106285,
+          "spent": 277633676,
+          "encumbered": 2202605,
+          "share": 0.9537,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "public-works-street-services",
+          "name": "Public Works - Street Services",
+          "original": "PUBLIC WORKS - STREET SERVICES"
+        },
+        {
+          "budget": 222270979,
+          "spent": 203959667,
+          "encumbered": 194616,
+          "share": 0.9176,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "TRANSPORTATION"
+        },
+        {
+          "budget": 3847566,
+          "spent": 2887545,
+          "encumbered": 6936,
+          "share": 0.7505,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "youth-development-department",
+          "name": "Youth Development Department",
+          "original": "YOUTH DEVELOPMENT DEPARTMENT"
+        },
+        {
+          "budget": 30877890,
+          "spent": 29043501,
+          "encumbered": 94540,
+          "share": 0.9406,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "zoo",
+          "name": "Zoo",
+          "original": "ZOO"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2025-general-fund-department",
+      "fiscalYear": 2025,
+      "status": "ended",
+      "asOf": "2026-12-14",
+      "asOfBasis": "the date data.lacity.org last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "la-general-fund-total-budget",
+      "basis": "The General Fund (fund 100, \"General Fund (General Budget)\") only: each account's total budget and its spending to date, by the budget fiscal year the appropriation belongs to.",
+      "dimension": "department",
+      "title": "General Fund budget and spending by department",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "total_budget",
+          "label": "Total Budget",
+          "definition": "Appropriation account amount net of changes and transfers to/from the original budgeted amount"
+        },
+        "spent": {
+          "field": "total_expenditures",
+          "label": "Total Expenditures",
+          "definition": "Total Budget Fiscal Year amount expended from account to date"
+        },
+        "encumbered": {
+          "field": "encumbrance_amount",
+          "label": "Encumbrance Amount",
+          "definition": "Obligation or commitment to pay for a good or service"
+        }
+      },
+      "total": {
+        "budget": 10196131873,
+        "spent": 9574819078,
+        "encumbered": 53940796,
+        "share": 0.9391,
+        "doc": "fy2025-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 12024085,
+          "spent": 10607352,
+          "encumbered": 13049,
+          "share": 0.8822,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "aging",
+          "name": "Aging",
+          "original": "AGING"
+        },
+        {
+          "budget": 31896458,
+          "spent": 30986292,
+          "encumbered": 344972,
+          "share": 0.9715,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "animal-services",
+          "name": "Animal Services",
+          "original": "ANIMAL SERVICES"
+        },
+        {
+          "budget": 156819762,
+          "spent": 134623082,
+          "encumbered": 53,
+          "share": 0.8585,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "building-and-safety",
+          "name": "Building and Safety",
+          "original": "BUILDING AND SAFETY"
+        },
+        {
+          "budget": 8516573,
+          "spent": 7220808,
+          "encumbered": 18965,
+          "share": 0.8479,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "cannabis-regulation",
+          "name": "Cannabis Regulation",
+          "original": "CANNABIS REGULATION"
+        },
+        {
+          "budget": 47753608,
+          "spent": 43344894,
+          "encumbered": 668495,
+          "share": 0.9077,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "city-administrative-officer",
+          "name": "City Administrative Officer",
+          "original": "CITY ADMINISTRATIVE OFFICER"
+        },
+        {
+          "budget": 210006531,
+          "spent": 209204757,
+          "encumbered": 2346182,
+          "share": 0.9962,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "CITY ATTORNEY"
+        },
+        {
+          "budget": 36790409,
+          "spent": 34975369,
+          "encumbered": 88249,
+          "share": 0.9507,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "CITY CLERK"
+        },
+        {
+          "budget": 6347755,
+          "spent": 5793752,
+          "encumbered": 8867,
+          "share": 0.9127,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "city-ethics-commission",
+          "name": "City Ethics Commission",
+          "original": "CITY ETHICS COMMISSION"
+        },
+        {
+          "budget": 70734922,
+          "spent": 63811017,
+          "encumbered": 469087,
+          "share": 0.9021,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "city-planning",
+          "name": "City Planning",
+          "original": "CITY PLANNING"
+        },
+        {
+          "budget": 5481215,
+          "spent": 5323104,
+          "encumbered": 31424,
+          "share": 0.9712,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "civil-human-rights-and-equity-department",
+          "name": "Civil, Human Rights, and Equity Department",
+          "original": "CIVIL, HUMAN RIGHTS, AND EQUITY DEPARTMENT"
+        },
+        {
+          "budget": 49031434,
+          "spent": 41116924,
+          "encumbered": 47324,
+          "share": 0.8386,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "community-investment-department",
+          "name": "Community Investment Department",
+          "original": "COMMUNITY INVESTMENT DEPARTMENT"
+        },
+        {
+          "budget": 22967500,
+          "spent": 22230727,
+          "encumbered": 9381,
+          "share": 0.9679,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "controller",
+          "name": "Controller",
+          "original": "CONTROLLER"
+        },
+        {
+          "budget": 72280529,
+          "spent": 54942465,
+          "encumbered": 445953,
+          "share": 0.7601,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "council",
+          "name": "Council",
+          "original": "COUNCIL"
+        },
+        {
+          "budget": 23895671,
+          "spent": 18458426,
+          "encumbered": 458737,
+          "share": 0.7725,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "cultural-affairs",
+          "name": "Cultural Affairs",
+          "original": "CULTURAL AFFAIRS"
+        },
+        {
+          "budget": 6110314,
+          "spent": 5738508,
+          "encumbered": 93231,
+          "share": 0.9392,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "disability",
+          "name": "Disability",
+          "original": "DISABILITY"
+        },
+        {
+          "budget": 23797210,
+          "spent": 18596999,
+          "encumbered": 19928,
+          "share": 0.7815,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "economic-and-workforce-development-department",
+          "name": "Economic and Workforce Development Department",
+          "original": "ECONOMIC AND WORKFORCE DEVELOPMENT DEPARTMENT"
+        },
+        {
+          "budget": 2318360,
+          "spent": 2239195,
+          "encumbered": 2930,
+          "share": 0.9659,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "el-pueblo-de-los-angeles-historical-monument-authority",
+          "name": "El Pueblo De Los Angeles Historical Monument Authority",
+          "original": "EL PUEBLO DE LOS ANGELES HISTORICAL MONUMENT AUTHORITY"
+        },
+        {
+          "budget": 4446197,
+          "spent": 4437320,
+          "encumbered": 1955,
+          "share": 0.998,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "emergency-management",
+          "name": "Emergency Management",
+          "original": "EMERGENCY MANAGEMENT"
+        },
+        {
+          "budget": 496847,
+          "spent": 449914,
+          "encumbered": 0,
+          "share": 0.9055,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "employee-relations-board",
+          "name": "Employee Relations Board",
+          "original": "EMPLOYEE RELATIONS BOARD"
+        },
+        {
+          "budget": 969181724,
+          "spent": 939898616,
+          "encumbered": 1467941,
+          "share": 0.9698,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "fire",
+          "name": "Fire",
+          "original": "FIRE"
+        },
+        {
+          "budget": 411871872,
+          "spent": 316773078,
+          "encumbered": 5506974,
+          "share": 0.7691,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "general-services",
+          "name": "General Services",
+          "original": "GENERAL SERVICES"
+        },
+        {
+          "budget": 110920155,
+          "spent": 104075638,
+          "encumbered": 844504,
+          "share": 0.9383,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "information-technology-agency",
+          "name": "Information Technology Agency",
+          "original": "INFORMATION TECHNOLOGY AGENCY"
+        },
+        {
+          "budget": 2063175,
+          "spent": 1732986,
+          "encumbered": 0,
+          "share": 0.84,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "los-angeles-city-tourism-department",
+          "name": "Los Angeles City Tourism Department",
+          "original": "LOS ANGELES CITY TOURISM DEPARTMENT"
+        },
+        {
+          "budget": 101445453,
+          "spent": 85573007,
+          "encumbered": 15425,
+          "share": 0.8435,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "los-angeles-housing",
+          "name": "Los Angeles Housing",
+          "original": "LOS ANGELES HOUSING"
+        },
+        {
+          "budget": 92250573,
+          "spent": 70880601,
+          "encumbered": 2505461,
+          "share": 0.7683,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "mayor",
+          "name": "Mayor",
+          "original": "MAYOR"
+        },
+        {
+          "budget": 4049708,
+          "spent": 4006762,
+          "encumbered": 13948,
+          "share": 0.9894,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "neighborhood-empowerment",
+          "name": "Neighborhood Empowerment",
+          "original": "NEIGHBORHOOD EMPOWERMENT"
+        },
+        {
+          "budget": 228292633,
+          "spent": 227026786,
+          "encumbered": 0,
+          "share": 0.9945,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "non-departmental-capital-finance-administration",
+          "name": "Non-Departmental - Capital Finance Administration",
+          "original": "NON-DEPARTMENTAL - CAPITAL FINANCE ADMINISTRATION"
+        },
+        {
+          "budget": 26896373,
+          "spent": 15466224,
+          "encumbered": 1743050,
+          "share": 0.575,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "non-departmental-capital-improvement-expense-program",
+          "name": "Non-Departmental - Capital Improvement Expense Program",
+          "original": "NON-DEPARTMENTAL - CAPITAL IMPROVEMENT EXPENSE PROGRAM"
+        },
+        {
+          "budget": 2296425834,
+          "spent": 2295950697,
+          "encumbered": 0,
+          "share": 0.9998,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "non-departmental-general",
+          "name": "Non-Departmental - General",
+          "original": "NON-DEPARTMENTAL - GENERAL"
+        },
+        {
+          "budget": 306407924,
+          "spent": 169734204,
+          "encumbered": 6334806,
+          "share": 0.5539,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "non-departmental-general-city-purposes",
+          "name": "Non-Departmental - General City Purposes",
+          "original": "NON-DEPARTMENTAL - GENERAL CITY PURPOSES"
+        },
+        {
+          "budget": 936693493,
+          "spent": 930990070,
+          "encumbered": 500000,
+          "share": 0.9939,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "non-departmental-human-resources-benefits",
+          "name": "Non-Departmental - Human Resources Benefits",
+          "original": "NON-DEPARTMENTAL - HUMAN RESOURCES BENEFITS"
+        },
+        {
+          "budget": 35636764,
+          "spent": 30867070,
+          "encumbered": 11857,
+          "share": 0.8662,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "non-departmental-leasing",
+          "name": "Non-Departmental - Leasing",
+          "original": "NON-DEPARTMENTAL - LEASING"
+        },
+        {
+          "budget": 289808237,
+          "spent": 286542421,
+          "encumbered": 0,
+          "share": 0.9887,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "non-departmental-liability-claims",
+          "name": "Non-Departmental - Liability Claims",
+          "original": "NON-DEPARTMENTAL - LIABILITY CLAIMS"
+        },
+        {
+          "budget": 96762753,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "non-departmental-unappropriated-balance",
+          "name": "Non-Departmental - Unappropriated Balance",
+          "original": "NON-DEPARTMENTAL - UNAPPROPRIATED BALANCE"
+        },
+        {
+          "budget": 52760626,
+          "spent": 52760626,
+          "encumbered": 0,
+          "share": 1,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "non-departmental-water-and-electricity",
+          "name": "Non-Departmental - Water and Electricity",
+          "original": "NON-DEPARTMENTAL - WATER AND ELECTRICITY"
+        },
+        {
+          "budget": 51088931,
+          "spent": 49621942,
+          "encumbered": 27992,
+          "share": 0.9713,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "office-of-finance",
+          "name": "Office of Finance",
+          "original": "OFFICE OF FINANCE"
+        },
+        {
+          "budget": 83527889,
+          "spent": 81645894,
+          "encumbered": 68306,
+          "share": 0.9775,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "personnel",
+          "name": "Personnel",
+          "original": "PERSONNEL"
+        },
+        {
+          "budget": 2078626980,
+          "spent": 2064040547,
+          "encumbered": 11175291,
+          "share": 0.993,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "POLICE"
+        },
+        {
+          "budget": 4135084,
+          "spent": 760057,
+          "encumbered": 291,
+          "share": 0.1838,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "public-accountability",
+          "name": "Public Accountability",
+          "original": "PUBLIC ACCOUNTABILITY"
+        },
+        {
+          "budget": 67071034,
+          "spent": 61479918,
+          "encumbered": 5997229,
+          "share": 0.9166,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "public-works-board-of-public-works",
+          "name": "Public Works - Board of Public Works",
+          "original": "PUBLIC WORKS - BOARD OF PUBLIC WORKS"
+        },
+        {
+          "budget": 50773285,
+          "spent": 46145272,
+          "encumbered": 197969,
+          "share": 0.9088,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "public-works-contract-administration",
+          "name": "Public Works - Contract Administration",
+          "original": "PUBLIC WORKS - CONTRACT ADMINISTRATION"
+        },
+        {
+          "budget": 122424939,
+          "spent": 114908760,
+          "encumbered": 105609,
+          "share": 0.9386,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "public-works-engineering",
+          "name": "Public Works - Engineering",
+          "original": "PUBLIC WORKS - ENGINEERING"
+        },
+        {
+          "budget": 427298043,
+          "spent": 404446618,
+          "encumbered": 3793452,
+          "share": 0.9465,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "public-works-sanitation",
+          "name": "Public Works - Sanitation",
+          "original": "PUBLIC WORKS - SANITATION"
+        },
+        {
+          "budget": 54603208,
+          "spent": 49408109,
+          "encumbered": 151745,
+          "share": 0.9049,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "public-works-street-lighting",
+          "name": "Public Works - Street Lighting",
+          "original": "PUBLIC WORKS - STREET LIGHTING"
+        },
+        {
+          "budget": 233431013,
+          "spent": 210269074,
+          "encumbered": 7578637,
+          "share": 0.9008,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "public-works-street-services",
+          "name": "Public Works - Street Services",
+          "original": "PUBLIC WORKS - STREET SERVICES"
+        },
+        {
+          "budget": 235676805,
+          "spent": 213388334,
+          "encumbered": 765912,
+          "share": 0.9054,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "TRANSPORTATION"
+        },
+        {
+          "budget": 3350612,
+          "spent": 2459272,
+          "encumbered": 6160,
+          "share": 0.734,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "youth-development-department",
+          "name": "Youth Development Department",
+          "original": "YOUTH DEVELOPMENT DEPARTMENT"
+        },
+        {
+          "budget": 30941375,
+          "spent": 29865591,
+          "encumbered": 59455,
+          "share": 0.9652,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "zoo",
+          "name": "Zoo",
+          "original": "ZOO"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2026-general-fund-department",
+      "fiscalYear": 2026,
+      "status": "ended",
+      "asOf": "2026-12-14",
+      "asOfBasis": "the date data.lacity.org last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "la-general-fund-total-budget",
+      "basis": "The General Fund (fund 100, \"General Fund (General Budget)\") only: each account's total budget and its spending to date, by the budget fiscal year the appropriation belongs to.",
+      "dimension": "department",
+      "title": "General Fund budget and spending by department",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "total_budget",
+          "label": "Total Budget",
+          "definition": "Appropriation account amount net of changes and transfers to/from the original budgeted amount"
+        },
+        "spent": {
+          "field": "total_expenditures",
+          "label": "Total Expenditures",
+          "definition": "Total Budget Fiscal Year amount expended from account to date"
+        },
+        "encumbered": {
+          "field": "encumbrance_amount",
+          "label": "Encumbrance Amount",
+          "definition": "Obligation or commitment to pay for a good or service"
+        }
+      },
+      "total": {
+        "budget": 10188017301,
+        "spent": 9717328563,
+        "encumbered": 154723654,
+        "share": 0.9538,
+        "doc": "fy2026-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 10965715,
+          "spent": 10662395,
+          "encumbered": 85326,
+          "share": 0.9723,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "aging",
+          "name": "Aging",
+          "original": "AGING"
+        },
+        {
+          "budget": 30592772,
+          "spent": 30058862,
+          "encumbered": 32413,
+          "share": 0.9825,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "animal-services",
+          "name": "Animal Services",
+          "original": "ANIMAL SERVICES"
+        },
+        {
+          "budget": 152660792,
+          "spent": 134383642,
+          "encumbered": 45241,
+          "share": 0.8803,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "building-and-safety",
+          "name": "Building and Safety",
+          "original": "BUILDING AND SAFETY"
+        },
+        {
+          "budget": 8634211,
+          "spent": 7162777,
+          "encumbered": 36297,
+          "share": 0.8296,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "cannabis-regulation",
+          "name": "Cannabis Regulation",
+          "original": "CANNABIS REGULATION"
+        },
+        {
+          "budget": 58463336,
+          "spent": 53237727,
+          "encumbered": 3497683,
+          "share": 0.9106,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-administrative-officer",
+          "name": "City Administrative Officer",
+          "original": "CITY ADMINISTRATIVE OFFICER"
+        },
+        {
+          "budget": 221743173,
+          "spent": 221025087,
+          "encumbered": 3975801,
+          "share": 0.9968,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "CITY ATTORNEY"
+        },
+        {
+          "budget": 21214548,
+          "spent": 20435501,
+          "encumbered": 89383,
+          "share": 0.9633,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "CITY CLERK"
+        },
+        {
+          "budget": 7074564,
+          "spent": 6476066,
+          "encumbered": 294309,
+          "share": 0.9154,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-ethics-commission",
+          "name": "City Ethics Commission",
+          "original": "CITY ETHICS COMMISSION"
+        },
+        {
+          "budget": 70209831,
+          "spent": 66763818,
+          "encumbered": 1802176,
+          "share": 0.9509,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-planning",
+          "name": "City Planning",
+          "original": "CITY PLANNING"
+        },
+        {
+          "budget": 3902740,
+          "spent": 3825404,
+          "encumbered": 15182,
+          "share": 0.9802,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "civil-human-rights-and-equity-department",
+          "name": "Civil, Human Rights, and Equity Department",
+          "original": "CIVIL, HUMAN RIGHTS, AND EQUITY DEPARTMENT"
+        },
+        {
+          "budget": 52934232,
+          "spent": 49308662,
+          "encumbered": 3226386,
+          "share": 0.9315,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "community-investment-department",
+          "name": "Community Investment Department",
+          "original": "COMMUNITY INVESTMENT DEPARTMENT"
+        },
+        {
+          "budget": 23388574,
+          "spent": 22402294,
+          "encumbered": 207219,
+          "share": 0.9578,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "controller",
+          "name": "Controller",
+          "original": "CONTROLLER"
+        },
+        {
+          "budget": 76001636,
+          "spent": 59665298,
+          "encumbered": 737325,
+          "share": 0.7851,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "council",
+          "name": "Council",
+          "original": "COUNCIL"
+        },
+        {
+          "budget": 23653461,
+          "spent": 18350453,
+          "encumbered": 762103,
+          "share": 0.7758,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "cultural-affairs",
+          "name": "Cultural Affairs",
+          "original": "CULTURAL AFFAIRS"
+        },
+        {
+          "budget": 6402568,
+          "spent": 6155536,
+          "encumbered": 348224,
+          "share": 0.9614,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "disability",
+          "name": "Disability",
+          "original": "DISABILITY"
+        },
+        {
+          "budget": 23014246,
+          "spent": 21284948,
+          "encumbered": 978230,
+          "share": 0.9249,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "economic-and-workforce-development-department",
+          "name": "Economic and Workforce Development Department",
+          "original": "ECONOMIC AND WORKFORCE DEVELOPMENT DEPARTMENT"
+        },
+        {
+          "budget": 3131198,
+          "spent": 2664509,
+          "encumbered": 139827,
+          "share": 0.851,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "el-pueblo-de-los-angeles-historical-monument-authority",
+          "name": "El Pueblo De Los Angeles Historical Monument Authority",
+          "original": "EL PUEBLO DE LOS ANGELES HISTORICAL MONUMENT AUTHORITY"
+        },
+        {
+          "budget": 11474125,
+          "spent": 11443569,
+          "encumbered": 3273,
+          "share": 0.9973,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "emergency-management",
+          "name": "Emergency Management",
+          "original": "EMERGENCY MANAGEMENT"
+        },
+        {
+          "budget": 513823,
+          "spent": 437310,
+          "encumbered": 7767,
+          "share": 0.8511,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "employee-relations-board",
+          "name": "Employee Relations Board",
+          "original": "EMPLOYEE RELATIONS BOARD"
+        },
+        {
+          "budget": 1014184800,
+          "spent": 992468658,
+          "encumbered": 3018641,
+          "share": 0.9786,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "fire",
+          "name": "Fire",
+          "original": "FIRE"
+        },
+        {
+          "budget": 397902980,
+          "spent": 284832788,
+          "encumbered": 8537291,
+          "share": 0.7158,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "general-services",
+          "name": "General Services",
+          "original": "GENERAL SERVICES"
+        },
+        {
+          "budget": 102492059,
+          "spent": 96835395,
+          "encumbered": 8664594,
+          "share": 0.9448,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "information-technology-agency",
+          "name": "Information Technology Agency",
+          "original": "INFORMATION TECHNOLOGY AGENCY"
+        },
+        {
+          "budget": 1826640,
+          "spent": 1534958,
+          "encumbered": 19839,
+          "share": 0.8403,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "los-angeles-city-tourism-department",
+          "name": "Los Angeles City Tourism Department",
+          "original": "LOS ANGELES CITY TOURISM DEPARTMENT"
+        },
+        {
+          "budget": 112020455,
+          "spent": 96173657,
+          "encumbered": 1459874,
+          "share": 0.8585,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "los-angeles-housing",
+          "name": "Los Angeles Housing",
+          "original": "LOS ANGELES HOUSING"
+        },
+        {
+          "budget": 89128993,
+          "spent": 68248111,
+          "encumbered": 4576321,
+          "share": 0.7657,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "mayor",
+          "name": "Mayor",
+          "original": "MAYOR"
+        },
+        {
+          "budget": 3763816,
+          "spent": 3743373,
+          "encumbered": 2776,
+          "share": 0.9946,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "neighborhood-empowerment",
+          "name": "Neighborhood Empowerment",
+          "original": "NEIGHBORHOOD EMPOWERMENT"
+        },
+        {
+          "budget": 209364699,
+          "spent": 208285219,
+          "encumbered": 315478,
+          "share": 0.9948,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "non-departmental-capital-finance-administration",
+          "name": "Non-Departmental - Capital Finance Administration",
+          "original": "NON-DEPARTMENTAL - CAPITAL FINANCE ADMINISTRATION"
+        },
+        {
+          "budget": 27856385,
+          "spent": 18448326,
+          "encumbered": 3685831,
+          "share": 0.6623,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "non-departmental-capital-improvement-expense-program",
+          "name": "Non-Departmental - Capital Improvement Expense Program",
+          "original": "NON-DEPARTMENTAL - CAPITAL IMPROVEMENT EXPENSE PROGRAM"
+        },
+        {
+          "budget": 2372428065,
+          "spent": 2372002528,
+          "encumbered": 0,
+          "share": 0.9998,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "non-departmental-general",
+          "name": "Non-Departmental - General",
+          "original": "NON-DEPARTMENTAL - GENERAL"
+        },
+        {
+          "budget": 263498416,
+          "spent": 189247933,
+          "encumbered": 16283539,
+          "share": 0.7182,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "non-departmental-general-city-purposes",
+          "name": "Non-Departmental - General City Purposes",
+          "original": "NON-DEPARTMENTAL - GENERAL CITY PURPOSES"
+        },
+        {
+          "budget": 958011551,
+          "spent": 956646855,
+          "encumbered": 4083664,
+          "share": 0.9986,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "non-departmental-human-resources-benefits",
+          "name": "Non-Departmental - Human Resources Benefits",
+          "original": "NON-DEPARTMENTAL - HUMAN RESOURCES BENEFITS"
+        },
+        {
+          "budget": 44277059,
+          "spent": 42334429,
+          "encumbered": 2265791,
+          "share": 0.9561,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "non-departmental-leasing",
+          "name": "Non-Departmental - Leasing",
+          "original": "NON-DEPARTMENTAL - LEASING"
+        },
+        {
+          "budget": 213267326,
+          "spent": 197751520,
+          "encumbered": 0,
+          "share": 0.9272,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "non-departmental-liability-claims",
+          "name": "Non-Departmental - Liability Claims",
+          "original": "NON-DEPARTMENTAL - LIABILITY CLAIMS"
+        },
+        {
+          "budget": 49697940,
+          "spent": 49651246,
+          "encumbered": 4070975,
+          "share": 0.9991,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "non-departmental-petroleum-products",
+          "name": "Non-Departmental - Petroleum Products",
+          "original": "NON-DEPARTMENTAL - PETROLEUM PRODUCTS"
+        },
+        {
+          "budget": 32919190,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "non-departmental-unappropriated-balance",
+          "name": "Non-Departmental - Unappropriated Balance",
+          "original": "NON-DEPARTMENTAL - UNAPPROPRIATED BALANCE"
+        },
+        {
+          "budget": 54797117,
+          "spent": 54797117,
+          "encumbered": 2600000,
+          "share": 1,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "non-departmental-water-and-electricity",
+          "name": "Non-Departmental - Water and Electricity",
+          "original": "NON-DEPARTMENTAL - WATER AND ELECTRICITY"
+        },
+        {
+          "budget": 60927283,
+          "spent": 60073377,
+          "encumbered": 1728617,
+          "share": 0.986,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "office-of-finance",
+          "name": "Office of Finance",
+          "original": "OFFICE OF FINANCE"
+        },
+        {
+          "budget": 80225554,
+          "spent": 79360336,
+          "encumbered": 148457,
+          "share": 0.9892,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "personnel",
+          "name": "Personnel",
+          "original": "PERSONNEL"
+        },
+        {
+          "budget": 2059570976,
+          "spent": 2046238094,
+          "encumbered": 34355034,
+          "share": 0.9935,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "POLICE"
+        },
+        {
+          "budget": 3908032,
+          "spent": 2618764,
+          "encumbered": 38469,
+          "share": 0.6701,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "public-accountability",
+          "name": "Public Accountability",
+          "original": "PUBLIC ACCOUNTABILITY"
+        },
+        {
+          "budget": 69113830,
+          "spent": 66396682,
+          "encumbered": 16858432,
+          "share": 0.9607,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "public-works-board-of-public-works",
+          "name": "Public Works - Board of Public Works",
+          "original": "PUBLIC WORKS - BOARD OF PUBLIC WORKS"
+        },
+        {
+          "budget": 49401243,
+          "spent": 45829121,
+          "encumbered": 75138,
+          "share": 0.9277,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "public-works-contract-administration",
+          "name": "Public Works - Contract Administration",
+          "original": "PUBLIC WORKS - CONTRACT ADMINISTRATION"
+        },
+        {
+          "budget": 132996586,
+          "spent": 126345813,
+          "encumbered": 749300,
+          "share": 0.95,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "public-works-engineering",
+          "name": "Public Works - Engineering",
+          "original": "PUBLIC WORKS - ENGINEERING"
+        },
+        {
+          "budget": 440777603,
+          "spent": 413761164,
+          "encumbered": 7169342,
+          "share": 0.9387,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "public-works-sanitation",
+          "name": "Public Works - Sanitation",
+          "original": "PUBLIC WORKS - SANITATION"
+        },
+        {
+          "budget": 61971024,
+          "spent": 51837718,
+          "encumbered": 383480,
+          "share": 0.8365,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "public-works-street-lighting",
+          "name": "Public Works - Street Lighting",
+          "original": "PUBLIC WORKS - STREET LIGHTING"
+        },
+        {
+          "budget": 199191218,
+          "spent": 186527032,
+          "encumbered": 9609674,
+          "share": 0.9364,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "public-works-street-services",
+          "name": "Public Works - Street Services",
+          "original": "PUBLIC WORKS - STREET SERVICES"
+        },
+        {
+          "budget": 241857260,
+          "spent": 227109268,
+          "encumbered": 6718115,
+          "share": 0.939,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "TRANSPORTATION"
+        },
+        {
+          "budget": 2158699,
+          "spent": 2050778,
+          "encumbered": 15155,
+          "share": 0.95,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "youth-development-department",
+          "name": "Youth Development Department",
+          "original": "YOUTH DEVELOPMENT DEPARTMENT"
+        },
+        {
+          "budget": 32504956,
+          "spent": 30434446,
+          "encumbered": 1005668,
+          "share": 0.9363,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "zoo",
+          "name": "Zoo",
+          "original": "ZOO"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2027-general-fund-department",
+      "fiscalYear": 2027,
+      "status": "in_progress",
+      "asOf": "2026-12-14",
+      "asOfBasis": "the date data.lacity.org last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "la-general-fund-total-budget",
+      "basis": "The General Fund (fund 100, \"General Fund (General Budget)\") only: each account's total budget and its spending to date, by the budget fiscal year the appropriation belongs to.",
+      "dimension": "department",
+      "title": "General Fund budget and spending by department",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "total_budget",
+          "label": "Total Budget",
+          "definition": "Appropriation account amount net of changes and transfers to/from the original budgeted amount"
+        },
+        "spent": {
+          "field": "total_expenditures",
+          "label": "Total Expenditures",
+          "definition": "Total Budget Fiscal Year amount expended from account to date"
+        },
+        "encumbered": {
+          "field": "encumbrance_amount",
+          "label": "Encumbrance Amount",
+          "definition": "Obligation or commitment to pay for a good or service"
+        }
+      },
+      "total": {
+        "budget": 10431620031,
+        "spent": 3832454085,
+        "encumbered": 325868430,
+        "share": 0.3674,
+        "doc": "fy2027-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 30797652,
+          "spent": 13531002,
+          "encumbered": 1312361,
+          "share": 0.4394,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "animal-services",
+          "name": "Animal Services",
+          "original": "ANIMAL SERVICES"
+        },
+        {
+          "budget": 169524096,
+          "spent": 55766885,
+          "encumbered": 123775,
+          "share": 0.329,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "building-and-safety",
+          "name": "Building and Safety",
+          "original": "BUILDING AND SAFETY"
+        },
+        {
+          "budget": 8461559,
+          "spent": 3498277,
+          "encumbered": 466004,
+          "share": 0.4134,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "cannabis-regulation",
+          "name": "Cannabis Regulation",
+          "original": "CANNABIS REGULATION"
+        },
+        {
+          "budget": 59526097,
+          "spent": 13363914,
+          "encumbered": 775956,
+          "share": 0.2245,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-administrative-officer",
+          "name": "City Administrative Officer",
+          "original": "CITY ADMINISTRATIVE OFFICER"
+        },
+        {
+          "budget": 202580283,
+          "spent": 83418982,
+          "encumbered": 3444415,
+          "share": 0.4118,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "CITY ATTORNEY"
+        },
+        {
+          "budget": 19897746,
+          "spent": 6752715,
+          "encumbered": 161907,
+          "share": 0.3394,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "CITY CLERK"
+        },
+        {
+          "budget": 7226100,
+          "spent": 2443802,
+          "encumbered": 33396,
+          "share": 0.3382,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-ethics-commission",
+          "name": "City Ethics Commission",
+          "original": "CITY ETHICS COMMISSION"
+        },
+        {
+          "budget": 75600153,
+          "spent": 29659886,
+          "encumbered": 2609031,
+          "share": 0.3923,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-planning",
+          "name": "City Planning",
+          "original": "CITY PLANNING"
+        },
+        {
+          "budget": 3586186,
+          "spent": 1450241,
+          "encumbered": 16017,
+          "share": 0.4044,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "civil-human-rights-and-equity-department",
+          "name": "Civil, Human Rights, and Equity Department",
+          "original": "CIVIL, HUMAN RIGHTS, AND EQUITY DEPARTMENT"
+        },
+        {
+          "budget": 78413232,
+          "spent": 50863627,
+          "encumbered": 29063625,
+          "share": 0.6487,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "community-investment-department",
+          "name": "Community Investment Department",
+          "original": "COMMUNITY INVESTMENT DEPARTMENT"
+        },
+        {
+          "budget": 25843291,
+          "spent": 8916843,
+          "encumbered": 169344,
+          "share": 0.345,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "controller",
+          "name": "Controller",
+          "original": "CONTROLLER"
+        },
+        {
+          "budget": 66288329,
+          "spent": 25938650,
+          "encumbered": 1194740,
+          "share": 0.3913,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "council",
+          "name": "Council",
+          "original": "COUNCIL"
+        },
+        {
+          "budget": 21605962,
+          "spent": 8177602,
+          "encumbered": 1900768,
+          "share": 0.3785,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "cultural-affairs",
+          "name": "Cultural Affairs",
+          "original": "CULTURAL AFFAIRS"
+        },
+        {
+          "budget": 6360155,
+          "spent": 3043355,
+          "encumbered": 1261056,
+          "share": 0.4785,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "disability",
+          "name": "Disability",
+          "original": "DISABILITY"
+        },
+        {
+          "budget": 2934089,
+          "spent": 1351995,
+          "encumbered": 55103,
+          "share": 0.4608,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "el-pueblo-de-los-angeles-historical-monument-authority",
+          "name": "El Pueblo De Los Angeles Historical Monument Authority",
+          "original": "EL PUEBLO DE LOS ANGELES HISTORICAL MONUMENT AUTHORITY"
+        },
+        {
+          "budget": 4938072,
+          "spent": 2144180,
+          "encumbered": 6654,
+          "share": 0.4342,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "emergency-management",
+          "name": "Emergency Management",
+          "original": "EMERGENCY MANAGEMENT"
+        },
+        {
+          "budget": 548749,
+          "spent": 250086,
+          "encumbered": 17252,
+          "share": 0.4557,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "employee-relations-board",
+          "name": "Employee Relations Board",
+          "original": "EMPLOYEE RELATIONS BOARD"
+        },
+        {
+          "budget": 976234565,
+          "spent": 488140376,
+          "encumbered": 19256038,
+          "share": 0.5,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "fire",
+          "name": "Fire",
+          "original": "FIRE"
+        },
+        {
+          "budget": 356644097,
+          "spent": 132070276,
+          "encumbered": 31278775,
+          "share": 0.3703,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "general-services",
+          "name": "General Services",
+          "original": "GENERAL SERVICES"
+        },
+        {
+          "budget": 103156254,
+          "spent": 38927325,
+          "encumbered": 7728284,
+          "share": 0.3774,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "information-technology-agency",
+          "name": "Information Technology Agency",
+          "original": "INFORMATION TECHNOLOGY AGENCY"
+        },
+        {
+          "budget": 1890450,
+          "spent": 690793,
+          "encumbered": 34712,
+          "share": 0.3654,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "los-angeles-city-tourism-department",
+          "name": "Los Angeles City Tourism Department",
+          "original": "LOS ANGELES CITY TOURISM DEPARTMENT"
+        },
+        {
+          "budget": 129726545,
+          "spent": 43916560,
+          "encumbered": 3105827,
+          "share": 0.3385,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "los-angeles-housing",
+          "name": "Los Angeles Housing",
+          "original": "LOS ANGELES HOUSING"
+        },
+        {
+          "budget": 86750954,
+          "spent": 49402463,
+          "encumbered": 28415462,
+          "share": 0.5695,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "mayor",
+          "name": "Mayor",
+          "original": "MAYOR"
+        },
+        {
+          "budget": 3582807,
+          "spent": 1593680,
+          "encumbered": 6417,
+          "share": 0.4448,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "neighborhood-empowerment",
+          "name": "Neighborhood Empowerment",
+          "original": "NEIGHBORHOOD EMPOWERMENT"
+        },
+        {
+          "budget": 209700526,
+          "spent": 145073233,
+          "encumbered": 358834,
+          "share": 0.6918,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "non-departmental-capital-finance-administration",
+          "name": "Non-Departmental - Capital Finance Administration",
+          "original": "NON-DEPARTMENTAL - CAPITAL FINANCE ADMINISTRATION"
+        },
+        {
+          "budget": 18316937,
+          "spent": 999894,
+          "encumbered": 460327,
+          "share": 0.0546,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "non-departmental-capital-improvement-expense-program",
+          "name": "Non-Departmental - Capital Improvement Expense Program",
+          "original": "NON-DEPARTMENTAL - CAPITAL IMPROVEMENT EXPENSE PROGRAM"
+        },
+        {
+          "budget": 2440256093,
+          "spent": 428054921,
+          "encumbered": 0,
+          "share": 0.1754,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "non-departmental-general",
+          "name": "Non-Departmental - General",
+          "original": "NON-DEPARTMENTAL - GENERAL"
+        },
+        {
+          "budget": 278839990,
+          "spent": 57885995,
+          "encumbered": 11595631,
+          "share": 0.2076,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "non-departmental-general-city-purposes",
+          "name": "Non-Departmental - General City Purposes",
+          "original": "NON-DEPARTMENTAL - GENERAL CITY PURPOSES"
+        },
+        {
+          "budget": 1001531882,
+          "spent": 404408323,
+          "encumbered": 24820817,
+          "share": 0.4038,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "non-departmental-human-resources-benefits",
+          "name": "Non-Departmental - Human Resources Benefits",
+          "original": "NON-DEPARTMENTAL - HUMAN RESOURCES BENEFITS"
+        },
+        {
+          "budget": 44538342,
+          "spent": 19910253,
+          "encumbered": 6068694,
+          "share": 0.447,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "non-departmental-leasing",
+          "name": "Non-Departmental - Leasing",
+          "original": "NON-DEPARTMENTAL - LEASING"
+        },
+        {
+          "budget": 220233806,
+          "spent": 177578339,
+          "encumbered": 0,
+          "share": 0.8063,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "non-departmental-liability-claims",
+          "name": "Non-Departmental - Liability Claims",
+          "original": "NON-DEPARTMENTAL - LIABILITY CLAIMS"
+        },
+        {
+          "budget": 43109595,
+          "spent": 21150101,
+          "encumbered": 2404737,
+          "share": 0.4906,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "non-departmental-petroleum-products",
+          "name": "Non-Departmental - Petroleum Products",
+          "original": "NON-DEPARTMENTAL - PETROLEUM PRODUCTS"
+        },
+        {
+          "budget": 164908709,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "non-departmental-unappropriated-balance",
+          "name": "Non-Departmental - Unappropriated Balance",
+          "original": "NON-DEPARTMENTAL - UNAPPROPRIATED BALANCE"
+        },
+        {
+          "budget": 51765000,
+          "spent": 40877000,
+          "encumbered": 12007113,
+          "share": 0.7897,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "non-departmental-water-and-electricity",
+          "name": "Non-Departmental - Water and Electricity",
+          "original": "NON-DEPARTMENTAL - WATER AND ELECTRICITY"
+        },
+        {
+          "budget": 81070812,
+          "spent": 51206820,
+          "encumbered": 25386530,
+          "share": 0.6316,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "office-of-finance",
+          "name": "Office of Finance",
+          "original": "OFFICE OF FINANCE"
+        },
+        {
+          "budget": 84595495,
+          "spent": 35004372,
+          "encumbered": 1946545,
+          "share": 0.4138,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "personnel",
+          "name": "Personnel",
+          "original": "PERSONNEL"
+        },
+        {
+          "budget": 2123366953,
+          "spent": 884516003,
+          "encumbered": 50085953,
+          "share": 0.4166,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "POLICE"
+        },
+        {
+          "budget": 4120369,
+          "spent": 2618153,
+          "encumbered": 1342972,
+          "share": 0.6354,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "public-accountability",
+          "name": "Public Accountability",
+          "original": "PUBLIC ACCOUNTABILITY"
+        },
+        {
+          "budget": 49724565,
+          "spent": 24537905,
+          "encumbered": 13620581,
+          "share": 0.4935,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "public-works-board-of-public-works",
+          "name": "Public Works - Board of Public Works",
+          "original": "PUBLIC WORKS - BOARD OF PUBLIC WORKS"
+        },
+        {
+          "budget": 55267927,
+          "spent": 19230195,
+          "encumbered": 173432,
+          "share": 0.3479,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "public-works-contract-administration",
+          "name": "Public Works - Contract Administration",
+          "original": "PUBLIC WORKS - CONTRACT ADMINISTRATION"
+        },
+        {
+          "budget": 129650195,
+          "spent": 52260330,
+          "encumbered": 385357,
+          "share": 0.4031,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "public-works-engineering",
+          "name": "Public Works - Engineering",
+          "original": "PUBLIC WORKS - ENGINEERING"
+        },
+        {
+          "budget": 454322282,
+          "spent": 180780047,
+          "encumbered": 11564165,
+          "share": 0.3979,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "public-works-sanitation",
+          "name": "Public Works - Sanitation",
+          "original": "PUBLIC WORKS - SANITATION"
+        },
+        {
+          "budget": 56626597,
+          "spent": 21219185,
+          "encumbered": 1318429,
+          "share": 0.3747,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "public-works-street-lighting",
+          "name": "Public Works - Street Lighting",
+          "original": "PUBLIC WORKS - STREET LIGHTING"
+        },
+        {
+          "budget": 207910538,
+          "spent": 78007685,
+          "encumbered": 6415625,
+          "share": 0.3752,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "public-works-street-services",
+          "name": "Public Works - Street Services",
+          "original": "PUBLIC WORKS - STREET SERVICES"
+        },
+        {
+          "budget": 233853927,
+          "spent": 108830150,
+          "encumbered": 22277313,
+          "share": 0.4654,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "TRANSPORTATION"
+        },
+        {
+          "budget": 35792069,
+          "spent": 12991666,
+          "encumbered": 1198455,
+          "share": 0.363,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "zoo",
+          "name": "Zoo",
+          "original": "ZOO"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "fy2025-acfr-general-fund",
+      "fiscalYear": 2025,
+      "table": "fy2025-general-fund-department",
+      "measure": "spent",
+      "ours": 9628759874,
+      "withEncumbered": true,
+      "other": {
+        "amount": 9607138000,
+        "label": "FY 2025 ACFR, General Fund budget and actual (budgetary basis): total expenditures plus transfers to other funds",
+        "sourceId": "budget-execution-0644000-acfr-fy2025",
+        "where": "City of Los Angeles, Annual Comprehensive Financial Report, fiscal year ended June 30, 2025, PDF page 68, row \"TOTAL EXPENDITURES\", column \"Actual Amounts (Budgetary Basis)\" (7,084,411, in thousands); plus City of Los Angeles, Annual Comprehensive Financial Report, fiscal year ended June 30, 2025, PDF page 68, row \"Transfers to Other Funds\", column \"Actual Amounts (Budgetary Basis)\" ((2,522,727), in thousands) (printed as a negative)"
+      },
+      "difference": 21621874,
+      "share": 0.0023,
+      "explanation": [
+        "The ACFR counts a year's budgetary expenditures as its cash disbursements plus the appropriations still encumbered at June 30, 2025 (Notes to the Basic Financial Statements, budgetary data). The comparison therefore adds the dataset's open encumbrances to its spending.",
+        "The dataset counts each appropriation's spending to the date it was last updated, including payments made after June 30, 2025 from FY 2025 appropriations, and its encumbrances as they stand now; the ACFR closes the year at June 30, 2025, and lapsed FY 2025 encumbrances of $57.3 million.",
+        "The ACFR leaves out interfund loan repayments made without an appropriation (they are not budgetary transactions), and groups expenditures by function, not department."
+      ]
+    }
+  ],
+  "missing": [],
+  "checks": [
+    {
+      "id": "execution-lines-sum",
+      "description": "Each table's lines add up to the total the portal computed for the same rows (each figure rounded to whole dollars, so within half a dollar a line).",
+      "passed": true
+    },
+    {
+      "id": "execution-share",
+      "description": "Every percent spent is the source's actual spending divided by the budget figure the source states, for the same rows.",
+      "passed": true
+    },
+    {
+      "id": "execution-status",
+      "description": "A year whose data runs to a date before the year ended is marked in progress; a year without data is listed as missing, never shown as zero.",
+      "passed": true
+    },
+    {
+      "id": "execution-scopes",
+      "description": "General Fund figures are never larger than the same year's all-funds figures, and no table mixes scopes.",
+      "passed": true
+    },
+    {
+      "id": "execution-reconciled",
+      "description": "Each comparison with a second published figure states both figures, the difference and why they differ.",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "General Fund only: the dataset records spending without any budget in the funds of the Departments of Water and Power, Airports and Harbor, the pension funds and others, so the City's all-funds spending is not set against a budget here.",
+    "By budget fiscal year: an appropriation's spending to date includes what was spent from it after its year ended, and the budget fiscal year of a continuing appropriation is the year it was made."
+  ]
+}

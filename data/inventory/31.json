@@ -133,6 +133,16 @@
       "notes": "",
       "dataset_ids": []
     },
+    "budget_execution": {
+      "exists": "unknown",
+      "url": "https://statespending.nebraska.gov/CurrentFiscalYearBudget.aspx",
+      "format": "HTML with a CSV button",
+      "machine_readable": "unknown (not checked this pass)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not built. The current year's budget by agency and fund; whether it has spending beside it, and whether its CSV is a plain link or a form postback, was not checked this pass (a form submission would be refused). robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents)."
+    },
     "open_data_portal": {
       "exists": "partial",
       "url": "https://www.nebraskamap.gov/",

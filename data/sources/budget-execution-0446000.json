@@ -1,0 +1,262 @@
+[
+  {
+    "id": "budget-execution-0446000-metadata",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): the dataset's description, column definitions and the time its rows were last updated",
+    "url": "https://data.mesaaz.gov/api/views/29q3-4ewh.json",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "361b79e0328e02ebbf9c81b336e7eb8981b0882a5bac77b1d36eaa6993f42787",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2022-all-funds-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2022, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-17",
+    "sha256": "7987342fa9f2821412413d1910b5a45727593af56c17c466dc44b32b94163705",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2022-all-funds-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2022, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022",
+    "coversYear": 2022,
+    "retrieved": "2026-12-17",
+    "sha256": "143bd85972dae5558d13f061308435196893719f7289b1555fd515bbee27233e",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2022-general-fund-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2022, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-17",
+    "sha256": "72a84831601216a4f421099e8646cb57f83b39678efa29f006fd8519bda2943a",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2022-general-fund-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2022, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022%20AND%20fund_category%3D%27General%20Fund%27",
+    "coversYear": 2022,
+    "retrieved": "2026-12-17",
+    "sha256": "a98be07bcde46705d9a0bd6d84a1021b6da9145b9f2bd301a80caa02c63f3fdd",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2023-all-funds-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2023, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-17",
+    "sha256": "9fd3cede1bd29ae6b3ba6ebc71edb17eb4658fed3f9f7de483a51bd2777ce68b",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2023-all-funds-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2023, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023",
+    "coversYear": 2023,
+    "retrieved": "2026-12-17",
+    "sha256": "71b6ef5323fab79de5c2bef3248b99a0fd616017736e70ca2fa1c48ced75885b",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2023-general-fund-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2023, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-17",
+    "sha256": "a40e805073aaaa36bfb7c0492a607405045f3c722613ccb246fdfa4571fdc83e",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2023-general-fund-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2023, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023%20AND%20fund_category%3D%27General%20Fund%27",
+    "coversYear": 2023,
+    "retrieved": "2026-12-17",
+    "sha256": "a29ee280d22e06fb900a9b75e9a53b5369b8b71e84956eb49e1c2fef477570ae",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2024-all-funds-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2024, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-17",
+    "sha256": "3af8395211b9e11b30648fa69f3defdf234ea31db1beb242f0d96d41fb20b8e3",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2024-all-funds-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2024, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024",
+    "coversYear": 2024,
+    "retrieved": "2026-12-17",
+    "sha256": "25fcced05294e9ed8160a94852442d0893e82ae8d3ce624d417b306a46f2750c",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2024-general-fund-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2024, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-17",
+    "sha256": "6b4124492bb287af28ae4d563395648fafc8bafdff44d3aaf3a4b40e3181f105",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2024-general-fund-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2024, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024%20AND%20fund_category%3D%27General%20Fund%27",
+    "coversYear": 2024,
+    "retrieved": "2026-12-17",
+    "sha256": "c50e6fe48672c0404d85ecd751a3bb2ab108620a0978c70373330b6e1647e2fd",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2025-all-funds-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2025, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-17",
+    "sha256": "524281e56730b635961955e083d48ad28a6171c21e1183faae5ea881eb279a3f",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2025-all-funds-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2025, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025",
+    "coversYear": 2025,
+    "retrieved": "2026-12-17",
+    "sha256": "f25dc46715b2e2748ee10a1133e7cfc269aa3f02e5c7a748544e036d30e7109b",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2025-general-fund-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2025, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-17",
+    "sha256": "563cfa4b9f76364daa02c91eb29fe318c060b1f27c434590cd9048132ebf737d",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2025-general-fund-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2025, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025%20AND%20fund_category%3D%27General%20Fund%27",
+    "coversYear": 2025,
+    "retrieved": "2026-12-17",
+    "sha256": "ec9081e7486049c06117fcd0c9bdeb9b10e43ecca419e5bbc46d85bdc882ef2a",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2026-all-funds-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2026, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "1025800bbdf494cec67005bd12cf5acee2df660d21efa5460445867b2b34c3bf",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2026-all-funds-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2026, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "275e2725ac4df364c802d1d4dd10acf6c6645d2184fae104fac0a49cf91069b5",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2026-general-fund-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2026, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "e4b9d716c834ba7e75f2f04211fb6ff24047272f890236ce4d9abe4a13bac1ed",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2026-general-fund-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2026, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026%20AND%20fund_category%3D%27General%20Fund%27",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "4cb9abcf403fe60fc7875e158a972b9eda3df1a8febd3f982512ebb352003188",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2027-all-funds-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2027, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "ad18d7ce2a604c717004f22fb7735240c2ac51e37f10a2b8cb3d8949b55d76f0",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2027-all-funds-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2027, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "c0634e59f5b28bff17d92dc456f78f779e215e52c284072770cb02f3aab2042a",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2027-general-fund-department-lines",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2027, sums by department_name (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "38406a0ed8a8fc47c82715a5f0c5176f1ed6514f351fc9e0c957d24614e4da03",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-fy2027-general-fund-department-total",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2027, sums over the same rows (SoQL query)",
+    "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027%20AND%20fund_category%3D%27General%20Fund%27",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "68a24888d994f9a832e91360a68a2f543b4c71ee9cc723dd4199026bdeed3716",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (https://creativecommons.org/licenses/by-nc-sa/3.0/us/): the dataset's license is 'See Terms of Use', and the portal's terms link (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer, 'Copyright') says content on City of Mesa websites is governed by this license. The dataset describes the data as unaudited, for informational purposes only, and possibly with omissions. Attribution: City of Mesa open data portal (data.mesaaz.gov), Office of Management and Budget."
+  },
+  {
+    "id": "budget-execution-0446000-acfr-fy2025",
+    "name": "City of Mesa, Financial Services",
+    "dataset": "City of Mesa, Annual Comprehensive Financial Report, fiscal year ended June 30, 2025",
+    "url": "https://www.mesaaz.gov/files/assets/public/v/1/government/accounting/fy2025-city-of-mesa-acfr-final.pdf",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "2ba7f604429c03bdf0267c6c08f0f5ee804a5ce462a2f20fe4ec431822c2398a",
+    "terms": "Public record (City of Mesa, Financial Services, https://www.mesaaz.gov/Government/Finance/Accounting); City of Mesa web content is under Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States"
+  }
+]

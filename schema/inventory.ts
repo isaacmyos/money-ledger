@@ -82,6 +82,11 @@ export const inventoryFileSchema = z.strictObject({
     acfr: inventoryItem,
     open_data_portal: inventoryItem,
     other_notable: inventoryItem,
+    /**
+     * Budget against actual spending, or budget by program, published machine-readable
+     * (pipeline/budgets/run-execution.ts): what was found, robots.txt and terms, and the verdict.
+     */
+    budget_execution: inventoryItem.optional(),
     /** States only: the state auditor's own report list (pipeline/auditor-reports/offices.ts). */
     auditor_reports: inventoryItem.optional(),
     /** Minnesota only: the earlier Minnesota site's declared sources, as one item. */

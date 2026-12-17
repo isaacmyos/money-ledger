@@ -131,6 +131,17 @@
       "notes": "Controller's page paths tried (/departments/controller/...) returned 404. Not located in this pass.",
       "ids": []
     },
+    "budget_execution": {
+      "exists": "partial",
+      "url": "https://www.dallasopendata.com/d/e2fs-y4nb",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2026-2027",
+      "update_frequency": null,
+      "notes": "Not built this pass. 'Operating Budget' has the current budget with encumbrances (encbfy) and expenditures (expbfy) for budget years 2026 and 2027 only, and defines neither column; FY2027 showed no expenditures at its October 27, 2026 update. A candidate if its columns can be confirmed. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents); ODC-By 1.0.",
+      "dataset_ids": ["e2fs-y4nb"]
+    },
     "open_data_portal": {
       "exists": "yes",
       "url": "https://www.dallasopendata.com",

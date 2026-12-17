@@ -1,0 +1,62 @@
+[
+  {
+    "id": "budget-execution-0667000-metadata",
+    "name": "City and County of San Francisco, Office of the Controller",
+    "dataset": "Budget (data.sfgov.org xdgd-c79v): the dataset's description, column definitions and the time its rows were last updated",
+    "url": "https://data.sfgov.org/api/views/xdgd-c79v.json",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "b90683c93448f25aab5e90bf554f4571f5229056fed2a687acf283dea826d63c",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0 (http://opendatacommons.org/licenses/pddl/1.0/), as the dataset's license field says. Attribution given by the publisher: SF Controller's Office (http://openbook.sfgov.org)."
+  },
+  {
+    "id": "budget-execution-0667000-fy2026-all-funds-program-lines",
+    "name": "City and County of San Francisco, Office of the Controller",
+    "dataset": "Budget (data.sfgov.org xdgd-c79v): Adopted budget by program, all funds, fiscal year 2026, sums by department and program (SoQL query)",
+    "url": "https://data.sfgov.org/resource/xdgd-c79v.json?%24query=SELECT%20department%20AS%20parent%2C%20program%20AS%20label%2C%20sum%28budget%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D%272026%27%20AND%20revenue_or_spending%3D%27Spending%27%20GROUP%20BY%20department%2C%20program%20ORDER%20BY%20department%2C%20program%20LIMIT%2050000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "9494ef4b213afee28529cd6a9b943c0ba9f47da8249bf53dd71d9cb0cec78adc",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0 (http://opendatacommons.org/licenses/pddl/1.0/), as the dataset's license field says. Attribution given by the publisher: SF Controller's Office (http://openbook.sfgov.org)."
+  },
+  {
+    "id": "budget-execution-0667000-fy2026-all-funds-program-total",
+    "name": "City and County of San Francisco, Office of the Controller",
+    "dataset": "Budget (data.sfgov.org xdgd-c79v): Adopted budget by program, all funds, fiscal year 2026, sums over the same rows (SoQL query)",
+    "url": "https://data.sfgov.org/resource/xdgd-c79v.json?%24query=SELECT%20sum%28budget%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D%272026%27%20AND%20revenue_or_spending%3D%27Spending%27",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "508fe2cd8b2781dc534897fe5f0e1b08ac058cd10e5992c7653bae411841d8fe",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0 (http://opendatacommons.org/licenses/pddl/1.0/), as the dataset's license field says. Attribution given by the publisher: SF Controller's Office (http://openbook.sfgov.org)."
+  },
+  {
+    "id": "budget-execution-0667000-fy2027-all-funds-program-lines",
+    "name": "City and County of San Francisco, Office of the Controller",
+    "dataset": "Budget (data.sfgov.org xdgd-c79v): Adopted budget by program, all funds, fiscal year 2027, sums by department and program (SoQL query)",
+    "url": "https://data.sfgov.org/resource/xdgd-c79v.json?%24query=SELECT%20department%20AS%20parent%2C%20program%20AS%20label%2C%20sum%28budget%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D%272027%27%20AND%20revenue_or_spending%3D%27Spending%27%20GROUP%20BY%20department%2C%20program%20ORDER%20BY%20department%2C%20program%20LIMIT%2050000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "b3d8e20ee85fd4ca34a14f02db1ede6279c54025666e374d0d4a518803064f92",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0 (http://opendatacommons.org/licenses/pddl/1.0/), as the dataset's license field says. Attribution given by the publisher: SF Controller's Office (http://openbook.sfgov.org)."
+  },
+  {
+    "id": "budget-execution-0667000-fy2027-all-funds-program-total",
+    "name": "City and County of San Francisco, Office of the Controller",
+    "dataset": "Budget (data.sfgov.org xdgd-c79v): Adopted budget by program, all funds, fiscal year 2027, sums over the same rows (SoQL query)",
+    "url": "https://data.sfgov.org/resource/xdgd-c79v.json?%24query=SELECT%20sum%28budget%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D%272027%27%20AND%20revenue_or_spending%3D%27Spending%27",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "cf01a9f2683680ae54b9f2c31478066ee7d43db2a050a4f5977accfbb1b1e916",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0 (http://opendatacommons.org/licenses/pddl/1.0/), as the dataset's license field says. Attribution given by the publisher: SF Controller's Office (http://openbook.sfgov.org)."
+  },
+  {
+    "id": "budget-execution-0667000-spending-fy2025-total",
+    "name": "City and County of San Francisco, Office of the Controller",
+    "dataset": "Spending and Revenue (data.sfgov.org bpnb-jwfb): spending in fiscal year 2025, rows not marked as related government units, summed (SoQL query)",
+    "url": "https://data.sfgov.org/resource/bpnb-jwfb.json?%24query=SELECT%20sum%28amount%29%20AS%20amount%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D%272025%27%20AND%20revenue_or_spending%3D%27Spending%27%20AND%20related_govt_units%3D%27NO%27",
+    "coversYear": 2025,
+    "retrieved": "2026-12-17",
+    "sha256": "43c5366d909ed17a08d9aac618d9f183eb25fc9ace5c1df37c486f16c470794e",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0 (http://opendatacommons.org/licenses/pddl/1.0/), as the dataset's license field says. Attribution given by the publisher: SF Controller's Office (http://openbook.sfgov.org)."
+  }
+]

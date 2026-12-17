@@ -127,6 +127,16 @@
       "update_frequency": "annual",
       "notes": "ACFR link not located (guessed URL /finance/annual-comprehensive-financial-report returned 404). Builders should find it on the Finance pages."
     },
+    "budget_execution": {
+      "exists": "no",
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/City_of_Sacramento_Approved_Budgets/FeatureServer",
+      "format": "ArcGIS",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not built. Approved budgets only, no actual spending. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents)."
+    },
     "open_data_portal": {
       "exists": "yes",
       "url": "https://data.cityofsacramento.org/",

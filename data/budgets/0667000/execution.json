@@ -1,0 +1,4252 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0667000",
+  "placeName": "San Francisco",
+  "fiscalYearStartMonth": 7,
+  "publisher": "City and County of San Francisco, Office of the Controller",
+  "dataset": { "title": "Budget (data.sfgov.org)", "url": "https://data.sfgov.org/d/xdgd-c79v" },
+  "documents": [
+    {
+      "id": "metadata",
+      "title": "Budget (data.sfgov.org xdgd-c79v): the dataset's description, column definitions and the time its rows were last updated",
+      "publisher": "City and County of San Francisco, Office of the Controller",
+      "url": "https://data.sfgov.org/api/views/xdgd-c79v.json",
+      "format": "json",
+      "sha256": "b90683c93448f25aab5e90bf554f4571f5229056fed2a687acf283dea826d63c",
+      "bytes": 19676,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0667000-metadata"
+    },
+    {
+      "id": "fy2026-all-funds-program-lines",
+      "title": "Budget (data.sfgov.org xdgd-c79v): Adopted budget by program, all funds, fiscal year 2026, sums by department and program (SoQL query)",
+      "publisher": "City and County of San Francisco, Office of the Controller",
+      "url": "https://data.sfgov.org/resource/xdgd-c79v.json?%24query=SELECT%20department%20AS%20parent%2C%20program%20AS%20label%2C%20sum%28budget%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D%272026%27%20AND%20revenue_or_spending%3D%27Spending%27%20GROUP%20BY%20department%2C%20program%20ORDER%20BY%20department%2C%20program%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "9494ef4b213afee28529cd6a9b943c0ba9f47da8249bf53dd71d9cb0cec78adc",
+      "bytes": 17741,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0667000-fy2026-all-funds-program-lines"
+    },
+    {
+      "id": "fy2026-all-funds-program-total",
+      "title": "Budget (data.sfgov.org xdgd-c79v): Adopted budget by program, all funds, fiscal year 2026, sums over the same rows (SoQL query)",
+      "publisher": "City and County of San Francisco, Office of the Controller",
+      "url": "https://data.sfgov.org/resource/xdgd-c79v.json?%24query=SELECT%20sum%28budget%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D%272026%27%20AND%20revenue_or_spending%3D%27Spending%27",
+      "format": "json",
+      "sha256": "508fe2cd8b2781dc534897fe5f0e1b08ac058cd10e5992c7653bae411841d8fe",
+      "bytes": 42,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0667000-fy2026-all-funds-program-total"
+    },
+    {
+      "id": "fy2027-all-funds-program-lines",
+      "title": "Budget (data.sfgov.org xdgd-c79v): Adopted budget by program, all funds, fiscal year 2027, sums by department and program (SoQL query)",
+      "publisher": "City and County of San Francisco, Office of the Controller",
+      "url": "https://data.sfgov.org/resource/xdgd-c79v.json?%24query=SELECT%20department%20AS%20parent%2C%20program%20AS%20label%2C%20sum%28budget%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D%272027%27%20AND%20revenue_or_spending%3D%27Spending%27%20GROUP%20BY%20department%2C%20program%20ORDER%20BY%20department%2C%20program%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "b3d8e20ee85fd4ca34a14f02db1ede6279c54025666e374d0d4a518803064f92",
+      "bytes": 16338,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0667000-fy2027-all-funds-program-lines"
+    },
+    {
+      "id": "fy2027-all-funds-program-total",
+      "title": "Budget (data.sfgov.org xdgd-c79v): Adopted budget by program, all funds, fiscal year 2027, sums over the same rows (SoQL query)",
+      "publisher": "City and County of San Francisco, Office of the Controller",
+      "url": "https://data.sfgov.org/resource/xdgd-c79v.json?%24query=SELECT%20sum%28budget%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D%272027%27%20AND%20revenue_or_spending%3D%27Spending%27",
+      "format": "json",
+      "sha256": "cf01a9f2683680ae54b9f2c31478066ee7d43db2a050a4f5977accfbb1b1e916",
+      "bytes": 42,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0667000-fy2027-all-funds-program-total"
+    },
+    {
+      "id": "spending-fy2025-total",
+      "title": "Spending and Revenue (data.sfgov.org bpnb-jwfb): spending in fiscal year 2025, rows not marked as related government units, summed (SoQL query)",
+      "publisher": "City and County of San Francisco, Office of the Controller",
+      "url": "https://data.sfgov.org/resource/bpnb-jwfb.json?%24query=SELECT%20sum%28amount%29%20AS%20amount%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D%272025%27%20AND%20revenue_or_spending%3D%27Spending%27%20AND%20related_govt_units%3D%27NO%27",
+      "format": "json",
+      "sha256": "43c5366d909ed17a08d9aac618d9f183eb25fc9ace5c1df37c486f16c470794e",
+      "bytes": 45,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0667000-spending-fy2025-total"
+    }
+  ],
+  "tables": [
+    {
+      "id": "fy2026-all-funds-program",
+      "fiscalYear": 2026,
+      "status": "ended",
+      "asOf": "2026-12-14",
+      "asOfBasis": "the date data.sfgov.org last updated the dataset's rows",
+      "scope": "all_funds",
+      "basisKey": "sf-aao-net",
+      "basis": "Every spending row of the Annual Appropriation Ordinance's data for the year, in every fund; the rows add up to the ordinance's net total uses.",
+      "dimension": "program",
+      "title": "Adopted budget by program, all funds",
+      "budgetKind": "adopted",
+      "columns": {
+        "budget": {
+          "field": "budget",
+          "label": "Budget",
+          "definition": "The amount published in the City and County of San Francisco's Annual Appropriation Ordinance."
+        },
+        "spent": null,
+        "encumbered": null
+      },
+      "total": {
+        "budget": 15990860523,
+        "spent": null,
+        "encumbered": null,
+        "share": null,
+        "doc": "fy2026-all-funds-program-total"
+      },
+      "lines": [
+        {
+          "budget": 700000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "aam-asian-art-museum--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "aam-asian-art-museum",
+            "name": "AAM Asian Art Museum",
+            "original": "AAM Asian Art Museum"
+          }
+        },
+        {
+          "budget": 372547,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "aam-asian-art-museum--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "aam-asian-art-museum",
+            "name": "AAM Asian Art Museum",
+            "original": "AAM Asian Art Museum"
+          }
+        },
+        {
+          "budget": 11698767,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "aam-asian-art-museum--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "aam-asian-art-museum",
+            "name": "AAM Asian Art Museum",
+            "original": "AAM Asian Art Museum"
+          }
+        },
+        {
+          "budget": 300000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "adm-gsa-city-administrator--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "adm-gsa-city-administrator",
+            "name": "ADM GSA - City Administrator",
+            "original": "ADM GSA - City Administrator"
+          }
+        },
+        {
+          "budget": 33847565,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "adm-gsa-city-administrator--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "adm-gsa-city-administrator",
+            "name": "ADM GSA - City Administrator",
+            "original": "ADM GSA - City Administrator"
+          }
+        },
+        {
+          "budget": 26756200,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "adm-gsa-city-administrator--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "adm-gsa-city-administrator",
+            "name": "ADM GSA - City Administrator",
+            "original": "ADM GSA - City Administrator"
+          }
+        },
+        {
+          "budget": 801289,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "adm-gsa-city-administrator--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "adm-gsa-city-administrator",
+            "name": "ADM GSA - City Administrator",
+            "original": "ADM GSA - City Administrator"
+          }
+        },
+        {
+          "budget": 209145861,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "adm-gsa-city-administrator--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "adm-gsa-city-administrator",
+            "name": "ADM GSA - City Administrator",
+            "original": "ADM GSA - City Administrator"
+          }
+        },
+        {
+          "budget": 1940000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "adm-gsa-city-administrator--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "adm-gsa-city-administrator",
+            "name": "ADM GSA - City Administrator",
+            "original": "ADM GSA - City Administrator"
+          }
+        },
+        {
+          "budget": 507470,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "adp-adult-probation--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "adp-adult-probation",
+            "name": "ADP Adult Probation",
+            "original": "ADP Adult Probation"
+          }
+        },
+        {
+          "budget": 3144935,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "adp-adult-probation--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "adp-adult-probation",
+            "name": "ADP Adult Probation",
+            "original": "ADP Adult Probation"
+          }
+        },
+        {
+          "budget": 50207616,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "adp-adult-probation--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "adp-adult-probation",
+            "name": "ADP Adult Probation",
+            "original": "ADP Adult Probation"
+          }
+        },
+        {
+          "budget": 192449983,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "air-airport-commission--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "air-airport-commission",
+            "name": "AIR Airport Commission",
+            "original": "AIR Airport Commission"
+          }
+        },
+        {
+          "budget": 15750000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "air-airport-commission--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "air-airport-commission",
+            "name": "AIR Airport Commission",
+            "original": "AIR Airport Commission"
+          }
+        },
+        {
+          "budget": 1520327375,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "air-airport-commission--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "air-airport-commission",
+            "name": "AIR Airport Commission",
+            "original": "AIR Airport Commission"
+          }
+        },
+        {
+          "budget": 1195000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "art-arts-commission--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "art-arts-commission",
+            "name": "ART Arts Commission",
+            "original": "ART Arts Commission"
+          }
+        },
+        {
+          "budget": 621729,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "art-arts-commission--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "art-arts-commission",
+            "name": "ART Arts Commission",
+            "original": "ART Arts Commission"
+          }
+        },
+        {
+          "budget": 331804,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "art-arts-commission--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "art-arts-commission",
+            "name": "ART Arts Commission",
+            "original": "ART Arts Commission"
+          }
+        },
+        {
+          "budget": 21477057,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "art-arts-commission--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "art-arts-commission",
+            "name": "ART Arts Commission",
+            "original": "ART Arts Commission"
+          }
+        },
+        {
+          "budget": 40773443,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "asr-assessor-recorder--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "asr-assessor-recorder",
+            "name": "ASR Assessor - Recorder",
+            "original": "ASR Assessor - Recorder"
+          }
+        },
+        {
+          "budget": 1560000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "asr-assessor-recorder--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "asr-assessor-recorder",
+            "name": "ASR Assessor - Recorder",
+            "original": "ASR Assessor - Recorder"
+          }
+        },
+        {
+          "budget": 1254289,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "boa-board-of-appeals--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "boa-board-of-appeals",
+            "name": "BOA Board of Appeals",
+            "original": "BOA Board of Appeals"
+          }
+        },
+        {
+          "budget": 24483366,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "bos-board-of-supervisors--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "bos-board-of-supervisors",
+            "name": "BOS Board of Supervisors",
+            "original": "BOS Board of Supervisors"
+          }
+        },
+        {
+          "budget": 2000000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "bos-board-of-supervisors--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "bos-board-of-supervisors",
+            "name": "BOS Board of Supervisors",
+            "original": "BOS Board of Supervisors"
+          }
+        },
+        {
+          "budget": 42761618,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "cat-city-attorney--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "cat-city-attorney",
+            "name": "CAT City Attorney",
+            "original": "CAT City Attorney"
+          }
+        },
+        {
+          "budget": 343118422,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "chf-children-youth-and-families--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "chf-children-youth-and-families",
+            "name": "CHF Children;Youth and Families",
+            "original": "CHF Children;Youth & Families"
+          }
+        },
+        {
+          "budget": 15953282,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "con-controller--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "con-controller",
+            "name": "CON Controller",
+            "original": "CON Controller"
+          }
+        },
+        {
+          "budget": 200000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "con-controller--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": {
+            "key": "con-controller",
+            "name": "CON Controller",
+            "original": "CON Controller"
+          }
+        },
+        {
+          "budget": 12022000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "cpc-city-planning--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "cpc-city-planning",
+            "name": "CPC City Planning",
+            "original": "CPC City Planning"
+          }
+        },
+        {
+          "budget": 890062,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "cpc-city-planning--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "cpc-city-planning",
+            "name": "CPC City Planning",
+            "original": "CPC City Planning"
+          }
+        },
+        {
+          "budget": 42310598,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "cpc-city-planning--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "cpc-city-planning",
+            "name": "CPC City Planning",
+            "original": "CPC City Planning"
+          }
+        },
+        {
+          "budget": 33200508,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "crt-superior-court--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "crt-superior-court",
+            "name": "CRT Superior Court",
+            "original": "CRT Superior Court"
+          }
+        },
+        {
+          "budget": 1181363,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "csc-civil-service-commission--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "csc-civil-service-commission",
+            "name": "CSC Civil Service Commission",
+            "original": "CSC Civil Service Commission"
+          }
+        },
+        {
+          "budget": 13148344,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "css-child-support-services--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "css-child-support-services",
+            "name": "CSS Child Support Services",
+            "original": "CSS Child Support Services"
+          }
+        },
+        {
+          "budget": 16585002,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dat-district-attorney--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "dat-district-attorney",
+            "name": "DAT District Attorney",
+            "original": "DAT District Attorney"
+          }
+        },
+        {
+          "budget": 79533064,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dat-district-attorney--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dat-district-attorney",
+            "name": "DAT District Attorney",
+            "original": "DAT District Attorney"
+          }
+        },
+        {
+          "budget": 92564444,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dbi-building-inspection--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dbi-building-inspection",
+            "name": "DBI Building Inspection",
+            "original": "DBI Building Inspection"
+          }
+        },
+        {
+          "budget": 256127117,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dec-dept-of-early-childhood--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dec-dept-of-early-childhood",
+            "name": "DEC Dept of Early Childhood",
+            "original": "DEC Dept of Early Childhood"
+          }
+        },
+        {
+          "budget": 18068884,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dem-emergency-management--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "dem-emergency-management",
+            "name": "DEM Emergency Management",
+            "original": "DEM Emergency Management"
+          }
+        },
+        {
+          "budget": 58362282,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dem-emergency-management--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "dem-emergency-management",
+            "name": "DEM Emergency Management",
+            "original": "DEM Emergency Management"
+          }
+        },
+        {
+          "budget": 55957853,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dem-emergency-management--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dem-emergency-management",
+            "name": "DEM Emergency Management",
+            "original": "DEM Emergency Management"
+          }
+        },
+        {
+          "budget": 11985920,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dem-emergency-management--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "dem-emergency-management",
+            "name": "DEM Emergency Management",
+            "original": "DEM Emergency Management"
+          }
+        },
+        {
+          "budget": 8444466,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dpa-police-accountabilty--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "dpa-police-accountabilty",
+            "name": "DPA Police Accountabilty",
+            "original": "DPA Police Accountabilty"
+          }
+        },
+        {
+          "budget": 545000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dpa-police-accountabilty--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "dpa-police-accountabilty",
+            "name": "DPA Police Accountabilty",
+            "original": "DPA Police Accountabilty"
+          }
+        },
+        {
+          "budget": 13773343,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dph-public-health--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 87661532,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dph-public-health--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 6545834,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dph-public-health--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 4742433,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dph-public-health--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 3161276392,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dph-public-health--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 46222006,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dph-public-health--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 6298810,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dpw-public-works--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "dpw-public-works",
+            "name": "DPW Public Works",
+            "original": "DPW Public Works"
+          }
+        },
+        {
+          "budget": 90359144,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dpw-public-works--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "dpw-public-works",
+            "name": "DPW Public Works",
+            "original": "DPW Public Works"
+          }
+        },
+        {
+          "budget": 1395893,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dpw-public-works--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "dpw-public-works",
+            "name": "DPW Public Works",
+            "original": "DPW Public Works"
+          }
+        },
+        {
+          "budget": 165064360,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dpw-public-works--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dpw-public-works",
+            "name": "DPW Public Works",
+            "original": "DPW Public Works"
+          }
+        },
+        {
+          "budget": 1302000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dt-gsa-technology--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 1300000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dt-gsa-technology--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 1260881,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dt-gsa-technology--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 8302315,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dt-gsa-technology--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 200000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dt-gsa-technology--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 2310000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "dt-gsa-technology--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 80960954,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "ecn-economic-and-wrkfrce-dvlpmnt--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "ecn-economic-and-wrkfrce-dvlpmnt",
+            "name": "ECN Economic and Wrkfrce Dvlpmnt",
+            "original": "ECN Economic & Wrkfrce Dvlpmnt"
+          }
+        },
+        {
+          "budget": 6116477,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "env-environment--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "env-environment",
+            "name": "ENV Environment",
+            "original": "ENV Environment"
+          }
+        },
+        {
+          "budget": 28657217,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "env-environment--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "env-environment",
+            "name": "ENV Environment",
+            "original": "ENV Environment"
+          }
+        },
+        {
+          "budget": 6582368,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "eth-ethics-commission--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "eth-ethics-commission",
+            "name": "ETH Ethics Commission",
+            "original": "ETH Ethics Commission"
+          }
+        },
+        {
+          "budget": 1775000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "fam-fine-arts-museum--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "fam-fine-arts-museum",
+            "name": "FAM Fine Arts Museum",
+            "original": "FAM Fine Arts Museum"
+          }
+        },
+        {
+          "budget": 283917,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "fam-fine-arts-museum--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "fam-fine-arts-museum",
+            "name": "FAM Fine Arts Museum",
+            "original": "FAM Fine Arts Museum"
+          }
+        },
+        {
+          "budget": 22274364,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "fam-fine-arts-museum--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "fam-fine-arts-museum",
+            "name": "FAM Fine Arts Museum",
+            "original": "FAM Fine Arts Museum"
+          }
+        },
+        {
+          "budget": 225000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "fir-fire-department--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "fir-fire-department",
+            "name": "FIR Fire Department",
+            "original": "FIR Fire Department"
+          }
+        },
+        {
+          "budget": 2150000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "fir-fire-department--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "fir-fire-department",
+            "name": "FIR Fire Department",
+            "original": "FIR Fire Department"
+          }
+        },
+        {
+          "budget": 1764160,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "fir-fire-department--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "fir-fire-department",
+            "name": "FIR Fire Department",
+            "original": "FIR Fire Department"
+          }
+        },
+        {
+          "budget": 533205749,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "fir-fire-department--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "fir-fire-department",
+            "name": "FIR Fire Department",
+            "original": "FIR Fire Department"
+          }
+        },
+        {
+          "budget": 840000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "gen-general-city-unallocated--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "gen-general-city-unallocated",
+            "name": "GEN General City - Unallocated",
+            "original": "GEN General City - Unallocated"
+          }
+        },
+        {
+          "budget": 250000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "gen-general-city-unallocated--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "gen-general-city-unallocated",
+            "name": "GEN General City - Unallocated",
+            "original": "GEN General City - Unallocated"
+          }
+        },
+        {
+          "budget": 717798579,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "gen-general-city-unallocated--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "gen-general-city-unallocated",
+            "name": "GEN General City - Unallocated",
+            "original": "GEN General City - Unallocated"
+          }
+        },
+        {
+          "budget": 169141,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hom-homelessness-services--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "hom-homelessness-services",
+            "name": "HOM Homelessness Services",
+            "original": "HOM Homelessness Services"
+          }
+        },
+        {
+          "budget": 1000000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hom-homelessness-services--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "hom-homelessness-services",
+            "name": "HOM Homelessness Services",
+            "original": "HOM Homelessness Services"
+          }
+        },
+        {
+          "budget": 765000489,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hom-homelessness-services--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "hom-homelessness-services",
+            "name": "HOM Homelessness Services",
+            "original": "HOM Homelessness Services"
+          }
+        },
+        {
+          "budget": 29931984,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hrc-human-rights-commission--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "hrc-human-rights-commission",
+            "name": "HRC Human Rights Commission",
+            "original": "HRC Human Rights Commission"
+          }
+        },
+        {
+          "budget": 739018,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hrd-human-resources--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "hrd-human-resources",
+            "name": "HRD Human Resources",
+            "original": "HRD Human Resources"
+          }
+        },
+        {
+          "budget": 14214337,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hrd-human-resources--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "hrd-human-resources",
+            "name": "HRD Human Resources",
+            "original": "HRD Human Resources"
+          }
+        },
+        {
+          "budget": 2000000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hrd-human-resources--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "hrd-human-resources",
+            "name": "HRD Human Resources",
+            "original": "HRD Human Resources"
+          }
+        },
+        {
+          "budget": 350000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hsa-human-services-agency--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "hsa-human-services-agency",
+            "name": "HSA Human Services Agency",
+            "original": "HSA Human Services Agency"
+          }
+        },
+        {
+          "budget": 300000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hsa-human-services-agency--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "hsa-human-services-agency",
+            "name": "HSA Human Services Agency",
+            "original": "HSA Human Services Agency"
+          }
+        },
+        {
+          "budget": 1244073261,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hsa-human-services-agency--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "hsa-human-services-agency",
+            "name": "HSA Human Services Agency",
+            "original": "HSA Human Services Agency"
+          }
+        },
+        {
+          "budget": 580000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hss-health-service-system--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "hss-health-service-system",
+            "name": "HSS Health Service System",
+            "original": "HSS Health Service System"
+          }
+        },
+        {
+          "budget": 200000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "hss-health-service-system--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "hss-health-service-system",
+            "name": "HSS Health Service System",
+            "original": "HSS Health Service System"
+          }
+        },
+        {
+          "budget": 2737982,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "juv-juvenile-probation--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "juv-juvenile-probation",
+            "name": "JUV Juvenile Probation",
+            "original": "JUV Juvenile Probation"
+          }
+        },
+        {
+          "budget": 49953978,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "juv-juvenile-probation--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "juv-juvenile-probation",
+            "name": "JUV Juvenile Probation",
+            "original": "JUV Juvenile Probation"
+          }
+        },
+        {
+          "budget": 600000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "lib-public-library--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "lib-public-library",
+            "name": "LIB Public Library",
+            "original": "LIB Public Library"
+          }
+        },
+        {
+          "budget": 12350000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "lib-public-library--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "lib-public-library",
+            "name": "LIB Public Library",
+            "original": "LIB Public Library"
+          }
+        },
+        {
+          "budget": 179896533,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "lib-public-library--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "lib-public-library",
+            "name": "LIB Public Library",
+            "original": "LIB Public Library"
+          }
+        },
+        {
+          "budget": 430010,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "lib-public-library--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": {
+            "key": "lib-public-library",
+            "name": "LIB Public Library",
+            "original": "LIB Public Library"
+          }
+        },
+        {
+          "budget": 1240588,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "llb-law-library--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "llb-law-library",
+            "name": "LLB Law Library",
+            "original": "LLB Law Library"
+          }
+        },
+        {
+          "budget": 22466248,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "mta-municipal-transprtn-agncy--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "mta-municipal-transprtn-agncy",
+            "name": "MTA Municipal Transprtn Agncy",
+            "original": "MTA Municipal Transprtn Agncy"
+          }
+        },
+        {
+          "budget": 67379710,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "mta-municipal-transprtn-agncy--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "mta-municipal-transprtn-agncy",
+            "name": "MTA Municipal Transprtn Agncy",
+            "original": "MTA Municipal Transprtn Agncy"
+          }
+        },
+        {
+          "budget": 23822050,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "mta-municipal-transprtn-agncy--disaster-recovery",
+          "name": "Disaster Recovery",
+          "original": "Disaster Recovery",
+          "parent": {
+            "key": "mta-municipal-transprtn-agncy",
+            "name": "MTA Municipal Transprtn Agncy",
+            "original": "MTA Municipal Transprtn Agncy"
+          }
+        },
+        {
+          "budget": 7600000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "mta-municipal-transprtn-agncy--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "mta-municipal-transprtn-agncy",
+            "name": "MTA Municipal Transprtn Agncy",
+            "original": "MTA Municipal Transprtn Agncy"
+          }
+        },
+        {
+          "budget": 1376453042,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "mta-municipal-transprtn-agncy--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "mta-municipal-transprtn-agncy",
+            "name": "MTA Municipal Transprtn Agncy",
+            "original": "MTA Municipal Transprtn Agncy"
+          }
+        },
+        {
+          "budget": 52149630,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "mta-municipal-transprtn-agncy--special-events",
+          "name": "Special Events",
+          "original": "Special Events",
+          "parent": {
+            "key": "mta-municipal-transprtn-agncy",
+            "name": "MTA Municipal Transprtn Agncy",
+            "original": "MTA Municipal Transprtn Agncy"
+          }
+        },
+        {
+          "budget": 179480569,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "myr-mayor--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": { "key": "myr-mayor", "name": "MYR Mayor", "original": "MYR Mayor" }
+        },
+        {
+          "budget": 57515819,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "pdr-public-defender--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "pdr-public-defender",
+            "name": "PDR Public Defender",
+            "original": "PDR Public Defender"
+          }
+        },
+        {
+          "budget": 744836,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "pdr-public-defender--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "pdr-public-defender",
+            "name": "PDR Public Defender",
+            "original": "PDR Public Defender"
+          }
+        },
+        {
+          "budget": 14866646,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "pol-police--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": { "key": "pol-police", "name": "POL Police", "original": "POL Police" }
+        },
+        {
+          "budget": 630000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "pol-police--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": { "key": "pol-police", "name": "POL Police", "original": "POL Police" }
+        },
+        {
+          "budget": 222347,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "pol-police--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": { "key": "pol-police", "name": "POL Police", "original": "POL Police" }
+        },
+        {
+          "budget": 821996555,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "pol-police--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": { "key": "pol-police", "name": "POL Police", "original": "POL Police" }
+        },
+        {
+          "budget": 300000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "pol-police--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": { "key": "pol-police", "name": "POL Police", "original": "POL Police" }
+        },
+        {
+          "budget": 4100000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "pol-police--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": { "key": "pol-police", "name": "POL Police", "original": "POL Police" }
+        },
+        {
+          "budget": 590000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "prt-port--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": { "key": "prt-port", "name": "PRT Port", "original": "PRT Port" }
+        },
+        {
+          "budget": 23288086,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "prt-port--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": { "key": "prt-port", "name": "PRT Port", "original": "PRT Port" }
+        },
+        {
+          "budget": 2617636,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "prt-port--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": { "key": "prt-port", "name": "PRT Port", "original": "PRT Port" }
+        },
+        {
+          "budget": 2174000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "prt-port--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": { "key": "prt-port", "name": "PRT Port", "original": "PRT Port" }
+        },
+        {
+          "budget": 127499110,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "prt-port--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": { "key": "prt-port", "name": "PRT Port", "original": "PRT Port" }
+        },
+        {
+          "budget": 665249075,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "puc-public-utilities-commsn--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "puc-public-utilities-commsn",
+            "name": "PUC Public Utilities Commsn",
+            "original": "PUC Public Utilities Commsn"
+          }
+        },
+        {
+          "budget": 696176814,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "puc-public-utilities-commsn--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "puc-public-utilities-commsn",
+            "name": "PUC Public Utilities Commsn",
+            "original": "PUC Public Utilities Commsn"
+          }
+        },
+        {
+          "budget": 18567691,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "puc-public-utilities-commsn--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "puc-public-utilities-commsn",
+            "name": "PUC Public Utilities Commsn",
+            "original": "PUC Public Utilities Commsn"
+          }
+        },
+        {
+          "budget": 512887081,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "puc-public-utilities-commsn--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "puc-public-utilities-commsn",
+            "name": "PUC Public Utilities Commsn",
+            "original": "PUC Public Utilities Commsn"
+          }
+        },
+        {
+          "budget": 1328191,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "rec-recreation-and-park-commsn--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "rec-recreation-and-park-commsn",
+            "name": "REC Recreation and Park Commsn",
+            "original": "REC Recreation & Park Commsn"
+          }
+        },
+        {
+          "budget": 26183316,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "rec-recreation-and-park-commsn--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "rec-recreation-and-park-commsn",
+            "name": "REC Recreation and Park Commsn",
+            "original": "REC Recreation & Park Commsn"
+          }
+        },
+        {
+          "budget": 795675,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "rec-recreation-and-park-commsn--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "rec-recreation-and-park-commsn",
+            "name": "REC Recreation and Park Commsn",
+            "original": "REC Recreation & Park Commsn"
+          }
+        },
+        {
+          "budget": 4373130,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "rec-recreation-and-park-commsn--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "rec-recreation-and-park-commsn",
+            "name": "REC Recreation and Park Commsn",
+            "original": "REC Recreation & Park Commsn"
+          }
+        },
+        {
+          "budget": 224200307,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "rec-recreation-and-park-commsn--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "rec-recreation-and-park-commsn",
+            "name": "REC Recreation and Park Commsn",
+            "original": "REC Recreation & Park Commsn"
+          }
+        },
+        {
+          "budget": 22473794,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "reg-elections--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": { "key": "reg-elections", "name": "REG Elections", "original": "REG Elections" }
+        },
+        {
+          "budget": 55653708,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "ret-retirement-system--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "ret-retirement-system",
+            "name": "RET Retirement System",
+            "original": "RET Retirement System"
+          }
+        },
+        {
+          "budget": 14507813,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "rnt-rent-arbitration-board--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "rnt-rent-arbitration-board",
+            "name": "RNT Rent Arbitration Board",
+            "original": "RNT Rent Arbitration Board"
+          }
+        },
+        {
+          "budget": 1327221,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "sci-academy-of-sciences--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "sci-academy-of-sciences",
+            "name": "SCI Academy of Sciences",
+            "original": "SCI Academy of Sciences"
+          }
+        },
+        {
+          "budget": 6785719,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "sci-academy-of-sciences--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "sci-academy-of-sciences",
+            "name": "SCI Academy of Sciences",
+            "original": "SCI Academy of Sciences"
+          }
+        },
+        {
+          "budget": 1283747,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "sda-shrf-dept-ofc-inspctr-genl--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "sda-shrf-dept-ofc-inspctr-genl",
+            "name": "SDA Shrf Dept Ofc Inspctr Genl",
+            "original": "SDA Shrf Dept Ofc Inspctr Genl"
+          }
+        },
+        {
+          "budget": 28395888,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "shf-sheriff--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 3850000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "shf-sheriff--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 8154996,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "shf-sheriff--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 833994,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "shf-sheriff--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 269208817,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "shf-sheriff--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 2500000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "shf-sheriff--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 35412953,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "ttx-treasurer-tax-collector--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "ttx-treasurer-tax-collector",
+            "name": "TTX Treasurer-Tax Collector",
+            "original": "TTX Treasurer-Tax Collector"
+          }
+        },
+        {
+          "budget": 1500000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "ttx-treasurer-tax-collector--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "ttx-treasurer-tax-collector",
+            "name": "TTX Treasurer-Tax Collector",
+            "original": "TTX Treasurer-Tax Collector"
+          }
+        },
+        {
+          "budget": 705313,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "war-war-memorial--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "war-war-memorial",
+            "name": "WAR War Memorial",
+            "original": "WAR War Memorial"
+          }
+        },
+        {
+          "budget": 31336422,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "war-war-memorial--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "war-war-memorial",
+            "name": "WAR War Memorial",
+            "original": "WAR War Memorial"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2027-all-funds-program",
+      "fiscalYear": 2027,
+      "status": "in_progress",
+      "asOf": "2026-12-14",
+      "asOfBasis": "the date data.sfgov.org last updated the dataset's rows",
+      "scope": "all_funds",
+      "basisKey": "sf-aao-net",
+      "basis": "Every spending row of the Annual Appropriation Ordinance's data for the year, in every fund; the rows add up to the ordinance's net total uses.",
+      "dimension": "program",
+      "title": "Adopted budget by program, all funds",
+      "budgetKind": "adopted",
+      "columns": {
+        "budget": {
+          "field": "budget",
+          "label": "Budget",
+          "definition": "The amount published in the City and County of San Francisco's Annual Appropriation Ordinance."
+        },
+        "spent": null,
+        "encumbered": null
+      },
+      "total": {
+        "budget": 16851826113,
+        "spent": null,
+        "encumbered": null,
+        "share": null,
+        "doc": "fy2027-all-funds-program-total"
+      },
+      "lines": [
+        {
+          "budget": 680000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "aam-asian-art-museum--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "aam-asian-art-museum",
+            "name": "AAM Asian Art Museum",
+            "original": "AAM Asian Art Museum"
+          }
+        },
+        {
+          "budget": 391175,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "aam-asian-art-museum--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "aam-asian-art-museum",
+            "name": "AAM Asian Art Museum",
+            "original": "AAM Asian Art Museum"
+          }
+        },
+        {
+          "budget": 11979563,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "aam-asian-art-museum--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "aam-asian-art-museum",
+            "name": "AAM Asian Art Museum",
+            "original": "AAM Asian Art Museum"
+          }
+        },
+        {
+          "budget": 35341770,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "adm-gsa-city-administrator--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "adm-gsa-city-administrator",
+            "name": "ADM GSA - City Administrator",
+            "original": "ADM GSA - City Administrator"
+          }
+        },
+        {
+          "budget": 6611864,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "adm-gsa-city-administrator--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "adm-gsa-city-administrator",
+            "name": "ADM GSA - City Administrator",
+            "original": "ADM GSA - City Administrator"
+          }
+        },
+        {
+          "budget": 841353,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "adm-gsa-city-administrator--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "adm-gsa-city-administrator",
+            "name": "ADM GSA - City Administrator",
+            "original": "ADM GSA - City Administrator"
+          }
+        },
+        {
+          "budget": 213088241,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "adm-gsa-city-administrator--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "adm-gsa-city-administrator",
+            "name": "ADM GSA - City Administrator",
+            "original": "ADM GSA - City Administrator"
+          }
+        },
+        {
+          "budget": 3540000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "adm-gsa-city-administrator--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "adm-gsa-city-administrator",
+            "name": "ADM GSA - City Administrator",
+            "original": "ADM GSA - City Administrator"
+          }
+        },
+        {
+          "budget": 168163,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "adp-adult-probation--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "adp-adult-probation",
+            "name": "ADP Adult Probation",
+            "original": "ADP Adult Probation"
+          }
+        },
+        {
+          "budget": 2739664,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "adp-adult-probation--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "adp-adult-probation",
+            "name": "ADP Adult Probation",
+            "original": "ADP Adult Probation"
+          }
+        },
+        {
+          "budget": 62434009,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "adp-adult-probation--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "adp-adult-probation",
+            "name": "ADP Adult Probation",
+            "original": "ADP Adult Probation"
+          }
+        },
+        {
+          "budget": 31575282,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "ahr-agency-for-human-rights--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "ahr-agency-for-human-rights",
+            "name": "AHR Agency for Human Rights",
+            "original": "AHR Agency for Human Rights"
+          }
+        },
+        {
+          "budget": 131298012,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "air-airport-commission--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "air-airport-commission",
+            "name": "AIR Airport Commission",
+            "original": "AIR Airport Commission"
+          }
+        },
+        {
+          "budget": 15750000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "air-airport-commission--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "air-airport-commission",
+            "name": "AIR Airport Commission",
+            "original": "AIR Airport Commission"
+          }
+        },
+        {
+          "budget": 1566750941,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "air-airport-commission--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "air-airport-commission",
+            "name": "AIR Airport Commission",
+            "original": "AIR Airport Commission"
+          }
+        },
+        {
+          "budget": 2179075,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "art-arts-commission--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "art-arts-commission",
+            "name": "ART Arts Commission",
+            "original": "ART Arts Commission"
+          }
+        },
+        {
+          "budget": 650120,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "art-arts-commission--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "art-arts-commission",
+            "name": "ART Arts Commission",
+            "original": "ART Arts Commission"
+          }
+        },
+        {
+          "budget": 328395,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "art-arts-commission--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "art-arts-commission",
+            "name": "ART Arts Commission",
+            "original": "ART Arts Commission"
+          }
+        },
+        {
+          "budget": 41715250,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "art-arts-commission--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "art-arts-commission",
+            "name": "ART Arts Commission",
+            "original": "ART Arts Commission"
+          }
+        },
+        {
+          "budget": 43260047,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "asr-assessor-recorder--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "asr-assessor-recorder",
+            "name": "ASR Assessor - Recorder",
+            "original": "ASR Assessor - Recorder"
+          }
+        },
+        {
+          "budget": 1246830,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "boa-board-of-appeals--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "boa-board-of-appeals",
+            "name": "BOA Board of Appeals",
+            "original": "BOA Board of Appeals"
+          }
+        },
+        {
+          "budget": 25626764,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "bos-board-of-supervisors--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "bos-board-of-supervisors",
+            "name": "BOS Board of Supervisors",
+            "original": "BOS Board of Supervisors"
+          }
+        },
+        {
+          "budget": 41281193,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "cat-city-attorney--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "cat-city-attorney",
+            "name": "CAT City Attorney",
+            "original": "CAT City Attorney"
+          }
+        },
+        {
+          "budget": 368490294,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "chf-children-youth-and-families--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "chf-children-youth-and-families",
+            "name": "CHF Children;Youth and Families",
+            "original": "CHF Children;Youth & Families"
+          }
+        },
+        {
+          "budget": 16073699,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "con-controller--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "con-controller",
+            "name": "CON Controller",
+            "original": "CON Controller"
+          }
+        },
+        {
+          "budget": 1020600,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "con-controller--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": {
+            "key": "con-controller",
+            "name": "CON Controller",
+            "original": "CON Controller"
+          }
+        },
+        {
+          "budget": 2275000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "cpc-city-planning--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "cpc-city-planning",
+            "name": "CPC City Planning",
+            "original": "CPC City Planning"
+          }
+        },
+        {
+          "budget": 967230,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "cpc-city-planning--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "cpc-city-planning",
+            "name": "CPC City Planning",
+            "original": "CPC City Planning"
+          }
+        },
+        {
+          "budget": 41468164,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "cpc-city-planning--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "cpc-city-planning",
+            "name": "CPC City Planning",
+            "original": "CPC City Planning"
+          }
+        },
+        {
+          "budget": 1767241,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "cpc-city-planning--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": {
+            "key": "cpc-city-planning",
+            "name": "CPC City Planning",
+            "original": "CPC City Planning"
+          }
+        },
+        {
+          "budget": 34005934,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "crt-superior-court--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "crt-superior-court",
+            "name": "CRT Superior Court",
+            "original": "CRT Superior Court"
+          }
+        },
+        {
+          "budget": 1265638,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "csc-civil-service-commission--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "csc-civil-service-commission",
+            "name": "CSC Civil Service Commission",
+            "original": "CSC Civil Service Commission"
+          }
+        },
+        {
+          "budget": 13333948,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "css-child-support-services--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "css-child-support-services",
+            "name": "CSS Child Support Services",
+            "original": "CSS Child Support Services"
+          }
+        },
+        {
+          "budget": 15876970,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dat-district-attorney--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "dat-district-attorney",
+            "name": "DAT District Attorney",
+            "original": "DAT District Attorney"
+          }
+        },
+        {
+          "budget": 82713051,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dat-district-attorney--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dat-district-attorney",
+            "name": "DAT District Attorney",
+            "original": "DAT District Attorney"
+          }
+        },
+        {
+          "budget": 93664932,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dbi-building-inspection--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dbi-building-inspection",
+            "name": "DBI Building Inspection",
+            "original": "DBI Building Inspection"
+          }
+        },
+        {
+          "budget": 2835013,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dbi-building-inspection--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": {
+            "key": "dbi-building-inspection",
+            "name": "DBI Building Inspection",
+            "original": "DBI Building Inspection"
+          }
+        },
+        {
+          "budget": 256314763,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dec-dept-of-early-childhood--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dec-dept-of-early-childhood",
+            "name": "DEC Dept of Early Childhood",
+            "original": "DEC Dept of Early Childhood"
+          }
+        },
+        {
+          "budget": 19008861,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dem-emergency-management--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "dem-emergency-management",
+            "name": "DEM Emergency Management",
+            "original": "DEM Emergency Management"
+          }
+        },
+        {
+          "budget": 58819347,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dem-emergency-management--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "dem-emergency-management",
+            "name": "DEM Emergency Management",
+            "original": "DEM Emergency Management"
+          }
+        },
+        {
+          "budget": 31441979,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dem-emergency-management--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dem-emergency-management",
+            "name": "DEM Emergency Management",
+            "original": "DEM Emergency Management"
+          }
+        },
+        {
+          "budget": 492775,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dem-emergency-management--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": {
+            "key": "dem-emergency-management",
+            "name": "DEM Emergency Management",
+            "original": "DEM Emergency Management"
+          }
+        },
+        {
+          "budget": 1732383,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dem-emergency-management--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "dem-emergency-management",
+            "name": "DEM Emergency Management",
+            "original": "DEM Emergency Management"
+          }
+        },
+        {
+          "budget": 9452630,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dpa-police-accountabilty--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "dpa-police-accountabilty",
+            "name": "DPA Police Accountabilty",
+            "original": "DPA Police Accountabilty"
+          }
+        },
+        {
+          "budget": 13707868,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dph-public-health--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 65348841,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dph-public-health--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 54913426,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dph-public-health--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 4979554,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dph-public-health--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 3427689857,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dph-public-health--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 9109880,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dph-public-health--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": {
+            "key": "dph-public-health",
+            "name": "DPH Public Health",
+            "original": "DPH Public Health"
+          }
+        },
+        {
+          "budget": 5473767,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dpw-public-works--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "dpw-public-works",
+            "name": "DPW Public Works",
+            "original": "DPW Public Works"
+          }
+        },
+        {
+          "budget": 131618467,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dpw-public-works--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "dpw-public-works",
+            "name": "DPW Public Works",
+            "original": "DPW Public Works"
+          }
+        },
+        {
+          "budget": 580000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dpw-public-works--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "dpw-public-works",
+            "name": "DPW Public Works",
+            "original": "DPW Public Works"
+          }
+        },
+        {
+          "budget": 1575972,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dpw-public-works--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "dpw-public-works",
+            "name": "DPW Public Works",
+            "original": "DPW Public Works"
+          }
+        },
+        {
+          "budget": 169669293,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dpw-public-works--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dpw-public-works",
+            "name": "DPW Public Works",
+            "original": "DPW Public Works"
+          }
+        },
+        {
+          "budget": 1132000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dt-gsa-technology--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 1700000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dt-gsa-technology--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 2499286,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dt-gsa-technology--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 7275741,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dt-gsa-technology--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 200000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dt-gsa-technology--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 3112000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "dt-gsa-technology--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "dt-gsa-technology",
+            "name": "DT GSA - Technology",
+            "original": "DT  GSA - Technology"
+          }
+        },
+        {
+          "budget": 81408563,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "ecn-economic-and-wrkfrce-dvlpmnt--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "ecn-economic-and-wrkfrce-dvlpmnt",
+            "name": "ECN Economic and Wrkfrce Dvlpmnt",
+            "original": "ECN Economic & Wrkfrce Dvlpmnt"
+          }
+        },
+        {
+          "budget": 6311113,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "env-environment--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "env-environment",
+            "name": "ENV Environment",
+            "original": "ENV Environment"
+          }
+        },
+        {
+          "budget": 24024299,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "env-environment--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "env-environment",
+            "name": "ENV Environment",
+            "original": "ENV Environment"
+          }
+        },
+        {
+          "budget": 8955533,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "eth-ethics-commission--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "eth-ethics-commission",
+            "name": "ETH Ethics Commission",
+            "original": "ETH Ethics Commission"
+          }
+        },
+        {
+          "budget": 2810000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "fam-fine-arts-museum--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "fam-fine-arts-museum",
+            "name": "FAM Fine Arts Museum",
+            "original": "FAM Fine Arts Museum"
+          }
+        },
+        {
+          "budget": 298113,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "fam-fine-arts-museum--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "fam-fine-arts-museum",
+            "name": "FAM Fine Arts Museum",
+            "original": "FAM Fine Arts Museum"
+          }
+        },
+        {
+          "budget": 23033177,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "fam-fine-arts-museum--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "fam-fine-arts-museum",
+            "name": "FAM Fine Arts Museum",
+            "original": "FAM Fine Arts Museum"
+          }
+        },
+        {
+          "budget": 290000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "fam-fine-arts-museum--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "fam-fine-arts-museum",
+            "name": "FAM Fine Arts Museum",
+            "original": "FAM Fine Arts Museum"
+          }
+        },
+        {
+          "budget": 125000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "fir-fire-department--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "fir-fire-department",
+            "name": "FIR Fire Department",
+            "original": "FIR Fire Department"
+          }
+        },
+        {
+          "budget": 1850000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "fir-fire-department--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "fir-fire-department",
+            "name": "FIR Fire Department",
+            "original": "FIR Fire Department"
+          }
+        },
+        {
+          "budget": 2047367,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "fir-fire-department--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "fir-fire-department",
+            "name": "FIR Fire Department",
+            "original": "FIR Fire Department"
+          }
+        },
+        {
+          "budget": 556556452,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "fir-fire-department--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "fir-fire-department",
+            "name": "FIR Fire Department",
+            "original": "FIR Fire Department"
+          }
+        },
+        {
+          "budget": 2228990,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "gen-general-city-unallocated--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "gen-general-city-unallocated",
+            "name": "GEN General City - Unallocated",
+            "original": "GEN General City - Unallocated"
+          }
+        },
+        {
+          "budget": 250000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "gen-general-city-unallocated--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "gen-general-city-unallocated",
+            "name": "GEN General City - Unallocated",
+            "original": "GEN General City - Unallocated"
+          }
+        },
+        {
+          "budget": 753767339,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "gen-general-city-unallocated--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "gen-general-city-unallocated",
+            "name": "GEN General City - Unallocated",
+            "original": "GEN General City - Unallocated"
+          }
+        },
+        {
+          "budget": 183675,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "hom-homelessness-services--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "hom-homelessness-services",
+            "name": "HOM Homelessness Services",
+            "original": "HOM Homelessness Services"
+          }
+        },
+        {
+          "budget": 2250000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "hom-homelessness-services--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "hom-homelessness-services",
+            "name": "HOM Homelessness Services",
+            "original": "HOM Homelessness Services"
+          }
+        },
+        {
+          "budget": 801150938,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "hom-homelessness-services--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "hom-homelessness-services",
+            "name": "HOM Homelessness Services",
+            "original": "HOM Homelessness Services"
+          }
+        },
+        {
+          "budget": 500780,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "hrd-human-resources--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "hrd-human-resources",
+            "name": "HRD Human Resources",
+            "original": "HRD Human Resources"
+          }
+        },
+        {
+          "budget": 21829087,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "hrd-human-resources--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "hrd-human-resources",
+            "name": "HRD Human Resources",
+            "original": "HRD Human Resources"
+          }
+        },
+        {
+          "budget": 2130000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "hrd-human-resources--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "hrd-human-resources",
+            "name": "HRD Human Resources",
+            "original": "HRD Human Resources"
+          }
+        },
+        {
+          "budget": 575000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "hsa-human-services-agency--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "hsa-human-services-agency",
+            "name": "HSA Human Services Agency",
+            "original": "HSA Human Services Agency"
+          }
+        },
+        {
+          "budget": 300000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "hsa-human-services-agency--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "hsa-human-services-agency",
+            "name": "HSA Human Services Agency",
+            "original": "HSA Human Services Agency"
+          }
+        },
+        {
+          "budget": 1319604984,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "hsa-human-services-agency--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "hsa-human-services-agency",
+            "name": "HSA Human Services Agency",
+            "original": "HSA Human Services Agency"
+          }
+        },
+        {
+          "budget": 2715020,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "hss-health-service-system--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "hss-health-service-system",
+            "name": "HSS Health Service System",
+            "original": "HSS Health Service System"
+          }
+        },
+        {
+          "budget": 1150000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "hss-health-service-system--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": {
+            "key": "hss-health-service-system",
+            "name": "HSS Health Service System",
+            "original": "HSS Health Service System"
+          }
+        },
+        {
+          "budget": 3709881,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "juv-juvenile-probation--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "juv-juvenile-probation",
+            "name": "JUV Juvenile Probation",
+            "original": "JUV Juvenile Probation"
+          }
+        },
+        {
+          "budget": 51096213,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "juv-juvenile-probation--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "juv-juvenile-probation",
+            "name": "JUV Juvenile Probation",
+            "original": "JUV Juvenile Probation"
+          }
+        },
+        {
+          "budget": 110872,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "lib-public-library--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "lib-public-library",
+            "name": "LIB Public Library",
+            "original": "LIB Public Library"
+          }
+        },
+        {
+          "budget": 7622062,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "lib-public-library--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "lib-public-library",
+            "name": "LIB Public Library",
+            "original": "LIB Public Library"
+          }
+        },
+        {
+          "budget": 187760538,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "lib-public-library--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "lib-public-library",
+            "name": "LIB Public Library",
+            "original": "LIB Public Library"
+          }
+        },
+        {
+          "budget": 2465106,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "lib-public-library--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": {
+            "key": "lib-public-library",
+            "name": "LIB Public Library",
+            "original": "LIB Public Library"
+          }
+        },
+        {
+          "budget": 1387348,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "llb-law-library--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "llb-law-library",
+            "name": "LLB Law Library",
+            "original": "LLB Law Library"
+          }
+        },
+        {
+          "budget": 2061748,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "mta-municipal-transprtn-agncy--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "mta-municipal-transprtn-agncy",
+            "name": "MTA Municipal Transprtn Agncy",
+            "original": "MTA Municipal Transprtn Agncy"
+          }
+        },
+        {
+          "budget": 73076513,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "mta-municipal-transprtn-agncy--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "mta-municipal-transprtn-agncy",
+            "name": "MTA Municipal Transprtn Agncy",
+            "original": "MTA Municipal Transprtn Agncy"
+          }
+        },
+        {
+          "budget": 210000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "mta-municipal-transprtn-agncy--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "mta-municipal-transprtn-agncy",
+            "name": "MTA Municipal Transprtn Agncy",
+            "original": "MTA Municipal Transprtn Agncy"
+          }
+        },
+        {
+          "budget": 1459952931,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "mta-municipal-transprtn-agncy--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "mta-municipal-transprtn-agncy",
+            "name": "MTA Municipal Transprtn Agncy",
+            "original": "MTA Municipal Transprtn Agncy"
+          }
+        },
+        {
+          "budget": 65087163,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "mta-municipal-transprtn-agncy--special-events",
+          "name": "Special Events",
+          "original": "Special Events",
+          "parent": {
+            "key": "mta-municipal-transprtn-agncy",
+            "name": "MTA Municipal Transprtn Agncy",
+            "original": "MTA Municipal Transprtn Agncy"
+          }
+        },
+        {
+          "budget": 220966670,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "myr-mayor--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": { "key": "myr-mayor", "name": "MYR Mayor", "original": "MYR Mayor" }
+        },
+        {
+          "budget": 60401871,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "pdr-public-defender--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "pdr-public-defender",
+            "name": "PDR Public Defender",
+            "original": "PDR Public Defender"
+          }
+        },
+        {
+          "budget": 542682,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "pdr-public-defender--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "pdr-public-defender",
+            "name": "PDR Public Defender",
+            "original": "PDR Public Defender"
+          }
+        },
+        {
+          "budget": 14726341,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "pol-police--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": { "key": "pol-police", "name": "POL Police", "original": "POL Police" }
+        },
+        {
+          "budget": 1875000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "pol-police--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": { "key": "pol-police", "name": "POL Police", "original": "POL Police" }
+        },
+        {
+          "budget": 233464,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "pol-police--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": { "key": "pol-police", "name": "POL Police", "original": "POL Police" }
+        },
+        {
+          "budget": 855423314,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "pol-police--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": { "key": "pol-police", "name": "POL Police", "original": "POL Police" }
+        },
+        {
+          "budget": 3900000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "pol-police--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": { "key": "pol-police", "name": "POL Police", "original": "POL Police" }
+        },
+        {
+          "budget": 590000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "prt-port--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": { "key": "prt-port", "name": "PRT Port", "original": "PRT Port" }
+        },
+        {
+          "budget": 97436695,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "prt-port--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": { "key": "prt-port", "name": "PRT Port", "original": "PRT Port" }
+        },
+        {
+          "budget": 2562500,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "prt-port--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": { "key": "prt-port", "name": "PRT Port", "original": "PRT Port" }
+        },
+        {
+          "budget": 2085000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "prt-port--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": { "key": "prt-port", "name": "PRT Port", "original": "PRT Port" }
+        },
+        {
+          "budget": 125147045,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "prt-port--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": { "key": "prt-port", "name": "PRT Port", "original": "PRT Port" }
+        },
+        {
+          "budget": 3000000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "prt-port--technology",
+          "name": "Technology",
+          "original": "Technology",
+          "parent": { "key": "prt-port", "name": "PRT Port", "original": "PRT Port" }
+        },
+        {
+          "budget": 763563251,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "puc-public-utilities-commsn--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": {
+            "key": "puc-public-utilities-commsn",
+            "name": "PUC Public Utilities Commsn",
+            "original": "PUC Public Utilities Commsn"
+          }
+        },
+        {
+          "budget": 635013350,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "puc-public-utilities-commsn--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "puc-public-utilities-commsn",
+            "name": "PUC Public Utilities Commsn",
+            "original": "PUC Public Utilities Commsn"
+          }
+        },
+        {
+          "budget": 16875691,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "puc-public-utilities-commsn--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "puc-public-utilities-commsn",
+            "name": "PUC Public Utilities Commsn",
+            "original": "PUC Public Utilities Commsn"
+          }
+        },
+        {
+          "budget": 517771596,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "puc-public-utilities-commsn--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "puc-public-utilities-commsn",
+            "name": "PUC Public Utilities Commsn",
+            "original": "PUC Public Utilities Commsn"
+          }
+        },
+        {
+          "budget": 1326200,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "rec-recreation-and-park-commsn--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "rec-recreation-and-park-commsn",
+            "name": "REC Recreation and Park Commsn",
+            "original": "REC Recreation & Park Commsn"
+          }
+        },
+        {
+          "budget": 101756822,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "rec-recreation-and-park-commsn--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "rec-recreation-and-park-commsn",
+            "name": "REC Recreation and Park Commsn",
+            "original": "REC Recreation & Park Commsn"
+          }
+        },
+        {
+          "budget": 819545,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "rec-recreation-and-park-commsn--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "rec-recreation-and-park-commsn",
+            "name": "REC Recreation and Park Commsn",
+            "original": "REC Recreation & Park Commsn"
+          }
+        },
+        {
+          "budget": 1981520,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "rec-recreation-and-park-commsn--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "rec-recreation-and-park-commsn",
+            "name": "REC Recreation and Park Commsn",
+            "original": "REC Recreation & Park Commsn"
+          }
+        },
+        {
+          "budget": 238512200,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "rec-recreation-and-park-commsn--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "rec-recreation-and-park-commsn",
+            "name": "REC Recreation and Park Commsn",
+            "original": "REC Recreation & Park Commsn"
+          }
+        },
+        {
+          "budget": 22642903,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "reg-elections--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": { "key": "reg-elections", "name": "REG Elections", "original": "REG Elections" }
+        },
+        {
+          "budget": 60393342,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "ret-retirement-system--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "ret-retirement-system",
+            "name": "RET Retirement System",
+            "original": "RET Retirement System"
+          }
+        },
+        {
+          "budget": 14345256,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "rnt-rent-arbitration-board--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "rnt-rent-arbitration-board",
+            "name": "RNT Rent Arbitration Board",
+            "original": "RNT Rent Arbitration Board"
+          }
+        },
+        {
+          "budget": 100000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "sci-academy-of-sciences--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "sci-academy-of-sciences",
+            "name": "SCI Academy of Sciences",
+            "original": "SCI Academy of Sciences"
+          }
+        },
+        {
+          "budget": 1576582,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "sci-academy-of-sciences--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "sci-academy-of-sciences",
+            "name": "SCI Academy of Sciences",
+            "original": "SCI Academy of Sciences"
+          }
+        },
+        {
+          "budget": 7368543,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "sci-academy-of-sciences--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "sci-academy-of-sciences",
+            "name": "SCI Academy of Sciences",
+            "original": "SCI Academy of Sciences"
+          }
+        },
+        {
+          "budget": 1554514,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "sda-shrf-dept-ofc-inspctr-genl--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "sda-shrf-dept-ofc-inspctr-genl",
+            "name": "SDA Shrf Dept Ofc Inspctr Genl",
+            "original": "SDA Shrf Dept Ofc Inspctr Genl"
+          }
+        },
+        {
+          "budget": 28134386,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "shf-sheriff--administrative",
+          "name": "Administrative",
+          "original": "Administrative",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 3100000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "shf-sheriff--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 9645234,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "shf-sheriff--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 875693,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "shf-sheriff--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 301189283,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "shf-sheriff--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 2190000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "shf-sheriff--technology-coit-funded",
+          "name": "Technology-COIT Funded",
+          "original": "Technology-COIT Funded",
+          "parent": { "key": "shf-sheriff", "name": "SHF Sheriff", "original": "SHF Sheriff" }
+        },
+        {
+          "budget": 36941724,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "ttx-treasurer-tax-collector--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "ttx-treasurer-tax-collector",
+            "name": "TTX Treasurer-Tax Collector",
+            "original": "TTX Treasurer-Tax Collector"
+          }
+        },
+        {
+          "budget": 877265,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "war-war-memorial--capital",
+          "name": "Capital",
+          "original": "Capital",
+          "parent": {
+            "key": "war-war-memorial",
+            "name": "WAR War Memorial",
+            "original": "WAR War Memorial"
+          }
+        },
+        {
+          "budget": -1814264,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "war-war-memorial--capital-cpc-funded",
+          "name": "Capital-CPC Funded",
+          "original": "Capital-CPC Funded",
+          "parent": {
+            "key": "war-war-memorial",
+            "name": "WAR War Memorial",
+            "original": "WAR War Memorial"
+          }
+        },
+        {
+          "budget": 3802,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "war-war-memorial--maintenance",
+          "name": "Maintenance",
+          "original": "Maintenance",
+          "parent": {
+            "key": "war-war-memorial",
+            "name": "WAR War Memorial",
+            "original": "WAR War Memorial"
+          }
+        },
+        {
+          "budget": 1053900,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "war-war-memorial--maintenance-cpc-funded",
+          "name": "Maintenance-CPC Funded",
+          "original": "Maintenance-CPC Funded",
+          "parent": {
+            "key": "war-war-memorial",
+            "name": "WAR War Memorial",
+            "original": "WAR War Memorial"
+          }
+        },
+        {
+          "budget": 31167273,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-all-funds-program-lines",
+          "key": "war-war-memorial--operating",
+          "name": "Operating",
+          "original": "Operating",
+          "parent": {
+            "key": "war-war-memorial",
+            "name": "WAR War Memorial",
+            "original": "WAR War Memorial"
+          }
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "fy2026-aao-total",
+      "fiscalYear": 2026,
+      "table": "fy2026-all-funds-program",
+      "measure": "budget",
+      "ours": 15990860523,
+      "withEncumbered": false,
+      "other": {
+        "amount": 15990860523,
+        "label": "The adopted Annual Appropriation Ordinance's net total uses, fiscal 2026 (the Budget tab's adopted all-funds figure)",
+        "sourceId": "budgets-0667000-aao-fy2026-final",
+        "where": "Budget and Appropriation Ordinance, Fiscal Years Ending June 30, 2026 and June 30, 2027 (File No. 250589, Ordinance No. 119-25), printed page 11, table \"Consolidated Schedule of Sources and Uses\", row \"Uses of Funds Total\", column \"FY 2025-26 Total\" (data/budgets/0667000/fy2026.json)"
+      },
+      "difference": 0,
+      "share": 0,
+      "explanation": [
+        "Both are the Annual Appropriation Ordinance: the dataset is its data, by department, program, fund and object, and the Budget tab's figure is read from the ordinance's consolidated schedule of sources and uses."
+      ]
+    },
+    {
+      "id": "fy2027-aao-total",
+      "fiscalYear": 2027,
+      "table": "fy2027-all-funds-program",
+      "measure": "budget",
+      "ours": 16851826113,
+      "withEncumbered": false,
+      "other": {
+        "amount": 16851826113,
+        "label": "The adopted Annual Appropriation Ordinance's net total uses, fiscal 2027 (the Budget tab's adopted all-funds figure)",
+        "sourceId": "budgets-0667000-aao-fy2027-final",
+        "where": "Budget and Appropriation Ordinance, Fiscal Years Ending June 30, 2027 and June 30, 2028 (File No. 260596, Ordinance No. 140-26), printed page 11, table \"Consolidated Schedule of Sources and Uses\", row \"Uses of Funds Total\", column \"FY 2026-27 Total\" (data/budgets/0667000/fy2027.json)"
+      },
+      "difference": 0,
+      "share": 0,
+      "explanation": [
+        "Both are the Annual Appropriation Ordinance: the dataset is its data, by department, program, fund and object, and the Budget tab's figure is read from the ordinance's consolidated schedule of sources and uses."
+      ]
+    }
+  ],
+  "missing": [],
+  "checks": [
+    {
+      "id": "execution-lines-sum",
+      "description": "Each table's lines add up to the total the portal computed for the same rows (each figure rounded to whole dollars, so within half a dollar a line).",
+      "passed": true
+    },
+    {
+      "id": "execution-share",
+      "description": "Every percent spent is the source's actual spending divided by the budget figure the source states, for the same rows.",
+      "passed": true
+    },
+    {
+      "id": "execution-status",
+      "description": "A year whose data runs to a date before the year ended is marked in progress; a year without data is listed as missing, never shown as zero.",
+      "passed": true
+    },
+    {
+      "id": "execution-scopes",
+      "description": "General Fund figures are never larger than the same year's all-funds figures, and no table mixes scopes.",
+      "passed": true
+    },
+    {
+      "id": "execution-reconciled",
+      "description": "Each comparison with a second published figure states both figures, the difference and why they differ.",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Budget only: the Controller's Spending and Revenue dataset records more spending in fiscal 2025 ($18.2 billion outside the related government units; its query is among this file's documents) than the whole Appropriation Ordinance ($15.9 billion), and neither dataset says how the two relate, so actual spending is not set against these figures."
+  ]
+}

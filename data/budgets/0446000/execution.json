@@ -1,0 +1,5161 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0446000",
+  "placeName": "Mesa",
+  "fiscalYearStartMonth": 7,
+  "publisher": "City of Mesa, Office of Management and Budget",
+  "dataset": {
+    "title": "Open Budget Expenses (data.mesaaz.gov)",
+    "url": "https://data.mesaaz.gov/d/29q3-4ewh"
+  },
+  "documents": [
+    {
+      "id": "metadata",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): the dataset's description, column definitions and the time its rows were last updated",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/api/views/29q3-4ewh.json",
+      "format": "json",
+      "sha256": "361b79e0328e02ebbf9c81b336e7eb8981b0882a5bac77b1d36eaa6993f42787",
+      "bytes": 53817,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-metadata"
+    },
+    {
+      "id": "fy2022-all-funds-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2022, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "7987342fa9f2821412413d1910b5a45727593af56c17c466dc44b32b94163705",
+      "bytes": 3210,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2022-all-funds-department-lines"
+    },
+    {
+      "id": "fy2022-all-funds-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2022, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022",
+      "format": "json",
+      "sha256": "143bd85972dae5558d13f061308435196893719f7289b1555fd515bbee27233e",
+      "bytes": 68,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2022-all-funds-department-total"
+    },
+    {
+      "id": "fy2022-general-fund-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2022, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "72a84831601216a4f421099e8646cb57f83b39678efa29f006fd8519bda2943a",
+      "bytes": 2703,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2022-general-fund-department-lines"
+    },
+    {
+      "id": "fy2022-general-fund-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2022, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022%20AND%20fund_category%3D%27General%20Fund%27",
+      "format": "json",
+      "sha256": "a98be07bcde46705d9a0bd6d84a1021b6da9145b9f2bd301a80caa02c63f3fdd",
+      "bytes": 65,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2022-general-fund-department-total"
+    },
+    {
+      "id": "fy2023-all-funds-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2023, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "9fd3cede1bd29ae6b3ba6ebc71edb17eb4658fed3f9f7de483a51bd2777ce68b",
+      "bytes": 3399,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2023-all-funds-department-lines"
+    },
+    {
+      "id": "fy2023-all-funds-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2023, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023",
+      "format": "json",
+      "sha256": "71b6ef5323fab79de5c2bef3248b99a0fd616017736e70ca2fa1c48ced75885b",
+      "bytes": 68,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2023-all-funds-department-total"
+    },
+    {
+      "id": "fy2023-general-fund-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2023, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "a40e805073aaaa36bfb7c0492a607405045f3c722613ccb246fdfa4571fdc83e",
+      "bytes": 3027,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2023-general-fund-department-lines"
+    },
+    {
+      "id": "fy2023-general-fund-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2023, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023%20AND%20fund_category%3D%27General%20Fund%27",
+      "format": "json",
+      "sha256": "a29ee280d22e06fb900a9b75e9a53b5369b8b71e84956eb49e1c2fef477570ae",
+      "bytes": 65,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2023-general-fund-department-total"
+    },
+    {
+      "id": "fy2024-all-funds-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2024, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "3af8395211b9e11b30648fa69f3defdf234ea31db1beb242f0d96d41fb20b8e3",
+      "bytes": 3380,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2024-all-funds-department-lines"
+    },
+    {
+      "id": "fy2024-all-funds-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2024, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024",
+      "format": "json",
+      "sha256": "25fcced05294e9ed8160a94852442d0893e82ae8d3ce624d417b306a46f2750c",
+      "bytes": 68,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2024-all-funds-department-total"
+    },
+    {
+      "id": "fy2024-general-fund-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2024, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "6b4124492bb287af28ae4d563395648fafc8bafdff44d3aaf3a4b40e3181f105",
+      "bytes": 2985,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2024-general-fund-department-lines"
+    },
+    {
+      "id": "fy2024-general-fund-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2024, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024%20AND%20fund_category%3D%27General%20Fund%27",
+      "format": "json",
+      "sha256": "c50e6fe48672c0404d85ecd751a3bb2ab108620a0978c70373330b6e1647e2fd",
+      "bytes": 65,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2024-general-fund-department-total"
+    },
+    {
+      "id": "fy2025-all-funds-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2025, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "524281e56730b635961955e083d48ad28a6171c21e1183faae5ea881eb279a3f",
+      "bytes": 3403,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2025-all-funds-department-lines"
+    },
+    {
+      "id": "fy2025-all-funds-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2025, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025",
+      "format": "json",
+      "sha256": "f25dc46715b2e2748ee10a1133e7cfc269aa3f02e5c7a748544e036d30e7109b",
+      "bytes": 77,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2025-all-funds-department-total"
+    },
+    {
+      "id": "fy2025-general-fund-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2025, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "563cfa4b9f76364daa02c91eb29fe318c060b1f27c434590cd9048132ebf737d",
+      "bytes": 3004,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2025-general-fund-department-lines"
+    },
+    {
+      "id": "fy2025-general-fund-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2025, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025%20AND%20fund_category%3D%27General%20Fund%27",
+      "format": "json",
+      "sha256": "ec9081e7486049c06117fcd0c9bdeb9b10e43ecca419e5bbc46d85bdc882ef2a",
+      "bytes": 74,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2025-general-fund-department-total"
+    },
+    {
+      "id": "fy2026-all-funds-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2026, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "1025800bbdf494cec67005bd12cf5acee2df660d21efa5460445867b2b34c3bf",
+      "bytes": 3628,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2026-all-funds-department-lines"
+    },
+    {
+      "id": "fy2026-all-funds-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2026, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026",
+      "format": "json",
+      "sha256": "275e2725ac4df364c802d1d4dd10acf6c6645d2184fae104fac0a49cf91069b5",
+      "bytes": 77,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2026-all-funds-department-total"
+    },
+    {
+      "id": "fy2026-general-fund-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2026, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "e4b9d716c834ba7e75f2f04211fb6ff24047272f890236ce4d9abe4a13bac1ed",
+      "bytes": 3225,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2026-general-fund-department-lines"
+    },
+    {
+      "id": "fy2026-general-fund-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2026, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026%20AND%20fund_category%3D%27General%20Fund%27",
+      "format": "json",
+      "sha256": "4cb9abcf403fe60fc7875e158a972b9eda3df1a8febd3f982512ebb352003188",
+      "bytes": 74,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2026-general-fund-department-total"
+    },
+    {
+      "id": "fy2027-all-funds-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2027, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "ad18d7ce2a604c717004f22fb7735240c2ac51e37f10a2b8cb3d8949b55d76f0",
+      "bytes": 3448,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2027-all-funds-department-lines"
+    },
+    {
+      "id": "fy2027-all-funds-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, all funds, fiscal year 2027, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027",
+      "format": "json",
+      "sha256": "c0634e59f5b28bff17d92dc456f78f779e215e52c284072770cb02f3aab2042a",
+      "bytes": 67,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2027-all-funds-department-total"
+    },
+    {
+      "id": "fy2027-general-fund-department-lines",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2027, sums by department_name (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027%20AND%20fund_category%3D%27General%20Fund%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "38406a0ed8a8fc47c82715a5f0c5176f1ed6514f351fc9e0c957d24614e4da03",
+      "bytes": 3062,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2027-general-fund-department-lines"
+    },
+    {
+      "id": "fy2027-general-fund-department-total",
+      "title": "Open Budget Expenses (data.mesaaz.gov 29q3-4ewh): Amended budget and spending by department, General Fund, fiscal year 2027, sums over the same rows (SoQL query)",
+      "publisher": "City of Mesa, Office of Management and Budget",
+      "url": "https://data.mesaaz.gov/resource/29q3-4ewh.json?%24query=SELECT%20sum%28amended_budget%29%20AS%20budget%2C%20sum%28actual_expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027%20AND%20fund_category%3D%27General%20Fund%27",
+      "format": "json",
+      "sha256": "68a24888d994f9a832e91360a68a2f543b4c71ee9cc723dd4199026bdeed3716",
+      "bytes": 65,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-0446000-fy2027-general-fund-department-total"
+    },
+    {
+      "id": "acfr-fy2025",
+      "title": "City of Mesa, Annual Comprehensive Financial Report, fiscal year ended June 30, 2025",
+      "publisher": "City of Mesa, Financial Services",
+      "url": "https://www.mesaaz.gov/files/assets/public/v/1/government/accounting/fy2025-city-of-mesa-acfr-final.pdf",
+      "format": "pdf",
+      "sha256": "2ba7f604429c03bdf0267c6c08f0f5ee804a5ce462a2f20fe4ec431822c2398a",
+      "bytes": 16600515,
+      "retrieved": "2026-12-12",
+      "pages": 186,
+      "sourceId": "budget-execution-0446000-acfr-fy2025"
+    }
+  ],
+  "tables": [
+    {
+      "id": "fy2022-all-funds-department",
+      "fiscalYear": 2022,
+      "status": "ended",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "all_funds",
+      "basisKey": "mesa-open-budget-all",
+      "basis": "Every row of the dataset for the fiscal year: the operating budget and the capital improvement program, in every fund the City budgets. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, all funds",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 2099079512,
+        "spent": 1433477072,
+        "encumbered": null,
+        "share": 0.6829,
+        "doc": "fy2022-all-funds-department-total"
+      },
+      "lines": [
+        {
+          "budget": 23179357,
+          "spent": 15627331,
+          "encumbered": null,
+          "share": 0.6742,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture"
+        },
+        {
+          "budget": 14484045,
+          "spent": 13555901,
+          "encumbered": null,
+          "share": 0.9359,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 158142726,
+          "spent": 62529483,
+          "encumbered": null,
+          "share": 0.3954,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": 205764089,
+          "spent": 179242429,
+          "encumbered": null,
+          "share": 0.8711,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 17704299,
+          "spent": 17104555,
+          "encumbered": null,
+          "share": 0.9661,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 849761,
+          "spent": 650119,
+          "encumbered": null,
+          "share": 0.7651,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1081842,
+          "spent": 1037885,
+          "encumbered": null,
+          "share": 0.9594,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 8566163,
+          "spent": 8191091,
+          "encumbered": null,
+          "share": 0.9562,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 1920000,
+          "spent": 1848849,
+          "encumbered": null,
+          "share": 0.9629,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 3787865,
+          "spent": 3053518,
+          "encumbered": null,
+          "share": 0.8061,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 65254650,
+          "spent": 45412272,
+          "encumbered": null,
+          "share": 0.6959,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "community-services",
+          "name": "Community Services",
+          "original": "Community Services"
+        },
+        {
+          "budget": 2368459,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "contingencies",
+          "name": "Contingencies",
+          "original": "Contingencies"
+        },
+        {
+          "budget": 8943320,
+          "spent": 8585813,
+          "encumbered": null,
+          "share": 0.96,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 8134604,
+          "spent": 6993501,
+          "encumbered": null,
+          "share": 0.8597,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 70042467,
+          "spent": 69258363,
+          "encumbered": null,
+          "share": 0.9888,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 9100990,
+          "spent": 7582297,
+          "encumbered": null,
+          "share": 0.8331,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 38404908,
+          "spent": 37006343,
+          "encumbered": null,
+          "share": 0.9636,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "environmental-management-and-sustainability",
+          "name": "Environmental Management and Sustainability",
+          "original": "Environmental Management and Sustainability"
+        },
+        {
+          "budget": 16267879,
+          "spent": 12673808,
+          "encumbered": null,
+          "share": 0.7791,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "facilities-maintenance",
+          "name": "Facilities Maintenance",
+          "original": "Facilities Maintenance"
+        },
+        {
+          "budget": 1974250,
+          "spent": 1761588,
+          "encumbered": null,
+          "share": 0.8923,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "falcon-field-airport",
+          "name": "Falcon Field Airport",
+          "original": "Falcon Field Airport"
+        },
+        {
+          "budget": 4196104,
+          "spent": 4011987,
+          "encumbered": null,
+          "share": 0.9561,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 52563474,
+          "spent": 28293347,
+          "encumbered": null,
+          "share": 0.5383,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 112753268,
+          "spent": 110996452,
+          "encumbered": null,
+          "share": 0.9844,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 45560562,
+          "spent": 31908181,
+          "encumbered": null,
+          "share": 0.7003,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "innovation-and-technology",
+          "name": "Innovation and Technology",
+          "original": "Innovation and Technology"
+        },
+        {
+          "budget": 8267396,
+          "spent": 7610297,
+          "encumbered": null,
+          "share": 0.9205,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 933604,
+          "spent": 919078,
+          "encumbered": null,
+          "share": 0.9844,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 126186654,
+          "spent": 115840002,
+          "encumbered": null,
+          "share": 0.918,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire & Medical"
+        },
+        {
+          "budget": 9454753,
+          "spent": 8367901,
+          "encumbered": null,
+          "share": 0.885,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 821000,
+          "spent": 593584,
+          "encumbered": null,
+          "share": 0.723,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 3644311,
+          "spent": 3098736,
+          "encumbered": null,
+          "share": 0.8503,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 41169981,
+          "spent": 38427518,
+          "encumbered": null,
+          "share": 0.9334,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 250195426,
+          "spent": 233660953,
+          "encumbered": null,
+          "share": 0.9339,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 625603062,
+          "spent": 217619410,
+          "encumbered": null,
+          "share": 0.3479,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 2000783,
+          "spent": 1877520,
+          "encumbered": null,
+          "share": 0.9384,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 10502304,
+          "spent": 8657297,
+          "encumbered": null,
+          "share": 0.8243,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "transit-services",
+          "name": "Transit Services",
+          "original": "Transit Services"
+        },
+        {
+          "budget": 47861433,
+          "spent": 40589419,
+          "encumbered": null,
+          "share": 0.8481,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 101393723,
+          "spent": 88890242,
+          "encumbered": null,
+          "share": 0.8767,
+          "doc": "fy2022-all-funds-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2022-general-fund-department",
+      "fiscalYear": 2022,
+      "status": "ended",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "mesa-open-budget-general-fund",
+      "basis": "The rows whose fund category is \"General Fund\": operating budget and capital improvement program. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, General Fund",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 510228389,
+        "spent": 447650428,
+        "encumbered": null,
+        "share": 0.8774,
+        "doc": "fy2022-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 11806985,
+          "spent": 11163206,
+          "encumbered": null,
+          "share": 0.9455,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 5176024,
+          "spent": 3317291,
+          "encumbered": null,
+          "share": 0.6409,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": -15960578,
+          "spent": -9978447,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 6840953,
+          "spent": 6360893,
+          "encumbered": null,
+          "share": 0.9298,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 849761,
+          "spent": 650119,
+          "encumbered": null,
+          "share": 0.7651,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1077318,
+          "spent": 1037786,
+          "encumbered": null,
+          "share": 0.9633,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 7990094,
+          "spent": 7744151,
+          "encumbered": null,
+          "share": 0.9692,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 1880482,
+          "spent": 1809992,
+          "encumbered": null,
+          "share": 0.9625,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 1908519,
+          "spent": 1663285,
+          "encumbered": null,
+          "share": 0.8715,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 3821164,
+          "spent": 3321331,
+          "encumbered": null,
+          "share": 0.8692,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "community-services",
+          "name": "Community Services",
+          "original": "Community Services"
+        },
+        {
+          "budget": 7886034,
+          "spent": 7817287,
+          "encumbered": null,
+          "share": 0.9913,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 4370786,
+          "spent": 4206843,
+          "encumbered": null,
+          "share": 0.9625,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 87751,
+          "spent": 87703,
+          "encumbered": null,
+          "share": 0.9995,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 8767860,
+          "spent": 7392612,
+          "encumbered": null,
+          "share": 0.8431,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 14956638,
+          "spent": 11623240,
+          "encumbered": null,
+          "share": 0.7771,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "facilities-maintenance",
+          "name": "Facilities Maintenance",
+          "original": "Facilities Maintenance"
+        },
+        {
+          "budget": 3953249,
+          "spent": 3795822,
+          "encumbered": null,
+          "share": 0.9602,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 2124938,
+          "spent": 520854,
+          "encumbered": null,
+          "share": 0.2451,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 4433952,
+          "spent": 4343767,
+          "encumbered": null,
+          "share": 0.9797,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 44853686,
+          "spent": 31801348,
+          "encumbered": null,
+          "share": 0.709,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "innovation-and-technology",
+          "name": "Innovation and Technology",
+          "original": "Innovation and Technology"
+        },
+        {
+          "budget": 7920624,
+          "spent": 7535803,
+          "encumbered": null,
+          "share": 0.9514,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 933604,
+          "spent": 919078,
+          "encumbered": null,
+          "share": 0.9844,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 90145389,
+          "spent": 85440076,
+          "encumbered": null,
+          "share": 0.9478,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire & Medical"
+        },
+        {
+          "budget": 8635881,
+          "spent": 8168248,
+          "encumbered": null,
+          "share": 0.9458,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 821000,
+          "spent": 593584,
+          "encumbered": null,
+          "share": 0.723,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 3620311,
+          "spent": 3098086,
+          "encumbered": null,
+          "share": 0.8558,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 21517280,
+          "spent": 20321813,
+          "encumbered": null,
+          "share": 0.9444,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 203090503,
+          "spent": 197333969,
+          "encumbered": null,
+          "share": 0.9717,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 54602372,
+          "spent": 23556205,
+          "encumbered": null,
+          "share": 0.4314,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 1975783,
+          "spent": 1877520,
+          "encumbered": null,
+          "share": 0.9503,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 22200,
+          "spent": 11608,
+          "encumbered": null,
+          "share": 0.5229,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 117825,
+          "spent": 115356,
+          "encumbered": null,
+          "share": 0.979,
+          "doc": "fy2022-general-fund-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2023-all-funds-department",
+      "fiscalYear": 2023,
+      "status": "ended",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "all_funds",
+      "basisKey": "mesa-open-budget-all",
+      "basis": "Every row of the dataset for the fiscal year: the operating budget and the capital improvement program, in every fund the City budgets. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, all funds",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 2300009215,
+        "spent": 1598389004,
+        "encumbered": null,
+        "share": 0.6949,
+        "doc": "fy2023-all-funds-department-total"
+      },
+      "lines": [
+        {
+          "budget": 24828859,
+          "spent": 19572965,
+          "encumbered": null,
+          "share": 0.7883,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture"
+        },
+        {
+          "budget": 15684038,
+          "spent": 14850912,
+          "encumbered": null,
+          "share": 0.9469,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 134567696,
+          "spent": 58399559,
+          "encumbered": null,
+          "share": 0.434,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": 284427870,
+          "spent": 236992045,
+          "encumbered": null,
+          "share": 0.8332,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 17351169,
+          "spent": 16417540,
+          "encumbered": null,
+          "share": 0.9462,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 813390,
+          "spent": 798387,
+          "encumbered": null,
+          "share": 0.9816,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1529779,
+          "spent": 1371965,
+          "encumbered": null,
+          "share": 0.8968,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 9882524,
+          "spent": 8963483,
+          "encumbered": null,
+          "share": 0.907,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 2077479,
+          "spent": 1924671,
+          "encumbered": null,
+          "share": 0.9264,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 4304198,
+          "spent": 3485498,
+          "encumbered": null,
+          "share": 0.8098,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 64298285,
+          "spent": 30963632,
+          "encumbered": null,
+          "share": 0.4816,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "community-services",
+          "name": "Community Services",
+          "original": "Community Services"
+        },
+        {
+          "budget": 15967575,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "contingencies",
+          "name": "Contingencies",
+          "original": "Contingencies"
+        },
+        {
+          "budget": 2,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "data-and-performance-management",
+          "name": "Data and Performance Management",
+          "original": "Data and Performance Management"
+        },
+        {
+          "budget": 11300339,
+          "spent": 9823130,
+          "encumbered": null,
+          "share": 0.8693,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 8571691,
+          "spent": 7221221,
+          "encumbered": null,
+          "share": 0.8424,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 69802578,
+          "spent": 68662517,
+          "encumbered": null,
+          "share": 0.9837,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 10385363,
+          "spent": 8819337,
+          "encumbered": null,
+          "share": 0.8492,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 1892300,
+          "spent": 1199166,
+          "encumbered": null,
+          "share": 0.6337,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "environmental-and-sustainability",
+          "name": "Environmental and Sustainability",
+          "original": "Environmental and Sustainability"
+        },
+        {
+          "budget": 42236161,
+          "spent": 39866692,
+          "encumbered": null,
+          "share": 0.9439,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "environmental-management-and-sustainability",
+          "name": "Environmental Management and Sustainability",
+          "original": "Environmental Management and Sustainability"
+        },
+        {
+          "budget": 16658588,
+          "spent": 14318213,
+          "encumbered": null,
+          "share": 0.8595,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "facilities-maintenance",
+          "name": "Facilities Maintenance",
+          "original": "Facilities Maintenance"
+        },
+        {
+          "budget": 2184000,
+          "spent": 2000973,
+          "encumbered": null,
+          "share": 0.9162,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "falcon-field-airport",
+          "name": "Falcon Field Airport",
+          "original": "Falcon Field Airport"
+        },
+        {
+          "budget": 4345948,
+          "spent": 4307580,
+          "encumbered": null,
+          "share": 0.9912,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 73284395,
+          "spent": 38471087,
+          "encumbered": null,
+          "share": 0.525,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 122151779,
+          "spent": 111029936,
+          "encumbered": null,
+          "share": 0.909,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 61998658,
+          "spent": 35043109,
+          "encumbered": null,
+          "share": 0.5652,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "innovation-and-technology",
+          "name": "Innovation and Technology",
+          "original": "Innovation and Technology"
+        },
+        {
+          "budget": 8932069,
+          "spent": 8080582,
+          "encumbered": null,
+          "share": 0.9047,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 981779,
+          "spent": 955655,
+          "encumbered": null,
+          "share": 0.9734,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 131700873,
+          "spent": 123086589,
+          "encumbered": null,
+          "share": 0.9346,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire & Medical"
+        },
+        {
+          "budget": 9911586,
+          "spent": 8900450,
+          "encumbered": null,
+          "share": 0.898,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 853000,
+          "spent": 777192,
+          "encumbered": null,
+          "share": 0.9111,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 4070277,
+          "spent": 3317022,
+          "encumbered": null,
+          "share": 0.8149,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 46159641,
+          "spent": 42226352,
+          "encumbered": null,
+          "share": 0.9148,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 268170697,
+          "spent": 250394470,
+          "encumbered": null,
+          "share": 0.9337,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 646568429,
+          "spent": 268580393,
+          "encumbered": null,
+          "share": 0.4154,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 2462482,
+          "spent": 2306831,
+          "encumbered": null,
+          "share": 0.9368,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 18811017,
+          "spent": 14110110,
+          "encumbered": null,
+          "share": 0.7501,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "transit-services",
+          "name": "Transit Services",
+          "original": "Transit Services"
+        },
+        {
+          "budget": 50242289,
+          "spent": 43784576,
+          "encumbered": null,
+          "share": 0.8715,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 110600412,
+          "spent": 97365163,
+          "encumbered": null,
+          "share": 0.8803,
+          "doc": "fy2023-all-funds-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2023-general-fund-department",
+      "fiscalYear": 2023,
+      "status": "ended",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "mesa-open-budget-general-fund",
+      "basis": "The rows whose fund category is \"General Fund\": operating budget and capital improvement program. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, General Fund",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 616488667,
+        "spent": 482491605,
+        "encumbered": null,
+        "share": 0.7826,
+        "doc": "fy2023-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 0,
+          "spent": -5,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture"
+        },
+        {
+          "budget": 12558918,
+          "spent": 12087038,
+          "encumbered": null,
+          "share": 0.9624,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 5663905,
+          "spent": 3923802,
+          "encumbered": null,
+          "share": 0.6928,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": -18542040,
+          "spent": -15080493,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 7362769,
+          "spent": 6878169,
+          "encumbered": null,
+          "share": 0.9342,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 813390,
+          "spent": 798387,
+          "encumbered": null,
+          "share": 0.9816,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1525021,
+          "spent": 1371900,
+          "encumbered": null,
+          "share": 0.8996,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 8945573,
+          "spent": 8481404,
+          "encumbered": null,
+          "share": 0.9481,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 1978074,
+          "spent": 1869815,
+          "encumbered": null,
+          "share": 0.9453,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 2108820,
+          "spent": 1745968,
+          "encumbered": null,
+          "share": 0.8279,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 3940650,
+          "spent": 3804022,
+          "encumbered": null,
+          "share": 0.9653,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "community-services",
+          "name": "Community Services",
+          "original": "Community Services"
+        },
+        {
+          "budget": 2,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "data-and-performance-management",
+          "name": "Data and Performance Management",
+          "original": "Data and Performance Management"
+        },
+        {
+          "budget": 9598305,
+          "spent": 8903582,
+          "encumbered": null,
+          "share": 0.9276,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 4628879,
+          "spent": 4487128,
+          "encumbered": null,
+          "share": 0.9694,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 116507,
+          "spent": 112448,
+          "encumbered": null,
+          "share": 0.9652,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 9920917,
+          "spent": 8629033,
+          "encumbered": null,
+          "share": 0.8698,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 0,
+          "spent": -313,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "environmental-management-and-sustainability",
+          "name": "Environmental Management and Sustainability",
+          "original": "Environmental Management and Sustainability"
+        },
+        {
+          "budget": 15345786,
+          "spent": 13288932,
+          "encumbered": null,
+          "share": 0.866,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "facilities-maintenance",
+          "name": "Facilities Maintenance",
+          "original": "Facilities Maintenance"
+        },
+        {
+          "budget": 4088975,
+          "spent": 4088864,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 3863869,
+          "spent": 1197055,
+          "encumbered": null,
+          "share": 0.3098,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 5093876,
+          "spent": 5008353,
+          "encumbered": null,
+          "share": 0.9832,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 52522092,
+          "spent": 35002500,
+          "encumbered": null,
+          "share": 0.6664,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "innovation-and-technology",
+          "name": "Innovation and Technology",
+          "original": "Innovation and Technology"
+        },
+        {
+          "budget": 8412544,
+          "spent": 7854051,
+          "encumbered": null,
+          "share": 0.9336,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 981779,
+          "spent": 955655,
+          "encumbered": null,
+          "share": 0.9734,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 94345174,
+          "spent": 90271312,
+          "encumbered": null,
+          "share": 0.9568,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire & Medical"
+        },
+        {
+          "budget": 9269281,
+          "spent": 8629628,
+          "encumbered": null,
+          "share": 0.931,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 853000,
+          "spent": 777192,
+          "encumbered": null,
+          "share": 0.9111,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 4045536,
+          "spent": 3317022,
+          "encumbered": null,
+          "share": 0.8199,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 24883426,
+          "spent": 23576728,
+          "encumbered": null,
+          "share": 0.9475,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 215823550,
+          "spent": 207687472,
+          "encumbered": null,
+          "share": 0.9623,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 123736593,
+          "spent": 30391378,
+          "encumbered": null,
+          "share": 0.2456,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 2462482,
+          "spent": 2306831,
+          "encumbered": null,
+          "share": 0.9368,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 23348,
+          "spent": 11762,
+          "encumbered": null,
+          "share": 0.5038,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 117666,
+          "spent": 114985,
+          "encumbered": null,
+          "share": 0.9772,
+          "doc": "fy2023-general-fund-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2024-all-funds-department",
+      "fiscalYear": 2024,
+      "status": "ended",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "all_funds",
+      "basisKey": "mesa-open-budget-all",
+      "basis": "Every row of the dataset for the fiscal year: the operating budget and the capital improvement program, in every fund the City budgets. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, all funds",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 2560000000,
+        "spent": 1701482445,
+        "encumbered": null,
+        "share": 0.6646,
+        "doc": "fy2024-all-funds-department-total"
+      },
+      "lines": [
+        {
+          "budget": 25398981,
+          "spent": 21305436,
+          "encumbered": null,
+          "share": 0.8388,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture"
+        },
+        {
+          "budget": 16414448,
+          "spent": 14869705,
+          "encumbered": null,
+          "share": 0.9059,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 102601757,
+          "spent": 24984945,
+          "encumbered": null,
+          "share": 0.2435,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": 229406900,
+          "spent": 182952095,
+          "encumbered": null,
+          "share": 0.7975,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 18757886,
+          "spent": 16353817,
+          "encumbered": null,
+          "share": 0.8718,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 877320,
+          "spent": 871821,
+          "encumbered": null,
+          "share": 0.9937,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1044118,
+          "spent": 1034980,
+          "encumbered": null,
+          "share": 0.9912,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 11701124,
+          "spent": 10912318,
+          "encumbered": null,
+          "share": 0.9326,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 2261427,
+          "spent": 2027804,
+          "encumbered": null,
+          "share": 0.8967,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 4403323,
+          "spent": 3755161,
+          "encumbered": null,
+          "share": 0.8528,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 71073654,
+          "spent": 41827732,
+          "encumbered": null,
+          "share": 0.5885,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "community-services",
+          "name": "Community Services",
+          "original": "Community Services"
+        },
+        {
+          "budget": 3773366,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "contingencies",
+          "name": "Contingencies",
+          "original": "Contingencies"
+        },
+        {
+          "budget": 2287540,
+          "spent": 1870123,
+          "encumbered": null,
+          "share": 0.8175,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "data-and-performance-management",
+          "name": "Data and Performance Management",
+          "original": "Data and Performance Management"
+        },
+        {
+          "budget": 59498227,
+          "spent": 41230848,
+          "encumbered": null,
+          "share": 0.693,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "department-of-innovation-and-technology",
+          "name": "Department of Innovation and Technology",
+          "original": "Department of Innovation & Technology"
+        },
+        {
+          "budget": 13148120,
+          "spent": 11175781,
+          "encumbered": null,
+          "share": 0.85,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 8994212,
+          "spent": 7254389,
+          "encumbered": null,
+          "share": 0.8066,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 66095418,
+          "spent": 64491670,
+          "encumbered": null,
+          "share": 0.9757,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 12329799,
+          "spent": 10374817,
+          "encumbered": null,
+          "share": 0.8414,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 4129385,
+          "spent": 2756423,
+          "encumbered": null,
+          "share": 0.6675,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "environmental-and-sustainability",
+          "name": "Environmental and Sustainability",
+          "original": "Environmental and Sustainability"
+        },
+        {
+          "budget": 17697621,
+          "spent": 15256454,
+          "encumbered": null,
+          "share": 0.8621,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "facilities-management",
+          "name": "Facilities Management",
+          "original": "Facilities Management"
+        },
+        {
+          "budget": 2366590,
+          "spent": 2114012,
+          "encumbered": null,
+          "share": 0.8933,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "falcon-field-airport",
+          "name": "Falcon Field Airport",
+          "original": "Falcon Field Airport"
+        },
+        {
+          "budget": 4971053,
+          "spent": 4763505,
+          "encumbered": null,
+          "share": 0.9582,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 89667784,
+          "spent": 47950315,
+          "encumbered": null,
+          "share": 0.5348,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 128143163,
+          "spent": 126043816,
+          "encumbered": null,
+          "share": 0.9836,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 14684647,
+          "spent": 8804346,
+          "encumbered": null,
+          "share": 0.5996,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 1009859,
+          "spent": 979347,
+          "encumbered": null,
+          "share": 0.9698,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 150993782,
+          "spent": 139574604,
+          "encumbered": null,
+          "share": 0.9244,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire and Medical"
+        },
+        {
+          "budget": 10377020,
+          "spent": 9635617,
+          "encumbered": null,
+          "share": 0.9286,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 946149,
+          "spent": 820161,
+          "encumbered": null,
+          "share": 0.8668,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 2043526,
+          "spent": 1879367,
+          "encumbered": null,
+          "share": 0.9197,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 50957947,
+          "spent": 47238832,
+          "encumbered": null,
+          "share": 0.927,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 301691433,
+          "spent": 277447231,
+          "encumbered": null,
+          "share": 0.9196,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 884394890,
+          "spent": 330972547,
+          "encumbered": null,
+          "share": 0.3742,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 2581552,
+          "spent": 2537615,
+          "encumbered": null,
+          "share": 0.983,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 42831085,
+          "spent": 40219761,
+          "encumbered": null,
+          "share": 0.939,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "solid-waste",
+          "name": "Solid Waste",
+          "original": "Solid Waste"
+        },
+        {
+          "budget": 24842953,
+          "spent": 23740515,
+          "encumbered": null,
+          "share": 0.9556,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "transit-services",
+          "name": "Transit Services",
+          "original": "Transit Services"
+        },
+        {
+          "budget": 54007858,
+          "spent": 50461437,
+          "encumbered": null,
+          "share": 0.9343,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 121594084,
+          "spent": 110993098,
+          "encumbered": null,
+          "share": 0.9128,
+          "doc": "fy2024-all-funds-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2024-general-fund-department",
+      "fiscalYear": 2024,
+      "status": "ended",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "mesa-open-budget-general-fund",
+      "basis": "The rows whose fund category is \"General Fund\": operating budget and capital improvement program. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, General Fund",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 705239379,
+        "spent": 543190989,
+        "encumbered": null,
+        "share": 0.7702,
+        "doc": "fy2024-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 206282,
+          "spent": 183252,
+          "encumbered": null,
+          "share": 0.8884,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture"
+        },
+        {
+          "budget": 14303014,
+          "spent": 13022252,
+          "encumbered": null,
+          "share": 0.9105,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 5961740,
+          "spent": 2486137,
+          "encumbered": null,
+          "share": 0.417,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": -23618055,
+          "spent": -16998148,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 7628860,
+          "spent": 7088518,
+          "encumbered": null,
+          "share": 0.9292,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 877320,
+          "spent": 871821,
+          "encumbered": null,
+          "share": 0.9937,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1039360,
+          "spent": 1034308,
+          "encumbered": null,
+          "share": 0.9951,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 10742250,
+          "spent": 10284054,
+          "encumbered": null,
+          "share": 0.9573,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 2219866,
+          "spent": 1986369,
+          "encumbered": null,
+          "share": 0.8948,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 1763441,
+          "spent": 1637214,
+          "encumbered": null,
+          "share": 0.9284,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 5490282,
+          "spent": 4518769,
+          "encumbered": null,
+          "share": 0.823,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "community-services",
+          "name": "Community Services",
+          "original": "Community Services"
+        },
+        {
+          "budget": 2071978,
+          "spent": 1740035,
+          "encumbered": null,
+          "share": 0.8398,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "data-and-performance-management",
+          "name": "Data and Performance Management",
+          "original": "Data and Performance Management"
+        },
+        {
+          "budget": 58753620,
+          "spent": 41202276,
+          "encumbered": null,
+          "share": 0.7013,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "department-of-innovation-and-technology",
+          "name": "Department of Innovation and Technology",
+          "original": "Department of Innovation & Technology"
+        },
+        {
+          "budget": 10166082,
+          "spent": 9307127,
+          "encumbered": null,
+          "share": 0.9155,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 4865137,
+          "spent": 4504315,
+          "encumbered": null,
+          "share": 0.9258,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 317101,
+          "spent": 268164,
+          "encumbered": null,
+          "share": 0.8457,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 11730436,
+          "spent": 10060237,
+          "encumbered": null,
+          "share": 0.8576,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 205280,
+          "spent": 65168,
+          "encumbered": null,
+          "share": 0.3175,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "environmental-and-sustainability",
+          "name": "Environmental and Sustainability",
+          "original": "Environmental and Sustainability"
+        },
+        {
+          "budget": 16137863,
+          "spent": 14201343,
+          "encumbered": null,
+          "share": 0.88,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "facilities-management",
+          "name": "Facilities Management",
+          "original": "Facilities Management"
+        },
+        {
+          "budget": 4719050,
+          "spent": 4623764,
+          "encumbered": null,
+          "share": 0.9798,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 6125557,
+          "spent": 1122034,
+          "encumbered": null,
+          "share": 0.1832,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 5323628,
+          "spent": 5076168,
+          "encumbered": null,
+          "share": 0.9535,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 14299647,
+          "spent": 8613078,
+          "encumbered": null,
+          "share": 0.6023,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 1009859,
+          "spent": 979347,
+          "encumbered": null,
+          "share": 0.9698,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 106247862,
+          "spent": 101009507,
+          "encumbered": null,
+          "share": 0.9507,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire and Medical"
+        },
+        {
+          "budget": 9888507,
+          "spent": 9227277,
+          "encumbered": null,
+          "share": 0.9331,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 946149,
+          "spent": 820161,
+          "encumbered": null,
+          "share": 0.8668,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 2018285,
+          "spent": 1879367,
+          "encumbered": null,
+          "share": 0.9312,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 28532376,
+          "spent": 27447869,
+          "encumbered": null,
+          "share": 0.962,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 240736789,
+          "spent": 229012639,
+          "encumbered": null,
+          "share": 0.9513,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 151769672,
+          "spent": 43234857,
+          "encumbered": null,
+          "share": 0.2849,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 2581552,
+          "spent": 2537615,
+          "encumbered": null,
+          "share": 0.983,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 53302,
+          "spent": 25536,
+          "encumbered": null,
+          "share": 0.4791,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 125288,
+          "spent": 118560,
+          "encumbered": null,
+          "share": 0.9463,
+          "doc": "fy2024-general-fund-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2025-all-funds-department",
+      "fiscalYear": 2025,
+      "status": "ended",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "all_funds",
+      "basisKey": "mesa-open-budget-all",
+      "basis": "Every row of the dataset for the fiscal year: the operating budget and the capital improvement program, in every fund the City budgets. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, all funds",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 2690000000,
+        "spent": 1996776010,
+        "encumbered": null,
+        "share": 0.7423,
+        "doc": "fy2025-all-funds-department-total"
+      },
+      "lines": [
+        {
+          "budget": 26879122,
+          "spent": 23579378,
+          "encumbered": null,
+          "share": 0.8772,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture"
+        },
+        {
+          "budget": 16011738,
+          "spent": 15480698,
+          "encumbered": null,
+          "share": 0.9668,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 78294891,
+          "spent": 36187809,
+          "encumbered": null,
+          "share": 0.4622,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": 247044296,
+          "spent": 201654204,
+          "encumbered": null,
+          "share": 0.8163,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 19585656,
+          "spent": 17968371,
+          "encumbered": null,
+          "share": 0.9174,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 871000,
+          "spent": 876072,
+          "encumbered": null,
+          "share": 1.0058,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1606000,
+          "spent": 1507212,
+          "encumbered": null,
+          "share": 0.9385,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 11738400,
+          "spent": 10905070,
+          "encumbered": null,
+          "share": 0.929,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 2422472,
+          "spent": 2254935,
+          "encumbered": null,
+          "share": 0.9308,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 4667981,
+          "spent": 3820731,
+          "encumbered": null,
+          "share": 0.8185,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 61613469,
+          "spent": 39190489,
+          "encumbered": null,
+          "share": 0.6361,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "community-services",
+          "name": "Community Services",
+          "original": "Community Services"
+        },
+        {
+          "budget": 28989683,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "contingencies",
+          "name": "Contingencies",
+          "original": "Contingencies"
+        },
+        {
+          "budget": 2377450,
+          "spent": 1890440,
+          "encumbered": null,
+          "share": 0.7952,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "data-and-performance-management",
+          "name": "Data and Performance Management",
+          "original": "Data and Performance Management"
+        },
+        {
+          "budget": 60829150,
+          "spent": 43671171,
+          "encumbered": null,
+          "share": 0.7179,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "department-of-innovation-and-technology",
+          "name": "Department of Innovation and Technology",
+          "original": "Department of Innovation & Technology"
+        },
+        {
+          "budget": 12950835,
+          "spent": 11456662,
+          "encumbered": null,
+          "share": 0.8846,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 8568000,
+          "spent": 7191475,
+          "encumbered": null,
+          "share": 0.8393,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 70795551,
+          "spent": 66410081,
+          "encumbered": null,
+          "share": 0.9381,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 15084909,
+          "spent": 12059748,
+          "encumbered": null,
+          "share": 0.7995,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 5779511,
+          "spent": 3801830,
+          "encumbered": null,
+          "share": 0.6578,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "environmental-and-sustainability",
+          "name": "Environmental and Sustainability",
+          "original": "Environmental and Sustainability"
+        },
+        {
+          "budget": 21467120,
+          "spent": 16316396,
+          "encumbered": null,
+          "share": 0.7601,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "facilities-management",
+          "name": "Facilities Management",
+          "original": "Facilities Management"
+        },
+        {
+          "budget": 2418356,
+          "spent": 2258619,
+          "encumbered": null,
+          "share": 0.9339,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "falcon-field-airport",
+          "name": "Falcon Field Airport",
+          "original": "Falcon Field Airport"
+        },
+        {
+          "budget": 5040000,
+          "spent": 4945493,
+          "encumbered": null,
+          "share": 0.9812,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 94747718,
+          "spent": 62866361,
+          "encumbered": null,
+          "share": 0.6635,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 151158431,
+          "spent": 149032878,
+          "encumbered": null,
+          "share": 0.9859,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 14987292,
+          "spent": 10468959,
+          "encumbered": null,
+          "share": 0.6985,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 1050564,
+          "spent": 968436,
+          "encumbered": null,
+          "share": 0.9218,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 159884281,
+          "spent": 143483865,
+          "encumbered": null,
+          "share": 0.8974,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire and Medical"
+        },
+        {
+          "budget": 10977125,
+          "spent": 9943469,
+          "encumbered": null,
+          "share": 0.9058,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 1379500,
+          "spent": 981385,
+          "encumbered": null,
+          "share": 0.7114,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 2093500,
+          "spent": 2022047,
+          "encumbered": null,
+          "share": 0.9659,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 56806599,
+          "spent": 54008151,
+          "encumbered": null,
+          "share": 0.9507,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 322805749,
+          "spent": 292608443,
+          "encumbered": null,
+          "share": 0.9065,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 895140954,
+          "spent": 506049070,
+          "encumbered": null,
+          "share": 0.5653,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 2805000,
+          "spent": 2786962,
+          "encumbered": null,
+          "share": 0.9936,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 48130539,
+          "spent": 42670199,
+          "encumbered": null,
+          "share": 0.8866,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "solid-waste",
+          "name": "Solid Waste",
+          "original": "Solid Waste"
+        },
+        {
+          "budget": 26746512,
+          "spent": 25722079,
+          "encumbered": null,
+          "share": 0.9617,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "transit-services",
+          "name": "Transit Services",
+          "original": "Transit Services"
+        },
+        {
+          "budget": 53462860,
+          "spent": 50871185,
+          "encumbered": null,
+          "share": 0.9515,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 142787787,
+          "spent": 118865638,
+          "encumbered": null,
+          "share": 0.8325,
+          "doc": "fy2025-all-funds-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2025-general-fund-department",
+      "fiscalYear": 2025,
+      "status": "ended",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "mesa-open-budget-general-fund",
+      "basis": "The rows whose fund category is \"General Fund\": operating budget and capital improvement program. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, General Fund",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 739214859,
+        "spent": 575851122,
+        "encumbered": null,
+        "share": 0.779,
+        "doc": "fy2025-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 236900,
+          "spent": 214787,
+          "encumbered": null,
+          "share": 0.9067,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture"
+        },
+        {
+          "budget": 14075181,
+          "spent": 13721592,
+          "encumbered": null,
+          "share": 0.9749,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 7378328,
+          "spent": 4174406,
+          "encumbered": null,
+          "share": 0.5658,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": -26794715,
+          "spent": -15680950,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 8121654,
+          "spent": 7695467,
+          "encumbered": null,
+          "share": 0.9475,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 871000,
+          "spent": 876072,
+          "encumbered": null,
+          "share": 1.0058,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1601242,
+          "spent": 1507044,
+          "encumbered": null,
+          "share": 0.9412,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 10695557,
+          "spent": 10133060,
+          "encumbered": null,
+          "share": 0.9474,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 2219908,
+          "spent": 2116079,
+          "encumbered": null,
+          "share": 0.9532,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 1742738,
+          "spent": 1651416,
+          "encumbered": null,
+          "share": 0.9476,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 5953604,
+          "spent": 4911503,
+          "encumbered": null,
+          "share": 0.825,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "community-services",
+          "name": "Community Services",
+          "original": "Community Services"
+        },
+        {
+          "budget": 2126800,
+          "spent": 1639819,
+          "encumbered": null,
+          "share": 0.771,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "data-and-performance-management",
+          "name": "Data and Performance Management",
+          "original": "Data and Performance Management"
+        },
+        {
+          "budget": 60109629,
+          "spent": 43559688,
+          "encumbered": null,
+          "share": 0.7247,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "department-of-innovation-and-technology",
+          "name": "Department of Innovation and Technology",
+          "original": "Department of Innovation & Technology"
+        },
+        {
+          "budget": 10472139,
+          "spent": 9553280,
+          "encumbered": null,
+          "share": 0.9123,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 5259034,
+          "spent": 4675046,
+          "encumbered": null,
+          "share": 0.889,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 480826,
+          "spent": 405844,
+          "encumbered": null,
+          "share": 0.8441,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 14194054,
+          "spent": 11724873,
+          "encumbered": null,
+          "share": 0.826,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 211367,
+          "spent": 144874,
+          "encumbered": null,
+          "share": 0.6854,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "environmental-and-sustainability",
+          "name": "Environmental and Sustainability",
+          "original": "Environmental and Sustainability"
+        },
+        {
+          "budget": 19577183,
+          "spent": 14714627,
+          "encumbered": null,
+          "share": 0.7516,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "facilities-management",
+          "name": "Facilities Management",
+          "original": "Facilities Management"
+        },
+        {
+          "budget": 4694242,
+          "spent": 4657713,
+          "encumbered": null,
+          "share": 0.9922,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 4704376,
+          "spent": 3117964,
+          "encumbered": null,
+          "share": 0.6628,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 5691087,
+          "spent": 5488910,
+          "encumbered": null,
+          "share": 0.9645,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 14607292,
+          "spent": 10404378,
+          "encumbered": null,
+          "share": 0.7123,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 1050564,
+          "spent": 968436,
+          "encumbered": null,
+          "share": 0.9218,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 110833424,
+          "spent": 100757134,
+          "encumbered": null,
+          "share": 0.9091,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire and Medical"
+        },
+        {
+          "budget": 10409092,
+          "spent": 9585761,
+          "encumbered": null,
+          "share": 0.9209,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 1379500,
+          "spent": 981385,
+          "encumbered": null,
+          "share": 0.7114,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 2068259,
+          "spent": 2022047,
+          "encumbered": null,
+          "share": 0.9777,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 32387037,
+          "spent": 30981833,
+          "encumbered": null,
+          "share": 0.9566,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 245128896,
+          "spent": 232841584,
+          "encumbered": null,
+          "share": 0.9499,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 164585683,
+          "spent": 53307858,
+          "encumbered": null,
+          "share": 0.3239,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 2805000,
+          "spent": 2786962,
+          "encumbered": null,
+          "share": 0.9936,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 199727,
+          "spent": 73931,
+          "encumbered": null,
+          "share": 0.3702,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 138250,
+          "spent": 136698,
+          "encumbered": null,
+          "share": 0.9888,
+          "doc": "fy2025-general-fund-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2026-all-funds-department",
+      "fiscalYear": 2026,
+      "status": "ended",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "all_funds",
+      "basisKey": "mesa-open-budget-all",
+      "basis": "Every row of the dataset for the fiscal year: the operating budget and the capital improvement program, in every fund the City budgets. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, all funds",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 2790000000,
+        "spent": 2284129137,
+        "encumbered": null,
+        "share": 0.8187,
+        "doc": "fy2026-all-funds-department-total"
+      },
+      "lines": [
+        {
+          "budget": 26666720,
+          "spent": 23911898,
+          "encumbered": null,
+          "share": 0.8967,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture"
+        },
+        {
+          "budget": 16709896,
+          "spent": 15973221,
+          "encumbered": null,
+          "share": 0.9559,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 72336844,
+          "spent": 38934879,
+          "encumbered": null,
+          "share": 0.5382,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": 250853547,
+          "spent": 439071093,
+          "encumbered": null,
+          "share": 1.7503,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 20532192,
+          "spent": 17693791,
+          "encumbered": null,
+          "share": 0.8618,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 912892,
+          "spent": 903125,
+          "encumbered": null,
+          "share": 0.9893,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1246200,
+          "spent": 1218295,
+          "encumbered": null,
+          "share": 0.9776,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 12856046,
+          "spent": 12628303,
+          "encumbered": null,
+          "share": 0.9823,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 2510280,
+          "spent": 2287324,
+          "encumbered": null,
+          "share": 0.9112,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 5112050,
+          "spent": 4099541,
+          "encumbered": null,
+          "share": 0.8019,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 63024149,
+          "spent": 38164828,
+          "encumbered": null,
+          "share": 0.6056,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "community-and-housing-services",
+          "name": "Community and Housing Services",
+          "original": "Community and Housing Services"
+        },
+        {
+          "budget": 40040562,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "contingencies",
+          "name": "Contingencies",
+          "original": "Contingencies"
+        },
+        {
+          "budget": 437645,
+          "spent": 437645,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "data-and-performance-management",
+          "name": "Data and Performance Management",
+          "original": "Data and Performance Management"
+        },
+        {
+          "budget": 67476108,
+          "spent": 47330041,
+          "encumbered": null,
+          "share": 0.7014,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "department-of-innovation-and-technology",
+          "name": "Department of Innovation and Technology",
+          "original": "Department of Innovation & Technology"
+        },
+        {
+          "budget": 12969610,
+          "spent": 11605236,
+          "encumbered": null,
+          "share": 0.8948,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 8451400,
+          "spent": 7880962,
+          "encumbered": null,
+          "share": 0.9325,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 66271195,
+          "spent": 56377656,
+          "encumbered": null,
+          "share": 0.8507,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 14626258,
+          "spent": 9610197,
+          "encumbered": null,
+          "share": 0.6571,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 4967589,
+          "spent": 3324539,
+          "encumbered": null,
+          "share": 0.6692,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "environmental-and-sustainability",
+          "name": "Environmental and Sustainability",
+          "original": "Environmental and Sustainability"
+        },
+        {
+          "budget": 19787001,
+          "spent": 18382832,
+          "encumbered": null,
+          "share": 0.929,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "facilities-management",
+          "name": "Facilities Management",
+          "original": "Facilities Management"
+        },
+        {
+          "budget": 2823020,
+          "spent": 2867697,
+          "encumbered": null,
+          "share": 1.0158,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "falcon-field-airport",
+          "name": "Falcon Field Airport",
+          "original": "Falcon Field Airport"
+        },
+        {
+          "budget": 5188000,
+          "spent": 4954668,
+          "encumbered": null,
+          "share": 0.955,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 71028826,
+          "spent": 45260044,
+          "encumbered": null,
+          "share": 0.6372,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 168178529,
+          "spent": 165895423,
+          "encumbered": null,
+          "share": 0.9864,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 14278534,
+          "spent": 13106535,
+          "encumbered": null,
+          "share": 0.9179,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 1023000,
+          "spent": 979176,
+          "encumbered": null,
+          "share": 0.9572,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 178378768,
+          "spent": 167059594,
+          "encumbered": null,
+          "share": 0.9365,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire and Medical"
+        },
+        {
+          "budget": 23810116,
+          "spent": 21651634,
+          "encumbered": null,
+          "share": 0.9093,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "mesa-public-safety-support",
+          "name": "Mesa Public Safety Support",
+          "original": "Mesa Public Safety Support"
+        },
+        {
+          "budget": 11340689,
+          "spent": 10198315,
+          "encumbered": null,
+          "share": 0.8993,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 1398373,
+          "spent": 1168794,
+          "encumbered": null,
+          "share": 0.8358,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 2198000,
+          "spent": 2131357,
+          "encumbered": null,
+          "share": 0.9697,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 1980857,
+          "spent": 1513590,
+          "encumbered": null,
+          "share": 0.7641,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "office-of-urban-transformation",
+          "name": "Office of Urban Transformation",
+          "original": "Office of Urban Transformation"
+        },
+        {
+          "budget": 56028034,
+          "spent": 51067953,
+          "encumbered": null,
+          "share": 0.9115,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 319674890,
+          "spent": 289530350,
+          "encumbered": null,
+          "share": 0.9057,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 947029528,
+          "spent": 513549647,
+          "encumbered": null,
+          "share": 0.5423,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 2698000,
+          "spent": 2570814,
+          "encumbered": null,
+          "share": 0.9529,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 50833000,
+          "spent": 43345081,
+          "encumbered": null,
+          "share": 0.8527,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "solid-waste",
+          "name": "Solid Waste",
+          "original": "Solid Waste"
+        },
+        {
+          "budget": 30329643,
+          "spent": 24102334,
+          "encumbered": null,
+          "share": 0.7947,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "transit-services",
+          "name": "Transit Services",
+          "original": "Transit Services"
+        },
+        {
+          "budget": 54308991,
+          "spent": 49851793,
+          "encumbered": null,
+          "share": 0.9179,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 139683018,
+          "spent": 123488929,
+          "encumbered": null,
+          "share": 0.8841,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2026-general-fund-department",
+      "fiscalYear": 2026,
+      "status": "ended",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "mesa-open-budget-general-fund",
+      "basis": "The rows whose fund category is \"General Fund\": operating budget and capital improvement program. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, General Fund",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 785311116,
+        "spent": 616700091,
+        "encumbered": null,
+        "share": 0.7853,
+        "doc": "fy2026-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 287183,
+          "spent": 260670,
+          "encumbered": null,
+          "share": 0.9077,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture"
+        },
+        {
+          "budget": 14711472,
+          "spent": 14095512,
+          "encumbered": null,
+          "share": 0.9581,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 6542641,
+          "spent": 2995020,
+          "encumbered": null,
+          "share": 0.4578,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": -21438616,
+          "spent": -13861590,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 8440815,
+          "spent": 8266340,
+          "encumbered": null,
+          "share": 0.9793,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 912892,
+          "spent": 903125,
+          "encumbered": null,
+          "share": 0.9893,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1241442,
+          "spent": 1218169,
+          "encumbered": null,
+          "share": 0.9813,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 12061494,
+          "spent": 11896612,
+          "encumbered": null,
+          "share": 0.9863,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 2335756,
+          "spent": 2116282,
+          "encumbered": null,
+          "share": 0.906,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 1862503,
+          "spent": 1735112,
+          "encumbered": null,
+          "share": 0.9316,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 7668988,
+          "spent": 5649781,
+          "encumbered": null,
+          "share": 0.7367,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "community-and-housing-services",
+          "name": "Community and Housing Services",
+          "original": "Community and Housing Services"
+        },
+        {
+          "budget": 372478,
+          "spent": 372478,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "data-and-performance-management",
+          "name": "Data and Performance Management",
+          "original": "Data and Performance Management"
+        },
+        {
+          "budget": 66674933,
+          "spent": 47169546,
+          "encumbered": null,
+          "share": 0.7075,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "department-of-innovation-and-technology",
+          "name": "Department of Innovation and Technology",
+          "original": "Department of Innovation & Technology"
+        },
+        {
+          "budget": 11053475,
+          "spent": 10073660,
+          "encumbered": null,
+          "share": 0.9114,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 5358691,
+          "spent": 5194589,
+          "encumbered": null,
+          "share": 0.9694,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 563990,
+          "spent": 232278,
+          "encumbered": null,
+          "share": 0.4118,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 13507281,
+          "spent": 9214354,
+          "encumbered": null,
+          "share": 0.6822,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 164188,
+          "spent": 107307,
+          "encumbered": null,
+          "share": 0.6536,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "environmental-and-sustainability",
+          "name": "Environmental and Sustainability",
+          "original": "Environmental and Sustainability"
+        },
+        {
+          "budget": 18368973,
+          "spent": 16969262,
+          "encumbered": null,
+          "share": 0.9238,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "facilities-management",
+          "name": "Facilities Management",
+          "original": "Facilities Management"
+        },
+        {
+          "budget": 4913440,
+          "spent": 4823851,
+          "encumbered": null,
+          "share": 0.9818,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 2307098,
+          "spent": 703099,
+          "encumbered": null,
+          "share": 0.3048,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 6041855,
+          "spent": 5918681,
+          "encumbered": null,
+          "share": 0.9796,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 13858534,
+          "spent": 13027145,
+          "encumbered": null,
+          "share": 0.94,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 1023000,
+          "spent": 979176,
+          "encumbered": null,
+          "share": 0.9572,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 118013944,
+          "spent": 112381330,
+          "encumbered": null,
+          "share": 0.9523,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire and Medical"
+        },
+        {
+          "budget": 22086450,
+          "spent": 20668911,
+          "encumbered": null,
+          "share": 0.9358,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "mesa-public-safety-support",
+          "name": "Mesa Public Safety Support",
+          "original": "Mesa Public Safety Support"
+        },
+        {
+          "budget": 10797514,
+          "spent": 9806369,
+          "encumbered": null,
+          "share": 0.9082,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 1398373,
+          "spent": 1168794,
+          "encumbered": null,
+          "share": 0.8358,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 2172759,
+          "spent": 2128702,
+          "encumbered": null,
+          "share": 0.9797,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 1159530,
+          "spent": 1119548,
+          "encumbered": null,
+          "share": 0.9655,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "office-of-urban-transformation",
+          "name": "Office of Urban Transformation",
+          "original": "Office of Urban Transformation"
+        },
+        {
+          "budget": 34135472,
+          "spent": 30197643,
+          "encumbered": null,
+          "share": 0.8846,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 242024462,
+          "spent": 229225105,
+          "encumbered": null,
+          "share": 0.9471,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 171657437,
+          "spent": 57017090,
+          "encumbered": null,
+          "share": 0.3322,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 2698000,
+          "spent": 2570814,
+          "encumbered": null,
+          "share": 0.9529,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 197027,
+          "spent": 229578,
+          "encumbered": null,
+          "share": 1.1652,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 135642,
+          "spent": 125748,
+          "encumbered": null,
+          "share": 0.9271,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2027-all-funds-department",
+      "fiscalYear": 2027,
+      "status": "in_progress",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "all_funds",
+      "basisKey": "mesa-open-budget-all",
+      "basis": "Every row of the dataset for the fiscal year: the operating budget and the capital improvement program, in every fund the City budgets. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, all funds",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 2870000000,
+        "spent": 562481347,
+        "encumbered": null,
+        "share": 0.196,
+        "doc": "fy2027-all-funds-department-total"
+      },
+      "lines": [
+        {
+          "budget": 29342192,
+          "spent": 6817147,
+          "encumbered": null,
+          "share": 0.2323,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture"
+        },
+        {
+          "budget": 17447000,
+          "spent": 5523438,
+          "encumbered": null,
+          "share": 0.3166,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 35601892,
+          "spent": 7620466,
+          "encumbered": null,
+          "share": 0.214,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": 270237728,
+          "spent": 5657874,
+          "encumbered": null,
+          "share": 0.0209,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 21234460,
+          "spent": 6513823,
+          "encumbered": null,
+          "share": 0.3068,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 1123000,
+          "spent": 341824,
+          "encumbered": null,
+          "share": 0.3044,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1780000,
+          "spent": 508106,
+          "encumbered": null,
+          "share": 0.2855,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 12570000,
+          "spent": 3970921,
+          "encumbered": null,
+          "share": 0.3159,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 2778000,
+          "spent": 851659,
+          "encumbered": null,
+          "share": 0.3066,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 5045964,
+          "spent": 870498,
+          "encumbered": null,
+          "share": 0.1725,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 60655696,
+          "spent": 12255929,
+          "encumbered": null,
+          "share": 0.2021,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "community-and-housing-services",
+          "name": "Community and Housing Services",
+          "original": "Community and Housing Services"
+        },
+        {
+          "budget": 82174443,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "contingencies",
+          "name": "Contingencies",
+          "original": "Contingencies"
+        },
+        {
+          "budget": 69902907,
+          "spent": 25032828,
+          "encumbered": null,
+          "share": 0.3581,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "department-of-innovation-and-technology",
+          "name": "Department of Innovation and Technology",
+          "original": "Department of Innovation & Technology"
+        },
+        {
+          "budget": 13157784,
+          "spent": 4313980,
+          "encumbered": null,
+          "share": 0.3279,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 8449617,
+          "spent": 2268468,
+          "encumbered": null,
+          "share": 0.2685,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 63465342,
+          "spent": 20947804,
+          "encumbered": null,
+          "share": 0.3301,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 12701605,
+          "spent": 2989090,
+          "encumbered": null,
+          "share": 0.2353,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 4606747,
+          "spent": 861994,
+          "encumbered": null,
+          "share": 0.1871,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "environmental-and-sustainability",
+          "name": "Environmental and Sustainability",
+          "original": "Environmental and Sustainability"
+        },
+        {
+          "budget": 24375784,
+          "spent": 4956414,
+          "encumbered": null,
+          "share": 0.2033,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "facilities-management",
+          "name": "Facilities Management",
+          "original": "Facilities Management"
+        },
+        {
+          "budget": 3713000,
+          "spent": 953224,
+          "encumbered": null,
+          "share": 0.2567,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "falcon-field-airport",
+          "name": "Falcon Field Airport",
+          "original": "Falcon Field Airport"
+        },
+        {
+          "budget": 5281000,
+          "spent": 1753151,
+          "encumbered": null,
+          "share": 0.332,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 63488475,
+          "spent": 12623932,
+          "encumbered": null,
+          "share": 0.1988,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 172307491,
+          "spent": 56204570,
+          "encumbered": null,
+          "share": 0.3262,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 12595000,
+          "spent": 4300880,
+          "encumbered": null,
+          "share": 0.3415,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 1078000,
+          "spent": 354383,
+          "encumbered": null,
+          "share": 0.3287,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 181827945,
+          "spent": 63943147,
+          "encumbered": null,
+          "share": 0.3517,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire and Medical"
+        },
+        {
+          "budget": 24597000,
+          "spent": 8004404,
+          "encumbered": null,
+          "share": 0.3254,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "mesa-public-safety-support",
+          "name": "Mesa Public Safety Support",
+          "original": "Mesa Public Safety Support"
+        },
+        {
+          "budget": 12013000,
+          "spent": 3488077,
+          "encumbered": null,
+          "share": 0.2904,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 1464398,
+          "spent": 405926,
+          "encumbered": null,
+          "share": 0.2772,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 2645000,
+          "spent": 765379,
+          "encumbered": null,
+          "share": 0.2894,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 2066000,
+          "spent": 753189,
+          "encumbered": null,
+          "share": 0.3646,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "office-of-urban-transformation",
+          "name": "Office of Urban Transformation",
+          "original": "Office of Urban Transformation"
+        },
+        {
+          "budget": 55304500,
+          "spent": 18619486,
+          "encumbered": null,
+          "share": 0.3367,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 325767408,
+          "spent": 115458443,
+          "encumbered": null,
+          "share": 0.3544,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 976781593,
+          "spent": 83660590,
+          "encumbered": null,
+          "share": 0.0856,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 2733000,
+          "spent": 882243,
+          "encumbered": null,
+          "share": 0.3228,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 49818000,
+          "spent": 12751962,
+          "encumbered": null,
+          "share": 0.256,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "solid-waste",
+          "name": "Solid Waste",
+          "original": "Solid Waste"
+        },
+        {
+          "budget": 32963712,
+          "spent": 9203579,
+          "encumbered": null,
+          "share": 0.2792,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "transit-services",
+          "name": "Transit Services",
+          "original": "Transit Services"
+        },
+        {
+          "budget": 59468373,
+          "spent": 15998965,
+          "encumbered": null,
+          "share": 0.269,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 147436943,
+          "spent": 40053554,
+          "encumbered": null,
+          "share": 0.2717,
+          "doc": "fy2027-all-funds-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2027-general-fund-department",
+      "fiscalYear": 2027,
+      "status": "in_progress",
+      "asOf": "2026-12-09",
+      "asOfBasis": "the date data.mesaaz.gov last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "mesa-open-budget-general-fund",
+      "basis": "The rows whose fund category is \"General Fund\": operating budget and capital improvement program. Internal transfers and accounting adjustments are not included (the dataset's description).",
+      "dimension": "department",
+      "title": "Amended budget and spending by department, General Fund",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": {
+          "field": "amended_budget",
+          "label": "Amended Budget",
+          "definition": "Represents amendments to the adopted budget to realign resources within the departments to achieve the desired results per the department's operational plan."
+        },
+        "spent": {
+          "field": "actual_expenditures",
+          "label": "Actual Expenditures",
+          "definition": "The transactions amount"
+        },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 764052214,
+        "spent": 223283368,
+        "encumbered": null,
+        "share": 0.2922,
+        "doc": "fy2027-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 200294,
+          "spent": 82038,
+          "encumbered": null,
+          "share": 0.4096,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture"
+        },
+        {
+          "budget": 15379506,
+          "spent": 4854772,
+          "encumbered": null,
+          "share": 0.3157,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "business-services",
+          "name": "Business Services",
+          "original": "Business Services"
+        },
+        {
+          "budget": 4635802,
+          "spent": 262426,
+          "encumbered": null,
+          "share": 0.0566,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "centralized-appropriations",
+          "name": "Centralized Appropriations",
+          "original": "Centralized Appropriations"
+        },
+        {
+          "budget": -18128316,
+          "spent": -7516704,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "centralized-appropriations-ii",
+          "name": "Centralized Appropriations II",
+          "original": "Centralized Appropriations II"
+        },
+        {
+          "budget": 8864091,
+          "spent": 3035441,
+          "encumbered": null,
+          "share": 0.3424,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-attorney",
+          "name": "City Attorney",
+          "original": "City Attorney"
+        },
+        {
+          "budget": 1123000,
+          "spent": 341824,
+          "encumbered": null,
+          "share": 0.3044,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-auditor",
+          "name": "City Auditor",
+          "original": "City Auditor"
+        },
+        {
+          "budget": 1775242,
+          "spent": 508106,
+          "encumbered": null,
+          "share": 0.2862,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-clerk",
+          "name": "City Clerk",
+          "original": "City Clerk"
+        },
+        {
+          "budget": 11925982,
+          "spent": 3793369,
+          "encumbered": null,
+          "share": 0.3181,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-manager",
+          "name": "City Manager",
+          "original": "City Manager"
+        },
+        {
+          "budget": 2605920,
+          "spent": 828611,
+          "encumbered": null,
+          "share": 0.318,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "code-compliance",
+          "name": "Code Compliance",
+          "original": "Code Compliance"
+        },
+        {
+          "budget": 1920788,
+          "spent": 524901,
+          "encumbered": null,
+          "share": 0.2733,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "communications",
+          "name": "Communications",
+          "original": "Communications"
+        },
+        {
+          "budget": 7036017,
+          "spent": 2209377,
+          "encumbered": null,
+          "share": 0.314,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "community-and-housing-services",
+          "name": "Community and Housing Services",
+          "original": "Community and Housing Services"
+        },
+        {
+          "budget": 69271217,
+          "spent": 25008073,
+          "encumbered": null,
+          "share": 0.361,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "department-of-innovation-and-technology",
+          "name": "Department of Innovation and Technology",
+          "original": "Department of Innovation & Technology"
+        },
+        {
+          "budget": 11651349,
+          "spent": 3557290,
+          "encumbered": null,
+          "share": 0.3053,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "development-services",
+          "name": "Development Services",
+          "original": "Development Services"
+        },
+        {
+          "budget": 5650678,
+          "spent": 1965223,
+          "encumbered": null,
+          "share": 0.3478,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development"
+        },
+        {
+          "budget": 557906,
+          "spent": 48282,
+          "encumbered": null,
+          "share": 0.0865,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "energy-resources",
+          "name": "Energy Resources",
+          "original": "Energy Resources"
+        },
+        {
+          "budget": 11346984,
+          "spent": 2824335,
+          "encumbered": null,
+          "share": 0.2489,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "engineering",
+          "name": "Engineering",
+          "original": "Engineering"
+        },
+        {
+          "budget": 174081,
+          "spent": 14302,
+          "encumbered": null,
+          "share": 0.0822,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "environmental-and-sustainability",
+          "name": "Environmental and Sustainability",
+          "original": "Environmental and Sustainability"
+        },
+        {
+          "budget": 23175458,
+          "spent": 4398741,
+          "encumbered": null,
+          "share": 0.1898,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "facilities-management",
+          "name": "Facilities Management",
+          "original": "Facilities Management"
+        },
+        {
+          "budget": 4994414,
+          "spent": 1696375,
+          "encumbered": null,
+          "share": 0.3397,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "financial-services",
+          "name": "Financial Services",
+          "original": "Financial Services"
+        },
+        {
+          "budget": 1832221,
+          "spent": 374010,
+          "encumbered": null,
+          "share": 0.2041,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services"
+        },
+        {
+          "budget": 6221751,
+          "spent": 2046170,
+          "encumbered": null,
+          "share": 0.3289,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "human-resources",
+          "name": "Human Resources",
+          "original": "Human Resources"
+        },
+        {
+          "budget": 12189000,
+          "spent": 4238785,
+          "encumbered": null,
+          "share": 0.3478,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "library-services",
+          "name": "Library Services",
+          "original": "Library Services"
+        },
+        {
+          "budget": 1078000,
+          "spent": 354383,
+          "encumbered": null,
+          "share": 0.3287,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 115542793,
+          "spent": 43490810,
+          "encumbered": null,
+          "share": 0.3764,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "mesa-fire-and-medical",
+          "name": "Mesa Fire and Medical",
+          "original": "Mesa Fire and Medical"
+        },
+        {
+          "budget": 22699357,
+          "spent": 7775777,
+          "encumbered": null,
+          "share": 0.3426,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "mesa-public-safety-support",
+          "name": "Mesa Public Safety Support",
+          "original": "Mesa Public Safety Support"
+        },
+        {
+          "budget": 11120496,
+          "spent": 3363701,
+          "encumbered": null,
+          "share": 0.3025,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "municipal-court",
+          "name": "Municipal Court",
+          "original": "Municipal Court"
+        },
+        {
+          "budget": 1464398,
+          "spent": 405926,
+          "encumbered": null,
+          "share": 0.2772,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "office-of-erp-management",
+          "name": "Office of ERP Management",
+          "original": "Office of ERP Management"
+        },
+        {
+          "budget": 2619759,
+          "spent": 765379,
+          "encumbered": null,
+          "share": 0.2922,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "office-of-management-and-budget",
+          "name": "Office of Management and Budget",
+          "original": "Office of Management and Budget"
+        },
+        {
+          "budget": 1439890,
+          "spent": 514246,
+          "encumbered": null,
+          "share": 0.3571,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "office-of-urban-transformation",
+          "name": "Office of Urban Transformation",
+          "original": "Office of Urban Transformation"
+        },
+        {
+          "budget": 33197142,
+          "spent": 10596441,
+          "encumbered": null,
+          "share": 0.3192,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "parks-recreation-and-community-facilities",
+          "name": "Parks, Recreation and Community Facilities",
+          "original": "Parks, Recreation and Community Facilities"
+        },
+        {
+          "budget": 245092264,
+          "spent": 93485564,
+          "encumbered": null,
+          "share": 0.3814,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "police",
+          "name": "Police",
+          "original": "Police"
+        },
+        {
+          "budget": 142229276,
+          "spent": 6503064,
+          "encumbered": null,
+          "share": 0.0457,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "project-management-program",
+          "name": "Project Management Program",
+          "original": "Project Management Program"
+        },
+        {
+          "budget": 2733000,
+          "spent": 882243,
+          "encumbered": null,
+          "share": 0.3228,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "public-information-and-communications",
+          "name": "Public Information and Communications",
+          "original": "Public Information and Communications"
+        },
+        {
+          "budget": 292127,
+          "spent": 7138,
+          "encumbered": null,
+          "share": 0.0244,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "transportation",
+          "name": "Transportation",
+          "original": "Transportation"
+        },
+        {
+          "budget": 140327,
+          "spent": 42949,
+          "encumbered": null,
+          "share": 0.3061,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "water-resources",
+          "name": "Water Resources",
+          "original": "Water Resources"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "fy2025-acfr-budget",
+      "fiscalYear": 2025,
+      "table": "fy2025-all-funds-department",
+      "measure": "budget",
+      "ours": 2690000000,
+      "withEncumbered": false,
+      "other": {
+        "amount": 2690000000,
+        "label": "FY 2025 ACFR, citywide budgetary comparison schedule: final budgeted expenditures",
+        "sourceId": "budget-execution-0446000-acfr-fy2025",
+        "where": "City of Mesa, Annual Comprehensive Financial Report, fiscal year ended June 30, 2025, PDF page 126, row \"City Total Expenditures\", column \"Budgeted Amounts, Final\" (2,690,000, in thousands)"
+      },
+      "difference": 0,
+      "share": 0,
+      "explanation": [
+        "Mesa adopts its budget at the citywide level, for all governmental and enterprise funds together (the schedule's note); the dataset's amended budget for the year adds to the same total."
+      ]
+    },
+    {
+      "id": "fy2025-acfr-spent",
+      "fiscalYear": 2025,
+      "table": "fy2025-all-funds-department",
+      "measure": "spent",
+      "ours": 1996776010,
+      "withEncumbered": false,
+      "other": {
+        "amount": 1937895000,
+        "label": "FY 2025 ACFR, citywide budgetary comparison schedule: actual expenditures, budgetary basis",
+        "sourceId": "budget-execution-0446000-acfr-fy2025",
+        "where": "City of Mesa, Annual Comprehensive Financial Report, fiscal year ended June 30, 2025, PDF page 126, row \"City Total Expenditures\", column \"Actual-Budgetary Basis\" (1,937,895, in thousands)"
+      },
+      "difference": 58881010,
+      "share": 0.0304,
+      "explanation": [
+        "The dataset leaves out internal transfers and accounting adjustments and calls itself unaudited and possibly incomplete (its description); the ACFR's schedule is audited and on the City's budgetary (modified cash) basis.",
+        "The dataset is updated monthly and shows activity under each department's current assignment; the ACFR closes the year at June 30, 2025."
+      ]
+    }
+  ],
+  "missing": [],
+  "checks": [
+    {
+      "id": "execution-lines-sum",
+      "description": "Each table's lines add up to the total the portal computed for the same rows (each figure rounded to whole dollars, so within half a dollar a line).",
+      "passed": true
+    },
+    {
+      "id": "execution-share",
+      "description": "Every percent spent is the source's actual spending divided by the budget figure the source states, for the same rows.",
+      "passed": true
+    },
+    {
+      "id": "execution-status",
+      "description": "A year whose data runs to a date before the year ended is marked in progress; a year without data is listed as missing, never shown as zero.",
+      "passed": true
+    },
+    {
+      "id": "execution-scopes",
+      "description": "General Fund figures are never larger than the same year's all-funds figures, and no table mixes scopes.",
+      "passed": true
+    },
+    {
+      "id": "execution-reconciled",
+      "description": "Each comparison with a second published figure states both figures, the difference and why they differ.",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Mesa's budget is adopted for the City as a whole, and the amended budget realigns it among departments; the all-funds total includes the capital improvement program and contingency, which are budgeted in full and spent as projects proceed."
+  ]
+}

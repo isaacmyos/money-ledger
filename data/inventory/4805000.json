@@ -142,6 +142,17 @@
       "notes": "The city ACFR page was not located: the austintexas.gov department paths I tried returned 404. financeonline.austintexas.gov responds 200 and is the likely home of financial reports. Builder should confirm in a browser.",
       "ids": []
     },
+    "budget_execution": {
+      "exists": "yes",
+      "url": "https://data.austintexas.gov/d/g5k8-8sud",
+      "format": "Socrata (SODA JSON)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2026",
+      "update_frequency": null,
+      "notes": "Built (data/budgets/4805000/execution.json): Program Budget Operating Budget Vs Expense, fiscal 2026 through its fourth quarter, by department (all funds and the General Fund) and by program. Only the current year is published; the budget column is undefined (recorded as unstated). Compared with the eCheckbook's fiscal 2026 total (scale only: payments, no wages). The multi-year Expense Open Budget (yeeq-kk6v) has act, bud and cye columns with no definitions, not used. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents); public domain per the portal's terms (checkbook triage).",
+      "dataset_ids": ["g5k8-8sud", "yeeq-kk6v"]
+    },
     "open_data_portal": {
       "exists": "yes",
       "url": "https://data.austintexas.gov",

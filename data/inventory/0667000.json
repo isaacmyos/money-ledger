@@ -132,6 +132,17 @@
       "update_frequency": "annual",
       "notes": "Controller site reachable (200); the ACFR page URL was not located (guessed paths 404 or 503)."
     },
+    "budget_execution": {
+      "exists": "partial",
+      "url": "https://data.sfgov.org/d/xdgd-c79v",
+      "format": "Socrata (SODA JSON)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2010-2028",
+      "update_frequency": null,
+      "notes": "Programs built (data/budgets/0667000/execution.json): the Annual Appropriation Ordinance's data by department and program, fiscal 2026-2027, equal to the adopted totals to the dollar. Budget against actual held: the Spending and Revenue dataset (bpnb-jwfb) records $18.2 billion of fiscal 2025 spending outside the related government units against a $15.9 billion AAO, and neither dataset says how the two relate. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents); PDDL 1.0 on both datasets.",
+      "dataset_ids": ["xdgd-c79v", "bpnb-jwfb"]
+    },
     "open_data_portal": {
       "exists": "yes",
       "url": "https://data.sfgov.org/",

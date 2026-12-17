@@ -124,6 +124,17 @@
       "update_frequency": "Annual",
       "notes": "Page loads (200). PDF links were not extracted."
     },
+    "budget_execution": {
+      "exists": "partial",
+      "url": "https://data.honolulu.gov/d/i2hb-dkds",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not built. Each year's dataset has actuals for two earlier years and budgets for later ones, so a year's budget and its actual are in different datasets published a year apart. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents).",
+      "dataset_ids": ["i2hb-dkds"]
+    },
     "open_data_portal": {
       "exists": "yes",
       "url": "https://data.honolulu.gov",

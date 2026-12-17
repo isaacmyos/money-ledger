@@ -1,0 +1,4919 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4805000",
+  "placeName": "Austin",
+  "fiscalYearStartMonth": 10,
+  "publisher": "City of Austin, Budget and Organizational Excellence",
+  "dataset": {
+    "title": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov)",
+    "url": "https://data.austintexas.gov/d/g5k8-8sud"
+  },
+  "documents": [
+    {
+      "id": "metadata",
+      "title": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): the dataset's description, column definitions and the time its rows were last updated",
+      "publisher": "City of Austin, Budget and Organizational Excellence",
+      "url": "https://data.austintexas.gov/api/views/g5k8-8sud.json",
+      "format": "json",
+      "sha256": "f9ed6397f01e4f14d196e5b5fc0c017fab8892074a14fc0525a200e5074d4e83",
+      "bytes": 45597,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4805000-metadata"
+    },
+    {
+      "id": "fy2026-all-funds-department-lines",
+      "title": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): Operating budget and expenditures by department, all funds, fiscal year 2026, sums by department_name (SoQL query)",
+      "publisher": "City of Austin, Budget and Organizational Excellence",
+      "url": "https://data.austintexas.gov/resource/g5k8-8sud.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28budget%29%20AS%20budget%2C%20sum%28expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2026%20AND%20thru_quarter%3D%274%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "d8728bda2ab11ace3fa3af4e297cdbefece4286139f4d78b231f7907ea5aacb0",
+      "bytes": 5778,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4805000-fy2026-all-funds-department-lines"
+    },
+    {
+      "id": "fy2026-all-funds-department-total",
+      "title": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): Operating budget and expenditures by department, all funds, fiscal year 2026, sums over the same rows (SoQL query)",
+      "publisher": "City of Austin, Budget and Organizational Excellence",
+      "url": "https://data.austintexas.gov/resource/g5k8-8sud.json?%24query=SELECT%20sum%28budget%29%20AS%20budget%2C%20sum%28expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2026%20AND%20thru_quarter%3D%274%27",
+      "format": "json",
+      "sha256": "b063c3799f78086aa91e20076814abe48c17b6f67fb0570d65249be336d92e3a",
+      "bytes": 68,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4805000-fy2026-all-funds-department-total"
+    },
+    {
+      "id": "fy2026-general-fund-department-lines",
+      "title": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): Operating budget and expenditures by department, General Fund, fiscal year 2026, sums by department_name (SoQL query)",
+      "publisher": "City of Austin, Budget and Organizational Excellence",
+      "url": "https://data.austintexas.gov/resource/g5k8-8sud.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28budget%29%20AS%20budget%2C%20sum%28expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2026%20AND%20thru_quarter%3D%274%27%20AND%20fund_code%3D%271000%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "2ec9fc4d449c7621b170850a0e9ce8c877f42353e923aca49063f4d5690ad8b7",
+      "bytes": 1874,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4805000-fy2026-general-fund-department-lines"
+    },
+    {
+      "id": "fy2026-general-fund-department-total",
+      "title": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): Operating budget and expenditures by department, General Fund, fiscal year 2026, sums over the same rows (SoQL query)",
+      "publisher": "City of Austin, Budget and Organizational Excellence",
+      "url": "https://data.austintexas.gov/resource/g5k8-8sud.json?%24query=SELECT%20sum%28budget%29%20AS%20budget%2C%20sum%28expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2026%20AND%20thru_quarter%3D%274%27%20AND%20fund_code%3D%271000%27",
+      "format": "json",
+      "sha256": "42fe20fc46191d628196edba589aa0f17fa70104aa14f333014eae0903564cae",
+      "bytes": 67,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4805000-fy2026-general-fund-department-total"
+    },
+    {
+      "id": "fy2026-all-funds-program-lines",
+      "title": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): Operating budget and expenditures by program, all funds, fiscal year 2026, sums by department_name and program_name (SoQL query)",
+      "publisher": "City of Austin, Budget and Organizational Excellence",
+      "url": "https://data.austintexas.gov/resource/g5k8-8sud.json?%24query=SELECT%20department_name%20AS%20parent%2C%20program_name%20AS%20label%2C%20sum%28budget%29%20AS%20budget%2C%20sum%28expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2026%20AND%20thru_quarter%3D%274%27%20GROUP%20BY%20department_name%2C%20program_name%20ORDER%20BY%20department_name%2C%20program_name%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "99a14e49832c73f64283bde355e9d243710a1099ac721cd9a0362e2ad15dd8e0",
+      "bytes": 39430,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4805000-fy2026-all-funds-program-lines"
+    },
+    {
+      "id": "fy2026-all-funds-program-total",
+      "title": "Program Budget Operating Budget Vs Expense Raw Data (data.austintexas.gov g5k8-8sud): Operating budget and expenditures by program, all funds, fiscal year 2026, sums over the same rows (SoQL query)",
+      "publisher": "City of Austin, Budget and Organizational Excellence",
+      "url": "https://data.austintexas.gov/resource/g5k8-8sud.json?%24query=SELECT%20sum%28budget%29%20AS%20budget%2C%20sum%28expenditures%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2026%20AND%20thru_quarter%3D%274%27",
+      "format": "json",
+      "sha256": "b063c3799f78086aa91e20076814abe48c17b6f67fb0570d65249be336d92e3a",
+      "bytes": 68,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4805000-fy2026-all-funds-program-total"
+    }
+  ],
+  "tables": [
+    {
+      "id": "fy2026-all-funds-department",
+      "fiscalYear": 2026,
+      "status": "ended",
+      "asOf": "2026-10-26",
+      "asOfBasis": "the dataset's thru_quarter column (quarter 4: fiscal months 10 to 12, through September 30, 2026), as loaded on data.austintexas.gov on the date shown",
+      "scope": "all_funds",
+      "basisKey": "austin-program-budget-all",
+      "basis": "Every fund in the dataset: the operating budget at the fund, department and unit level, with certain Austin Energy items left out as competitive matters.",
+      "dimension": "department",
+      "title": "Operating budget and expenditures by department, all funds",
+      "budgetKind": "unstated",
+      "columns": {
+        "budget": { "field": "budget", "label": "budget", "definition": null },
+        "spent": { "field": "expenditures", "label": "expenditures", "definition": null },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 8104696987,
+        "spent": 7762466526,
+        "encumbered": null,
+        "share": 0.9578,
+        "doc": "fy2026-all-funds-department-total"
+      },
+      "lines": [
+        {
+          "budget": 26243641,
+          "spent": 23538647,
+          "encumbered": null,
+          "share": 0.8969,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-animal-services",
+          "name": "Austin Animal Services",
+          "original": "Austin Animal Services"
+        },
+        {
+          "budget": 71193853,
+          "spent": 38901832,
+          "encumbered": null,
+          "share": 0.5464,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-arts-culture-music-and-entertainment",
+          "name": "Austin Arts, Culture, Music and Entertainment",
+          "original": "Austin Arts, Culture, Music & Entertainment"
+        },
+        {
+          "budget": 650840976,
+          "spent": 770415932,
+          "encumbered": null,
+          "share": 1.1837,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-aviation",
+          "name": "Austin Aviation",
+          "original": "Austin Aviation"
+        },
+        {
+          "budget": 65991023,
+          "spent": 53086029,
+          "encumbered": null,
+          "share": 0.8044,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-capital-delivery-services",
+          "name": "Austin Capital Delivery Services",
+          "original": "Austin Capital Delivery Services"
+        },
+        {
+          "budget": 29930742,
+          "spent": 26901935,
+          "encumbered": null,
+          "share": 0.8988,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-city-attorneys-office",
+          "name": "Austin City Attorney's Office",
+          "original": "Austin City Attorney's Office"
+        },
+        {
+          "budget": 5548299,
+          "spent": 5247489,
+          "encumbered": null,
+          "share": 0.9458,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-city-auditors-office",
+          "name": "Austin City Auditor's Office",
+          "original": "Austin City Auditor's Office"
+        },
+        {
+          "budget": 7671881,
+          "spent": 6052830,
+          "encumbered": null,
+          "share": 0.789,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-city-clerks-office",
+          "name": "Austin City Clerk's Office",
+          "original": "Austin City Clerk's Office"
+        },
+        {
+          "budget": 279684067,
+          "spent": 250486392,
+          "encumbered": null,
+          "share": 0.8956,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-convention-center",
+          "name": "Austin Convention Center",
+          "original": "Austin Convention Center"
+        },
+        {
+          "budget": 7000000,
+          "spent": 7000000,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-convention-center-cips",
+          "name": "Austin Convention Center CIPs",
+          "original": "Austin Convention Center CIPs"
+        },
+        {
+          "budget": 12913215,
+          "spent": 12913215,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-convention-and-visitors-bur",
+          "name": "Austin Convention and Visitors Bur",
+          "original": "Austin Convention&Visitors Bur"
+        },
+        {
+          "budget": 110741037,
+          "spent": 100074525,
+          "encumbered": null,
+          "share": 0.9037,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-development-services",
+          "name": "Austin Development Services",
+          "original": "Austin Development Services"
+        },
+        {
+          "budget": 34434892,
+          "spent": 20590824,
+          "encumbered": null,
+          "share": 0.598,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-economic-development",
+          "name": "Austin Economic Development",
+          "original": "Austin Economic Development"
+        },
+        {
+          "budget": 1387413181,
+          "spent": 1320649433,
+          "encumbered": null,
+          "share": 0.9519,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-energy",
+          "name": "Austin Energy",
+          "original": "Austin Energy"
+        },
+        {
+          "budget": 223938407,
+          "spent": 166290000,
+          "encumbered": null,
+          "share": 0.7426,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-energy-cips",
+          "name": "Austin Energy CIPs",
+          "original": "Austin Energy CIPs"
+        },
+        {
+          "budget": 70665881,
+          "spent": 63318963,
+          "encumbered": null,
+          "share": 0.896,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-facilities-management",
+          "name": "Austin Facilities Management",
+          "original": "Austin Facilities Management"
+        },
+        {
+          "budget": 152459876,
+          "spent": 140754725,
+          "encumbered": null,
+          "share": 0.9232,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-financial-services",
+          "name": "Austin Financial Services",
+          "original": "Austin Financial Services"
+        },
+        {
+          "budget": 269946011,
+          "spent": 275165270,
+          "encumbered": null,
+          "share": 1.0193,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-fire",
+          "name": "Austin Fire",
+          "original": "Austin Fire"
+        },
+        {
+          "budget": 81400689,
+          "spent": 80827624,
+          "encumbered": null,
+          "share": 0.993,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-fleet-mobility-services",
+          "name": "Austin Fleet Mobility Services",
+          "original": "Austin Fleet Mobility Services"
+        },
+        {
+          "budget": 15949216,
+          "spent": 13013697,
+          "encumbered": null,
+          "share": 0.8159,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-forensic-science",
+          "name": "Austin Forensic Science",
+          "original": "Austin Forensic Science"
+        },
+        {
+          "budget": 20673082,
+          "spent": 11533887,
+          "encumbered": null,
+          "share": 0.5579,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-homeless-strategies-and-operations",
+          "name": "Austin Homeless Strategies and Operations",
+          "original": "Austin Homeless Strategies & Operations"
+        },
+        {
+          "budget": 55938052,
+          "spent": 21721144,
+          "encumbered": null,
+          "share": 0.3883,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-housing",
+          "name": "Austin Housing",
+          "original": "Austin Housing"
+        },
+        {
+          "budget": 385842777,
+          "spent": 401045141,
+          "encumbered": null,
+          "share": 1.0394,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-human-resources",
+          "name": "Austin Human Resources",
+          "original": "Austin Human Resources"
+        },
+        {
+          "budget": 39846643,
+          "spent": 38007278,
+          "encumbered": null,
+          "share": 0.9538,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-municipal-court",
+          "name": "Austin Municipal Court",
+          "original": "Austin Municipal Court"
+        },
+        {
+          "budget": 157486780,
+          "spent": 149275645,
+          "encumbered": null,
+          "share": 0.9479,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-parks-and-recreation",
+          "name": "Austin Parks and Recreation",
+          "original": "Austin Parks & Recreation"
+        },
+        {
+          "budget": 6625,
+          "spent": 6625,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-parks-and-recreation-cips",
+          "name": "Austin Parks and Recreation CIPs",
+          "original": "Austin Parks & Recreation CIPs"
+        },
+        {
+          "budget": 13449842,
+          "spent": 12241358,
+          "encumbered": null,
+          "share": 0.9101,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-planning",
+          "name": "Austin Planning",
+          "original": "Austin Planning"
+        },
+        {
+          "budget": 1500000,
+          "spent": 1500000,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-planning-cips",
+          "name": "Austin Planning CIPs",
+          "original": "Austin Planning CIPs"
+        },
+        {
+          "budget": 528637858,
+          "spent": 522034311,
+          "encumbered": null,
+          "share": 0.9875,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-police",
+          "name": "Austin Police",
+          "original": "Austin Police"
+        },
+        {
+          "budget": 70339193,
+          "spent": 64389049,
+          "encumbered": null,
+          "share": 0.9154,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-public-health",
+          "name": "Austin Public Health",
+          "original": "Austin Public Health"
+        },
+        {
+          "budget": 83692693,
+          "spent": 76523227,
+          "encumbered": null,
+          "share": 0.9143,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-public-library",
+          "name": "Austin Public Library",
+          "original": "Austin Public Library"
+        },
+        {
+          "budget": 146784957,
+          "spent": 136787684,
+          "encumbered": null,
+          "share": 0.9319,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-resource-recovery",
+          "name": "Austin Resource Recovery",
+          "original": "Austin Resource Recovery"
+        },
+        {
+          "budget": 6157511,
+          "spent": 5622613,
+          "encumbered": null,
+          "share": 0.9131,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-small-and-minority-business-resources",
+          "name": "Austin Small and Minority Business Resources",
+          "original": "Austin Small & Minority Business Resources"
+        },
+        {
+          "budget": 145666595,
+          "spent": 132723513,
+          "encumbered": null,
+          "share": 0.9111,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-technology-services",
+          "name": "Austin Technology Services",
+          "original": "Austin Technology Services"
+        },
+        {
+          "budget": 0,
+          "spent": -1573983,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-transportation",
+          "name": "Austin Transportation",
+          "original": "Austin Transportation"
+        },
+        {
+          "budget": 244743306,
+          "spent": 223122103,
+          "encumbered": null,
+          "share": 0.9117,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-transportation-and-public-works",
+          "name": "Austin Transportation and Public Works",
+          "original": "Austin Transportation & Public Works"
+        },
+        {
+          "budget": 634959,
+          "spent": 91331,
+          "encumbered": null,
+          "share": 0.1438,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-transportation-and-public-works-cips",
+          "name": "Austin Transportation and Public Works CIPs",
+          "original": "Austin Transportation & Public Works CIPs"
+        },
+        {
+          "budget": 151269631,
+          "spent": 148149912,
+          "encumbered": null,
+          "share": 0.9794,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-travis-county-emergency-medical-services",
+          "name": "Austin-Travis County Emergency Medical Services",
+          "original": "Austin-Travis County Emergency Medical Services"
+        },
+        {
+          "budget": 895344702,
+          "spent": 845594526,
+          "encumbered": null,
+          "share": 0.9444,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-water",
+          "name": "Austin Water",
+          "original": "Austin Water"
+        },
+        {
+          "budget": 128523125,
+          "spent": 119069721,
+          "encumbered": null,
+          "share": 0.9264,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-watershed-protection",
+          "name": "Austin Watershed Protection",
+          "original": "Austin Watershed Protection"
+        },
+        {
+          "budget": 8526447,
+          "spent": 8367414,
+          "encumbered": null,
+          "share": 0.9813,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "austin-watershed-protection-cips",
+          "name": "Austin Watershed Protection CIPs",
+          "original": "Austin Watershed Protection CIPs"
+        },
+        {
+          "budget": 309231,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "aw-reclaimed-cip",
+          "name": "AW - Reclaimed CIP",
+          "original": "AW - Reclaimed CIP"
+        },
+        {
+          "budget": 13544667,
+          "spent": 9990164,
+          "encumbered": null,
+          "share": 0.7376,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "aw-wastewater-cips",
+          "name": "AW - Wastewater CIPs",
+          "original": "AW - Wastewater CIPs"
+        },
+        {
+          "budget": 21925630,
+          "spent": 20006546,
+          "encumbered": null,
+          "share": 0.9125,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "aw-water-cips",
+          "name": "AW - Water CIPs",
+          "original": "AW - Water CIPs"
+        },
+        {
+          "budget": 576232647,
+          "spent": 553679457,
+          "encumbered": null,
+          "share": 0.9609,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "enterprise-debt-svc-and-reserve",
+          "name": "Enterprise Debt Svc and Reserve",
+          "original": "Enterprise Debt Svc & Reserve"
+        },
+        {
+          "budget": 9340294,
+          "spent": 9340294,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "gg-cip-miscellaneous",
+          "name": "GG CIP-Miscellaneous",
+          "original": "GG CIP-Miscellaneous"
+        },
+        {
+          "budget": 283886060,
+          "spent": 277112751,
+          "encumbered": null,
+          "share": 0.9761,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "g-o-debt-service",
+          "name": "G O Debt Service",
+          "original": "G O Debt Service"
+        },
+        {
+          "budget": 60518866,
+          "spent": 47522758,
+          "encumbered": null,
+          "share": 0.7853,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "management-services",
+          "name": "Management Services",
+          "original": "Management Services"
+        },
+        {
+          "budget": 14426799,
+          "spent": 12277679,
+          "encumbered": null,
+          "share": 0.851,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "mayor-and-council",
+          "name": "Mayor and Council",
+          "original": "Mayor and Council"
+        },
+        {
+          "budget": 439874669,
+          "spent": 439448331,
+          "encumbered": null,
+          "share": 0.999,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "nondepartmental-revenue-expenses",
+          "name": "Nondepartmental Revenue/Expenses",
+          "original": "Nondepartmental Revenue/Expenses"
+        },
+        {
+          "budget": 0,
+          "spent": 32000000,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "office-of-real-estate-services-cip",
+          "name": "Office of Real Estate Services CIP",
+          "original": "Office of Real Estate Services CIP"
+        },
+        {
+          "budget": 140328,
+          "spent": 140328,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "pw-mobility-cips",
+          "name": "PW Mobility - CIPs",
+          "original": "PW Mobility - CIPs"
+        },
+        {
+          "budget": 25415420,
+          "spent": 19589570,
+          "encumbered": null,
+          "share": 0.7708,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "social-service-grants-aph",
+          "name": "Social Service Grants - APH",
+          "original": "Social Service Grants - APH"
+        },
+        {
+          "budget": 6166090,
+          "spent": 5188637,
+          "encumbered": null,
+          "share": 0.8415,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "social-service-grants-cc",
+          "name": "Social Service Grants - CC",
+          "original": "Social Service Grants - CC"
+        },
+        {
+          "budget": 4066735,
+          "spent": 3564820,
+          "encumbered": null,
+          "share": 0.8766,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "social-service-grants-edd",
+          "name": "Social Service Grants - EDD",
+          "original": "Social Service Grants - EDD"
+        },
+        {
+          "budget": 38705288,
+          "spent": 23287389,
+          "encumbered": null,
+          "share": 0.6017,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "social-service-grants-hso",
+          "name": "Social Service Grants - HSO",
+          "original": "Social Service Grants - HSO"
+        },
+        {
+          "budget": 21112598,
+          "spent": 17855944,
+          "encumbered": null,
+          "share": 0.8457,
+          "doc": "fy2026-all-funds-department-lines",
+          "key": "wireless-communication-services",
+          "name": "Wireless Communication Services",
+          "original": "Wireless Communication Services"
+        }
+      ],
+      "notes": [
+        "The dataset's own note: base wages are budgeted in the regular-wage categories while leave is recorded in its own categories, and budgeted personnel savings show no expenditures, so a comparison by expense category can look uneven; department and program totals are not affected."
+      ]
+    },
+    {
+      "id": "fy2026-general-fund-department",
+      "fiscalYear": 2026,
+      "status": "ended",
+      "asOf": "2026-10-26",
+      "asOfBasis": "the dataset's thru_quarter column (quarter 4: fiscal months 10 to 12, through September 30, 2026), as loaded on data.austintexas.gov on the date shown",
+      "scope": "general_fund",
+      "basisKey": "austin-program-budget-general-fund",
+      "basis": "The General Fund (fund 1000) only; its reserve funds (1001, 1004) are separate funds and not included.",
+      "dimension": "department",
+      "title": "Operating budget and expenditures by department, General Fund",
+      "budgetKind": "unstated",
+      "columns": {
+        "budget": { "field": "budget", "label": "budget", "definition": null },
+        "spent": { "field": "expenditures", "label": "expenditures", "definition": null },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 1485785895,
+        "spent": 1431559932,
+        "encumbered": null,
+        "share": 0.9635,
+        "doc": "fy2026-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 25107547,
+          "spent": 23483136,
+          "encumbered": null,
+          "share": 0.9353,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-animal-services",
+          "name": "Austin Animal Services",
+          "original": "Austin Animal Services"
+        },
+        {
+          "budget": 11392925,
+          "spent": 10086520,
+          "encumbered": null,
+          "share": 0.8853,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-arts-culture-music-and-entertainment",
+          "name": "Austin Arts, Culture, Music and Entertainment",
+          "original": "Austin Arts, Culture, Music & Entertainment"
+        },
+        {
+          "budget": 269064011,
+          "spent": 274290270,
+          "encumbered": null,
+          "share": 1.0194,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-fire",
+          "name": "Austin Fire",
+          "original": "Austin Fire"
+        },
+        {
+          "budget": 15949216,
+          "spent": 13013697,
+          "encumbered": null,
+          "share": 0.8159,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-forensic-science",
+          "name": "Austin Forensic Science",
+          "original": "Austin Forensic Science"
+        },
+        {
+          "budget": 9954869,
+          "spent": 7129747,
+          "encumbered": null,
+          "share": 0.7162,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-homeless-strategies-and-operations",
+          "name": "Austin Homeless Strategies and Operations",
+          "original": "Austin Homeless Strategies & Operations"
+        },
+        {
+          "budget": 12028860,
+          "spent": 11197550,
+          "encumbered": null,
+          "share": 0.9309,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-housing",
+          "name": "Austin Housing",
+          "original": "Austin Housing"
+        },
+        {
+          "budget": 465000,
+          "spent": 418371,
+          "encumbered": null,
+          "share": 0.8997,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-human-resources",
+          "name": "Austin Human Resources",
+          "original": "Austin Human Resources"
+        },
+        {
+          "budget": 39680608,
+          "spent": 36220369,
+          "encumbered": null,
+          "share": 0.9128,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-municipal-court",
+          "name": "Austin Municipal Court",
+          "original": "Austin Municipal Court"
+        },
+        {
+          "budget": 135791723,
+          "spent": 129285486,
+          "encumbered": null,
+          "share": 0.9521,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-parks-and-recreation",
+          "name": "Austin Parks and Recreation",
+          "original": "Austin Parks & Recreation"
+        },
+        {
+          "budget": 13140082,
+          "spent": 11944944,
+          "encumbered": null,
+          "share": 0.909,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-planning",
+          "name": "Austin Planning",
+          "original": "Austin Planning"
+        },
+        {
+          "budget": 525359250,
+          "spent": 521164557,
+          "encumbered": null,
+          "share": 0.992,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-police",
+          "name": "Austin Police",
+          "original": "Austin Police"
+        },
+        {
+          "budget": 65338454,
+          "spent": 63627341,
+          "encumbered": null,
+          "share": 0.9738,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-public-health",
+          "name": "Austin Public Health",
+          "original": "Austin Public Health"
+        },
+        {
+          "budget": 80022495,
+          "spent": 75978372,
+          "encumbered": null,
+          "share": 0.9495,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-public-library",
+          "name": "Austin Public Library",
+          "original": "Austin Public Library"
+        },
+        {
+          "budget": 151080254,
+          "spent": 147974689,
+          "encumbered": null,
+          "share": 0.9794,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "austin-travis-county-emergency-medical-services",
+          "name": "Austin-Travis County Emergency Medical Services",
+          "original": "Austin-Travis County Emergency Medical Services"
+        },
+        {
+          "budget": 57207068,
+          "spent": 54114467,
+          "encumbered": null,
+          "share": 0.9459,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "nondepartmental-revenue-expenses",
+          "name": "Nondepartmental Revenue/Expenses",
+          "original": "Nondepartmental Revenue/Expenses"
+        },
+        {
+          "budget": 25265420,
+          "spent": 19589570,
+          "encumbered": null,
+          "share": 0.7754,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "social-service-grants-aph",
+          "name": "Social Service Grants - APH",
+          "original": "Social Service Grants - APH"
+        },
+        {
+          "budget": 6166090,
+          "spent": 5188637,
+          "encumbered": null,
+          "share": 0.8415,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "social-service-grants-cc",
+          "name": "Social Service Grants - CC",
+          "original": "Social Service Grants - CC"
+        },
+        {
+          "budget": 4066735,
+          "spent": 3564820,
+          "encumbered": null,
+          "share": 0.8766,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "social-service-grants-edd",
+          "name": "Social Service Grants - EDD",
+          "original": "Social Service Grants - EDD"
+        },
+        {
+          "budget": 38705288,
+          "spent": 23287389,
+          "encumbered": null,
+          "share": 0.6017,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "social-service-grants-hso",
+          "name": "Social Service Grants - HSO",
+          "original": "Social Service Grants - HSO"
+        }
+      ],
+      "notes": [
+        "The dataset's own note: base wages are budgeted in the regular-wage categories while leave is recorded in its own categories, and budgeted personnel savings show no expenditures, so a comparison by expense category can look uneven; department and program totals are not affected."
+      ]
+    },
+    {
+      "id": "fy2026-all-funds-program",
+      "fiscalYear": 2026,
+      "status": "ended",
+      "asOf": "2026-10-26",
+      "asOfBasis": "the dataset's thru_quarter column (quarter 4: fiscal months 10 to 12, through September 30, 2026), as loaded on data.austintexas.gov on the date shown",
+      "scope": "all_funds",
+      "basisKey": "austin-program-budget-all",
+      "basis": "Every fund in the dataset: the operating budget at the fund, department and unit level, with certain Austin Energy items left out as competitive matters.",
+      "dimension": "program",
+      "title": "Operating budget and expenditures by program, all funds",
+      "budgetKind": "unstated",
+      "columns": {
+        "budget": { "field": "budget", "label": "budget", "definition": null },
+        "spent": { "field": "expenditures", "label": "expenditures", "definition": null },
+        "encumbered": null
+      },
+      "total": {
+        "budget": 8104696987,
+        "spent": 7762466526,
+        "encumbered": null,
+        "share": 0.9578,
+        "doc": "fy2026-all-funds-program-total"
+      },
+      "lines": [
+        {
+          "budget": 16499669,
+          "spent": 14967996,
+          "encumbered": null,
+          "share": 0.9072,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-animal-services--animal-services",
+          "name": "Animal Services",
+          "original": "Animal Services",
+          "parent": {
+            "key": "austin-animal-services",
+            "name": "Austin Animal Services",
+            "original": "Austin Animal Services"
+          }
+        },
+        {
+          "budget": 1096094,
+          "spent": 52671,
+          "encumbered": null,
+          "share": 0.0481,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-animal-services--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": {
+            "key": "austin-animal-services",
+            "name": "Austin Animal Services",
+            "original": "Austin Animal Services"
+          }
+        },
+        {
+          "budget": 2585369,
+          "spent": 2539094,
+          "encumbered": null,
+          "share": 0.9821,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-animal-services--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-animal-services",
+            "name": "Austin Animal Services",
+            "original": "Austin Animal Services"
+          }
+        },
+        {
+          "budget": 6062509,
+          "spent": 5978886,
+          "encumbered": null,
+          "share": 0.9862,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-animal-services--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-animal-services",
+            "name": "Austin Animal Services",
+            "original": "Austin Animal Services"
+          }
+        },
+        {
+          "budget": 18519092,
+          "spent": 7628096,
+          "encumbered": null,
+          "share": 0.4119,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-arts-culture-music-and-entertainment--cultural-arts",
+          "name": "Cultural Arts",
+          "original": "Cultural Arts",
+          "parent": {
+            "key": "austin-arts-culture-music-and-entertainment",
+            "name": "Austin Arts, Culture, Music and Entertainment",
+            "original": "Austin Arts, Culture, Music & Entertainment"
+          }
+        },
+        {
+          "budget": 27980044,
+          "spent": 12292357,
+          "encumbered": null,
+          "share": 0.4393,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-arts-culture-music-and-entertainment--cultural-education-and-heritage-preservation",
+          "name": "Cultural Education and Heritage Preservation",
+          "original": "Cultural Education and Heritage Preservation",
+          "parent": {
+            "key": "austin-arts-culture-music-and-entertainment",
+            "name": "Austin Arts, Culture, Music and Entertainment",
+            "original": "Austin Arts, Culture, Music & Entertainment"
+          }
+        },
+        {
+          "budget": 10291004,
+          "spent": 5187142,
+          "encumbered": null,
+          "share": 0.504,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-arts-culture-music-and-entertainment--music-and-entertainment",
+          "name": "Music and Entertainment",
+          "original": "Music and Entertainment",
+          "parent": {
+            "key": "austin-arts-culture-music-and-entertainment",
+            "name": "Austin Arts, Culture, Music and Entertainment",
+            "original": "Austin Arts, Culture, Music & Entertainment"
+          }
+        },
+        {
+          "budget": 2299223,
+          "spent": 1689747,
+          "encumbered": null,
+          "share": 0.7349,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-arts-culture-music-and-entertainment--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-arts-culture-music-and-entertainment",
+            "name": "Austin Arts, Culture, Music and Entertainment",
+            "original": "Austin Arts, Culture, Music & Entertainment"
+          }
+        },
+        {
+          "budget": 12104490,
+          "spent": 12104490,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-arts-culture-music-and-entertainment--transfers-and-other-requirements",
+          "name": "Transfers and Other Requirements",
+          "original": "Transfers and Other Requirements",
+          "parent": {
+            "key": "austin-arts-culture-music-and-entertainment",
+            "name": "Austin Arts, Culture, Music and Entertainment",
+            "original": "Austin Arts, Culture, Music & Entertainment"
+          }
+        },
+        {
+          "budget": 7724985,
+          "spent": 7282402,
+          "encumbered": null,
+          "share": 0.9427,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-aviation--airport-planning-and-development",
+          "name": "Airport Planning and Development",
+          "original": "Airport Planning & Development",
+          "parent": {
+            "key": "austin-aviation",
+            "name": "Austin Aviation",
+            "original": "Austin Aviation"
+          }
+        },
+        {
+          "budget": 17459675,
+          "spent": 15792141,
+          "encumbered": null,
+          "share": 0.9045,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-aviation--business-services",
+          "name": "Business Services",
+          "original": "Business Services",
+          "parent": {
+            "key": "austin-aviation",
+            "name": "Austin Aviation",
+            "original": "Austin Aviation"
+          }
+        },
+        {
+          "budget": 110701509,
+          "spent": 107194784,
+          "encumbered": null,
+          "share": 0.9683,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-aviation--facilities-management-operations-and-airport-security",
+          "name": "Facilities Management, Operations and Airport Security",
+          "original": "Facilities Management, Operations and Airport Security",
+          "parent": {
+            "key": "austin-aviation",
+            "name": "Austin Aviation",
+            "original": "Austin Aviation"
+          }
+        },
+        {
+          "budget": 51789234,
+          "spent": 45175026,
+          "encumbered": null,
+          "share": 0.8723,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-aviation--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-aviation",
+            "name": "Austin Aviation",
+            "original": "Austin Aviation"
+          }
+        },
+        {
+          "budget": 463165573,
+          "spent": 594971579,
+          "encumbered": null,
+          "share": 1.2846,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-aviation--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-aviation",
+            "name": "Austin Aviation",
+            "original": "Austin Aviation"
+          }
+        },
+        {
+          "budget": 11034502,
+          "spent": 7436267,
+          "encumbered": null,
+          "share": 0.6739,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-capital-delivery-services--business-enterprises",
+          "name": "Business Enterprises",
+          "original": "Business Enterprises",
+          "parent": {
+            "key": "austin-capital-delivery-services",
+            "name": "Austin Capital Delivery Services",
+            "original": "Austin Capital Delivery Services"
+          }
+        },
+        {
+          "budget": 26854489,
+          "spent": 22008484,
+          "encumbered": null,
+          "share": 0.8195,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-capital-delivery-services--capital-project-delivery-services",
+          "name": "Capital Project Delivery Services",
+          "original": "Capital Project Delivery Services",
+          "parent": {
+            "key": "austin-capital-delivery-services",
+            "name": "Austin Capital Delivery Services",
+            "original": "Austin Capital Delivery Services"
+          }
+        },
+        {
+          "budget": 898000,
+          "spent": 257484,
+          "encumbered": null,
+          "share": 0.2867,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-capital-delivery-services--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": {
+            "key": "austin-capital-delivery-services",
+            "name": "Austin Capital Delivery Services",
+            "original": "Austin Capital Delivery Services"
+          }
+        },
+        {
+          "budget": 11644009,
+          "spent": 9048540,
+          "encumbered": null,
+          "share": 0.7771,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-capital-delivery-services--project-delivery-support",
+          "name": "Project Delivery Support",
+          "original": "Project Delivery Support",
+          "parent": {
+            "key": "austin-capital-delivery-services",
+            "name": "Austin Capital Delivery Services",
+            "original": "Austin Capital Delivery Services"
+          }
+        },
+        {
+          "budget": 4033077,
+          "spent": 2924822,
+          "encumbered": null,
+          "share": 0.7252,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-capital-delivery-services--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-capital-delivery-services",
+            "name": "Austin Capital Delivery Services",
+            "original": "Austin Capital Delivery Services"
+          }
+        },
+        {
+          "budget": 11526946,
+          "spent": 11410432,
+          "encumbered": null,
+          "share": 0.9899,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-capital-delivery-services--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-capital-delivery-services",
+            "name": "Austin Capital Delivery Services",
+            "original": "Austin Capital Delivery Services"
+          }
+        },
+        {
+          "budget": 764287,
+          "spent": 782146,
+          "encumbered": null,
+          "share": 1.0234,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-attorneys-office--citywide-public-information-requests",
+          "name": "Citywide Public Information Requests",
+          "original": "Citywide Public Information Requests",
+          "parent": {
+            "key": "austin-city-attorneys-office",
+            "name": "Austin City Attorney's Office",
+            "original": "Austin City Attorney's Office"
+          }
+        },
+        {
+          "budget": 17059740,
+          "spent": 16377034,
+          "encumbered": null,
+          "share": 0.96,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-attorneys-office--legal-services",
+          "name": "Legal Services",
+          "original": "Legal Services",
+          "parent": {
+            "key": "austin-city-attorneys-office",
+            "name": "Austin City Attorney's Office",
+            "original": "Austin City Attorney's Office"
+          }
+        },
+        {
+          "budget": 7164000,
+          "spent": 5237781,
+          "encumbered": null,
+          "share": 0.7311,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-attorneys-office--liability-reserve",
+          "name": "Liability Reserve",
+          "original": "Liability Reserve",
+          "parent": {
+            "key": "austin-city-attorneys-office",
+            "name": "Austin City Attorney's Office",
+            "original": "Austin City Attorney's Office"
+          }
+        },
+        {
+          "budget": 2600247,
+          "spent": 2200919,
+          "encumbered": null,
+          "share": 0.8464,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-attorneys-office--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-city-attorneys-office",
+            "name": "Austin City Attorney's Office",
+            "original": "Austin City Attorney's Office"
+          }
+        },
+        {
+          "budget": 2342468,
+          "spent": 2304055,
+          "encumbered": null,
+          "share": 0.9836,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-attorneys-office--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-city-attorneys-office",
+            "name": "Austin City Attorney's Office",
+            "original": "Austin City Attorney's Office"
+          }
+        },
+        {
+          "budget": 4217433,
+          "spent": 4357876,
+          "encumbered": null,
+          "share": 1.0333,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-auditors-office--corporate-risk-services",
+          "name": "Corporate Risk Services",
+          "original": "Corporate Risk Services",
+          "parent": {
+            "key": "austin-city-auditors-office",
+            "name": "Austin City Auditor's Office",
+            "original": "Austin City Auditor's Office"
+          }
+        },
+        {
+          "budget": 794568,
+          "spent": 361894,
+          "encumbered": null,
+          "share": 0.4555,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-auditors-office--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-city-auditors-office",
+            "name": "Austin City Auditor's Office",
+            "original": "Austin City Auditor's Office"
+          }
+        },
+        {
+          "budget": 536298,
+          "spent": 527718,
+          "encumbered": null,
+          "share": 0.984,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-auditors-office--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-city-auditors-office",
+            "name": "Austin City Auditor's Office",
+            "original": "Austin City Auditor's Office"
+          }
+        },
+        {
+          "budget": 1704423,
+          "spent": 1475404,
+          "encumbered": null,
+          "share": 0.8656,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-clerks-office--austin-records-and-information-management",
+          "name": "Austin Records and Information Management",
+          "original": "Austin Records and Information Management",
+          "parent": {
+            "key": "austin-city-clerks-office",
+            "name": "Austin City Clerk's Office",
+            "original": "Austin City Clerk's Office"
+          }
+        },
+        {
+          "budget": 2000000,
+          "spent": 915802,
+          "encumbered": null,
+          "share": 0.4579,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-clerks-office--elections",
+          "name": "Elections",
+          "original": "Elections",
+          "parent": {
+            "key": "austin-city-clerks-office",
+            "name": "Austin City Clerk's Office",
+            "original": "Austin City Clerk's Office"
+          }
+        },
+        {
+          "budget": 3139725,
+          "spent": 2841457,
+          "encumbered": null,
+          "share": 0.905,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-clerks-office--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-city-clerks-office",
+            "name": "Austin City Clerk's Office",
+            "original": "Austin City Clerk's Office"
+          }
+        },
+        {
+          "budget": 827733,
+          "spent": 820166,
+          "encumbered": null,
+          "share": 0.9909,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-city-clerks-office--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-city-clerks-office",
+            "name": "Austin City Clerk's Office",
+            "original": "Austin City Clerk's Office"
+          }
+        },
+        {
+          "budget": 41664285,
+          "spent": 36779383,
+          "encumbered": null,
+          "share": 0.8828,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-convention-center--event-operations",
+          "name": "Event Operations",
+          "original": "Event Operations",
+          "parent": {
+            "key": "austin-convention-center",
+            "name": "Austin Convention Center",
+            "original": "Austin Convention Center"
+          }
+        },
+        {
+          "budget": 27878795,
+          "spent": 20391648,
+          "encumbered": null,
+          "share": 0.7314,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-convention-center--public-improvement-district",
+          "name": "Public Improvement District",
+          "original": "Public Improvement District",
+          "parent": {
+            "key": "austin-convention-center",
+            "name": "Austin Convention Center",
+            "original": "Austin Convention Center"
+          }
+        },
+        {
+          "budget": 11597899,
+          "spent": 8655277,
+          "encumbered": null,
+          "share": 0.7463,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-convention-center--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-convention-center",
+            "name": "Austin Convention Center",
+            "original": "Austin Convention Center"
+          }
+        },
+        {
+          "budget": 198543088,
+          "spent": 184660084,
+          "encumbered": null,
+          "share": 0.9301,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-convention-center--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-convention-center",
+            "name": "Austin Convention Center",
+            "original": "Austin Convention Center"
+          }
+        },
+        {
+          "budget": 7000000,
+          "spent": 7000000,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-convention-center-cips--interfund-transfers-other",
+          "name": "Interfund Transfers-Other",
+          "original": "Interfund Transfers-Other",
+          "parent": {
+            "key": "austin-convention-center-cips",
+            "name": "Austin Convention Center CIPs",
+            "original": "Austin Convention Center CIPs"
+          }
+        },
+        {
+          "budget": 12913215,
+          "spent": 12913215,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-convention-and-visitors-bur--tourism-and-promotion-contracts",
+          "name": "Tourism and Promotion Contracts",
+          "original": "Tourism and Promotion Contracts",
+          "parent": {
+            "key": "austin-convention-and-visitors-bur",
+            "name": "Austin Convention and Visitors Bur",
+            "original": "Austin Convention&Visitors Bur"
+          }
+        },
+        {
+          "budget": 18127150,
+          "spent": 16764247,
+          "encumbered": null,
+          "share": 0.9248,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-development-services--building-plan-review-and-inspections",
+          "name": "Building Plan Review and Inspections",
+          "original": "Building Plan Review & Inspections",
+          "parent": {
+            "key": "austin-development-services",
+            "name": "Austin Development Services",
+            "original": "Austin Development Services"
+          }
+        },
+        {
+          "budget": 0,
+          "spent": -4597,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-development-services--community-tree-preservation",
+          "name": "Community Tree Preservation",
+          "original": "Community Tree Preservation",
+          "parent": {
+            "key": "austin-development-services",
+            "name": "Austin Development Services",
+            "original": "Austin Development Services"
+          }
+        },
+        {
+          "budget": 6185403,
+          "spent": 5258833,
+          "encumbered": null,
+          "share": 0.8502,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-development-services--infrastructure-and-environmental-inspections",
+          "name": "Infrastructure and Environmental Inspections",
+          "original": "Infrastructure & Environmental Inspections",
+          "parent": {
+            "key": "austin-development-services",
+            "name": "Austin Development Services",
+            "original": "Austin Development Services"
+          }
+        },
+        {
+          "budget": 15857050,
+          "spent": 14991844,
+          "encumbered": null,
+          "share": 0.9454,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-development-services--investigations-and-compliance",
+          "name": "Investigations and Compliance",
+          "original": "Investigations and Compliance",
+          "parent": {
+            "key": "austin-development-services",
+            "name": "Austin Development Services",
+            "original": "Austin Development Services"
+          }
+        },
+        {
+          "budget": 1878892,
+          "spent": 2271035,
+          "encumbered": null,
+          "share": 1.2087,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-development-services--involuntary-code-enforcement",
+          "name": "Involuntary Code Enforcement",
+          "original": "Involuntary Code Enforcement",
+          "parent": {
+            "key": "austin-development-services",
+            "name": "Austin Development Services",
+            "original": "Austin Development Services"
+          }
+        },
+        {
+          "budget": 12336246,
+          "spent": 10452401,
+          "encumbered": null,
+          "share": 0.8473,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-development-services--land-development-review",
+          "name": "Land Development Review",
+          "original": "Land Development Review",
+          "parent": {
+            "key": "austin-development-services",
+            "name": "Austin Development Services",
+            "original": "Austin Development Services"
+          }
+        },
+        {
+          "budget": 30000,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-development-services--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": {
+            "key": "austin-development-services",
+            "name": "Austin Development Services",
+            "original": "Austin Development Services"
+          }
+        },
+        {
+          "budget": 32503739,
+          "spent": 27472000,
+          "encumbered": null,
+          "share": 0.8452,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-development-services--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-development-services",
+            "name": "Austin Development Services",
+            "original": "Austin Development Services"
+          }
+        },
+        {
+          "budget": 23822557,
+          "spent": 22868762,
+          "encumbered": null,
+          "share": 0.96,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-development-services--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-development-services",
+            "name": "Austin Development Services",
+            "original": "Austin Development Services"
+          }
+        },
+        {
+          "budget": 10096753,
+          "spent": 5874151,
+          "encumbered": null,
+          "share": 0.5818,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-economic-development--business-incentives-and-expansion",
+          "name": "Business Incentives and Expansion",
+          "original": "Business Incentives and Expansion",
+          "parent": {
+            "key": "austin-economic-development",
+            "name": "Austin Economic Development",
+            "original": "Austin Economic Development"
+          }
+        },
+        {
+          "budget": 0,
+          "spent": -196,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-economic-development--cultural-arts-and-contracts",
+          "name": "Cultural Arts and Contracts",
+          "original": "Cultural Arts and Contracts",
+          "parent": {
+            "key": "austin-economic-development",
+            "name": "Austin Economic Development",
+            "original": "Austin Economic Development"
+          }
+        },
+        {
+          "budget": 0,
+          "spent": 206,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-economic-development--music-and-entertainment-division",
+          "name": "Music and Entertainment Division",
+          "original": "Music and Entertainment Division",
+          "parent": {
+            "key": "austin-economic-development",
+            "name": "Austin Economic Development",
+            "original": "Austin Economic Development"
+          }
+        },
+        {
+          "budget": 327000,
+          "spent": 24714,
+          "encumbered": null,
+          "share": 0.0756,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-economic-development--public-improvement-district",
+          "name": "Public Improvement District",
+          "original": "Public Improvement District",
+          "parent": {
+            "key": "austin-economic-development",
+            "name": "Austin Economic Development",
+            "original": "Austin Economic Development"
+          }
+        },
+        {
+          "budget": 901054,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-economic-development--rainey-street-historic-district-fund",
+          "name": "Rainey Street Historic District Fund",
+          "original": "Rainey Street Historic District Fund",
+          "parent": {
+            "key": "austin-economic-development",
+            "name": "Austin Economic Development",
+            "original": "Austin Economic Development"
+          }
+        },
+        {
+          "budget": 150000,
+          "spent": 100000,
+          "encumbered": null,
+          "share": 0.6667,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-economic-development--red-river-cultural-district",
+          "name": "Red River Cultural District",
+          "original": "Red River Cultural District",
+          "parent": {
+            "key": "austin-economic-development",
+            "name": "Austin Economic Development",
+            "original": "Austin Economic Development"
+          }
+        },
+        {
+          "budget": 3547831,
+          "spent": 1359750,
+          "encumbered": null,
+          "share": 0.3833,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-economic-development--small-business-program",
+          "name": "Small Business Program",
+          "original": "Small Business Program",
+          "parent": {
+            "key": "austin-economic-development",
+            "name": "Austin Economic Development",
+            "original": "Austin Economic Development"
+          }
+        },
+        {
+          "budget": 448241,
+          "spent": 436812,
+          "encumbered": null,
+          "share": 0.9745,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-economic-development--strategic-planning",
+          "name": "Strategic Planning",
+          "original": "Strategic Planning",
+          "parent": {
+            "key": "austin-economic-development",
+            "name": "Austin Economic Development",
+            "original": "Austin Economic Development"
+          }
+        },
+        {
+          "budget": 4751363,
+          "spent": 4123063,
+          "encumbered": null,
+          "share": 0.8678,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-economic-development--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-economic-development",
+            "name": "Austin Economic Development",
+            "original": "Austin Economic Development"
+          }
+        },
+        {
+          "budget": 7378837,
+          "spent": 7356033,
+          "encumbered": null,
+          "share": 0.9969,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-economic-development--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-economic-development",
+            "name": "Austin Economic Development",
+            "original": "Austin Economic Development"
+          }
+        },
+        {
+          "budget": 6833813,
+          "spent": 1316291,
+          "encumbered": null,
+          "share": 0.1926,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-economic-development--workforce-development-and-childcare",
+          "name": "Workforce Development and Childcare",
+          "original": "Workforce Development and Childcare",
+          "parent": {
+            "key": "austin-economic-development",
+            "name": "Austin Economic Development",
+            "original": "Austin Economic Development"
+          }
+        },
+        {
+          "budget": 63306395,
+          "spent": 46304650,
+          "encumbered": null,
+          "share": 0.7314,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-energy--customer-care",
+          "name": "Customer Care",
+          "original": "Customer Care",
+          "parent": { "key": "austin-energy", "name": "Austin Energy", "original": "Austin Energy" }
+        },
+        {
+          "budget": 34009547,
+          "spent": 33335927,
+          "encumbered": null,
+          "share": 0.9802,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-energy--customer-energy-solutions",
+          "name": "Customer Energy Solutions",
+          "original": "Customer Energy Solutions",
+          "parent": { "key": "austin-energy", "name": "Austin Energy", "original": "Austin Energy" }
+        },
+        {
+          "budget": 387203849,
+          "spent": 376365027,
+          "encumbered": null,
+          "share": 0.972,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-energy--electric-system",
+          "name": "Electric System",
+          "original": "Electric System",
+          "parent": { "key": "austin-energy", "name": "Austin Energy", "original": "Austin Energy" }
+        },
+        {
+          "budget": 2700000,
+          "spent": 2507713,
+          "encumbered": null,
+          "share": 0.9288,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-energy--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": { "key": "austin-energy", "name": "Austin Energy", "original": "Austin Energy" }
+        },
+        {
+          "budget": 181733357,
+          "spent": 167265930,
+          "encumbered": null,
+          "share": 0.9204,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-energy--power-generation-market-operations-and-resource-planning",
+          "name": "Power Generation, Market Operations and Resource Planning",
+          "original": "Power Generation, Market Operations & Resource Planning",
+          "parent": { "key": "austin-energy", "name": "Austin Energy", "original": "Austin Energy" }
+        },
+        {
+          "budget": 0,
+          "spent": 16304790,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-energy--power-supply",
+          "name": "Power Supply",
+          "original": "Power Supply",
+          "parent": { "key": "austin-energy", "name": "Austin Energy", "original": "Austin Energy" }
+        },
+        {
+          "budget": 153269089,
+          "spent": 116475424,
+          "encumbered": null,
+          "share": 0.7599,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-energy--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": { "key": "austin-energy", "name": "Austin Energy", "original": "Austin Energy" }
+        },
+        {
+          "budget": 565190944,
+          "spent": 562089973,
+          "encumbered": null,
+          "share": 0.9945,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-energy--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": { "key": "austin-energy", "name": "Austin Energy", "original": "Austin Energy" }
+        },
+        {
+          "budget": 223938407,
+          "spent": 166290000,
+          "encumbered": null,
+          "share": 0.7426,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-energy-cips--electric-cip-transfers-to",
+          "name": "Electric Cip Transfers To",
+          "original": "Electric Cip Transfers To",
+          "parent": {
+            "key": "austin-energy-cips",
+            "name": "Austin Energy CIPs",
+            "original": "Austin Energy CIPs"
+          }
+        },
+        {
+          "budget": 4931121,
+          "spent": 4777048,
+          "encumbered": null,
+          "share": 0.9688,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-facilities-management--custodial-services",
+          "name": "Custodial Services",
+          "original": "Custodial Services",
+          "parent": {
+            "key": "austin-facilities-management",
+            "name": "Austin Facilities Management",
+            "original": "Austin Facilities Management"
+          }
+        },
+        {
+          "budget": 41324363,
+          "spent": 35522196,
+          "encumbered": null,
+          "share": 0.8596,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-facilities-management--facility-and-project-management",
+          "name": "Facility and Project Management",
+          "original": "Facility and Project Management",
+          "parent": {
+            "key": "austin-facilities-management",
+            "name": "Austin Facilities Management",
+            "original": "Austin Facilities Management"
+          }
+        },
+        {
+          "budget": 5701216,
+          "spent": 7529162,
+          "encumbered": null,
+          "share": 1.3206,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-facilities-management--facility-maintenance",
+          "name": "Facility Maintenance",
+          "original": "Facility Maintenance",
+          "parent": {
+            "key": "austin-facilities-management",
+            "name": "Austin Facilities Management",
+            "original": "Austin Facilities Management"
+          }
+        },
+        {
+          "budget": 2098698,
+          "spent": 1490134,
+          "encumbered": null,
+          "share": 0.71,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-facilities-management--facility-security-and-mail-services",
+          "name": "Facility Security and Mail Services",
+          "original": "Facility Security and Mail Services",
+          "parent": {
+            "key": "austin-facilities-management",
+            "name": "Austin Facilities Management",
+            "original": "Austin Facilities Management"
+          }
+        },
+        {
+          "budget": 3641897,
+          "spent": 4140224,
+          "encumbered": null,
+          "share": 1.1368,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-facilities-management--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-facilities-management",
+            "name": "Austin Facilities Management",
+            "original": "Austin Facilities Management"
+          }
+        },
+        {
+          "budget": 12968586,
+          "spent": 9860199,
+          "encumbered": null,
+          "share": 0.7603,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-facilities-management--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-facilities-management",
+            "name": "Austin Facilities Management",
+            "original": "Austin Facilities Management"
+          }
+        },
+        {
+          "budget": 21389369,
+          "spent": 19471583,
+          "encumbered": null,
+          "share": 0.9103,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--accounting-and-reporting",
+          "name": "Accounting and Reporting",
+          "original": "Accounting and Reporting",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 2047500,
+          "spent": 1715098,
+          "encumbered": null,
+          "share": 0.8377,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--austin-cable-access",
+          "name": "Austin Cable Access",
+          "original": "Austin Cable Access",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 11093785,
+          "spent": 10967973,
+          "encumbered": null,
+          "share": 0.9887,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--central-procurement",
+          "name": "Central Procurement",
+          "original": "Central Procurement",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 5897744,
+          "spent": 5894337,
+          "encumbered": null,
+          "share": 0.9994,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--financial-systems-information-technology",
+          "name": "Financial Systems Information Technology",
+          "original": "Financial Systems Information Technology",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 0,
+          "spent": 856,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 5540966,
+          "spent": 5511040,
+          "encumbered": null,
+          "share": 0.9946,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--mueller-development",
+          "name": "Mueller Development",
+          "original": "Mueller Development",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 0,
+          "spent": -4307,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--police-financial-services",
+          "name": "Police Financial Services",
+          "original": "Police Financial Services",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 21854859,
+          "spent": 13583336,
+          "encumbered": null,
+          "share": 0.6215,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--public-improvement-district",
+          "name": "Public Improvement District",
+          "original": "Public Improvement District",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 4715597,
+          "spent": 3690058,
+          "encumbered": null,
+          "share": 0.7825,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--real-estate-and-facilities-governance",
+          "name": "Real Estate and Facilities Governance",
+          "original": "Real Estate and Facilities Governance",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 3478076,
+          "spent": 2454463,
+          "encumbered": null,
+          "share": 0.7057,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--redevelopment",
+          "name": "Redevelopment",
+          "original": "Redevelopment",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 11823441,
+          "spent": 11139337,
+          "encumbered": null,
+          "share": 0.9421,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 110000,
+          "spent": 32299,
+          "encumbered": null,
+          "share": 0.2936,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--tax-increment-financing-district",
+          "name": "Tax Increment Financing District",
+          "original": "Tax Increment Financing District",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 64508539,
+          "spent": 66303225,
+          "encumbered": null,
+          "share": 1.0278,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 0,
+          "spent": -4573,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-financial-services--treasury-and-development-financing",
+          "name": "Treasury and Development Financing",
+          "original": "Treasury and Development Financing",
+          "parent": {
+            "key": "austin-financial-services",
+            "name": "Austin Financial Services",
+            "original": "Austin Financial Services"
+          }
+        },
+        {
+          "budget": 19211887,
+          "spent": 19346457,
+          "encumbered": null,
+          "share": 1.007,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-fire--emergency-prevention",
+          "name": "Emergency Prevention",
+          "original": "Emergency Prevention",
+          "parent": { "key": "austin-fire", "name": "Austin Fire", "original": "Austin Fire" }
+        },
+        {
+          "budget": 159572394,
+          "spent": 167241450,
+          "encumbered": null,
+          "share": 1.0481,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-fire--fire-emergency-response",
+          "name": "Fire / Emergency Response",
+          "original": "Fire / Emergency Response",
+          "parent": { "key": "austin-fire", "name": "Austin Fire", "original": "Austin Fire" }
+        },
+        {
+          "budget": 880000,
+          "spent": 875000,
+          "encumbered": null,
+          "share": 0.9943,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-fire--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": { "key": "austin-fire", "name": "Austin Fire", "original": "Austin Fire" }
+        },
+        {
+          "budget": 31019827,
+          "spent": 28688578,
+          "encumbered": null,
+          "share": 0.9248,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-fire--operations-support",
+          "name": "Operations Support",
+          "original": "Operations Support",
+          "parent": { "key": "austin-fire", "name": "Austin Fire", "original": "Austin Fire" }
+        },
+        {
+          "budget": 10946049,
+          "spent": 11231562,
+          "encumbered": null,
+          "share": 1.0261,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-fire--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": { "key": "austin-fire", "name": "Austin Fire", "original": "Austin Fire" }
+        },
+        {
+          "budget": 48315854,
+          "spent": 47782223,
+          "encumbered": null,
+          "share": 0.989,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-fire--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": { "key": "austin-fire", "name": "Austin Fire", "original": "Austin Fire" }
+        },
+        {
+          "budget": 39843946,
+          "spent": 41972068,
+          "encumbered": null,
+          "share": 1.0534,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-fleet-mobility-services--fleet-service-centers",
+          "name": "Fleet Service Centers",
+          "original": "Fleet Service Centers",
+          "parent": {
+            "key": "austin-fleet-mobility-services",
+            "name": "Austin Fleet Mobility Services",
+            "original": "Austin Fleet Mobility Services"
+          }
+        },
+        {
+          "budget": 20945225,
+          "spent": 21250847,
+          "encumbered": null,
+          "share": 1.0146,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-fleet-mobility-services--operational-services",
+          "name": "Operational Services",
+          "original": "Operational Services",
+          "parent": {
+            "key": "austin-fleet-mobility-services",
+            "name": "Austin Fleet Mobility Services",
+            "original": "Austin Fleet Mobility Services"
+          }
+        },
+        {
+          "budget": 6140397,
+          "spent": 3946310,
+          "encumbered": null,
+          "share": 0.6427,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-fleet-mobility-services--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-fleet-mobility-services",
+            "name": "Austin Fleet Mobility Services",
+            "original": "Austin Fleet Mobility Services"
+          }
+        },
+        {
+          "budget": 6664915,
+          "spent": 6400537,
+          "encumbered": null,
+          "share": 0.9603,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-fleet-mobility-services--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-fleet-mobility-services",
+            "name": "Austin Fleet Mobility Services",
+            "original": "Austin Fleet Mobility Services"
+          }
+        },
+        {
+          "budget": 7806206,
+          "spent": 7257862,
+          "encumbered": null,
+          "share": 0.9298,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-fleet-mobility-services--vehicle-services-and-emerging-technologies",
+          "name": "Vehicle Services and Emerging Technologies",
+          "original": "Vehicle Services and Emerging Technologies",
+          "parent": {
+            "key": "austin-fleet-mobility-services",
+            "name": "Austin Fleet Mobility Services",
+            "original": "Austin Fleet Mobility Services"
+          }
+        },
+        {
+          "budget": 14832911,
+          "spent": 11954952,
+          "encumbered": null,
+          "share": 0.806,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-forensic-science--forensic-integrity-and-laboratory-services",
+          "name": "Forensic Integrity and Laboratory Services",
+          "original": "Forensic Integrity and Laboratory Services",
+          "parent": {
+            "key": "austin-forensic-science",
+            "name": "Austin Forensic Science",
+            "original": "Austin Forensic Science"
+          }
+        },
+        {
+          "budget": 1116305,
+          "spent": 1058745,
+          "encumbered": null,
+          "share": 0.9484,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-forensic-science--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-forensic-science",
+            "name": "Austin Forensic Science",
+            "original": "Austin Forensic Science"
+          }
+        },
+        {
+          "budget": 5057474,
+          "spent": 4279941,
+          "encumbered": null,
+          "share": 0.8463,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-homeless-strategies-and-operations--homeless-diversion-services",
+          "name": "Homeless Diversion Services",
+          "original": "Homeless Diversion Services",
+          "parent": {
+            "key": "austin-homeless-strategies-and-operations",
+            "name": "Austin Homeless Strategies and Operations",
+            "original": "Austin Homeless Strategies & Operations"
+          }
+        },
+        {
+          "budget": 9743256,
+          "spent": 5963176,
+          "encumbered": null,
+          "share": 0.612,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-homeless-strategies-and-operations--homeless-strategy-office",
+          "name": "Homeless Strategy Office",
+          "original": "Homeless Strategy Office",
+          "parent": {
+            "key": "austin-homeless-strategies-and-operations",
+            "name": "Austin Homeless Strategies and Operations",
+            "original": "Austin Homeless Strategies & Operations"
+          }
+        },
+        {
+          "budget": 4760739,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-homeless-strategies-and-operations--pay-for-success",
+          "name": "Pay for Success",
+          "original": "Pay for Success",
+          "parent": {
+            "key": "austin-homeless-strategies-and-operations",
+            "name": "Austin Homeless Strategies and Operations",
+            "original": "Austin Homeless Strategies & Operations"
+          }
+        },
+        {
+          "budget": 726018,
+          "spent": 917413,
+          "encumbered": null,
+          "share": 1.2636,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-homeless-strategies-and-operations--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-homeless-strategies-and-operations",
+            "name": "Austin Homeless Strategies and Operations",
+            "original": "Austin Homeless Strategies & Operations"
+          }
+        },
+        {
+          "budget": 385595,
+          "spent": 373357,
+          "encumbered": null,
+          "share": 0.9683,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-homeless-strategies-and-operations--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-homeless-strategies-and-operations",
+            "name": "Austin Homeless Strategies and Operations",
+            "original": "Austin Homeless Strategies & Operations"
+          }
+        },
+        {
+          "budget": 3460000,
+          "spent": 2954388,
+          "encumbered": null,
+          "share": 0.8539,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-housing--displacement-prevention",
+          "name": "Displacement Prevention",
+          "original": "Displacement Prevention",
+          "parent": {
+            "key": "austin-housing",
+            "name": "Austin Housing",
+            "original": "Austin Housing"
+          }
+        },
+        {
+          "budget": 36675836,
+          "spent": 4110199,
+          "encumbered": null,
+          "share": 0.1121,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-housing--housing",
+          "name": "Housing",
+          "original": "Housing",
+          "parent": {
+            "key": "austin-housing",
+            "name": "Austin Housing",
+            "original": "Austin Housing"
+          }
+        },
+        {
+          "budget": 394000,
+          "spent": 45226,
+          "encumbered": null,
+          "share": 0.1148,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-housing--public-services",
+          "name": "Public Services",
+          "original": "Public Services",
+          "parent": {
+            "key": "austin-housing",
+            "name": "Austin Housing",
+            "original": "Austin Housing"
+          }
+        },
+        {
+          "budget": 8060482,
+          "spent": 7290169,
+          "encumbered": null,
+          "share": 0.9044,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-housing--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-housing",
+            "name": "Austin Housing",
+            "original": "Austin Housing"
+          }
+        },
+        {
+          "budget": 7347734,
+          "spent": 7321161,
+          "encumbered": null,
+          "share": 0.9964,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-housing--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-housing",
+            "name": "Austin Housing",
+            "original": "Austin Housing"
+          }
+        },
+        {
+          "budget": 6155046,
+          "spent": 6598791,
+          "encumbered": null,
+          "share": 1.0721,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--city-funded-benefits",
+          "name": "City-Funded Benefits",
+          "original": "City-Funded Benefits",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 1170805,
+          "spent": 470458,
+          "encumbered": null,
+          "share": 0.4018,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--court-and-legal-fees",
+          "name": "Court and Legal Fees",
+          "original": "Court and Legal Fees",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 12061357,
+          "spent": 13826757,
+          "encumbered": null,
+          "share": 1.1464,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--employee-dental",
+          "name": "Employee Dental",
+          "original": "Employee Dental",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 221523556,
+          "spent": 243069078,
+          "encumbered": null,
+          "share": 1.0973,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--employee-medical",
+          "name": "Employee Medical",
+          "original": "Employee Medical",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 11583817,
+          "spent": 11898155,
+          "encumbered": null,
+          "share": 1.0271,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--employee-optional-benefit-coverage",
+          "name": "Employee Optional Benefit Coverage",
+          "original": "Employee Optional Benefit Coverage",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": -6382244,
+          "spent": -4630941,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--expense-refunds",
+          "name": "Expense Refunds",
+          "original": "Expense Refunds",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 23699681,
+          "spent": 20022835,
+          "encumbered": null,
+          "share": 0.8449,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--human-resources-management",
+          "name": "Human Resources Management",
+          "original": "Human Resources Management",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 8294466,
+          "spent": 5032950,
+          "encumbered": null,
+          "share": 0.6068,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--indemnity-payments",
+          "name": "Indemnity Payments",
+          "original": "Indemnity Payments",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 1662845,
+          "spent": 831935,
+          "encumbered": null,
+          "share": 0.5003,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--labor-relations-office",
+          "name": "Labor Relations Office",
+          "original": "Labor Relations Office",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 10490745,
+          "spent": 7730394,
+          "encumbered": null,
+          "share": 0.7369,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--medical-expenses-and-claims-reserve",
+          "name": "Medical Expenses and Claims Reserve",
+          "original": "Medical Expenses and Claims Reserve",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 6028320,
+          "spent": 5420992,
+          "encumbered": null,
+          "share": 0.8993,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--operations-and-administration",
+          "name": "Operations and Administration",
+          "original": "Operations and Administration",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 70712663,
+          "spent": 74177755,
+          "encumbered": null,
+          "share": 1.049,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--retiree-medical",
+          "name": "Retiree Medical",
+          "original": "Retiree Medical",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 3785504,
+          "spent": 3996266,
+          "encumbered": null,
+          "share": 1.0557,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--retiree-optional-benefit-coverage",
+          "name": "Retiree Optional Benefit Coverage",
+          "original": "Retiree Optional Benefit Coverage",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 1829240,
+          "spent": 1479860,
+          "encumbered": null,
+          "share": 0.809,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--settlements-and-impairments",
+          "name": "Settlements and Impairments",
+          "original": "Settlements and Impairments",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 9254876,
+          "spent": 7234027,
+          "encumbered": null,
+          "share": 0.7816,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 3507100,
+          "spent": 3467459,
+          "encumbered": null,
+          "share": 0.9887,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 465000,
+          "spent": 418371,
+          "encumbered": null,
+          "share": 0.8997,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-human-resources--tuition-reimbursement",
+          "name": "Tuition Reimbursement",
+          "original": "Tuition Reimbursement",
+          "parent": {
+            "key": "austin-human-resources",
+            "name": "Austin Human Resources",
+            "original": "Austin Human Resources"
+          }
+        },
+        {
+          "budget": 11518790,
+          "spent": 9153793,
+          "encumbered": null,
+          "share": 0.7947,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-municipal-court--community-court",
+          "name": "Community Court",
+          "original": "Community Court",
+          "parent": {
+            "key": "austin-municipal-court",
+            "name": "Austin Municipal Court",
+            "original": "Austin Municipal Court"
+          }
+        },
+        {
+          "budget": 2351014,
+          "spent": 2569735,
+          "encumbered": null,
+          "share": 1.093,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-municipal-court--court-judiciary",
+          "name": "Court Judiciary",
+          "original": "Court Judiciary",
+          "parent": {
+            "key": "austin-municipal-court",
+            "name": "Austin Municipal Court",
+            "original": "Austin Municipal Court"
+          }
+        },
+        {
+          "budget": 145226,
+          "spent": 113378,
+          "encumbered": null,
+          "share": 0.7807,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-municipal-court--local-consolidated-services",
+          "name": "Local Consolidated Services",
+          "original": "Local Consolidated Services",
+          "parent": {
+            "key": "austin-municipal-court",
+            "name": "Austin Municipal Court",
+            "original": "Austin Municipal Court"
+          }
+        },
+        {
+          "budget": 0,
+          "spent": 1662554,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-municipal-court--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": {
+            "key": "austin-municipal-court",
+            "name": "Austin Municipal Court",
+            "original": "Austin Municipal Court"
+          }
+        },
+        {
+          "budget": 8017331,
+          "spent": 7282655,
+          "encumbered": null,
+          "share": 0.9084,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-municipal-court--municipal-court-operations",
+          "name": "Municipal Court Operations",
+          "original": "Municipal Court Operations",
+          "parent": {
+            "key": "austin-municipal-court",
+            "name": "Austin Municipal Court",
+            "original": "Austin Municipal Court"
+          }
+        },
+        {
+          "budget": 8785765,
+          "spent": 8283123,
+          "encumbered": null,
+          "share": 0.9428,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-municipal-court--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-municipal-court",
+            "name": "Austin Municipal Court",
+            "original": "Austin Municipal Court"
+          }
+        },
+        {
+          "budget": 8691554,
+          "spent": 8648525,
+          "encumbered": null,
+          "share": 0.995,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-municipal-court--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-municipal-court",
+            "name": "Austin Municipal Court",
+            "original": "Austin Municipal Court"
+          }
+        },
+        {
+          "budget": 336963,
+          "spent": 293515,
+          "encumbered": null,
+          "share": 0.8711,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-municipal-court--youth-case-management",
+          "name": "Youth Case Management",
+          "original": "Youth Case Management",
+          "parent": {
+            "key": "austin-municipal-court",
+            "name": "Austin Municipal Court",
+            "original": "Austin Municipal Court"
+          }
+        },
+        {
+          "budget": 74685163,
+          "spent": 70794795,
+          "encumbered": null,
+          "share": 0.9479,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-parks-and-recreation--community-services",
+          "name": "Community Services",
+          "original": "Community Services",
+          "parent": {
+            "key": "austin-parks-and-recreation",
+            "name": "Austin Parks and Recreation",
+            "original": "Austin Parks & Recreation"
+          }
+        },
+        {
+          "budget": 962907,
+          "spent": 155255,
+          "encumbered": null,
+          "share": 0.1612,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-parks-and-recreation--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": {
+            "key": "austin-parks-and-recreation",
+            "name": "Austin Parks and Recreation",
+            "original": "Austin Parks & Recreation"
+          }
+        },
+        {
+          "budget": 42228080,
+          "spent": 39840585,
+          "encumbered": null,
+          "share": 0.9435,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-parks-and-recreation--park-planning-development-and-operations",
+          "name": "Park Planning, Development, and Operations",
+          "original": "Park Planning, Development, and Operations",
+          "parent": {
+            "key": "austin-parks-and-recreation",
+            "name": "Austin Parks and Recreation",
+            "original": "Austin Parks & Recreation"
+          }
+        },
+        {
+          "budget": 10917878,
+          "spent": 10672799,
+          "encumbered": null,
+          "share": 0.9776,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-parks-and-recreation--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-parks-and-recreation",
+            "name": "Austin Parks and Recreation",
+            "original": "Austin Parks & Recreation"
+          }
+        },
+        {
+          "budget": 28692752,
+          "spent": 27812212,
+          "encumbered": null,
+          "share": 0.9693,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-parks-and-recreation--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-parks-and-recreation",
+            "name": "Austin Parks and Recreation",
+            "original": "Austin Parks & Recreation"
+          }
+        },
+        {
+          "budget": 6625,
+          "spent": 6625,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-parks-and-recreation-cips--interfund-transfers-other",
+          "name": "Interfund Transfers-Other",
+          "original": "Interfund Transfers-Other",
+          "parent": {
+            "key": "austin-parks-and-recreation-cips",
+            "name": "Austin Parks and Recreation CIPs",
+            "original": "Austin Parks & Recreation CIPs"
+          }
+        },
+        {
+          "budget": 3291733,
+          "spent": 3122082,
+          "encumbered": null,
+          "share": 0.9485,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-planning--current-planning",
+          "name": "Current Planning",
+          "original": "Current Planning",
+          "parent": {
+            "key": "austin-planning",
+            "name": "Austin Planning",
+            "original": "Austin Planning"
+          }
+        },
+        {
+          "budget": 4030192,
+          "spent": 3372167,
+          "encumbered": null,
+          "share": 0.8367,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-planning--long-range-planning",
+          "name": "Long Range Planning",
+          "original": "Long Range Planning",
+          "parent": {
+            "key": "austin-planning",
+            "name": "Austin Planning",
+            "original": "Austin Planning"
+          }
+        },
+        {
+          "budget": 4115995,
+          "spent": 3760353,
+          "encumbered": null,
+          "share": 0.9136,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-planning--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-planning",
+            "name": "Austin Planning",
+            "original": "Austin Planning"
+          }
+        },
+        {
+          "budget": 2011922,
+          "spent": 1986756,
+          "encumbered": null,
+          "share": 0.9875,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-planning--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-planning",
+            "name": "Austin Planning",
+            "original": "Austin Planning"
+          }
+        },
+        {
+          "budget": 1500000,
+          "spent": 1500000,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-planning-cips--interfund-transfers-other",
+          "name": "Interfund Transfers-Other",
+          "original": "Interfund Transfers-Other",
+          "parent": {
+            "key": "austin-planning-cips",
+            "name": "Austin Planning CIPs",
+            "original": "Austin Planning CIPs"
+          }
+        },
+        {
+          "budget": 1930820,
+          "spent": 331148,
+          "encumbered": null,
+          "share": 0.1715,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-police--asset-forfeiture-funds",
+          "name": "Asset Forfeiture Funds",
+          "original": "Asset Forfeiture Funds",
+          "parent": { "key": "austin-police", "name": "Austin Police", "original": "Austin Police" }
+        },
+        {
+          "budget": 71623432,
+          "spent": 71315102,
+          "encumbered": null,
+          "share": 0.9957,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-police--investigations",
+          "name": "Investigations",
+          "original": "Investigations",
+          "parent": { "key": "austin-police", "name": "Austin Police", "original": "Austin Police" }
+        },
+        {
+          "budget": 37161,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-police--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": { "key": "austin-police", "name": "Austin Police", "original": "Austin Police" }
+        },
+        {
+          "budget": 255400807,
+          "spent": 245038352,
+          "encumbered": null,
+          "share": 0.9594,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-police--neighborhood-based-policing",
+          "name": "Neighborhood-Based Policing",
+          "original": "Neighborhood-Based Policing",
+          "parent": { "key": "austin-police", "name": "Austin Police", "original": "Austin Police" }
+        },
+        {
+          "budget": 60809155,
+          "spent": 64427948,
+          "encumbered": null,
+          "share": 1.0595,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-police--operations-support",
+          "name": "Operations Support",
+          "original": "Operations Support",
+          "parent": { "key": "austin-police", "name": "Austin Police", "original": "Austin Police" }
+        },
+        {
+          "budget": 25048547,
+          "spent": 25034023,
+          "encumbered": null,
+          "share": 0.9994,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-police--professional-standards",
+          "name": "Professional Standards",
+          "original": "Professional Standards",
+          "parent": { "key": "austin-police", "name": "Austin Police", "original": "Austin Police" }
+        },
+        {
+          "budget": 14907689,
+          "spent": 17460586,
+          "encumbered": null,
+          "share": 1.1712,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-police--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": { "key": "austin-police", "name": "Austin Police", "original": "Austin Police" }
+        },
+        {
+          "budget": 98880247,
+          "spent": 98427152,
+          "encumbered": null,
+          "share": 0.9954,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-police--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": { "key": "austin-police", "name": "Austin Police", "original": "Austin Police" }
+        },
+        {
+          "budget": 7461196,
+          "spent": 6131708,
+          "encumbered": null,
+          "share": 0.8218,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-health--community-services",
+          "name": "Community Services",
+          "original": "Community Services",
+          "parent": {
+            "key": "austin-public-health",
+            "name": "Austin Public Health",
+            "original": "Austin Public Health"
+          }
+        },
+        {
+          "budget": 8931761,
+          "spent": 9257978,
+          "encumbered": null,
+          "share": 1.0365,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-health--disease-prevention-and-health-promotion",
+          "name": "Disease Prevention and Health Promotion",
+          "original": "Disease Prevention & Health Promotion",
+          "parent": {
+            "key": "austin-public-health",
+            "name": "Austin Public Health",
+            "original": "Austin Public Health"
+          }
+        },
+        {
+          "budget": 6907000,
+          "spent": 6712153,
+          "encumbered": null,
+          "share": 0.9718,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-health--environmental-health-services",
+          "name": "Environmental Health Services",
+          "original": "Environmental Health Services",
+          "parent": {
+            "key": "austin-public-health",
+            "name": "Austin Public Health",
+            "original": "Austin Public Health"
+          }
+        },
+        {
+          "budget": 3071739,
+          "spent": 3003842,
+          "encumbered": null,
+          "share": 0.9779,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-health--epidemiology-and-public-health-preparedness",
+          "name": "Epidemiology and Public Health Preparedness",
+          "original": "Epidemiology and Public Health Preparedness",
+          "parent": {
+            "key": "austin-public-health",
+            "name": "Austin Public Health",
+            "original": "Austin Public Health"
+          }
+        },
+        {
+          "budget": 7191558,
+          "spent": 6818231,
+          "encumbered": null,
+          "share": 0.9481,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-health--health-equity-and-community-engagement",
+          "name": "Health Equity and Community Engagement",
+          "original": "Health Equity and Community Engagement",
+          "parent": {
+            "key": "austin-public-health",
+            "name": "Austin Public Health",
+            "original": "Austin Public Health"
+          }
+        },
+        {
+          "budget": 623537,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-health--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": {
+            "key": "austin-public-health",
+            "name": "Austin Public Health",
+            "original": "Austin Public Health"
+          }
+        },
+        {
+          "budget": 1159722,
+          "spent": 749068,
+          "encumbered": null,
+          "share": 0.6459,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-health--opioid-settlement-funds",
+          "name": "Opioid Settlement Funds",
+          "original": "Opioid Settlement Funds",
+          "parent": {
+            "key": "austin-public-health",
+            "name": "Austin Public Health",
+            "original": "Austin Public Health"
+          }
+        },
+        {
+          "budget": 15226202,
+          "spent": 12319066,
+          "encumbered": null,
+          "share": 0.8091,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-health--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-public-health",
+            "name": "Austin Public Health",
+            "original": "Austin Public Health"
+          }
+        },
+        {
+          "budget": 19766478,
+          "spent": 19397003,
+          "encumbered": null,
+          "share": 0.9813,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-health--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-public-health",
+            "name": "Austin Public Health",
+            "original": "Austin Public Health"
+          }
+        },
+        {
+          "budget": 9176969,
+          "spent": 7531981,
+          "encumbered": null,
+          "share": 0.8207,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-library--materials-management-services",
+          "name": "Materials Management Services",
+          "original": "Materials Management Services",
+          "parent": {
+            "key": "austin-public-library",
+            "name": "Austin Public Library",
+            "original": "Austin Public Library"
+          }
+        },
+        {
+          "budget": 722923,
+          "spent": 139338,
+          "encumbered": null,
+          "share": 0.1927,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-library--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": {
+            "key": "austin-public-library",
+            "name": "Austin Public Library",
+            "original": "Austin Public Library"
+          }
+        },
+        {
+          "budget": 27851216,
+          "spent": 27322011,
+          "encumbered": null,
+          "share": 0.981,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-library--public-services",
+          "name": "Public Services",
+          "original": "Public Services",
+          "parent": {
+            "key": "austin-public-library",
+            "name": "Austin Public Library",
+            "original": "Austin Public Library"
+          }
+        },
+        {
+          "budget": 24239349,
+          "spent": 20310134,
+          "encumbered": null,
+          "share": 0.8379,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-library--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-public-library",
+            "name": "Austin Public Library",
+            "original": "Austin Public Library"
+          }
+        },
+        {
+          "budget": 21702236,
+          "spent": 21219764,
+          "encumbered": null,
+          "share": 0.9778,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-public-library--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-public-library",
+            "name": "Austin Public Library",
+            "original": "Austin Public Library"
+          }
+        },
+        {
+          "budget": 59586106,
+          "spent": 56859775,
+          "encumbered": null,
+          "share": 0.9542,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-resource-recovery--collection-services",
+          "name": "Collection Services",
+          "original": "Collection Services",
+          "parent": {
+            "key": "austin-resource-recovery",
+            "name": "Austin Resource Recovery",
+            "original": "Austin Resource Recovery"
+          }
+        },
+        {
+          "budget": 11895126,
+          "spent": 10192671,
+          "encumbered": null,
+          "share": 0.8569,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-resource-recovery--litter-abatement",
+          "name": "Litter Abatement",
+          "original": "Litter Abatement",
+          "parent": {
+            "key": "austin-resource-recovery",
+            "name": "Austin Resource Recovery",
+            "original": "Austin Resource Recovery"
+          }
+        },
+        {
+          "budget": 12761966,
+          "spent": 11893628,
+          "encumbered": null,
+          "share": 0.932,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-resource-recovery--operations-support",
+          "name": "Operations Support",
+          "original": "Operations Support",
+          "parent": {
+            "key": "austin-resource-recovery",
+            "name": "Austin Resource Recovery",
+            "original": "Austin Resource Recovery"
+          }
+        },
+        {
+          "budget": 929861,
+          "spent": 570356,
+          "encumbered": null,
+          "share": 0.6134,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-resource-recovery--remediation",
+          "name": "Remediation",
+          "original": "Remediation",
+          "parent": {
+            "key": "austin-resource-recovery",
+            "name": "Austin Resource Recovery",
+            "original": "Austin Resource Recovery"
+          }
+        },
+        {
+          "budget": 15065664,
+          "spent": 13536652,
+          "encumbered": null,
+          "share": 0.8985,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-resource-recovery--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-resource-recovery",
+            "name": "Austin Resource Recovery",
+            "original": "Austin Resource Recovery"
+          }
+        },
+        {
+          "budget": 39333414,
+          "spent": 37323361,
+          "encumbered": null,
+          "share": 0.9489,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-resource-recovery--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-resource-recovery",
+            "name": "Austin Resource Recovery",
+            "original": "Austin Resource Recovery"
+          }
+        },
+        {
+          "budget": 7212820,
+          "spent": 6411241,
+          "encumbered": null,
+          "share": 0.8889,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-resource-recovery--waste-diversion",
+          "name": "Waste Diversion",
+          "original": "Waste Diversion",
+          "parent": {
+            "key": "austin-resource-recovery",
+            "name": "Austin Resource Recovery",
+            "original": "Austin Resource Recovery"
+          }
+        },
+        {
+          "budget": 1036422,
+          "spent": 921731,
+          "encumbered": null,
+          "share": 0.8893,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-small-and-minority-business-resources--certification",
+          "name": "Certification",
+          "original": "Certification",
+          "parent": {
+            "key": "austin-small-and-minority-business-resources",
+            "name": "Austin Small and Minority Business Resources",
+            "original": "Austin Small & Minority Business Resources"
+          }
+        },
+        {
+          "budget": 1753269,
+          "spent": 1657392,
+          "encumbered": null,
+          "share": 0.9453,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-small-and-minority-business-resources--compliance",
+          "name": "Compliance",
+          "original": "Compliance",
+          "parent": {
+            "key": "austin-small-and-minority-business-resources",
+            "name": "Austin Small and Minority Business Resources",
+            "original": "Austin Small & Minority Business Resources"
+          }
+        },
+        {
+          "budget": 1382428,
+          "spent": 1074921,
+          "encumbered": null,
+          "share": 0.7776,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-small-and-minority-business-resources--strategic-and-resource-services",
+          "name": "Strategic and Resource Services",
+          "original": "Strategic and Resource Services",
+          "parent": {
+            "key": "austin-small-and-minority-business-resources",
+            "name": "Austin Small and Minority Business Resources",
+            "original": "Austin Small & Minority Business Resources"
+          }
+        },
+        {
+          "budget": 1366295,
+          "spent": 1359082,
+          "encumbered": null,
+          "share": 0.9947,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-small-and-minority-business-resources--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-small-and-minority-business-resources",
+            "name": "Austin Small and Minority Business Resources",
+            "original": "Austin Small & Minority Business Resources"
+          }
+        },
+        {
+          "budget": 619097,
+          "spent": 609487,
+          "encumbered": null,
+          "share": 0.9845,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-small-and-minority-business-resources--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-small-and-minority-business-resources",
+            "name": "Austin Small and Minority Business Resources",
+            "original": "Austin Small & Minority Business Resources"
+          }
+        },
+        {
+          "budget": 33583730,
+          "spent": 28651636,
+          "encumbered": null,
+          "share": 0.8531,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-technology-services--ctecc-and-public-safety-it-support",
+          "name": "CTECC and Public Safety IT Support",
+          "original": "CTECC and Public Safety IT Support",
+          "parent": {
+            "key": "austin-technology-services",
+            "name": "Austin Technology Services",
+            "original": "Austin Technology Services"
+          }
+        },
+        {
+          "budget": 40811902,
+          "spent": 36116407,
+          "encumbered": null,
+          "share": 0.8849,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-technology-services--customer-delivery",
+          "name": "Customer Delivery",
+          "original": "Customer Delivery",
+          "parent": {
+            "key": "austin-technology-services",
+            "name": "Austin Technology Services",
+            "original": "Austin Technology Services"
+          }
+        },
+        {
+          "budget": 6161901,
+          "spent": 6803682,
+          "encumbered": null,
+          "share": 1.1042,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-technology-services--customer-engagement",
+          "name": "Customer Engagement",
+          "original": "Customer Engagement",
+          "parent": {
+            "key": "austin-technology-services",
+            "name": "Austin Technology Services",
+            "original": "Austin Technology Services"
+          }
+        },
+        {
+          "budget": 45279972,
+          "spent": 38653667,
+          "encumbered": null,
+          "share": 0.8537,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-technology-services--enterprise-operations-and-technology",
+          "name": "Enterprise Operations and Technology",
+          "original": "Enterprise Operations & Technology",
+          "parent": {
+            "key": "austin-technology-services",
+            "name": "Austin Technology Services",
+            "original": "Austin Technology Services"
+          }
+        },
+        {
+          "budget": 11935968,
+          "spent": 8903234,
+          "encumbered": null,
+          "share": 0.7459,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-technology-services--information-security",
+          "name": "Information Security",
+          "original": "Information Security",
+          "parent": {
+            "key": "austin-technology-services",
+            "name": "Austin Technology Services",
+            "original": "Austin Technology Services"
+          }
+        },
+        {
+          "budget": 3661424,
+          "spent": 9514100,
+          "encumbered": null,
+          "share": 2.5985,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-technology-services--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-technology-services",
+            "name": "Austin Technology Services",
+            "original": "Austin Technology Services"
+          }
+        },
+        {
+          "budget": 4231698,
+          "spent": 4080787,
+          "encumbered": null,
+          "share": 0.9643,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-technology-services--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-technology-services",
+            "name": "Austin Technology Services",
+            "original": "Austin Technology Services"
+          }
+        },
+        {
+          "budget": 0,
+          "spent": -1573983,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": {
+            "key": "austin-transportation",
+            "name": "Austin Transportation",
+            "original": "Austin Transportation"
+          }
+        },
+        {
+          "budget": 257012,
+          "spent": 261970,
+          "encumbered": null,
+          "share": 1.0193,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--air-quality",
+          "name": "Air Quality",
+          "original": "Air Quality",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 20427320,
+          "spent": 18810627,
+          "encumbered": null,
+          "share": 0.9209,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--asset-and-facility-management",
+          "name": "Asset and Facility Management",
+          "original": "Asset and Facility Management",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 2358594,
+          "spent": 1698921,
+          "encumbered": null,
+          "share": 0.7203,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--bridge-maintenance",
+          "name": "Bridge Maintenance",
+          "original": "Bridge Maintenance",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 3820094,
+          "spent": 3778589,
+          "encumbered": null,
+          "share": 0.9891,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--child-safety",
+          "name": "Child Safety",
+          "original": "Child Safety",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 2593659,
+          "spent": 1799887,
+          "encumbered": null,
+          "share": 0.694,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--community-services",
+          "name": "Community Services",
+          "original": "Community Services",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 784298,
+          "spent": 525587,
+          "encumbered": null,
+          "share": 0.6701,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--emerging-mobility",
+          "name": "Emerging Mobility",
+          "original": "Emerging Mobility",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 18249950,
+          "spent": 17012238,
+          "encumbered": null,
+          "share": 0.9322,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--general-maintenance",
+          "name": "General Maintenance",
+          "original": "General Maintenance",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 5000,
+          "spent": 5223,
+          "encumbered": null,
+          "share": 1.0446,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--i-35-parking-program",
+          "name": "I-35 Parking Program",
+          "original": "I-35 Parking Program",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 16087699,
+          "spent": 13463774,
+          "encumbered": null,
+          "share": 0.8369,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--one-stop-shop",
+          "name": "One Stop Shop",
+          "original": "One Stop Shop",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 13626825,
+          "spent": 10193869,
+          "encumbered": null,
+          "share": 0.7481,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--parking-and-mobility-management",
+          "name": "Parking and Mobility Management",
+          "original": "Parking and Mobility Management",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 3302089,
+          "spent": 2401919,
+          "encumbered": null,
+          "share": 0.7274,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--project-connect",
+          "name": "Project Connect",
+          "original": "Project Connect",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 9221791,
+          "spent": 8980699,
+          "encumbered": null,
+          "share": 0.9739,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--sidewalk-infrastructure",
+          "name": "Sidewalk Infrastructure",
+          "original": "Sidewalk Infrastructure",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 29805928,
+          "spent": 28804851,
+          "encumbered": null,
+          "share": 0.9664,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--street-preventive-maintenance",
+          "name": "Street Preventive Maintenance",
+          "original": "Street Preventive Maintenance",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 23821870,
+          "spent": 21255344,
+          "encumbered": null,
+          "share": 0.8923,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 50391220,
+          "spent": 50243504,
+          "encumbered": null,
+          "share": 0.9971,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 12772484,
+          "spent": 10587533,
+          "encumbered": null,
+          "share": 0.8289,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--transportation-engineering",
+          "name": "Transportation Engineering",
+          "original": "Transportation Engineering",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 32935615,
+          "spent": 29700862,
+          "encumbered": null,
+          "share": 0.9018,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--transportation-operations",
+          "name": "Transportation Operations",
+          "original": "Transportation Operations",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 4281858,
+          "spent": 3596706,
+          "encumbered": null,
+          "share": 0.84,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works--transportation-planning-and-strategic-projects",
+          "name": "Transportation Planning and Strategic Projects",
+          "original": "Transportation Planning and Strategic Projects",
+          "parent": {
+            "key": "austin-transportation-and-public-works",
+            "name": "Austin Transportation and Public Works",
+            "original": "Austin Transportation & Public Works"
+          }
+        },
+        {
+          "budget": 634959,
+          "spent": 91331,
+          "encumbered": null,
+          "share": 0.1438,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-transportation-and-public-works-cips--cip-transfers-tpsd-607",
+          "name": "Cip Transfers - Tpsd - 607",
+          "original": "Cip Transfers - Tpsd - 607",
+          "parent": {
+            "key": "austin-transportation-and-public-works-cips",
+            "name": "Austin Transportation and Public Works CIPs",
+            "original": "Austin Transportation & Public Works CIPs"
+          }
+        },
+        {
+          "budget": 3592350,
+          "spent": 3108229,
+          "encumbered": null,
+          "share": 0.8652,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-travis-county-emergency-medical-services--billing-services",
+          "name": "Billing Services",
+          "original": "Billing Services",
+          "parent": {
+            "key": "austin-travis-county-emergency-medical-services",
+            "name": "Austin-Travis County Emergency Medical Services",
+            "original": "Austin-Travis County Emergency Medical Services"
+          }
+        },
+        {
+          "budget": 1887854,
+          "spent": 1636560,
+          "encumbered": null,
+          "share": 0.8669,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-travis-county-emergency-medical-services--chief-medical-officer",
+          "name": "Chief Medical Officer",
+          "original": "Chief Medical Officer",
+          "parent": {
+            "key": "austin-travis-county-emergency-medical-services",
+            "name": "Austin-Travis County Emergency Medical Services",
+            "original": "Austin-Travis County Emergency Medical Services"
+          }
+        },
+        {
+          "budget": 19894978,
+          "spent": 16727437,
+          "encumbered": null,
+          "share": 0.8408,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-travis-county-emergency-medical-services--clinical-navigation",
+          "name": "Clinical Navigation",
+          "original": "Clinical Navigation",
+          "parent": {
+            "key": "austin-travis-county-emergency-medical-services",
+            "name": "Austin-Travis County Emergency Medical Services",
+            "original": "Austin-Travis County Emergency Medical Services"
+          }
+        },
+        {
+          "budget": 699201,
+          "spent": 768992,
+          "encumbered": null,
+          "share": 1.0998,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-travis-county-emergency-medical-services--community-relations-and-injury-prevention",
+          "name": "Community Relations and Injury Prevention",
+          "original": "Community Relations and Injury Prevention",
+          "parent": {
+            "key": "austin-travis-county-emergency-medical-services",
+            "name": "Austin-Travis County Emergency Medical Services",
+            "original": "Austin-Travis County Emergency Medical Services"
+          }
+        },
+        {
+          "budget": 8729386,
+          "spent": 7581498,
+          "encumbered": null,
+          "share": 0.8685,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-travis-county-emergency-medical-services--emergency-communications",
+          "name": "Emergency Communications",
+          "original": "Emergency Communications",
+          "parent": {
+            "key": "austin-travis-county-emergency-medical-services",
+            "name": "Austin-Travis County Emergency Medical Services",
+            "original": "Austin-Travis County Emergency Medical Services"
+          }
+        },
+        {
+          "budget": 5397163,
+          "spent": 5063107,
+          "encumbered": null,
+          "share": 0.9381,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-travis-county-emergency-medical-services--employee-development-and-wellness",
+          "name": "Employee Development and Wellness",
+          "original": "Employee Development and Wellness",
+          "parent": {
+            "key": "austin-travis-county-emergency-medical-services",
+            "name": "Austin-Travis County Emergency Medical Services",
+            "original": "Austin-Travis County Emergency Medical Services"
+          }
+        },
+        {
+          "budget": 71151025,
+          "spent": 74263474,
+          "encumbered": null,
+          "share": 1.0437,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-travis-county-emergency-medical-services--operations",
+          "name": "Operations",
+          "original": "Operations",
+          "parent": {
+            "key": "austin-travis-county-emergency-medical-services",
+            "name": "Austin-Travis County Emergency Medical Services",
+            "original": "Austin-Travis County Emergency Medical Services"
+          }
+        },
+        {
+          "budget": 2058313,
+          "spent": 2066495,
+          "encumbered": null,
+          "share": 1.004,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-travis-county-emergency-medical-services--safety-and-performance-improvement",
+          "name": "Safety and Performance Improvement",
+          "original": "Safety and Performance Improvement",
+          "parent": {
+            "key": "austin-travis-county-emergency-medical-services",
+            "name": "Austin-Travis County Emergency Medical Services",
+            "original": "Austin-Travis County Emergency Medical Services"
+          }
+        },
+        {
+          "budget": 8884254,
+          "spent": 8172205,
+          "encumbered": null,
+          "share": 0.9199,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-travis-county-emergency-medical-services--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-travis-county-emergency-medical-services",
+            "name": "Austin-Travis County Emergency Medical Services",
+            "original": "Austin-Travis County Emergency Medical Services"
+          }
+        },
+        {
+          "budget": 28975107,
+          "spent": 28761916,
+          "encumbered": null,
+          "share": 0.9926,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-travis-county-emergency-medical-services--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-travis-county-emergency-medical-services",
+            "name": "Austin-Travis County Emergency Medical Services",
+            "original": "Austin-Travis County Emergency Medical Services"
+          }
+        },
+        {
+          "budget": 27179439,
+          "spent": 24819086,
+          "encumbered": null,
+          "share": 0.9132,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-water--customer-experience",
+          "name": "Customer Experience",
+          "original": "Customer Experience",
+          "parent": { "key": "austin-water", "name": "Austin Water", "original": "Austin Water" }
+        },
+        {
+          "budget": 31291021,
+          "spent": 27627203,
+          "encumbered": null,
+          "share": 0.8829,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-water--engineering-and-technical-services",
+          "name": "Engineering and Technical Services",
+          "original": "Engineering and Technical Services",
+          "parent": { "key": "austin-water", "name": "Austin Water", "original": "Austin Water" }
+        },
+        {
+          "budget": 29267458,
+          "spent": 23400103,
+          "encumbered": null,
+          "share": 0.7995,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-water--environmental-planning-and-development-services",
+          "name": "Environmental, Planning, and Development Services",
+          "original": "Environmental, Planning, and Development Services",
+          "parent": { "key": "austin-water", "name": "Austin Water", "original": "Austin Water" }
+        },
+        {
+          "budget": 0,
+          "spent": -475800,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-water--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": { "key": "austin-water", "name": "Austin Water", "original": "Austin Water" }
+        },
+        {
+          "budget": 183740654,
+          "spent": 175033257,
+          "encumbered": null,
+          "share": 0.9526,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-water--operations",
+          "name": "Operations",
+          "original": "Operations",
+          "parent": { "key": "austin-water", "name": "Austin Water", "original": "Austin Water" }
+        },
+        {
+          "budget": 15142837,
+          "spent": 11698706,
+          "encumbered": null,
+          "share": 0.7726,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-water--other-utility-program-requirements",
+          "name": "Other Utility Program Requirements",
+          "original": "Other Utility Program Requirements",
+          "parent": { "key": "austin-water", "name": "Austin Water", "original": "Austin Water" }
+        },
+        {
+          "budget": 862504,
+          "spent": 860060,
+          "encumbered": null,
+          "share": 0.9972,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-water--reclaimed-water-services",
+          "name": "Reclaimed Water Services",
+          "original": "Reclaimed Water Services",
+          "parent": { "key": "austin-water", "name": "Austin Water", "original": "Austin Water" }
+        },
+        {
+          "budget": 61209717,
+          "spent": 57667404,
+          "encumbered": null,
+          "share": 0.9421,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-water--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": { "key": "austin-water", "name": "Austin Water", "original": "Austin Water" }
+        },
+        {
+          "budget": 546651072,
+          "spent": 524964506,
+          "encumbered": null,
+          "share": 0.9603,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-water--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": { "key": "austin-water", "name": "Austin Water", "original": "Austin Water" }
+        },
+        {
+          "budget": 260000,
+          "spent": 56463,
+          "encumbered": null,
+          "share": 0.2172,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-watershed-protection--barton-springs-conservation",
+          "name": "Barton Springs Conservation",
+          "original": "Barton Springs Conservation",
+          "parent": {
+            "key": "austin-watershed-protection",
+            "name": "Austin Watershed Protection",
+            "original": "Austin Watershed Protection"
+          }
+        },
+        {
+          "budget": 35397951,
+          "spent": 29926092,
+          "encumbered": null,
+          "share": 0.8454,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-watershed-protection--field-operations",
+          "name": "Field Operations",
+          "original": "Field Operations",
+          "parent": {
+            "key": "austin-watershed-protection",
+            "name": "Austin Watershed Protection",
+            "original": "Austin Watershed Protection"
+          }
+        },
+        {
+          "budget": 15878567,
+          "spent": 14680982,
+          "encumbered": null,
+          "share": 0.9246,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-watershed-protection--planning-monitoring-and-compliance",
+          "name": "Planning, Monitoring, and Compliance",
+          "original": "Planning, Monitoring, & Compliance",
+          "parent": {
+            "key": "austin-watershed-protection",
+            "name": "Austin Watershed Protection",
+            "original": "Austin Watershed Protection"
+          }
+        },
+        {
+          "budget": 8685155,
+          "spent": 8387564,
+          "encumbered": null,
+          "share": 0.9657,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-watershed-protection--project-design-and-delivery",
+          "name": "Project Design and Delivery",
+          "original": "Project Design and Delivery",
+          "parent": {
+            "key": "austin-watershed-protection",
+            "name": "Austin Watershed Protection",
+            "original": "Austin Watershed Protection"
+          }
+        },
+        {
+          "budget": 19032060,
+          "spent": 16995867,
+          "encumbered": null,
+          "share": 0.893,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-watershed-protection--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "austin-watershed-protection",
+            "name": "Austin Watershed Protection",
+            "original": "Austin Watershed Protection"
+          }
+        },
+        {
+          "budget": 49269392,
+          "spent": 49022754,
+          "encumbered": null,
+          "share": 0.995,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-watershed-protection--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "austin-watershed-protection",
+            "name": "Austin Watershed Protection",
+            "original": "Austin Watershed Protection"
+          }
+        },
+        {
+          "budget": 6343153,
+          "spent": 6343153,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-watershed-protection-cips--drainage-cip-transfers-to",
+          "name": "Drainage Cip Transfers To",
+          "original": "Drainage Cip Transfers To",
+          "parent": {
+            "key": "austin-watershed-protection-cips",
+            "name": "Austin Watershed Protection CIPs",
+            "original": "Austin Watershed Protection CIPs"
+          }
+        },
+        {
+          "budget": 2183294,
+          "spent": 2024261,
+          "encumbered": null,
+          "share": 0.9272,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "austin-watershed-protection-cips--waller-creek-block-21-proceeds",
+          "name": "Waller Creek-Block 21 proceeds",
+          "original": "Waller Creek-Block 21 proceeds",
+          "parent": {
+            "key": "austin-watershed-protection-cips",
+            "name": "Austin Watershed Protection CIPs",
+            "original": "Austin Watershed Protection CIPs"
+          }
+        },
+        {
+          "budget": 309231,
+          "spent": 0,
+          "encumbered": null,
+          "share": 0,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "aw-reclaimed-cip--reclaim-cip-transfers-to",
+          "name": "Reclaim Cip Transfers To",
+          "original": "Reclaim Cip Transfers To",
+          "parent": {
+            "key": "aw-reclaimed-cip",
+            "name": "AW - Reclaimed CIP",
+            "original": "AW - Reclaimed CIP"
+          }
+        },
+        {
+          "budget": 13544667,
+          "spent": 9990164,
+          "encumbered": null,
+          "share": 0.7376,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "aw-wastewater-cips--wastewater-cip-transfers-to",
+          "name": "Wastewater Cip Transfers To",
+          "original": "Wastewater Cip Transfers To",
+          "parent": {
+            "key": "aw-wastewater-cips",
+            "name": "AW - Wastewater CIPs",
+            "original": "AW - Wastewater CIPs"
+          }
+        },
+        {
+          "budget": 21925630,
+          "spent": 20006546,
+          "encumbered": null,
+          "share": 0.9125,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "aw-water-cips--water-cip-transfers-to",
+          "name": "Water Cip Transfers To",
+          "original": "Water Cip Transfers To",
+          "parent": {
+            "key": "aw-water-cips",
+            "name": "AW - Water CIPs",
+            "original": "AW - Water CIPs"
+          }
+        },
+        {
+          "budget": 576232647,
+          "spent": 553679457,
+          "encumbered": null,
+          "share": 0.9609,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "enterprise-debt-svc-and-reserve--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "enterprise-debt-svc-and-reserve",
+            "name": "Enterprise Debt Svc and Reserve",
+            "original": "Enterprise Debt Svc & Reserve"
+          }
+        },
+        {
+          "budget": 9340294,
+          "spent": 9340294,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "gg-cip-miscellaneous--interfund-transfers-other",
+          "name": "Interfund Transfers-Other",
+          "original": "Interfund Transfers-Other",
+          "parent": {
+            "key": "gg-cip-miscellaneous",
+            "name": "GG CIP-Miscellaneous",
+            "original": "GG CIP-Miscellaneous"
+          }
+        },
+        {
+          "budget": 283886060,
+          "spent": 277112751,
+          "encumbered": null,
+          "share": 0.9761,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "g-o-debt-service--transfers-and-other-requirements",
+          "name": "Transfers and Other Requirements",
+          "original": "Transfers and Other Requirements",
+          "parent": {
+            "key": "g-o-debt-service",
+            "name": "G O Debt Service",
+            "original": "G O Debt Service"
+          }
+        },
+        {
+          "budget": 8044055,
+          "spent": 6882890,
+          "encumbered": null,
+          "share": 0.8556,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--budget-and-organizational-excellence",
+          "name": "Budget and Organizational Excellence",
+          "original": "Budget and Organizational Excellence",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 5964100,
+          "spent": 5300983,
+          "encumbered": null,
+          "share": 0.8888,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--city-managers-office",
+          "name": "City Manager's Office",
+          "original": "City Manager's Office",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 2308834,
+          "spent": 1969274,
+          "encumbered": null,
+          "share": 0.8529,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--climate-action-and-resilience",
+          "name": "Climate Action and Resilience",
+          "original": "Climate Action and Resilience",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 9624450,
+          "spent": 8482566,
+          "encumbered": null,
+          "share": 0.8814,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--communications-and-engagement",
+          "name": "Communications and Engagement",
+          "original": "Communications and Engagement",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 5327950,
+          "spent": 3247464,
+          "encumbered": null,
+          "share": 0.6095,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--community-tree-preservation",
+          "name": "Community Tree Preservation",
+          "original": "Community Tree Preservation",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 6723691,
+          "spent": 5652824,
+          "encumbered": null,
+          "share": 0.8407,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--emergency-management",
+          "name": "Emergency Management",
+          "original": "Emergency Management",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 6287578,
+          "spent": 4136488,
+          "encumbered": null,
+          "share": 0.6579,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--equity-and-inclusion",
+          "name": "Equity and Inclusion",
+          "original": "Equity and Inclusion",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 2540204,
+          "spent": 2500834,
+          "encumbered": null,
+          "share": 0.9845,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--government-relations",
+          "name": "Government Relations",
+          "original": "Government Relations",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 0,
+          "spent": 43200,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--innovation-office",
+          "name": "Innovation Office",
+          "original": "Innovation Office",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 0,
+          "spent": -6726,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--miscellaneous",
+          "name": "Miscellaneous",
+          "original": "Miscellaneous",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 3746948,
+          "spent": 2279844,
+          "encumbered": null,
+          "share": 0.6085,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--police-oversight",
+          "name": "Police Oversight",
+          "original": "Police Oversight",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 4200510,
+          "spent": 1308384,
+          "encumbered": null,
+          "share": 0.3115,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--support-services",
+          "name": "Support Services",
+          "original": "Support Services",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 5750546,
+          "spent": 5724733,
+          "encumbered": null,
+          "share": 0.9955,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "management-services--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "management-services",
+            "name": "Management Services",
+            "original": "Management Services"
+          }
+        },
+        {
+          "budget": 13198567,
+          "spent": 11069297,
+          "encumbered": null,
+          "share": 0.8387,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "mayor-and-council--mayor-and-city-council-offices",
+          "name": "Mayor and City Council Offices",
+          "original": "Mayor and City Council Offices",
+          "parent": {
+            "key": "mayor-and-council",
+            "name": "Mayor and Council",
+            "original": "Mayor and Council"
+          }
+        },
+        {
+          "budget": 1228232,
+          "spent": 1208382,
+          "encumbered": null,
+          "share": 0.9838,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "mayor-and-council--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "mayor-and-council",
+            "name": "Mayor and Council",
+            "original": "Mayor and Council"
+          }
+        },
+        {
+          "budget": 187483362,
+          "spent": 184349217,
+          "encumbered": null,
+          "share": 0.9833,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "nondepartmental-revenue-expenses--division-placeholder",
+          "name": "Division Placeholder",
+          "original": "Division Placeholder",
+          "parent": {
+            "key": "nondepartmental-revenue-expenses",
+            "name": "Nondepartmental Revenue/Expenses",
+            "original": "Nondepartmental Revenue/Expenses"
+          }
+        },
+        {
+          "budget": 252391307,
+          "spent": 255099114,
+          "encumbered": null,
+          "share": 1.0107,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "nondepartmental-revenue-expenses--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "nondepartmental-revenue-expenses",
+            "name": "Nondepartmental Revenue/Expenses",
+            "original": "Nondepartmental Revenue/Expenses"
+          }
+        },
+        {
+          "budget": 0,
+          "spent": 32000000,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "office-of-real-estate-services-cip--real-estate-acquisition",
+          "name": "Real Estate Acquisition",
+          "original": "Real Estate Acquisition",
+          "parent": {
+            "key": "office-of-real-estate-services-cip",
+            "name": "Office of Real Estate Services CIP",
+            "original": "Office of Real Estate Services CIP"
+          }
+        },
+        {
+          "budget": 15700,
+          "spent": 15700,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "pw-mobility-cips--interfund-transfers-other",
+          "name": "Interfund Transfers-Other",
+          "original": "Interfund Transfers-Other",
+          "parent": {
+            "key": "pw-mobility-cips",
+            "name": "PW Mobility - CIPs",
+            "original": "PW Mobility - CIPs"
+          }
+        },
+        {
+          "budget": 124628,
+          "spent": 124628,
+          "encumbered": null,
+          "share": 1,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "pw-mobility-cips--street-impact-fee",
+          "name": "Street Impact Fee",
+          "original": "Street Impact Fee",
+          "parent": {
+            "key": "pw-mobility-cips",
+            "name": "PW Mobility - CIPs",
+            "original": "PW Mobility - CIPs"
+          }
+        },
+        {
+          "budget": 25415420,
+          "spent": 19589570,
+          "encumbered": null,
+          "share": 0.7708,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "social-service-grants-aph--social-service-grants",
+          "name": "Social Service Grants",
+          "original": "Social Service Grants",
+          "parent": {
+            "key": "social-service-grants-aph",
+            "name": "Social Service Grants - APH",
+            "original": "Social Service Grants - APH"
+          }
+        },
+        {
+          "budget": 6166090,
+          "spent": 5188637,
+          "encumbered": null,
+          "share": 0.8415,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "social-service-grants-cc--social-service-grants",
+          "name": "Social Service Grants",
+          "original": "Social Service Grants",
+          "parent": {
+            "key": "social-service-grants-cc",
+            "name": "Social Service Grants - CC",
+            "original": "Social Service Grants - CC"
+          }
+        },
+        {
+          "budget": 4066735,
+          "spent": 3564820,
+          "encumbered": null,
+          "share": 0.8766,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "social-service-grants-edd--social-services-grants-edd",
+          "name": "Social Services Grants- EDD",
+          "original": "Social Services Grants- EDD",
+          "parent": {
+            "key": "social-service-grants-edd",
+            "name": "Social Service Grants - EDD",
+            "original": "Social Service Grants - EDD"
+          }
+        },
+        {
+          "budget": 38705288,
+          "spent": 23287389,
+          "encumbered": null,
+          "share": 0.6017,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "social-service-grants-hso--social-service-grants-hso",
+          "name": "Social Service Grants - HSO",
+          "original": "Social Service Grants - HSO",
+          "parent": {
+            "key": "social-service-grants-hso",
+            "name": "Social Service Grants - HSO",
+            "original": "Social Service Grants - HSO"
+          }
+        },
+        {
+          "budget": 3799703,
+          "spent": 3787384,
+          "encumbered": null,
+          "share": 0.9968,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "wireless-communication-services--transfers-debt-service-and-other-requirements",
+          "name": "Transfers, Debt Service, and Other Requirements",
+          "original": "Transfers, Debt Service, and Other Requirements",
+          "parent": {
+            "key": "wireless-communication-services",
+            "name": "Wireless Communication Services",
+            "original": "Wireless Communication Services"
+          }
+        },
+        {
+          "budget": 17312895,
+          "spent": 14068561,
+          "encumbered": null,
+          "share": 0.8126,
+          "doc": "fy2026-all-funds-program-lines",
+          "key": "wireless-communication-services--wireless-communication-services",
+          "name": "Wireless Communication Services",
+          "original": "Wireless Communication Services",
+          "parent": {
+            "key": "wireless-communication-services",
+            "name": "Wireless Communication Services",
+            "original": "Wireless Communication Services"
+          }
+        }
+      ],
+      "notes": [
+        "The dataset's own note: base wages are budgeted in the regular-wage categories while leave is recorded in its own categories, and budgeted personnel savings show no expenditures, so a comparison by expense category can look uneven; department and program totals are not affected."
+      ]
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "fy2026-checkbook-all-funds",
+      "fiscalYear": 2026,
+      "table": "fy2026-all-funds-department",
+      "measure": "spent",
+      "ours": 7762466526,
+      "withEncumbered": false,
+      "other": {
+        "amount": 4024967415,
+        "label": "Austin eCheckbook, payments in fiscal 2026 (the Payees tab)",
+        "sourceId": "austin-echeckbook-fy2026",
+        "where": "data/checkbooks/4805000.json, City fiscal year 2026 (October 2025 to September 2026), total (Every line with fy_dc '2026', amount summed by check status (Paid, Outstanding, Escheat).)"
+      },
+      "difference": 3737499111,
+      "share": 0.9286,
+      "explanation": [
+        "Different measures and scopes: the checkbook lists payment lines from every fund, including debt service, land and capital payments, and leaves out wages and salaries (its notes); this dataset is the operating budget's expenditures, personnel included, without capital budgets.",
+        "Both leave out certain Austin Energy items as competitive matters under Texas Government Code section 552.133, so neither is the utility's whole spending."
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "fiscalYear": 2022,
+      "scope": "all_funds",
+      "what": "year",
+      "reason": "The dataset holds only the current budget year; earlier years are not published in this form."
+    },
+    {
+      "fiscalYear": 2022,
+      "scope": "general_fund",
+      "what": "year",
+      "reason": "The dataset holds only the current budget year; earlier years are not published in this form."
+    },
+    {
+      "fiscalYear": 2023,
+      "scope": "all_funds",
+      "what": "year",
+      "reason": "The dataset holds only the current budget year; earlier years are not published in this form."
+    },
+    {
+      "fiscalYear": 2023,
+      "scope": "general_fund",
+      "what": "year",
+      "reason": "The dataset holds only the current budget year; earlier years are not published in this form."
+    },
+    {
+      "fiscalYear": 2024,
+      "scope": "all_funds",
+      "what": "year",
+      "reason": "The dataset holds only the current budget year; earlier years are not published in this form."
+    },
+    {
+      "fiscalYear": 2024,
+      "scope": "general_fund",
+      "what": "year",
+      "reason": "The dataset holds only the current budget year; earlier years are not published in this form."
+    },
+    {
+      "fiscalYear": 2025,
+      "scope": "all_funds",
+      "what": "year",
+      "reason": "The dataset holds only the current budget year; earlier years are not published in this form."
+    },
+    {
+      "fiscalYear": 2025,
+      "scope": "general_fund",
+      "what": "year",
+      "reason": "The dataset holds only the current budget year; earlier years are not published in this form."
+    },
+    {
+      "fiscalYear": 2027,
+      "scope": "all_funds",
+      "what": "year",
+      "reason": "Not yet in the dataset, which holds fiscal year 2026 through its fourth quarter (as of 2026-10-26)."
+    },
+    {
+      "fiscalYear": 2027,
+      "scope": "general_fund",
+      "what": "year",
+      "reason": "Not yet in the dataset, which holds fiscal year 2026 through its fourth quarter (as of 2026-10-26)."
+    }
+  ],
+  "checks": [
+    {
+      "id": "execution-lines-sum",
+      "description": "Each table's lines add up to the total the portal computed for the same rows (each figure rounded to whole dollars, so within half a dollar a line).",
+      "passed": true
+    },
+    {
+      "id": "execution-share",
+      "description": "Every percent spent is the source's actual spending divided by the budget figure the source states, for the same rows.",
+      "passed": true
+    },
+    {
+      "id": "execution-status",
+      "description": "A year whose data runs to a date before the year ended is marked in progress; a year without data is listed as missing, never shown as zero.",
+      "passed": true
+    },
+    {
+      "id": "execution-scopes",
+      "description": "General Fund figures are never larger than the same year's all-funds figures, and no table mixes scopes.",
+      "passed": true
+    },
+    {
+      "id": "execution-reconciled",
+      "description": "Each comparison with a second published figure states both figures, the difference and why they differ.",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Only the current budget year is published, through the latest quarter; fiscal year 2026 is complete through its fourth quarter. The budget column is the dataset's own, which it does not define; it differs from the General Fund totals the adopted book prints."
+  ]
+}

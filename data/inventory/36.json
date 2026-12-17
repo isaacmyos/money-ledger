@@ -129,6 +129,17 @@
       "notes": "Report index page returned HTTP 200.",
       "ids": []
     },
+    "budget_execution": {
+      "exists": "partial",
+      "url": "https://data.ny.gov/d/4mpt-rfrw",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not built. 'Budget and Actuals: Beginning FY1994-95' has disbursement actuals by agency and fund but no budget column; the enacted appropriations (ctxp-cw4g) are spending authority including reappropriations, a different measure, so the two are not set against each other. ctxp-cw4g's Program Name would support a program breakdown of appropriations, a candidate. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents).",
+      "dataset_ids": ["4mpt-rfrw", "ctxp-cw4g"]
+    },
     "open_data_portal": {
       "exists": "yes",
       "url": "https://data.ny.gov/",

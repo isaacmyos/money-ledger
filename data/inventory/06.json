@@ -139,6 +139,16 @@
       "notes": "sco.ca.gov returned 403 to the workspace.",
       "dataset_ids": []
     },
+    "budget_execution": {
+      "exists": "unknown",
+      "url": "https://ebudget.ca.gov/budget/e/2026-27/BudgetDetail",
+      "format": "HTML tables",
+      "machine_readable": "unknown (no download link without running the page's scripts)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not built. eBudget's detail pages show past-year actuals beside the budget by program, but no machine-readable download was found without running the page's scripts (the earlier inventory pass found the same). robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents); terms not read this pass."
+    },
     "open_data_portal": {
       "exists": "yes",
       "url": "https://data.ca.gov/",

@@ -137,6 +137,16 @@
       "notes": "Page is reachable (HTTP 200); the individual report links were not extracted.",
       "ids": []
     },
+    "budget_execution": {
+      "exists": "partial",
+      "url": "https://data.nashville.gov",
+      "format": "ArcGIS",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not built this pass. 'Metro Budget to Actual Expenses' has budgeted and actual columns per fiscal year, the right shape, but the inventory pass found no FY2026 or FY2027 columns; a candidate once checked. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents)."
+    },
     "open_data_portal": {
       "exists": "yes",
       "url": "https://data.nashville.gov",

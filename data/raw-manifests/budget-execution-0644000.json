@@ -1,0 +1,117 @@
+{
+  "worker": "budget-execution-0644000",
+  "entries": [
+    {
+      "url": "https://data.lacity.org/api/views/uyzw-yi8n.json",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): the dataset's description, column definitions and the time its rows were last updated",
+      "path": "data/raw/budgets/0644000/execution/metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "d171c9fa850f48463f8a73da8dfa6608ae890619fad9c0ac23bb9a4aaa38d5f3",
+      "bytes": 36080
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272022%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2022, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2022-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "09a59c0232d63b81d1eb9c50d1326e333f880a97fcc7d7203c985a2538e5aa17",
+      "bytes": 5505
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272023%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2023, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2023-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "80ec2e25eef1032a669a7b4ed87f7cee3bd597383491f4889304b98d8a01f324",
+      "bytes": 5571
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272024%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2024, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2024-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "6927cfc16c1eaf27936742618d605bb184d533d2193b68e988694cf91979b978",
+      "bytes": 5644
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272025%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2025, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2025-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "d47b123e85b87ebbf4a942cac6d414dd2afdff4fafa44383b1b8273914daba0f",
+      "bytes": 5653
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272026%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2026, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2026-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "d745076e81c56e4420e4f8895eecabdb14ac1f6f08094d3f8dd15ab9d08de941",
+      "bytes": 5856
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272027%27%20AND%20fund%3D%27100%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2027, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2027-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "9a0dfad8e564191f0b68db51f03f98847ebcececfd8278048933beda82222962",
+      "bytes": 5466
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272022%27%20AND%20fund%3D%27100%27",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2022, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2022-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "419b3c4f9684a5770dc8694ce9e4bbb60a8b91f7a652854f2a56545cb3e04827",
+      "bytes": 93
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272023%27%20AND%20fund%3D%27100%27",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2023, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2023-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "9e7c78a912789c8fb368b9647079ace44bdbc77910806b58cd57a680ac25d6c9",
+      "bytes": 93
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272024%27%20AND%20fund%3D%27100%27",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2024, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2024-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "72ba4cbac6e6d946330d1361cd4d2f1a93395dae21d69d7c327f876e7dd35f7d",
+      "bytes": 94
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272025%27%20AND%20fund%3D%27100%27",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2025, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2025-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "bb2c633f224bec15d85ebc010738fca03f27047e67f7ce79d2eaa05687366f4c",
+      "bytes": 94
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272026%27%20AND%20fund%3D%27100%27",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2026, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2026-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "1dff5dc42b1526903e6d9c65fbbe88655731d6d2ecbdc2f6bcc8a83efa486b14",
+      "bytes": 95
+    },
+    {
+      "url": "https://data.lacity.org/resource/uyzw-yi8n.json?%24query=SELECT%20sum%28total_budget%29%20AS%20budget%2C%20sum%28total_expenditures%29%20AS%20spent%2C%20sum%28encumbrance_amount%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D%272027%27%20AND%20fund%3D%27100%27",
+      "label": "City Budget and Expenditures (data.lacity.org uyzw-yi8n): General Fund budget and spending by department, fiscal year 2027, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/0644000/execution/fy2027-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "938618c21998d3ff12e3a5a43940411e304bf86e097eddca77770722d4dc2b72",
+      "bytes": 95
+    },
+    {
+      "url": "https://pafr25.lacontroller.app/documents/City_of_LA_-_FY25_ACFR_Final.pdf",
+      "label": "City of Los Angeles, Annual Comprehensive Financial Report, fiscal year ended June 30, 2025",
+      "path": "data/raw/budgets/0644000/execution/acfr-fy2025.pdf",
+      "retrieved": "2026-12-14",
+      "sha256": "3f968c4b19e33a0a52a69327ee725a9cbdc6849dbe124c019c6b053ac1927464",
+      "bytes": 11070162
+    }
+  ]
+}

@@ -124,6 +124,17 @@
       "update_frequency": null,
       "notes": "Controller site has a Financials/Reports section; the guessed ACFR landing URL 404'd and /audits/financial-reports returned 500. Builder should locate the ACFR link from controller.lacity.gov/reports."
     },
+    "budget_execution": {
+      "exists": "yes",
+      "url": "https://data.lacity.org/d/uyzw-yi8n",
+      "format": "Socrata (SODA JSON)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2012-2027",
+      "update_frequency": null,
+      "notes": "Built (data/budgets/0644000/execution.json): City Budget and Expenditures, General Fund total budget against expenditures and encumbrances by department, budget fiscal years 2022-2027. General Fund only: other funds (Water and Power, Airports, Harbor, pensions) carry spending with no budget in the dataset. Compared with the FY2025 ACFR General Fund budget-and-actual statement (0.2% apart). robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents); CC BY 4.0 on the dataset.",
+      "dataset_ids": ["uyzw-yi8n"]
+    },
     "open_data_portal": {
       "exists": "yes",
       "url": "https://data.lacity.org",

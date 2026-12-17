@@ -130,6 +130,18 @@
       "update_frequency": "annual",
       "notes": "Unmodified opinion."
     },
+    "budget_execution": {
+      "exists": "unknown",
+      "url": "https://opendata.hawaii.gov/api/3/action/package_search?q=budget",
+      "format": "CKAN",
+      "machine_readable": true,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Blocked. opendata.hawaii.gov's robots.txt disallows /api/ for all agents and its CKAN API is not on the reviewed exemption list (pipeline/lib/robots.ts); the budget datasets were last modified in 2020 in any case.",
+      "blocked": true,
+      "blockedReason": "robots.txt disallows /api/ for all agents (checked 2026-12-17)"
+    },
     "open_data_portal": {
       "exists": "yes",
       "url": "https://opendata.hawaii.gov/",

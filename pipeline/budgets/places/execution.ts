@@ -1,0 +1,18 @@
+// The places whose budget execution (budget against actual spending) is built, one spec each in
+// the place's own folder (docs/budgets-method.md, "Budget and spending so far"). The places
+// triaged and not built, and why, are recorded in data/inventory/<placeId>.json
+// (items.budget_execution) and in the method doc.
+import type { ExecutionPlaceSpec } from "../lib/execution.ts";
+import { austinExecution } from "../austin/execution.ts";
+import { losAngelesExecution } from "../los-angeles/execution.ts";
+import { massachusettsExecution } from "../ma/execution.ts";
+import { mesaExecution } from "../mesa/execution.ts";
+import { sanFranciscoExecution } from "../san-francisco/execution.ts";
+
+export const EXECUTION_PLACES: readonly ExecutionPlaceSpec[] = [
+  massachusettsExecution,
+  losAngelesExecution,
+  austinExecution,
+  mesaExecution,
+  sanFranciscoExecution,
+];

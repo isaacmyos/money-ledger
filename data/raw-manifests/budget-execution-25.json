@@ -1,0 +1,221 @@
+{
+  "worker": "budget-execution-25",
+  "entries": [
+    {
+      "url": "https://cthru.data.socrata.com/api/views/kv7m-35wn.json",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): the dataset's description, column definitions and the time its rows were last updated",
+      "path": "data/raw/budgets/25/execution/metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "d55196c965ed644bb95b3f8dc5d265b177e67342821a4142952175659cca0013",
+      "bytes": 61241
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022%20AND%20fund_number%3D%270010%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2022, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2022-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "296790af9f9b97928146bd1acbd215ca8af0639d4a7df47d3486118cfb423426",
+      "bytes": 15418
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2022, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2022-all-funds-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "95a37ca648fa9b32b250d13286c555a8222a26bbba620d781ebb16c1893fdd42",
+      "bytes": 15474
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023%20AND%20fund_number%3D%270010%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2023, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2023-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "551cb2e311fde18c631ac6e21d093b38b451adfda870927e08bb8138090f93d2",
+      "bytes": 15710
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2023, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2023-all-funds-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "5e7c73e123c383527ed4870c8c2db41f061544a0756e3bc5fb01b779e2d4250c",
+      "bytes": 15773
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024%20AND%20fund_number%3D%270010%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2024, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2024-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "70c97c0aaa44412fe42e16bb1adaf3a3788ffd5e94cc10d299fab417ccbf7afa",
+      "bytes": 15863
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2024, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2024-all-funds-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "405c52aed27158fee46cf4e17715a72198b9a261014f93ead9d4599d6ef32380",
+      "bytes": 16019
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025%20AND%20fund_number%3D%270010%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2025, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2025-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "2ab5349e5dce46af4003b3097ceaa7a6f8adbe093085431b7a778f324e6e9204",
+      "bytes": 15860
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2025, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2025-all-funds-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "a7e2b76534fcba471f07469dd0da68096d1caf477b4d45b4962d12a344fddf38",
+      "bytes": 16065
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026%20AND%20fund_number%3D%270010%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2026, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2026-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "3492991fe96dfb3be36ab90661eb0fedeb3c0275d134da5a04a58b360d377c91",
+      "bytes": 15793
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2026, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2026-all-funds-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "a99a8051b3246491061a994e6188a79f91fb97343607fe9a5013ce312515b407",
+      "bytes": 15953
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027%20AND%20fund_number%3D%270010%27%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2027, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2027-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "341c826121aa88d6b523781808249018660d67088143ac79a8327cd6c9396409",
+      "bytes": 15697
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20department_name%20AS%20label%2C%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027%20GROUP%20BY%20department_name%20ORDER%20BY%20department_name%20LIMIT%2050000",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2027, sums by department_name (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2027-all-funds-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "687ce8c1e54e191863a775576a7e267e711ff4bd26e6ab4a47715ed2b3dd04a1",
+      "bytes": 15959
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2022, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2022-all-funds-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "3ef8aee4a4ac275a73f7f451228764fa68965b64dc351bb57b60d685041d96e5",
+      "bytes": 85
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2022%20AND%20fund_number%3D%270010%27",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2022, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2022-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "8c13c16f408e727155b56acb7ab7c823151c2453c401da591f140c9f5b6e0daf",
+      "bytes": 85
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2023, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2023-all-funds-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "d3cff25d84d0e22e297ec4b4e4faf7dcb81821e26d520c4c67708df893ed4dd6",
+      "bytes": 85
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2023%20AND%20fund_number%3D%270010%27",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2023, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2023-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "b7c213c213681d2621bcbd299ea5c03b0fbdbdfdcea4f0c12db8618c8ada1edc",
+      "bytes": 85
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2024, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2024-all-funds-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "3df47425ae0834a244a89f62924ddada4f51f6a36a19145d7eb9283d0829df34",
+      "bytes": 93
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2024%20AND%20fund_number%3D%270010%27",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2024, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2024-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "8da08a87ed056e99f682eed567418561d1ee401f0e730c94c45bbb4c1977feee",
+      "bytes": 93
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2025, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2025-all-funds-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "cdd5d48d0adc23b277d962eab277eafc9cd632f8f5632d31284892789658bc0a",
+      "bytes": 85
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2025%20AND%20fund_number%3D%270010%27",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2025, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2025-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "b19decc17dcd441bc006d65fc1dbfe4c4584c512467d62121bf0c9053bf27323",
+      "bytes": 85
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2026, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2026-all-funds-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "792cb4a688f59883d6cd4d3d775d88ad033bc022ff71d2f3630ad1effeadeba6",
+      "bytes": 93
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2026%20AND%20fund_number%3D%270010%27",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2026, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2026-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "fa25cdced4d4c63b8d5e404c9cce20de146d9c2ad950181caca42c3e8732824b",
+      "bytes": 93
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, all funds, fiscal year 2027, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2027-all-funds-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "553e919bcc150ec2da6998c6272b7735e0f11585f1b054ca6bf80762529600d8",
+      "bytes": 93
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/kv7m-35wn.json?%24query=SELECT%20sum%28total_available_for_spending%29%20AS%20budget%2C%20sum%28total_expenses%29%20AS%20spent%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscal_year%3D2027%20AND%20fund_number%3D%270010%27",
+      "label": "CTHRU Budgets, Budget Actual With Other Spending Authorization (cthru.data.socrata.com kv7m-35wn): Spending authority and spending by department, General Fund, fiscal year 2027, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/25/execution/fy2027-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "4bec99a21746ba7f8bc44c28058100c974d359912e20adf715b684bb7ea15c3a",
+      "bytes": 78
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.json?%24query=SELECT%20department%20AS%20label%2C%20sum%28amount%29%20AS%20amount%20WHERE%20budget_fiscal_year%3D2025%20AND%20fund_code%3D%270010%27%20GROUP%20BY%20department%20ORDER%20BY%20department%20LIMIT%2050000",
+      "label": "CTHRU Statewide Spending (cthru.data.socrata.com pegc-naaa): General Fund (fund 0010) payments, budget fiscal year 2025, summed by department (SoQL query)",
+      "path": "data/raw/budgets/25/execution/spending-fy2025-general-fund-department.json",
+      "retrieved": "2026-12-17",
+      "sha256": "2548a908fd5dc158b0286312b213b759d4a681477411f8bacfca36dbafaf938d",
+      "bytes": 10894
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.json?%24query=SELECT%20sum%28amount%29%20AS%20amount%2C%20count%28*%29%20AS%20rows%20WHERE%20budget_fiscal_year%3D2025%20AND%20fund_code%3D%270010%27",
+      "label": "CTHRU Statewide Spending (cthru.data.socrata.com pegc-naaa): General Fund (fund 0010) payments, budget fiscal year 2025, summed (SoQL query)",
+      "path": "data/raw/budgets/25/execution/spending-fy2025-general-fund-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "cce4950262959fa8ee8b1c4618ee2a5137ace069c945f63c6235f7f71ce77a43",
+      "bytes": 47
+    }
+  ]
+}
