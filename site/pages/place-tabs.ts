@@ -113,6 +113,15 @@ import { agenciesGapTab, budgetGapTab, gapFor, gapSentence, seeIt } from "./gap-
 
 // ---------- Frame ----------
 
+/** Tabs whose figures are the Census finances that c.fy dates. */
+const CENSUS_TABS: ReadonlySet<TabKey> = new Set([
+  "overview",
+  "revenue",
+  "spending",
+  "debt",
+  "cities",
+]);
+
 function frame(c: Context, key: TabKey, title: string, description: string, body: string): string {
   const label = placeLabel(c.data, c.file);
   const scopes = placeScopes(c.file);
@@ -131,7 +140,11 @@ function frame(c: Context, key: TabKey, title: string, description: string, body
     description,
     body,
     current: "places",
-    stamp: dataStamp({ through: c.fy, updated: c.data.updated, href: "/corrections/" }),
+    // The footer's "data through" names the Census year, so only the tabs built from Census
+    // finances carry it; the others state their own year in their heads.
+    stamp: CENSUS_TABS.has(key)
+      ? dataStamp({ through: c.fy, updated: c.data.updated, href: "/corrections/" })
+      : undefined,
     tabs: placeTabs(c.data, c.file, c.scope, key),
     // Ask AI suggests questions about the tab being read: its workforce, or its payees where the
     // place has a checkbook (a tab that says why there is none keeps the place's questions).
@@ -891,8 +904,13 @@ function renderExtra(
 function renderFederalMoney(c: Context): string {
   const flows = c.data.flows.byPlace.get(c.file.place.id);
   if (flows === undefined) return "";
+  // USAspending's federal fiscal year, not the Census year the other tabs' stamp names.
   const head = pageHead({
-    above: asof(c),
+    above: dataStamp({
+      through: `federal fiscal ${flows.fiscalYear}`,
+      updated: c.data.updated,
+      href: "/corrections/",
+    }),
     title: "Federal money",
     sub: `Federal awards obligated for work in ${esc(c.inName)}, from USAspending. A different measure and year from the Census figures on the other tabs.`,
   });
