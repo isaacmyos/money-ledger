@@ -181,16 +181,16 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
 
 **Every Tax Dollar**
 
-- **There's no equivalent.** The pieces exist on separate tabs and aren't joined:
-  - the checkbook's agency rows;
-  - `/mn/budget/` agency rows, proposed against adopted;
-  - `/mn/workforce/agency/<slug>/`: 100 agencies with divisions, jobs, histograms and by-year figures. This matches the original's workforce card and is deeper, with divisions.
+- **Built December 16, 2026:** `/mn/agencies/<slug>/` for 117 Minnesota agencies (`docs/agencies-method.md`), joining:
+  - the checkbook's payments by fiscal year, FY2015–2026, and the agency's largest payees in FY2026, linked to the payee pages;
+  - its budget lines, proposed against adopted;
+  - its staff and pay, linked to `/mn/workforce/agency/<slug>/` (divisions, jobs, histograms and by-year figures, deeper than the original's card);
+  - the single-audit findings whose text names it.
 - **What's missing:**
-  - the agency's own payees;
-  - budget execution and programs;
-  - its audits;
-  - a single page.
-- **Coverage:** none anywhere. It could be built for checkbook places (41) and enriched where budgets (100) and payroll files (MN now) exist.
+  - budget execution and programs (gap 9);
+  - the Legislative Auditor's reports (gap 6);
+  - the view toggle after inflation, the agency's rank and share of all payments, and the full filterable payee list on the page (it links to the table of every payee, filtered to the agency).
+- **Coverage:** 24 places reviewed (about 1,600 pages); the other places with two layers are listed in `docs/agencies-report.md`.
 
 ### 4. Payees (`#/recipients`, `#/recipients/<name>`, `#/recipients/q:<query>`)
 
@@ -532,7 +532,7 @@ Ranked by what a resident, reporter or skeptic loses today, weighted by how many
 | 1 | **Payee depth:** every payee with multi-year history, search, agency × payee, payee × category, payee pages | **(some)** Checkbooks: 41 built, with raw downloads cached in `data/raw/checkbooks/`. Minnesota's are already exported by the original site (`payees-all.json`, `agency-payees-2026.json`) | Yes: `checkbook`, and the queue is triaged | **M** for the framework, then **S** per place from cached raw | **Yes: extend the checkbook framework** (schema v2), not a new one |
 | 2 | **Local governments in the state:** cities, counties, school districts and townships with peer medians | **(all)** Census Individual Unit Files: every county, municipality and township in the 2017 and 2022 Census of Governments, a sample in other years. Census school finances (F-33): every district, every year to FY2024. Census employment (ASPEP) unit files. **(some)** State-auditor local data like Minnesota's | No. The inventory is per government and doesn't list state-published local datasets: **needs triage** | **L** | **Yes:** a `local` pipeline reusing `pipeline/cities` parsing |
 | 3 | **Grants to organizations** | **(some)** The checkbook's "Grants to organizations" payees, once gap 1 adds payee × category (41). **(all)** USAspending subawards from state and city primes (federal pass-through only, and incomplete). **(some)** State grant databases: 10 machine-readable (CA, MD, VT, NYC, Chicago, Philadelphia, Seattle, Louisville, Nashville, Burlington). **(MN)** Legacy CSV | Yes, `grants`, but mostly "unknown" (74 of 115): **needs triage** | **M** (checkbook plus subawards), **L** for portals | **Yes:** one grants schema with three feeders |
-| 4 | **Per-agency pages** joining payments, payees, budget, staff and audits | **(some)** Wherever two or more of checkbook (41), budget (100) and payroll (1 now, 29 buildable) exist | Covered by those items; needs an agency name crosswalk per place | **M** | **Yes:** a shared `data/agencies/<id>.json` crosswalk and one page template |
+| 4 | **Per-agency pages** joining payments, payees, budget, staff and audits. **Built December 16, 2026** for 24 reviewed places (about 1,600 pages; `docs/agencies-method.md`) | **(some)** Wherever two or more of checkbook (41), budget (100) and payroll (1 now, 29 buildable) exist | Covered by those items; needs an agency name crosswalk per place | **M** | **Yes:** a shared `data/agencies/<id>.json` crosswalk and one page template |
 | 5 | **Fiscal condition:** General Fund balance and forecast, reserve against target, balance sheet, net position, budget against actual | **(all)** ACFRs (states 49 "yes" and cities 36 in inventory; URLs in transparency criterion 8). **(all states)** NASBO Fiscal Survey (General Fund balances, rainy-day funds): **held**, its terms bind by use and allow personal use only. Pew's rainy-day data: **held**, bot challenge. Census cash and security holdings: not fund balances. **(some)** Revenue forecasts and reserve reports (PDF) | `acfr` yes. **Triaged December 16, 2026** (`docs/fiscal-method.md`): no usable national source; reasons in `data/gaps.json` (`fiscal`, 51 entries) | **L** (ACFR extraction), **S–M** (NASBO, only with its written permission) | **Yes:** the planned annual-report extraction (PROJECT.md), with arithmetic checks |
 | 6 | **Audit depth:** state-auditor reports, and findings among the state's subrecipients | **(all)** The FAC's pass-through fields let every place's subrecipient findings come from the existing findings pipeline. **(all states, varied formats)** Legislative or state auditor report lists | FAC needs no triage. Auditor sites appear only under `other_notable`: **needs triage** | **M** (subrecipients), **L** (report indexes) | **Yes** for subrecipients. A light shared "report index" schema for auditor reports |
 | 7 | **Search across everything** (agencies, payees, jobs, programs, local governments, reports). **Built December 16, 2026** for agencies, payees, jobs, local governments and tabs (section 13); programs and reports follow their data | **(all)** It's built from the place's own data | n/a | **M** | **Yes:** a build-time per-place search index, lazy-loaded |
@@ -574,7 +574,13 @@ Ranked by what a resident, reporter or skeptic loses today, weighted by how many
 - **Cheapest first:** checkbook payees in the grants category (free after gap 1), then USAspending subawards. Minnesota's own FY2025 single audit (finding 2025-009) says 38 of 63 sampled subawards weren't reported to FSRS, so label subawards as incomplete.
 - **Minnesota specifics:** Legacy is a Minnesota-only add-on. Port it with the 404 fixed.
 
-**4. Agency pages.** Most of the data is built. The work is a crosswalk ("Human Services Dept", "Department of Human Services", "Human Services") per place, kept as data with receipts, and one template.
+**4. Agency pages. Built December 16, 2026.**
+
+- **Crosswalk:** `data/agencies/<id>.json`, from `pipeline/agencies/`: exact matches after one normalization, plus a hand-reviewed alias file per place; every name left in one layer is listed in `docs/agencies-report.md`. Method and review steps: `docs/agencies-method.md`.
+- **Places (24):** Minnesota, New Jersey, Massachusetts, Connecticut, Oregon, Missouri, New Mexico, Utah, Vermont, Washington, New York, Maryland, Delaware, Texas and Illinois; New York City, Los Angeles, Chicago, Houston, Philadelphia, San Francisco, Boston, Seattle and Kansas City. The other 25 places with two layers have automatic matches in the report, waiting for review.
+- **Pages:** `/<place>/agencies/<slug>/`, one per agency with figures in two of checkbook, budget and payroll: paid by year and whom it paid, its budget lines (proposed beside adopted), its staff and pay, and the single-audit findings whose text names it. Linked from the Payees tab's agency table, the Budget tab's agency rows, the Workforce agency pages and the place's search; Ask AI's `get_agency` reads the same join.
+- **Left out on purpose:** Kansas City's checkbook (cost centers, not departments), Oregon's budget (by program area), and findings whose excerpt doesn't name the agency.
+- **Still missing against Minnesota's agency page:** budget execution and programs (gap 9), the Legislative Auditor's reports (gap 6), and payee lists for checkbooks without agency × payee.
 
 **5. Fiscal condition.**
 
@@ -652,7 +658,7 @@ The principle: build the shared framework once, pilot it on Minnesota (where the
 
 ### After those
 
-1. **Agency pages** (gap 4): the crosswalk and template. Pilot Minnesota (checkbook, budget, payroll and Legislative Auditor reports), then Connecticut.
+1. ~~**Agency pages** (gap 4): the crosswalk and template.~~ Built December 16, 2026 for 24 places (see the notes on gap 4). Next: review the other 25 places' matches in `docs/agencies-report.md`, and add the Legislative Auditor's reports when gap 6 lands.
 2. **Audits v2** (gap 6):
    - FAC subrecipient findings for all places (M; it extends `pipeline/findings`). This feeds Closer look's official half.
    - Then auditor report indexes after triage. Pilot Minnesota's Legislative Auditor, the Texas State Auditor and the California State Auditor.

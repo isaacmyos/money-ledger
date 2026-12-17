@@ -491,12 +491,14 @@ describe("the payroll pages read once, link onward and don't repeat themselves",
   it("names an agency once at the top of its page, and links to what it paid", () => {
     const page = pages.get("mn/workforce/agency/human-services-dept")!;
     expect(page).toContain('<h2 class="card-h" id="pr-agency-title">At a glance</h2>');
-    expect(page).toMatch(
-      /<a href="\/mn\/agencies\/payees\/\?agency=[^"]+#pe-all">Who it paid<\/a>/,
+    // The agency's joined page (pages/agencies.ts), which has who it paid, its budget and audits.
+    expect(page).toContain(
+      '<a href="/mn/agencies/department-of-human-services/">Everything the site has on it</a>',
     );
     // A grouping isn't an agency and has no payments of its own.
     for (const [path, html] of workforceOf("36"))
-      if (path.includes("/agency/")) expect(html, path).not.toContain("Who it paid");
+      if (path.includes("/agency/multiple-agencies"))
+        expect(html, path).not.toMatch(/Who it paid|Everything the site has on it/);
   });
 });
 

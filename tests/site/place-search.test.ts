@@ -69,8 +69,9 @@ describe("links", () => {
 
 describe("what a reader finds", () => {
   it("Minnesota: agencies, payees, job titles, local governments and tabs", () => {
+    // Its joined page (pages/agencies.ts), which has who it paid, its budget, staff and audits.
     expect(find("27", "agency", "Department of Human Services")?.href).toBe(
-      "/mn/agencies/payees/?agency=department-of-human-services#pe-all",
+      "/mn/agencies/department-of-human-services/",
     );
     expect(find("27", "payee", "BLUE PLUS")?.href).toBe("/mn/agencies/payee/blue-plus/");
     expect(find("27", "job", "Community College Faculty")?.href).toBe(
@@ -96,7 +97,7 @@ describe("what a reader finds", () => {
   it("New York City: its payroll's departments and job titles", () => {
     expect(indexOf("3651000").labels).toEqual({ agency: "Departments", job: "Job titles" });
     expect(find("3651000", "agency", "POLICE DEPARTMENT")?.href).toBe(
-      "/ny/new-york-city/workforce/agency/police-department/",
+      "/ny/new-york-city/agencies/police-department/",
     );
     expect(find("3651000", "job", "TEACHER")?.href).toBe(
       "/ny/new-york-city/workforce/job/teacher/",
@@ -115,7 +116,7 @@ describe("what a reader finds", () => {
 
   it("Texas: its payroll's agencies; no payees, since the site has no Texas checkbook", () => {
     expect(find("48", "agency", "Department of Criminal Justice")?.href).toBe(
-      "/tx/workforce/agency/department-of-criminal-justice/",
+      "/tx/agencies/texas-department-of-criminal-justice/",
     );
     expect(rowsOf("48").some((r) => r.kind === "payee")).toBe(false);
     expect(indexOf("48").find.p).toBeUndefined();

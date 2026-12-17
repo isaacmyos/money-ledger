@@ -49,6 +49,7 @@ import { trendPair } from "./inflation.ts";
 import { publisherInSentence } from "./publisher.ts";
 import type { Context } from "./place.ts";
 import { agencyPaymentsHref } from "./payees.ts";
+import { agencyPageFor } from "./agencies-paths.ts";
 import { chips, sourceChip, sourceRows } from "./receipts.ts";
 import { scopeBase } from "./tabs.ts";
 
@@ -1672,6 +1673,26 @@ const aboutNote = (c: Context, p: PayrollFile, extra = "") =>
     2,
   );
 
+/**
+ * An agency's figures and its dated line for another page (the joined agency page,
+ * pages/agencies.ts, and Ask AI's get_agency): the same figures and words as its page under
+ * Workforce.
+ */
+export function agencyGlance(
+  p: PayrollFile,
+  a: PayrollAgency,
+): { line: string; stats: OrgCardProps["stats"] } {
+  const y = p.years.at(-1)!;
+  return {
+    line: `${count(a.n)} ${p.fields.headcount.kind === "year" ? "people" : unitOf(p)[1]} ${when(p, y)}, from the ${payless(p) ? "file" : "payroll file"}${roster(p) === null ? ` for ${y.label}` : ""} published by ${publisherOf(p)}.`,
+    stats: groupStats(p, y, a, titlesOf(a.jobs, a.otherJobs)),
+  };
+}
+
+/** The payroll file's source chips for its latest year. */
+export const payrollChips = (c: Context, p: PayrollFile): string =>
+  sourceChips(c, p, p.years.at(-1)!);
+
 function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
   const y = p.years.at(-1)!;
   const base = payrollBase(c);
@@ -1688,7 +1709,7 @@ function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): PayrollPage {
     { label: a.name },
   ])}${pageHead({
     title: a.name,
-    sub: `${esc(count(a.n))} ${p.fields.headcount.kind === "year" ? "people" : unitOf(p)[1]} ${esc(when(p, y))}, from the ${payless(p) ? "file" : "payroll file"}${roster(p) === null ? ` for ${esc(y.label)}` : ""} published by ${esc(publisherOf(p))}.${groupingOf(p, a.id) === null ? "" : ` Not an agency: ${esc(groupingOf(p, a.id)!.note)}`}${((href) => (href === null ? "" : ` <a href="${esc(href)}">Who it paid</a>, from the checkbook on the Payees tab.`))(groupingOf(p, a.id) === null ? agencyPaymentsHref(c, a.name) : null)}`,
+    sub: `${esc(count(a.n))} ${p.fields.headcount.kind === "year" ? "people" : unitOf(p)[1]} ${esc(when(p, y))}, from the ${payless(p) ? "file" : "payroll file"}${roster(p) === null ? ` for ${esc(y.label)}` : ""} published by ${esc(publisherOf(p))}.${groupingOf(p, a.id) === null ? "" : ` Not an agency: ${esc(groupingOf(p, a.id)!.note)}`}${((joined, href) => (joined !== null ? ` <a href="${esc(joined)}">Everything the site has on it</a>: payments, budget, staff and audits.` : href === null ? "" : ` <a href="${esc(href)}">Who it paid</a>, from the checkbook on the Payees tab.`))(agencyPageFor(c, "payroll", a.id), groupingOf(p, a.id) === null ? agencyPaymentsHref(c, a.name) : null)}`,
   })}${((org, notes) =>
     stack(
       // No job level and no charts: the card and the notes beside the years (or divisions),

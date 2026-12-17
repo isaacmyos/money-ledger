@@ -17,6 +17,8 @@ import type {
   Fig,
 } from "./facts.ts";
 import { getLocal, LOCAL_TOOL } from "./local.ts";
+import { AGENCY_TOOL, getAgency } from "./agency.ts";
+import type { AskAgencies } from "./agency-facts.ts";
 import type { AskLocal } from "./local-facts.ts";
 
 /** Where the tools read places from: the build's files on the server, memory in tests. */
@@ -27,6 +29,8 @@ export interface Facts {
   payees?(id: string): AskPayees | null;
   /** A state's local governments (get_local), when the site has them. */
   local?(id: string): AskLocal | null;
+  /** A place's agencies joined across its records (get_agency), when the site has them. */
+  agencies?(id: string): AskAgencies | null;
   /** When the data was last refreshed, in words. */
   updated: string;
 }
@@ -1483,6 +1487,7 @@ export const TOOL_DEFS: readonly ToolDef[] = [
     },
   },
   LOCAL_TOOL,
+  AGENCY_TOOL,
   {
     name: "get_federal_money",
     description:
@@ -1568,6 +1573,7 @@ const RUN: Record<string, (facts: Facts, input: Record<string, unknown>) => Tool
   why_missing: whyMissing,
   find_places: findPlaces,
   get_local: (facts, input) => getLocal(facts, input, resolvePlace),
+  get_agency: (facts, input) => getAgency(facts, input, resolvePlace, dollars),
 };
 
 /** A short label for the reader while a tool runs: "Looked up Minnesota's finances". */
@@ -1584,6 +1590,8 @@ export function stepLabel(name: string, input: Record<string, unknown>): string 
       return `Searched ${p}'s payees for “${str(input["query"], 30)}”`;
     case "agency_payees":
       return `Listed who ${str(input["agency"], 30)} paid`;
+    case "get_agency":
+      return `Looked up ${str(input["agency"], 30)} in ${p}'s records`;
     case "get_workforce":
       return `Looked up ${p}'s workforce`;
     case "get_federal_money":

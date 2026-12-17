@@ -35,6 +35,7 @@ import { validateCityPensionFile, validateStatePensionFile } from "../schema/pen
 import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.ts";
 import { validatePayrollFile, type PayrollFile } from "../schema/payroll.ts";
 import { validateLocalFile } from "../schema/local.ts";
+import { validateAgencyCrosswalk, type AgencyCrosswalk } from "../schema/agencies.ts";
 import { LocalFiles } from "./local-files.ts";
 import type { ExtraData, PensionFile, PlaceBudgets } from "./pages/extras-data.ts";
 import type { PlaceFile, Source } from "../schema/types.ts";
@@ -313,18 +314,21 @@ async function loadExtras(
     return new LocalFiles(paths);
   })();
   locals.catch(() => undefined);
-  const [checkbooks, workforce, payroll, pensions, budgetDirs, licenses] = await Promise.all([
-    read<CheckbookFile>("checkbooks", validateCheckbookFile),
-    read<WorkforceFile>("workforce", validateWorkforceFile),
-    read<PayrollFile>("payroll", validatePayrollFile),
-    read<PensionFile>("pensions", (json, label) =>
-      /\d{7}\.json$/.test(label)
-        ? validateCityPensionFile(json, label)
-        : validateStatePensionFile(json, label),
-    ),
-    names(join(DATA, "budgets")),
-    readLicenses(join(DATA, "checkbooks", "LICENSES.md")),
-  ]);
+  const [checkbooks, workforce, payroll, pensions, budgetDirs, licenses, agencies] =
+    await Promise.all([
+      read<CheckbookFile>("checkbooks", validateCheckbookFile),
+      read<WorkforceFile>("workforce", validateWorkforceFile),
+      read<PayrollFile>("payroll", validatePayrollFile),
+      read<PensionFile>("pensions", (json, label) =>
+        /\d{7}\.json$/.test(label)
+          ? validateCityPensionFile(json, label)
+          : validateStatePensionFile(json, label),
+      ),
+      names(join(DATA, "budgets")),
+      readLicenses(join(DATA, "checkbooks", "LICENSES.md")),
+      // The agency crosswalk (pipeline/agencies/): which names in the files above are one agency.
+      read<AgencyCrosswalk>("agencies", validateAgencyCrosswalk),
+    ]);
   const local = await locals;
   const payees = await ledgers;
   const budgets = await Promise.all(
@@ -357,6 +361,7 @@ async function loadExtras(
     local,
     pensions: new Map(pensions),
     budgets: new Map(budgets.filter(([, b]) => b.cycles.length > 0)),
+    agencies: new Map(agencies),
     transparency: new Set(),
     licenses,
   };

@@ -25,6 +25,7 @@ import {
 } from "./answer.ts";
 import type { AskData, AskIndexEntry, AskPayees, AskPlace } from "./facts.ts";
 import type { AskLocal } from "./local-facts.ts";
+import type { AskAgencies } from "./agency-facts.ts";
 import { METHODS_FILE, methodsGuideSchema, type MethodsGuide } from "./methods.ts";
 import { storeFor, type Store } from "./store.ts";
 import type { Facts } from "./tools.ts";
@@ -101,6 +102,7 @@ export function fileFacts(dir: string): Facts {
   const cache = new Map<string, AskPlace | null>();
   const payeeCache = new Map<string, AskPayees | null>();
   const localCache = new Map<string, AskLocal | null>();
+  const agencyCache = new Map<string, AskAgencies | null>();
   const ids = new Set(head.index.map((p) => p.id));
   return {
     index: head.index,
@@ -131,6 +133,19 @@ export function fileFacts(dir: string): Facts {
       }
       return l;
     },
+    agencies: (id) => {
+      if (!ids.has(id)) return null;
+      let a = agencyCache.get(id);
+      if (a === undefined) {
+        try {
+          a = read(`agencies/${id}.json`) as AskAgencies;
+        } catch {
+          a = null;
+        }
+        agencyCache.set(id, a);
+      }
+      return a;
+    },
     place: (id) => {
       if (!ids.has(id)) return null;
       let p = cache.get(id);
@@ -148,12 +163,14 @@ export function memoryFacts(data: AskData): Facts {
   const byId = new Map(data.places.map((p) => [p.id, p]));
   const payees = new Map((data.payees ?? []).map((p) => [p.id, p]));
   const local = new Map((data.local ?? []).map((l) => [l.id, l]));
+  const agencies = new Map((data.agencies ?? []).map((a) => [a.id, a]));
   return {
     index: data.index,
     updated: data.updated,
     place: (id) => byId.get(id) ?? null,
     payees: (id) => payees.get(id) ?? null,
     local: (id) => local.get(id) ?? null,
+    agencies: (id) => agencies.get(id) ?? null,
   };
 }
 

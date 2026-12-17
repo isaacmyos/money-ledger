@@ -2,6 +2,7 @@
 // (Agencies & payees), its workforce (Workforce), its pensions (Pensions & debt), its budgets
 // (Budget) and its transparency evidence. Each is looked up by the place's id in whatever the
 // build loaded, so a file that lands in data/ shows up with no code naming the place.
+import type { AgencyCrosswalk } from "../../schema/agencies.ts";
 import type { BudgetCensusCrosscheck, BudgetCycleFile } from "../../schema/budgets.ts";
 import type { PayeeLedgerFile } from "../../schema/checkbook-payees.ts";
 import type { CheckbookFile } from "../../schema/checkbook.ts";
@@ -32,6 +33,8 @@ export interface ExtraData {
   payees?: ReadonlyMap<string, PayeeLedgerFile>;
   /** A state's local governments (data/local/), keyed by state id. */
   local?: ReadonlyMap<string, LocalFile>;
+  /** Which checkbook, budget and payroll names are one agency (data/agencies/). */
+  agencies?: ReadonlyMap<string, AgencyCrosswalk>;
   /** Place ids with a transparency evidence page in the place's tabs. */
   transparency: ReadonlySet<string>;
 }

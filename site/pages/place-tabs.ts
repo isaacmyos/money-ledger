@@ -105,6 +105,7 @@ import {
 } from "./extra-tabs.ts";
 import { payrollPages } from "./payroll.ts";
 import { payeePages } from "./payees.ts";
+import { agencyPages } from "./agencies.ts";
 import { localGapTab, localPages, localTab } from "./local.ts";
 import { agenciesGapTab, budgetGapTab, gapFor, gapSentence, seeIt } from "./gap-tabs.ts";
 
@@ -1334,6 +1335,10 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
       const checkbook = tab.key === "agencies" ? extras(data, file).checkbook : null;
       if (checkbook !== null && html !== "")
         for (const p of payeePages(c, checkbook))
+          pages.push({ path: p.path, html: frame(c, "agencies", p.title, p.description, p.body) });
+      // One page per agency the crosswalk joins (pages/agencies.ts), checkbook or not.
+      if (tab.key === "agencies" && html !== "")
+        for (const p of agencyPages(c))
           pages.push({ path: p.path, html: frame(c, "agencies", p.title, p.description, p.body) });
     }
   });

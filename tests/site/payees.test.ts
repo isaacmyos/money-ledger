@@ -62,7 +62,9 @@ describe("size budget", () => {
       const all =
         id === "27" ? [...mn] : renderPlace(data, f).map((p) => [p.path, p.html] as const);
       const base = `${f.place.slug}/agencies`;
-      const own = all.filter(([path]) => path.startsWith(`${base}/`));
+      // The payee pages only: the agency pages under the same tab have their own budget
+      // (tests/site/agencies.test.ts).
+      const own = all.filter(([path]) => path.startsWith(`${base}/payee`));
       const html = own.reduce((s, [, h]) => s + Buffer.byteLength(h) + 2048, 0);
       const json = [...files]
         .filter(([path]) => path.startsWith(`${base}/`))
@@ -126,7 +128,10 @@ describe("Minnesota's payee pages", () => {
   it("links the tab's tables to the new pages", () => {
     const tab = mn.get("mn/agencies")!;
     expect(tab).toContain('href="/mn/agencies/payees/"');
-    expect(tab).toContain('href="/mn/agencies/payees/?agency=department-of-human-services#pe-all"');
+    // An agency the crosswalk joins opens its own page (pages/agencies.ts), which links on to who
+    // it paid; one it doesn't, the table filtered to it.
+    expect(tab).toContain('href="/mn/agencies/department-of-human-services/"');
+    expect(tab).toMatch(/href="\/mn\/agencies\/payees\/\?agency=[a-z0-9-]+#pe-all"/);
   });
 
   it("names no person in any data file", () => {

@@ -3,8 +3,10 @@
 // pages are, so every row links to a page the build writes:
 //
 // - agencies: the checkbook's payers in the latest complete year, in the place's own word
-//   (Kansas City's cost centers, agency-words.ts), linked to who each paid where the payee table
-//   has them; the payroll file's agencies and the divisions with a page under Workforce;
+//   (Kansas City's cost centers, agency-words.ts), linked to the agency's joined page where the
+//   crosswalk has one (pages/agencies.ts), else to who each paid; the payroll file's agencies (to
+//   the joined page too, when the checkbook's row doesn't already lead there) and the divisions
+//   with a page under Workforce;
 // - payees: the largest organizations in the payee ledger, with their page or their row in the
 //   table of every payee; the table itself is searched for any other name ("every payee" row);
 // - job titles from the payroll file, with their page or their row in the list of every title;
@@ -18,6 +20,7 @@ import type { PlaceFile } from "../../schema/types.ts";
 import { count, money } from "../ui/format.ts";
 import { fromPlace, type PlaceIndex, type PlaceRow } from "../ui/search-rank.ts";
 import { agencyWords, capitalWord } from "./agency-words.ts";
+import { agencyPageFor } from "./agencies-paths.ts";
 import { cities, states, type SiteData } from "./data.ts";
 import { extras, payrollScope } from "./extras-data.ts";
 import { leadYear, localFile, localHref, localPlan, typeWord } from "./local.ts";
@@ -97,9 +100,10 @@ function buildIndex(data: SiteData, file: PlaceFile): PlaceIndex | null {
         "a",
         a.name.replace(/\s+/g, " ").trim(),
         `${capitalWord(words.one)} · paid ${money(a.amount)} in fiscal ${y!.fiscalYear}`,
-        filtered.has(a.id)
-          ? agencyFilterHref({ file }, a.id)
-          : `/${file.place.slug}/agencies/#agencies`,
+        agencyPageFor({ file, data }, "checkbook", a.id) ??
+          (filtered.has(a.id)
+            ? agencyFilterHref({ file }, a.id)
+            : `/${file.place.slug}/agencies/#agencies`),
       ]);
   }
 
@@ -112,14 +116,19 @@ function buildIndex(data: SiteData, file: PlaceFile): PlaceIndex | null {
     agencyLabels.push(isCity ? "departments" : "agencies");
     const plan = pagePlan(p);
     const [, units] = unitOf(p);
+    // An agency's joined page (pages/agencies.ts) once per index: a payroll row leads to it unless
+    // the checkbook's row already does, and then to the agency's Workforce page.
+    const joined = new Set(rows.map((r) => r[3]));
     for (const a of p.latest.agencies) {
       const grouping = groupingOf(p, a.id) !== null;
+      const page = agencyPageFor({ file, data }, "payroll", a.id);
       rows.push([
         "a",
         a.name,
         `${grouping ? "Payroll grouping" : capitalWord(one)} · ${count(a.n)} ${units} on the payroll`,
-        agencyHref(at, a),
+        page !== null && !joined.has(page) ? page : agencyHref(at, a),
       ]);
+      if (page !== null) joined.add(page);
       for (const d of a.divisions ?? [])
         if (plan.divisions.has(`${a.id}/${d.id}`))
           rows.push([

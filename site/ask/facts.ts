@@ -14,6 +14,7 @@ import { extras, payrollScope } from "../pages/extras-data.ts";
 import { pagePlan } from "../pages/payroll.ts";
 import { payeeLedger, payeePlan, payeesHref } from "../pages/payees.ts";
 import { askLocal, type AskLocal } from "./local-facts.ts";
+import { askAgencies, type AskAgencies } from "./agency-facts.ts";
 import { deflator } from "../pages/inflation.ts";
 import { FEDERAL_FUNCTION_LABELS, revenueLabel, spendingLabel } from "../pages/labels.ts";
 import { placeScopes, scopeBase, tabsFor } from "../pages/tabs.ts";
@@ -349,6 +350,8 @@ export interface AskData {
   payees?: AskPayees[];
   /** States' local governments, for get_local (dist/_ask/local/<id>.json). */
   local?: AskLocal[];
+  /** Places' agencies joined across their records, for get_agency (dist/_ask/agencies/<id>.json). */
+  agencies?: AskAgencies[];
   /** When the data was last refreshed, in words. */
   updated: string;
 }
@@ -873,11 +876,16 @@ export function askData(data: SiteData): AskData {
     .map((f) => askPayees(data, f))
     .filter((p): p is AskPayees => p !== null);
   const local = data.places.map((f) => askLocal(data, f)).filter((l): l is AskLocal => l !== null);
+  const agencies = data.places
+    .filter((f) => f.place.kind !== "federal")
+    .map((f) => askAgencies(data, f))
+    .filter((a): a is AskAgencies => a !== null);
   return {
     index,
     places,
     payees,
     local,
+    agencies,
     updated: data.updated === "" ? "" : plain(date(data.updated)),
   };
 }

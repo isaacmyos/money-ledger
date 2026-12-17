@@ -64,6 +64,7 @@ import { payrollGapNote, payrollTab } from "./payroll.ts";
 import { capitalFirst, possessiveName } from "./names.ts";
 import { payeeLinks } from "./payees.ts";
 import { agencyWords, capitalWord } from "./agency-words.ts";
+import { agencyPageFor } from "./agencies-paths.ts";
 import { deflator } from "./inflation.ts";
 import { spendingLabel } from "./labels.ts";
 import type { Context } from "./place.ts";
@@ -104,7 +105,7 @@ function checkbookRows(data: SiteData, r: CheckbookReceipt | undefined): string 
   );
 }
 
-function checkbookChip(
+export function checkbookChip(
   data: SiteData,
   r: CheckbookReceipt | undefined,
   label: string,
@@ -326,7 +327,11 @@ export function agenciesTab(c: Context): string {
     return {
       name: a.name,
       cells: [
-        nameCell(a.name, a.originalNames, ledger?.agency(a.id)),
+        nameCell(
+          a.name,
+          a.originalNames,
+          agencyPageFor(c, "checkbook", a.id) ?? ledger?.agency(a.id),
+        ),
         // The exact figure on tap; the source is the card's chip, once, not in every row's
         // popover (a long table carried the same receipt hundreds of times).
         tappable(show(v(a.amount)), `${shownName(a.name, cut)}, ${y.label}`, undefined),
@@ -565,7 +570,11 @@ const restates = (name: string, label: string): boolean => {
 
 // ---------- Budget ----------
 
-function budgetRows(data: SiteData, file: BudgetCycleFile, r: BudgetReceipt): string | undefined {
+export function budgetRows(
+  data: SiteData,
+  file: BudgetCycleFile,
+  r: BudgetReceipt,
+): string | undefined {
   const doc = file.documents.find((d) => d.id === r.doc);
   if (doc === undefined) return undefined;
   const where = [
@@ -760,6 +769,9 @@ export function budgetTab(c: Context): string {
         receipt: budgetRows(data, cycle, l.receipt),
         bar: max > 0 && l.amount > 0 ? l.amount / max : null,
         quiet: l.amount < 0,
+        // A department's row opens its page, where the crosswalk joins one (pages/agencies.ts).
+        href:
+          dimension === "department" ? (agencyPageFor(c, "budget", l.key) ?? undefined) : undefined,
       };
     });
     return card({
@@ -970,6 +982,10 @@ function bienniumBudgetTab(
           receipt: budgetRows(data, cycle, l.receipt),
           bar: max > 0 && l.amount > 0 ? l.amount / max : null,
           quiet: l.amount < 0,
+          href:
+            t.dimension === "department" && t.measure === "spending"
+              ? (agencyPageFor(c, "budget", l.key) ?? undefined)
+              : undefined,
         };
       });
       const title =

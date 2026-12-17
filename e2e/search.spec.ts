@@ -5,14 +5,17 @@
 import { expect, test, type Page } from "@playwright/test";
 import { axeProblems } from "./axe.ts";
 
-/** Place page, what to type, the group it shows in, the option's name, where it lands. */
+/**
+ * Place page, what to type, the group it shows in, the option's name, where it lands. An agency the
+ * crosswalk joins lands on its joined page (site/pages/agencies.ts).
+ */
 const CASES: [string, string, string, string, RegExp][] = [
   [
     "/mn/",
     "human services",
     "Agencies",
     "Department of Human Services",
-    /\/mn\/agencies\/payees\/\?agency=department-of-human-services#pe-all$/,
+    /\/mn\/agencies\/department-of-human-services\/$/,
   ],
   ["/mn/spending/", "blue plus", "Payees", "BLUE PLUS", /\/mn\/agencies\/payee\/blue-plus\/$/],
   [
@@ -34,7 +37,7 @@ const CASES: [string, string, string, string, RegExp][] = [
     "police department",
     "Departments",
     "POLICE DEPARTMENT",
-    /\/ny\/new-york-city\/workforce\/agency\/police-department\/$/,
+    /\/ny\/new-york-city\/agencies\/police-department\/$/,
   ],
   [
     "/ny/new-york-city/budget/",
@@ -62,7 +65,7 @@ const CASES: [string, string, string, string, RegExp][] = [
     "criminal justice",
     "Agencies",
     "Department of Criminal Justice",
-    /\/tx\/workforce\/agency\/department-of-criminal-justice\/$/,
+    /\/tx\/agencies\/texas-department-of-criminal-justice\/$/,
   ],
   [
     "/tx/revenue/",
