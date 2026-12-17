@@ -3,7 +3,7 @@
 // totals recomputed from the cached query results with a reader of this test's own. The shared file
 // checks (schema, sources, names, redaction log, sums, Census band, unmapped share) are in
 // data.test.ts.
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
@@ -26,6 +26,7 @@ import {
   payeeKind,
   periodMonth,
 } from "../../pipeline/checkbooks/az-mesa/run.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -508,7 +509,7 @@ function cents(text: string): bigint {
 
 const RAW = join(ROOT, MESA.rawDir);
 
-describe.skipIf(!existsSync(RAW))("Mesa raw files", () => {
+describe.runIf(hasRaw(RAW))("Mesa raw files", () => {
   it("match the manifest's sha256", async () => {
     const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "0446000.json")) as {
       entries: { path: string; sha256: string }[];

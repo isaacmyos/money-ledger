@@ -2,7 +2,7 @@
 // figures equal a hand count of the cached server-side counts, it reconciles with Census's city
 // government in the documented band, it declares what the roster doesn't publish, and it holds
 // aggregates only. The roster has no name column, and no query asks for one.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -22,6 +22,7 @@ import {
 } from "../../pipeline/payroll/az-mesa/read.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "0446000.json"), "utf8");
@@ -100,7 +101,7 @@ describe("Mesa payroll", () => {
     expect(SEASONAL_TITLE.test("LIFEGUARD - SEASONAL-NB")).toBe(true);
   });
 
-  it.skipIf(!existsSync(join(RAW, "groups.json")))(
+  it.runIf(hasRaw(join(RAW, "groups.json")))(
     "equals a hand count of the cached counts",
     () => {
       const groups = JSON.parse(readFileSync(join(RAW, "groups.json"), "utf8")) as Record<

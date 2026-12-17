@@ -3,7 +3,7 @@
 // a reader of this test's own. The shared file checks (schema, sources, names, redaction log, sums,
 // Census band, unmapped share) are in data.test.ts.
 import { execFileSync } from "node:child_process";
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
@@ -19,6 +19,8 @@ import {
 } from "../../pipeline/checkbooks/ma-boston/config.ts";
 import { bosAmount, headerKey } from "../../pipeline/checkbooks/ma-boston/fetch.ts";
 import { agencyName } from "../../pipeline/checkbooks/ma-boston/run.ts";
+import { hasRaw } from "../support/raw.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -316,7 +318,7 @@ describe("Boston raw files", () => {
     }
     return { lines, cents };
   }
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches every year's total and line count recomputed from the cached CSVs",
     async () => {
       for (const y of bos.years) {
@@ -329,7 +331,7 @@ describe("Boston raw files", () => {
     60_000,
   );
 
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "has cached files that match the manifest",
     async () => {
       const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "2507000.json")) as {
@@ -344,15 +346,7 @@ describe("Boston raw files", () => {
     60_000,
   );
 
-  const hasPdftotext = (() => {
-    try {
-      execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
-      return true;
-    } catch {
-      return false;
-    }
-  })();
-  it.skipIf(!existsSync(raw) || !hasPdftotext)(
+  it.runIf(hasRaw(raw) && hasCommand("pdftotext"))(
     "reads each audited total from the cached ACFR's ten-year table",
     () => {
       const pdf = join(raw, "acfr", BOS_ACFR.file);

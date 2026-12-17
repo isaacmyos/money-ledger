@@ -4,7 +4,7 @@
 // from the cached raw files with this file's own small CSV reader (not the pipeline's).
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -27,6 +27,8 @@ import {
 } from "../../pipeline/checkbooks/nv/config.ts";
 import { nvAmountCents, nvCode, nvSummaryTotalCents } from "../../pipeline/checkbooks/nv/fetch.ts";
 import { nvAgencyName } from "../../pipeline/checkbooks/nv/run.ts";
+import { hasRaw } from "../support/raw.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nv = validateCheckbookFile(
@@ -463,15 +465,7 @@ describe("Nevada", () => {
   });
 
   const pdf = join(ROOT, NV_ACFR.path);
-  const hasPdftotext = (() => {
-    try {
-      execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
-      return true;
-    } catch {
-      return false;
-    }
-  })();
-  it.skipIf(!existsSync(pdf) || !hasPdftotext)(
+  it.runIf(hasRaw(pdf) && hasCommand("pdftotext"))(
     "reads the ACFR's total expenditures from the cached PDF",
     () => {
       const text = execFileSync(
@@ -514,11 +508,12 @@ describe("Nevada", () => {
     return out;
   };
 
-  it.each(YEARS)(
+  it.for(YEARS)(
     "FY%i: matches totals recomputed from the cached raw files, whose hashes match the manifest",
-    async (fy) => {
+    { timeout: 60_000 },
+    async (fy, { skip }) => {
       const rel = nvCsvPath(fy);
-      if (!existsSync(join(ROOT, rel))) return;
+      if (!hasRaw(join(ROOT, rel))) skip();
       const y = nv.years.find((x) => x.fiscalYear === fy)!;
       const entry = manifest.entries.find((e) => e.path === rel)!;
       expect(entry.url).toBe(nvCsvUrl(fy));
@@ -567,6 +562,5 @@ describe("Nevada", () => {
         );
       expect(byAgency.size).toBe(y.byAgency.length);
     },
-    60_000,
   );
 });

@@ -8,10 +8,13 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateBudgetCycle, type BudgetLine } from "../../schema/budgets.ts";
 import { readClearGov, toPrecision } from "../../pipeline/budgets/lib/build.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const LEDGER = process.env.MINNEAPOLIS_LEDGER ?? "/home/claude/minneapolis-money-ledger";
 const SAVED = join(LEDGER, "source", "research", "raw", "cgr");
+/** The other repository is checked out here: a maintainer's machine, not CI. */
+const ledgerSaved = existsSync(SAVED);
 const PLACE = "2743000";
 
 type Saved = ReturnType<typeof readClearGov>;
@@ -28,7 +31,7 @@ function savedTable(url: string): Saved {
   return readClearGov(entry, url);
 }
 
-describe.skipIf(!existsSync(SAVED))("Minneapolis port", () => {
+describe.runIf(ledgerSaved)("Minneapolis port", () => {
   const files = ["fy2027", "fy2026"].map((c) =>
     validateBudgetCycle(
       JSON.parse(readFileSync(join(ROOT, "data", "budgets", PLACE, `${c}.json`), "utf8")),
@@ -66,7 +69,7 @@ describe.skipIf(!existsSync(SAVED))("Minneapolis port", () => {
     };
     for (const e of manifest.entries.filter((x) => x.url.includes("gw.cleargov.com"))) {
       const raw = join(ROOT, e.path);
-      if (!existsSync(raw)) continue;
+      if (!hasRaw(raw)) continue;
       const live = readClearGov(JSON.parse(readFileSync(raw, "utf8")), e.url);
       expect(live, e.url).toEqual(savedTable(e.url));
     }

@@ -9,6 +9,7 @@ import { validateGrantsFile } from "../../schema/grants.ts";
 import { grantCodeVerdict } from "../../pipeline/grants/checkbook.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { recipientsOf, subrecipientKind } from "../../pipeline/grants/subawards.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -68,9 +69,9 @@ describe("subrecipients", () => {
 });
 
 const manifestPath = join(ROOT, "data", "raw-manifests", "grants.json");
-const hasRaw = existsSync(join(ROOT, "data", "raw", "grants")) && existsSync(manifestPath);
+const cached = hasRaw(join(ROOT, "data", "raw", "grants")) && existsSync(manifestPath);
 
-describe.skipIf(!hasRaw)("the raw cache, read back", () => {
+describe.runIf(cached)("the raw cache, read back", () => {
   const manifest = readManifest(manifestPath, "grants");
   const vt = validateGrantsFile(
     JSON.parse(readFileSync(join(ROOT, "data", "grants", "50.json"), "utf8")),

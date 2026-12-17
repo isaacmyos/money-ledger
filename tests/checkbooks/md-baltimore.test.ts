@@ -3,7 +3,7 @@
 // totals recomputed from the cached CSV with a reader of this test's own. The shared file checks
 // (schema, sources, names, redaction log, sums, Census band, unmapped share) are in data.test.ts.
 import { execFileSync } from "node:child_process";
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -32,6 +32,7 @@ import {
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -523,7 +524,7 @@ async function* records(path: string): AsyncGenerator<string[]> {
   if (field !== "" || row.length > 0) yield [...row, field];
 }
 
-describe.skipIf(!existsSync(RAW))("Baltimore raw files", () => {
+describe.runIf(hasRaw(RAW))("Baltimore raw files", () => {
   it("match the manifest's sha256", async () => {
     const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "2404000.json")) as {
       entries: { path: string; sha256: string }[];

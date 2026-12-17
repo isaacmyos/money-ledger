@@ -1,7 +1,7 @@
 // The capital pipeline (pipeline/capital/): lines summed by project and rounded once, checked to
 // the cent against the publisher's own sums, and, where the raw answers are cached
 // (data/raw/capital/), every place rebuilt offline equal to its committed file.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkTotal, periodOf, type CapitalLine } from "../../pipeline/capital/lib/aggregate.ts";
@@ -9,6 +9,7 @@ import { toCents } from "../../pipeline/lib/money.ts";
 import { CAPITAL_PLACES } from "../../pipeline/capital/places.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { validateCapitalFile } from "../../schema/capital.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MANIFEST = join(ROOT, "data", "raw-manifests", "capital.json");
@@ -64,8 +65,8 @@ describe.each(CAPITAL_PLACES.map((p) => [p.name, p] as const))("%s", (_, place) 
     "3651000": "nyc",
     "4055000": "oklahoma-city",
   }[place.placeId];
-  const cached = folder !== undefined && existsSync(join(ROOT, "data", "raw", "capital", folder));
-  it.skipIf(!cached)(
+  const cached = folder !== undefined && hasRaw(join(ROOT, "data", "raw", "capital", folder));
+  it.runIf(cached)(
     "rebuilds offline equal to the committed file",
     async () => {
       const ctx = {

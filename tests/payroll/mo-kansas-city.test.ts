@@ -3,7 +3,7 @@
 // appointment field declared absent. It validates, every check holds, the latest year's figures
 // equal sums done by hand from the cached counts, it reconciles with Census's city government count
 // in the documented band, and it holds aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -16,6 +16,7 @@ import {
 } from "../../pipeline/payroll/mo-kansas-city/config.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "2938000.json");
@@ -118,7 +119,7 @@ describe("Kansas City workforce file", () => {
     expect(file.years[1]!.agencies.find((a) => a.name === "Housing")?.n).toBe(29);
   });
 
-  it.skipIf(!existsSync(RAW) || !existsSync(COLUMNS))(
+  it.runIf(hasRaw(RAW, COLUMNS))(
     "recounts June 15, 2022 from the cached counts, and the dates from the column descriptions",
     () => {
       const lines = readFileSync(RAW, "utf8").trim().split("\n");

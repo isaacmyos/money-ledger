@@ -17,6 +17,7 @@ import {
 } from "../../pipeline/budgets/lib/execution.ts";
 import { EXECUTION_PLACES } from "../../pipeline/budgets/execution-places.ts";
 import type { Manifest } from "../../pipeline/lib/manifest.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DATA = join(ROOT, "data");
@@ -124,11 +125,11 @@ describe("budget execution reconciliations", () => {
   });
 });
 
-const cached = (id: string) => existsSync(join(DATA, "raw", "budgets", id, "execution"));
+const cached = (id: string) => hasRaw(join(DATA, "raw", "budgets", id, "execution"));
 
 describe("budget execution rebuilt from the cached queries", () => {
   for (const spec of EXECUTION_PLACES)
-    it.skipIf(!cached(spec.placeId))(
+    it.runIf(cached(spec.placeId))(
       `${spec.placeId} equals the committed file`,
       async () => {
         const { docs } = await loadExecutionDocuments(ROOT, spec, {

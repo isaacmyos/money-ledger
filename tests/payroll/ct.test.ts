@@ -1,7 +1,7 @@
 // Connecticut's payroll file (data/payroll/09.json): it validates, every reconciliation check holds,
 // the latest year's headline figures equal a hand sum of the cached data.ct.gov files, it
 // reconciles with Census's survey in the documented band, and it holds aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { csvFileRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
@@ -15,6 +15,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "09.json"), "utf8");
@@ -51,7 +52,7 @@ describe("Connecticut payroll", () => {
     expect(y.wages.overtime).toBe(399_186_896);
   });
 
-  it.skipIf(!existsSync(join(RAW, "pay-2025.csv")) || !existsSync(join(RAW, "december-2025.csv")))(
+  it.runIf(hasRaw(join(RAW, "pay-2025.csv"), join(RAW, "december-2025.csv")))(
     "equals a hand sum of the cached 2025 files",
     async () => {
       // People: records joined by the portal's person key.

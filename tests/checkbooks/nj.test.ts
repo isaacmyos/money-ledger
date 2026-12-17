@@ -2,7 +2,7 @@
 // privacy labels, and totals recomputed from the cached raw pages (and the ACFR figures from the
 // cached PDF) where they exist.
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -18,6 +18,8 @@ import {
   njAgencyName,
   njCleanName,
 } from "../../pipeline/checkbooks/nj/config.ts";
+import { hasRaw } from "../support/raw.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -126,7 +128,7 @@ describe("New Jersey", () => {
   });
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "34");
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached raw pages, and the manifest",
     async () => {
       const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "34.json")) as {
@@ -185,15 +187,7 @@ describe("New Jersey", () => {
   );
 
   const pdf = join(ROOT, NJ_ACFR.path);
-  const hasPdftotext = (() => {
-    try {
-      execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
-      return true;
-    } catch {
-      return false;
-    }
-  })();
-  it.skipIf(!existsSync(pdf) || !hasPdftotext)(
+  it.runIf(hasRaw(pdf) && hasCommand("pdftotext"))(
     "reads the ACFR's ten-year primary government expenses from the cached PDF",
     () => {
       const page = (n: string) =>

@@ -1,7 +1,7 @@
 // Massachusetts's payroll file (data/payroll/25.json): it validates, every reconciliation check
 // holds, the latest year's headline figures equal a hand sum of the cached CTHRU file, it reconciles
 // with Census's survey in the documented band, and it holds aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { csvFileRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
@@ -14,6 +14,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "25.json"), "utf8");
@@ -68,7 +69,7 @@ describe("Massachusetts payroll", () => {
     expect(splitDepartment("No code here")).toEqual({ name: "No code here", code: null });
   });
 
-  it.skipIf(!existsSync(join(RAW, "cy2025.csv")))(
+  it.runIf(hasRaw(join(RAW, "cy2025.csv")))(
     "equals a hand sum of the cached 2025 file",
     async () => {
       const ends = new Map<string, number>();

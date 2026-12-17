@@ -3,7 +3,7 @@
 // - the unit files, weighted and summed, equal Census's state totals (GS00PENSION) to the dollar;
 // - Census's summary tables equal the committed extract and GS00PENSION to the thousand;
 // - the state files hold exactly what GS00PENSION publishes.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateStatePensionFile, validatePublishedSummary } from "../../schema/pensions.ts";
@@ -23,9 +23,10 @@ import {
 import { buildStateYears } from "../../pipeline/pensions/state-years.ts";
 import { parseSummary } from "../../pipeline/pensions/summary.ts";
 import { parseUnitFile } from "../../pipeline/pensions/units.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const REPO = join(import.meta.dirname, "../..");
-const haveRaw = existsSync(join(REPO, "data/raw/pensions"));
+const haveRaw = hasRaw(join(REPO, "data/raw/pensions"));
 const manifest = readManifest(join(REPO, "data/raw-manifests/pensions.json"), "pensions");
 
 /** A cached raw file, refused unless its sha256 matches the manifest. */
@@ -37,7 +38,7 @@ function raw(url: string): Buffer {
   return bytes;
 }
 
-describe.skipIf(!haveRaw)("pension raw-file reconciliation", () => {
+describe.runIf(haveRaw)("pension raw-file reconciliation", () => {
   const bulk = haveRaw ? parseBulk(raw(BULK_URL)) : new Map();
 
   it.each([2017, 2022, 2025])("%i unit files add up to the state totals to the dollar", (year) => {

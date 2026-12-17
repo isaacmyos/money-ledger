@@ -21,6 +21,8 @@ import {
   workbookPath,
 } from "../../pipeline/checkbooks/nd/config.ts";
 import { amountCents } from "../../pipeline/checkbooks/nd/fetch.ts";
+import { hasRaw } from "../support/raw.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nd = validateCheckbookFile(
@@ -106,13 +108,7 @@ describe("North Dakota", () => {
   });
 
   const pdf = join(ROOT, ND_ACFR.path);
-  let hasPdftotext = true;
-  try {
-    execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
-  } catch {
-    hasPdftotext = false;
-  }
-  it.skipIf(!existsSync(pdf) || !hasPdftotext)(
+  it.runIf(hasRaw(pdf) && hasCommand("pdftotext"))(
     "reads the ACFR's ten years of governmental funds expenditures from the cached PDF",
     () => {
       const [first, last] = ND_ACFR.pdfPages.split("-");
@@ -137,12 +133,6 @@ describe("North Dakota", () => {
   );
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "38");
-  let hasUnzip = true;
-  try {
-    execFileSync("unzip", ["-v"], { stdio: "ignore" });
-  } catch {
-    hasUnzip = false;
-  }
   const manifest = existsSync(join(ROOT, "data", "raw-manifests", "checkbooks", "38.json"))
     ? (JSON.parse(
         readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "38.json"), "utf8"),
@@ -150,7 +140,7 @@ describe("North Dakota", () => {
     : { entries: [] };
   const hashes = new Map(manifest.entries.map((e) => [e.path, e.sha256]));
 
-  it.skipIf(!existsSync(raw) || !hasUnzip).each(YEARS)(
+  it.runIf(hasRaw(raw) && hasCommand("unzip")).each(YEARS)(
     "FY%i: the cached workbook matches the manifest, and its rows add up to the year's total",
     async (fy) => {
       const rel = workbookPath(fy);

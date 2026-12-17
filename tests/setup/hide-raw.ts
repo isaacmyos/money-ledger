@@ -1,9 +1,10 @@
 // Vitest setup for a default run (vitest.config.ts leaves it out when ML_RAW_TESTS=1): the tests
-// see the tree as a fresh clone and CI do, without data/raw/. Every read of a path under it fails
-// as for a missing file, so the raw-file tests skip themselves (`it.skipIf(!existsSync(raw))`)
-// and a test that needs a raw file without saying so fails here as it would in CI.
+// see the tree as a fresh clone and CI do, without data/raw/. The raw-file tests say so and skip
+// (`it.runIf(hasRaw(path))`, tests/support/raw.ts); this is the safety net behind them. Every read
+// of a path under data/raw/ fails as for a missing file, so a test that needs a raw file without
+// saying so fails here as it would in CI.
 import { vi } from "vitest";
-import { hideRawPath } from "../support/raw.ts";
+import { hideRawPath } from "../support/raw-paths.ts";
 
 /** The node:fs functions that read or look up a path given as their first argument. */
 const READS = [

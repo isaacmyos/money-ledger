@@ -1,7 +1,7 @@
 // Arizona's checkbook: coverage, the explorer totals, category rules on reviewed cases, the CSV
 // reader, and totals recomputed from the cached aggregates where they exist.
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -10,6 +10,7 @@ import { csvRows } from "../../pipeline/checkbooks/lib/csv-stream.ts";
 import { AZ_CATEGORY_RULES } from "../../pipeline/checkbooks/az/categories.ts";
 import { azCsvRows, splitLine } from "../../pipeline/checkbooks/az/csv.ts";
 import { headerName, parseResourceName, wholeNumber } from "../../pipeline/checkbooks/az/fetch.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const az = validateCheckbookFile(
@@ -94,7 +95,7 @@ describe("Arizona", { timeout: 60_000 }, () => {
   });
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "04");
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached aggregates, and each sidecar the manifest",
     () => {
       for (const y of az.years) {

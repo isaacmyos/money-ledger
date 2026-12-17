@@ -2,7 +2,7 @@
 // Census band, date and name reading, category rules on reviewed cases, and totals recomputed from
 // the cached CSVs with a reader of this test's own. The shared file checks (schema, sources,
 // names, redaction log, sums, Census band, unmapped share) are in data.test.ts.
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
@@ -24,6 +24,7 @@ import {
 } from "../../pipeline/checkbooks/ky-louisville/config.ts";
 import { readTableTotal } from "../../pipeline/checkbooks/lib/arcgis.ts";
 import { agencyName, paymentMonth } from "../../pipeline/checkbooks/ky-louisville/run.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -528,7 +529,7 @@ describe("Louisville raw files", () => {
     return { lines, cents };
   }
 
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches every year's total and line count recomputed from the cached CSVs",
     async () => {
       for (const y of lou.years) {
@@ -548,7 +549,7 @@ describe("Louisville raw files", () => {
     120_000,
   );
 
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "has cached files that match the manifest",
     async () => {
       const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "2148003.json")) as {

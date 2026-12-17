@@ -1,7 +1,7 @@
 // Sacramento's payroll file (data/payroll/0664000.json): it validates, every reconciliation check
 // holds, the latest year's headline figures equal a hand sum of the cached pages, it reconciles with
 // Census's city government in the documented bands, and it holds aggregates only.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -20,6 +20,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "0664000.json"), "utf8");
@@ -96,7 +97,7 @@ describe("Sacramento payroll", () => {
     expect(sacPayKind("ZZZ")).toBeUndefined();
   });
 
-  it.skipIf(!existsSync(join(RAW, "rows-2023-000.json")))(
+  it.runIf(hasRaw(join(RAW, "rows-2023-000.json")))(
     "equals a hand sum of the cached 2023 pages",
     () => {
       const regular = new Map<string, number>();

@@ -3,7 +3,7 @@
 // reading, names and category rules on reviewed cases, and totals recomputed from the cached pages
 // with a reader of this test's own. The shared file checks (schema, sources, names, redaction log,
 // sums, Census band, unmapped share) are in data.test.ts.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -30,6 +30,7 @@ import {
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -354,7 +355,7 @@ describe("Manchester", () => {
   });
 
   const RAW = join(ROOT, MAN.rawDir);
-  describe.skipIf(!existsSync(RAW))("cached pages (data/raw/checkbooks/3345140/)", () => {
+  describe.runIf(hasRaw(RAW))("cached pages (data/raw/checkbooks/3345140/)", () => {
     // This test's own reader: the amount cells, nothing else.
     const amounts = (html: string) =>
       [...html.matchAll(/<td align="right">\$([\d,]+)\.(\d\d)<\/td>/g)].map(

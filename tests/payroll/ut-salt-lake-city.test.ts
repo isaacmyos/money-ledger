@@ -2,7 +2,7 @@
 // check holds, the latest year's headline figures equal sums done by hand from the cached lines, it
 // reconciles with Census's survey in the documented band, names never reach the cache, and it holds
 // aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -24,6 +24,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4967000.json"), "utf8");
@@ -125,7 +126,7 @@ describe("Salt Lake City payroll", () => {
     expect(L.agencies[0]!.n).toBe(847);
   });
 
-  it.skipIf(!existsSync(CSV_2026))(
+  it.runIf(hasRaw(CSV_2026))(
     "recounts fiscal 2026 from the cached lines",
     () => {
       const lines = readFileSync(CSV_2026, "utf8").trim().split("\n");

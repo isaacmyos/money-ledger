@@ -2,7 +2,7 @@
 // "n/a", wrapped department names, footnote markers glued to labels, OSPB's and JBC staff's names
 // for the same department, the spreadsheet column reader; and the Census difference that quotes a
 // figure from the FY 2023-24 Appropriations Report.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   cellNumber,
@@ -215,24 +215,21 @@ describe("sheetColumn", () => {
 
 describe("Colorado's Census differences", () => {
   const path = "data/budgets/08/fy2024.json";
-  it.skipIf(!existsSync(path))(
-    "quote the reappropriated funds the FY 2023-24 report prints",
-    () => {
-      const cycle = JSON.parse(readFileSync(path, "utf8")) as {
-        snapshots: {
-          id: string;
-          tables: { id: string; lines: { name: string; amount: number }[] }[];
-        }[];
-      };
-      const byFund = cycle.snapshots
-        .find((s) => s.id === "fy2024-adopted")
-        ?.tables.find((t) => t.id === "operating-by-fund-source");
-      const rf = byFund?.lines.find((l) => l.name === "Reappropriated Funds")?.amount;
-      expect(rf).toBeDefined();
-      const text = COLORADO.census.comparisons[0]?.differences.join(" ") ?? "";
-      expect(text).toContain(`$${(rf as number).toLocaleString("en-US")}`);
-    },
-  );
+  it("quote the reappropriated funds the FY 2023-24 report prints", () => {
+    const cycle = JSON.parse(readFileSync(path, "utf8")) as {
+      snapshots: {
+        id: string;
+        tables: { id: string; lines: { name: string; amount: number }[] }[];
+      }[];
+    };
+    const byFund = cycle.snapshots
+      .find((s) => s.id === "fy2024-adopted")
+      ?.tables.find((t) => t.id === "operating-by-fund-source");
+    const rf = byFund?.lines.find((l) => l.name === "Reappropriated Funds")?.amount;
+    expect(rf).toBeDefined();
+    const text = COLORADO.census.comparisons[0]?.differences.join(" ") ?? "";
+    expect(text).toContain(`$${(rf as number).toLocaleString("en-US")}`);
+  });
 });
 
 // The Appropriations Report's chart of General Fund revenue sources (FY 2026-27's layout), and the

@@ -7,6 +7,7 @@ import { CHECKBOOK_CATEGORIES, validateCheckbookFile } from "../../schema/checkb
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { MN_CATEGORY_MAP } from "../../pipeline/checkbooks/mn/config.ts";
 import { parsePageData } from "../../pipeline/checkbooks/mn/fetch.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -29,7 +30,7 @@ describe("Minnesota", () => {
   });
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "mn");
-  it.skipIf(!existsSync(join(raw, "index.html")))("matches the cached site files", async () => {
+  it.runIf(hasRaw(join(raw, "index.html")))("matches the cached site files", async () => {
     const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "27.json")) as {
       entries: { path: string; sha256: string }[];
     };

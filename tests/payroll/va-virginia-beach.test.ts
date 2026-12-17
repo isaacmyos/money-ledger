@@ -2,7 +2,7 @@
 // headline figures equal a hand count of the cached pages, it reconciles with Census's city
 // government in the documented band, it declares what the table doesn't publish, and it holds
 // aggregates only.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -20,6 +20,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "5182000.json"), "utf8");
@@ -86,7 +87,7 @@ describe("Virginia Beach payroll", () => {
     expect(() => isoDate("2/30/2021", "t")).toThrow();
   });
 
-  it.skipIf(!existsSync(join(RAW, "rows-000.json")))(
+  it.runIf(hasRaw(join(RAW, "rows-000.json")))(
     "equals a hand count of the cached rows",
     () => {
       const byDept = new Map<string, number>();

@@ -1,32 +1,20 @@
 // The raw downloads under data/raw/ (tens of gigabytes on a maintainer's machine, none on a fresh
-// clone or in CI) and whether this run may read them. The reconciliation tests that re-read raw
-// files are slow and memory-hungry, so they run only when asked: `npm run test:raw`, or
-// `npm run refresh`, which asks for them after it rebuilds a layer (pipeline/refresh/run.ts).
-import { isAbsolute, join, relative, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+// clone or in CI). The reconciliation tests that re-read raw files are slow and memory-hungry, so
+// they run only when asked: `npm run test:raw`, or `npm run refresh`, which asks for them after it
+// rebuilds a layer (pipeline/refresh/run.ts). Every such test says so where it is declared:
+// `it.runIf(hasRaw(path))`.
+import { existsSync } from "node:fs";
+import { hideRawPath, rawTestsAsked } from "./raw-paths.ts";
 
-export const RAW_TESTS_ENV = "ML_RAW_TESTS";
-
-const RAW_DIR = join(import.meta.dirname, "..", "..", "data", "raw");
+export { rawTestsAsked };
 
 /**
- * Where data/raw/ appears to be in a default run: a folder that never exists, named so that an
- * error message says why the file is missing.
+ * Whether a raw-file test runs: the run reads the raw files (ML_RAW_TESTS=1) and every path it
+ * needs, each under data/raw/, is cached here (a maintainer's cache may hold some places and not
+ * others). Used where the test is declared: `it.runIf(hasRaw(file))`, `describe.runIf(hasRaw(dir))`.
  */
-const HIDDEN_DIR = `${RAW_DIR}-hidden-unless-${RAW_TESTS_ENV}=1`;
-
-/** True when this run reads the raw files. */
-export function rawTestsAsked(env: NodeJS.ProcessEnv = process.env): boolean {
-  return env[RAW_TESTS_ENV] === "1";
-}
-
-/** A path under data/raw/ moved to the hidden folder; any other argument as it was. */
-export function hideRawPath<T>(path: T): T | string {
-  const text =
-    typeof path === "string" ? path : path instanceof URL ? fileURLToPath(path) : undefined;
-  if (text === undefined) return path;
-  const rel = relative(RAW_DIR, resolve(text));
-  if (rel === "") return HIDDEN_DIR;
-  if (rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel)) return path;
-  return join(HIDDEN_DIR, rel);
+export function hasRaw(...paths: readonly string[]): boolean {
+  const outside = paths.find((p) => hideRawPath(p) === p);
+  if (outside !== undefined) throw new Error(`hasRaw: ${outside} is not under data/raw/`);
+  return rawTestsAsked() && paths.every((p) => existsSync(p));
 }

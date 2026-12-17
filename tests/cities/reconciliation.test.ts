@@ -3,7 +3,7 @@
 // year, against them: the government is the city's (by FIPS state and place, name, county and
 // population), and its items give every field and total, using Census's own letter rules for the
 // totals rather than the field lists.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -46,13 +46,14 @@ import {
   parseUnitItems,
   type UnitItems,
 } from "../../pipeline/cities/units.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
 const manifest = readManifest(join(REPO, "data/raw-manifests/cities.json"), "cities");
 const verified = (url: string): Buffer | null => {
   const entry = manifest.entries.find((e) => e.url === url);
-  if (!entry || !existsSync(join(REPO, entry.path))) return null;
+  if (!entry || !hasRaw(join(REPO, entry.path))) return null;
   const bytes = readFileSync(join(REPO, entry.path));
   return sha256Hex(bytes) === entry.sha256 ? bytes : null;
 };

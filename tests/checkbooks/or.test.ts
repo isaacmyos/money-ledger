@@ -3,7 +3,7 @@
 // exist.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -11,6 +11,8 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { csvFileRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
 import { OR_CATEGORY_RULES, orCodedRow } from "../../pipeline/checkbooks/or/categories.ts";
 import { OR_ACFR, OR_ACFR_EXPENSES } from "../../pipeline/checkbooks/or/config.ts";
+import { hasRaw } from "../support/raw.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const or = validateCheckbookFile(
@@ -69,13 +71,7 @@ describe("Oregon", () => {
   });
 
   const pdf = join(ROOT, OR_ACFR.path);
-  let hasPdftotext = true;
-  try {
-    execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
-  } catch {
-    hasPdftotext = false;
-  }
-  it.skipIf(!existsSync(pdf) || !hasPdftotext)(
+  it.runIf(hasRaw(pdf) && hasCommand("pdftotext"))(
     "reads the ACFR's ten-year expenses from the cached PDF",
     () => {
       const [first, last] = OR_ACFR.pdfPages.split("–");
@@ -103,7 +99,7 @@ describe("Oregon", () => {
   );
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "or");
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached raw pages, whose hashes match the manifest",
     async () => {
       const manifest = JSON.parse(

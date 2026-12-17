@@ -11,13 +11,14 @@ import { assembleCycles } from "../../pipeline/budgets/lib/assemble.ts";
 import { contextFor, loadDocuments } from "../../pipeline/budgets/lib/context.ts";
 import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
 import { PLACES } from "../../pipeline/budgets/places.ts";
-import { ROOT, committedCycle, hasPdftotext, rawCached } from "./raw-cache.ts";
+import { ROOT, committedCycle, rawCached } from "./raw-cache.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const asked = process.env["BUDGETS_FULL_REREAD"] === "1";
 
 describe("budgets with a second-reading fingerprint, every page read again", () => {
   // One test, so the file always has one (no place sets the flag until one asks for it).
-  it.skipIf(!asked || !hasPdftotext() || !hasPdfplumber())(
+  it.runIf(asked && hasCommand("pdftotext") && hasPdfplumber())(
     "pdfplumber confirms every figure of every place that keeps a fingerprint, and the fingerprints match",
     async () => {
       for (const spec of PLACES.filter((p) => p.secondReadingFingerprint)) {

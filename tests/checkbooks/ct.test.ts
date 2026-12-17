@@ -1,6 +1,6 @@
 // Connecticut's checkbook: coverage, category rules on reviewed cases, and totals recomputed from
 // the cached raw pages where they exist.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -8,6 +8,7 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { csvFileRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
 import { CT_CATEGORY_RULES } from "../../pipeline/checkbooks/ct/categories.ts";
 import { parseCents } from "../../pipeline/lib/money.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ct = validateCheckbookFile(
@@ -28,7 +29,7 @@ describe("Connecticut", () => {
   });
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "ct");
-  it.skipIf(!existsSync(raw))("matches totals recomputed from the cached raw pages", async () => {
+  it.runIf(hasRaw(raw))("matches totals recomputed from the cached raw pages", async () => {
     for (const y of ct.years) {
       let cents = 0;
       const dir = join(raw, `fy${y.fiscalYear}`);

@@ -5,7 +5,7 @@
 // type declared absent. It validates, every check holds, the latest year's figures equal sums done
 // by hand from the cached rows, it reconciles with the budget acts and with Census in the
 // documented band, and it holds aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -19,6 +19,7 @@ import {
 import { apportion, wholeUnits, type DeRow } from "../../pipeline/payroll/de/read.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "10.json");
@@ -177,7 +178,7 @@ describe("Delaware workforce file", () => {
     expect(L.agencies.find((a) => a.name === "Higher Education")!.n).toBe(1_153);
   });
 
-  it.skipIf(!existsSync(RAW))(
+  it.runIf(hasRaw(RAW))(
     "recounts fiscal 2026 from the cached rows",
     () => {
       const lines = readFileSync(RAW, "utf8").trim().split("\n");

@@ -1,7 +1,7 @@
 // California's checkbook: coverage, category rules on reviewed cases, the CSV reader, and totals
 // recomputed from the cached aggregates where they exist.
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -9,6 +9,7 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { csvRows } from "../../pipeline/checkbooks/lib/csv-stream.ts";
 import { CA_CATEGORY_RULES } from "../../pipeline/checkbooks/ca/categories.ts";
 import { fastCsvRows, splitCsvLine } from "../../pipeline/checkbooks/ca/fast-csv.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ca = validateCheckbookFile(
@@ -54,7 +55,7 @@ describe("California", { timeout: 60_000 }, () => {
   });
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "06");
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached aggregates, and each aggregate its sidecar",
     () => {
       for (const y of ca.years) {
@@ -82,7 +83,7 @@ describe("California", { timeout: 60_000 }, () => {
     120_000,
   );
 
-  it.skipIf(!existsSync(raw))("keeps the pointer files the manifest names", () => {
+  it.runIf(hasRaw(raw))("keeps the pointer files the manifest names", () => {
     for (const e of manifest.entries.filter((x) => x.path.includes("/pointers/"))) {
       const sha = createHash("sha256")
         .update(readFileSync(join(ROOT, e.path)))

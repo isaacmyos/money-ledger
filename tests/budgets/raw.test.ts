@@ -6,21 +6,16 @@ import { assembleCycles } from "../../pipeline/budgets/lib/assemble.ts";
 import { contextFor, loadDocuments } from "../../pipeline/budgets/lib/context.ts";
 import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
 import { PLACES } from "../../pipeline/budgets/places.ts";
-import {
-  ROOT,
-  committedCycle,
-  committedFingerprints,
-  hasPdftotext,
-  rawCached,
-} from "./raw-cache.ts";
+import { ROOT, committedCycle, committedFingerprints, rawCached } from "./raw-cache.ts";
+import { hasCommand } from "../support/commands.ts";
 
 // A place that keeps a second-reading fingerprint (PlaceBudgetSpec.secondReadingFingerprint) is not
 // read by pdfplumber again here: the fingerprint is recomputed from the figures and the books'
 // bytes and must equal the committed one. tests/budgets/raw-slow.test.ts reads every page again.
 describe("budgets re-extracted from the raw books", () => {
   for (const spec of PLACES) {
-    const ready = rawCached(spec.placeId) && hasPdftotext();
-    it.skipIf(!ready)(
+    const ready = rawCached(spec.placeId) && hasCommand("pdftotext");
+    it.runIf(ready)(
       `${spec.placeId} ${spec.placeName} matches the committed files`,
       async () => {
         const { docs } = await loadDocuments(ROOT, spec, {

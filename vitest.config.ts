@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-import { rawTestsAsked } from "./tests/support/raw.ts";
+import { rawTestsAsked } from "./tests/support/raw-paths.ts";
 
 /**
  * The tests that load all of data/ (about 650 MB once loaded), and those that also read the whole

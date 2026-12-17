@@ -1,7 +1,7 @@
 // New York City's NYC Open Data reader (pipeline/budgets/ny-new-york-city/socrata.ts) and its place file: query
 // URLs, grouped and multi-column tables with their totals, refusal of rows it cannot read, the
 // edition-based stage, and the editions' publication dates against the release dates recorded.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { BudgetCycleFile } from "../../schema/budgets.ts";
@@ -157,23 +157,18 @@ describe("New York City editions", () => {
   });
 
   const dir = join(import.meta.dirname, "..", "..", "data", "budgets", "3651000");
-  it.skipIf(!existsSync(dir))(
-    "dates each proposal's release on the publication date of its edition's rows",
-    () => {
-      const years = [...new Set(EDITION_SPECS.map((e) => e.fiscalYear))];
-      for (const fy of years) {
-        const file = JSON.parse(readFileSync(join(dir, `fy${fy}.json`), "utf8")) as BudgetCycleFile;
-        const released = file.events
-          .filter((e) => e.kind === "proposed_released")
-          .map((e) => e.date.replace(/-/g, ""))
-          .sort();
-        const published = EDITION_SPECS.filter(
-          (e) => e.fiscalYear === fy && e.edition !== "Adopted",
-        )
-          .map((e) => e.expenseDate)
-          .sort();
-        expect(released, `fy${fy}`).toEqual(published);
-      }
-    },
-  );
+  it("dates each proposal's release on the publication date of its edition's rows", () => {
+    const years = [...new Set(EDITION_SPECS.map((e) => e.fiscalYear))];
+    for (const fy of years) {
+      const file = JSON.parse(readFileSync(join(dir, `fy${fy}.json`), "utf8")) as BudgetCycleFile;
+      const released = file.events
+        .filter((e) => e.kind === "proposed_released")
+        .map((e) => e.date.replace(/-/g, ""))
+        .sort();
+      const published = EDITION_SPECS.filter((e) => e.fiscalYear === fy && e.edition !== "Adopted")
+        .map((e) => e.expenseDate)
+        .sort();
+      expect(released, `fy${fy}`).toEqual(published);
+    }
+  });
 });

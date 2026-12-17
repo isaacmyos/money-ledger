@@ -2,7 +2,7 @@
 // the latest year's headline figures equal sums done by hand from the State's and the Lottery's
 // grouped rows, it reconciles with Census's survey in the documented band, it says the file has
 // no wages, hire dates or appointment type, and it holds aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { OR_SALARY_BAND } from "../../pipeline/payroll/or/config.ts";
@@ -14,6 +14,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "41.json"), "utf8");
@@ -73,7 +74,7 @@ describe("Oregon payroll", () => {
     expect(file.latest.agencies[0]!.n).toBe(12_013);
   });
 
-  it.skipIf(!existsSync(join(RAW, "fy2026.json")))(
+  it.runIf(hasRaw(join(RAW, "fy2026.json")))(
     "recounts fiscal 2026 from the cached grouped rows",
     () => {
       type G = Record<string, string | undefined>;

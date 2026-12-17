@@ -26,6 +26,7 @@ import { employeeCheck, netMeasures, yearChecks } from "../../pipeline/local/rec
 import { financeRow } from "../../pipeline/local/rows.ts";
 import { parseF33 } from "../../pipeline/local/f33.ts";
 import { localGaps } from "../../pipeline/local/gaps.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "local", "27.json"), "utf8");
@@ -257,7 +258,7 @@ describe("Minnesota", () => {
   });
 
   const zip = join(ROOT, "data", "raw", "cities", "2022_Individual_Unit_File.zip");
-  it.runIf(existsSync(zip))(
+  it.runIf(hasRaw(zip))(
     "holds Hennepin County's 2022 spending as summed by hand from Census's file",
     () => {
       const entries = readZip(readFileSync(zip));

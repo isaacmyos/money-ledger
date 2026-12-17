@@ -3,7 +3,7 @@
 // reviewed cases, and totals recomputed from the cached query results with a reader of this test's
 // own. The shared file checks (schema, sources, names, redaction log, sums, Census band, unmapped
 // share) are in data.test.ts.
-import { createReadStream, existsSync, readdirSync, readFileSync } from "node:fs";
+import { createReadStream, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
@@ -27,6 +27,7 @@ import {
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -490,7 +491,7 @@ function cents(text: string): bigint {
 const RAW = join(ROOT, AUSTIN.rawDir);
 const QUERIES = ["ledger", "payees", "monthly", "total"];
 
-describe.skipIf(!existsSync(RAW))("Austin raw files", () => {
+describe.runIf(hasRaw(RAW))("Austin raw files", () => {
   it("match the manifest's sha256", async () => {
     const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "4805000.json")) as {
       entries: { path: string; sha256: string }[];

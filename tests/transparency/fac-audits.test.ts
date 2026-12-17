@@ -1,7 +1,7 @@
 // The single audit each place is timed by (data/transparency/fac-single-audit.json) is the
 // government's own, by name and entity type, and the same one its findings come from
 // (QA cities-a I1: Des Moines was timed by its housing agency's audit).
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -17,6 +17,7 @@ import { latestCityAudit, validateFacFile } from "../../schema/transparency-fac.
 import { RESUBMISSIONS } from "../../pipeline/findings/places.ts";
 import { STATES } from "../../pipeline/census/states.ts";
 import { validatePlaceFindings } from "../../schema/findings.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (p: string): unknown => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
@@ -88,32 +89,34 @@ describe("the timeliness file", () => {
       );
   });
 
-  it("checks every chosen audit's name and entity type against the cached FAC rows", () => {
-    const path = "data/raw/transparency/fac-general-primary-governments-2023-2025.json";
-    if (!existsSync(join(ROOT, path))) return;
-    const rows = new Map((read(path) as FacRow[]).map((r) => [r.report_id, r]));
-    const stateName = new Map(STATES.map((s) => [s.fips, s.name]));
-    for (const e of fac.entries) {
-      const r = rows.get(reportOf(e.url))!;
-      expect(r, e.url).toBeDefined();
-      expect(r.auditee_name.trim()).toBe(e.auditeeName);
-      if (e.placeKind === "state")
-        expect(
-          stateAuditeePattern(stateName.get(e.fips!)!).test(r.auditee_name),
-          r.auditee_name,
-        ).toBe(true);
-      else
-        expect(r.auditee_name, e.cityName).not.toMatch(
-          /housing|authority|agency|district|commission/i,
-        );
-      const expected = EXPECTED_ENTITY_TYPE[e.placeKind];
-      if (r.entity_type !== expected)
-        expect(
-          MISLABELED_ENTITY_TYPE[r.report_id],
-          `${r.auditee_name} is ${r.entity_type}`,
-        ).toBeDefined();
-    }
-  });
+  const facRows = "data/raw/transparency/fac-general-primary-governments-2023-2025.json";
+  it.runIf(hasRaw(join(ROOT, facRows)))(
+    "checks every chosen audit's name and entity type against the cached FAC rows",
+    () => {
+      const rows = new Map((read(facRows) as FacRow[]).map((r) => [r.report_id, r]));
+      const stateName = new Map(STATES.map((s) => [s.fips, s.name]));
+      for (const e of fac.entries) {
+        const r = rows.get(reportOf(e.url))!;
+        expect(r, e.url).toBeDefined();
+        expect(r.auditee_name.trim()).toBe(e.auditeeName);
+        if (e.placeKind === "state")
+          expect(
+            stateAuditeePattern(stateName.get(e.fips!)!).test(r.auditee_name),
+            r.auditee_name,
+          ).toBe(true);
+        else
+          expect(r.auditee_name, e.cityName).not.toMatch(
+            /housing|authority|agency|district|commission/i,
+          );
+        const expected = EXPECTED_ENTITY_TYPE[e.placeKind];
+        if (r.entity_type !== expected)
+          expect(
+            MISLABELED_ENTITY_TYPE[r.report_id],
+            `${r.auditee_name} is ${r.entity_type}`,
+          ).toBeDefined();
+      }
+    },
+  );
 
   it("covers all 115 places: 50 states and DC (New Mexico has none) and 64 cities", () => {
     const states = new Set(fac.entries.filter((e) => e.placeKind === "state").map((e) => e.fips));

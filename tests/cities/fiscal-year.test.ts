@@ -3,7 +3,7 @@
 // File and the same line in the city's single-audit report on the Federal Audit Clearinghouse
 // (https://app.fac.gov/dissemination/report/pdf/<report>), for the fiscal year it matches and for
 // the other candidate year. Evidence and method: docs/cities-method.md, "Fiscal year: verified".
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { sha256Hex } from "../../pipeline/lib/hash.ts";
@@ -11,6 +11,7 @@ import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { findEntry, readZip } from "../../pipeline/lib/zip.ts";
 import { cityList } from "../../pipeline/cities/list.ts";
 import { fiscalYearEnding } from "../../shared/census-years.ts";
+import { hasRaw } from "../support/raw.ts";
 
 interface Case {
   city: string;
@@ -364,7 +365,7 @@ for (const worker of ["cities", "census"]) {
   const manifest = readManifest(join(REPO, `data/raw-manifests/${worker}.json`), worker);
   for (const e of manifest.entries) {
     const year = /^(\d{4}) Individual Unit File$/.exec(e.label)?.[1];
-    if (!year || unitFiles.has(Number(year)) || !existsSync(join(REPO, e.path))) continue;
+    if (!year || unitFiles.has(Number(year)) || !hasRaw(join(REPO, e.path))) continue;
     const bytes = readFileSync(join(REPO, e.path));
     if (sha256Hex(bytes) === e.sha256) unitFiles.set(Number(year), bytes);
   }

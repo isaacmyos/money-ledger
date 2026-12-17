@@ -4,7 +4,7 @@
 // workbooks with a reader of this test's own. The shared file checks (schema, sources, names,
 // redaction log, sums, Census band, unmapped share) are in data.test.ts.
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -30,6 +30,8 @@ import {
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
+import { hasRaw } from "../support/raw.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -580,14 +582,6 @@ describe("Fort Worth categories", () => {
 });
 
 const RAW = join(ROOT, FTW.rawDir);
-const hasUnzip = (() => {
-  try {
-    execFileSync("unzip", ["-v"], { stdio: "ignore" });
-    return true;
-  } catch {
-    return false;
-  }
-})();
 
 /** Each <row> of a worksheet part, streamed from `unzip -p` (the sheet is over 100 MB). */
 async function* sheetRows(file: string, part: string): AsyncGenerator<string> {
@@ -604,7 +598,7 @@ async function* sheetRows(file: string, part: string): AsyncGenerator<string> {
   }
 }
 
-describe.skipIf(!existsSync(RAW))("Fort Worth raw files", () => {
+describe.runIf(hasRaw(RAW))("Fort Worth raw files", () => {
   const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "4827000.json")) as {
     entries: { path: string; sha256: string }[];
   };
@@ -617,7 +611,7 @@ describe.skipIf(!existsSync(RAW))("Fort Worth raw files", () => {
     }
   }, 60_000);
 
-  it.skipIf(!hasUnzip).each(YEARS)(
+  it.runIf(hasCommand("unzip")).each(YEARS)(
     "FY%i: recompute the rows and the paid total from the workbook",
     async (fy) => {
       const file = join(ROOT, fileRelPath(fy));

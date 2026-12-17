@@ -2,7 +2,7 @@
 // payee kinds and agency names, and totals recomputed from the cached exports where they exist.
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
@@ -10,6 +10,7 @@ import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { NY_CATEGORY_RULES } from "../../pipeline/checkbooks/ny/categories.ts";
 import { nyAgencyName, nyPayeeKind, PAYEE_KINDS } from "../../pipeline/checkbooks/ny/config.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ny = validateCheckbookFile(
@@ -58,7 +59,7 @@ describe("New York", () => {
   });
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "36");
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached exports, which match the manifest",
     async () => {
       const manifest = JSON.parse(

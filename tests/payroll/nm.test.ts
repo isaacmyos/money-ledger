@@ -2,7 +2,7 @@
 // the latest year's headline figures equal counts done by hand from the cached export, it
 // reconciles with Census's survey in the documented bands, it declares what the State's file
 // doesn't publish, and it holds aggregates only. The cached exports hold no name column.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { csvFileRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
@@ -17,6 +17,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "35.json"), "utf8");
@@ -98,7 +99,7 @@ describe("New Mexico payroll", () => {
     expect(salaries.ours).toBe(1_910_974_864);
   });
 
-  it.skipIf(!existsSync(CSV_2026))(
+  it.runIf(hasRaw(CSV_2026))(
     "recounts fiscal 2026 from the cached export, which has no name column",
     async () => {
       let header: string[] | null = null;

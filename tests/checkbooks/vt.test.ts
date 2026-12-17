@@ -1,7 +1,7 @@
 // Vermont's checkbook: coverage, category rules on reviewed cases, the independent totals, the
 // privacy rules for VISION's name forms and labels, the unavailable ACFR check, and totals
 // recomputed from the cached raw pages where they exist.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -14,6 +14,7 @@ import {
   vtPayeeType,
 } from "../../pipeline/checkbooks/vt/categories.ts";
 import { VT_PRIVACY, visionPersonForm } from "../../pipeline/checkbooks/vt/config.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -114,7 +115,7 @@ describe("Vermont", () => {
   });
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "vt");
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached raw pages, and the manifest",
     async () => {
       const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "50.json")) as {

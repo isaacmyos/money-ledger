@@ -2,7 +2,7 @@
 // the latest year's headline figures equal sums done by hand from the cached person list, it
 // reconciles with Census's survey in the documented band, the queries never ask the portal for a
 // name, the completeness rule holds back what it should, and the file holds aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -35,13 +35,14 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "40.json"), "utf8");
 const file: PayrollFile = validatePayrollFile(JSON.parse(raw), "data/payroll/40.json");
 const YEARS = [2026];
 const pages = (fy: number) =>
-  Array.from({ length: 10 }, (_, i) => join(ROOT, personPath(fy, i))).filter((p) => existsSync(p));
+  Array.from({ length: 10 }, (_, i) => join(ROOT, personPath(fy, i))).filter((p) => hasRaw(p));
 
 describe("Oklahoma payroll", () => {
   it("publishes fiscal 2026 (July to June), counting June 30; earlier complete years wait", () => {
@@ -115,7 +116,7 @@ describe("Oklahoma payroll", () => {
     expect(L.agencies[0]!.n).toBe(6_879);
   });
 
-  it.skipIf(pages(2026).length === 0)(
+  it.runIf(pages(2026).length > 0)(
     "recounts fiscal 2026 from the cached person list",
     () => {
       let headcount = 0;

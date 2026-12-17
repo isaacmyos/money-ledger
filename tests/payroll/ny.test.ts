@@ -2,7 +2,7 @@
 // figures equal a hand count of the cached server-side sums, it reconciles with Census's state
 // government in the documented band, it declares what the listing doesn't publish, and it holds
 // aggregates only. Every query the adapter makes is a sum on the State's server.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -17,6 +17,7 @@ import {
 import { agencyName, count, nyPositions, text } from "../../pipeline/payroll/ny/read.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "36.json"), "utf8");
@@ -91,7 +92,7 @@ describe("New York workforce file", () => {
     expect(p.every((x) => x.annualRate === null && x.hired === null && !x.temporary)).toBe(true);
   });
 
-  it.skipIf(!existsSync(join(RAW, "groups.json")))(
+  it.runIf(hasRaw(join(RAW, "groups.json")))(
     "equals a hand count of the cached sums",
     () => {
       const groups = JSON.parse(readFileSync(join(RAW, "groups.json"), "utf8")) as Record<

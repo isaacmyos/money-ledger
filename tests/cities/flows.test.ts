@@ -1,7 +1,7 @@
 // Federal flows for the 64 cities (data/flows/<city id>.json, built by pipeline/flows from the
 // city place files): one file per city, breakdowns that add up to totals, same-year per-person
 // figures, and city amounts that fit inside their state's.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -22,6 +22,7 @@ import {
   normalizeName,
   STATE_CAPITALS,
 } from "../../pipeline/flows/recipients.ts";
+import { hasRaw } from "../support/raw.ts";
 
 /** The recipient-name abbreviations pipeline/flows/run.ts accepts. */
 const ABBREVIATIONS: Record<string, string[]> = {
@@ -200,7 +201,7 @@ describe("New York City flows (review M5)", () => {
       // When the raw responses are cached, they add up to the file's figure.
       const texts = entries.map((e) => {
         const path = join(REPO, e.path);
-        if (!existsSync(path)) return null;
+        if (!hasRaw(path)) return null;
         const bytes = readFileSync(path);
         return sha256Hex(bytes) === e.sha256 ? bytes.toString("utf8") : null;
       });

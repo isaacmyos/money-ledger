@@ -3,7 +3,7 @@
 // sample of FAC rows cached in tests/findings/fixtures/, and every committed file. Where the raw
 // FAC pages are cached (data/raw/findings-subrecipients/), the committed files are rebuilt from
 // them and must be identical.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateSubrecipientsFile, type SubrecipientsFile } from "../../schema/subrecipients.ts";
@@ -18,6 +18,7 @@ import {
 import { placeAudits } from "../../pipeline/findings/places.ts";
 import { retrievalPatterns, targets } from "../../pipeline/findings/subrecipients/targets.ts";
 import type { YearData } from "../../pipeline/findings/subrecipients/fetch.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data/subrecipients");
@@ -216,7 +217,7 @@ describe("the committed files", () => {
     expect(y.largest.every((s) => s.entityType !== "state")).toBe(true);
   });
 
-  it.skipIf(!existsSync(RAW))(
+  it.runIf(hasRaw(RAW))(
     "equal a rebuild from the cached FAC pages",
     async () => {
       const ownReports = new Map(placeAudits().map((p) => [p.placeId, new Set(p.reportIds)]));

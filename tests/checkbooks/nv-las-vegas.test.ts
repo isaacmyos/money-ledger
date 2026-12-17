@@ -4,7 +4,7 @@
 // recomputed from the cached statistics pages with a reader of this test's own. The shared file
 // checks (schema, sources, names, redaction log, sums, unmapped share) are in data.test.ts.
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -34,6 +34,7 @@ import {
   categoryOf,
   fiscalMonths,
 } from "../../pipeline/checkbooks/nv-las-vegas/run.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, LV.rawDir);
@@ -435,7 +436,7 @@ describe("Las Vegas categories", () => {
   });
 });
 
-describe.skipIf(!existsSync(RAW))("Las Vegas raw recompute", () => {
+describe.runIf(hasRaw(RAW))("Las Vegas raw recompute", () => {
   type Attrs = Record<string, string | number | null>;
   const rows = (path: string): Attrs[] =>
     (read(path) as { features: { attributes: Attrs }[] }).features.map((f) => f.attributes);
@@ -478,7 +479,7 @@ describe.skipIf(!existsSync(RAW))("Las Vegas raw recompute", () => {
       expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
   }, 60_000);
 
-  it.skipIf(!existsSync(join(ROOT, LV_ACFR.path)))(
+  it.runIf(hasRaw(join(ROOT, LV_ACFR.path)))(
     "reads the ACFR's total expenditures from the cached report",
     () => {
       const page = execFileSync(

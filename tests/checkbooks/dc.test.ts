@@ -3,7 +3,7 @@
 // schools and people, category rules on reviewed cases, and totals recomputed from the cached
 // statistics pages with a reader of this test's own. The shared file checks (schema, sources,
 // names, redaction log, sums, unmapped share) are in data.test.ts.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -25,6 +25,7 @@ import {
   categoryOf,
   fiscalMonths,
 } from "../../pipeline/checkbooks/dc/run.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -503,7 +504,7 @@ describe("District of Columbia category rules", () => {
 // Re-read the cached statistics pages with this test's own reader: the keyset pages of each year,
 // the rows of each page's last supplier taken from the next page, summed in cents.
 const RAW = join(ROOT, DC.rawDir);
-describe.skipIf(!existsSync(RAW))("District of Columbia raw files", () => {
+describe.runIf(hasRaw(RAW))("District of Columbia raw files", () => {
   it("recompute every year's lines and total from the cached pages", () => {
     for (const fy of YEARS) {
       const dir = join(RAW, `fy${fy}`);
@@ -544,7 +545,7 @@ describe.skipIf(!existsSync(RAW))("District of Columbia raw files", () => {
     expect(manifest.entries.length).toBeGreaterThan(100);
     for (const e of manifest.entries) {
       const path = join(ROOT, e.path);
-      if (!existsSync(path)) continue;
+      if (!hasRaw(path)) continue;
       expect((await hashFile(path)).sha256, e.path).toBe(e.sha256);
     }
   }, 60_000);

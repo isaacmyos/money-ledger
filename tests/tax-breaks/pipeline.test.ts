@@ -1,13 +1,14 @@
 // The tax breaks pipeline's readers (pipeline/tax-breaks/): figures read exactly from the
 // report's printed text, and, where the raw files are cached (data/raw/tax-breaks/), every state
 // rebuilt offline equal to its committed file, with its checks against the report's own totals.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { cellOf, scaledDollars, sumFigures } from "../../pipeline/tax-breaks/lib/cells.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { TAX_BREAK_PLACES } from "../../pipeline/tax-breaks/places.ts";
 import { validateTaxBreaksFile } from "../../schema/tax-breaks.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MANIFEST = join(ROOT, "data", "raw-manifests", "tax-breaks.json");
@@ -34,8 +35,8 @@ describe("printed figures", () => {
 
 describe.each(TAX_BREAK_PLACES.map((p) => [p.name, p] as const))("%s", (_, place) => {
   const committed = join(ROOT, "data", "tax-breaks", `${place.placeId}.json`);
-  const cached = existsSync(join(ROOT, "data", "raw", "tax-breaks", place.folder));
-  it.skipIf(!cached)(
+  const cached = hasRaw(join(ROOT, "data", "raw", "tax-breaks", place.folder));
+  it.runIf(cached)(
     "rebuilds offline equal to the committed file",
     async () => {
       const ctx = {

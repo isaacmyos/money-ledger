@@ -1,6 +1,6 @@
 // The contracts pipeline's own logic (pipeline/contracts/lib/), and, where the raw answers are
 // cached (data/raw/contracts/), every place rebuilt offline equal to its committed file.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateContractsFile } from "../../schema/contracts.ts";
@@ -18,6 +18,7 @@ import {
   yearLabel,
   yearOf,
 } from "../../pipeline/contracts/lib/years.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -186,10 +187,10 @@ describe("Austin", () => {
 });
 
 const MANIFEST = join(ROOT, "data", "raw-manifests", "contracts.json");
-const cached = existsSync(join(ROOT, "data", "raw", "contracts"));
+const cached = hasRaw(join(ROOT, "data", "raw", "contracts"));
 
 describe("every place rebuilt from the cached answers", () => {
-  it.skipIf(!cached).each(CONTRACT_PLACES.map((p) => [p.name, p] as const))(
+  it.runIf(cached).each(CONTRACT_PLACES.map((p) => [p.name, p] as const))(
     "%s equals its committed file",
     async (_name, place) => {
       const ctx = {

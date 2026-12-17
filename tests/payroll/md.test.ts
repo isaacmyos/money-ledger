@@ -4,7 +4,7 @@
 // absent. It validates, every check holds, the latest year's figures equal sums done by hand from
 // the cached rows, it reconciles with the budget books and with Census in the documented band, and
 // it holds aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -17,6 +17,7 @@ import {
 import { apportion, wholeUnits, type MdRow } from "../../pipeline/payroll/md/read.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "24.json");
@@ -178,7 +179,7 @@ describe("Maryland workforce file", () => {
     );
   });
 
-  it.skipIf(!existsSync(RAW))(
+  it.runIf(hasRaw(RAW))(
     "recounts fiscal 2025 from the cached rows",
     () => {
       const lines = readFileSync(RAW, "utf8").trim().split("\n");

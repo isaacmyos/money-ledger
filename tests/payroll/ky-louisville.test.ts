@@ -2,7 +2,7 @@
 // holds, the latest year's headline figures equal a hand sum of the cached pages, it reconciles with
 // Census's city government (the merged Louisville/Jefferson County Metro Government) in the
 // documented bands, and it holds aggregates only.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -25,6 +25,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "2148003.json"), "utf8");
@@ -118,7 +119,7 @@ describe("Louisville payroll", () => {
     expect(p.other).toBeCloseTo(14_479.22 + 8_523.98, 6);
   });
 
-  it.skipIf(!existsSync(join(RAW, "rows-000.json")))(
+  it.runIf(hasRaw(join(RAW, "rows-000.json")))(
     "equals a hand sum of the cached 2025 rows",
     () => {
       const regular = new Map<string, number>();

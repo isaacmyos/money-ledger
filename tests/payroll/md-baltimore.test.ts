@@ -2,7 +2,7 @@
 // year's headline figures equal a hand sum of the cached salary table, it reconciles with Census's
 // city government in the documented bands (Census counts the city schools, the file doesn't), and
 // it holds aggregates only.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -13,6 +13,7 @@ import {
 import { baseAgencyName, offRoster } from "../../pipeline/payroll/md-baltimore/read.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, "data", "raw", "payroll", "baltimore");
@@ -86,7 +87,7 @@ describe("Baltimore payroll", () => {
     expect(baseAgencyName("Civil Rights & Wage Enforce (0")).toBe("Civil Rights & Wage Enforce");
   });
 
-  it.skipIf(!existsSync(join(RAW, "fy2025-p00.json")))(
+  it.runIf(hasRaw(join(RAW, "fy2025-p00.json")))(
     "equals a hand sum of the cached fiscal 2025 table",
     () => {
       const pages = readdirSync(RAW)

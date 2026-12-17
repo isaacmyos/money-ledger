@@ -5,7 +5,7 @@
 // are cached under data/raw/ and the run asks for them (`npm run test:raw`, or `npm run refresh --
 // census`), it also re-reads them, with their sha256 checked against the manifest, and confirms
 // both the extract and the item-level sums.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { FinanceRecord, PlaceFile, Source } from "../../schema/types.ts";
@@ -22,6 +22,7 @@ import { itemKey } from "../../pipeline/census/statetype.ts";
 import { CENSUS_YEARS, LATEST_YEAR } from "../../pipeline/census/years.ts";
 import type { FetchContext } from "../../pipeline/lib/fetch/index.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(join(REPO, path), "utf8")) as T;
@@ -191,7 +192,7 @@ describe("Census state place files", () => {
 
 const manifest = readManifest(join(REPO, "data/raw-manifests/census.json"), "census");
 const rawCached =
-  manifest.entries.length > 0 && manifest.entries.every((e) => existsSync(join(REPO, e.path)));
+  manifest.entries.length > 0 && hasRaw(...manifest.entries.map((e) => join(REPO, e.path)));
 
 describe.runIf(rawCached)("Census raw files (cached under data/raw/)", () => {
   it(

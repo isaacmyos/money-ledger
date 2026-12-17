@@ -4,7 +4,7 @@
 // - the per-year published state tables (2012, 2013, 2020, 2021): every line, both scopes;
 // - state governments: the unit files' state rows agree with the published table;
 // - cities: every line equals the city's government in that year's Individual Unit Files.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -37,13 +37,14 @@ import {
   stateUnitId,
   type UnitLine,
 } from "../../pipeline/workforce/units.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
 const manifest = readManifest(join(REPO, "data/raw-manifests/workforce.json"), "workforce");
 const verified = (url: string): Buffer | null => {
   const entry = manifest.entries.find((e) => e.url === url);
-  if (!entry || !existsSync(join(REPO, entry.path))) return null;
+  if (!entry || !hasRaw(join(REPO, entry.path))) return null;
   const bytes = readFileSync(join(REPO, entry.path));
   return sha256Hex(bytes) === entry.sha256 ? bytes : null;
 };
@@ -76,7 +77,7 @@ const figures = (line: UnitLine | undefined) => ({
   fullTimeEquivalent: line ? line.fullTimeEquivalent : null,
 });
 
-describe.skipIf(!rawCached)("raw files (data/raw/workforce)", () => {
+describe.runIf(rawCached)("raw files (data/raw/workforce)", () => {
   it("states: every line equals Census's time-series table", () => {
     const problems: string[] = [];
     for (const [scope, t] of Object.entries(BULK_TABLES) as [

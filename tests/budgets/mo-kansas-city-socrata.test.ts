@@ -1,7 +1,7 @@
 // Kansas City's data.kcmo.org reader (pipeline/budgets/mo-kansas-city/socrata.ts) and the
 // edition-based stage: query URLs, sums, grouped tables with their totals, the edition read from a
 // dataset's description, the single-edition check, and refusal of what it cannot read.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { BudgetCycleFile } from "../../schema/budgets.ts";
@@ -166,22 +166,17 @@ describe("Kansas City place file", () => {
   });
 
   const dir = join(process.cwd(), "data", "budgets", "2938000");
-  it.skipIf(!existsSync(join(dir, "fy2024.json")))(
-    "writes proposed snapshots only, each with an all-funds spending total",
-    () => {
-      for (const cycle of ["fy2022", "fy2024"]) {
-        const file = JSON.parse(
-          readFileSync(join(dir, `${cycle}.json`), "utf8"),
-        ) as BudgetCycleFile;
-        expect(file.snapshots.map((s) => s.stage)).toEqual(["proposed"]);
-        for (const s of file.snapshots) {
-          expect(s.stageLabel).toBe("Submitted Budget");
-          const spend = s.totals.find((t) => t.measure === "spending" && t.scope === "all_funds");
-          expect(spend?.value.amount).toBeGreaterThan(0);
-          for (const t of s.tables.filter((x) => x.measure === "revenue"))
-            expect(t.title).toMatch(/^Budgeted revenue estimate \(/);
-        }
+  it("writes proposed snapshots only, each with an all-funds spending total", () => {
+    for (const cycle of ["fy2022", "fy2024"]) {
+      const file = JSON.parse(readFileSync(join(dir, `${cycle}.json`), "utf8")) as BudgetCycleFile;
+      expect(file.snapshots.map((s) => s.stage)).toEqual(["proposed"]);
+      for (const s of file.snapshots) {
+        expect(s.stageLabel).toBe("Submitted Budget");
+        const spend = s.totals.find((t) => t.measure === "spending" && t.scope === "all_funds");
+        expect(spend?.value.amount).toBeGreaterThan(0);
+        for (const t of s.tables.filter((x) => x.measure === "revenue"))
+          expect(t.title).toMatch(/^Budgeted revenue estimate \(/);
       }
-    },
-  );
+    }
+  });
 });

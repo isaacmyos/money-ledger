@@ -2,7 +2,7 @@
 // table cannot give, the service's own totals, the Census and ACFR bands, the name cleaning and
 // person checks, and totals recomputed from the cached query results with this file's own reader
 // (not the pipeline's). The shared file checks are in data.test.ts.
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -26,6 +26,7 @@ import {
   dateInWords,
   fiscalMonths,
 } from "../../pipeline/checkbooks/ca-sacramento/run.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, SAC.rawDir);
@@ -199,7 +200,7 @@ const features = (path: string) =>
 /** Cents from a floating-point sum, by this file's own rounding. */
 const cents = (v: string | number | null | undefined) => Math.round(Number(v ?? 0) * 100);
 
-describe.skipIf(!existsSync(RAW))("Sacramento raw files", () => {
+describe.runIf(hasRaw(RAW))("Sacramento raw files", () => {
   it("match the manifest's sha256", async () => {
     const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "0664000.json")) as {
       entries: { path: string; sha256: string }[];

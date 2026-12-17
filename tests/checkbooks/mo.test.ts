@@ -3,13 +3,15 @@
 // cached MAP files where they exist.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { MO_CATEGORY_RULES, moPayeeType } from "../../pipeline/checkbooks/mo/categories.ts";
 import { MO_ACFR, MO_ACFR_EXPENSES } from "../../pipeline/checkbooks/mo/config.ts";
+import { hasRaw } from "../support/raw.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const mo = validateCheckbookFile(
@@ -71,13 +73,7 @@ describe("Missouri", () => {
   });
 
   const pdf = join(ROOT, MO_ACFR.path);
-  let hasPdftotext = true;
-  try {
-    execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
-  } catch {
-    hasPdftotext = false;
-  }
-  it.skipIf(!existsSync(pdf) || !hasPdftotext)(
+  it.runIf(hasRaw(pdf) && hasCommand("pdftotext"))(
     "reads the ACFR's ten-year governmental expenses from the cached PDF",
     () => {
       const [first, last] = MO_ACFR.pdfPages.split("-");
@@ -104,7 +100,7 @@ describe("Missouri", () => {
   );
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "29");
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached MAP files and agency pages, whose hashes match the manifest",
     async () => {
       const manifest = JSON.parse(

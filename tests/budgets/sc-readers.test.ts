@@ -296,7 +296,7 @@ print(json.dumps(out))
 describe("vetoed Part IA lines are the act's bold-italic text", () => {
   const ready = rawCached("45") && hasPdfplumber();
   for (const [fy, { file, vetoes }] of PART_IA_VETOES) {
-    it.skipIf(!ready)(
+    it.runIf(ready)(
       `FY ${fy}`,
       () => {
         const path = join(ROOT, "data", "raw", "budgets", "45", file);

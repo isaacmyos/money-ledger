@@ -5,13 +5,14 @@
 // tables against their own subtotals; the file validates, every check holds, the latest year's
 // figures equal the report's own lines read by hand, it reconciles with Census in the documented
 // band, and it holds aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { TX, TX_REPORTS, reportPath } from "../../pipeline/payroll/tx/config.ts";
 import { apportion, cleanName, overviewText, tenthsOf } from "../../pipeline/payroll/tx/read.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "48.json");
@@ -152,7 +153,7 @@ describe("Texas workforce file", () => {
     ]);
   });
 
-  it.skipIf(!existsSync(RAW25))(
+  it.runIf(hasRaw(RAW25))(
     "reads fiscal 2025's figures as the report prints them",
     () => {
       const text = overviewText(RAW25, 9999);

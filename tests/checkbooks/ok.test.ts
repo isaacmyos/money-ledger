@@ -2,13 +2,14 @@
 // independent total from the portal's DataStore, and totals recomputed from the cached CSV files
 // (with their sha256 checked against the manifest) where they exist.
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { OK_CATEGORY_RULES, okPayeeType } from "../../pipeline/checkbooks/ok/categories.ts";
 import { OK_INCOMPLETE, OK_LEDGER, OK_YEARS } from "../../pipeline/checkbooks/ok/config.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ok = validateCheckbookFile(
@@ -81,7 +82,7 @@ describe("Oklahoma", { timeout: 60_000 }, () => {
   });
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "40");
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached files, whose hashes match the manifest",
     async () => {
       const manifest = JSON.parse(

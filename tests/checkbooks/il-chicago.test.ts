@@ -1,8 +1,8 @@
 // Chicago's checkbook (data/checkbooks/1714000.json): coverage, the shared file checks that
 // tests/checkbooks/data.test.ts applies to state files (it reads only two-digit FIPS files), category
 // rules on reviewed cases, department resolution, and totals recomputed from the cached raw files.
-import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -24,6 +24,8 @@ import {
   type ContractInfo,
 } from "../../pipeline/checkbooks/il-chicago/fetch.ts";
 import { resolveDepartment, voucherDepartment } from "../../pipeline/checkbooks/il-chicago/run.ts";
+import { hasRaw } from "../support/raw.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -146,7 +148,7 @@ describe("Chicago", () => {
   });
 
   const raw = join(ROOT, CHI.rawDir);
-  it.skipIf(!existsSync(raw))("matches totals recomputed from the cached raw pages", async () => {
+  it.runIf(hasRaw(raw))("matches totals recomputed from the cached raw pages", async () => {
     for (const y of chi.years) {
       const dir = join(raw, `fy${y.fiscalYear}`);
       for (const prefix of ["ledger-", "payees-", "total-"]) {
@@ -164,7 +166,7 @@ describe("Chicago", () => {
     }
   });
 
-  it.skipIf(!existsSync(raw))("has cached files that match the manifest", async () => {
+  it.runIf(hasRaw(raw))("has cached files that match the manifest", async () => {
     const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "1714000.json")) as {
       entries: { path: string; sha256: string }[];
     };
@@ -175,15 +177,7 @@ describe("Chicago", () => {
     }
   });
 
-  const hasPdftotext = (() => {
-    try {
-      execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
-      return true;
-    } catch {
-      return false;
-    }
-  })();
-  it.skipIf(!existsSync(raw) || !hasPdftotext)(
+  it.runIf(hasRaw(raw) && hasCommand("pdftotext"))(
     "reads each compared audited total from the City's cached ACFR",
     () => {
       for (const r of chi.reconciliation.filter((c) => c.check === "state_ledger_ratio"))

@@ -2,7 +2,7 @@
 // holds, the latest year's headline figures equal sums done by hand from the cached CSV, it
 // reconciles with Census's survey in the documented bands, it declares what the City's file
 // doesn't publish, and it holds aggregates only. The cached CSVs hold no name column.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { csvFileRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
@@ -21,6 +21,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "0455000.json"), "utf8");
@@ -97,7 +98,7 @@ describe("Phoenix payroll", () => {
     expect(police.n).toBe(4_296);
   });
 
-  it.skipIf(!existsSync(CSV_2025))(
+  it.runIf(hasRaw(CSV_2025))(
     "recounts 2025 from the cached CSV, which has no name column",
     async () => {
       let cents = 0;

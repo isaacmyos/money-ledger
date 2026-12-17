@@ -23,6 +23,8 @@ import {
   workbookPath,
 } from "../../pipeline/checkbooks/wa/config.ts";
 import { amountCents } from "../../pipeline/checkbooks/wa/fetch.ts";
+import { hasRaw } from "../support/raw.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const wa = validateCheckbookFile(
@@ -227,12 +229,6 @@ describe("Washington rules", () => {
 
 describe("Washington raw files", () => {
   const raw = join(ROOT, "data", "raw", "checkbooks", "53");
-  let hasUnzip = true;
-  try {
-    execFileSync("unzip", ["-v"], { stdio: "ignore" });
-  } catch {
-    hasUnzip = false;
-  }
   const manifestPath = join(ROOT, "data", "raw-manifests", "checkbooks", "53.json");
   const manifest = existsSync(manifestPath)
     ? (JSON.parse(readFileSync(manifestPath, "utf8")) as {
@@ -259,7 +255,7 @@ describe("Washington raw files", () => {
     return cents;
   }
 
-  it.skipIf(!existsSync(raw) || !hasUnzip).each([...BIENNIA])(
+  it.runIf(hasRaw(raw) && hasCommand("unzip")).each([...BIENNIA])(
     "biennium starting FY%i: the cached workbook matches the manifest, and its sheets add up to the years' totals",
     async (firstFy) => {
       const rel = workbookPath(firstFy);

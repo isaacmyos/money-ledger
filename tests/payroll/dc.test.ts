@@ -2,7 +2,7 @@
 // the headline figures equal a hand count of the cached answers, it reconciles with Census's
 // District government (filed under state and local government) in the documented band, it
 // declares what the table doesn't publish, it never asks for a name, and it holds aggregates only.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -22,6 +22,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "11.json"), "utf8");
@@ -104,7 +105,7 @@ describe("District of Columbia payroll", () => {
     expect(midpoint({ from: "1900-01-01", to: "2100-01-01" })).toBe("2000-01-01");
   });
 
-  it.skipIf(!existsSync(join(RAW, "groups")))(
+  it.runIf(hasRaw(join(RAW, "groups")))(
     "equals a hand count of the cached answers",
     () => {
       const byAgency = new Map<string, number>();

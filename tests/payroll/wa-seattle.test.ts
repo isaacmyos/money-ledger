@@ -2,7 +2,7 @@
 // figures equal a hand count of the cached server-side counts, it reconciles with Census's city
 // government in the documented band, it declares what the file doesn't publish, and it holds
 // aggregates only. No query the adapter makes returns a name.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -18,6 +18,7 @@ import {
 import { count, seaPositions } from "../../pipeline/payroll/wa-seattle/read.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "5363000.json"), "utf8");
@@ -89,7 +90,7 @@ describe("Seattle payroll", () => {
     expect(p.every((x) => x.annualRate === null && x.hired === null && !x.temporary)).toBe(true);
   });
 
-  it.skipIf(!existsSync(join(RAW, "groups.json")))(
+  it.runIf(hasRaw(join(RAW, "groups.json")))(
     "equals a hand count of the cached counts",
     () => {
       const groups = JSON.parse(readFileSync(join(RAW, "groups.json"), "utf8")) as Record<

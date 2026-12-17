@@ -15,6 +15,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "1714000.json"), "utf8");
@@ -97,7 +98,7 @@ describe("Chicago payroll", () => {
     expect(scheduleOf("A TITLE NO LONGER USED", roster)).toBe("other");
   });
 
-  it.skipIf(!existsSync(join(RAW, "py2025.csv")))(
+  it.runIf(hasRaw(join(RAW, "py2025.csv")))(
     "equals a hand sum of the cached 2025 file",
     async () => {
       const last = new Map<string, number>();

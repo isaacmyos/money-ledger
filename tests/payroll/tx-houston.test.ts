@@ -1,7 +1,7 @@
 // Houston's payroll file (data/payroll/4835000.json): it validates, every reconciliation check
 // holds, the latest year's headline figures equal sums done by hand from the City's CSV, it
 // reconciles with Census's survey in the documented band, and it holds aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { csvFileRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
@@ -13,6 +13,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4835000.json"), "utf8");
@@ -61,7 +62,7 @@ describe("Houston payroll", () => {
     expect(st.theirs).toBe(1_723_104_440);
   });
 
-  it.skipIf(!existsSync(CSV_2023))(
+  it.runIf(hasRaw(CSV_2023))(
     "recounts 2023 from the cached CSV",
     async () => {
       let gross = 0;

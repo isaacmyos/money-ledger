@@ -19,7 +19,7 @@ Thank you for helping. Read [docs/PROJECT.md](docs/PROJECT.md) for what the site
 - `npm run e2e`: Playwright against a fresh build: pages, keyboard, accessibility (axe) and the Content-Security-Policy.
 - `npm run verify`: everything CI runs, on one build.
 
-Run one folder or file by adding its path: `npm test -- tests/checkbooks`. Raw downloads are never committed, so a default run behaves as on a fresh clone: it doesn't read `data/raw/` even where it exists (`tests/setup/hide-raw.ts`), and the tests that need a raw file skip themselves. `ML_RAW_TESTS=1` lets them read it; `npm run refresh` sets it for the dataset it refreshed.
+Run one folder or file by adding its path: `npm test -- tests/checkbooks`. Raw downloads are never committed, so a default run behaves as on a fresh clone: a test that re-reads a raw file is declared with `it.runIf(hasRaw(path))` (`tests/support/raw.ts`) and runs only with `ML_RAW_TESTS=1` (`npm run test:raw`; `npm run refresh` sets it for the dataset it refreshed). Behind that, `tests/setup/hide-raw.ts` hides `data/raw/` from a default run, so a test that reads a raw file without saying so fails locally as it would in CI.
 
 CI (`.github/workflows/ci.yml`) runs `check`, `unit`, `site`, `build` and `e2e` as separate jobs on every pull request and push to `main`; `e2e` tests the site `build` made.
 

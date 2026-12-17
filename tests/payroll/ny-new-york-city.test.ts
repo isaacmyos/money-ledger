@@ -1,7 +1,7 @@
 // New York City's payroll file (data/payroll/3651000.json): it validates, every reconciliation
 // check holds, the latest year's headline figures equal sums done by hand from OPA's rows, it
 // reconciles with Census's survey in the documented band, and it holds aggregates only.
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { csvRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
@@ -14,6 +14,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "3651000.json"), "utf8");
@@ -54,7 +55,7 @@ describe("New York City payroll", () => {
     expect(st.theirs).toBe(36_464_528_679);
   });
 
-  it.skipIf(!existsSync(RAW_2026))(
+  it.runIf(hasRaw(RAW_2026))(
     "recounts fiscal 2026 from the cached rows",
     async () => {
       let cents = 0;

@@ -3,7 +3,7 @@
 // validates, every check holds, the latest year's figures equal sums done by hand from the cached
 // counts, it reconciles with Census's city government count in the documented band, and it holds
 // aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -15,6 +15,7 @@ import {
 } from "../../pipeline/payroll/tx-austin/config.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "4805000.json");
@@ -105,7 +106,7 @@ describe("Austin workforce file", () => {
     expect(L.jobs[0]).toMatchObject({ name: "Police Officer", n: 778 });
   });
 
-  it.skipIf(!existsSync(RAW))(
+  it.runIf(hasRaw(RAW))(
     "recounts fiscal 2024 from the cached counts",
     () => {
       const lines = readFileSync(RAW, "utf8").trim().split("\n");

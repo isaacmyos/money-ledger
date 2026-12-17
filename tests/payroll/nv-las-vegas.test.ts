@@ -2,7 +2,7 @@
 // holds, the latest year's headline figures equal a hand sum of the cached pages, the table holds
 // one copy of each year, it reconciles with Census's city government in the documented bands, and
 // it holds aggregates only.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -20,6 +20,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "3240000.json"), "utf8");
@@ -110,7 +111,7 @@ describe("Las Vegas payroll", () => {
     expect(new Set(LV_AGENCIES.map((a) => a.code)).size).toBe(LV_AGENCIES.length);
   });
 
-  it.skipIf(!existsSync(join(RAW, "rows-000.json")))(
+  it.runIf(hasRaw(join(RAW, "rows-000.json")))(
     "equals a hand sum of the cached 2025 rows, one row a person, no repeated rows",
     () => {
       const base = new Map<string, number>();

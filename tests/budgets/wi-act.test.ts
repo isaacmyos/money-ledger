@@ -21,7 +21,8 @@ import { ENACTED_ACTS, VETOES } from "../../pipeline/budgets/wi/55.ts";
 import { millions, readRevenueTable } from "../../pipeline/budgets/wi/revenue.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
-import { ROOT, hasPdftotext, rawCached } from "./raw-cache.ts";
+import { ROOT, rawCached } from "./raw-cache.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const pages = (texts: Record<number, string>) => (p: number) => {
   const text = texts[p];
@@ -196,9 +197,9 @@ describe("readVeto", () => {
   });
 });
 
-const canScan = rawCached("55") && hasPdftotext() && hasPdfplumber();
+const canScan = rawCached("55") && hasCommand("pdftotext") && hasPdfplumber();
 
-describe.skipIf(!canScan)("declared vetoes are every red or boxed amount in the schedule", () => {
+describe.runIf(canScan)("declared vetoes are every red or boxed amount in the schedule", () => {
   for (const act of ENACTED_ACTS) {
     it(
       act.doc.id,

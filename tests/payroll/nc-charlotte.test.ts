@@ -2,7 +2,7 @@
 // headline figures equal a hand count of the cached answers, it reconciles with Census's city
 // government in the documented band, it declares what the table doesn't publish, 2025 is held back,
 // it never asks for a name, and it holds aggregates only.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -23,6 +23,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "3712000.json"), "utf8");
@@ -102,7 +103,7 @@ describe("Charlotte payroll", () => {
     expect(() => rateOf("50000", "t")).toThrow();
   });
 
-  it.skipIf(!existsSync(join(RAW, "groups", "2026")))(
+  it.runIf(hasRaw(join(RAW, "groups", "2026")))(
     "equals a hand count of the cached 2026 answers",
     () => {
       const dir = join(RAW, "groups", "2026");

@@ -3,7 +3,7 @@
 // duplicate file, the Census band, department names, account parsing, privacy rules, category rules
 // on reviewed cases, and totals and scope figures recomputed from the cached statistics pages with a
 // reader of this test's own. The shared file checks are in data.test.ts.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -35,6 +35,7 @@ import {
   periodMonth,
   splitAccount,
 } from "../../pipeline/checkbooks/ak-anchorage/run.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, ANC.rawDir);
@@ -415,7 +416,7 @@ describe("Anchorage categories", () => {
   });
 });
 
-describe.skipIf(!existsSync(RAW))("Anchorage raw recompute", () => {
+describe.runIf(hasRaw(RAW))("Anchorage raw recompute", () => {
   type Attrs = Record<string, string | number | null>;
   const rows = (path: string): Attrs[] =>
     (read(path) as { features: { attributes: Attrs }[] }).features.map((f) => f.attributes);

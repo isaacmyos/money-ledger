@@ -2,7 +2,7 @@
 // payee kinds, the file reader, and totals recomputed from the cached files where they exist.
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
@@ -16,6 +16,7 @@ import {
   vaPayeeKind,
 } from "../../pipeline/checkbooks/va/config.ts";
 import { fromCp1252, parseCsvLine } from "../../pipeline/checkbooks/va/fetch.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const va = validateCheckbookFile(
@@ -97,7 +98,7 @@ describe("Virginia", () => {
       entries: { path: string; sha256: string }[];
     };
 
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "keeps cached files that match the manifest",
     async () => {
       for (const fy of [...YEARS, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
@@ -143,12 +144,12 @@ describe("Virginia", () => {
     expect(rows).toBe(y.paymentCount);
     expect(Math.round(cents / 100)).toBe(y.total);
   };
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches FY2016 recomputed from its legacy file",
     () => recompute(2016),
     60_000,
   );
-  it.skipIf(!existsSync(raw))(
+  it.runIf(hasRaw(raw))(
     "matches FY2018 recomputed from its Cardinal file",
     () => recompute(2018),
     60_000,

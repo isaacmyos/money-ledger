@@ -4,7 +4,7 @@
 // shared file checks (schema, sources, names, redaction log, sums, Census band, unmapped share) are
 // in data.test.ts.
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -23,6 +23,7 @@ import {
   sfQueries,
   unitsToCents,
 } from "../../pipeline/checkbooks/ca-san-francisco/fetch.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -412,7 +413,7 @@ function units(text: string): bigint {
 
 const RAW = join(ROOT, SF.rawDir);
 
-describe.skipIf(!existsSync(RAW))("San Francisco raw files", () => {
+describe.runIf(hasRaw(RAW))("San Francisco raw files", () => {
   it("match the manifest's sha256", async () => {
     const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "0667000.json")) as {
       entries: { path: string; sha256: string }[];
@@ -447,7 +448,7 @@ describe.skipIf(!existsSync(RAW))("San Francisco raw files", () => {
     }
   }, 60_000);
 
-  it.skipIf(!existsSync(join(RAW, "acfr", SF_ACFR.file)))(
+  it.runIf(hasRaw(join(RAW, "acfr", SF_ACFR.file)))(
     "the cached ACFR prints every year's total primary government expenses",
     () => {
       const text = execFileSync("pdftotext", ["-layout", join(RAW, "acfr", SF_ACFR.file), "-"], {

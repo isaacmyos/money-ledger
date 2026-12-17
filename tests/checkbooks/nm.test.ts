@@ -3,7 +3,7 @@
 // this file's own small CSV reader (not the pipeline's).
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -20,6 +20,8 @@ import {
 } from "../../pipeline/checkbooks/nm/config.ts";
 import { nmFiscalYearOfDate } from "../../pipeline/checkbooks/nm/fetch.ts";
 import { nmAgencyName } from "../../pipeline/checkbooks/nm/run.ts";
+import { hasRaw } from "../support/raw.ts";
+import { hasCommand } from "../support/commands.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nm = validateCheckbookFile(
@@ -124,15 +126,7 @@ describe("New Mexico", () => {
   });
 
   const pdf = join(ROOT, NM_ACFR.path);
-  const hasPdftotext = (() => {
-    try {
-      execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
-      return true;
-    } catch {
-      return false;
-    }
-  })();
-  it.skipIf(!existsSync(pdf) || !hasPdftotext)(
+  it.runIf(hasRaw(pdf) && hasCommand("pdftotext"))(
     "reads the ACFR's total expenditures from the cached PDF",
     () => {
       const text = execFileSync(
@@ -187,10 +181,9 @@ describe("New Mexico", () => {
     return t.startsWith("-") ? -c : c;
   };
 
-  it.each(YEARS)(
+  it.runIf(hasRaw(raw)).each(YEARS)(
     "FY%i: matches totals recomputed from the cached raw files, whose hashes match the manifest",
     async (fy) => {
-      if (!existsSync(raw)) return;
       const y = nm.years.find((x) => x.fiscalYear === fy)!;
       const totals: Record<string, number> = {};
       const byAgency = new Map<string, number>();

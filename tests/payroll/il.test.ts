@@ -1,7 +1,7 @@
 // Illinois's payroll file (data/payroll/17.json): it validates, every check holds, the headline
 // figures equal a hand count of the cached roster, it reconciles with Census's state government in
 // the documented bands, it declares what the roster doesn't publish, and it holds aggregates only.
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -24,6 +24,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "17.json"), "utf8");
@@ -97,7 +98,7 @@ describe("Illinois payroll", () => {
     expect(() => ilCents("$100", "t")).toThrow();
   });
 
-  it.skipIf(!existsSync(ROWS))(
+  it.runIf(hasRaw(ROWS))(
     "equals a hand count of the cached roster",
     async () => {
       const byAgency = new Map<string, number>();

@@ -2,7 +2,7 @@
 // latest year's headline figures equal sums done by hand from the cached lines, it reconciles with
 // Census's survey in the documented band, names never reach the cache, and it holds aggregates
 // only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { UT_COLUMNS, UT_PAY_TYPES } from "../../pipeline/payroll/ut/config.ts";
@@ -21,6 +21,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "49.json"), "utf8");
@@ -125,7 +126,7 @@ describe("Utah payroll", () => {
     expect(L.agencies.map((a) => a.name)).not.toContain("Termination Pools");
   });
 
-  it.skipIf(!existsSync(CSV_2025))(
+  it.runIf(hasRaw(CSV_2025))(
     "recounts fiscal 2025 from the cached lines",
     () => {
       const lines = readFileSync(CSV_2025, "utf8").trim().split("\n");

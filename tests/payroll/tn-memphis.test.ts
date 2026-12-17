@@ -1,7 +1,7 @@
 // Memphis's payroll file (data/payroll/4748000.json): it validates, every check holds, the headline
 // figures equal a hand count of the cached answers, it reconciles with Census's city government in
 // the documented band, it declares what the table doesn't publish, and it holds aggregates only.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -20,6 +20,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4748000.json"), "utf8");
@@ -88,7 +89,7 @@ describe("Memphis payroll", () => {
     expect(new Set(ps.map((p) => p.person)).size).toBe(3);
   });
 
-  it.skipIf(!existsSync(join(RAW, "groups")))(
+  it.runIf(hasRaw(join(RAW, "groups")))(
     "equals a hand count of the cached answers",
     () => {
       const byDivision = new Map<string, number>();

@@ -1,7 +1,7 @@
 // New Jersey's payroll file (data/payroll/34.json): it validates, every reconciliation check holds,
 // the latest year's headline figures equal a hand sum of the cached YourMoney file, it reconciles
 // with Census's survey in the documented band, and it holds aggregates only.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { csvFileRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
@@ -14,6 +14,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "34.json"), "utf8");
@@ -50,7 +51,7 @@ describe("New Jersey payroll", () => {
     expect(y.wages.overtime).toBe(412_582_116);
   });
 
-  it.skipIf(!existsSync(join(RAW, "master-2025.csv")) || !existsSync(join(RAW, "master-2026.csv")))(
+  it.runIf(hasRaw(join(RAW, "master-2025.csv"), join(RAW, "master-2026.csv")))(
     "equals a hand sum of the cached 2025 and 2026 files",
     async () => {
       const paid2026 = new Set<string>();

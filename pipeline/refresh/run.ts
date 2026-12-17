@@ -21,8 +21,8 @@ import { compare, type LayerReport, type TestResult } from "./summary.ts";
 import { folderOf } from "../lib/places.ts";
 
 /**
- * Set for the tests run after a layer's pipeline: its raw-file reconciliation tests should run
- * then (and only then; tests/support/raw.ts reads it once the raw tests are opt-in).
+ * Set for the tests run after a layer's pipeline: its raw-file reconciliation tests run then, and
+ * otherwise only with `npm run test:raw` (tests/support/raw-paths.ts reads it).
  */
 export const RAW_TESTS_ENV = "ML_RAW_TESTS";
 

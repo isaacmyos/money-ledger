@@ -18,6 +18,7 @@ import {
 import { excerpt } from "../../pipeline/findings/extract.ts";
 import { buildSummary, dangling, isUnsummarized } from "../../pipeline/findings/condition.ts";
 import { redact, REDACTIONS_PATH, type RedactionLog } from "../../pipeline/findings/redact.ts";
+import { hasRaw } from "../support/raw.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data/findings");
@@ -208,7 +209,7 @@ describe("finding summaries", () => {
     for (const { f } of summarized) expect(f.summary, f.summary).not.toMatch(title);
     // The auditee and auditor contact names from the cached FAC records, when present.
     const general = join(ROOT, "data/raw/findings/general.json");
-    if (!existsSync(general)) return;
+    if (!hasRaw(general)) return;
     // Each name as written, as first and last name, and as initial and last name.
     const forms = new Set<string>();
     for (const r of read(general) as Record<string, string | null>[])
