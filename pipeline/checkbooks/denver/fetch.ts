@@ -3,12 +3,12 @@
 // through cacheFile (sha256 in the manifest). The table's own count and sum of Amount come from a
 // separate statistics query of the feature service, cached as JSON. Everything is read back from
 // the cache, so --offline reproduces a run. The Hub's robots.txt asks for 60 seconds between
-// requests, so a download that is not cached yet waits for that.
-import { closeSync, existsSync, openSync, readSync, rmSync } from "node:fs";
+// requests, so a download that is not cached yet waits for that (../lib/hub.ts).
 import { join } from "node:path";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { DEN, DEN_ACFR, DEN_TABLES, csvFileName, csvUrl, totalUrl } from "./config.ts";
 import { readTableTotal, type TableTotal } from "../lib/arcgis.ts";
+import { tryHubCsv } from "../lib/hub.ts";
 
 export const yearDir = (fy: number) => `${DEN.rawDir}/${fy}/`;
 
@@ -20,43 +20,11 @@ export interface DenYearFiles {
   totalUrl: string;
 }
 
-let lastHubRequest = 0;
-
-/** Wait until the Hub's crawl delay has passed since the last request to it. */
-async function hubPause(): Promise<void> {
-  const wait = lastHubRequest + DEN.hubCrawlDelaySeconds * 1000 - Date.now();
-  if (lastHubRequest > 0 && wait > 0) await new Promise((r) => setTimeout(r, wait));
-  lastHubRequest = Date.now();
-}
-
-function firstBytes(path: string, n: number): string {
-  const fd = openSync(path, "r");
-  try {
-    const buf = Buffer.alloc(n);
-    const read = readSync(fd, buf, 0, n, 0);
-    return buf.subarray(0, read).toString("utf8");
-  } finally {
-    closeSync(fd);
-  }
-}
-
-export async function fetchDenYear(options: CacheOptions, fy: number): Promise<DenYearFiles> {
+export async function fetchDenYear(options: FetchContext, fy: number): Promise<DenYearFiles> {
   if (!DEN_TABLES[fy]) throw new Error(`No table for ${fy}`);
   const csvRel = `${yearDir(fy)}${csvFileName(fy)}`;
-  const known = options.manifest.entries.some((e) => e.url === csvUrl(fy));
-  if (!options.offline && !(known && existsSync(join(options.repoRoot, csvRel)))) await hubPause();
-  await cacheFile(options, csvUrl(fy), csvRel, `Denver ${fy} Checkbook CSV`);
-  // While the Hub regenerates an export it answers with a JSON status instead of the CSV.
-  const head = firstBytes(join(options.repoRoot, csvRel), 200);
-  if (head.startsWith("{")) {
-    const entries = options.manifest.entries;
-    entries.splice(
-      entries.findIndex((e) => e.url === csvUrl(fy)),
-      1,
-    );
-    rmSync(join(options.repoRoot, csvRel));
-    throw new Error(`${fy}: the Hub is still generating the CSV (${head}); run again later`);
-  }
+  if (!(await tryHubCsv(options, DEN, csvUrl(fy), csvRel, `Denver ${fy} Checkbook CSV`)))
+    throw new Error(`${fy}: the Hub is still generating the CSV; run again later`);
   const totalRel = `${yearDir(fy)}table-total.json`;
   await cacheFile(options, totalUrl(fy), totalRel, `Denver ${fy} Checkbook table total`);
   return {
@@ -71,7 +39,7 @@ export async function fetchDenYear(options: CacheOptions, fy: number): Promise<D
 export const acfrRelPath = () => `${DEN.rawDir}/acfr/${DEN_ACFR.file}`;
 
 /** Cache the 2025 ACFR (its statistical section holds ten years of governmental-fund totals). */
-export async function fetchAcfr(options: CacheOptions): Promise<string> {
+export async function fetchAcfr(options: FetchContext): Promise<string> {
   await cacheFile(options, DEN_ACFR.url, acfrRelPath(), "City and County of Denver 2025 ACFR");
   return join(options.repoRoot, acfrRelPath());
 }

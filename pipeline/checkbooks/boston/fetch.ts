@@ -6,11 +6,11 @@
 import { createReadStream } from "node:fs";
 import { join } from "node:path";
 import { csvRecords } from "../lib/csv-stream.ts";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { BOS, BOS_ACFR, BOS_RESOURCES, type BosResource, resourceUrl } from "./config.ts";
 import { z } from "zod";
 import { readCkanRecords } from "../../lib/ckan.ts";
+import { parseCents } from "../../lib/money.ts";
 
 /** One distribution line of a voucher, with the three header styles mapped to one. */
 export interface BosLine {
@@ -135,7 +135,7 @@ export interface BosYearFiles {
   totalUrl: string;
 }
 
-export async function fetchBosYear(options: CacheOptions, fy: number): Promise<BosYearFiles> {
+export async function fetchBosYear(options: FetchContext, fy: number): Promise<BosYearFiles> {
   const r = BOS_RESOURCES[fy];
   if (!r) throw new Error(`No resource for FY${fy}`);
   const csvRel = `${BOS.rawDir}/fy${fy}/${r.file}`;
@@ -174,7 +174,7 @@ export async function fetchBosYear(options: CacheOptions, fy: number): Promise<B
 export const acfrRelPath = () => `${BOS.rawDir}/acfr/${BOS_ACFR.file}`;
 
 /** Cache the FY2025 ACFR (its statistical section holds ten years of governmental-fund totals). */
-export async function fetchAcfr(options: CacheOptions): Promise<string> {
+export async function fetchAcfr(options: FetchContext): Promise<string> {
   await cacheFile(options, BOS_ACFR.url, acfrRelPath(), "City of Boston FY2025 ACFR");
   return join(options.repoRoot, acfrRelPath());
 }

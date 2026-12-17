@@ -6,8 +6,7 @@
 import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { csvFileRecords, csvRows } from "../lib/csv-stream.ts";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import {
   OK,
   OK_LEDGER,
@@ -18,6 +17,7 @@ import {
 } from "./config.ts";
 import { z } from "zod";
 import { parseJson, readJson } from "../../lib/read-json.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export const filePath = (y: OkYearSource, r: OkResource) =>
   `${OK.rawDir}/fy${y.fiscalYear}/${r.file}`;
@@ -31,7 +31,7 @@ export const datastoreUrl = (resourceId: string) =>
 export const datastorePath = (y: OkYearSource, r: OkResource) =>
   `${OK.rawDir}/fy${y.fiscalYear}/datastore-q${r.quarter}.json`;
 
-export async function cacheOkYear(options: CacheOptions, y: OkYearSource): Promise<void> {
+export async function cacheOkYear(options: FetchContext, y: OkYearSource): Promise<void> {
   for (const r of y.resources) {
     await cacheFile(
       options,
@@ -198,7 +198,7 @@ export async function* okRows(
 
 export const ledgerPath = (fy: number, file: string) => `${OK.rawDir}/ledger/fy${fy}-${file}`;
 
-export async function cacheLedger(options: CacheOptions): Promise<void> {
+export async function cacheLedger(options: FetchContext): Promise<void> {
   for (const f of OK_LEDGER.files)
     await cacheFile(
       options,
@@ -262,7 +262,7 @@ export interface IncompleteYear {
  * up: the evidence that the year's published files are incomplete.
  */
 export async function incompleteYear(
-  options: CacheOptions,
+  options: FetchContext,
   fy: number,
   dataset: string,
 ): Promise<IncompleteYear> {

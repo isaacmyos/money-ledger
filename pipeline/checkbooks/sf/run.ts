@@ -36,11 +36,11 @@ import {
   acfrRelPath,
   fetchAcfr,
   fetchSfYear,
-  politeFetch,
   unitsToCents,
   yearDir,
   type SfYearData,
 } from "./fetch.ts";
+import { paced } from "../../lib/fetch/index.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -214,7 +214,7 @@ function buildYear(d: SfYearData): Built {
 async function main(): Promise<void> {
   checkRules(SF_CATEGORY_RULES);
   const options = runOptions(SF.code);
-  options.fetchImpl = politeFetch(SF.crawlDelayMs);
+  options.transport = paced(SF.crawlDelayMs);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];

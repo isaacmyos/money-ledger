@@ -5,8 +5,7 @@ import { join } from "node:path";
 import { mapCategory } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { GrantPayees } from "../lib/grant-rows.ts";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { NC_CATEGORY_RULES, ncPayeeKind } from "./categories.ts";
 import {
   NC_BUDGET_FILES,
@@ -18,6 +17,7 @@ import {
   ncBudgetPath,
   ncVendorPath,
 } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export interface NcCategoryRow {
   code: string;
@@ -72,7 +72,7 @@ function checkHeader(path: string, keys: string[], expected: readonly string[]):
     throw new Error(`${path}: unexpected columns ${keys.join(",")}`);
 }
 
-export async function fetchNcYear(options: CacheOptions, fy: number): Promise<NcYearData> {
+export async function fetchNcYear(options: FetchContext, fy: number): Promise<NcYearData> {
   const spec = NC_VENDOR_FILES[fy];
   if (!spec) throw new Error(`No vendor payment file listed for FY${fy}`);
   const path = ncVendorPath(fy);
@@ -146,7 +146,7 @@ export interface NcLedgerYear {
   file: { url: string; path: string };
 }
 
-export async function fetchNcLedger(options: CacheOptions, fy: number): Promise<NcLedgerYear> {
+export async function fetchNcLedger(options: FetchContext, fy: number): Promise<NcLedgerYear> {
   const spec = NC_BUDGET_FILES[fy];
   if (!spec) throw new Error(`No budget data file listed for FY${fy}`);
   const path = ncBudgetPath(fy);

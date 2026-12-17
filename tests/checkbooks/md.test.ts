@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import {
   MD_CATEGORY_RULES,
   mdCodedRow,
@@ -119,7 +119,7 @@ describe("Maryland", () => {
         entries: { path: string; sha256: string }[];
       };
       for (const e of manifest.entries)
-        expect((await sha256OfFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
+        expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
       // Our own reader: every query ends each line with "<amount>","<rows>".
       const sumFile = (path: string) => {
         let cents = 0n;

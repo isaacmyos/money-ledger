@@ -3,7 +3,7 @@
 // on the server with GROUP BY, so a year of a million payments arrives as a few thousand rows,
 // and the query URL itself is the receipt that reproduces each figure.
 import { csvFileRecords } from "./csv-stream.ts";
-import { cacheFile, type CacheOptions } from "./stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { join } from "node:path";
 
 export interface SoqlQuery {
@@ -56,7 +56,7 @@ async function countRecords(path: string): Promise<number> {
  * in order. Stops at the first page shorter than `pageSize`.
  */
 export async function fetchSoqlPages(
-  options: CacheOptions,
+  options: FetchContext,
   q: SoqlQuery,
   dir: string,
   name: string,

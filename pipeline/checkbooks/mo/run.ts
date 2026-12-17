@@ -21,7 +21,7 @@ import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { MO_CATEGORY_RULES, moPayeeType } from "./categories.ts";
 import { MO, MO_ACFR, MO_ACFR_EXPENSES, moAgencyName, MO_PRIVACY } from "./config.ts";
 import {
@@ -94,7 +94,7 @@ function isGrant(agency: string, category: string, detail: string, type: string)
 }
 
 async function readYear(
-  options: CacheOptions,
+  options: FetchContext,
   fy: number,
   types: Map<string, string>,
 ): Promise<YearData> {

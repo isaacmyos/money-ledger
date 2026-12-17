@@ -6,8 +6,8 @@ import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { csvFileRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
-import { parseCents } from "../../pipeline/checkbooks/lib/normalize.ts";
 import { CT_CATEGORY_RULES } from "../../pipeline/checkbooks/ct/categories.ts";
+import { parseCents } from "../../pipeline/lib/money.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ct = validateCheckbookFile(

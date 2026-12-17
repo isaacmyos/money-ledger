@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { readFileSync } from "node:fs";
 import { readManifest, sortedManifest } from "../../lib/manifest.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
-import { cacheFile } from "./stream-download.ts";
+import { cacheFile } from "../../lib/fetch/index.ts";
 
 const REPO = join(import.meta.dirname, "..", "..", "..");
 const FILES = [

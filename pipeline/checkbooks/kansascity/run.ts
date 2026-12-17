@@ -42,12 +42,13 @@ import {
   datasetSpanDir,
   fetchDatasetSpans,
   fetchSlice,
-  politeFetch,
   slicesOf,
   yearDir,
   type LedgerRow,
   type SliceData,
 } from "./fetch.ts";
+import { paced } from "../../lib/fetch/index.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -158,21 +159,6 @@ export function paymentsOf(d: SliceData): Payment[] {
   }
   return out;
 }
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 /** "2024-10-01" → "October 1, 2024": dates a reader sees are written in words. */
 export function dateInWords(iso: string): string {
@@ -394,7 +380,7 @@ const METHOD_NAMES: Readonly<Record<string, string>> = {
 async function main(): Promise<void> {
   checkRules(KC_CATEGORY_RULES);
   const options = runOptions(KC.code);
-  options.fetchImpl = politeFetch(KC.crawlDelayMs);
+  options.transport = paced(KC.crawlDelayMs);
   // Keep the crawl delay from any request made just before this run (robots.txt is read first).
   if (!options.offline) await new Promise((resolve) => setTimeout(resolve, KC.crawlDelayMs));
   const years: CheckbookYear[] = [];

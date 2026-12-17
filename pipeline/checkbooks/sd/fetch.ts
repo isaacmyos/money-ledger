@@ -3,8 +3,7 @@
 // data/raw/checkbooks/46/ with verified sha256s.
 import { join } from "node:path";
 import { csvFileRecords } from "../lib/csv-stream.ts";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import {
   SD,
   SD_DETAIL_FILES,
@@ -16,6 +15,7 @@ import {
 } from "./config.ts";
 import { z } from "zod";
 import { readJson } from "../../lib/read-json.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export interface SdYearData {
   fiscalYear: number;
@@ -50,7 +50,7 @@ export function sdFiscalYearOfDate(text: string): number {
   return month >= SD.fiscalYearStartMonth ? year + 1 : year;
 }
 
-export async function fetchSdYear(options: CacheOptions, fy: number): Promise<SdYearData> {
+export async function fetchSdYear(options: FetchContext, fy: number): Promise<SdYearData> {
   const name = SD_DETAIL_FILES[fy];
   if (!name) throw new Error(`No BFM checkbook detail file listed for FY${fy}`);
   const url = sdFileUrl(name);
@@ -113,7 +113,7 @@ export async function fetchSdYear(options: CacheOptions, fy: number): Promise<Sd
 
 /** The Open Checkbook app's own total for a fiscal year, cached; amounts in cents. */
 export async function fetchOpenCheckbookTotal(
-  options: CacheOptions,
+  options: FetchContext,
   fy: number,
 ): Promise<{ cents: number; count: number; url: string }> {
   const url = SD_OPEN_CHECKBOOK.totalsUrl(fy);

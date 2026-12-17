@@ -6,10 +6,10 @@
 // streamed back, so --offline reproduces a run. The portal's robots.txt allows /resource/ and asks
 // for one request a second; every request waits LA.crawlDelayMs first.
 import { join } from "node:path";
-import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { LA, LA_ACFR } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export const yearWhere = (fy: number) => `fiscal_year = ${fy}`;
 
@@ -100,7 +100,7 @@ const text = (s: string | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 
 export const yearDir = (fy: number) => `${LA.rawDir}/fy${fy}`;
 
-export async function fetchLaYear(options: CacheOptions, fy: number): Promise<LaYearData> {
+export async function fetchLaYear(options: FetchContext, fy: number): Promise<LaYearData> {
   const q = laQueries(fy);
   const dir = yearDir(fy);
   const pages = {
@@ -158,16 +158,7 @@ export async function fetchLaYear(options: CacheOptions, fy: number): Promise<La
 export const acfrRelPath = () => `${LA.rawDir}/acfr/${LA_ACFR.file}`;
 
 /** Cache the FY2025 ACFR (its statistical section holds ten years of governmental-fund totals). */
-export async function fetchAcfr(options: CacheOptions): Promise<string> {
+export async function fetchAcfr(options: FetchContext): Promise<string> {
   await cacheFile(options, LA_ACFR.url, acfrRelPath(), "City of Los Angeles FY2025 ACFR");
   return join(options.repoRoot, acfrRelPath());
-}
-
-/** A fetch that waits the crawl delay before every request it sends (the robots.txt read that
- *  precedes a host's first request included, since that read comes before the wait). */
-export function politeFetch(delayMs: number, inner: typeof fetch = fetch): typeof fetch {
-  return async (input, init) => {
-    await new Promise((resolve) => setTimeout(resolve, delayMs));
-    return inner(input, init);
-  };
 }

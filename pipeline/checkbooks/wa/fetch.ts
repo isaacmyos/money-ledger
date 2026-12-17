@@ -5,9 +5,8 @@
 import { join } from "node:path";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
-import { parseCents } from "../lib/normalize.ts";
 import { REPO_ROOT, runOptions } from "../lib/output.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 // The streaming .xlsx reader written for North Dakota; a request to move it to lib/ is in
 // docs/checkbooks-requests.md.
 import { xlsxRows } from "../lib/xlsx.ts";
@@ -19,8 +18,9 @@ import {
   workbookPath,
   workbookUrl,
 } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
-export async function cacheWaBiennium(options: CacheOptions, firstFy: number): Promise<void> {
+export async function cacheWaBiennium(options: FetchContext, firstFy: number): Promise<void> {
   const code = bienniumCode(firstFy);
   await cacheFile(
     options,

@@ -3,7 +3,6 @@
 // vendor (payees), by month of payment date (months), and by payment method (the independent
 // total). Results are cached as CSV pages in data/raw/checkbooks/ma/ and streamed back. Aliases
 // never reuse a column name: SoQL resolves GROUP BY and ORDER BY names to aliases first.
-import { parseCents } from "../lib/normalize.ts";
 import {
   fetchSoqlPages,
   pagedRecords,
@@ -11,8 +10,9 @@ import {
   soqlUrl,
   type SoqlQuery,
 } from "../lib/socrata.ts";
-import type { CacheOptions } from "../lib/stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 import { MA } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export type MaQueryName = "ledger" | "payees" | "monthly" | "status";
 
@@ -99,7 +99,7 @@ const count = (text: string | undefined) => Number.parseInt(text ?? "0", 10);
 
 export const maYearDir = (fy: number) => `data/raw/checkbooks/ma/fy${fy}`;
 
-export async function fetchMaYear(options: CacheOptions, fy: number): Promise<MaYearData> {
+export async function fetchMaYear(options: FetchContext, fy: number): Promise<MaYearData> {
   const q = maQueries(fy);
   const dir = maYearDir(fy);
   const pages = {
@@ -189,7 +189,7 @@ export function maGrantPayeesQuery(fy: number, objects: readonly string[]): Soql
 }
 
 export async function fetchMaGrantPayees(
-  options: CacheOptions,
+  options: FetchContext,
   fy: number,
   objects: readonly string[],
 ): Promise<MaGrantPayeeRow[]> {

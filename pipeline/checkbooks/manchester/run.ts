@@ -36,7 +36,6 @@ import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assem
 import { cityRatioChecks } from "../lib/city-ratios.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { dollars } from "../lib/format.ts";
-import { parseCents } from "../lib/normalize.ts";
 import { printHeldForReview, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks } from "../lib/reconcile.ts";
@@ -58,6 +57,7 @@ import {
   pageUrl,
 } from "./config.ts";
 import { fetchPage, saveManifest } from "./fetch.ts";
+import { parseCents } from "../../lib/money.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;

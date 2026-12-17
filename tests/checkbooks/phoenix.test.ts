@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { PHX_CATEGORY_RULES } from "../../pipeline/checkbooks/phoenix/categories.ts";
 import {
   PHX,
@@ -450,7 +450,7 @@ describe("Phoenix raw files", () => {
       expect(entries).toHaveLength(107 + 10 + 1);
       for (const e of entries) {
         expect(e.path.startsWith(`${PHX.rawDir}/`)).toBe(true);
-        expect((await sha256OfFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
+        expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
       }
     },
     60_000,

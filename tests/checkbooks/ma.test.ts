@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { MA_CATEGORY_RULES, maCodedRow } from "../../pipeline/checkbooks/ma/categories.ts";
 import {
   MA_ACFR,
@@ -91,7 +91,7 @@ describe("Massachusetts", { timeout: 60_000 }, () => {
         entries: { path: string; sha256: string }[];
       };
       for (const e of manifest.entries)
-        expect((await sha256OfFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
+        expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
       // Our own reader: the amount is the second-to-last field of each line, never quoted with
       // commas inside, so it can be cut from the end of the line.
       const sumFile = (path: string) => {

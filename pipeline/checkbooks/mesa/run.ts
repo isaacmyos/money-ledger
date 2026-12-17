@@ -32,14 +32,8 @@ import {
   mesaCleanName,
   mesaPayeeType,
 } from "./config.ts";
-import {
-  acfrRelPath,
-  fetchAcfr,
-  fetchMesaYear,
-  politeFetch,
-  yearDir,
-  type MesaYearData,
-} from "./fetch.ts";
+import { acfrRelPath, fetchAcfr, fetchMesaYear, yearDir, type MesaYearData } from "./fetch.ts";
+import { paced } from "../../lib/fetch/index.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -212,7 +206,7 @@ function buildYear(d: MesaYearData): Built {
 async function main(): Promise<void> {
   checkRules(MESA_CATEGORY_RULES);
   const options = runOptions(MESA.code);
-  options.fetchImpl = politeFetch(MESA.crawlDelayMs);
+  options.transport = paced(MESA.crawlDelayMs);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];

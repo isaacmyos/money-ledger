@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CHECKBOOK_CATEGORIES, validateCheckbookFile } from "../../schema/checkbook.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { MN_CATEGORY_MAP } from "../../pipeline/checkbooks/mn/config.ts";
 import { parsePageData } from "../../pipeline/checkbooks/mn/fetch.ts";
 
@@ -34,7 +34,7 @@ describe("Minnesota", () => {
       entries: { path: string; sha256: string }[];
     };
     for (const e of manifest.entries)
-      expect((await sha256OfFile(join(ROOT, e.path))).sha256).toBe(e.sha256);
+      expect((await hashFile(join(ROOT, e.path))).sha256).toBe(e.sha256);
     const page = parsePageData(readFileSync(join(raw, "index.html"), "utf8"));
     for (const y of mn.years)
       expect(y.total).toBe(Math.round(page.tot[String(y.fiscalYear)]! * 10) * 100_000);
@@ -42,7 +42,7 @@ describe("Minnesota", () => {
     const sibling = join(ROOT, "..", "minnesota-money-ledger", "public", "index.html");
     if (existsSync(sibling)) {
       const entry = manifest.entries.find((e) => e.path.endsWith("index.html"))!;
-      expect((await sha256OfFile(sibling)).sha256).toBe(entry.sha256);
+      expect((await hashFile(sibling)).sha256).toBe(entry.sha256);
     }
   });
 });

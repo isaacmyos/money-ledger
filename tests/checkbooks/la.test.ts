@@ -9,7 +9,7 @@ import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { LA_CATEGORY_RULES } from "../../pipeline/checkbooks/la/categories.ts";
 import { LA, LA_ACFR, PRIVACY_LABEL, laCleanName } from "../../pipeline/checkbooks/la/config.ts";
 import { laQueries } from "../../pipeline/checkbooks/la/fetch.ts";
@@ -487,7 +487,7 @@ describe.skipIf(!existsSync(RAW))("Los Angeles raw files", () => {
     };
     expect(manifest.entries.length).toBe(4 * YEARS.length + 1);
     for (const e of manifest.entries)
-      expect((await sha256OfFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
+      expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
   }, 60_000);
 
   it("add up to each year's total and line count, read with this test's own reader", async () => {

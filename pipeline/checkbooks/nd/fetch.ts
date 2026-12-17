@@ -2,12 +2,12 @@
 // cached under data/raw/checkbooks/38/ by `cacheFile` (streamed to disk with its sha256) and read
 // back one row at a time by `xlsxRows`, so no workbook sits in memory.
 import { join } from "node:path";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { workbookPath, workbookUrl, ND_ACFR } from "./config.ts";
 import { excelDate, xlsxRows } from "../lib/xlsx.ts";
+import { parseCents } from "../../lib/money.ts";
 
-export async function cacheNdYear(options: CacheOptions, fy: number): Promise<void> {
+export async function cacheNdYear(options: FetchContext, fy: number): Promise<void> {
   await cacheFile(
     options,
     workbookUrl(fy),
@@ -16,7 +16,7 @@ export async function cacheNdYear(options: CacheOptions, fy: number): Promise<vo
   );
 }
 
-export async function cacheNdAcfr(options: CacheOptions): Promise<void> {
+export async function cacheNdAcfr(options: FetchContext): Promise<void> {
   await cacheFile(options, ND_ACFR.url, ND_ACFR.path, "North Dakota ACFR FY2025");
 }
 

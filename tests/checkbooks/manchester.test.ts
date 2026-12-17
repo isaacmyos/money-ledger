@@ -29,7 +29,7 @@ import {
 } from "../../pipeline/checkbooks/manchester/run.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -374,7 +374,7 @@ describe("Manchester", () => {
           const path = pageRelPath(page);
           const entry = manifest.entries.find((e) => e.path === path);
           expect(entry, path).toBeDefined();
-          expect((await sha256OfFile(join(ROOT, path))).sha256, path).toBe(entry!.sha256);
+          expect((await hashFile(join(ROOT, path))).sha256, path).toBe(entry!.sha256);
         }
         for (const page of MAN_PAGES) {
           const a = amounts(readFileSync(join(ROOT, pageRelPath(page)), "utf8"));

@@ -4,7 +4,6 @@
 // quarter (the independent total). Results are cached as CSV pages in data/raw/checkbooks/vt/ and
 // streamed back. Aliases never reuse a column name: SoQL resolves GROUP BY and ORDER BY names to
 // aliases first.
-import { parseCents } from "../lib/normalize.ts";
 import {
   fetchSoqlPages,
   pagedRecords,
@@ -12,8 +11,9 @@ import {
   soqlUrl,
   type SoqlQuery,
 } from "../lib/socrata.ts";
-import type { CacheOptions } from "../lib/stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 import { VT, VT_PAYEE_ACCOUNTS, vtQuarters } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export type VtQueryName = "ledger" | "grants" | "payees" | "quarters";
 
@@ -117,7 +117,7 @@ export const vtYearDir = (fy: number) => `data/raw/checkbooks/${VT.st}/fy${fy}`;
 
 const count = (text: string | undefined) => Number.parseInt(text ?? "0", 10);
 
-export async function fetchVtYear(options: CacheOptions, fy: number): Promise<VtYearData> {
+export async function fetchVtYear(options: FetchContext, fy: number): Promise<VtYearData> {
   const q = vtQueries(fy);
   const dir = vtYearDir(fy);
   const pages = {

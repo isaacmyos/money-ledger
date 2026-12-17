@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { DET_CATEGORY_RULES } from "../../pipeline/checkbooks/detroit/categories.ts";
 import {
   DET,
@@ -537,7 +537,7 @@ describe("Detroit raw files", () => {
       expect(manifest.entries).toHaveLength(3);
       for (const e of manifest.entries) {
         expect(e.path.startsWith(`${DET.rawDir}/`)).toBe(true);
-        expect((await sha256OfFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
+        expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
       }
     },
     60_000,

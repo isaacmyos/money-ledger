@@ -27,7 +27,7 @@ import {
 } from "../../pipeline/checkbooks/kansascity/run.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -520,7 +520,7 @@ describe.skipIf(!existsSync(RAW))("Kansas City raw files", () => {
     // of FY2017-FY2020 (over 50,000 groups); and the 11 dataset spans.
     expect(manifest.entries.length).toBe(6 * YEARS.length + 4 + KC_DATASETS.length);
     for (const e of manifest.entries)
-      expect((await sha256OfFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
+      expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
   }, 60_000);
 
   it("add up to each year's total and payment count, read with this test's own reader", async () => {

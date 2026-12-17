@@ -20,8 +20,7 @@
 // - fy<year>/payees-NNN.json: count and sum by VENDOR, in pages the same way;
 // - acfr/clv-fy2025-acfr.pdf: the FY2025 ACFR.
 import { join } from "node:path";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext, paced } from "../../lib/fetch/index.ts";
 import {
   LATEST_LOAD,
   LV,
@@ -38,16 +37,10 @@ import {
   readArcgis,
 } from "../../lib/arcgis.ts";
 import { readJson } from "../../lib/read-json.ts";
+import { parseCents } from "../../lib/money.ts";
 
-let lastRequest = 0;
-
-/** fetch, spaced LV.minIntervalMs apart (cacheFile's retries go through it too). */
-const pacedFetch: typeof fetch = async (input, init) => {
-  const wait = lastRequest + LV.minIntervalMs - Date.now();
-  if (lastRequest > 0 && wait > 0) await new Promise((r) => setTimeout(r, wait));
-  lastRequest = Date.now();
-  return fetch(input, init);
-};
+/** Requests spaced LV.minIntervalMs apart (the client's retries included). */
+const spaced = paced(LV.minIntervalMs);
 
 const STATS = JSON.stringify([
   { statisticType: "count", onStatisticField: "OBJECTID", outStatisticFieldName: "lines" },
@@ -179,7 +172,7 @@ const sumOf = (r: Row): Sum => ({ lines: Number(r["lines"]), cents: statCents(r[
 
 /** Read every page of a grouped query; a page shorter than the maximum is the last. */
 async function pages<T>(
-  opts: CacheOptions,
+  opts: FetchContext,
   abs: (rel: string) => string,
   fy: number,
   kind: "ledger" | "payees",
@@ -197,8 +190,8 @@ async function pages<T>(
   }
 }
 
-async function fetchYear(options: CacheOptions, fy: number): Promise<YearFiles> {
-  const opts = { ...options, fetchImpl: pacedFetch };
+async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> {
+  const opts = { ...options, transport: spaced };
   const abs = (rel: string) => join(options.repoRoot, rel);
   const totalPath = `${yearDir(fy)}total.json`;
   await cacheFile(opts, totalUrl(fy), totalPath, `Las Vegas checkbook FY${fy} total`);
@@ -229,8 +222,8 @@ async function fetchYear(options: CacheOptions, fy: number): Promise<YearFiles> 
   };
 }
 
-export async function fetchLv(options: CacheOptions): Promise<LvFiles> {
-  const opts = { ...options, fetchImpl: pacedFetch };
+export async function fetchLv(options: FetchContext): Promise<LvFiles> {
+  const opts = { ...options, transport: spaced };
   const abs = (rel: string) => join(options.repoRoot, rel);
   const itemPath = `${LV.rawDir}/item-metadata.json`;
   const layerPath = `${LV.rawDir}/layer-info.json`;
@@ -299,13 +292,13 @@ export const grantPayeePageUrl = (fy: number, activities: readonly string[], pag
  * cached apart from the year's checkbook queries so the checkbook's own receipts stay as they were.
  */
 export async function fetchGrantPayees(
-  options: CacheOptions,
+  options: FetchContext,
   fy: number,
   activities: readonly string[],
 ): Promise<GrantPayeeGroup[]> {
   if (activities.length === 0) return [];
   const sorted = [...activities].sort();
-  const opts = { ...options, fetchImpl: pacedFetch };
+  const opts = { ...options, transport: spaced };
   const groups: GrantPayeeGroup[] = [];
   for (let page = 1; ; page++) {
     const path = `${LV.rawDir}/grant-payees/fy${fy}/grant-payees-${String(page).padStart(3, "0")}.json`;

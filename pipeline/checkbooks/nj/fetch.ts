@@ -5,7 +5,6 @@
 // OBLIGATION_AMT is money promised and not yet paid. Results are cached as CSV pages in
 // data/raw/checkbooks/34/fy<year>/ and streamed back. Aliases never reuse a column name: SoQL
 // resolves GROUP BY and ORDER BY names to aliases first.
-import { parseCents } from "../lib/normalize.ts";
 import {
   fetchSoqlPages,
   pagedRecords,
@@ -13,8 +12,9 @@ import {
   soqlUrl,
   type SoqlQuery,
 } from "../lib/socrata.ts";
-import type { CacheOptions } from "../lib/stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 import { NJ } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 const LEDGER_GROUP = [
   "ibno_agency",
@@ -87,7 +87,7 @@ const count = (text: string | undefined) => Number.parseInt(text ?? "0", 10);
 
 export const njYearDir = (fy: number) => `${NJ.rawDir}/fy${fy}`;
 
-export async function fetchNjYear(options: CacheOptions, fy: number): Promise<NjYearData> {
+export async function fetchNjYear(options: FetchContext, fy: number): Promise<NjYearData> {
   const q = njQueries(fy);
   const dir = njYearDir(fy);
   const pages = {
@@ -158,7 +158,7 @@ export function njGrantPayeesQuery(fy: number, descs: readonly string[]): SoqlQu
  * year's checkbook queries so the checkbook's own receipts stay as they were.
  */
 export async function fetchNjGrantPayees(
-  options: CacheOptions,
+  options: FetchContext,
   fy: number,
   descs: readonly string[],
 ): Promise<NjGrantPayeeRow[]> {

@@ -14,7 +14,7 @@ import { validateSources } from "../../schema/validate.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { csvFileRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { CHI_CATEGORY_RULES } from "../../pipeline/checkbooks/chicago/categories.ts";
 import { CHI, CHI_ACFR, chiCleanName } from "../../pipeline/checkbooks/chicago/config.ts";
 import {
@@ -171,7 +171,7 @@ describe("Chicago", () => {
     expect(manifest.entries.length).toBeGreaterThan(20);
     for (const e of manifest.entries) {
       expect(e.path.startsWith(`${CHI.rawDir}/`)).toBe(true);
-      expect((await sha256OfFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
+      expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
     }
   });
 

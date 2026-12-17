@@ -3,10 +3,10 @@
 // (for payees), and over the whole year (the independent total). Results are cached as CSV pages
 // in data/raw/checkbooks/md/fy<year>/ and streamed back. Aliases never reuse a column name: SoQL
 // resolves GROUP BY and ORDER BY names to aliases first.
-import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import type { CacheOptions } from "../lib/stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 import { MD } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export function mdQueries(fy: number): Record<"ledger" | "payees" | "total", SoqlQuery> {
   const base = { domain: MD.domain, dataset: MD.dataset };
@@ -67,7 +67,7 @@ const count = (text: string | undefined) => Number.parseInt(text ?? "0", 10);
 
 export const mdYearDir = (fy: number) => `data/raw/checkbooks/md/fy${fy}`;
 
-export async function fetchMdYear(options: CacheOptions, fy: number): Promise<MdYearData> {
+export async function fetchMdYear(options: FetchContext, fy: number): Promise<MdYearData> {
   const q = mdQueries(fy);
   const dir = mdYearDir(fy);
   const pages = {

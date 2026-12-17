@@ -8,8 +8,7 @@ import type { CheckbookCategory } from "../../../schema/checkbook.ts";
 import { mapCategory } from "../lib/category-map.ts";
 import { csvRows } from "../lib/csv-stream.ts";
 import { GrantPayees } from "../lib/grant-rows.ts";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { NV_CATEGORY_RULES, nvPayeeKind } from "./categories.ts";
 import {
   NV_HEADER,
@@ -20,6 +19,7 @@ import {
   nvSummaryUrl,
   nvVendorType,
 } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export interface NvCategoryRow {
   code: string;
@@ -88,7 +88,7 @@ export function nvSummaryTotalCents(html: string): number {
 }
 
 export async function cacheNvYear(
-  options: CacheOptions,
+  options: FetchContext,
   fy: number,
 ): Promise<{ csvPath: string; summaryPath: string }> {
   await cacheFile(options, nvCsvUrl(fy), nvCsvPath(fy), `Nevada Open Budget expenditures FY${fy}`);
@@ -133,7 +133,7 @@ export async function* nvCsvRecords(
   if (!header) throw new Error(`${absPath}: no header row`);
 }
 
-export async function fetchNvYear(options: CacheOptions, fy: number): Promise<NvYearData> {
+export async function fetchNvYear(options: FetchContext, fy: number): Promise<NvYearData> {
   const { csvPath, summaryPath } = await cacheNvYear(options, fy);
   const data: NvYearData = {
     fiscalYear: fy,

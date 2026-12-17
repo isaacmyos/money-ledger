@@ -12,11 +12,11 @@ import { readManifest, sortedManifest, type Manifest } from "../../lib/manifest.
 import { validateCheckbookGrants } from "../../../schema/checkbook-grants.ts";
 import { buildGrantRowsFile, grantRowsText, takeGrantRows } from "./grant-rows.ts";
 import { buildLedgerFile, ledgerText, takeLedgerYears } from "./ledger.ts";
-import type { CacheOptions } from "./stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 
 export const REPO_ROOT = join(import.meta.dirname, "..", "..", "..");
 
-export function runOptions(st: string, argv: readonly string[] = process.argv): CacheOptions {
+export function runOptions(st: string, argv: readonly string[] = process.argv): FetchContext {
   const manifest = readManifest(manifestPath(st), `checkbooks-${st}`);
   return {
     repoRoot: REPO_ROOT,

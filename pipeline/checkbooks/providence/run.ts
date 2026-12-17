@@ -36,10 +36,11 @@ import {
   acfrRelPath,
   fetchAcfrs,
   fetchProvidenceYear,
-  politeFetch,
   yearDir,
   type ProvidenceYearData,
 } from "./fetch.ts";
+import { paced } from "../../lib/fetch/index.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -83,21 +84,6 @@ export function payeeKind(raw: string): string {
 /** Calendar month of a fiscal period: 1 = July ... 12 = June. */
 export const periodMonth = (fy: number, period: number): string =>
   fiscalPeriodMonth(fy, period, PROVIDENCE.fiscalYearStartMonth);
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 /** "2024-07-01" → "July 1, 2024": dates a reader sees are written in words. */
 export function dateInWords(iso: string): string {
@@ -281,7 +267,7 @@ function buildYear(d: ProvidenceYearData): Built {
 async function main(): Promise<void> {
   checkRules(PROVIDENCE_CATEGORY_RULES);
   const options = runOptions(PROVIDENCE.code);
-  options.fetchImpl = politeFetch(PROVIDENCE.crawlDelayMs);
+  options.transport = paced(PROVIDENCE.crawlDelayMs);
   // Keep the crawl delay from any request made just before this run (robots.txt is read first).
   if (!options.offline)
     await new Promise((resolve) => setTimeout(resolve, PROVIDENCE.crawlDelayMs));

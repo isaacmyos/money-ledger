@@ -15,8 +15,7 @@
 //   ANC.maxRecordCount groups (resultOffset);
 // - fy<year>/payees-NNN.json: count and sum by Vendor_Name, in pages the same way.
 import { join } from "node:path";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext, paced } from "../../lib/fetch/index.ts";
 import { ANC, itemMetadataUrl, layerInfoUrl } from "./config.ts";
 import { z } from "zod";
 import {
@@ -26,16 +25,10 @@ import {
   readArcgis,
 } from "../../lib/arcgis.ts";
 import { readJson } from "../../lib/read-json.ts";
+import { parseCents } from "../../lib/money.ts";
 
-let lastRequest = 0;
-
-/** fetch, spaced ANC.minIntervalMs apart (cacheFile's retries go through it too). */
-const pacedFetch: typeof fetch = async (input, init) => {
-  const wait = lastRequest + ANC.minIntervalMs - Date.now();
-  if (lastRequest > 0 && wait > 0) await new Promise((r) => setTimeout(r, wait));
-  lastRequest = Date.now();
-  return fetch(input, init);
-};
+/** Requests spaced ANC.minIntervalMs apart (the client's retries included). */
+const spaced = paced(ANC.minIntervalMs);
 
 const STATS = JSON.stringify([
   { statisticType: "count", onStatisticField: "OBJECTID", outStatisticFieldName: "lines" },
@@ -173,7 +166,7 @@ const sumOf = (r: Row): Sum => ({ lines: Number(r["lines"]), cents: statCents(r[
 
 /** Read every page of a grouped query; a page shorter than the maximum is the last. */
 async function pages<T>(
-  opts: CacheOptions,
+  opts: FetchContext,
   abs: (rel: string) => string,
   urlOf: (page: number) => string,
   pathOf: (page: number) => string,
@@ -191,8 +184,8 @@ async function pages<T>(
   }
 }
 
-async function fetchYear(options: CacheOptions, fy: number): Promise<YearFiles> {
-  const opts = { ...options, fetchImpl: pacedFetch };
+async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> {
+  const opts = { ...options, transport: spaced };
   const abs = (rel: string) => join(options.repoRoot, rel);
   const totalPath = `${yearDir(fy)}total.json`;
   await cacheFile(opts, totalUrl(fy), totalPath, `Anchorage checkbook ${fy} total`);
@@ -234,8 +227,8 @@ async function fetchYear(options: CacheOptions, fy: number): Promise<YearFiles> 
   };
 }
 
-export async function fetchAnc(options: CacheOptions): Promise<AncFiles> {
-  const opts = { ...options, fetchImpl: pacedFetch };
+export async function fetchAnc(options: FetchContext): Promise<AncFiles> {
+  const opts = { ...options, transport: spaced };
   const abs = (rel: string) => join(options.repoRoot, rel);
   const itemPath = `${ANC.rawDir}/item-metadata.json`;
   const layerPath = `${ANC.rawDir}/layer-info.json`;
@@ -312,13 +305,13 @@ export const grantPayeePageUrl = (fy: number, accounts: readonly string[], page:
  * from the year's checkbook queries so the checkbook's own receipts stay as they were.
  */
 export async function fetchGrantPayees(
-  options: CacheOptions,
+  options: FetchContext,
   fy: number,
   accounts: readonly string[],
 ): Promise<GrantPayeeGroup[]> {
   if (accounts.length === 0) return [];
   const sorted = [...accounts].sort();
-  const opts = { ...options, fetchImpl: pacedFetch };
+  const opts = { ...options, transport: spaced };
   const abs = (rel: string) => join(options.repoRoot, rel);
   return (
     await pages(

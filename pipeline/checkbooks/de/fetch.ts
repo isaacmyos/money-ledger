@@ -11,7 +11,7 @@ import {
   soqlUrl,
   type SoqlQuery,
 } from "../lib/socrata.ts";
-import type { CacheOptions } from "../lib/stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 import { DE, DE_GRANT_CATEGORIES } from "./config.ts";
 
 type QueryName = "ledger" | "grants" | "payees" | "monthly" | "total";
@@ -119,7 +119,7 @@ const mills = (text: string | undefined) => (text ? parseMills(text) : 0);
 
 export const deYearDir = (fy: number) => `${DE.rawDir}/fy${fy}`;
 
-export async function fetchDeYear(options: CacheOptions, fy: number): Promise<DeYearData> {
+export async function fetchDeYear(options: FetchContext, fy: number): Promise<DeYearData> {
   const q = deQueries(fy);
   const dir = deYearDir(fy);
   const pages = {
@@ -188,7 +188,7 @@ export function deDetailTotalsQuery(): SoqlQuery {
 }
 
 export async function fetchDeDetailTotals(
-  options: CacheOptions,
+  options: FetchContext,
 ): Promise<{ byYear: Map<number, number>; receipt: string }> {
   const q = deDetailTotalsQuery();
   const pages = await fetchSoqlPages(options, q, `${DE.rawDir}/details`, "totals");

@@ -4,12 +4,12 @@
 // and type; each year's budget ordinance names the department numbers in voucher numbers; the
 // City's ACFRs on chicago.gov give the audited totals, when the site serves them. All of it is
 // cached under data/raw/checkbooks/1714000/ and streamed back, so --offline reproduces a run.
-import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { CHI, CHI_ACFR, CHI_BUDGET_DATASETS } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
+import { pdfLayoutText } from "../../lib/pdf.ts";
 
 /** Rows dated in fiscal (calendar) year `fy`: itemized "MM/DD/YYYY" and yearly rollups "YYYY". */
 export const yearWhere = (fy: number) => `(check_date = '${fy}' OR check_date like '%/${fy}')`;
@@ -89,7 +89,7 @@ export interface ChiYearData {
 
 const int = (text: string | undefined) => Number.parseInt(text ?? "0", 10);
 
-export async function fetchChiYear(options: CacheOptions, fy: number): Promise<ChiYearData> {
+export async function fetchChiYear(options: FetchContext, fy: number): Promise<ChiYearData> {
   const q = chiQueries(fy);
   const dir = `${CHI.rawDir}/fy${fy}`;
   const pages = {
@@ -186,7 +186,7 @@ export function contractDepartment(info: ContractInfo | undefined): string {
 }
 
 export async function fetchContracts(
-  options: CacheOptions,
+  options: FetchContext,
 ): Promise<{ contracts: Map<string, ContractInfo>; receipt: string }> {
   const q = contractsQuery();
   const pages = await fetchSoqlPages(options, q, `${CHI.rawDir}/contracts`, "contracts");
@@ -207,7 +207,7 @@ export async function fetchContracts(
 
 /** Department numbers and names in a year's budget ordinance ("27" → "Department of Finance"). */
 export async function fetchBudgetDepartments(
-  options: CacheOptions,
+  options: FetchContext,
   fy: number,
 ): Promise<{ departments: Map<string, string>; receipt: string; dataset: string }> {
   const dataset = CHI_BUDGET_DATASETS[fy];
@@ -249,7 +249,7 @@ export interface AcfrReport {
  * serve (or, offline, that was never downloaded) comes back with a null path, and its comparison
  * is left out; nothing is fetched from anywhere else.
  */
-export async function fetchAcfrReports(options: CacheOptions): Promise<AcfrReport[]> {
+export async function fetchAcfrReports(options: FetchContext): Promise<AcfrReport[]> {
   const reports: AcfrReport[] = [];
   for (const [key, r] of Object.entries(CHI_ACFR)) {
     const fy = Number(key);
@@ -273,10 +273,7 @@ export async function fetchAcfrReports(options: CacheOptions): Promise<AcfrRepor
 
 /** Throw unless the ACFR PDF at `path` prints the year's audited total expenditures. */
 export function checkAcfrTotal(fy: number, path: string): void {
-  const text = execFileSync("pdftotext", ["-layout", path, "-"], {
-    encoding: "utf8",
-    maxBuffer: 256 * 1024 * 1024,
-  });
+  const text = pdfLayoutText(path);
   const total = CHI_ACFR[fy]!.totalExpendituresThousands.toLocaleString("en-US");
   if (!text.includes(total))
     throw new Error(`ACFR ${fy}: the City's PDF does not show total expenditures of ${total}`);

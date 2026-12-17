@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { MN } from "./config.ts";
 
 const yearValues = z.array(z.number());
@@ -89,7 +89,7 @@ export function parsePageData(html: string): MnPageData {
   return parsed.data;
 }
 
-export async function fetchMn(options: CacheOptions): Promise<MnData> {
+export async function fetchMn(options: FetchContext): Promise<MnData> {
   const get = async (file: string) => {
     const url = `${MN.siteBase}/${file}`;
     const rel = `data/raw/checkbooks/mn/${file}`;

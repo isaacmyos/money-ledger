@@ -15,16 +15,16 @@ import { Readable } from "node:stream";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest, type RawFileEntry, upsertEntry } from "../../lib/manifest.ts";
-import { robotsFetch } from "../../lib/robots.ts";
+import { robotsFetch } from "../../lib/fetch/robots.ts";
 import { requestHeaders } from "../../lib/useragent.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
-import { parseCents } from "../lib/normalize.ts";
 import { REPO_ROOT, runOptions } from "../lib/output.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { CA, fileYear } from "./config.ts";
 import { fastCsvRows } from "./fast-csv.ts";
 import { z } from "zod";
 import { readJson } from "../../lib/read-json.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export type FileKind = "spending" | "vendor" | "dept";
 
@@ -94,7 +94,7 @@ export const pointerPath = (kind: FileKind) =>
   `${CA.rawDir}/pointers/${kind === "dept" ? "department" : kind}-pointer.csv`;
 
 /** The pointer file for a kind of download: every file's name, upload date, size and URL. */
-export async function readPointer(options: CacheOptions, kind: FileKind): Promise<PointerRow[]> {
+export async function readPointer(options: FetchContext, kind: FileKind): Promise<PointerRow[]> {
   const label = `Open FI$Cal list of ${kind} files (${CA.pointerPages[kind]})`;
   const entry = await cacheFile(options, CA.pointers[kind], pointerPath(kind), label);
   const rows: PointerRow[] = [];
@@ -274,7 +274,7 @@ function readSidecar(path: string): Sidecar | null {
  * kept). Offline, a missing or mismatched aggregate is an error.
  */
 export async function ensureAggregate(
-  options: CacheOptions,
+  options: FetchContext,
   kind: FileKind,
   file: PointerRow,
 ): Promise<RawFileEntry> {
@@ -351,7 +351,7 @@ export interface CaFiles {
 
 /** Every aggregate the run needs, fetched (or reused) `concurrency` files at a time. */
 export async function ensureAllAggregates(
-  options: CacheOptions,
+  options: FetchContext,
   concurrency: number,
   saveManifest: () => Promise<void> = async () => {},
 ): Promise<CaFiles> {

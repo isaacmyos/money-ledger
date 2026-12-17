@@ -20,7 +20,7 @@ import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
-import { cacheFile } from "../lib/stream-download.ts";
+import { cacheFile } from "../../lib/fetch/index.ts";
 import { OR_CATEGORY_RULES, orCodedRow } from "./categories.ts";
 import {
   OR,

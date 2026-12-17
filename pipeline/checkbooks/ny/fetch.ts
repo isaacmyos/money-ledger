@@ -13,11 +13,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { GrantPayees } from "../lib/grant-rows.ts";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext, nodeFetch, type Transport } from "../../lib/fetch/index.ts";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { isNyGrant } from "./categories.ts";
 import { NY, nyAcfrUrl, nyPayeeKind, PAYEE_KINDS, type PayeeKind } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 /** "Fiscal Year 2025 - 2026.txt.zip" for fiscal year 2026 (April 2025 to March 2026). */
 export function nyExportFileName(fy: number): string {
@@ -54,15 +54,15 @@ export function nySummaryUrl(fy: number): string {
 }
 
 /** Send a GET for a form URL as the POST the checkbook page's form makes. */
-export const postFormFetch: typeof fetch = (input, init) => {
-  const url = new URL(typeof input === "string" ? input : input.toString());
+export const postFormFetch: Transport = (input, init) => {
+  const url = new URL(input);
   const body = url.search.slice(1);
   url.search = "";
-  return fetch(url, {
+  return nodeFetch(url.href, {
     ...init,
     method: "POST",
     headers: {
-      ...(init?.headers as Record<string, string>),
+      ...(init.headers as Record<string, string>),
       "content-type": "application/x-www-form-urlencoded",
     },
     body,
@@ -77,10 +77,10 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Cache a year's export zip and its summary page; pause between network requests. */
 export async function fetchNyYear(
-  options: CacheOptions,
+  options: FetchContext,
   fy: number,
 ): Promise<{ zip: RawFileEntry; summary: RawFileEntry }> {
-  const post = { ...options, fetchImpl: postFormFetch };
+  const post = { ...options, transport: postFormFetch };
   const before = options.manifest.entries.length;
   const zip = await cacheFile(
     post,
@@ -259,7 +259,7 @@ export async function readNyYear(repoRoot: string, fy: number): Promise<NyYearDa
 }
 
 /** Cache the ACFR for a fiscal year. */
-export async function fetchNyAcfr(options: CacheOptions, fy: number): Promise<RawFileEntry> {
+export async function fetchNyAcfr(options: FetchContext, fy: number): Promise<RawFileEntry> {
   const before = options.manifest.entries.length;
   const entry = await cacheFile(
     options,

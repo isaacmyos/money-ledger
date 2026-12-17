@@ -5,10 +5,10 @@
 // cached under data/raw/checkbooks/0446000/ and streamed back, so --offline reproduces a run.
 // Requests are spaced by the portal's robots.txt crawl delay (one a second).
 import { join } from "node:path";
-import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { MESA, MESA_ACFR, fiscalYearText } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export const yearWhere = (fy: number) => `fiscal_year = '${fiscalYearText(fy)}'`;
 
@@ -98,7 +98,7 @@ const cents = (text: string | undefined) =>
 
 export const yearDir = (fy: number) => `${MESA.rawDir}/fy${fy}`;
 
-export async function fetchMesaYear(options: CacheOptions, fy: number): Promise<MesaYearData> {
+export async function fetchMesaYear(options: FetchContext, fy: number): Promise<MesaYearData> {
   const q = mesaQueries(fy);
   const dir = yearDir(fy);
   const pages = {
@@ -156,15 +156,7 @@ export async function fetchMesaYear(options: CacheOptions, fy: number): Promise<
 export const acfrRelPath = () => `${MESA.rawDir}/acfr/${MESA_ACFR.file}`;
 
 /** Cache the FY2025 ACFR (its statistical section holds ten years of governmental-fund totals). */
-export async function fetchAcfr(options: CacheOptions): Promise<string> {
+export async function fetchAcfr(options: FetchContext): Promise<string> {
   await cacheFile(options, MESA_ACFR.url, acfrRelPath(), "City of Mesa FY2025 ACFR");
   return join(options.repoRoot, acfrRelPath());
-}
-
-/** A fetch that waits the portal's crawl delay before every request it sends. */
-export function politeFetch(delayMs: number, inner: typeof fetch = fetch): typeof fetch {
-  return async (input, init) => {
-    await new Promise((resolve) => setTimeout(resolve, delayMs));
-    return inner(input, init);
-  };
 }

@@ -11,22 +11,15 @@
 //   statistics queries, so each page after the first asks for SUPPLIERNAME at or after the last
 //   name of the page before, and the rows of that last name are taken from the next page.
 import { join } from "node:path";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext, paced } from "../../lib/fetch/index.ts";
 import { DC, DC_ACFR, itemMetadataUrl, layerInfoUrl } from "./config.ts";
 import { z } from "zod";
 import { arcgisItemSummary, arcgisStatsAnswer, readArcgis } from "../../lib/arcgis.ts";
 import { readJson } from "../../lib/read-json.ts";
+import { parseCents } from "../../lib/money.ts";
 
-let lastRequest = 0;
-
-/** fetch, spaced DC.minIntervalMs apart (cacheFile's retries go through it too). */
-const pacedFetch: typeof fetch = async (input, init) => {
-  const wait = lastRequest + DC.minIntervalMs - Date.now();
-  if (lastRequest > 0 && wait > 0) await new Promise((r) => setTimeout(r, wait));
-  lastRequest = Date.now();
-  return fetch(input, init);
-};
+/** Requests spaced DC.minIntervalMs apart (the client's retries included). */
+const spaced = paced(DC.minIntervalMs);
 
 const STATS = JSON.stringify([
   { statisticType: "count", onStatisticField: "OBJECTID", outStatisticFieldName: "lines" },
@@ -134,8 +127,8 @@ export interface DcFiles {
   layer: z.infer<typeof layerSchema>;
 }
 
-async function fetchYear(options: CacheOptions, fy: number): Promise<YearFiles> {
-  const opts = { ...options, fetchImpl: pacedFetch };
+async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> {
+  const opts = { ...options, transport: spaced };
   const abs = (rel: string) => join(options.repoRoot, rel);
   const totalPath = `${yearDir(fy)}total.json`;
   await cacheFile(opts, totalUrl(fy), totalPath, `DC PASS payments FY${fy} table total`);
@@ -197,8 +190,8 @@ async function fetchYear(options: CacheOptions, fy: number): Promise<YearFiles> 
   return { fiscalYear: fy, table, days, groups, pages: page, firstPageUrl: payeePageUrl(fy, null) };
 }
 
-export async function fetchDc(options: CacheOptions): Promise<DcFiles> {
-  const opts = { ...options, fetchImpl: pacedFetch };
+export async function fetchDc(options: FetchContext): Promise<DcFiles> {
+  const opts = { ...options, transport: spaced };
   const abs = (rel: string) => join(options.repoRoot, rel);
   const itemPath = `${DC.rawDir}/item-metadata.json`;
   const layerPath = `${DC.rawDir}/layer-info.json`;

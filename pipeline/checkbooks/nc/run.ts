@@ -20,7 +20,7 @@ import { buildPayees } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, type RatioBand } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
-import { cacheFile } from "../lib/stream-download.ts";
+import { cacheFile } from "../../lib/fetch/index.ts";
 import { NC_CATEGORY_RULES } from "./categories.ts";
 import {
   NC,

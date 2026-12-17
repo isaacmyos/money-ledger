@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import {
   PERSON_DBA_TYPE,
   SAC,
@@ -206,7 +206,7 @@ describe.skipIf(!existsSync(RAW))("Sacramento raw files", () => {
     };
     expect(manifest.entries.some((e) => e.path.endsWith(SAC_ACFR.file))).toBe(true);
     for (const e of manifest.entries)
-      expect((await sha256OfFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
+      expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
   }, 60_000);
 
   it("recompute each year's total, checks and months from the cached query pages", () => {

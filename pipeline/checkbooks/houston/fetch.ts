@@ -6,11 +6,11 @@
 // --offline reproduces a run.
 import { join } from "node:path";
 import { csvFileRecords } from "../lib/csv-stream.ts";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { HOU, HOU_ACFR, HOU_RESOURCES, csvFileName, resourceUrl } from "./config.ts";
 import { z } from "zod";
 import { readCkanRecords } from "../../lib/ckan.ts";
+import { parseCents } from "../../lib/money.ts";
 
 /** One line of a payment document, with the fields the pipeline uses. */
 export interface HouLine {
@@ -110,7 +110,7 @@ export interface HouYearFiles {
 
 export const yearDir = (fy: number) => `${HOU.rawDir}/fy${fy}/`;
 
-export async function fetchHouYear(options: CacheOptions, fy: number): Promise<HouYearFiles> {
+export async function fetchHouYear(options: FetchContext, fy: number): Promise<HouYearFiles> {
   const id = HOU_RESOURCES[fy];
   if (!id) throw new Error(`No resource for FY${fy}`);
   const csvRel = `${yearDir(fy)}${csvFileName(fy)}`;
@@ -142,7 +142,7 @@ export async function fetchHouYear(options: CacheOptions, fy: number): Promise<H
 export const acfrRelPath = () => `${HOU.rawDir}/acfr/${HOU_ACFR.file}`;
 
 /** Cache the FY2025 ACFR (its statistical section holds ten years of governmental-fund totals). */
-export async function fetchAcfr(options: CacheOptions): Promise<string> {
+export async function fetchAcfr(options: FetchContext): Promise<string> {
   await cacheFile(options, HOU_ACFR.url, acfrRelPath(), "City of Houston FY2025 ACFR");
   return join(options.repoRoot, acfrRelPath());
 }

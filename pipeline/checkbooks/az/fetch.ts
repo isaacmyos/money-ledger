@@ -23,15 +23,15 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { type RawFileEntry, upsertEntry } from "../../lib/manifest.ts";
-import { assertRobotsAllowed } from "../../lib/robots.ts";
+import { assertRobotsAllowed } from "../../lib/fetch/robots.ts";
 import { userAgent } from "../../lib/useragent.ts";
-import { parseCents } from "../lib/normalize.ts";
 import { REPO_ROOT, runOptions } from "../lib/output.ts";
-import { cacheFile, sha256OfFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext, hashFile } from "../../lib/fetch/index.ts";
 import { AZ, COLUMNS, EXPENDITURE_TYPE } from "./config.ts";
 import { azCsvRows, type RowStats } from "./csv.ts";
 import { z } from "zod";
 import { readJson } from "../../lib/read-json.ts";
+import { parseCents } from "../../lib/money.ts";
 
 /** Bump when the aggregation changes, so cached aggregates are rebuilt. */
 export const AGGREGATE_VERSION = 1;
@@ -118,7 +118,7 @@ export function parseResourceName(name: string): { fiscalYear: number; part: num
 }
 
 /** The dataset's files, from its cached CKAN record. */
-export async function listFiles(options: CacheOptions): Promise<AzFile[]> {
+export async function listFiles(options: FetchContext): Promise<AzFile[]> {
   const entry = await cacheFile(
     options,
     AZ.packageApi,
@@ -409,7 +409,7 @@ async function aggregateFile(f: AzFile, keep: boolean) {
     await run("curl", ["--output", `${zipPath}.partial`, "--retry", "5", ...curlArgs(f.url)]);
     renameSync(`${zipPath}.partial`, zipPath);
   }
-  const { sha256, bytes } = await sha256OfFile(zipPath);
+  const { sha256, bytes } = await hashFile(zipPath);
   // Exactly one entry, whose size is checked against the bytes read.
   const listing = (await run("unzip", ["-Zl", zipPath])).split("\n").filter((l) => /^-/.test(l));
   if (listing.length !== 1) throw new Error(`${label}: ${listing.length} entries in the archive`);
@@ -445,7 +445,7 @@ export function verifiedSidecar(f: Pick<AzFile, "fiscalYear" | "id" | "url">): S
 
 /** Make sure the aggregates of one file are cached, and return the sidecar. */
 export async function ensureAggregate(
-  options: CacheOptions,
+  options: FetchContext,
   f: AzFile,
   keep = false,
 ): Promise<Sidecar> {
@@ -510,7 +510,7 @@ export function manifestEntry(f: AzFile, side: Sidecar): RawFileEntry {
 
 /** Every file's aggregates, fetched (or reused) one at a time, with their manifest entries. */
 export async function ensureAll(
-  options: CacheOptions,
+  options: FetchContext,
   filter: (f: AzFile) => boolean = () => true,
   keep = false,
 ): Promise<{ file: AzFile; side: Sidecar }[]> {

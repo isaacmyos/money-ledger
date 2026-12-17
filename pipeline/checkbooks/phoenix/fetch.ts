@@ -3,14 +3,18 @@
 // manifest; the portal answers the download link with a redirect to its file store, which fetch
 // follows), then read back one record at a time, so --offline reproduces a run. Requests to the
 // portal are spaced by its robots.txt crawl delay (10 seconds).
-import { spawn } from "node:child_process";
 import { createReadStream } from "node:fs";
 import { join } from "node:path";
-import { userAgent } from "../../lib/useragent.ts";
 import { csvRows } from "../lib/csv-stream.ts";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import {
+  cacheFile,
+  curl,
+  type FetchContext,
+  paced,
+  type Transport,
+} from "../../lib/fetch/index.ts";
 import { PHX, PHX_RESOURCES, resourceUrl, type PhxDataset } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export interface PhxFile {
   dataset: PhxDataset;
@@ -24,7 +28,7 @@ export const fileRelPath = (dataset: PhxDataset, id: string) =>
   `${PHX.rawDir}/${dataset}/${id}.csv`;
 
 /** Every resource, in sitemap order, cached. */
-export async function fetchPhxFiles(options: CacheOptions): Promise<PhxFile[]> {
+export async function fetchPhxFiles(options: FetchContext): Promise<PhxFile[]> {
   const out: PhxFile[] = [];
   for (const dataset of Object.keys(PHX_RESOURCES) as PhxDataset[])
     for (const id of PHX_RESOURCES[dataset]) {
@@ -37,45 +41,12 @@ export async function fetchPhxFiles(options: CacheOptions): Promise<PhxFile[]> {
 }
 
 /**
- * A fetch-shaped download through curl (honest User-Agent, redirects followed, HTTP errors fail).
- * Node's fetch through the workspace proxy crashed (an undici assertion when an idle connection
- * closed) between the portal's crawl-delayed requests, so the files are read with curl instead.
- * The body errors if curl exits with an error, so cacheFile never keeps a cut file.
+ * Downloads through curl: Node's fetch through the workspace proxy crashed (an undici assertion
+ * when an idle connection closed) between the portal's crawl-delayed requests. Only requests to
+ * the portal wait its crawl delay; the file store its download links redirect to does not.
  */
-export const curlFetch: typeof fetch = async (input) => {
-  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-  const child = spawn(
-    "curl",
-    ["--silent", "--show-error", "--location", "--fail", "--user-agent", userAgent(), url],
-    { stdio: ["ignore", "pipe", "pipe"] },
-  );
-  let stderr = "";
-  child.stderr.on("data", (d: Buffer) => (stderr += d.toString()));
-  const exited = new Promise<number>((resolve) => child.on("close", (code) => resolve(code ?? 1)));
-  const body = new ReadableStream<Uint8Array>({
-    async start(controller) {
-      for await (const chunk of child.stdout) controller.enqueue(new Uint8Array(chunk as Buffer));
-      const code = await exited;
-      if (code === 0) controller.close();
-      else controller.error(new Error(`curl exited ${code} for ${url}: ${stderr.trim()}`));
-    },
-  });
-  return new Response(body, { status: 200 });
-};
-
-/**
- * A fetch that waits the portal's crawl delay before every request to the portal. Requests to
- * other hosts (the file store the download links redirect to) are not delayed; the redirect is
- * followed by the inner fetch.
- */
-export function politeFetch(delayMs: number, inner: typeof fetch = curlFetch): typeof fetch {
-  return async (input, init) => {
-    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-    if (new URL(url).hostname === PHX.domain)
-      await new Promise((resolve) => setTimeout(resolve, delayMs));
-    return inner(input, init);
-  };
-}
+export const portalTransport = (delayMs: number): Transport =>
+  paced(delayMs, { inner: curl(), host: PHX.domain });
 
 /** One payment line, with the fields the pipeline uses. */
 export interface PhxLine {

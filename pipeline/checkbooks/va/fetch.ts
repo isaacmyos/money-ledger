@@ -7,13 +7,14 @@ import { execFileSync, spawn } from "node:child_process";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { GrantPayees } from "../lib/grant-rows.ts";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { isVaGrant } from "./categories.ts";
 import { VA, vaCleanName, vaPayeeKind, type PayeeKind } from "./config.ts";
 import { z } from "zod";
 import { readJson } from "../../lib/read-json.ts";
+import { MONTHS } from "../../lib/months.ts";
+import { parseCents } from "../../lib/money.ts";
 
 /** FY2003-FY2016: the "Downloadable Data Sets" ZIPs on legacyindex.php. */
 export const vaLegacyUrl = (fy: number) =>
@@ -37,7 +38,7 @@ export const vaDashboardPath = (fy: number) => `${VA.rawDir}/dashboard/fy${fy}-b
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Cache a year's zip; pause after a download. */
-export async function fetchVaYear(options: CacheOptions, fy: number): Promise<RawFileEntry> {
+export async function fetchVaYear(options: FetchContext, fy: number): Promise<RawFileEntry> {
   const before = options.manifest.entries.find((e) => e.url === vaUrl(fy))?.sha256;
   const entry = await cacheFile(
     options,
@@ -50,7 +51,7 @@ export async function fetchVaYear(options: CacheOptions, fy: number): Promise<Ra
 }
 
 /** Cache the dashboard's branch totals for a year; pause after a download. */
-export async function fetchVaDashboard(options: CacheOptions, fy: number): Promise<RawFileEntry> {
+export async function fetchVaDashboard(options: FetchContext, fy: number): Promise<RawFileEntry> {
   const before = options.manifest.entries.find((e) => e.url === vaDashboardUrl(fy))?.sha256;
   const entry = await cacheFile(
     options,
@@ -212,14 +213,14 @@ export interface VaFileStats {
   skippedLines: number;
 }
 
-const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const ABBREVIATIONS = MONTHS.map((m) => m.slice(0, 3).toUpperCase());
 /** "08-16-18" (month-day-year) or, in some FY2020 lines, "08-OCT-19" (day-month-year). */
 const monthOf = (date: string) => {
   const d = date.trim();
   const m = /^(\d{2})-\d{2}-(\d{2})$/.exec(d);
   if (m) return `20${m[2]}-${m[1]}`;
   const o = /^\d{2}-([A-Z]{3})-(\d{2})$/.exec(d);
-  const month = o ? MONTHS.indexOf(o[1]!) + 1 : 0;
+  const month = o ? ABBREVIATIONS.indexOf(o[1]!) + 1 : 0;
   if (!o || month === 0) throw new Error(`Not a date: "${date}"`);
   return `20${o[2]}-${String(month).padStart(2, "0")}`;
 };

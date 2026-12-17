@@ -3,11 +3,11 @@
 // Results are cached as CSV pages in data/raw/checkbooks/ct/ and streamed back. Aliases never
 // reuse a column name: SoQL resolves GROUP BY and ORDER BY names to aliases first.
 import { AGENCY_PAYEE_YEARS } from "../../../schema/checkbook-payees.ts";
-import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import type { CacheOptions } from "../lib/stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 import { GRANT_ACCOUNTS } from "./categories.ts";
 import { CT } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 const where = (fy: number, paidOnly = true) =>
   paidOnly ? `fiscal_year = ${fy} AND ${CT.paidFilter}` : `fiscal_year = ${fy}`;
@@ -133,7 +133,7 @@ export interface CtYearData {
 
 const count = (text: string | undefined) => Number.parseInt(text ?? "0", 10);
 
-export async function fetchCtYear(options: CacheOptions, fy: number): Promise<CtYearData> {
+export async function fetchCtYear(options: FetchContext, fy: number): Promise<CtYearData> {
   const q = ctQueries(fy);
   const dir = `data/raw/checkbooks/ct/fy${fy}`;
   // Kept apart, so the checkbook's own receipts (every file under fy<year>/) stay as they were.
@@ -230,7 +230,7 @@ export function ctExpenseLedgerQuery(): SoqlQuery {
 }
 
 export async function fetchCtExpenseLedger(
-  options: CacheOptions,
+  options: FetchContext,
 ): Promise<{ byYear: Map<number, number>; receipt: string; sha256: string }> {
   const q = ctExpenseLedgerQuery();
   const pages = await fetchSoqlPages(options, q, "data/raw/checkbooks/ct", "expense-ledger");

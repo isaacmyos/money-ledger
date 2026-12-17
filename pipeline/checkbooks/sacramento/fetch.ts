@@ -14,17 +14,16 @@
 // Requests to the feature service are spaced a second apart. A 403 from any host stops the run:
 // we never route around a block. ArcGIS answers a bad query with HTTP 200 and an "error" object;
 // such an answer is removed from the cache and the run stops.
-import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
-import { parseCents } from "../lib/normalize.ts";
 import { REPO_ROOT, runOptions } from "../lib/output.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext, paced } from "../../lib/fetch/index.ts";
 import { SAC, SAC_ACFR, yearWhere } from "./config.ts";
-import { arcgisQueryUrl } from "../../lib/arcgis.ts";
+import { arcgisQueryUrl, refuseArcgisError } from "../../lib/arcgis.ts";
 import { z } from "zod";
 import { readJson } from "../../lib/read-json.ts";
+import { parseCents } from "../../lib/money.ts";
 
 const COUNT = {
   statisticType: "count",
@@ -104,25 +103,8 @@ export const payeePagePath = (fy: number, page: number) =>
 export const itemRelPath = `${SAC.rawDir}/item-metadata.json`;
 export const acfrRelPath = `${SAC.rawDir}/acfr/${SAC_ACFR.file}`;
 
-let lastServiceRequest = 0;
-let blocked: string | null = null;
-
-/** fetch for cacheFile: spaces requests to the feature service and stops after any 403. */
-const pacedFetch: typeof fetch = async (input, init) => {
-  const url = String(input instanceof Request ? input.url : input);
-  if (blocked) throw new Error(`Stopped after a 403 from ${blocked}`);
-  if (new URL(url).hostname === new URL(SAC.layerUrl).hostname) {
-    const wait = lastServiceRequest + SAC.serviceIntervalMs - Date.now();
-    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-    lastServiceRequest = Date.now();
-  }
-  const response = await fetch(input, init);
-  if (response.status === 403) {
-    blocked = url;
-    throw new Error(`HTTP 403 from ${url}: treated as a block; the run stops`);
-  }
-  return response;
-};
+/** Requests to the feature service spaced SAC.serviceIntervalMs apart. */
+const pacedFetch = paced(SAC.serviceIntervalMs, { host: new URL(SAC.layerUrl).hostname });
 
 const attributes = z.record(z.string(), z.union([z.string(), z.number(), z.null()]));
 const queryAnswer = z.object({
@@ -132,24 +114,16 @@ const queryAnswer = z.object({
   exceededTransferLimit: z.boolean().optional(),
 });
 
-/** Cache one query and return its parsed JSON; an ArcGIS error answer is dropped from the cache. */
+/** Cache one query and return its parsed JSON; an ArcGIS error answer is never cached. */
 async function cachedQuery(
-  options: CacheOptions,
+  options: FetchContext,
   url: string,
   relPath: string,
   label: string,
 ): Promise<z.infer<typeof queryAnswer>> {
-  await cacheFile({ ...options, fetchImpl: pacedFetch }, url, relPath, label);
-  const abs = join(options.repoRoot, relPath);
-  const json = readJson(abs, queryAnswer);
-  if (json.error !== undefined) {
-    const entries = options.manifest.entries;
-    const i = entries.findIndex((e) => e.url === url);
-    if (i >= 0) entries.splice(i, 1);
-    rmSync(abs);
-    throw new Error(`${label}: the service answered ${JSON.stringify(json.error)}`);
-  }
-  return json;
+  const ctx = { ...options, transport: pacedFetch };
+  await cacheFile(ctx, url, relPath, label, { verify: refuseArcgisError });
+  return readJson(join(options.repoRoot, relPath), queryAnswer);
 }
 
 /** The service sums in floating point; each sum is rounded to the cent here. */
@@ -174,7 +148,7 @@ export interface SacYearData {
 
 const num = (v: string | number | null | undefined) => Number(v ?? Number.NaN);
 
-export async function fetchSacYear(options: CacheOptions, fy: number): Promise<SacYearData> {
+export async function fetchSacYear(options: FetchContext, fy: number): Promise<SacYearData> {
   const q = sacQueries(fy);
   const dir = yearDir(fy);
   const t = await cachedQuery(options, q.total, `${dir}/total.json`, `Checks Issued FY${fy} total`);
@@ -264,9 +238,9 @@ const itemMetadata = z.object({
 });
 export type ItemMetadata = z.infer<typeof itemMetadata>;
 
-export async function fetchItem(options: CacheOptions): Promise<ItemMetadata> {
+export async function fetchItem(options: FetchContext): Promise<ItemMetadata> {
   await cacheFile(
-    { ...options, fetchImpl: pacedFetch },
+    { ...options, transport: pacedFetch },
     itemMetadataUrl,
     itemRelPath,
     "Checks Issued item metadata (ArcGIS Online)",
@@ -276,16 +250,16 @@ export async function fetchItem(options: CacheOptions): Promise<ItemMetadata> {
   return item;
 }
 
-export async function fetchAcfr(options: CacheOptions): Promise<void> {
+export async function fetchAcfr(options: FetchContext): Promise<void> {
   await cacheFile(
-    { ...options, fetchImpl: pacedFetch },
+    { ...options, transport: pacedFetch },
     SAC_ACFR.url,
     acfrRelPath,
     "City of Sacramento FY2025 ACFR",
   );
 }
 
-export const saveManifest = (manifest: CacheOptions["manifest"]) =>
+export const saveManifest = (manifest: FetchContext["manifest"]) =>
   writeJsonIfChanged(
     join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${SAC.code}.json`),
     sortedManifest(manifest),

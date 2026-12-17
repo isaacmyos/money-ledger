@@ -38,7 +38,7 @@ import { cityRatioChecks } from "../lib/city-ratios.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { dollars } from "../lib/format.ts";
-import { parseCents, readableAgencyName } from "../lib/normalize.ts";
+import { readableAgencyName } from "../lib/normalize.ts";
 import { printHeldForReview, runOptions, saveManifest, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
@@ -60,6 +60,7 @@ import {
   totalsUrl,
 } from "./config.ts";
 import { fetchDetroit, type DetFiles } from "./fetch.ts";
+import { parseCents } from "../../lib/money.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;

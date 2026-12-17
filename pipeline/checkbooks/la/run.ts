@@ -4,7 +4,6 @@
 // total for the year, Census city-government general expenditure and the audited governmental-funds
 // expenditures in the FY2025 ACFR, and writes data/checkbooks/0644000.json. Field meanings are in
 // config.ts.
-import { execFileSync } from "node:child_process";
 import type {
   CheckbookFile,
   CheckbookReconciliation,
@@ -32,14 +31,9 @@ import {
   NO_DEPARTMENT,
   laCleanName,
 } from "./config.ts";
-import {
-  acfrRelPath,
-  fetchAcfr,
-  fetchLaYear,
-  politeFetch,
-  yearDir,
-  type LaYearData,
-} from "./fetch.ts";
+import { acfrRelPath, fetchAcfr, fetchLaYear, yearDir, type LaYearData } from "./fetch.ts";
+import { paced } from "../../lib/fetch/index.ts";
+import { pdfLayoutText } from "../../lib/pdf.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -239,10 +233,7 @@ export function buildYear(d: LaYearData): Built {
 
 /** Throw unless the cached ACFR prints every governmental-funds total used here. */
 function checkAcfr(path: string): void {
-  const text = execFileSync("pdftotext", ["-layout", path, "-"], {
-    encoding: "utf8",
-    maxBuffer: 256 * 1024 * 1024,
-  });
+  const text = pdfLayoutText(path);
   if (!/Changes in Fund Balances - Governmental Funds/.test(text))
     throw new Error("ACFR: the ten-year governmental funds table was not found");
   for (const [fy, t] of Object.entries(LA_ACFR.totalExpendituresThousands))
@@ -253,7 +244,7 @@ function checkAcfr(path: string): void {
 async function main(): Promise<void> {
   checkRules(LA_CATEGORY_RULES);
   const options = runOptions(LA.code);
-  options.fetchImpl = politeFetch(LA.crawlDelayMs);
+  options.transport = paced(LA.crawlDelayMs);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];

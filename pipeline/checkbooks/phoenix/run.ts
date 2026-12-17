@@ -23,7 +23,7 @@ import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { filesDigest, sourceFromManifest } from "../lib/sources.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { PHX_CATEGORY_RULES } from "./categories.ts";
 import {
   PHX,
@@ -34,7 +34,13 @@ import {
   PHX_PRIVACY,
   phxCleanName,
 } from "./config.ts";
-import { fetchPhxFiles, phxLines, politeFetch, type PhxFile, type PhxFileRead } from "./fetch.ts";
+import {
+  fetchPhxFiles,
+  phxLines,
+  portalTransport,
+  type PhxFile,
+  type PhxFileRead,
+} from "./fetch.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -271,14 +277,14 @@ const manifestPath = () => join(REPO_ROOT, "data", "raw-manifests", `checkbooks-
 
 export const acfrRelPath = () => `${PHX.rawDir}/acfr/${PHX_ACFR.file}`;
 
-async function fetchAcfr(options: CacheOptions): Promise<void> {
+async function fetchAcfr(options: FetchContext): Promise<void> {
   await cacheFile(options, PHX_ACFR.url, acfrRelPath(), "City of Phoenix FY2025 ACFR");
 }
 
 async function main(): Promise<void> {
   checkRules(PHX_CATEGORY_RULES);
   const options = runOptions(PHX.code);
-  options.fetchImpl = politeFetch(PHX.crawlDelayMs);
+  options.transport = portalTransport(PHX.crawlDelayMs);
   const files = await fetchPhxFiles(options);
   if (!options.offline) await writeJsonIfChanged(manifestPath(), sortedManifest(options.manifest));
   const sums = await sumFiles(files);

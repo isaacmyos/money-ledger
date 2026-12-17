@@ -3,10 +3,10 @@
 // cached as CSV pages under data/raw/checkbooks/or/fy<year>/ and summed here: agencies, categories
 // and payees come from the same rows. A separate server-side sum per year is the independent
 // total. Aliases never reuse a column name: SoQL resolves GROUP BY and ORDER BY names to aliases.
-import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import type { CacheOptions } from "../lib/stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 import { OR, orSfmaDataset } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export const orYearDir = (fy: number) => `data/raw/checkbooks/or/fy${fy}`;
 
@@ -93,7 +93,7 @@ export interface OrYearData {
 
 const count = (text: string | undefined) => Number.parseInt(text ?? "0", 10);
 
-export async function fetchOrYear(options: CacheOptions, fy: number): Promise<OrYearData> {
+export async function fetchOrYear(options: FetchContext, fy: number): Promise<OrYearData> {
   const dir = orYearDir(fy);
   const rowsQ = orSfmaRowsQuery(fy);
   const totalQ = orSfmaTotalQuery(fy);

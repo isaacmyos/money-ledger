@@ -3,8 +3,7 @@
 // through cacheFile, so `--offline` rebuilds from data/raw/checkbooks/35/ with verified sha256s.
 import { join } from "node:path";
 import { csvFileRecords } from "../lib/csv-stream.ts";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import {
   NM,
   NM_BRANCHES,
@@ -14,6 +13,7 @@ import {
   nmYearDir,
   type NmBranch,
 } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export interface NmYearData {
   fiscalYear: number;
@@ -47,7 +47,7 @@ export function nmFiscalYearOfDate(text: string): number {
   return month >= NM.fiscalYearStartMonth ? year + 1 : year;
 }
 
-export async function fetchNmYear(options: CacheOptions, fy: number): Promise<NmYearData> {
+export async function fetchNmYear(options: FetchContext, fy: number): Promise<NmYearData> {
   const names = NM_PURCHASE_FILES[fy];
   if (!names) throw new Error(`No Sunshine Portal purchase files listed for FY${fy}`);
   const files = {} as NmYearData["files"];

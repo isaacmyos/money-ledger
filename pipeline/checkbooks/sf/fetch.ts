@@ -7,7 +7,7 @@
 // crawl delay.
 import { join } from "node:path";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { SF, SF_ACFR } from "./config.ts";
 
 export const yearWhere = (fy: number) => `fiscal_year = '${fy}'`;
@@ -169,7 +169,7 @@ const text = (value: string | undefined) => (value ?? "").replace(/\s+/g, " ").t
 
 export const yearDir = (fy: number) => `${SF.rawDir}/fy${fy}`;
 
-export async function fetchSfYear(options: CacheOptions, fy: number): Promise<SfYearData> {
+export async function fetchSfYear(options: FetchContext, fy: number): Promise<SfYearData> {
   const q = sfQueries(fy);
   const dir = yearDir(fy);
   const pages = {
@@ -240,7 +240,7 @@ export async function fetchSfYear(options: CacheOptions, fy: number): Promise<Sf
 export const acfrRelPath = () => `${SF.rawDir}/acfr/${SF_ACFR.file}`;
 
 /** Cache the FY2024 ACFR (its statistical section holds ten years of government-wide expenses). */
-export async function fetchAcfr(options: CacheOptions): Promise<string> {
+export async function fetchAcfr(options: FetchContext): Promise<string> {
   await cacheFile(
     options,
     SF_ACFR.url,
@@ -248,12 +248,4 @@ export async function fetchAcfr(options: CacheOptions): Promise<string> {
     "City and County of San Francisco FY2024 ACFR",
   );
   return join(options.repoRoot, acfrRelPath());
-}
-
-/** A fetch that waits the portal's crawl delay before every request it sends. */
-export function politeFetch(delayMs: number, inner: typeof fetch = fetch): typeof fetch {
-  return async (input, init) => {
-    await new Promise((resolve) => setTimeout(resolve, delayMs));
-    return inner(input, init);
-  };
 }

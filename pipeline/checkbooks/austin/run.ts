@@ -32,14 +32,9 @@ import {
   austinCleanName,
   austinPayeeType,
 } from "./config.ts";
-import {
-  acfrRelPath,
-  fetchAcfrs,
-  fetchAustinYear,
-  politeFetch,
-  yearDir,
-  type AustinYearData,
-} from "./fetch.ts";
+import { acfrRelPath, fetchAcfrs, fetchAustinYear, yearDir, type AustinYearData } from "./fetch.ts";
+import { paced } from "../../lib/fetch/index.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -71,21 +66,6 @@ export function payeeKind(raw: string): string {
 /** Calendar month of an accounting period: 1 = October ... 12 = September. */
 export const periodMonth = (fy: number, period: number): string =>
   fiscalPeriodMonth(fy, period, AUSTIN.fiscalYearStartMonth);
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 /** "2024-10-01" → "October 1, 2024": dates a reader sees are written in words. */
 export function dateInWords(iso: string): string {
@@ -247,7 +227,7 @@ function buildYear(d: AustinYearData): Built {
 async function main(): Promise<void> {
   checkRules(AUSTIN_CATEGORY_RULES);
   const options = runOptions(AUSTIN.code);
-  options.fetchImpl = politeFetch(AUSTIN.crawlDelayMs);
+  options.transport = paced(AUSTIN.crawlDelayMs);
   // Keep the crawl delay from any request made just before this run (robots.txt is read first).
   if (!options.offline) await new Promise((resolve) => setTimeout(resolve, AUSTIN.crawlDelayMs));
   const years: CheckbookYear[] = [];

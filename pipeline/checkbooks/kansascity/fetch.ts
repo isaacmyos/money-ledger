@@ -7,10 +7,10 @@
 // Everything is cached under data/raw/checkbooks/2938000/ and streamed back, so --offline
 // reproduces a run. The portal's robots.txt (Crawl-delay: 1) allows /resource/; every request
 // waits KC.crawlDelayMs first.
-import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import { type CacheOptions } from "../lib/stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 import { KC, KC_DATASETS, datasetFor, type KcDataset } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export interface Slice {
   dataset: KcDataset;
@@ -139,7 +139,7 @@ const tidy = (text: string | undefined) => (text ?? "").replace(/\s+/g, " ").tri
 
 export const yearDir = (fy: number) => `${KC.rawDir}/fy${fy}`;
 
-export async function fetchSlice(options: CacheOptions, fy: number, s: Slice): Promise<SliceData> {
+export async function fetchSlice(options: FetchContext, fy: number, s: Slice): Promise<SliceData> {
   const q = sliceQueries(s);
   const dir = yearDir(fy);
   const name = (n: QueryName) => `${s.part}-${s.dataset.calendarYear}-${n}`;
@@ -194,7 +194,7 @@ export async function fetchSlice(options: CacheOptions, fy: number, s: Slice): P
 export const datasetSpanDir = `${KC.rawDir}/datasets`;
 
 export async function fetchDatasetSpans(
-  options: CacheOptions,
+  options: FetchContext,
 ): Promise<{ dataset: KcDataset; lines: number; first: string; last: string; receipt: string }[]> {
   const out = [];
   for (const d of KC_DATASETS) {
@@ -210,16 +210,4 @@ export async function fetchDatasetSpans(
       });
   }
   return out;
-}
-
-/**
- * A fetch that waits the crawl delay before every request it sends. Requests run one at a time and
- * each response is read to the end before the next call, so this keeps at least `delayMs` between
- * the end of one request and the start of the next.
- */
-export function politeFetch(delayMs: number, inner: typeof fetch = fetch): typeof fetch {
-  return async (input, init) => {
-    await new Promise((resolve) => setTimeout(resolve, delayMs));
-    return inner(input, init);
-  };
 }

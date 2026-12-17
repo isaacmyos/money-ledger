@@ -18,7 +18,7 @@ import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { internalChecks, ratioChecks, type RatioBand } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
-import type { CacheOptions } from "../lib/stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 import { WA_CATEGORY_RULES, waPayeeType } from "./categories.ts";
 import {
   afrsPersonForm,
@@ -132,7 +132,7 @@ function isGrant(
 
 /** Read one biennium's workbook into its two fiscal years. */
 async function readBiennium(
-  options: CacheOptions,
+  options: FetchContext,
   firstFy: number,
   types: Map<string, { type: string; stateType: string | null }>,
 ): Promise<Map<number, YearData>> {

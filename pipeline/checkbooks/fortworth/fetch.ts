@@ -10,33 +10,17 @@ import { join } from "node:path";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
 import { REPO_ROOT, runOptions } from "../lib/output.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext, paced, refusingRedirects } from "../../lib/fetch/index.ts";
 import { FTW, FTW_ACFR, fileRelPath, fileUrl } from "./config.ts";
 
 export const acfrRelPath = `${FTW.rawDir}/${FTW_ACFR.file}`;
 
-let lastRequest = 0;
-let blocked: string | null = null;
+/** Requests spaced FTW.pauseMs apart; a redirect stops the run instead of being followed. */
+const pacedFetch = paced(FTW.pauseMs, { inner: refusingRedirects() });
 
-const pacedFetch: typeof fetch = (async (input: string | URL | Request, init?: RequestInit) => {
-  if (blocked) throw new Error(`Stopped after a 403 from ${blocked}`);
-  const wait = lastRequest + FTW.pauseMs - Date.now();
-  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-  lastRequest = Date.now();
-  const url = String(input);
-  const response = await fetch(url, { ...init, redirect: "manual" });
-  if (response.status === 403) {
-    blocked = url;
-    throw new Error(`HTTP 403 from ${url}: treated as a block; the run stops`);
-  }
-  if (response.status >= 300 && response.status < 400)
-    throw new Error(`Redirect from ${url} to ${response.headers.get("location")}; not followed`);
-  return response;
-}) as typeof fetch;
-
-export async function fetchRegister(options: CacheOptions, fy: number): Promise<string> {
+export async function fetchRegister(options: FetchContext, fy: number): Promise<string> {
   await cacheFile(
-    { ...options, fetchImpl: pacedFetch },
+    { ...options, transport: pacedFetch },
     fileUrl(fy),
     fileRelPath(fy),
     `City of Fort Worth, Accounts Payable Payment Register, Fiscal Year ${fy} (XLSX)`,
@@ -44,9 +28,9 @@ export async function fetchRegister(options: CacheOptions, fy: number): Promise<
   return join(options.repoRoot, fileRelPath(fy));
 }
 
-export async function fetchAcfr(options: CacheOptions): Promise<string> {
+export async function fetchAcfr(options: FetchContext): Promise<string> {
   await cacheFile(
-    { ...options, fetchImpl: pacedFetch },
+    { ...options, transport: pacedFetch },
     FTW_ACFR.url,
     acfrRelPath,
     `City of Fort Worth ${FTW_ACFR.title}`,
@@ -54,7 +38,7 @@ export async function fetchAcfr(options: CacheOptions): Promise<string> {
   return join(options.repoRoot, acfrRelPath);
 }
 
-export const saveManifest = (manifest: CacheOptions["manifest"]) =>
+export const saveManifest = (manifest: FetchContext["manifest"]) =>
   writeJsonIfChanged(
     join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${FTW.code}.json`),
     sortedManifest(manifest),

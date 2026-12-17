@@ -12,34 +12,18 @@ import { join } from "node:path";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
 import { REPO_ROOT, runOptions } from "../lib/output.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext, paced, refusingRedirects } from "../../lib/fetch/index.ts";
 import { MAN, MAN_CHECK_PAGES, MAN_PAGES, pageRelPath, pageUrl } from "./config.ts";
 
-let lastRequest = 0;
-let blocked: string | null = null;
-
-const pacedFetch: typeof fetch = (async (input: string | URL | Request, init?: RequestInit) => {
-  if (blocked) throw new Error(`Stopped after a 403 from ${blocked}`);
-  const wait = lastRequest + MAN.pauseMs - Date.now();
-  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-  lastRequest = Date.now();
-  const url = String(input);
-  const response = await fetch(url, { ...init, method: "GET", redirect: "manual" });
-  if (response.status === 403) {
-    blocked = url;
-    throw new Error(`HTTP 403 from ${url}: treated as a block; the run stops`);
-  }
-  if (response.status >= 300 && response.status < 400)
-    throw new Error(`Redirect from ${url} to ${response.headers.get("location")}; not followed`);
-  return response;
-}) as typeof fetch;
+/** Requests spaced MAN.pauseMs apart; a redirect stops the run instead of being followed. */
+const pacedFetch = paced(MAN.pauseMs, { inner: refusingRedirects() });
 
 /** Cache one page (a fiscal year's list, or a FY2025 cross-check page) and return its path. */
-export async function fetchPage(options: CacheOptions, key: string): Promise<string> {
+export async function fetchPage(options: FetchContext, key: string): Promise<string> {
   const page = [...MAN_PAGES, ...MAN_CHECK_PAGES].find((p) => p.key === key);
   if (!page) throw new Error(`No Manchester page ${key}`);
   await cacheFile(
-    { ...options, fetchImpl: pacedFetch },
+    { ...options, transport: pacedFetch },
     pageUrl(page),
     pageRelPath(page),
     `City of Manchester, ${page.title} (HTML page)`,
@@ -47,7 +31,7 @@ export async function fetchPage(options: CacheOptions, key: string): Promise<str
   return join(options.repoRoot, pageRelPath(page));
 }
 
-export const saveManifest = (manifest: CacheOptions["manifest"]) =>
+export const saveManifest = (manifest: FetchContext["manifest"]) =>
   writeJsonIfChanged(
     join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${MAN.code}.json`),
     sortedManifest(manifest),

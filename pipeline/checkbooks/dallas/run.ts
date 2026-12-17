@@ -32,14 +32,9 @@ import {
   dallasCleanName,
   dallasPayeeType,
 } from "./config.ts";
-import {
-  acfrRelPath,
-  fetchAcfrs,
-  fetchDallasYear,
-  politeFetch,
-  yearDir,
-  type DallasYearData,
-} from "./fetch.ts";
+import { acfrRelPath, fetchAcfrs, fetchDallasYear, yearDir, type DallasYearData } from "./fetch.ts";
+import { paced } from "../../lib/fetch/index.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -77,21 +72,6 @@ export function payeeKind(raw: string, vcode: string): string {
  *  counted in September. */
 export const periodMonth = (fy: number, period: number): string =>
   fiscalPeriodMonth(fy, Math.min(period, 12), DALLAS.fiscalYearStartMonth);
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 /** "2024-10-01" → "October 1, 2024": dates a reader sees are written in words. */
 export function dateInWords(iso: string): string {
@@ -274,7 +254,7 @@ function buildYear(d: DallasYearData): Built {
 async function main(): Promise<void> {
   checkRules(DALLAS_CATEGORY_RULES);
   const options = runOptions(DALLAS.code);
-  options.fetchImpl = politeFetch(DALLAS.crawlDelayMs);
+  options.transport = paced(DALLAS.crawlDelayMs);
   // Keep the crawl delay from any request made just before this run (robots.txt is read first).
   if (!options.offline) await new Promise((resolve) => setTimeout(resolve, DALLAS.crawlDelayMs));
   const years: CheckbookYear[] = [];

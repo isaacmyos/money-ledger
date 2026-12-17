@@ -23,7 +23,7 @@ import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
-import type { CacheOptions } from "../lib/stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 import { OK_CATEGORY_RULES, okPayeeType } from "./categories.ts";
 import {
   datasetUrl,
@@ -126,7 +126,7 @@ function isGrant(
 }
 
 async function readYear(
-  options: CacheOptions,
+  options: FetchContext,
   src: OkYearSource,
   types: Map<string, string>,
 ): Promise<YearData> {

@@ -2,7 +2,7 @@
 // and sums the payments table on the City's server (pipeline/lib/arcgis.ts builds its URL).
 import { z } from "zod";
 import { readArcgisRows } from "../../lib/arcgis.ts";
-import { parseCents } from "./normalize.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export interface TableTotal {
   lines: number;

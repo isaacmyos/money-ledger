@@ -2,21 +2,6 @@
 // readable agency names, and slugs. States add their own overrides in pipeline/checkbooks/<st>/.
 import { MONTHS } from "../../lib/months.ts";
 
-/** Whole cents from a decimal amount ("1234.5", "-12", "1,234.56", "$1,234.56"). Throws on junk. */
-export function parseCents(text: string): number {
-  const cleaned = text.trim().replace(/[$,\s]/g, "");
-  const m = /^(-)?(\d*)(?:\.(\d*))?$/.exec(cleaned);
-  if (!m || (m[2] === "" && (m[3] ?? "") === "")) throw new Error(`Not an amount: "${text}"`);
-  const whole = m[2] === "" ? 0 : Number.parseInt(m[2]!, 10);
-  const fraction = (m[3] ?? "").padEnd(3, "0");
-  // Round half away from zero on the third decimal (Socrata sums can carry more than two).
-  let cents = whole * 100 + Number.parseInt(fraction.slice(0, 2), 10);
-  if (Number.parseInt(fraction[2]!, 10) >= 5) cents += 1;
-  const signed = m[1] ? -cents : cents;
-  if (!Number.isSafeInteger(signed)) throw new Error(`Amount out of range: "${text}"`);
-  return signed;
-}
-
 /** Whole dollars from whole millions with one decimal, as some sites publish ("1234.5" → $1,234,500,000). */
 export function millionsToDollars(millions: number): number {
   return Math.round(millions * 10) * 100_000;

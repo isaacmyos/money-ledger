@@ -17,7 +17,7 @@ import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { internalChecks, ratioChecks, type RatioBand } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
-import type { CacheOptions } from "../lib/stream-download.ts";
+import type { FetchContext } from "../../lib/fetch/index.ts";
 import { ND_CATEGORY_RULES, ndPayeeType } from "./categories.ts";
 import {
   EXEMPT_CITY,
@@ -111,7 +111,7 @@ function isGrant(
 }
 
 async function readYear(
-  options: CacheOptions,
+  options: FetchContext,
   fy: number,
   types: Map<string, string>,
 ): Promise<YearData> {

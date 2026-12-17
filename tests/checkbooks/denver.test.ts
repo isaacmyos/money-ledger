@@ -9,7 +9,7 @@ import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { DEN_CATEGORY_RULES } from "../../pipeline/checkbooks/denver/categories.ts";
 import {
   DEN,
@@ -488,7 +488,7 @@ describe("Denver raw files", () => {
       expect(manifest.entries).toHaveLength(2 * Object.keys(DEN_TABLES).length + 1);
       for (const e of manifest.entries) {
         expect(e.path.startsWith(`${DEN.rawDir}/`)).toBe(true);
-        expect((await sha256OfFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
+        expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
       }
     },
     60_000,

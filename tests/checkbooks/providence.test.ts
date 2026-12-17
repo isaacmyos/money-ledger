@@ -27,7 +27,7 @@ import {
 } from "../../pipeline/checkbooks/providence/run.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -303,7 +303,7 @@ describe.skipIf(!existsSync(RAW))("Providence raw files", () => {
     };
     expect(manifest.entries.length).toBe(QUERIES.length * YEARS.length + 1);
     for (const e of manifest.entries)
-      expect((await sha256OfFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
+      expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
   }, 60_000);
 
   it("add up to each year's total and line count, read with this test's own reader", () => {

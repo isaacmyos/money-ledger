@@ -11,10 +11,10 @@
 // so they are the independent total for each year's file.
 import { createReadStream } from "node:fs";
 import { join } from "node:path";
-import { parseCents } from "../lib/normalize.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext, nodeFetch, type Transport } from "../../lib/fetch/index.ts";
 import { requestHeaders } from "../../lib/useragent.ts";
 import { MO } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 /** The manifest URL of a year's file: the download page plus the postback's event target. */
 export const fileUrl = (fy: number) => `${MO.downloadPage}#EXP_${fy}`;
@@ -41,9 +41,9 @@ export function hiddenFields(html: string): Record<string, string> {
 }
 
 /** A fetch for `cacheFile` that downloads a MAP file through the download page's form post. */
-export function mapPostbackFetch(base: typeof fetch = fetch): typeof fetch {
-  return (async (input: string | URL | Request) => {
-    const url = new URL(String(input instanceof Request ? input.url : input));
+export function mapPostbackFetch(base: Transport = nodeFetch): Transport {
+  return async (input) => {
+    const url = new URL(input);
     const target = url.hash.slice(1);
     if (!/^EXP_\d{4}$/.test(target)) throw new Error(`Not a MAP download target: ${url.href}`);
     url.hash = "";
@@ -73,12 +73,12 @@ export function mapPostbackFetch(base: typeof fetch = fetch): typeof fetch {
     if (response.ok && !disposition.includes(`filename=${target}.txt`))
       throw new Error(`${target}: expected the file ${target}.txt, got "${disposition}"`);
     return response;
-  }) as typeof fetch;
+  };
 }
 
-export async function cacheMoYear(options: CacheOptions, fy: number): Promise<void> {
+export async function cacheMoYear(options: FetchContext, fy: number): Promise<void> {
   await cacheFile(
-    { ...options, fetchImpl: mapPostbackFetch(options.fetchImpl) },
+    { ...options, transport: mapPostbackFetch(options.transport) },
     fileUrl(fy),
     filePath(fy),
     `MAP Expenditures ${fy}.txt (EXP_${fy}.txt)`,

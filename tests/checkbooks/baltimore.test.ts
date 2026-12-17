@@ -31,7 +31,7 @@ import {
 } from "../../pipeline/checkbooks/baltimore/run.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
-import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -531,7 +531,7 @@ describe.skipIf(!existsSync(RAW))("Baltimore raw files", () => {
     for (const rel of [csvRelPath, acfrRelPath, ...YEARS.map(totalRelPath)]) {
       const entry = manifest.entries.find((e) => e.path === rel)!;
       expect(entry, rel).toBeDefined();
-      expect((await sha256OfFile(join(ROOT, rel))).sha256, rel).toBe(entry.sha256);
+      expect((await hashFile(join(ROOT, rel))).sha256, rel).toBe(entry.sha256);
     }
   }, 60_000);
 

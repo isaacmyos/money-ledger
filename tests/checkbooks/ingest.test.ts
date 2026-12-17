@@ -11,7 +11,6 @@ import {
   fiscalYearLabel,
   millionsToDollars,
   nameKey,
-  parseCents,
   readableAgencyName,
   slug,
 } from "../../pipeline/checkbooks/lib/normalize.ts";
@@ -24,7 +23,8 @@ import {
 } from "../../pipeline/checkbooks/lib/socrata.ts";
 import { filesDigest } from "../../pipeline/checkbooks/lib/sources.ts";
 import { jsLiteralToJson, jsonObjectAt } from "../../pipeline/checkbooks/mn/fetch.ts";
-import { setRobotsBody } from "../../pipeline/lib/robots.ts";
+import { setRobotsBody } from "../../pipeline/lib/fetch/robots.ts";
+import { parseCents } from "../../pipeline/lib/money.ts";
 
 async function* chunks(text: string, size: number): AsyncGenerator<string> {
   for (let i = 0; i < text.length; i += size) yield text.slice(i, i + size);
@@ -94,13 +94,13 @@ describe("Socrata", () => {
     // The robots.txt guard reads no network in tests: this host has no robots.txt.
     setRobotsBody("https://data.example.gov", null);
     let calls = 0;
-    const fetchImpl = (async (url: string | URL) => {
+    const transport = (async (url: string | URL) => {
       calls++;
       const offset = Number(/OFFSET%20(\d+)/.exec(String(url))?.[1] ?? "0");
       return new Response(pages[offset / 2] ?? "vendor,amount\n");
     }) as typeof fetch;
     const manifest = { worker: "test", entries: [] };
-    const options = { repoRoot: root, manifest, today: "2026-12-12", offline: false, fetchImpl };
+    const options = { repoRoot: root, manifest, today: "2026-12-12", offline: false, transport };
     const paths = await fetchSoqlPages(options, q, "data/raw/checkbooks/test", "payees", 2);
     expect(paths).toHaveLength(3);
     expect(calls).toBe(3);
@@ -121,16 +121,14 @@ describe("Socrata", () => {
     expect(readFileSync(paths[1]!, "utf8")).toBe(pages[1]);
   });
 
-  it("refuses to cache outside data/raw/checkbooks/", async () => {
+  it("refuses to cache outside data/raw/", async () => {
     const options = {
       repoRoot: root,
       manifest: { worker: "t", entries: [] },
       today: "2026-12-12",
       offline: true,
     };
-    await expect(fetchSoqlPages(options, q, "data/elsewhere", "x")).rejects.toThrow(
-      /data\/raw\/checkbooks/,
-    );
+    await expect(fetchSoqlPages(options, q, "data/elsewhere", "x")).rejects.toThrow(/data\/raw\//);
   });
 });
 

@@ -5,10 +5,10 @@
 // governmental-funds totals is cached the same way. Everything is cached under
 // data/raw/checkbooks/4819000/ and streamed back, so --offline reproduces a run. Every request is
 // spaced by more than the portal's robots.txt crawl delay (one second).
-import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
+import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { DALLAS, DALLAS_ACFR } from "./config.ts";
+import { parseCents } from "../../lib/money.ts";
 
 export const yearWhere = (fy: number) => `fy = ${fy}`;
 
@@ -104,7 +104,7 @@ const tidy = (text: string | undefined) => (text ?? "").replace(/\s+/g, " ").tri
 
 export const yearDir = (fy: number) => `${DALLAS.rawDir}/fy${fy}`;
 
-export async function fetchDallasYear(options: CacheOptions, fy: number): Promise<DallasYearData> {
+export async function fetchDallasYear(options: FetchContext, fy: number): Promise<DallasYearData> {
   const q = dallasQueries(fy);
   const dir = yearDir(fy);
   const pages = {
@@ -169,19 +169,7 @@ export async function fetchDallasYear(options: CacheOptions, fy: number): Promis
 export const acfrRelPath = (file: string) => `${DALLAS.rawDir}/acfr/${file}`;
 
 /** Cache the financial report whose statistical section holds the governmental-fund totals. */
-export async function fetchAcfrs(options: CacheOptions): Promise<void> {
+export async function fetchAcfrs(options: FetchContext): Promise<void> {
   for (const r of DALLAS_ACFR.reports)
     await cacheFile(options, r.url, acfrRelPath(r.file), `City of Dallas ${r.title}`);
-}
-
-/**
- * A fetch that waits more than the crawl delay before every request it sends. Requests run one at
- * a time and each response is read to the end before the next call, so this keeps at least
- * `delayMs` between the end of one request and the start of the next.
- */
-export function politeFetch(delayMs: number, inner: typeof fetch = fetch): typeof fetch {
-  return async (input, init) => {
-    await new Promise((resolve) => setTimeout(resolve, delayMs));
-    return inner(input, init);
-  };
 }
