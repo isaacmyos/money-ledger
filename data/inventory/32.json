@@ -165,6 +165,16 @@
       "update_frequency": "",
       "notes": "Legislative Counsel Bureau Fiscal Analysis Division is the legislative budget office (not fetched). Budget Division also posts Board of Examiners meetings, Statement of Fund Balances and the Silver Sage revenue reports.",
       "ids": []
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://www.leg.state.nv.us/audit/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "A plain HTML list of full reports (/audit/Full/FullAuditReports.html), allowed by robots.txt; not built yet. (2026-12-17 triage, pipeline/auditor-reports/offices.ts)"
     }
   },
   "summary": "Nevada has a reachable OpenGov checkbook with per-year bulk CSV and an approved-budget browser, but proposed budget is PDF-only, payroll has no official download, and there is no open data portal."

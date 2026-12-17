@@ -82,6 +82,8 @@ export const inventoryFileSchema = z.strictObject({
     acfr: inventoryItem,
     open_data_portal: inventoryItem,
     other_notable: inventoryItem,
+    /** States only: the state auditor's own report list (pipeline/auditor-reports/offices.ts). */
+    auditor_reports: inventoryItem.optional(),
     /** Minnesota only: the earlier Minnesota site's declared sources, as one item. */
     existing_site_sources: inventoryItem.optional(),
   }),

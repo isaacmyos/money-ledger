@@ -161,6 +161,16 @@
       "update_frequency": "n/a",
       "notes": "The Minnesota site's declared sources: MN Open Checkbook Payments, Budgets and Purchase Orders (MMB); State payroll data (MMB); MMB General Fund balance analysis (EOS 2026); MMB Budget Reserve Report 2026; MMB Debt Capacity Forecast Nov 2025; Pension GASB 67 reports (LCPR); Revenue Tax Expenditure Summary List and Tax Handbook; Dept. of Administration Professional/Technical Contracts Report FY2026; State Auditor City/County/Town finances; Census school finances, population estimates; BLS CPI-U; USAspending; Office of the Legislative Auditor reports 2021-2026; MMB 2026 Enacted Capital Budget approved projects; MMB ACFR FY2025; DEED Business Assistance Report; Legacy Amendment projects CSV; plus Federal Audit Clearinghouse, ProPublica and Secretary of State in scripts/review.",
       "dataset_ids": []
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://www.auditor.leg.state.mn.us/",
+      "format": "Report list read by pipeline/auditor-reports (data/auditor-reports/)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Indexed: title, date, agency and link of each report (2026-12-17 triage, pipeline/auditor-reports/offices.ts)."
     }
   },
   "summary": "Minnesota publishes a nightly checkbook (export only, no bulk file) and PDF budgets, but mn.gov is behind a bot check that blocks the workspace, so only the dashboard host, the ACFR and the legislature's PDFs were reachable."

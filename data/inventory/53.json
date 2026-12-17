@@ -166,6 +166,16 @@
       "update_frequency": "",
       "notes": "Fiscal Information site also covers K-12 salaries and a budget document search; WaTech publishes monthly IT spend datasets on data.wa.gov.",
       "ids": []
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://sao.wa.gov/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Reports are in a search application; no list file found on the home page. Not built. (2026-12-17 triage, pipeline/auditor-reports/offices.ts)"
     }
   },
   "summary": "Washington offers biennium vendor-payment Excel files and contract datasets that are directly fetchable, but its budget data pages are web-only and the OFM site blocks the workspace."

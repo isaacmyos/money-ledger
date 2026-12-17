@@ -154,6 +154,18 @@
       "years": null,
       "update_frequency": null,
       "notes": "Quasi-public corporation expense/revenue datasets (QC AEA, AIDEA, AHFC, APFC, AMBBA - EXP/REV) and Permanent Fund / Earnings Reserve datasets (8ukj-uapc, ihyb-8qm3). Legislative Finance Division not checked."
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://legaudit.akleg.gov/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "robots.txt binds visitors to content signals and disallows the site for Claude's agents; not read. (2026-12-17 triage, pipeline/auditor-reports/offices.ts)",
+      "blocked": true,
+      "blockedReason": "robots.txt binds visitors to content signals and disallows the site for Claude's agents; not read."
     }
   },
   "summary": "Alaska publishes a machine-readable checkbook, revenue, debt and headcount on Socrata, but only the current year of checkbook data, and its budget PDFs sit on a site the workspace cannot reach."

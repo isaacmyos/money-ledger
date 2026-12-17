@@ -154,6 +154,16 @@
       "update_frequency": "",
       "notes": "Senate Fiscal Agency budget analyses and bill summaries; Open Michigan site ties the checkbook, contracts and legislative links. Executive budget also on https://www.michigan.gov/budget.",
       "dataset_ids": []
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://audgen.michigan.gov/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "WordPress site; its posts API returns no reports. Not built. (2026-12-17 triage, pipeline/auditor-reports/offices.ts)"
     }
   },
   "summary": "Michigan's checkbook is monthly and check-level with bulk reports but sits behind an interactive BusinessObjects viewer, its budgets are PDF only, and no payroll table was found."

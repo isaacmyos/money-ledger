@@ -281,6 +281,12 @@ describe("data/gaps.json", () => {
         blocked.add(`${id} grants`);
         if (data.gaps?.get(`${id} grants`) === undefined) missing.push(`${id} grants`);
       }
+      // So does a state auditor's report list the site can't read, on the Audits page.
+      if (inv.items["auditor_reports"]?.blocked === true) {
+        blocked.add(`${id} auditor_reports`);
+        if (data.gaps?.get(`${id} auditor_reports`) === undefined)
+          missing.push(`${id} auditor_reports`);
+      }
     }
     expect(missing).toEqual([]);
     // And every reason is for a route the inventory marks blocked. Local-government reasons

@@ -1,0 +1,21 @@
+{
+  "worker": "findings-subrecipients-spotcheck",
+  "entries": [
+    {
+      "url": "https://api.fac.gov/passthrough?audit_year=eq.2025&or=(passthrough_name.ilike.*vermont*,passthrough_name.ilike.vt%20*,passthrough_name.ilike.state%20of%20vt*)&select=report_id,award_reference,passthrough_name&order=report_id,award_reference&limit=20000",
+      "label": "FAC spot check: pass-through names containing \"Vermont\" or starting \"VT \" or \"State of VT\", audit year 2025",
+      "path": "data/raw/findings-subrecipients/spotcheck-50-2025.json",
+      "retrieved": "2026-12-17",
+      "sha256": "50fdc57d590fc2b7dbf6bd383bdc7b6d394c77cca180523266c2cb230ccc9dd3",
+      "bytes": 356159
+    },
+    {
+      "url": "https://api.fac.gov/passthrough?audit_year=eq.2025&or=(passthrough_name.ilike.*wyoming*,passthrough_name.ilike.wy%20*,passthrough_name.ilike.state%20of%20wy*)&select=report_id,award_reference,passthrough_name&order=report_id,award_reference&limit=20000",
+      "label": "FAC spot check: pass-through names containing \"Wyoming\" or starting \"WY \" or \"State of WY\", audit year 2025",
+      "path": "data/raw/findings-subrecipients/spotcheck-56-2025.json",
+      "retrieved": "2026-12-17",
+      "sha256": "599dcd9605575d0ef742e0db7e0fafcca0171fe9ea492a4b655c730edf55f2b2",
+      "bytes": 267208
+    }
+  ]
+}

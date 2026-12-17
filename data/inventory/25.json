@@ -181,6 +181,16 @@
       "update_frequency": "weekly",
       "notes": "Stabilization (rainy day) fund datasets (eqrd-tdvi, 5v4s-nq74, b3jr-nhhr), Retirement Benefits (pni4-392n), non-budgeted special revenue funds (p7hv-rwxq, uaqe-2tpk), quasi-government financials (j7hg-9qyq). mass.gov (www.mass.gov) pages return 403 to the workspace.",
       "dataset_ids": []
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://www.mass.gov/orgs/office-of-the-state-auditor",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Home page read; the report list itself not examined yet (not a machine-readable list on the home page). (2026-12-17 triage, pipeline/auditor-reports/offices.ts)"
     }
   },
   "summary": "Massachusetts publishes payment-level spending, payroll, enacted and proposed budgets and tax collections as fully reachable Socrata and XLSX files, among the best of any state."

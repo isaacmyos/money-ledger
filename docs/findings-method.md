@@ -98,6 +98,66 @@ Tests in `tests/findings/` check that every summary is non-empty and at most 40 
 
 **Graded samples.** Every graded sample, with its seed, the findings drawn, the summary shown and the grade and note for each, is in `pipeline/findings/verification/` (`before.json` and `after1.json` to `after8.json`). `pipeline/findings/verify.ts` draws a new sample from the same method.
 
+## Subrecipients
+
+States and cities pass much of their federal money on to others: school districts, counties, nonprofits, colleges and tribes. Those **subrecipients** file single audits of their own when they spend enough federal money, and in each one FAC records, award by award, the **pass-through entity** the money came through. The Audits page shows, for every state, DC and city, by audit year: how many subrecipients filed single audits, how many reported findings, how many of those findings were material weaknesses, significant deficiencies or carried questioned costs, and the largest subrecipients with findings, each linked to its FAC report.
+
+- **Files:** `data/subrecipients/<placeId>.json`, schema `schema/subrecipients.ts`, pipeline `pipeline/findings/subrecipients/`, sources `data/sources/findings-subrecipients.json`, review report `docs/findings-subrecipients-report.md`.
+- **Years:** audit years 2025 and 2024 (`YEARS` in `fetch.ts`). Every 2025 report FAC returned covers a fiscal year that ended in 2025, so an audit year holds the subrecipients' fiscal years that ended in it. The latest year can still grow as late audits arrive.
+
+### What it covers, and what it doesn't
+
+- **Only subrecipients that met the single audit threshold:** $750,000 of federal spending in a year, $1,000,000 for fiscal years that began on or after October 1, 2024. Smaller subrecipients file no single audit and are not here.
+- **Only federal pass-through money.** A single audit covers federal awards; state or city money given to the same organizations is outside it.
+- **Only names that say whose money it was.** A subrecipient counts when one of its awards names the place, or one of its offices, as the pass-through entity, in a spelling the rules below accept. Names given only as initials ("MDE", "DHHS"), and names that put the state's name last ("Department of Education, State of Hawaii"), are not matched. Universities are never the state itself here: their pass-through money is the university's.
+- **Left out on purpose:** each place's own single audits, and, for a state, its own agencies that file separate single audits (FAC entity type "state" in the same state), since they are the state government, not its subrecipients.
+- **Findings** count once each (per report and reference number), and only in programs whose money came through the place: a finding counts when any of its award lines is an award passed through by the place. A flag counts when any of the finding's rows carries it.
+- **The list of the largest** ranks subrecipients with findings by the total federal spending their audit covered (not the part that came through the place: FAC has no amount per pass-through). Other states' governments are counted but not listed, since one audit covers all of their federal spending, and so are auditees whose data FAC doesn't publish (some tribal governments) and any name that reads like a person's (two capitalized words and no word an organization uses; none so far). FAC's auditees are organizations: governments, nonprofits, colleges and tribes.
+- **Counts are records, not scores.** Larger programs get audited more deeply, and auditors split findings differently.
+
+### How the data is built
+
+1. **Fetch** (`fetch.ts`). For each audit year, FAC's `/passthrough` table is read in four groups of name prefixes (each state's name and postal code; "State of ...", "Commonwealth of ..."; each city's name and "City of <name>"; the consolidated governments' names). The prefixes only keep the read inside the API's rate limit; which rows count is decided locally by the rules below. Then FAC's `/general` and `/findings` tables are read whole for the year. Pages run by report id (`report_id=gte.<id>`) because FAC answered offset pages with timeouts. Every page is cached under `data/raw/findings-subrecipients/` with its URL and sha256 in `data/raw-manifests/findings-subrecipients.json`. With the public DEMO_KEY (about ten requests an hour) a year takes about 25 requests; the run waits out the limit and FAC's busy answers (HTTP 429, 502-504) and resumes from the cache.
+2. **Match** (`match.ts`). Each pass-through name is normalized, then matched exactly:
+   - Normalization: accents, case, apostrophes and punctuation go; "&" is "and"; a few abbreviations are spelled out (dept, div, ofc, bd); a leading "the" goes; "State of X", "Commonwealth of X" and "X, State of, ..." become "X"; "City and County of X", "X, City of" and the consolidated governments' own names (Municipality of Anchorage; Metropolitan Government of Nashville and Davidson County; Louisville/Jefferson County Metro Government; City of New York) become "city of X"; "Government of the District of Columbia", "Washington DC" and a leading "DC" become "district of columbia"; "NYS" is "new york state"; any other leading two-letter postal code becomes the state's name.
+   - A **state** matches when the name is the state's name, or the state's name followed by an office word (department, office, division, board, commission, bureau, cabinet, agency, administration, governor, secretary, attorney, executive, treasurer, comptroller, auditor, legislature, supreme, judicial; "state" between them is skipped: "Illinois State Board of Education"), or was filed as "State of X ..." whatever follows.
+   - A **city** matches when the name is "city of X" or starts with it, or is X, or X followed by an office word, **and** the subrecipient is in the city's state (Portland, Charleston and Kansas City are two cities each, and many smaller cities share the big cities' names). So a city's out-of-state subrecipients are not counted; they are listed in the review report.
+   - A name that began with a **postal code** counts only for a subrecipient in that state ("LA Department of ..." is Louisiana's only for a Louisiana auditee; it could be Los Angeles's).
+   - **The alias file** `pipeline/findings/subrecipients/aliases.json` lists, by place, normalized names accepted although the rules don't accept them: mostly agencies whose office word comes last ("Texas Education Agency", "Kentucky Transportation Cabinet", "Minnesota Housing Finance Agency"). Each was checked by hand on December 17, 2026, from every unmatched name filed for four or more subrecipient reports in audit year 2025 (219 accepted); names that appear only in other years, or for fewer reports, are listed in the review report and not yet reviewed. Left out on purpose: universities and university systems, hospitals, nonprofits and associations (a "family health council" is a nonprofit), and public corporations and authorities that are legal entities of their own (housing finance corporations, Virginia Housing). Aliases keep the postal-code and city-state limits.
+   - Nothing is matched by similarity. Every name that starts like a place's (its name, or "city of" and its name) and is neither matched nor aliased is listed in `docs/findings-subrecipients-report.md` with its count of reports (names filed for fewer than three reports are counted, not listed). In audit year 2025, 226,898 pass-through rows matched by the rules and 23,441 through the alias file; in 2024, 276,886 and 27,428. Audit year 2024 has more subrecipients than 2025 for most places (Minnesota: 688 against 594) because 2025's late audits are still arriving.
+3. **Aggregate** (`aggregate.ts`) and **write** (`run.ts`): per place and year, subrecipients by UEI, their findings on the place's awards, the ten largest with findings, and the pass-through names the place's offices filed under (up to 40, with their own counts). Every file is validated against `schema/subrecipients.ts`, which checks that the counts agree with each other and with the list.
+
+### Agency pages
+
+A pass-through name joins an agency page when its key under the agency crosswalk's normalization (`pipeline/agencies/normalize.ts`) equals one of the agency's keys, the same exact rule the agency pages use for the phrases in finding texts; a key two agencies share joins neither (`site/pages/findings-depth-data.ts`). The agency page then shows the subrecipients whose audits name it as the source, by year.
+
+### Spot checks
+
+FAC's search page (app.fac.gov) is closed to programs by its robots.txt and has no pass-through filter, so the counts were checked against an independent read of the same data through the API (`pipeline/findings/subrecipients/spotcheck.ts`): every pass-through row of the year whose name contains the state's name *anywhere*, or starts with its postal code alone or after "State of". Each report that read finds is sorted into counted or the reason it isn't, and the counted subrecipients must equal the file's count.
+
+| State, audit year 2025 | Reports naming the state anywhere | Counted | Name doesn't begin with the state's name | Begins with it but isn't one of its offices | Postal code, auditee in another state | The state's own agencies | Subrecipients counted / in the file |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Vermont | 357 | 246 | 97 | 11 | 2 | 1 | 244 / 244 |
+| Wyoming | 237 | 167 | 47 | 19 | 1 | 3 | 167 / 167 |
+
+Checked December 17, 2026. The names that don't begin with the state's name are almost all its university ("University of Vermont", 56 reports, and spellings of it; "University of Wyoming", 27, and spellings), then towns and counties that add the state to their own name ("Town of Lyndon, Vermont", "Campbell County, Wyoming", "City of Wyoming, Michigan"). The two counts were equal for both states. Vermont's 246 counted reports are 244 subrecipients because some filed more than one report for the year.
+
+## State auditor reports
+
+Each state also has its own auditor: a legislative auditor, an elected state auditor or a comptroller, whose reports go well beyond federal money (program evaluations, special reviews, state-law compliance). Where the office's report list can be read by a program, the Audits page shows its latest reports: title, date, the agencies audited where the list names them, and a link.
+
+- **Files:** `data/auditor-reports/<fips>.json`, schema `schema/auditor-reports.ts`, pipeline `pipeline/auditor-reports/` (readers in `readers.ts`, the triage table in `offices.ts`), sources `data/sources/auditor-reports.json`, raw files `data/raw/auditor-reports/`.
+- **Rule:** a list is read only if it is a JSON feed, a sitemap or a plain HTML list that robots.txt allows, on a site whose terms allow it. No forms, no searches, no logins. Requests are at least two seconds apart.
+- **Built (4):**
+  - **California State Auditor:** its WordPress REST API (`/wp-json/wp/v2/posts`), posts of audit type "Report" (the agencies' responses, type "Recommendation", are left out), with its own agency tags. The site says its information is in the public domain.
+  - **Office of the District of Columbia Auditor:** its WordPress REST API (`/wp-json/wp/v2/report`), reports since 2022. The list tags topics, not one audited agency, so no agency is given. The site marks its content "all rights reserved"; the index holds titles, dates and links only.
+  - **Minnesota Office of the Legislative Auditor:** three plain HTML lists: financial audits by year (`/fad/fdrt<year>.htm`, found from `/fad/fadchrono.htm`), program evaluations (`/ped/stud-chr.htm`) and special reviews (`/sreview/creviews.htm`, which gives the year only), since 2022. An agency is given where the title names it ("Department of Human Services: ..."). The office's website policy encourages linking with the source identified.
+  - **Texas State Auditor's Office:** the "Recent Reports" list on its home page (the full list is a search). The office's policy says its reports are not copyrighted.
+- **Not built (47):** each state's reason is in `pipeline/auditor-reports/offices.ts` and in the `auditor_reports` item of `data/inventory/<fips>.json`. In short: six sites refuse us (robots.txt rules for Claude's agents in Alaska and Vermont; the reports' folder disallowed in Iowa; a bot challenge or block in Kansas, Maine and Mississippi; see `data/gaps.json`, dataset `auditor_reports`, which the Audits page shows); four could not be reached from our network on December 17, 2026 (New Hampshire, Ohio, Oklahoma, Wisconsin); Hawaii's list is a readable JSON API but its terms of use appear only in a browser, so it is held; Georgia, Louisiana, Pennsylvania and South Carolina have sitemaps that list report pages without titles or dates; Nevada has a plain HTML list not yet built; the rest were triaged only as far as their home pages. The six refusals each have a reader-facing entry in `data/gaps.json`; every other state's Audits page links to the office's own site.
+- **Agency pages:** a report joins an agency page when one of the agencies its list names has the agency's key under the crosswalk's normalization, as for pass-through names above.
+
+To rebuild: `NODE_USE_ENV_PROXY=1 npx tsx pipeline/auditor-reports/run.ts` (add `--offline` to rebuild from the cache), then `npx tsx pipeline/auditor-reports/record.ts` to rewrite the inventory items and gap entries from `offices.ts`.
+
 ## Refreshing
 
 The pipeline is run with:
@@ -107,5 +167,7 @@ NODE_USE_ENV_PROXY=1 npx tsx pipeline/findings/run.ts
 ```
 
 It uses the cache when the request URLs are unchanged. When new audits are added, the request URLs change and four new reads are made; the public DEMO_KEY allows about 10 requests an hour.
+
+The subrecipients refresh with `NODE_USE_ENV_PROXY=1 npx tsx pipeline/findings/subrecipients/run.ts` (move `YEARS` in `fetch.ts` when a new audit year fills in), then `npx tsx pipeline/findings/subrecipients/spotcheck.ts` and the table above; review new names in `docs/findings-subrecipients-report.md` and add any agency of the place to `aliases.json`. With a `FAC_API_KEY` the reads take minutes; with the DEMO_KEY, hours.
 
 To summarize new findings, run `npx tsx pipeline/findings/resummarize.ts` (it rewrites `summaries.json` for every finding from the cached text), then rerun `run.ts`. Add `--dump <file>` to get a TSV of each summary with the sentence tier it came from, for review. To re-check accuracy, draw a new sample with `pipeline/findings/verify.ts` and grade it as described in "How summaries are made and checked" above; keep the graded file in `pipeline/findings/verification/`.

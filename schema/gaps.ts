@@ -8,7 +8,10 @@
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
 
-/** "grants": a place's own grant-award dataset (the Grants page's third record, docs/grants-method.md). */
+/**
+ * "grants": a place's own grant-award dataset (the Grants page's third record, docs/grants-method.md).
+ * "auditor_reports": a state auditor's own report list (the Audits page, docs/findings-method.md).
+ */
 export const GAP_DATASETS = [
   "checkbook",
   "budget",
@@ -16,6 +19,7 @@ export const GAP_DATASETS = [
   "local",
   "fiscal",
   "grants",
+  "auditor_reports",
 ] as const;
 export type GapDataset = (typeof GAP_DATASETS)[number];
 

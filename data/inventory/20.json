@@ -129,6 +129,18 @@
       "machine_readable": false,
       "reachable_from_workspace": true,
       "notes": "KanView expenditure and revenue views by account code, agency, function and fund; Division of the Budget population data page and director presentations."
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://www.kslpa.gov/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Answers with a bot challenge (HTTP 403). (2026-12-17 triage, pipeline/auditor-reports/offices.ts)",
+      "blocked": true,
+      "blockedReason": "Answers with a bot challenge (HTTP 403)."
     }
   },
   "summary": "Kansas KanView offers CSV downloads of vendor payments (FY2011-FY2026) and pay by job title, all reachable, though budgets are PDF and downloads need a scripted ASP.NET form."

@@ -158,6 +158,16 @@
       "update_frequency": "",
       "notes": "Fiscal Research Division site not fetched.",
       "ids": []
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://www.auditor.nc.gov/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Home page read; the report list itself not examined yet (not a machine-readable list on the home page). (2026-12-17 triage, pipeline/auditor-reports/offices.ts)"
     }
   },
   "summary": "North Carolina's OpenBudget site is reachable with vendor-payment bulk files (FY2020 to FY2024 Q1 plus a rollup report) and PDF budgets, but payroll data and bulk file URLs need a browser to confirm."

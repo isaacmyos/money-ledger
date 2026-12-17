@@ -133,6 +133,18 @@
       "machine_readable": false,
       "reachable_from_workspace": true,
       "notes": "Open Checkbook search tabs: organization, category, fund, transactions, name. Legislature's OFPR posts fiscal notes and budget tracking."
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://www.maine.gov/audit/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "maine.gov answers with HTTP 403 (request blocked). (2026-12-17 triage, pipeline/auditor-reports/offices.ts)",
+      "blocked": true,
+      "blockedReason": "maine.gov answers with HTTP 403 (request blocked)."
     }
   },
   "summary": "Maine posts machine-readable Excel for annual vendor totals and employee wages by job title (2006-2025), all reachable, while the budget is PDF and payment-level detail is search-only."

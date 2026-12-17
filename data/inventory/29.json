@@ -170,6 +170,16 @@
       "update_frequency": "",
       "notes": "Missouri Accountability Portal (MAP). 'Who is not paying' tax delinquency site also linked. State Auditor (https://auditor.mo.gov) audit reports not checked.",
       "dataset_ids": []
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://auditor.mo.gov/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Home page read; the report list itself not examined yet (not a machine-readable list on the home page). (2026-12-17 triage, pipeline/auditor-reports/offices.ts)"
     }
   },
   "summary": "Missouri gives bulk vendor expenditure and employee pay files back to 2000 and 2007 plus Socrata copies and posts FY2028 department requests, but files are aggregated by vendor and download through ASP.NET postbacks."

@@ -19,9 +19,11 @@ export const API = "https://api.fac.gov";
 
 export const readFindingsManifest = (): Manifest => readManifest(MANIFEST_PATH, "findings");
 
+/** Each manifest is saved under its worker's name: findings, or findings-subrecipients. */
 async function saveManifest(manifest: Manifest): Promise<void> {
-  mkdirSync(dirname(MANIFEST_PATH), { recursive: true });
-  writeFileSync(MANIFEST_PATH, await formatJson(sortedManifest(manifest)));
+  const path = join(ROOT, "data/raw-manifests", `${manifest.worker}.json`);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, await formatJson(sortedManifest(manifest)));
 }
 
 export const PAGE = 20000;

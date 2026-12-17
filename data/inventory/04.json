@@ -151,6 +151,16 @@
       "years": null,
       "update_frequency": null,
       "notes": "JLBC (legislative budget office) publishes appropriations reports, baseline books and monthly fiscal reports."
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://www.azauditor.gov/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Home page read; the report list itself not examined yet (not a machine-readable list on the home page). (2026-12-17 triage, pipeline/auditor-reports/offices.ts)"
     }
   },
   "summary": "Arizona offers bulk fiscal-year checkbook files (huge, reachable via CKAN API) and JLBC budget PDFs, but payroll and ACFR pages block the workspace."

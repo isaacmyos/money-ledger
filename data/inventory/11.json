@@ -142,6 +142,16 @@
       "years": null,
       "update_frequency": null,
       "notes": "OCP Contracts and Procurement Transparency Portal (PASS) with payments, contracts, solicitations; Council budget office (dcbudgetoffice) and Council LIMS not checked."
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://dcauditor.org/",
+      "format": "Report list read by pipeline/auditor-reports (data/auditor-reports/)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Indexed: title, date, agency and link of each report (2026-12-17 triage, pipeline/auditor-reports/offices.ts)."
     }
   },
   "summary": "DC has machine-readable daily vendor payments, contracts and individual salaries via ArcGIS REST, but the approved and proposed budgets are PDF only."

@@ -149,6 +149,16 @@
       "years": null,
       "update_frequency": null,
       "notes": "Transparency site blocks automated access; a browser-based builder should check it for current expenditure and any export."
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://auditor.hawaii.gov/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Its WordPress posts API lists reports with titles, dates and links, but the site's terms of use (portal.ehawaii.gov/terms-of-use.html) appear only in a browser, so they could not be read. Held until they are. (2026-12-17 triage, pipeline/auditor-reports/offices.ts)"
     }
   },
   "summary": "Hawaii's current budget PDFs at budget.hawaii.gov and CKAN datasets (stale 2020) are reachable, while the live transparency (payments) site and HIePRO block the workspace and need a browser."

@@ -150,6 +150,16 @@
       "update_frequency": "",
       "notes": "Senate Finance and Assembly Ways and Means committees are the legislative budget offices (not fetched). Comptroller's State Agency payroll page exists at osc.ny.gov/state-agencies/payroll (this is payroll guidance for agencies, not published pay data).",
       "ids": []
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://www.osc.ny.gov/state-agencies/audits",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "A filtered HTML list; no feed or sitemap found. Not built yet. (2026-12-17 triage, pipeline/auditor-reports/offices.ts)"
     }
   },
   "summary": "New York has a reachable payment-level checkbook with tab-delimited downloads and many Socrata datasets for enacted and executive budgets, tax collections and debt, but no official agency payroll file, and budget.ny.gov is unreachable."

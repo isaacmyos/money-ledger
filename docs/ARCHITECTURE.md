@@ -10,7 +10,7 @@ official sources -> pipeline/<source>/ -> data/ (validated JSON) -> site/build.t
 ```
 
 - **One language:** TypeScript (strict), run with Node 22. No framework. HTML is rendered by plain functions that return strings. A few budget readers call small Python helpers (`python3 -I`, pdfplumber) and `pdftotext` (poppler-utils) for a second, independent reading of PDF budget books.
-- **The contract** is `schema/`: `types.ts` and `validate.ts` for place files, and one file per dataset (`budgets.ts`, `checkbook.ts`, `checkbook-payees.ts`, `payroll.ts`, `workforce.ts`, `pensions.ts`, `flows.ts`, `federal.ts`, `findings.ts`, `gaps.ts`, `mappings.ts`, `agencies.ts`). The pipeline writes only data that validates; the site reads only data that validates (`site/load.ts`).
+- **The contract** is `schema/`: `types.ts` and `validate.ts` for place files, and one file per dataset (`budgets.ts`, `checkbook.ts`, `checkbook-payees.ts`, `payroll.ts`, `workforce.ts`, `pensions.ts`, `flows.ts`, `federal.ts`, `findings.ts`, `subrecipients.ts`, `auditor-reports.ts`, `gaps.ts`, `mappings.ts`, `agencies.ts`). The pipeline writes only data that validates; the site reads only data that validates (`site/load.ts`).
 - **Shared tables** live once: the states and their fiscal years and FAC UEIs in `pipeline/census/states.ts`, the function-to-service table (`FUNCTION_SERVICE`) in `schema/types.ts`, month names in `pipeline/lib/months.ts`, the repository address in `site/repo.ts`.
 
 ## Start here: a map for newcomers
@@ -46,6 +46,8 @@ Each pipeline downloads its raw files into `data/raw/<pipeline>/` (not committed
 | `npm run pipeline:prices` | BLS CPI-U (paused; see `docs/operations.md`) | `data/prices/cpi-u.json` |
 | `npm run pipeline:geo` | Census cartographic boundaries | `data/geo/` |
 | `npm run pipeline:findings` | Federal Audit Clearinghouse findings | `data/findings/` |
+| `npx tsx pipeline/findings/subrecipients/run.ts` | FAC single audits of the organizations each place passed federal money to | `data/subrecipients/`, `docs/findings-subrecipients-report.md` |
+| `npx tsx pipeline/auditor-reports/run.ts` | State auditors' report lists, where a program may read them (4 states) | `data/auditor-reports/` |
 | `npm run pipeline:transparency` | FAC single-audit dates (`fac.ts`), then the scores (`score.ts`) | `data/transparency/fac-single-audit.json`, `scores.json` |
 
 ### Per-place pipelines (one folder per state or city)

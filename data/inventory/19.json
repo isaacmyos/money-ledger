@@ -130,6 +130,18 @@
       "machine_readable": false,
       "reachable_from_workspace": "unknown",
       "notes": "DOM Fiscal Transparency and Planning and Performance Management pages; LSA fiscal publications; agency budget reports at dom.iowa.gov/state-government/state-budget/state-agency-budget-reports."
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://auditor.iowa.gov/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "robots.txt disallows /reports/, where the reports are. (2026-12-17 triage, pipeline/auditor-reports/offices.ts)",
+      "blocked": true,
+      "blockedReason": "robots.txt disallows /reports/, where the reports are."
     }
   },
   "summary": "Iowa has the strongest checkbook of this group, a 26-million-row monthly ledger on its data hub, but the hub is not Socrata and its download endpoint was not confirmed; budgets are PDF."

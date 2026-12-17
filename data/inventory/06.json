@@ -159,6 +159,16 @@
       "years": null,
       "update_frequency": null,
       "notes": "Legislative Analyst's Office (legislative budget office) analyses; State Controller By the Numbers https://bythenumbers.sco.ca.gov/ for local government finance."
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://www.auditor.ca.gov/",
+      "format": "Report list read by pipeline/auditor-reports (data/auditor-reports/)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Indexed: title, date, agency and link of each report (2026-12-17 triage, pipeline/auditor-reports/offices.ts)."
     }
   },
   "summary": "California has bulk checkbook CSVs, an HTML/CSV enacted budget on eBudget and CSV grant awards on data.ca.gov, but payroll and ACFR sit on controller sites that block the workspace."

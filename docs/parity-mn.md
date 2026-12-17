@@ -188,7 +188,7 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
   - the single-audit findings whose text names it.
 - **What's missing:**
   - budget execution and programs (gap 9);
-  - the Legislative Auditor's reports (gap 6);
+  - the Legislative Auditor's reports beyond the agencies their titles name (gap 6, built December 17, 2026: an agency page lists the reports whose title names it, and the subrecipients whose single audits name it as the source of an award);
   - the view toggle after inflation, the agency's rank and share of all payments, and the full filterable payee list on the page (it links to the table of every payee, filtered to the agency).
 - **Coverage:** every place with two of the three layers, 49 places, reviewed (about 2,770 pages; Fort Worth's checkbook names funds, not departments, so it has none); the matches and the names left unmatched are listed in `docs/agencies-report.md`.
 
@@ -301,11 +301,14 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
 **Every Tax Dollar** (`/mn/audit-findings/`, `/audit-findings/`)
 
 - **What's ahead:** every finding in the state government's single audits for FY2025 and FY2024 from the FAC, grouped by federal program, with type, repeat, questioned costs, the auditor's text and links, and filters (material weaknesses, repeats, questioned costs). There's also a national page across all states and cities.
+- **Built December 17, 2026** (gap 6, `docs/findings-method.md`, "Subrecipients" and "State auditor reports"), on the same page:
+  - the single audits of the organizations the state passed federal money to (its subrecipients), by audit year: how many filed, how many reported findings in those programs, their material weaknesses, significant deficiencies and questioned costs, and the ten largest with findings, each linked to its FAC report (Minnesota, audit year 2025: 594 subrecipients, 121 with findings, 192 findings);
+  - the Legislative Auditor's financial audits, program evaluations and special reviews since 2022 (96), the latest eight on the page, with the agency where the title names it;
+  - both on the agency pages they name, in Ask (`get_audits`) and in the place's search.
 - **What's missing:**
-  - the Legislative Auditor's own reports (evaluations, special reviews, state-law compliance);
-  - per-agency audit lists;
-  - audit years before FY2024.
-- **Coverage:** FAC for all 116 places; state-auditor reports nowhere.
+  - the Legislative Auditor's finding counts per report and its reports before 2022;
+  - audit years before FY2024 for the state's own audit, and before 2024 for subrecipients.
+- **Coverage:** FAC findings and subrecipients for all 115 places; state-auditor report indexes for 4 states (California, the District of Columbia, Minnesota, Texas), the rest triaged in `pipeline/auditor-reports/offices.ts`.
 
 ### 8. Closer look (`#/review/<rv-off|rv-pat|rv-how|rv-log>`)
 
@@ -328,8 +331,8 @@ Closer look adds the Federal Audit Clearinghouse bulk data, Secretary of State b
 
 **Every Tax Dollar:** none.
 
-- The FAC pipeline covers only the place's own government, not the subrecipients of its pass-through money.
-- **Coverage:** none.
+- The official half now exists as counts: subrecipients' single audits for every place (gap 6, built December 17, 2026), by year, with the largest subrecipients with findings. Not built: the finding-by-finding list with the auditor's text, links to the state's payments to each entity, and the patterns.
+- **Coverage:** subrecipient counts for all 115 places; no patterns.
 
 ### 9. Workforce (`#/workforce`, `#/workforce/n/<node>`, `#/workforce/job/<title>`)
 
@@ -535,7 +538,7 @@ Ranked by what a resident, reporter or skeptic loses today, weighted by how many
 | 3 | **Grants to organizations** | **(some)** The checkbook's "Grants to organizations" payees, once gap 1 adds payee × category (41). **(all)** USAspending subawards from state and city primes (federal pass-through only, and incomplete). **(some)** State grant databases: 10 machine-readable (CA, MD, VT, NYC, Chicago, Philadelphia, Seattle, Louisville, Nashville, Burlington). **(MN)** Legacy CSV | Yes, `grants`; the ten portals triaged December 16, 2026 (4 built, CA held on terms, 3 recorded as not publishing a usable file, 2 not built yet) | **Built December 16, 2026** (`docs/grants-method.md`) | `schema/grants.ts`, `pipeline/grants/`: three feeders |
 | 4 | **Per-agency pages** joining payments, payees, budget, staff and audits. **Built December 16, 2026** for 24 reviewed places, and December 17 for the other 25 (about 2,770 pages; `docs/agencies-method.md`) | **(some)** Wherever two or more of checkbook (41), budget (100) and payroll (1 now, 29 buildable) exist | Covered by those items; needs an agency name crosswalk per place | **M** | **Yes:** a shared `data/agencies/<id>.json` crosswalk and one page template |
 | 5 | **Fiscal condition:** General Fund balance and forecast, reserve against target, balance sheet, net position, budget against actual | **(all)** ACFRs (states 49 "yes" and cities 36 in inventory; URLs in transparency criterion 8). **(all states)** NASBO Fiscal Survey (General Fund balances, rainy-day funds): **held**, its terms bind by use and allow personal use only. Pew's rainy-day data: **held**, bot challenge. Census cash and security holdings: not fund balances. **(some)** Revenue forecasts and reserve reports (PDF) | `acfr` yes. **Triaged December 16, 2026** (`docs/fiscal-method.md`): no usable national source; reasons in `data/gaps.json` (`fiscal`, 51 entries) | **L** (ACFR extraction), **S–M** (NASBO, only with its written permission) | **Yes:** the planned annual-report extraction (PROJECT.md), with arithmetic checks |
-| 6 | **Audit depth:** state-auditor reports, and findings among the state's subrecipients | **(all)** The FAC's pass-through fields let every place's subrecipient findings come from the existing findings pipeline. **(all states, varied formats)** Legislative or state auditor report lists | FAC needs no triage. Auditor sites appear only under `other_notable`: **needs triage** | **M** (subrecipients), **L** (report indexes) | **Yes** for subrecipients. A light shared "report index" schema for auditor reports |
+| 6 | **Audit depth:** state-auditor reports, and findings among the state's subrecipients | **(all)** The FAC's pass-through fields let every place's subrecipient findings come from the existing findings pipeline. **(all states, varied formats)** Legislative or state auditor report lists | FAC needs no triage. Auditor sites **triaged December 17, 2026** (`auditor_reports` in each state's inventory; 6 refusals in `data/gaps.json`) | **Built December 17, 2026:** subrecipients for all 115 places; report indexes for 4 states | `schema/subrecipients.ts` (`pipeline/findings/subrecipients/`); `schema/auditor-reports.ts` (`pipeline/auditor-reports/`) |
 | 7 | **Search across everything** (agencies, payees, jobs, programs, local governments, reports). **Built December 16, 2026** for agencies, payees, jobs, local governments and tabs (section 13); programs and reports follow their data | **(all)** It's built from the place's own data | n/a | **M** | **Yes:** a build-time per-place search index, lazy-loaded |
 | 8 | **Closer look:** official findings for subrecipients plus statistical patterns | **(all)** FAC. **(some)** Multi-year payees from gap 1. **(all)** IRS 990 (ProPublica or IRS bulk). **(some)** Secretary of State records | Not an inventory item | **L**, plus review time per place | **Partly:** shared screens and unnamed aggregates. Named flags stay case by case and are held for the owner (ops/RULES.md) |
 | 9 | **Budget execution and programs:** spent so far, budget by program | **(MN)** Open Checkbook Budgets. **(some)** Budget portals with actuals (machine-readable `budget_enacted`: 14 states and 20 cities). **(all)** ACFR budget-to-actual schedules (General Fund) | `budget_enacted` and `acfr` | **M** | **Yes:** extend `schema/budgets.ts` with actuals and programs |
@@ -594,6 +597,10 @@ Ranked by what a resident, reporter or skeptic loses today, weighted by how many
 
 - **Subrecipient findings:** the FAC already used by `pipeline/findings` records the pass-through entity for each federal award. Selecting audits whose pass-through is the state yields Minnesota's 1,658-row view for every state at once. That's also the official-findings half of Closer look.
 - **Auditor report indexes:** state auditors' report lists need triage per state.
+- **Status, December 17, 2026: built** (`docs/findings-method.md`, "Subrecipients" and "State auditor reports").
+  - Subrecipients for all 51 states and DC and 64 cities, audit years 2025 and 2024: FAC's `/passthrough`, `/general` and `/findings` tables, pass-through names matched exactly after one normalization or through a reviewed alias file (219 agencies whose office word comes last, such as "Texas Education Agency"); every unmatched name that starts like a place's is in `docs/findings-subrecipients-report.md`. Checked against an independent API read for Vermont (244 of 244) and Wyoming (167 of 167). Covers only subrecipients that met the single audit threshold, and only federal pass-through money; the page says so.
+  - Report indexes for California (WordPress API), the District of Columbia (WordPress API), Minnesota (three HTML lists) and Texas (the home page's recent reports). Six offices refuse automated tools (Alaska and Vermont name Claude's agents in robots.txt; Iowa disallows its reports folder; Kansas, Maine and Mississippi answer with bot blocks); four were unreachable on December 17, 2026; Hawaii's JSON list is held until its terms can be read; the rest are recorded with what was found.
+  - Joined to the agency pages by the crosswalk's exact keys, to Ask (`get_audits`) and to the place's search.
 
 ---
 
@@ -662,9 +669,9 @@ The principle: build the shared framework once, pilot it on Minnesota (where the
 ### After those
 
 1. ~~**Agency pages** (gap 4): the crosswalk and template.~~ Built December 16, 2026 for 24 places and December 17 for the other 25 (see the notes on gap 4). Next: add the Legislative Auditor's reports when gap 6 lands.
-2. **Audits v2** (gap 6):
-   - FAC subrecipient findings for all places (M; it extends `pipeline/findings`). This feeds Closer look's official half.
-   - Then auditor report indexes after triage. Pilot Minnesota's Legislative Auditor, the Texas State Auditor and the California State Auditor.
+2. **Audits v2** (gap 6): built December 17, 2026 (see the notes on gap 6).
+   - ~~FAC subrecipient findings for all places (M; it extends `pipeline/findings`). This feeds Closer look's official half.~~
+   - ~~Auditor report indexes after triage. Pilot Minnesota's Legislative Auditor, the Texas State Auditor and the California State Auditor.~~ Built for those three and the District of Columbia. Next: Nevada's plain HTML list, Hawaii once its terms can be read, and the states triaged only as far as their home pages.
 3. **Fiscal condition** (gap 5): ACFR extraction.
    - Pilot Minnesota first: the original's hand-copied FY2025 ACFR figures are the check.
    - Then Connecticut and one city.

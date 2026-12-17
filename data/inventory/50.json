@@ -161,6 +161,18 @@
       "update_frequency": "",
       "notes": "Joint Fiscal Office publishes tax expenditure reports (biennial), revenue forecasts and appropriation reports.",
       "ids": []
+    },
+    "auditor_reports": {
+      "exists": "yes",
+      "url": "https://auditor.vermont.gov/",
+      "format": "Report list on the office's website",
+      "machine_readable": "unknown (see notes)",
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "robots.txt has a group for Claude's agents that disallows the site; not read. (2026-12-17 triage, pipeline/auditor-reports/offices.ts)",
+      "blocked": true,
+      "blockedReason": "robots.txt has a group for Claude's agents that disallows the site; not read."
     }
   },
   "summary": "Vermont is the richest of this set: its Socrata portal has quarterly vendor payments, salaries with job titles, grants and contracts as downloadable datasets, and the budget detail comes as Excel AFDETA and PDFs."
