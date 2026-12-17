@@ -1,8 +1,7 @@
 // The robots.txt guard (pipeline/lib/fetch/robots.ts), with canned robots.txt bodies: no network.
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cacheFile } from "../pipeline/lib/fetch/index.ts";
 import {
   AGENT_TOKEN,
@@ -17,6 +16,7 @@ import {
   robotsVerdict,
   setRobotsBody,
 } from "../pipeline/lib/fetch/robots.ts";
+import { suiteDir } from "./support/temp.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 
@@ -169,8 +169,7 @@ describe("robots.txt guard", () => {
   });
 
   describe("in the shared checkbook downloader", () => {
-    const root = mkdtempSync(join(tmpdir(), "robots-"));
-    afterAll(() => rmSync(root, { recursive: true, force: true }));
+    const root = suiteDir("robots");
 
     it("refuses before downloading, and serves a verified cache offline without asking", async () => {
       setRobotsBody("https://app.fac.gov", FAC_APP);

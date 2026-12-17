@@ -1,14 +1,14 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { parseJson, parseJsonText, readJson } from "../shared/read-json.ts";
+import { suiteDir } from "./support/temp.ts";
 
 const shape = z.object({ features: z.array(z.object({ total: z.number() })) });
 
 describe("readJson", () => {
-  const dir = mkdtempSync(join(tmpdir(), "json-test-"));
+  const dir = suiteDir("read-json");
 
   it("returns the checked value", () => {
     const path = join(dir, "ok.json");

@@ -3,8 +3,7 @@
 // recomputed from the cached CSVs with a reader of this test's own. The shared file checks (schema,
 // sources, names, redaction log, sums, Census band, unmapped share) are in data.test.ts.
 import { execFileSync } from "node:child_process";
-import { createReadStream, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createReadStream, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
@@ -23,6 +22,7 @@ import {
 } from "../../pipeline/checkbooks/tx-houston/config.ts";
 import { clearingDate } from "../../pipeline/checkbooks/tx-houston/fetch.ts";
 import { agencyName, prorate, sumYear } from "../../pipeline/checkbooks/tx-houston/run.ts";
+import { testDir } from "../support/temp.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -163,7 +163,7 @@ describe("Houston vendor-account folding", () => {
   });
 
   it("folds retainage and clearing lines into their invoice's expense lines", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "hou-"));
+    const dir = testDir("houston");
     const header =
       "Payment Document Number,Fund ID,Fund Name,Department ID,Department Name,WBS ID,WBS Description,GL Account Number,GL Account Description,Vendor Name,Vendor Invoice,Fiscal Year,Clearing Date,Amount,Type of procurement,Purchase Order Number,Purchase Order Item,Contract Number";
     const line = (

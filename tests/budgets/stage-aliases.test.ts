@@ -1,7 +1,6 @@
 // Approved stage-label aliases (pipeline/budgets/lib/stage-aliases.ts): a publisher's shorthand
 // names its stage, only that stage, and only as a whole column header.
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { BudgetCycleFile, BudgetSnapshot } from "../../schema/budgets.ts";
@@ -12,6 +11,7 @@ import {
   loadPlaceAliases,
   STAGE_ALIASES,
 } from "../../pipeline/budgets/lib/stage-aliases.ts";
+import { suiteDir } from "../support/temp.ts";
 
 function cycleWith(
   stage: BudgetSnapshot["stage"],
@@ -210,7 +210,7 @@ describe("stage-label aliases", () => {
 });
 
 describe("place alias files", () => {
-  const dir = mkdtempSync(join(tmpdir(), "aliases-"));
+  const dir = suiteDir("aliases");
   const place = (code: string, file: string, body: string) => {
     mkdirSync(join(dir, code), { recursive: true });
     writeFileSync(join(dir, code, file), body);

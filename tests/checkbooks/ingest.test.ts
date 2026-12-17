@@ -1,9 +1,7 @@
 // Shared ingestion helpers: CSV streaming at any chunk boundary, Socrata paging and its cache,
 // money parsing, rounding that reconciles, and fiscal calendars.
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { readFileSync, writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
 import { apportion, centsToDollars } from "../../pipeline/checkbooks/lib/apportion.ts";
 import { csvRecords, csvRows } from "../../pipeline/checkbooks/lib/csv-stream.ts";
 import {
@@ -24,6 +22,7 @@ import { filesDigest } from "../../pipeline/checkbooks/lib/sources.ts";
 import { jsLiteralToJson, jsonObjectAt } from "../../pipeline/checkbooks/mn/fetch.ts";
 import { setRobotsBody } from "../../pipeline/lib/fetch/robots.ts";
 import { parseCents } from "../../pipeline/lib/money.ts";
+import { suiteDir } from "../support/temp.ts";
 
 async function* chunks(text: string, size: number): AsyncGenerator<string> {
   for (let i = 0; i < text.length; i += size) yield text.slice(i, i + size);
@@ -81,8 +80,7 @@ describe("Socrata", () => {
     expect(decodeURIComponent(soqlUrl(q, { size: 2, index: 3 }))).toMatch(/LIMIT 2 OFFSET 6$/);
   });
 
-  const root = mkdtempSync(join(tmpdir(), "checkbooks-"));
-  afterAll(() => rmSync(root, { recursive: true, force: true }));
+  const root = suiteDir("checkbooks");
 
   it("pages until a short page, caches each page, and reuses the cache offline", async () => {
     const pages = [

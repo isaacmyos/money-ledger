@@ -1,9 +1,8 @@
 // The change summary, on a fixture dataset written to a temporary folder: totals before and after,
 // a new period, a removed period, a settled period that moved, a shrunk file and a corrected source.
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import type { Layer } from "../../pipeline/layers.ts";
 import { series, type Series } from "../../pipeline/refresh/series.ts";
@@ -15,6 +14,7 @@ import {
   render,
   type LayerReport,
 } from "../../pipeline/refresh/summary.ts";
+import { suiteDir } from "../support/temp.ts";
 
 const yearFile = z.object({
   placeId: z.string(),
@@ -53,8 +53,7 @@ const fixture: Layer = {
   method: "docs/REFRESH.md",
 };
 
-const root = mkdtempSync(join(tmpdir(), "refresh-summary-"));
-afterAll(() => rmSync(root, { recursive: true, force: true }));
+const root = suiteDir("refresh-summary");
 
 function write(years: readonly [number, number, boolean][], source: string, pad = 0): void {
   mkdirSync(join(root, "data", "fixture"), { recursive: true });
