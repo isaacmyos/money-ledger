@@ -11,7 +11,7 @@ import type {
   TaxBreakRow,
   TaxBreakTable,
 } from "../../../schema/tax-breaks.ts";
-import { parseJsonText } from "../../lib/read-json.ts";
+import { parseJsonText } from "../../../shared/read-json.ts";
 import { scaledDollars, sumFigures } from "../lib/cells.ts";
 import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
 import { type Fetched } from "../../lib/fetch/index.ts";

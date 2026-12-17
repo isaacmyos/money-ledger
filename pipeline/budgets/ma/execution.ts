@@ -12,7 +12,7 @@
 // behind the Payees tab), the General Fund's payments for budget fiscal year 2025, queried here.
 import { z } from "zod";
 import type { ExecutionTable } from "../../../schema/budgets.ts";
-import { checkJson } from "../../lib/read-json.ts";
+import { checkJson } from "../../../shared/read-json.ts";
 import { soqlCents, sodaQueryUrl } from "../../lib/soda.ts";
 import {
   reconciliation,

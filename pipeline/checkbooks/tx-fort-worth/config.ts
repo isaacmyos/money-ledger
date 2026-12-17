@@ -16,7 +16,7 @@
 // The files are served by the same host (no redirect, no bot protection page, no terms to accept).
 // Requests are spaced at least two seconds apart anyway.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { CENSUS_GIVEN_NAMES } from "../lib/person.ts";
 
 export const FTW = {

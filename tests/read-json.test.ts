@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { parseJson, parseJsonText, readJson } from "../pipeline/lib/read-json.ts";
+import { parseJson, parseJsonText, readJson } from "../shared/read-json.ts";
 
 const shape = z.object({ features: z.array(z.object({ total: z.number() })) });
 

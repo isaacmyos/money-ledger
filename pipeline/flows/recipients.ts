@@ -40,7 +40,7 @@ import type { RecordedContext } from "../lib/fetch/index.ts";
 import type { PlaceRef } from "./places.ts";
 import { apportionTo, sumOf } from "./rounding.ts";
 import { facFileSchema } from "../transparency/audits.ts";
-import { parseJson } from "../lib/read-json.ts";
+import { parseJson } from "../../shared/read-json.ts";
 
 export const FAC_FILE = "data/transparency/fac-single-audit.json";
 

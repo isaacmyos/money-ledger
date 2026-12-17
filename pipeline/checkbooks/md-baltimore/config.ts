@@ -36,7 +36,7 @@
 //
 // Field meanings are in run.ts (checked against the values of every row).
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { CENSUS_GIVEN_NAMES } from "../lib/person.ts";
 
 export const BAL = {

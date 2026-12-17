@@ -43,7 +43,7 @@ import {
   type TrackingRun,
   type TrackingRunSpec,
 } from "./books.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 const OB = "Pennsylvania Office of the Budget";
 const LEGIS = "Pennsylvania General Assembly (palegis.us)";

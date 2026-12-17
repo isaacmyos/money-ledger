@@ -12,7 +12,7 @@ import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { classifyName } from "../lib/person.ts";
 import { GrantPayees } from "../lib/grant-rows.ts";

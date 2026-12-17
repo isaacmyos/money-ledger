@@ -34,7 +34,7 @@ import {
 } from "./config.ts";
 import { acfrRelPath, fetchAcfrs, fetchDallasYear, yearDir, type DallasYearData } from "./fetch.ts";
 import { paced } from "../../lib/fetch/index.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;

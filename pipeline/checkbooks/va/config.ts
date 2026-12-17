@@ -42,7 +42,8 @@
 //   keep them. The files have no payment status: there are no canceled or voided payments to drop.
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import { classifyName } from "../lib/person.ts";
-import { nameKey, readableAgencyName } from "../lib/normalize.ts";
+import { readableAgencyName } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const VA = {
   st: "va",

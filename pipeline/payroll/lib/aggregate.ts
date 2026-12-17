@@ -38,7 +38,7 @@ import type {
   Schedule,
   YearBasis,
 } from "./types.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 import { dollarsToCents } from "../../lib/money.ts";
 
 // ---------- Years ----------

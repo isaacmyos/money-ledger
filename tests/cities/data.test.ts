@@ -12,7 +12,7 @@ import { checkCityFile } from "../../pipeline/cities/invariants.ts";
 import { cityList } from "../../pipeline/cities/list.ts";
 import { POPEST_2010S, SERIES_YEARS, SOURCE_IDS } from "../../pipeline/cities/config.ts";
 import { REVENUE_FIELDS, SPENDING_FIELDS } from "../../pipeline/cities/mapping.ts";
-import { fiscalYearEnding } from "../../pipeline/cities/units.ts";
+import { fiscalYearEnding } from "../../shared/census-years.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));

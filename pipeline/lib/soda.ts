@@ -5,7 +5,7 @@
 import { z } from "zod";
 import type { RawFileEntry } from "./manifest.ts";
 import { fetchPlaceFile, type PlaceContext } from "./place-layer.ts";
-import { checkJson, parseJsonText, readJson } from "./read-json.ts";
+import { checkJson, parseJsonText, readJson } from "../../shared/read-json.ts";
 
 /**
  * `<host>/resource/<dataset>.<format>?$query=...`, the query form-encoded with spaces as "%20",

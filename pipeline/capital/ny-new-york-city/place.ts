@@ -7,7 +7,7 @@
 import { TERMS } from "../lib/terms.ts";
 import { sodaCapital } from "../lib/socrata.ts";
 import type { CapitalPlace } from "../lib/place.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 export const newYorkCity: CapitalPlace = {
   placeId: "3651000",

@@ -13,7 +13,7 @@ import {
 import type { CheckbookFile } from "../../../schema/checkbook.ts";
 import { apportion } from "./apportion.ts";
 import type { CategoryInput } from "./assemble.ts";
-import { nameKey } from "./normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export interface GrantRowInput {
   code: string;

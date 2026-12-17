@@ -19,7 +19,7 @@
 //
 // Field meanings are in run.ts (checked against the values).
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const DC = {
   /** The raw manifest's label ("checkbooks-dc"), kept from the first run. */

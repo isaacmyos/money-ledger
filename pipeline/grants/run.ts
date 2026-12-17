@@ -13,7 +13,7 @@ import { validateSources } from "../../schema/validate.ts";
 import { sha256Hex } from "../lib/hash.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest, type Manifest } from "../lib/manifest.ts";
-import { parseJsonText } from "../lib/read-json.ts";
+import { parseJsonText } from "../../shared/read-json.ts";
 import { readPlaces, type PlaceRef } from "../flows/places.ts";
 import { checkbookFeeder, readGrantRows } from "./checkbook.ts";
 import {

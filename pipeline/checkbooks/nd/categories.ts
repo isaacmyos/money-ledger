@@ -6,7 +6,7 @@
 // from the vendor by `ndPayeeType` below. OMB records no payee type of its own.
 import type { CategoryRule } from "../lib/category-map.ts";
 import { classifyName, looksGovernmental } from "../lib/person.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { EXEMPT_CITY, peopleSoftPersonForm } from "./config.ts";
 
 const STATE_BANK = new Set(["BANK OF ND", "BANK OF NORTH DAKOTA"].map(nameKey));

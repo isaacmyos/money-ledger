@@ -4,7 +4,7 @@
 // (docs/checkbooks-adding-a-state.md, step 2); see the notes beside each constant.
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import type { RatioBand } from "../lib/reconcile.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 const BLOB = "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency";
 

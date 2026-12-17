@@ -13,7 +13,7 @@ import { TERMS } from "../lib/terms.ts";
 import { yearOf } from "../lib/years.ts";
 import { fetchPlaceFile } from "../../lib/place-layer.ts";
 import { toCents } from "../../lib/money.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 const PAGE = "https://data.sandiego.gov/datasets/goods-and-services-contract-spend/";
 const CSV =

@@ -13,7 +13,7 @@
 // which is all the `category` column holds through FY2019) and the agency's name.
 import type { CategoryRule, CodedRow } from "../lib/category-map.ts";
 import { classifyName } from "../lib/person.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { MD_RECORDED_SCHOOL_SYSTEMS, mdCleanName } from "./config.ts";
 
 /** Maryland's 23 counties, as their names begin a payee name ("PRINCE GEORGES COUNTY ..."). */

@@ -12,7 +12,7 @@
 // - amounts include negative lines (refunds and corrections, $63-177 million a year); there is no
 //   payment status field, so nothing is filtered out.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const DE = {
   st: "de",

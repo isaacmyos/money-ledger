@@ -4,7 +4,7 @@
 // as-of date is the resource's own last-modified date from the dataset's record.
 import { z } from "zod";
 import type { ExecutionTable } from "../../../schema/budgets.ts";
-import { checkJson } from "../../lib/read-json.ts";
+import { checkJson } from "../../../shared/read-json.ts";
 import type { ExecutionContext, ExecutionDocSpec } from "./execution.ts";
 import { docId, tableFromSums, type SodaTableSpec } from "./execution-soda.ts";
 

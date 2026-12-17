@@ -7,7 +7,7 @@
 // Payroll and fringe benefits are not in MAP's files, so there are no pay or pension rules.
 import type { CategoryRule } from "../lib/category-map.ts";
 import { classifyName, looksGovernmental } from "../lib/person.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { MO_RECIPIENT_LABELS } from "./config.ts";
 
 const RECIPIENTS = new Set(MO_RECIPIENT_LABELS.map(nameKey));

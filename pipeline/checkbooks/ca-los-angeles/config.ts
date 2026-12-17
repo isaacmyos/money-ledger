@@ -35,7 +35,7 @@
 //   ("HENKELS & MC COY WEST, LLC (47653-2)"); both are stripped before grouping.
 // - Amounts are dollars and cents (a few with a third decimal).
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const LA = {
   /** The raw manifest's label ("checkbooks-la"), kept from the first run. */

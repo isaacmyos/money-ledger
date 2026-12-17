@@ -19,7 +19,7 @@ import type { BudgetLine, BudgetReceipt, BudgetTable } from "../../../schema/bud
 import { figureValue } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import { z } from "zod";
-import { parseJson } from "../../lib/read-json.ts";
+import { parseJson } from "../../../shared/read-json.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 

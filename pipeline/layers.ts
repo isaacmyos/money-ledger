@@ -55,7 +55,7 @@ import { EXECUTION_PLACES } from "./budgets/execution-places.ts";
 import { CAPITAL_PLACES } from "./capital/places.ts";
 import { CONTRACT_PLACES } from "./contracts/places.ts";
 import { TAX_BREAK_PLACES } from "./tax-breaks/places.ts";
-import { checkJson } from "./lib/read-json.ts";
+import { checkJson } from "../shared/read-json.ts";
 import { validateCpi } from "./prices/schema.ts";
 import { checkedDates } from "./refresh/checked.ts";
 import type { Series } from "./refresh/series.ts";

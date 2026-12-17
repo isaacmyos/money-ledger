@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { readJson } from "../pipeline/lib/read-json.ts";
+import { readJson } from "../shared/read-json.ts";
 import { inventoryFileSchema, inventoryPlaceId } from "../schema/inventory.ts";
 
 const DIR = join(import.meta.dirname, "..", "data", "inventory");

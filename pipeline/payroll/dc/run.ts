@@ -35,7 +35,7 @@ import {
   type DcGroup,
   type RateForm,
 } from "./read.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const usd = (cents: number) =>

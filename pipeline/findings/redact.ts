@@ -8,7 +8,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { z } from "zod";
-import { readJsonKeepingKeys } from "../lib/read-json.ts";
+import { readJsonKeepingKeys } from "../../shared/read-json.ts";
 
 export const REDACTIONS_PATH = join(import.meta.dirname, "redactions.json");
 

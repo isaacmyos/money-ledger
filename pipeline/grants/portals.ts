@@ -8,7 +8,7 @@ import type { GrantPortal } from "../../schema/grants.ts";
 import type { Source } from "../../schema/types.ts";
 import { csvRecords } from "../lib/csv.ts";
 import { sodaQueryUrl, soqlCents } from "../lib/soda.ts";
-import { parseJsonText } from "../lib/read-json.ts";
+import { parseJsonText } from "../../shared/read-json.ts";
 import { RAW_REL_DIR, ROOT } from "./config.ts";
 import { fetchCached, type RecordedContext } from "../lib/fetch/index.ts";
 import type { RawFileEntry } from "../lib/manifest.ts";

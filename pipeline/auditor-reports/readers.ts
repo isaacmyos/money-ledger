@@ -3,9 +3,9 @@
 // `get` that caches every response under data/raw/auditor-reports/.
 import { z } from "zod";
 import type { AuditorReport } from "../../schema/auditor-reports.ts";
-import { parseJson } from "../lib/read-json.ts";
+import { parseJson } from "../../shared/read-json.ts";
 import type { ReaderId } from "./offices.ts";
-import { MONTHS } from "../lib/months.ts";
+import { MONTHS } from "../../shared/months.ts";
 
 export type Get = (url: string, file: string) => Promise<string>;
 

@@ -7,7 +7,7 @@ import { z } from "zod";
 import { fetchCached } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { type Manifest, readManifest, sortedManifest } from "../lib/manifest.ts";
-import { parseJson } from "../lib/read-json.ts";
+import { parseJson } from "../../shared/read-json.ts";
 import { facApiKey } from "../lib/useragent.ts";
 
 export const ROOT = join(import.meta.dirname, "..", "..");

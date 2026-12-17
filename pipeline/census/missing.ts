@@ -1,9 +1,9 @@
-// The missing-value rule (pipeline/lib/missing.ts) for Census state records. A record is built one
+// The missing-value rule (shared/missing.ts) for Census state records. A record is built one
 // year at a time, so the rule runs afterwards, over each place's series in one scope: a field with
 // none of its items this year, and a zero amount, is not_reported when the year before held a
 // material amount, or (for debt) when the government is too large to have no debt.
 import type { Amount, FinanceRecord } from "../../schema/types.ts";
-import { missingNote, type AdjacentYear } from "../lib/missing.ts";
+import { missingNote, type AdjacentYear } from "../../shared/missing.ts";
 
 export interface Built {
   record: FinanceRecord;

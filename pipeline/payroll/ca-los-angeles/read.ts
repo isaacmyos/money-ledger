@@ -8,7 +8,7 @@ import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { LA_COLUMNS, LA_EMPLOYMENT_TYPES } from "./config.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 
 const STATUSES = new Set(["ACTIVE", "NOT_ACTIVE", "INACTIVE"]);
 

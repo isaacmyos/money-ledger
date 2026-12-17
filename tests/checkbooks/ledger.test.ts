@@ -18,7 +18,7 @@ import {
 } from "../../schema/checkbook.ts";
 import { assembleYear } from "../../pipeline/checkbooks/lib/assemble.ts";
 import { buildLedgerFile, takeLedgerYears } from "../../pipeline/checkbooks/lib/ledger.ts";
-import { nameKey } from "../../pipeline/checkbooks/lib/normalize.ts";
+import { nameKey } from "../../shared/names.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { buildPayees, type PrivacyConfig } from "../../pipeline/checkbooks/lib/privacy.ts";
 

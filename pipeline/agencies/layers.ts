@@ -9,7 +9,7 @@ import { validateCheckbookFile, type CheckbookFile } from "../../schema/checkboo
 import { validatePlaceFindings, type PlaceFindings } from "../../schema/findings.ts";
 import { validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validatePlaceFile } from "../../schema/validate.ts";
-import { parseJsonText } from "../lib/read-json.ts";
+import { parseJsonText } from "../../shared/read-json.ts";
 
 export interface LayerName {
   /** The layer's own id: a checkbook row id, a budget line key, a payroll agency id. */

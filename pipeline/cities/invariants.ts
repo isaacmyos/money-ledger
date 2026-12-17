@@ -8,7 +8,7 @@ import {
   type Amount,
   type PlaceFile,
 } from "../../schema/types.ts";
-import { isMissingNote } from "../lib/missing.ts";
+import { isMissingNote } from "../../shared/missing.ts";
 import { REVENUE_FIELDS, SPENDING_FIELDS, type CityField } from "./mapping.ts";
 
 function parts<K extends string>(

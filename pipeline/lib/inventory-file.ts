@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { inventoryFileSchema } from "../../schema/inventory.ts";
 import { writeGenerated } from "./generated.ts";
 import { formatJson } from "./json.ts";
-import { checkJson, parseJsonText } from "./read-json.ts";
+import { checkJson, parseJsonText } from "../../shared/read-json.ts";
 
 export const INVENTORY_DIR = join(import.meta.dirname, "..", "..", "data", "inventory");
 

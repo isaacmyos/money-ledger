@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateCheckbookFile } from "../../../schema/checkbook.ts";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { z } from "zod";
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "data");

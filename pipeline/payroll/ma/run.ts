@@ -32,7 +32,7 @@ import {
 } from "./config.ts";
 import { fetchMa } from "./fetch.ts";
 import { readMaDepartments, readMaTotals, readMaYear, type MaYearRows } from "./read.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "Massachusetts Office of the Comptroller, CTHRU Commonwealth of Massachusetts Payroll";

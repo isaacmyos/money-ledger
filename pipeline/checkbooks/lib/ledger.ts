@@ -15,7 +15,7 @@ import {
   type PayeeLedgerFile,
 } from "../../../schema/checkbook-payees.ts";
 import type { CheckbookFile } from "../../../schema/checkbook.ts";
-import { nameKey } from "./normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 /** One year of the ledger, in whole dollars, as assembleYear builds it. */
 export interface LedgerYear {

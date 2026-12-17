@@ -8,7 +8,7 @@ import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { MA_POSITION_TYPES } from "./config.ts";
 import { readSodaRows, soqlCents } from "../../lib/soda.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 
 const COLUMNS = [
   "trans_no",

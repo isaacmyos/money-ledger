@@ -22,7 +22,7 @@ import {
 import type { Source } from "../../../schema/types.ts";
 import { adoptCached } from "../../lib/fetch/index.ts";
 import { manifestSchema, readManifest, type Manifest } from "../../lib/manifest.ts";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { fetchBudgetFile } from "./fetch.ts";
 import { pdfPageCount, pdfPageText } from "../../lib/pdf.ts";
 

@@ -19,10 +19,11 @@ import {
   type AgencyLayer,
   type AliasFile,
 } from "../../schema/agencies.ts";
-import { readableAgencyName, slug as slugOf } from "../checkbooks/lib/normalize.ts";
+import { readableAgencyName } from "../checkbooks/lib/normalize.ts";
+import { slug as slugOf } from "../../shared/names.ts";
 import { findingRefs } from "./findings.ts";
 import type { LayerName, PlaceLayers } from "./layers.ts";
-import { agencyKey } from "./normalize.ts";
+import { agencyKey } from "../../shared/agency-key.ts";
 
 /** Slugs taken by the Payees tab's own pages under /<place>/agencies/. */
 export const RESERVED_SLUGS: ReadonlySet<string> = new Set(["payees", "payee", "data"]);

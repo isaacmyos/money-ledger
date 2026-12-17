@@ -18,7 +18,7 @@ import {
   type ExecutionTable,
 } from "../../../schema/budgets.ts";
 import { csvRecords } from "../../lib/csv.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 import { adoptedBookTotal } from "../lib/execution-book.ts";
 import {
   reconciliation,

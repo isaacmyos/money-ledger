@@ -1,5 +1,5 @@
 // Missing is never zero (review finding B3): a field a government plainly didn't report is
-// not_reported with a note, the same rule for cities and states (pipeline/lib/missing.ts).
+// not_reported with a note, the same rule for cities and states (shared/missing.ts).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -23,7 +23,7 @@ import {
   type RecordInputs,
 } from "../../pipeline/cities/record.ts";
 import type { UnitItem } from "../../pipeline/cities/units.ts";
-import { isMissingNote, missingNote } from "../../pipeline/lib/missing.ts";
+import { isMissingNote, missingNote } from "../../shared/missing.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));

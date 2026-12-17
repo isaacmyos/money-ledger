@@ -16,7 +16,8 @@
 // - Payees the state withholds are named "PROTECTED INFORMATION" (from FY2020) or left blank.
 // - State payroll is in separate "State of Oklahoma Payroll" datasets, not in these files.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey, readableAgencyName } from "../lib/normalize.ts";
+import { readableAgencyName } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const OK = {
   st: "ok",

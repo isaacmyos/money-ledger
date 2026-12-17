@@ -12,8 +12,8 @@ import type { RawFileEntry } from "../../lib/manifest.ts";
 import { isVaGrant } from "./categories.ts";
 import { VA, vaCleanName, vaPayeeKind, type PayeeKind } from "./config.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { readJson } from "../../../shared/read-json.ts";
+import { MONTHS } from "../../../shared/months.ts";
 import { parseCents } from "../../lib/money.ts";
 
 /** FY2003-FY2016: the "Downloadable Data Sets" ZIPs on legacyindex.php. */

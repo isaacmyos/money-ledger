@@ -25,7 +25,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { STATES } from "../../census/states.ts";
-import { parseJson } from "../../lib/read-json.ts";
+import { parseJson } from "../../../shared/read-json.ts";
 import type { Target } from "./targets.ts";
 
 /** Words that, right after a government's name, make the name one of its offices. */

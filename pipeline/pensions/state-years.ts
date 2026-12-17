@@ -16,7 +16,7 @@ import {
   type PensionLevel,
   type StatePensionFile,
 } from "../../schema/pensions.ts";
-import { MATERIAL_SHARE } from "../lib/missing.ts";
+import { MATERIAL_SHARE } from "../../shared/missing.ts";
 import { bulkKey, type Bulk } from "./bulk.ts";
 import { LEVEL_CODES, MEASURES, type Measure } from "./items.ts";
 import { CENSUS_OF_GOVERNMENTS_YEARS, periodLabel } from "./sources.ts";

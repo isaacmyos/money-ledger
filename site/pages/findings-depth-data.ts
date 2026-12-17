@@ -2,12 +2,12 @@
 // (data/subrecipients/) and its state auditor's recent reports (data/auditor-reports/), and how
 // each joins a place's agencies. A pass-through name or a report's agency joins an agency when its
 // key equals one of the agency's keys under the crosswalk's own normalization
-// (pipeline/agencies/normalize.ts): the same exact rule the agency pages use for finding phrases.
+// (shared/agency-key.ts): the same exact rule the agency pages use for finding phrases.
 import type { AgencyEntry } from "../../schema/agencies.ts";
 import type { AuditorReport, AuditorReportsFile } from "../../schema/auditor-reports.ts";
 import type { PassThroughName, SubrecipientsFile } from "../../schema/subrecipients.ts";
 import type { PlaceFile } from "../../schema/types.ts";
-import { agencyKey } from "../../pipeline/agencies/normalize.ts";
+import { agencyKey } from "../../shared/agency-key.ts";
 import type { SiteData } from "./data.ts";
 import { layerFile } from "./extras-data.ts";
 

@@ -25,9 +25,9 @@ import {
 import { fetchNewYork, readSoda } from "./fetch.ts";
 import { agencyName, count, nyPositions, readGroups, text } from "./read.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { sodaMeta } from "../../lib/soda.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;

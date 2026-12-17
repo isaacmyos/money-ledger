@@ -129,7 +129,7 @@ States and cities pass much of their federal money on to others: school district
 
 ### Agency pages
 
-A pass-through name joins an agency page when its key under the agency crosswalk's normalization (`pipeline/agencies/normalize.ts`) equals one of the agency's keys, the same exact rule the agency pages use for the phrases in finding texts; a key two agencies share joins neither (`site/pages/findings-depth-data.ts`). The agency page then shows the subrecipients whose audits name it as the source, by year.
+A pass-through name joins an agency page when its key under the agency crosswalk's normalization (`shared/agency-key.ts`) equals one of the agency's keys, the same exact rule the agency pages use for the phrases in finding texts; a key two agencies share joins neither (`site/pages/findings-depth-data.ts`). The agency page then shows the subrecipients whose audits name it as the source, by year.
 
 ### Spot checks
 

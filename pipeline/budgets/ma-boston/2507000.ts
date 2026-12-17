@@ -57,7 +57,7 @@ import {
 } from "./books.ts";
 import { fileURLToPath } from "node:url";
 import { validatePlaceFile } from "../../../schema/validate.ts";
-import { parseJsonText } from "../../lib/read-json.ts";
+import { parseJsonText } from "../../../shared/read-json.ts";
 
 const OBM = "City of Boston, Office of Budget Management";
 const TERMS =

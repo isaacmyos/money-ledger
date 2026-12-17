@@ -5,7 +5,7 @@
 // step 2); see the notes beside each constant.
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import type { RatioBand } from "../lib/reconcile.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const AZ = {
   st: "az",

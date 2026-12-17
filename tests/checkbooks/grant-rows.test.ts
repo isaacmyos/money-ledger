@@ -10,7 +10,7 @@ import { validateCheckbookGrants } from "../../schema/checkbook-grants.ts";
 import { validatePayeeLedger, type PayeeLedgerFile } from "../../schema/checkbook-payees.ts";
 import { validateCheckbookFile, type CheckbookFile } from "../../schema/checkbook.ts";
 import { buildGrantRowsFile, GrantPayees } from "../../pipeline/checkbooks/lib/grant-rows.ts";
-import { nameKey } from "../../pipeline/checkbooks/lib/normalize.ts";
+import { nameKey } from "../../shared/names.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");

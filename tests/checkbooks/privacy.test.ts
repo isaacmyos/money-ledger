@@ -9,7 +9,7 @@ import {
   classifyPayee,
   type PrivacyConfig,
 } from "../../pipeline/checkbooks/lib/privacy.ts";
-import { nameKey } from "../../pipeline/checkbooks/lib/normalize.ts";
+import { nameKey } from "../../shared/names.ts";
 import { PRIVACY_RULES } from "../../pipeline/checkbooks/lib/rules-text.ts";
 
 const CONFIG: PrivacyConfig = {

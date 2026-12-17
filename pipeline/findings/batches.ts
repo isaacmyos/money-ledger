@@ -14,7 +14,7 @@ import { joinAudits, type JoinedFinding } from "./join.ts";
 import { placeAudits } from "./places.ts";
 import { readSummaries, SUMMARIES_PATH } from "./summaries.ts";
 import { z } from "zod";
-import { readJson } from "../lib/read-json.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const words = (s: string): Set<string> =>
   new Set(

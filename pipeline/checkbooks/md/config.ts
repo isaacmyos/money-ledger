@@ -15,7 +15,8 @@
 // - The dataset's title says "FY2008 to FY2024", but it holds FY2008 to FY2027 (in progress).
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import { classifyName } from "../lib/person.ts";
-import { nameKey, readableAgencyName } from "../lib/normalize.ts";
+import { readableAgencyName } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const MD = {
   st: "md",

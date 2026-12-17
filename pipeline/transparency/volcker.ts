@@ -19,7 +19,7 @@ import { robotsFetch } from "../lib/fetch/robots.ts";
 import { requestHeaders } from "../lib/useragent.ts";
 import type { Source } from "../../schema/types.ts";
 import { z } from "zod";
-import { parseJsonText, readJsonKeepingKeys } from "../lib/read-json.ts";
+import { parseJsonText, readJsonKeepingKeys } from "../../shared/read-json.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { evidenceSchema, type Evidence } from "./evidence.ts";
 

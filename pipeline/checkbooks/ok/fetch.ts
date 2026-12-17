@@ -16,7 +16,7 @@ import {
   type OkYearSource,
 } from "./config.ts";
 import { z } from "zod";
-import { parseJson, readJson } from "../../lib/read-json.ts";
+import { parseJson, readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
 
 export const filePath = (y: OkYearSource, r: OkResource) =>

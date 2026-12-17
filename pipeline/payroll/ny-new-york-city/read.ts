@@ -13,7 +13,7 @@ import {
   NYC_STATUSES,
 } from "./config.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 
 const COLUMNS = [
   "person",

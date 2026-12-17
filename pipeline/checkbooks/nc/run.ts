@@ -14,7 +14,7 @@ import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear } from "../lib/assemble.ts";
 import { checkRules } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, type RatioBand } from "../lib/reconcile.ts";

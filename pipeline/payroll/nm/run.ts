@@ -29,7 +29,7 @@ import {
 } from "./config.ts";
 import { fetchNm } from "./fetch.ts";
 import { readNmBranches, readNmYear, type NmBranchRow, type NmYearRows } from "./read.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 export const NM_BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 

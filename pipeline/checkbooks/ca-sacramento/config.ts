@@ -36,7 +36,7 @@
 //   fetched from it. No group on any of these hosts names our agent or one of Claude's.
 import { classifyName } from "../lib/person.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const SAC = {
   /** The raw manifest's label ("checkbooks-sacramento"), kept from the first run. */

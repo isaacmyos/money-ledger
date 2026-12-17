@@ -14,8 +14,8 @@ import {
 } from "../../schema/agencies.ts";
 import { readLayers } from "../../pipeline/agencies/layers.ts";
 import { buildCrosswalk, RESERVED_SLUGS } from "../../pipeline/agencies/match.ts";
-import { agencyKey } from "../../pipeline/agencies/normalize.ts";
-import { readJson } from "../../pipeline/lib/read-json.ts";
+import { agencyKey } from "../../shared/agency-key.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DATA = join(ROOT, "data");

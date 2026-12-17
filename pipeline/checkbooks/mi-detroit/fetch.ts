@@ -12,7 +12,7 @@ import { DET, csvUrl, itemMetadataUrl, totalsUrl } from "./config.ts";
 import { readTableTotals, type TableTotal } from "../lib/arcgis.ts";
 import { tryHubCsv } from "../lib/hub.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 
 export const csvRelPath = `${DET.rawDir}/${DET.csvFile}`;
 export const totalsRelPath = `${DET.rawDir}/table-totals.json`;

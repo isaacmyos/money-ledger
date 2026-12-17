@@ -23,9 +23,9 @@ import {
   type LocalUnit,
 } from "../../schema/local.ts";
 import type { Amount } from "../../schema/types.ts";
-import { fiscalYearEnding } from "../../pipeline/cities/units.ts";
-import { slug } from "../../pipeline/checkbooks/lib/normalize.ts";
-import { MONTHS } from "../../pipeline/lib/months.ts";
+import { fiscalYearEnding } from "../../shared/census-years.ts";
+import { slug } from "../../shared/names.ts";
+import { MONTHS } from "../../shared/months.ts";
 import {
   barRows,
   card,

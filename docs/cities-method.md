@@ -76,7 +76,7 @@ Each city file holds 13 records, one per Census survey year, oldest first. Cover
 
 ## Missing is never zero: fields a government didn't report
 
-A field with none of its items is a real zero only if the government could plausibly have had none. The rule is in `pipeline/lib/missing.ts`, and the cities pipeline (`pipeline/cities/record.ts`) and the state pipeline (`pipeline/census/missing.ts`) both use it. A field with no items this year is `not_reported`, and its receipt note says why, when either:
+A field with none of its items is a real zero only if the government could plausibly have had none. The rule is in `shared/missing.ts`, and the cities pipeline (`pipeline/cities/record.ts`) and the state pipeline (`pipeline/census/missing.ts`) both use it. A field with no items this year is `not_reported`, and its receipt note says why, when either:
 
 - **The year before:** the same government's same field held at least 1% of its total in the previous survey year: general revenue for revenue fields and debt, and general expenditure for spending fields. A figure that size doesn't drop to nothing in one year. Cities compare with the 2023 Individual Unit File, and states with their own previous year.
 - **Size, for debt only:** the government serves 100,000 people or more. Every state and large city has some debt outstanding.

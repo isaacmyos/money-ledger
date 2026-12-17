@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { validateFlowsPlaceFile } from "../../schema/flows.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
-import { MONTHS } from "../lib/months.ts";
+import { MONTHS } from "../../shared/months.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { AWARD_TYPE_CODES, GOVERNMENT_TAGS } from "./awardTypes.ts";
 import { filtersFor, geography } from "./api.ts";
@@ -15,7 +15,7 @@ import type { RecordedContext } from "../lib/fetch/index.ts";
 import { readPlaces } from "./places.ts";
 import { centsToDollars } from "./rounding.ts";
 import { validatePlaceFile } from "../../schema/validate.ts";
-import { parseJsonText } from "../lib/read-json.ts";
+import { parseJsonText } from "../../shared/read-json.ts";
 
 const CENSUS_YEAR = 2024;
 const PRIOR = { start: "2023-10-01", end: "2024-09-30" };

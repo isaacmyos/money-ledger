@@ -14,7 +14,7 @@ import {
   sdYearDir,
 } from "./config.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
 
 export interface SdYearData {

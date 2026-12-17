@@ -6,7 +6,7 @@
 import type { AuditorReportsFile } from "../../schema/auditor-reports.ts";
 import type { SubrecipientsFile, SubrecipientYear } from "../../schema/subrecipients.ts";
 import type { PlaceFile } from "../../schema/types.ts";
-import { OFFICES } from "../../pipeline/auditor-reports/offices.ts";
+import { STATE_AUDITORS } from "../../shared/state-auditors.ts";
 import { card, grid, jump } from "../ui/components/kit.ts";
 import { dataTable } from "../ui/components/data-table.ts";
 import { dateWords, money } from "../ui/format.ts";
@@ -141,7 +141,7 @@ export function auditorReportsCard(data: SiteData, file: PlaceFile, r: AuditorRe
 
 function noReportsCard(data: SiteData, file: PlaceFile): string {
   if (file.place.kind !== "state") return "";
-  const office = OFFICES.find((o) => o.fips === file.place.id);
+  const office = STATE_AUDITORS.find((o) => o.fips === file.place.id);
   if (office === undefined) return "";
   const gap = data.gaps?.get(`${file.place.id} auditor_reports`);
   const body =

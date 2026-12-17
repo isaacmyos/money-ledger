@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { validateFacFile, type FacEntry } from "../transparency/audits.ts";
 import { z } from "zod";
-import { readJson } from "../lib/read-json.ts";
+import { readJson } from "../../shared/read-json.ts";
 import { cityList } from "../cities/list.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");

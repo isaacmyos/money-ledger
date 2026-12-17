@@ -34,7 +34,7 @@
 // - The yearly total of each file equals the total of the Statewide Expenditure Summary by
 //   Function (ViewActualSummary.aep) for the same year, which is the source_total check.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { classifyName, looksGovernmental } from "../lib/person.ts";
 
 export const NV = {

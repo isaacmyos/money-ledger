@@ -11,7 +11,8 @@
 // - `budget_fiscal_year` is the fiscal year (July to June); period 13 is the closing period
 //   (July and August after the year ends) and period 15 holds year-end adjustments.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { fiscalPeriodMonth, nameKey } from "../lib/normalize.ts";
+import { fiscalPeriodMonth } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const MA = {
   st: "ma",

@@ -10,7 +10,7 @@ import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { KC_COUNTS, ROW_COLUMNS, TOTAL_ROW, type KcColumn } from "./config.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 
 /** One department's counts: null where the cell is empty. */
 export interface KcDepartment {

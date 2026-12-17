@@ -1,7 +1,7 @@
 // The page for one state (or city), in one scope. The first screen answers three questions in
 // plain words: where the money comes from, where it goes and how it has changed. Below: every
 // category, the trend, debt and federal money, each figure with its source one tap away.
-import { isMissingNote } from "../../pipeline/lib/missing.ts";
+import { isMissingNote } from "../../shared/missing.ts";
 import type { FlowsPlaceFile } from "../../schema/flows.ts";
 import {
   FUNCTION_SERVICE,

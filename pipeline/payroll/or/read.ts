@@ -7,7 +7,7 @@
 import type { PositionRow } from "../lib/types.ts";
 import { OR_SAME_DAY, OR_SCHEDULE, OR_SHARED_AGENCY, OR_VOLUNTEER } from "./config.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 
 export interface OrYearRows {
   positions: PositionRow[];

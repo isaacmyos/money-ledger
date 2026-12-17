@@ -12,7 +12,7 @@ import {
   type AgencyCrosswalk,
 } from "../../schema/agencies.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
-import { parseJsonText, readJson } from "../lib/read-json.ts";
+import { parseJsonText, readJson } from "../../shared/read-json.ts";
 import { layerCount, readLayers } from "./layers.ts";
 import { buildCrosswalk } from "./match.ts";
 import { placeArgs } from "../lib/cli.ts";

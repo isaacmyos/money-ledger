@@ -52,7 +52,7 @@ import {
 import { DOCUMENTS, YEARS, ids, type DeYear } from "./documents.ts";
 import { readBillStatus, readRevenueResolution, type BillStatus } from "./status.ts";
 import { readFiscalOverview, readRevenueTable, type SummaryFigure } from "./summary.ts";
-import { monthNumber } from "../../lib/months.ts";
+import { monthNumber } from "../../../shared/months.ts";
 
 type Stage = BudgetSnapshot["stage"];
 

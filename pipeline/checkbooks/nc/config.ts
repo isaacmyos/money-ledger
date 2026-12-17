@@ -31,7 +31,7 @@
 //   information are left out entirely (public assistance, workers' compensation, legal
 //   settlements), and that in other cases "the payee's name has been replaced with a generic term
 //   in place of a specific individual's name". Those generic terms are listed below.
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 
 export const NC = {

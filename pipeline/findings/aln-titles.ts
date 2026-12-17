@@ -12,7 +12,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { z } from "zod";
-import { readJson } from "../lib/read-json.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 export const ALN_TITLES_PATH = join(import.meta.dirname, "aln-titles.json");

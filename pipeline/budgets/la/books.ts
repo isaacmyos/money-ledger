@@ -16,7 +16,7 @@
 import type { BudgetLine, BudgetTable, BudgetValue } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { collapse } from "../lib/normalize.ts";
-import { monthNumber } from "../../lib/months.ts";
+import { monthNumber } from "../../../shared/months.ts";
 
 /** pdftotext prints some books' spaces as control characters and their hyphens as "Ǧ" or "‐". */
 export function clean(text: string): string {

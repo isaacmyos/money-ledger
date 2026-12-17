@@ -6,7 +6,7 @@ import { join } from "node:path";
 import prettier from "prettier";
 import { orderGaps, validateGapsFile, type Gap, type GapDataset } from "../../schema/gaps.ts";
 import { writeGenerated } from "./generated.ts";
-import { parseJsonText } from "./read-json.ts";
+import { parseJsonText } from "../../shared/read-json.ts";
 
 export const GAPS_FILE = join(import.meta.dirname, "..", "..", "data", "gaps.json");
 

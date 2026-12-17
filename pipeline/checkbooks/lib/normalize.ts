@@ -1,28 +1,11 @@
-// Normalization shared by every state: money to whole cents, payee keys for grouping spellings,
-// readable agency names, and slugs. States add their own overrides in pipeline/checkbooks/<st>/.
-import { MONTHS } from "../../lib/months.ts";
+// Normalization shared by every state: money to whole cents, readable agency names and fiscal
+// periods (payee keys and slugs are shared/names.ts). States add their own overrides in their
+// folders under pipeline/checkbooks/.
+import { MONTHS } from "../../../shared/months.ts";
 
 /** Whole dollars from whole millions with one decimal, as some sites publish ("1234.5" → $1,234,500,000). */
 export function millionsToDollars(millions: number): number {
   return Math.round(millions * 10) * 100_000;
-}
-
-/** Grouping key for a payee or agency name: case, punctuation and spacing differences ignored. */
-export function nameKey(name: string): string {
-  return name
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toUpperCase()
-    .replace(/&/g, " AND ")
-    .replace(/[^A-Z0-9]+/g, " ")
-    .replace(/\b(THE)\b/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-/** Lowercase hyphenated id. */
-export function slug(name: string): string {
-  return nameKey(name).toLowerCase().replace(/ /g, "-") || "unnamed";
 }
 
 /** Common abbreviations in state accounting system names, expanded for readers. */

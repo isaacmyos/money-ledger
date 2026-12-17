@@ -25,8 +25,8 @@ import {
   type SubawardYear,
 } from "../../schema/grants.ts";
 import { classifyName, looksGovernmental } from "../checkbooks/lib/person.ts";
-import { nameKey } from "../checkbooks/lib/normalize.ts";
-import { parseJsonText } from "../lib/read-json.ts";
+import { nameKey } from "../../shared/names.ts";
+import { parseJsonText } from "../../shared/read-json.ts";
 import {
   AWARD_COUNT_URL,
   AWARD_URL,

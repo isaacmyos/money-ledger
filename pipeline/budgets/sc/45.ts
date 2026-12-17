@@ -61,7 +61,7 @@ import {
   type Recap,
   type RevenueStatement,
 } from "./readers.ts";
-import { monthNumber } from "../../lib/months.ts";
+import { monthNumber } from "../../../shared/months.ts";
 
 const LSA = "South Carolina Legislative Services Agency (South Carolina Legislature Online)";
 const GOV = "Office of the Governor of South Carolina, Executive Budget Office";

@@ -30,7 +30,7 @@
 // - Amounts are dollars with up to four decimals (about 1,000-4,400 rows a year carry fractions of
 //   a cent); a few rows a year are negative (corrections), $16-74 million a year.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const SF = {
   /** The raw manifest's label ("checkbooks-sf"), kept from the first run. */

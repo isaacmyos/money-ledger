@@ -10,10 +10,9 @@ import {
   fiscalPeriodMonth,
   fiscalYearLabel,
   millionsToDollars,
-  nameKey,
   readableAgencyName,
-  slug,
 } from "../../pipeline/checkbooks/lib/normalize.ts";
+import { nameKey, slug } from "../../shared/names.ts";
 import {
   fetchSoqlPages,
   pagedRecords,

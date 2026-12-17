@@ -26,7 +26,7 @@
 //   settlements); companies are paid under those codes too.
 // - Object numbers are stable; a few objects were renamed over the years (6825 "Grants to
 //   subrecipients" and "Grants to others/subrecipients"), so the rules match the number.
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { CENSUS_GIVEN_NAMES, classifyName } from "../lib/person.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 

@@ -65,7 +65,7 @@ Twelve systems absent from the 2019 sample are added by name in `pipeline/pensio
 
 - A level with no systems (Census flags the count X, or gives no rows: no state-administered systems in the District of Columbia; no local ones in Hawaii, Maine, Mississippi, New Mexico, Wyoming) is `not_applicable`.
 - A figure Census doesn't give (flag N, or no row) is `not_reported`, with a note.
-- A reported zero is `not_reported`, with a note, when the same figure was at least 1% of the state's total the year before (the rule in `pipeline/lib/missing.ts`). This catches South Dakota's state systems with no active members in 2021 after 41,325 in 2020, and four local figures: Alaska's active members (2019) and government contributions (2021, after $75 million), and South Dakota's active members (2016) and beneficiaries (2017). The state-and-local total that includes such a figure is not reported either.
+- A reported zero is `not_reported`, with a note, when the same figure was at least 1% of the state's total the year before (the rule in `shared/missing.ts`). This catches South Dakota's state systems with no active members in 2021 after 41,325 in 2020, and four local figures: Alaska's active members (2019) and government contributions (2021, after $75 million), and South Dakota's active members (2016) and beneficiaries (2017). The state-and-local total that includes such a figure is not reported either.
 - A system missing from a year's unit file has no entry for that year; it is never a zero.
 
 ## Reconciliation

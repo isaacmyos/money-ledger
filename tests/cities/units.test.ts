@@ -16,7 +16,8 @@ import { parseSubEst } from "../../pipeline/cities/popest.ts";
 import { checkSchoolTable, type DependentSystem } from "../../pipeline/cities/schools.ts";
 import { selectCities } from "../../pipeline/cities/select.ts";
 import { readSheetRecords } from "../../pipeline/cities/sheet.ts";
-import { fiscalYearEnding, parseDirectory, parseUnitItems } from "../../pipeline/cities/units.ts";
+import { parseDirectory, parseUnitItems } from "../../pipeline/cities/units.ts";
+import { fiscalYearEnding } from "../../shared/census-years.ts";
 
 describe("Census directory and item files", () => {
   const pid = (id: string, name: string, place: string, fy: string, yy: string) =>

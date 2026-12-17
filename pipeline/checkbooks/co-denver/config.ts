@@ -11,7 +11,7 @@
 //
 // Field meanings are in fetch.ts and run.ts (checked against the values of every file).
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { arcgisStatisticsUrl } from "../../lib/arcgis.ts";
 
 export const DEN = {

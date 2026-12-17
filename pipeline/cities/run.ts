@@ -19,7 +19,7 @@ import { CENSUS_YEARS } from "../census/years.ts";
 import { fetchCached, type FetchContext, type Fetched } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
-import { MONTHS } from "../lib/months.ts";
+import { MONTHS } from "../../shared/months.ts";
 import { findEntry, readZip } from "../lib/zip.ts";
 import {
   CITY_LIST_PATH,
@@ -66,7 +66,6 @@ import { selectCities, type CityChoice } from "./select.ts";
 import { understatementsFor } from "./understated.ts";
 import {
   directoryFileFor,
-  fiscalYearEnding,
   isCity,
   isCounty,
   parseDirectory,
@@ -74,6 +73,7 @@ import {
   type Government,
   type UnitItems,
 } from "./units.ts";
+import { fiscalYearEnding } from "../../shared/census-years.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const log = (line: string) => console.log(`[cities] ${line}`);

@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { STATES } from "../census/states.ts";
 import { cityList } from "../cities/list.ts";
-import { parseJson } from "./read-json.ts";
+import { parseJson } from "../../shared/read-json.ts";
 
 export interface Place {
   id: string;

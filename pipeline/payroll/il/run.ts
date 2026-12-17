@@ -43,7 +43,7 @@ import {
   readIlTotals,
   type IlRow,
 } from "./read.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
 const millions = (cents: number) =>

@@ -42,7 +42,7 @@
 //
 // Field meanings are in run.ts (checked against the values).
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { classifyName } from "../lib/person.ts";
 
 export const ANC = {

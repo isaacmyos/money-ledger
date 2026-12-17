@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { GAP_REASON_LABELS, type Gap } from "../../schema/gaps.ts";
 import { inventoryFileSchema, inventoryPlaceId } from "../../schema/inventory.ts";
 import { readPlaces } from "../flows/places.ts";
-import { checkJson, parseJsonText } from "../lib/read-json.ts";
+import { checkJson, parseJsonText } from "../../shared/read-json.ts";
 import { searchOnlyText, TRIAGE, TRIAGE_DATE, type ContractsTriage } from "./triage.ts";
 import { GAPS_FILE, gapsWithDataset } from "../lib/gaps-file.ts";
 import { checkOnly, writeGenerated } from "../lib/generated.ts";

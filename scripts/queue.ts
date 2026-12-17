@@ -5,7 +5,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { checkOnly, writeGenerated } from "../pipeline/lib/generated.ts";
-import { readJson } from "../pipeline/lib/read-json.ts";
+import { readJson } from "../shared/read-json.ts";
 import {
   inventoryFileSchema,
   inventoryPlaceId,

@@ -20,6 +20,7 @@ const CHECKED = [
   "!/pipeline/",
   "!/schema/",
   "!/scripts/",
+  "!/shared/",
   "!/site/",
   "!/tests/",
   "!/*.js",

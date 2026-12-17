@@ -43,8 +43,8 @@ import {
   type SacYear,
 } from "./read.ts";
 import { arcgisLayer } from "../../lib/arcgis.ts";
-import { readJson } from "../../lib/read-json.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { readJson } from "../../../shared/read-json.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Sacramento, HR Payroll Dataset";

@@ -5,7 +5,7 @@
 // `vendor_st` the payee's mailing state (blank for a state employee, per the column description),
 // and `expense` the year's cash paid to that vendor within the row, net of overpayments and refunds.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const OR = {
   st: "or",

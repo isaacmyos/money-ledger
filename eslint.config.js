@@ -12,6 +12,7 @@ export default tseslint.config(
       "!pipeline/",
       "!schema/",
       "!scripts/",
+      "!shared/",
       "!site/",
       "!tests/",
       "!*.js",

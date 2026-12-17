@@ -24,7 +24,7 @@
 //   aid, tax distributions and most grants are absent. They are not read.
 import { classifyName } from "../lib/person.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const ND = {
   st: "nd",

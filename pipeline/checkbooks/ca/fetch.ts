@@ -23,7 +23,7 @@ import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { CA, fileYear } from "./config.ts";
 import { fastCsvRows } from "./fast-csv.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
 
 export type FileKind = "spending" | "vendor" | "dept";

@@ -10,7 +10,8 @@ import {
   type CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import { apportion, centsToDollars } from "./apportion.ts";
-import { fiscalYearLabel, nameKey, slug } from "./normalize.ts";
+import { fiscalYearLabel } from "./normalize.ts";
+import { nameKey, slug } from "../../../shared/names.ts";
 import type { PayeeTotals } from "./privacy.ts";
 import { collectLedgerYear, type LedgerYear } from "./ledger.ts";
 import { collectGrantRows } from "./grant-rows.ts";

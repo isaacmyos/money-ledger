@@ -6,11 +6,11 @@ import { execFileSync } from "node:child_process";
 export interface Provenance {
   /** The commit checked out, or null outside a git checkout (some deploy hosts). */
   commit: string | null;
-  /** Input files (data/, site/, schema/) that differ from that commit, or null when git can't say. */
+  /** Input files (data/, site/, schema/, shared/) that differ from that commit, or null when git can't say. */
   uncommitted: string[] | null;
 }
 
-const INPUTS = ["data", "site", "schema"];
+const INPUTS = ["data", "site", "schema", "shared"];
 
 function git(root: string, args: string[]): string | null {
   try {

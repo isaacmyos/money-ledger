@@ -18,7 +18,7 @@ import {
   type FacRow,
 } from "./auditee.ts";
 import { z } from "zod";
-import { parseJson } from "../lib/read-json.ts";
+import { parseJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MANIFEST = join(ROOT, "data/raw-manifests/transparency.json");

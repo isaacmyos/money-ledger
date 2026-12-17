@@ -22,7 +22,7 @@ import {
   type CheckbookGrantYear,
   type GrantsFile,
 } from "../../schema/grants.ts";
-import { parseJsonText } from "../lib/read-json.ts";
+import { parseJsonText } from "../../shared/read-json.ts";
 import { ROOT } from "./config.ts";
 
 /** A source code's own name that says the payment is a grant or aid to someone outside. */

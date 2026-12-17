@@ -53,7 +53,7 @@ import { parseSummary, type SummaryYear } from "./summary.ts";
 import { buildSystem, type BuiltSystem } from "./systems.ts";
 import { parseUnitFile, type UnitSystem } from "./units.ts";
 import { cityList } from "../cities/list.ts";
-import { readJson } from "../lib/read-json.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const MANIFEST_PATH = join(REPO, "data/raw-manifests/pensions.json");

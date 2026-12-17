@@ -4,7 +4,7 @@
 // which only local runs and tests may use (the handler refuses to answer without Redis unless
 // ASK_ALLOW_MEMORY=1).
 import type { z } from "zod";
-import { parseJson } from "../../pipeline/lib/read-json.ts";
+import { parseJson } from "../../shared/read-json.ts";
 
 export interface Store {
   readonly redis: boolean;

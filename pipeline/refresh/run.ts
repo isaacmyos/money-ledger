@@ -13,7 +13,7 @@ import {
 import { join, matchesGlob, relative } from "node:path";
 import { z } from "zod";
 import { SHARED_OUTPUTS, SHARED_TESTS, type Layer, type Need } from "../layers.ts";
-import { parseJsonText } from "../lib/read-json.ts";
+import { parseJsonText } from "../../shared/read-json.ts";
 import { FETCH_MODE_ENV, fetchModeEnv, type FetchMode } from "../lib/fetch/mode.ts";
 import { commandLine, type Invocation } from "./plan.ts";
 import { expand, hashFile, readOutput, takeSnapshot } from "./snapshot.ts";

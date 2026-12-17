@@ -13,7 +13,7 @@ The crosswalk, `data/agencies/<id>.json` (schema: `schema/agencies.ts`), says wh
 
 Nothing is fuzzy-matched. Two names are one agency only when:
 
-1. **their keys are equal** after the one normalization (`pipeline/agencies/normalize.ts`), or
+1. **their keys are equal** after the one normalization (`shared/agency-key.ts`), or
 2. **the place's alias file lists them together** (`pipeline/agencies/aliases/<id>.json`), reviewed by a person.
 
 The normalization sets aside only what never tells two agencies apart:

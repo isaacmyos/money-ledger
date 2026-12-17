@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { BUDGET_STAGES, type BudgetStage } from "../../../schema/budgets.ts";
 import { z } from "zod";
-import { parseJson } from "../../lib/read-json.ts";
+import { parseJson } from "../../../shared/read-json.ts";
 
 export interface StageAlias {
   /** Matches the whole column header, as printed. */

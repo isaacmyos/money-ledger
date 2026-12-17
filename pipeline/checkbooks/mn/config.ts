@@ -9,7 +9,7 @@
 // so this pipeline reads them from there, records their sha256, and cites MMB as the original.
 import type { CheckbookCategory } from "../../../schema/checkbook.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const MN = {
   st: "mn",

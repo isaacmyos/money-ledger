@@ -5,7 +5,7 @@
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
-import { nameKey } from "../../pipeline/checkbooks/lib/normalize.ts";
+import { nameKey } from "../../shared/names.ts";
 import { askData } from "../../site/ask/facts.ts";
 import { memoryFacts } from "../../site/ask/handler.ts";
 import { isError, type Facts } from "../../site/ask/tools/define.ts";

@@ -5,7 +5,7 @@
 // color. The same values sit in a list one tap away, which is also the easiest way to use the map
 // on a phone, where the small Northeast states are tiny.
 import { fileURLToPath } from "node:url";
-import { readJson } from "../../../pipeline/lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { geoFileSchema, type GeoState } from "../../../schema/geo.ts";
 import { esc, heading, num, type HeadingLevel } from "../html.ts";
 

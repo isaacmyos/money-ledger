@@ -9,7 +9,7 @@ import {
   type ContractGroup,
   type ContractPeriod,
 } from "../../../schema/contracts.ts";
-import { nameKey } from "../../checkbooks/lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { classifyName, looksGovernmental } from "../../checkbooks/lib/person.ts";
 
 /** One row of a source, or one group of rows the publisher's server summed. */

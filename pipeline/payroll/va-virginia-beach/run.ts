@@ -26,8 +26,8 @@ import { fetchVirginiaBeach, readCount } from "./fetch.ts";
 import { readVbPages, vbPositions, type VbRow } from "./read.ts";
 import { z } from "zod";
 import { arcgisLayer, readArcgisRows } from "../../lib/arcgis.ts";
-import { readJson } from "../../lib/read-json.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { readJson } from "../../../shared/read-json.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const titleCase = (s: string) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());

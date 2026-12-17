@@ -8,7 +8,7 @@
 // row in the payee list, never a person's privacy.
 import { join } from "node:path";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 
 export type NameKind = "person" | "organization" | "unknown";
 export interface NameVerdict {

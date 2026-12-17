@@ -17,7 +17,7 @@
 // - readApproval, readVote, readIntroducedBy: dates and votes from the House and Senate Journals
 //   and the bill.
 import { figureValue } from "../lib/layout.ts";
-import { monthNumber } from "../../lib/months.ts";
+import { monthNumber } from "../../../shared/months.ts";
 
 export interface Figure {
   value: number;

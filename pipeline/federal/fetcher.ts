@@ -2,7 +2,7 @@
 // name derived from its URL (./manifest.ts).
 import { z } from "zod";
 import { fetchCached, type FetchContext } from "../lib/fetch/index.ts";
-import { parseJson } from "../lib/read-json.ts";
+import { parseJson } from "../../shared/read-json.ts";
 import { cachePathOf } from "./manifest.ts";
 
 /** Treasury's API answers within seconds; a minute means it is stuck. */

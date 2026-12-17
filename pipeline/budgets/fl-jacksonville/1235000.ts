@@ -46,7 +46,7 @@ import type {
 import { quotedEvent, totalOf, type TableMeta } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { bookTable, type RowSpec } from "./books.ts";
-import { monthNumber } from "../../lib/months.ts";
+import { monthNumber } from "../../../shared/months.ts";
 
 const PUBLISHER = "City of Jacksonville, Finance and Administration, Budget Office";
 const COUNCIL = "City of Jacksonville, City Council, Finance Committee";

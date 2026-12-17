@@ -29,7 +29,7 @@ import { figureValue } from "../lib/layout.ts";
 import { collapse } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
 import { z } from "zod";
-import { parseJson } from "../../lib/read-json.ts";
+import { parseJson } from "../../../shared/read-json.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 

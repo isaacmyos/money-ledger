@@ -8,7 +8,7 @@
 // including its budget books and ACFRs), /*/ctl/, /DesktopModules/, /admin/ and other system paths,
 // with Crawl-delay: 2. No group names our agent or any of Claude's. /Government/ and
 // /Departments/ pages are not disallowed. Requests are spaced five seconds apart.
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 
 export const MAN = {

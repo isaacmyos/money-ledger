@@ -6,7 +6,7 @@ import type { AgencyEntry } from "../../schema/agencies.ts";
 import type { ContractDataset, ContractPeriod, ContractsFile } from "../../schema/contracts.ts";
 import type { Gap } from "../../schema/gaps.ts";
 import type { PlaceFile } from "../../schema/types.ts";
-import { agencyKey } from "../../pipeline/agencies/normalize.ts";
+import { agencyKey } from "../../shared/agency-key.ts";
 import type { SiteData } from "./data.ts";
 import { layerFile } from "./extras-data.ts";
 import { agencyKeyOwners, agencyKeysOf, placeWords } from "./findings-depth-data.ts";

@@ -26,7 +26,7 @@
 //   reimbursements, retirees' rollovers, election officials, referees); the shared detector
 //   withholds their names.
 // - Negative lines (credits) are netted; there is no void or cancel flag.
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { classifyName } from "../lib/person.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 

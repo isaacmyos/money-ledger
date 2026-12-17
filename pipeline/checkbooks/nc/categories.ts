@@ -7,7 +7,7 @@
 // body aid to local governments. The state's own "GOV" grant accounts (GOV FORMULA GRANTS and so
 // on) are its accounts for grants to governmental units.
 import type { CategoryRule } from "../lib/category-map.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { looksGovernmental } from "../lib/person.ts";
 import { NC_BULK_LABELS, NC_PRIVACY, NC_WITHHELD_LABELS } from "./config.ts";
 

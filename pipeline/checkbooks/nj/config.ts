@@ -17,7 +17,8 @@
 // - Reimbursement entries ("STATE AID PAYTMENTS REIMBURSE", "SAL WAG OTH RELATED PAY REIMB") are
 //   negative amounts that offset charges recorded elsewhere in the same year, $9-18 billion a year.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey, readableAgencyName } from "../lib/normalize.ts";
+import { readableAgencyName } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const NJ = {
   st: "nj",

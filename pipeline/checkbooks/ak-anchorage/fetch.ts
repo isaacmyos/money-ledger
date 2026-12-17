@@ -24,7 +24,7 @@ import {
   arcgisStatsAnswer,
   readArcgis,
 } from "../../lib/arcgis.ts";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
 
 /** Requests spaced ANC.minIntervalMs apart (the client's retries included). */

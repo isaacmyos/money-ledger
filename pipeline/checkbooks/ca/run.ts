@@ -39,7 +39,7 @@ import {
   fileYear,
 } from "./config.ts";
 import { ensureAllAggregates, sidecarPath, sidecarSchema, type Sidecar } from "./fetch.ts";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;

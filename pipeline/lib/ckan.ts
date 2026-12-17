@@ -3,7 +3,7 @@
 import { z } from "zod";
 import type { RawFileEntry } from "./manifest.ts";
 import { fetchPlaceFile, type PlaceContext } from "./place-layer.ts";
-import { checkJson, readJson } from "./read-json.ts";
+import { checkJson, readJson } from "../../shared/read-json.ts";
 
 export const ckanAnswer = z.object({
   success: z.boolean(),

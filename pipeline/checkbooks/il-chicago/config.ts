@@ -29,7 +29,7 @@
 //   listed under the person's name, so the name detector (lib/person.ts) decides who is a person.
 // - Amounts are dollars and cents; a few rows are negative (corrections), under $0.1 million a year.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const CHI = {
   /** The raw manifest's label ("checkbooks-chicago"), kept from the first run. */

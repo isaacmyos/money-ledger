@@ -14,7 +14,7 @@ import {
   type ExecutionLine,
   type ExecutionTable,
 } from "../../../schema/budgets.ts";
-import { checkJson } from "../../lib/read-json.ts";
+import { checkJson } from "../../../shared/read-json.ts";
 import { sodaQueryUrl } from "../../lib/soda.ts";
 import type { ExecutionContext, ExecutionDocSpec } from "./execution.ts";
 import { normalizeLabel } from "./normalize.ts";

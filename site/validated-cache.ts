@@ -11,7 +11,7 @@ import { readFile, stat } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
-import { parseJson, parseJsonText } from "../pipeline/lib/read-json.ts";
+import { parseJson, parseJsonText } from "../shared/read-json.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = join(ROOT, "node_modules", ".cache", "every-tax-dollar", "validated.json");

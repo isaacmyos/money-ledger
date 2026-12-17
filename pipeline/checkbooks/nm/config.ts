@@ -20,7 +20,7 @@
 //   mapped to the shared categories from the state's own codes.
 // - The all-branches file is, row for row, the Executive, Judicial and Legislative branch files
 //   together (checked for FY2025); the branch files give the independent source total.
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 
 export const NM = {

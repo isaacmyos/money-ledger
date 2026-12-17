@@ -7,7 +7,7 @@
 import type { EarningsRow, PositionRow, Schedule } from "../lib/types.ts";
 import { BAL_COLUMNS, HOURLY_BELOW, ROW_FIELDS } from "./config.ts";
 import { arcgisAnswer, arcgisCount, arcgisLayer, readArcgis } from "../../lib/arcgis.ts";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { dollarsToCents } from "../../lib/money.ts";
 
 /** One group of the statistics answer. */

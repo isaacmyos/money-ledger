@@ -30,7 +30,7 @@
 //   time vendor" and others), with no name.
 // - Amounts are dollars and cents; 4-5% of lines a year are negative (retainage, credits, reversals).
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const HOU = {
   /** The raw manifest's label ("checkbooks-houston"), kept from the first run. */

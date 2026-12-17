@@ -3,7 +3,7 @@
 // the column labeled "program" holds the agency ("Dept. of Social Services") and the column labeled
 // "department" holds the program or appropriation ("Medicaid"). See docs/checkbooks-adding-a-state.md.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const CT = {
   st: "ct",

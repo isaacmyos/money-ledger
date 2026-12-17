@@ -15,7 +15,7 @@ import { validateSources } from "../../schema/validate.ts";
 import { fetchCached, type FetchContext, type Fetched, type FetchRequest } from "./fetch/index.ts";
 import { writeJsonIfChanged } from "./json.ts";
 import { readManifest, sortedManifest } from "./manifest.ts";
-import { readJson } from "./read-json.ts";
+import { readJson } from "../../shared/read-json.ts";
 import { z } from "zod";
 import { placeArgs } from "./cli.ts";
 

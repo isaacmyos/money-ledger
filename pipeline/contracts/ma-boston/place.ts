@@ -5,7 +5,7 @@
 // begin date, the dataset's own year field. Summed on the portal's server with two SQL queries,
 // one grouped and one by year, which must agree.
 import { z } from "zod";
-import { checkJson, parseJsonText } from "../../lib/read-json.ts";
+import { checkJson, parseJsonText } from "../../../shared/read-json.ts";
 import type { ContractRow } from "../lib/aggregate.ts";
 import { buildDataset, checkTotals, totalsOf } from "../lib/build.ts";
 import type { ContractsPlace } from "../lib/place.ts";

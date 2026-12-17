@@ -24,7 +24,7 @@ import {
 import type { Source } from "../../../schema/types.ts";
 import { validateSources } from "../../../schema/validate.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
-import { parseJsonText } from "../../lib/read-json.ts";
+import { parseJsonText } from "../../../shared/read-json.ts";
 import { uniqueIds, type YearDetail, type YearResult } from "./aggregate.ts";
 import type { YearBasis } from "./types.ts";
 import type { PayrollPlace } from "./fetch.ts";

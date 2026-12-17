@@ -32,7 +32,7 @@ import {
 } from "./rulings.ts";
 import { changeLog } from "./changelog.ts";
 import { geoFileSchema } from "../../schema/geo.ts";
-import { readJson } from "../lib/read-json.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 export interface Change {
   fips: string;

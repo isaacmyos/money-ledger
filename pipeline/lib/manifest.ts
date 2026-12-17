@@ -2,7 +2,7 @@
 // that it is byte-for-byte the file the pipeline used.
 import { existsSync } from "node:fs";
 import { z } from "zod";
-import { readJson } from "./read-json.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 /** One downloaded file. Keys in the order the files are written, so a reread rewrites nothing. */
 export const rawFileEntrySchema = z.strictObject({

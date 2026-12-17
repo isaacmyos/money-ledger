@@ -22,7 +22,7 @@ import { cacheFile, type FetchContext, paced } from "../../lib/fetch/index.ts";
 import { SAC, SAC_ACFR, yearWhere } from "./config.ts";
 import { arcgisQueryUrl, refuseArcgisError } from "../../lib/arcgis.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
 
 const COUNT = {

@@ -12,7 +12,7 @@ import type { PayeeLedgerAgency, PayeeLedgerFile } from "../../schema/checkbook-
 import { INDIVIDUALS_LABEL, type CheckbookFile } from "../../schema/checkbook.ts";
 import { agencyWords, capitalWord } from "./agency-words.ts";
 import type { Amount } from "../../schema/types.ts";
-import { nameKey, slug } from "../../pipeline/checkbooks/lib/normalize.ts";
+import { nameKey, slug } from "../../shared/names.ts";
 import {
   barRows,
   card,

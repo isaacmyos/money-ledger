@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { validatePayeeLedger } from "../../schema/checkbook-payees.ts";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { GRANT_RECIPIENT_ROWS, validateGrantsFile, type GrantsFile } from "../../schema/grants.ts";
-import { nameKey } from "../../pipeline/checkbooks/lib/normalize.ts";
+import { nameKey } from "../../shared/names.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { grantCodeVerdict } from "../../pipeline/grants/checkbook.ts";
 

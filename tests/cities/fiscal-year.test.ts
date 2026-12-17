@@ -10,7 +10,7 @@ import { sha256Hex } from "../../pipeline/lib/hash.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { findEntry, readZip } from "../../pipeline/lib/zip.ts";
 import { cityList } from "../../pipeline/cities/list.ts";
-import { fiscalYearEnding } from "../../pipeline/cities/units.ts";
+import { fiscalYearEnding } from "../../shared/census-years.ts";
 
 interface Case {
   city: string;

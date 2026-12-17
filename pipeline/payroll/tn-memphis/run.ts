@@ -27,8 +27,8 @@ import {
 import { fetchMemphis, readCount, readCountsBy } from "./fetch.ts";
 import { memPositions, readMemGroups, type MemGroup } from "./read.ts";
 import { arcgisItem, arcgisLayer } from "../../lib/arcgis.ts";
-import { readJson } from "../../lib/read-json.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { readJson } from "../../../shared/read-json.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const usd = (n: number) =>

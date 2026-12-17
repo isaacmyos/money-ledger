@@ -30,7 +30,7 @@ import { cacheFile, type FetchContext, hashFile } from "../../lib/fetch/index.ts
 import { AZ, COLUMNS, EXPENDITURE_TYPE } from "./config.ts";
 import { azCsvRows, type RowStats } from "./csv.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
 
 /** Bump when the aggregation changes, so cached aggregates are rebuilt. */

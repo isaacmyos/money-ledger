@@ -11,7 +11,7 @@
 import { z } from "zod";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
-import { parseJsonText } from "../lib/read-json.ts";
+import { parseJsonText } from "../../shared/read-json.ts";
 import {
   AWARD_URL,
   CATEGORY_RECIPIENT_URL,

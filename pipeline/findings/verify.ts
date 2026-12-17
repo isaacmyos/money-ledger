@@ -18,7 +18,7 @@ import { joinAudits, type JoinedFinding } from "./join.ts";
 import { placeAudits, type PlaceAudits } from "./places.ts";
 import { readSummaries } from "./summaries.ts";
 import { z } from "zod";
-import { readJson, readJsonKeepingKeys } from "../lib/read-json.ts";
+import { readJson, readJsonKeepingKeys } from "../../shared/read-json.ts";
 
 export const VERIFY_DIR = join(import.meta.dirname, "verification");
 

@@ -24,7 +24,7 @@ import {
   type Span,
 } from "./config.ts";
 import { arcgisAnswer, type ArcgisAnswer, refuseArcgisError } from "../../lib/arcgis.ts";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 
 export type Cached = { path: string; entry: RawFileEntry };
 

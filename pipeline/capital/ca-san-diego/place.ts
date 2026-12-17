@@ -10,7 +10,7 @@ import { TERMS } from "../lib/terms.ts";
 import { fetchPlaceFile } from "../../lib/place-layer.ts";
 import { sourceOf } from "../../lib/receipts.ts";
 import { toCents } from "../../lib/money.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 const PAGE = "https://data.sandiego.gov/datasets/cip-fy-budget/";
 const CSV = "https://seshat.datasd.org/cip_fy_budget/budget_capital_fy_datasd.csv";

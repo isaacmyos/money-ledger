@@ -15,7 +15,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { validateGapsFile, type Gap, type GapReason } from "../../schema/gaps.ts";
 import { inventoryFileSchema } from "../../schema/inventory.ts";
-import { readJson } from "../lib/read-json.ts";
+import { readJson } from "../../shared/read-json.ts";
 import { writeDatasetGaps } from "../lib/gaps-file.ts";
 import { checkOnly } from "../lib/generated.ts";
 

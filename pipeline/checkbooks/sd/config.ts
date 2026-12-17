@@ -24,7 +24,7 @@
 //   credits within the year and are kept as recorded. There are no canceled or voided markers.
 // - The page says the amounts are 82.5% of all contract and non-contract expenditures and lists
 //   the quasi-governmental agencies excluded because they keep their own financial systems.
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 
 export const SD = {

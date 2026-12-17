@@ -33,7 +33,7 @@
 //   often "LAST,FIRST".
 // - Amounts are dollars and cents; under 1% of rows a year are negative (voids and corrections).
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const MESA = {
   /** The raw manifest's label ("checkbooks-mesa"), kept from the first run. */

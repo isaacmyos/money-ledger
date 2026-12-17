@@ -29,7 +29,7 @@
 //   the shared miscellaneous vendor codes ("MV" plus the department code: claims, refunds,
 //   settlements), where companies are paid too.
 // - Negative lines (credits and reversals) are netted; there is no void or cancel flag.
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { CENSUS_GIVEN_NAMES, classifyName, looksGovernmental } from "../lib/person.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 

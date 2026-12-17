@@ -34,7 +34,7 @@ import {
 import { fetchBoston } from "./fetch.ts";
 import { bosYearRows, readBosFile, type BosYearFile, type BosYearRows } from "./read.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 

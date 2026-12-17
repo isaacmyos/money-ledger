@@ -4,7 +4,7 @@
 // files and a hand-reviewed alias file per place (pipeline/agencies/aliases/<place id>.json); the
 // method is docs/agencies-method.md.
 //
-// Every match is exact after the shared normalization (pipeline/agencies/normalize.ts) or listed
+// Every match is exact after the shared normalization (shared/agency-key.ts) or listed
 // in the alias file: `how` says which. Nothing is fuzzy-matched. A name found in one layer only is
 // listed under `unmatched`, never dropped silently.
 import { z } from "zod";

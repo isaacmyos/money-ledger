@@ -7,7 +7,7 @@ import { z } from "zod";
 import { validateSources } from "../../schema/validate.ts";
 import type { Layer, Output } from "../layers.ts";
 import { manifestSchema, rawFileEntrySchema } from "../lib/manifest.ts";
-import { checkJson, parseJsonText } from "../lib/read-json.ts";
+import { checkJson, parseJsonText } from "../../shared/read-json.ts";
 import type { Series } from "./series.ts";
 
 export interface FileState {

@@ -10,7 +10,7 @@
 //   than 25% of the earlier value and more than $50 million (states) or $10 million (cities);
 // - a record whose revenue total divided by its spending total is below 0.75 or above 1.35.
 // Only values are compared: a field that is not reported, not applicable or outside the basis in
-// either year is skipped (the missing-value rule, pipeline/lib/missing.ts, covers those).
+// either year is skipped (the missing-value rule, shared/missing.ts, covers those).
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
@@ -23,7 +23,7 @@ import {
   type Scope,
 } from "../../schema/types.ts";
 import { validatePlaceFile } from "../../schema/validate.ts";
-import { parseJsonText } from "../lib/read-json.ts";
+import { parseJsonText } from "../../shared/read-json.ts";
 
 export const THRESHOLDS = {
   /** A change must exceed this share of the earlier year's value... */

@@ -20,7 +20,8 @@
 //   under 0.1% of dollars) are corrections and are kept, as the Comptroller's own totals keep them.
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import { classifyName } from "../lib/person.ts";
-import { nameKey, readableAgencyName } from "../lib/normalize.ts";
+import { readableAgencyName } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const NY = {
   st: "ny",

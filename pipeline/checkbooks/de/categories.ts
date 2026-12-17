@@ -10,7 +10,7 @@
 // Grant accounts are split by who received them (rows from the grants query carry a payee type).
 import type { CategoryRule } from "../lib/category-map.ts";
 import { classifyName, looksGovernmental } from "../lib/person.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { DE_GRANT_CATEGORIES } from "./config.ts";
 
 const EDUCATION = /^DEPT OF EDUCATION/;

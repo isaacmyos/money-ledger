@@ -30,7 +30,7 @@
 //   interpreters, refunds, settlements. Imprest accounts and petty cash funds are listed as payees.
 // - Some lines are negative (credits and corrections); they are netted (run.ts counts them).
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const PHX = {
   /** The raw manifest's label ("checkbooks-phoenix"), kept from the first run. */

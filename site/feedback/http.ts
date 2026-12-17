@@ -4,7 +4,7 @@
 import { createHash } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { z } from "zod";
-import { parseJson } from "../../pipeline/lib/read-json.ts";
+import { parseJson } from "../../shared/read-json.ts";
 
 export type Req = IncomingMessage & { body?: unknown };
 type Env = Record<string, string | undefined>;

@@ -7,7 +7,7 @@
 // and the contract-level list must add up to the row list read in full. A limit shared by several
 // vendors can't be split among them, so those contracts are not put under any vendor's name.
 import { z } from "zod";
-import { checkJson } from "../../lib/read-json.ts";
+import { checkJson } from "../../../shared/read-json.ts";
 import type { ContractRow } from "../lib/aggregate.ts";
 import { buildDataset, checkTotals, totalsOf } from "../lib/build.ts";
 import type { ContractsPlace } from "../lib/place.ts";

@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { readJson } from "../pipeline/lib/read-json.ts";
+import { readJson } from "../shared/read-json.ts";
 import {
   type Manifest,
   type RawFileEntry,

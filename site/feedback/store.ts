@@ -3,7 +3,7 @@
 // lifetime (KEEP_DAYS), so Upstash deletes it on time even if nobody opens the inbox; a capped
 // list of ids, newest first, orders them. Without the Upstash variables, a map in memory, which
 // only tests and local runs may use (FEEDBACK_ALLOW_MEMORY=1).
-import { parseJson } from "../../pipeline/lib/read-json.ts";
+import { parseJson } from "../../shared/read-json.ts";
 import { redisConfig, redisRunner, type RedisRun } from "../ask/store.ts";
 import { storedMessage, type StoredMessage } from "./message.ts";
 

@@ -14,7 +14,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
-import { parseJson, readJson } from "../../pipeline/lib/read-json.ts";
+import { parseJson, readJson } from "../../shared/read-json.ts";
 import { date } from "../ui/format.ts";
 import {
   answer,

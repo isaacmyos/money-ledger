@@ -5,7 +5,7 @@
 import { join } from "node:path";
 import { STATES } from "../../census/states.ts";
 import { cityList } from "../../cities/list.ts";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { ROOT } from "../fac-api.ts";
 
 export interface Target {

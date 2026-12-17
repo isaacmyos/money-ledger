@@ -4,7 +4,7 @@
 // remainder is needed. Census lists only non-zero items, so a field with no items is a real zero,
 // except where the city doesn't provide the service at all (not_applicable), the field is outside
 // Census general revenue and expenditure (outside_basis), or the city plainly didn't report it
-// (not_reported, by the shared rule in pipeline/lib/missing.ts).
+// (not_reported, by the shared rule in shared/missing.ts).
 import {
   FUNCTION_SERVICE,
   REVENUE_SOURCES,
@@ -16,7 +16,7 @@ import {
   type SourceRef,
   type SpendingFunction,
 } from "../../schema/types.ts";
-import { missingNote, type AdjacentYear } from "../lib/missing.ts";
+import { missingNote, type AdjacentYear } from "../../shared/missing.ts";
 import { thousandsToDollars } from "../lib/money.ts";
 import {
   DEBT_ITEMS,

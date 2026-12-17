@@ -9,7 +9,7 @@
 // "agency", "college", "school", "government", "person", "organization" or "unknown").
 import type { CategoryRule } from "../lib/category-map.ts";
 import { classifyName, looksGovernmental } from "../lib/person.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 /** The state's label in place of a withheld payee (from the dataset descriptions). */
 export const OK_PROTECTED = "PROTECTED INFORMATION";

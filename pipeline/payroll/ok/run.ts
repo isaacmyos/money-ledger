@@ -52,7 +52,7 @@ import {
   type PanelRow,
   type PersonRow,
 } from "./read.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 /** The fiscal year's months, July first. */

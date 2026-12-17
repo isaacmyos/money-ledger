@@ -7,7 +7,7 @@
 // decides the category: a school, a town, a college, a retirement system, a state account, a
 // person or an organization. The dataset records no payee type.
 import type { CategoryRule } from "../lib/category-map.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import { classifyName, looksGovernmental } from "../lib/person.ts";
 import {
   PUBLIC_BODY_TYPE,

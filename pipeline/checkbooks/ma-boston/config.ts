@@ -23,7 +23,7 @@
 // - Headers changed three times (snake_case to FY2020, Title_Case FY2021-FY2023, labels from FY2024);
 //   fetch.ts maps them to one set.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const BOS = {
   /** The raw manifest's label ("checkbooks-boston"), kept from the first run. */

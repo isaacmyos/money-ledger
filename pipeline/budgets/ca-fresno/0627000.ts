@@ -48,7 +48,7 @@ import {
   type RowSpec,
 } from "./books.ts";
 import { DOCUMENTS } from "./documents.ts";
-import { monthNumber } from "../../lib/months.ts";
+import { monthNumber } from "../../../shared/months.ts";
 
 type Stage = BudgetSnapshot["stage"];
 

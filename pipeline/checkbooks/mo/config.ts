@@ -14,7 +14,7 @@
 // - Payroll and fringe benefits are not in the files (MAP's site information).
 // - Amounts are dollars and cents; negative lines are refunds and corrections within the year.
 import type { PrivacyConfig } from "../lib/privacy.ts";
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export const MO = {
   st: "mo",

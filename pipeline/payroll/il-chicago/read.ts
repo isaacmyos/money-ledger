@@ -9,7 +9,7 @@ import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PayLine, PositionRow, Schedule } from "../lib/types.ts";
 import { chiPayKind } from "./config.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 import { readSodaRows, soqlCents } from "../../lib/soda.ts";
 
 const COLUMNS = [

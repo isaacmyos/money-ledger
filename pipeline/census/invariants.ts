@@ -13,7 +13,7 @@ import {
   type CensusScope,
   type FieldMapping,
 } from "./mapping.ts";
-import { isMissingNote } from "../lib/missing.ts";
+import { isMissingNote } from "../../shared/missing.ts";
 
 function partsProblems(
   label: string,

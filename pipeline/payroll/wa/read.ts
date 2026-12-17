@@ -9,7 +9,7 @@ import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { ROW_COLUMNS, WA } from "./config.ts";
 import { readSodaRows } from "../../lib/soda.ts";
 import { z } from "zod";
-import { readJson } from "../../lib/read-json.ts";
+import { readJson } from "../../../shared/read-json.ts";
 
 /** One row of the file, as read: one person's earnings in one agency and title. Pay in cents. */
 export interface WaRow {

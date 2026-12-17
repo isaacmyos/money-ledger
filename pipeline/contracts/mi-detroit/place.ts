@@ -6,7 +6,7 @@
 // no department field.
 import { z } from "zod";
 import { arcgisAllRows, arcgisLayer, arcgisStats } from "../../lib/arcgis.ts";
-import { checkJson, parseJsonText } from "../../lib/read-json.ts";
+import { checkJson, parseJsonText } from "../../../shared/read-json.ts";
 import type { ContractRow } from "../lib/aggregate.ts";
 import { buildDataset, checkTotals, totalsOf } from "../lib/build.ts";
 import type { ContractsPlace } from "../lib/place.ts";

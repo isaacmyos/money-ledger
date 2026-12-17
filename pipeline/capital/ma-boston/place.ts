@@ -5,7 +5,7 @@
 import { z } from "zod";
 import type { CapitalDataset } from "../../../schema/capital.ts";
 import { csvRecords } from "../../lib/csv.ts";
-import { checkJson, parseJsonText } from "../../lib/read-json.ts";
+import { checkJson, parseJsonText } from "../../../shared/read-json.ts";
 import { periodOf, type CapitalLine } from "../lib/aggregate.ts";
 import type { CapitalPlace } from "../lib/place.ts";
 import { fetchPlaceFile } from "../../lib/place-layer.ts";

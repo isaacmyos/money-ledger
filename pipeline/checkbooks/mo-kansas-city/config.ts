@@ -26,7 +26,7 @@
 //   (refund, reimbursement and small contractor payees such as lawn-care workers).
 // - The City's fiscal year runs May 1 to April 30, and is named here for the calendar year it ends
 //   (the City writes FY2025-26 for May 2025 to April 2026; here that is FY2026).
-import { nameKey } from "../lib/normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 
 export const KC = {

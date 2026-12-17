@@ -33,7 +33,7 @@
 //   robots.txt, so nothing there was read.
 import type { BudgetStage } from "../../../schema/budgets.ts";
 import type { DocumentSpec } from "../lib/place.ts";
-import { MONTHS } from "../../lib/months.ts";
+import { MONTHS } from "../../../shared/months.ts";
 
 export const PLACE_ID = "5414600";
 export const PUBLISHER = "City of Charleston, West Virginia (Finance Department)";

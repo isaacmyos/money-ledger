@@ -10,7 +10,7 @@
 import { createHash } from "node:crypto";
 import type { RedactionReason } from "../../../schema/checkbook.ts";
 import { classifyName, looksGovernmental } from "./person.ts";
-import { nameKey } from "./normalize.ts";
+import { nameKey } from "../../../shared/names.ts";
 
 export interface PrivacyConfig {
   /** Names the state uses in place of a withheld payee ("Undisclosed"). Compared by nameKey. */

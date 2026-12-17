@@ -39,7 +39,7 @@ import { RereadFiles } from "./reread-files.ts";
 import type { CheckbookLicense, ExtraData, PlaceBudgets } from "./pages/extras-data.ts";
 import type { PlaceFile, Source } from "../schema/types.ts";
 import type { SiteData } from "./pages/data.ts";
-import { parseJsonText } from "../pipeline/lib/read-json.ts";
+import { parseJsonText } from "../shared/read-json.ts";
 import { readChecked, saveChecked } from "./validated-cache.ts";
 
 export const exists = (path: string): Promise<boolean> =>
