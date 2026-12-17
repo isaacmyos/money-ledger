@@ -100,26 +100,17 @@ export const TRIAGE: readonly ContractsTriage[] = [
   {
     placeId: "0666000",
     robots:
-      "allowed: seshat.datasd.org answers robots.txt with HTTP 403, read as none; data.sandiego.gov's robots.txt allows the dataset page",
+      "allowed: seshat.datasd.org answers robots.txt with HTTP 403, read as none; data.sandiego.gov's robots.txt disallows only /preview/",
     terms:
-      "ODC-PDDL on the dataset, but the data portal's Terms of Use (https://data.sandiego.gov/help/guides/terms/) say downloading or using the data is acceptance of a legal agreement with the City (warranty exclusion, limitation of liability and indemnity). data.sandiego.gov is not among the hosts the owner accepted (docs/data-terms.md lists www.sandiego.gov only)",
-    format: "CSV goods_and_services_contract_spend_datasd.csv, 1,556 rows",
+      "ODC-PDDL on the dataset; the data portal's Terms of Use (https://data.sandiego.gov/help/guides/terms/) say downloading or using the data is acceptance (warranty exclusion, limitation of liability, indemnity), accepted under the site owner's standing decision of December 17, 2026 (docs/data-terms.md)",
+    format:
+      "CSV goods_and_services_contract_spend_datasd.csv, 1,556 rows, one per contract, with a data dictionary CSV",
     fields:
-      "contract_department_name, ariba_parent_contract, contract_vendor_name, contract_title, contract_start_date, contract_expiration_date, total_contract_value, contract_spent_value",
+      'contract_department_name, ariba_parent_contract, contract_vendor_name, contract_title, contract_start_date, contract_expiration_date, total_contract_value ("Total value of the contract"), contract_spent_value, remaining_contract_value',
     years: "contracts starting 2016 to 2026, expired ones included",
     updated: "2026-12-15",
-    verdict: "held",
-    why: "Held on the portal's terms, which bind by download; the owner's call. The file was read once during triage before the terms were (the scratch copy was deleted and nothing was built from it)",
-    gap: {
-      reason: "terms_required",
-      text: "San Diego publishes its contracts as a downloadable file, but the City's open data terms say that downloading the data means agreeing to them, and this site hasn't accepted those terms.",
-      links: [
-        {
-          label: "San Diego's goods and services contracts",
-          url: "https://data.sandiego.gov/datasets/goods-and-services-contract-spend/",
-        },
-      ],
-    },
+    verdict: "built",
+    why: "Built: contracts by fiscal year of the start date, FY2017-FY2027, at their total value (a ceiling). No publisher totals: every row's total equals its spent plus remaining value to the cent, and no contract appears twice. Held earlier on the portal's terms, which the owner accepted on December 17, 2026",
   },
   {
     placeId: "11",

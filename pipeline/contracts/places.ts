@@ -8,6 +8,7 @@ import type { ContractsPlace } from "./lib/place.ts";
 import { louisiana } from "./louisiana/place.ts";
 import { newJersey } from "./nj/place.ts";
 import { oregon } from "./oregon/place.ts";
+import { sanDiego } from "./san-diego/place.ts";
 import { sanFrancisco } from "./san-francisco/place.ts";
 
 export const CONTRACT_PLACES: readonly ContractsPlace[] = [
@@ -15,6 +16,7 @@ export const CONTRACT_PLACES: readonly ContractsPlace[] = [
   louisiana,
   oregon,
   chicago,
+  sanDiego,
   austin,
   sanFrancisco,
   boston,

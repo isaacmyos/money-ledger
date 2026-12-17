@@ -32,6 +32,7 @@ All downloads go through the shared helpers (`pipeline/lib/download.ts`'s `fetch
 - **Socrata** (`pipeline/contracts/lib/socrata.ts`): one SoQL query summed by year (and month, for a fiscal year counted from a date), agency, vendor and method, and a second by year alone; the dataset's metadata gives its last change. Where the groups by all four would be too many, the methods come from a query of their own (New Jersey), whose years must equal the main query's within a dollar.
 - **CKAN** (Boston): two `datastore_search_sql` queries, grouped and by year.
 - **ArcGIS** (Detroit): every row of the layer in pages of 2,000, which must add up to the layer's own count, checked against a statistics query's count and sum.
+- **CSV** (San Diego): the file read whole; with no publisher totals, every row must hold together (total value = spent + remaining, to the cent) and every contract ID appear once.
 - **Excel and PDF** (Louisiana): each fiscal year's source data workbook, read whole, must equal both its own Sum row and the Overview of that year's annual report (read with `pdftotext`): contracts and amendments to the count, money to the dollar.
 - **Socrata, one row per contract** (Austin): every vendor line, and the publisher's sums by contract; each contract's lines must carry one limit, and the contract is counted once.
 
@@ -46,6 +47,7 @@ All downloads go through the shared helpers (`pipeline/lib/download.ts`'s `fetch
 | Boston | City of Boston Contract Awards, Procurement | Fiscal year of the contract begin date, the dataset's own field | The award value: the most a supplier can be paid over the contract's life | FY2019–FY2027 | November 13, 2026 |
 | Louisiana | Annual Report Source Data, per Act 589 of 2016, Office of State Procurement | State fiscal year in which the Office of State Procurement approved the contract or amendment | What was approved: a new contract's amount, or an amendment's change (zero for a no-cost amendment, below zero for a reduction), summed by purchase order or contract number | FY2021–FY2024; each year equals its annual report's Overview (for example FY2024: 3,207 contracts and amendments, $7,848,242,149, `AnnualReport2024.pdf` page 4) | March 19, 2025 (the FY2024 workbook's own saved date) |
 | Austin | Contracts (`84ih-p28j`), Financial Services | One list: the active long-term contracts (the City says contracts are visible only while active) | The authorized spending limit, as the dataset's description calls it; each contract counted once, though its limit repeats on every vendor line. 56 contracts ($639,832,766) shared by several vendors are in the "not named" line | Active on December 7, 2026: 341 contracts, $2,386,749,669 | December 7, 2026 |
+| San Diego | Goods and Services Contract Spending, Purchasing & Contracting | Fiscal year (July to June) of the contract start date | The total contract value, "Total value of the contract" (the data dictionary): a ceiling. One row per contract; the file has no totals, so every row must equal its spent plus remaining value to the cent, and no contract may appear twice | FY2017–FY2027 (FY2027: 72 contracts, $391,146,551, in progress) | December 15, 2026 (the dataset page's date) |
 | Detroit | OCP Procurement Agreements, Office of Contracting and Procurement | One list: every contract open on the data's date (closed contracts leave the dataset) | The contract amount as recorded, for initial and amended contracts; the dataset doesn't say whether it is a ceiling. The purchase orders in the same dataset, which pay for work under the contracts, are left out | Open on December 17, 2026 | December 17, 2026 |
 
 Detroit's dataset has no department field, and Austin's names the issuing department only by a code (mostly the purchasing office's), so their pages show no agencies.
@@ -58,8 +60,8 @@ Louisiana's report and its source data use one measure; the report's later secti
 
 | Place | Verdict | Why |
 | --- | --- | --- |
-| New Jersey, Oregon, Chicago, San Francisco, Boston, Detroit, Louisiana, Austin | Built | Above |
-| San Diego | Held | The data portal's Terms of Use say downloading or using the data is acceptance of an agreement with the City (warranty exclusion, limitation of liability, indemnity). data.sandiego.gov isn't among the hosts the owner accepted (`docs/data-terms.md` lists www.sandiego.gov). The CSV was read once during triage, before the terms were; the scratch copy was deleted and nothing was built from it. The owner's call |
+| New Jersey, Oregon, Chicago, San Francisco, Boston, Detroit, Louisiana, Austin, San Diego | Built | Above |
+| San Diego | Built (was held) | Held at first on the data portal's Terms of Use, which say downloading or using the data is acceptance (warranty exclusion, limitation of liability, indemnity); built after the owner's standing acceptance of terms that bind by use (December 17, 2026, `docs/data-terms.md`) |
 | Vermont | Refused | Spotlight's robots.txt disallows ClaudeBot, Claude-Web and anthropic-ai from the whole site; the open data copies stop in 2017 and 2023 and name vendors by number |
 | Wisconsin | Refused | openbook.wi.gov's robots.txt disallows every path |
 | District of Columbia | Not usable | Each version and option year of a contract is a row repeating the full amount (up to 504 rows for one contract), and supply-schedule and IDIQ awards carry $10 billion ceilings each (FY2019 sums to $76.8 billion) |
@@ -90,10 +92,10 @@ For the 24 other places whose inventory found contracts published only through a
 
 | Item | Size |
 | --- | --- |
-| `data/contracts/` (8 files, committed) | 460 KB (Louisiana 36 KB, Austin 8 KB) |
+| `data/contracts/` (9 files, committed) | 520 KB (Louisiana 36 KB, Austin 8 KB, San Diego 60 KB) |
 | `data/sources/contracts.json`, `data/raw-manifests/contracts.json` | 16 KB, 20 KB |
 | `data/raw/contracts/` (not committed) | 50 MB (Louisiana's four workbooks and four annual reports: 15 MB) |
-| `dist/`: 8 Contracts pages, and the agency-page cards | See the commit that added the pages; Louisiana's and Austin's pages add about 60 KB |
+| `dist/`: 9 Contracts pages, and the agency-page cards | See the commit that added the pages; Louisiana's, Austin's and San Diego's pages add about 90 KB |
 
 ## Commands
 

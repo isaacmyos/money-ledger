@@ -1,0 +1,1274 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0666000",
+  "name": "San Diego",
+  "kind": "city",
+  "datasets": [
+    {
+      "id": "san-diego-goods-services-contracts",
+      "name": "Goods and Services Contract Spending",
+      "publisher": "City of San Diego, Purchasing & Contracting",
+      "url": "https://data.sandiego.gov/datasets/goods-and-services-contract-spend/",
+      "record": "contracts",
+      "basis": "started",
+      "yearKind": "fiscal",
+      "yearDefinition": "Contracts counted in the City's fiscal year (July to June) in which they start, by the contract start date, which the data dictionary defines as the start date of the contract.",
+      "value": "ceiling",
+      "valueDefinition": "The total contract value: \"Total value of the contract\", as the data dictionary defines it, the most the City agreed to buy under it. A ceiling, not money paid; what has been spent against each contract is in the same dataset and is not shown here.",
+      "coverage": "Contracts for goods and services purchased by the City of San Diego (the dataset's description), expired ones included, one row per contract. Some contracts are recorded for several or all departments together (\"Multi-Department\", \"All Departments\").",
+      "agencyField": "Department",
+      "methodField": null,
+      "asOf": "2026-12-15",
+      "periods": [
+        {
+          "year": 2017,
+          "label": "Fiscal year 2017 (July 2016 to June 2017)",
+          "complete": true,
+          "count": 49,
+          "total": 170079095,
+          "byAgency": [
+            { "name": "All Departments", "amount": 34557145, "count": 12 },
+            { "name": "Transportation", "amount": 30273755, "count": 1 },
+            { "name": "Parks & Recreation", "amount": 24733839, "count": 6 },
+            { "name": "Public Utilities", "amount": 23276670, "count": 12 },
+            { "name": "Communications", "amount": 14970065, "count": 1 },
+            { "name": "Information Technology", "amount": 10740000, "count": 2 },
+            { "name": "Fire-Rescue", "amount": 7432570, "count": 3 },
+            { "name": "Not recorded", "amount": 6000000, "count": 2 },
+            { "name": "Multi-Department", "amount": 5139821, "count": 3 },
+            { "name": "Fleet Op & Energy", "amount": 4100000, "count": 2 },
+            { "name": "Police", "amount": 2500000, "count": 1 },
+            { "name": "Real Estate", "amount": 2300000, "count": 1 },
+            { "name": "Risk Management", "amount": 1955230, "count": 1 },
+            { "name": "Engineering & Capital Projects", "amount": 1300000, "count": 1 },
+            { "name": "City Treasurer", "amount": 800000, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "General Electric Company", "amount": 30273756, "count": 1, "kind": "o" },
+              { "name": "Calico LLC", "amount": 14970065, "count": 1, "kind": "o" },
+              {
+                "name": "PNC Bank National Association",
+                "amount": 14000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Cellco Partnership", "amount": 11650000, "count": 1, "kind": "o" },
+              { "name": "Insight Public Sector Inc", "amount": 10600000, "count": 1, "kind": "o" },
+              { "name": "Aztec Landscaping Inc", "amount": 6548954, "count": 2, "kind": "o" },
+              { "name": "Tritech Software Systems", "amount": 4317370, "count": 1, "kind": "o" },
+              {
+                "name": "Urban Corps Of San Diego County",
+                "amount": 4198070,
+                "count": 2,
+                "kind": "g"
+              },
+              {
+                "name": "SiteOne Landscape Supply LLC",
+                "amount": 3806017,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "Imperial Sprinkler Supply Inc",
+                "amount": 3378868,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "W W Grainger Inc", "amount": 3000001, "count": 2, "kind": "o" },
+              { "name": "CDW Government Inc", "amount": 3000000, "count": 1, "kind": "o" },
+              { "name": "Cintas Corporation No 3", "amount": 3000000, "count": 1, "kind": "o" },
+              {
+                "name": "Dimension Data North America",
+                "amount": 3000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Parkson Corporation", "amount": 3000000, "count": 1, "kind": "o" },
+              {
+                "name": "Patriot Environmental Services",
+                "amount": 3000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "The Pape Group Inc", "amount": 3000000, "count": 1, "kind": "o" },
+              { "name": "Trademark Hoist Inc", "amount": 3000000, "count": 1, "kind": "o" },
+              { "name": "Treebeard Landscape Inc", "amount": 3000000, "count": 1, "kind": "o" },
+              { "name": "Turf Star Inc", "amount": 3000000, "count": 1, "kind": "o" },
+              { "name": "Univar Solutions USA LLC", "amount": 3000000, "count": 1, "kind": "o" },
+              { "name": "Wesco Distribution Inc", "amount": 3000000, "count": 1, "kind": "o" },
+              {
+                "name": "Yale Chase Equipment and Services I",
+                "amount": 3000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Palomar Health", "amount": 2500000, "count": 1, "kind": "o" },
+              { "name": "San Diego Sportservice Inc", "amount": 2300000, "count": 1, "kind": "o" }
+            ],
+            "otherNamed": 9506173,
+            "notNamed": 13029821,
+            "notNamedCount": 7
+          },
+          "byMethod": null
+        },
+        {
+          "year": 2018,
+          "label": "Fiscal year 2018 (July 2017 to June 2018)",
+          "complete": true,
+          "count": 105,
+          "total": 707441833,
+          "byAgency": [
+            { "name": "All Departments", "amount": 272861297, "count": 14 },
+            { "name": "Multi-Department", "amount": 165472578, "count": 18 },
+            { "name": "Environmental Services", "amount": 110826420, "count": 3 },
+            { "name": "Public Utilities", "amount": 72255683, "count": 17 },
+            { "name": "Parks & Recreation", "amount": 25096084, "count": 13 },
+            { "name": "Fire-Rescue", "amount": 21019355, "count": 7 },
+            { "name": "Police", "amount": 6433769, "count": 6 },
+            { "name": "Public Works - Contracts", "amount": 6234907, "count": 1 },
+            { "name": "Fleet Op & Energy", "amount": 6166060, "count": 3 },
+            { "name": "Information Technology", "amount": 4590000, "count": 4 },
+            { "name": "Risk Management", "amount": 3598500, "count": 3 },
+            { "name": "Economic Development", "amount": 3200000, "count": 1 },
+            { "name": "Performance & Analytics", "amount": 2350000, "count": 1 },
+            { "name": "Transportation", "amount": 1730685, "count": 2 },
+            { "name": "Human Resources", "amount": 1000000, "count": 1 },
+            { "name": "Not recorded", "amount": 1000000, "count": 1 },
+            { "name": "City Attorney", "amount": 920000, "count": 1 },
+            { "name": "Airport Management", "amount": 600000, "count": 1 },
+            { "name": "City Comptroller", "amount": 531495, "count": 2 },
+            { "name": "City Treasurer", "amount": 530000, "count": 2 },
+            { "name": "Stormwater", "amount": 400000, "count": 1 },
+            { "name": "Purchasing & Contracting", "amount": 350000, "count": 1 },
+            { "name": "City Planning", "amount": 200000, "count": 1 },
+            { "name": "Council Administration", "amount": 75000, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "Zensar Technologies Inc", "amount": 159206654, "count": 1, "kind": "o" },
+              { "name": "Rehrig Pacific Company", "amount": 106526420, "count": 1, "kind": "o" },
+              {
+                "name": "Atos IT Solutions & Services Inc",
+                "amount": 103768700,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Zensar Technologies IM Inc", "amount": 79638531, "count": 1, "kind": "o" },
+              { "name": "Luth and Turley Inc", "amount": 40000000, "count": 1, "kind": "o" },
+              {
+                "name": "Carahsoft Technology Corporation",
+                "amount": 20500000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Vulcan Materials Company", "amount": 12424906, "count": 1, "kind": "o" },
+              {
+                "name": "Clean Harbors Environmental Service",
+                "amount": 11162000,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "Insight Public Sector Inc", "amount": 10738200, "count": 1, "kind": "o" },
+              { "name": "CentralSquare Tech LLC", "amount": 9177750, "count": 1, "kind": "o" },
+              {
+                "name": "United Site Services of CA Inc",
+                "amount": 9092607,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "JCI Jones Chemicals Inc", "amount": 8900000, "count": 1, "kind": "o" },
+              {
+                "name": "Municipal Emergency Services",
+                "amount": 6644000,
+                "count": 1,
+                "kind": "g"
+              },
+              {
+                "name": "Bentley Systems Incorporated",
+                "amount": 6234907,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "C&M Transfer of San Diego Inc",
+                "amount": 6000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Low Voltage Fire Inc", "amount": 5999000, "count": 2, "kind": "o" },
+              {
+                "name": "Westturf Landscape Management Inc",
+                "amount": 4988064,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Urban Corps Of San Diego County",
+                "amount": 4951603,
+                "count": 3,
+                "kind": "g"
+              },
+              {
+                "name": "San Diego Police Equipment Co",
+                "amount": 4473769,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "Hawthorne Machinery Co", "amount": 4000000, "count": 2, "kind": "o" },
+              {
+                "name": "Regents of the University of CA",
+                "amount": 3714060,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "Aztec Landscaping Inc", "amount": 3645686, "count": 3, "kind": "o" },
+              {
+                "name": "Occupational Health Ctrs Med Corp",
+                "amount": 3605560,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "U S Healthworks Medical Group",
+                "amount": 3605560,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "San Diego Workforce Partnership",
+                "amount": 3200000,
+                "count": 1,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 72077796,
+            "notNamed": 3166060,
+            "notNamedCount": 3
+          },
+          "byMethod": null
+        },
+        {
+          "year": 2019,
+          "label": "Fiscal year 2019 (July 2018 to June 2019)",
+          "complete": true,
+          "count": 149,
+          "total": 854534306,
+          "byAgency": [
+            { "name": "Multi-Department", "amount": 270499229, "count": 26 },
+            { "name": "All Departments", "amount": 230285701, "count": 15 },
+            { "name": "Public Utilities", "amount": 105415998, "count": 17 },
+            { "name": "Fleet Op & Energy", "amount": 97188862, "count": 10 },
+            { "name": "City Treasurer", "amount": 31038785, "count": 6 },
+            { "name": "Parks & Recreation", "amount": 23816284, "count": 8 },
+            { "name": "Risk Management", "amount": 22552815, "count": 4 },
+            { "name": "Information Technology", "amount": 21606313, "count": 7 },
+            { "name": "Environmental Services", "amount": 18631556, "count": 6 },
+            { "name": "Real Estate", "amount": 5908000, "count": 7 },
+            { "name": "Library", "amount": 5428651, "count": 3 },
+            { "name": "Police", "amount": 3818115, "count": 4 },
+            { "name": "Fire-Rescue", "amount": 2924875, "count": 3 },
+            { "name": "Office of Emergency Services", "amount": 2900000, "count": 1 },
+            { "name": "City Attorney", "amount": 2850000, "count": 14 },
+            { "name": "Not recorded", "amount": 2324200, "count": 1 },
+            { "name": "Purchasing & Contracting", "amount": 2059036, "count": 1 },
+            { "name": "Transportation", "amount": 2010810, "count": 3 },
+            { "name": "Economic Development", "amount": 1476856, "count": 4 },
+            { "name": "Human Resources", "amount": 687671, "count": 3 },
+            { "name": "Sustainability & Mobility", "amount": 262506, "count": 1 },
+            { "name": "Debt Management", "amount": 250944, "count": 2 },
+            { "name": "Performance & Analytics", "amount": 240000, "count": 1 },
+            { "name": "Communications", "amount": 226513, "count": 1 },
+            { "name": "Public Works - Contracts", "amount": 130586, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "72 Hour LLC", "amount": 137617148, "count": 2, "kind": "o" },
+              { "name": "Herc Rentals Inc", "amount": 98850000, "count": 2, "kind": "o" },
+              { "name": "SC Commercial LLC", "amount": 87475196, "count": 1, "kind": "o" },
+              {
+                "name": "San Diego Humane Society and SPCA",
+                "amount": 69698374,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Kemira Water Solutions Inc", "amount": 37757961, "count": 1, "kind": "o" },
+              {
+                "name": "Invicta Security CA Corporation",
+                "amount": 32910721,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Fiserv Inc", "amount": 28750000, "count": 2, "kind": "o" },
+              { "name": "Itron Inc", "amount": 25182830, "count": 1, "kind": "o" },
+              {
+                "name": "Allstate Security Services Inc",
+                "amount": 24910721,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Haaker Equipment Company", "amount": 20500000, "count": 1, "kind": "o" },
+              { "name": "Bank of America NA", "amount": 18200000, "count": 1, "kind": "o" },
+              { "name": "Medata Inc", "amount": 17413028, "count": 1, "kind": "o" },
+              { "name": "JCI Jones Chemicals Inc", "amount": 16226164, "count": 1, "kind": "o" },
+              { "name": "West Coast Arborists Inc", "amount": 13273176, "count": 1, "kind": "o" },
+              { "name": "DLT Solutions LLC", "amount": 12714000, "count": 1, "kind": "o" },
+              { "name": "Diamond Concrete Supply Inc", "amount": 9516310, "count": 1, "kind": "o" },
+              {
+                "name": "EPI Environmental Products Inc",
+                "amount": 6700000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Carahsoft Technology Corporation",
+                "amount": 6500000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Sharp Electronics Corporation",
+                "amount": 6380000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Nokia of America Corporation",
+                "amount": 6000000,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "West Air Gases and Equipment Inc",
+                "amount": 5967791,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "SCS ENGINEERS", "amount": 5750000, "count": 1, "kind": "o" },
+              {
+                "name": "Center for Employment Opportunities",
+                "amount": 5000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Aztec Landscaping Inc", "amount": 4593304, "count": 3, "kind": "o" },
+              { "name": "Treebeard Landscape Inc", "amount": 3857730, "count": 2, "kind": "o" }
+            ],
+            "otherNamed": 112178996,
+            "notNamed": 40610856,
+            "notNamedCount": 18
+          },
+          "byMethod": null
+        },
+        {
+          "year": 2020,
+          "label": "Fiscal year 2020 (July 2019 to June 2020)",
+          "complete": true,
+          "count": 159,
+          "total": 509723038,
+          "byAgency": [
+            { "name": "Environmental Services", "amount": 134828004, "count": 12 },
+            { "name": "Public Utilities", "amount": 74885213, "count": 25 },
+            { "name": "Fleet Op & Energy", "amount": 74386927, "count": 7 },
+            { "name": "Police", "amount": 50097076, "count": 12 },
+            { "name": "All Departments", "amount": 41173672, "count": 12 },
+            { "name": "Parks & Recreation", "amount": 34729314, "count": 21 },
+            { "name": "Transportation", "amount": 27804703, "count": 9 },
+            { "name": "Multi-Department", "amount": 18044417, "count": 18 },
+            { "name": "Fire-Rescue", "amount": 13153754, "count": 11 },
+            { "name": "Homelessness Strategies & Sol", "amount": 12075000, "count": 1 },
+            { "name": "Information Technology", "amount": 11240149, "count": 5 },
+            { "name": "Library", "amount": 6000000, "count": 2 },
+            { "name": "Airport Management", "amount": 3000000, "count": 1 },
+            { "name": "City Treasurer", "amount": 2925000, "count": 2 },
+            { "name": "Real Estate", "amount": 2000000, "count": 1 },
+            { "name": "Neighborhood Services", "amount": 720664, "count": 1 },
+            { "name": "City Attorney", "amount": 600000, "count": 1 },
+            { "name": "Human Resources", "amount": 485000, "count": 2 },
+            { "name": "Risk Management", "amount": 300000, "count": 2 },
+            { "name": "Communications", "amount": 256995, "count": 2 },
+            { "name": "Performance & Analytics", "amount": 250000, "count": 1 },
+            { "name": "Independent Budget Analyst", "amount": 200001, "count": 1 },
+            { "name": "Public Works - Contracts", "amount": 150000, "count": 1 },
+            { "name": "Department of Finance", "amount": 102900, "count": 1 },
+            { "name": "Purchasing & Contracting", "amount": 98000, "count": 3 },
+            { "name": "Special Events & Filming", "amount": 95400, "count": 1 },
+            { "name": "Development Services", "amount": 45949, "count": 1 },
+            { "name": "Debt Management", "amount": 36000, "count": 1 },
+            { "name": "Office of the Mayor", "amount": 24000, "count": 1 },
+            { "name": "City Planning", "amount": 14900, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "South Coast Fire Equipment Inc",
+                "amount": 58500000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Cedarwood Young Company", "amount": 44000000, "count": 1, "kind": "o" },
+              { "name": "Hawthorne Machinery Co", "amount": 35707855, "count": 2, "kind": "o" },
+              { "name": "Airbus Helicopters Inc", "amount": 22525458, "count": 1, "kind": "o" },
+              { "name": "EDCO Disposal Corporation", "amount": 21000000, "count": 1, "kind": "o" },
+              { "name": "West Coast Arborists Inc", "amount": 16330000, "count": 2, "kind": "o" },
+              {
+                "name": "Center for Employment Opportunities",
+                "amount": 12596000,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "Urban Corps Of San Diego County",
+                "amount": 12450002,
+                "count": 5,
+                "kind": "g"
+              },
+              {
+                "name": "Service America Corporation",
+                "amount": 12075000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Alpha Project for the Homeless",
+                "amount": 9970001,
+                "count": 5,
+                "kind": "o"
+              },
+              {
+                "name": "Clean Harbors Environmental Service",
+                "amount": 9016986,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Axon Enterprise Inc", "amount": 8367893, "count": 1, "kind": "o" },
+              {
+                "name": "Regents of the University of CA",
+                "amount": 8264631,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Itron Inc", "amount": 7833910, "count": 1, "kind": "o" },
+              { "name": "Helicopter Support Inc", "amount": 7500000, "count": 1, "kind": "o" },
+              { "name": "Treebeard Landscape Inc", "amount": 7408617, "count": 2, "kind": "o" },
+              { "name": "Agilent Technologies Inc", "amount": 7376000, "count": 1, "kind": "o" },
+              {
+                "name": "Staples Contract & Commercial LLC",
+                "amount": 7000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Staples Contract & Commercial, Inc",
+                "amount": 7000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Ferguson Enterprises Inc", "amount": 6600000, "count": 2, "kind": "o" },
+              { "name": "Cintas Corporation No 3", "amount": 6500448, "count": 1, "kind": "o" },
+              {
+                "name": "United Site Services of CA Inc",
+                "amount": 6000000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "OW Investors LLC", "amount": 5709424, "count": 1, "kind": "o" },
+              { "name": "Republic Services Inc", "amount": 5527968, "count": 1, "kind": "o" },
+              { "name": "Black Sage Environmental Inc", "amount": 5000000, "count": 1, "kind": "o" }
+            ],
+            "otherNamed": 144080495,
+            "notNamed": 15382350,
+            "notNamedCount": 20
+          },
+          "byMethod": null
+        },
+        {
+          "year": 2021,
+          "label": "Fiscal year 2021 (July 2020 to June 2021)",
+          "complete": true,
+          "count": 146,
+          "total": 847845971,
+          "byAgency": [
+            { "name": "Public Utilities", "amount": 315152022, "count": 28 },
+            { "name": "Multi-Department", "amount": 181402505, "count": 15 },
+            { "name": "All Departments", "amount": 135682560, "count": 13 },
+            { "name": "Fleet Op & Energy", "amount": 51712000, "count": 11 },
+            { "name": "Information Technology", "amount": 39091844, "count": 21 },
+            { "name": "Parks & Recreation", "amount": 28258500, "count": 11 },
+            { "name": "Development Services", "amount": 21367974, "count": 2 },
+            { "name": "Police", "amount": 17479707, "count": 5 },
+            { "name": "Fire-Rescue", "amount": 16448588, "count": 8 },
+            { "name": "Department of Finance", "amount": 13150000, "count": 4 },
+            { "name": "City Treasurer", "amount": 12376642, "count": 3 },
+            { "name": "Transportation", "amount": 4365253, "count": 5 },
+            { "name": "Engineering & Capital Projects", "amount": 4200000, "count": 1 },
+            { "name": "Environmental Services", "amount": 3465376, "count": 7 },
+            { "name": "Stormwater", "amount": 750000, "count": 1 },
+            { "name": "Risk Management", "amount": 700000, "count": 2 },
+            { "name": "City Clerk", "amount": 684000, "count": 2 },
+            { "name": "Citywide Expenses", "amount": 500000, "count": 1 },
+            { "name": "Airport Management", "amount": 268000, "count": 1 },
+            { "name": "Human Resources", "amount": 250000, "count": 1 },
+            { "name": "Real Estate", "amount": 250000, "count": 1 },
+            { "name": "Sustainability & Mobility", "amount": 226000, "count": 1 },
+            { "name": "City Planning & Community Inv", "amount": 65000, "count": 2 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "San Diego Landfill Systems LLC",
+                "amount": 105796509,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Deloitte Consulting LLP", "amount": 95383100, "count": 2, "kind": "o" },
+              { "name": "Emerson Process Management", "amount": 85000000, "count": 2, "kind": "o" },
+              { "name": "Motorola Solutions Inc", "amount": 50000000, "count": 1, "kind": "o" },
+              { "name": "Cellco Partnership", "amount": 39888799, "count": 1, "kind": "o" },
+              { "name": "JCI Jones Chemicals Inc", "amount": 38291700, "count": 1, "kind": "o" },
+              { "name": "Dell Marketing LP", "amount": 34000000, "count": 1, "kind": "o" },
+              {
+                "name": "Securitas Security Services USA Inc",
+                "amount": 28537842,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "EPI-USE America Inc", "amount": 17629196, "count": 1, "kind": "o" },
+              { "name": "Hawthorne Machinery Co", "amount": 16691020, "count": 3, "kind": "o" },
+              { "name": "Accela Inc", "amount": 15367974, "count": 1, "kind": "o" },
+              { "name": "Aztec Landscaping Inc", "amount": 15000000, "count": 1, "kind": "o" },
+              {
+                "name": "Occupational Health Ctrs Med Corp",
+                "amount": 12500000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Intergraph Corporation", "amount": 12378244, "count": 1, "kind": "o" },
+              { "name": "IPS Group Inc", "amount": 12091818, "count": 1, "kind": "o" },
+              {
+                "name": "California Commercial Pools Inc",
+                "amount": 12000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "SD Sports Medicine & Family Health",
+                "amount": 11500000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "MuniServices LLC", "amount": 10000000, "count": 2, "kind": "o" },
+              { "name": "Sunroad Auto LLC", "amount": 9671000, "count": 1, "kind": "o" },
+              { "name": "Ace Parking Management Inc", "amount": 9128500, "count": 2, "kind": "o" },
+              { "name": "Amrep Inc", "amount": 8430000, "count": 1, "kind": "o" },
+              { "name": "T-Mobile USA Inc", "amount": 7662242, "count": 1, "kind": "o" },
+              { "name": "Evoqua Water Technologies", "amount": 6357090, "count": 1, "kind": "o" },
+              { "name": "NMS Management Inc", "amount": 6350000, "count": 2, "kind": "o" },
+              { "name": "SHI International Corp", "amount": 6000000, "count": 2, "kind": "o" }
+            ],
+            "otherNamed": 148923359,
+            "notNamed": 33267578,
+            "notNamedCount": 10
+          },
+          "byMethod": null
+        },
+        {
+          "year": 2022,
+          "label": "Fiscal year 2022 (July 2021 to June 2022)",
+          "complete": true,
+          "count": 117,
+          "total": 746594429,
+          "byAgency": [
+            { "name": "All Departments", "amount": 378270331, "count": 15 },
+            { "name": "Fleet Op & Energy", "amount": 83540000, "count": 6 },
+            { "name": "Multi-Department", "amount": 79441203, "count": 15 },
+            { "name": "Public Utilities", "amount": 59245811, "count": 17 },
+            { "name": "Information Technology", "amount": 47138639, "count": 10 },
+            { "name": "Environmental Services", "amount": 25066110, "count": 5 },
+            { "name": "Police", "amount": 19999000, "count": 7 },
+            { "name": "Fire-Rescue", "amount": 14009619, "count": 6 },
+            { "name": "Parks & Recreation", "amount": 13874658, "count": 9 },
+            { "name": "City Treasurer", "amount": 6856814, "count": 3 },
+            { "name": "Transportation", "amount": 4020079, "count": 3 },
+            { "name": "Library", "amount": 3284037, "count": 2 },
+            { "name": "Stormwater", "amount": 2780679, "count": 4 },
+            { "name": "Communications", "amount": 2400000, "count": 1 },
+            { "name": "Engineering & Capital Projects", "amount": 1110320, "count": 2 },
+            { "name": "Performance & Analytics", "amount": 1052714, "count": 1 },
+            { "name": "Human Resources", "amount": 1000000, "count": 1 },
+            { "name": "Sustainability & Mobility", "amount": 943962, "count": 1 },
+            { "name": "Commission on Police Practices", "amount": 800000, "count": 1 },
+            { "name": "Airport Management", "amount": 657070, "count": 2 },
+            { "name": "PETCO Park", "amount": 385655, "count": 1 },
+            { "name": "Department of Finance", "amount": 270000, "count": 2 },
+            { "name": "Development Services", "amount": 165000, "count": 1 },
+            { "name": "Council Administration", "amount": 150000, "count": 1 },
+            { "name": "Risk Management", "amount": 132728, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "Zensar Technologies Inc", "amount": 122868650, "count": 1, "kind": "o" },
+              {
+                "name": "CGI Technologies and Solutions Inc",
+                "amount": 84162764,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Los Angeles Truck Centers LLC",
+                "amount": 61100000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "Motorola Solutions Inc", "amount": 51050000, "count": 1, "kind": "o" },
+              { "name": "Genuine Parts Company", "amount": 38900000, "count": 1, "kind": "o" },
+              { "name": "Deloitte Consulting LLP", "amount": 23000000, "count": 1, "kind": "o" },
+              { "name": "SCS ENGINEERS", "amount": 20437108, "count": 1, "kind": "o" },
+              { "name": "Haaker Equipment Company", "amount": 18134921, "count": 2, "kind": "o" },
+              { "name": "Hawthorne Machinery Co", "amount": 15000000, "count": 1, "kind": "o" },
+              {
+                "name": "California Water Technologies LLC",
+                "amount": 14840995,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Mallory Safety and Supply LLC",
+                "amount": 14304161,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "Rotorcraft Support Inc", "amount": 13760000, "count": 2, "kind": "o" },
+              {
+                "name": "Sharp Rees Stealy Medical Group",
+                "amount": 12500000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Waxies Enterprises Inc", "amount": 12400000, "count": 1, "kind": "o" },
+              { "name": "W W Grainger Inc", "amount": 9500000, "count": 1, "kind": "o" },
+              {
+                "name": "Graybar Electric Company Inc",
+                "amount": 9255916,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "White-Cap LP", "amount": 8500000, "count": 1, "kind": "o" },
+              {
+                "name": "Nokia of America Corporation",
+                "amount": 8000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Neptune Software US Inc", "amount": 7820000, "count": 1, "kind": "o" },
+              { "name": "Aztec Landscaping Inc", "amount": 7690320, "count": 5, "kind": "o" },
+              { "name": "Duncan Solutions LLC", "amount": 6041814, "count": 1, "kind": "o" },
+              { "name": "Fastenal Company", "amount": 5000000, "count": 1, "kind": "o" },
+              {
+                "name": "Tevora Business Solutions Inc",
+                "amount": 4330745,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "Toms Janitorial Services Inc",
+                "amount": 3738925,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Boot World Inc", "amount": 3200000, "count": 1, "kind": "o" }
+            ],
+            "otherNamed": 96640380,
+            "notNamed": 74417730,
+            "notNamedCount": 9
+          },
+          "byMethod": null
+        },
+        {
+          "year": 2023,
+          "label": "Fiscal year 2023 (July 2022 to June 2023)",
+          "complete": true,
+          "count": 166,
+          "total": 642566426,
+          "byAgency": [
+            { "name": "Fleet Op & Energy", "amount": 190638252, "count": 8 },
+            { "name": "Multi-Department", "amount": 168245267, "count": 20 },
+            { "name": "Public Utilities", "amount": 68905688, "count": 18 },
+            { "name": "Homelessness Strategies & Sol", "amount": 40238578, "count": 7 },
+            { "name": "Fire-Rescue", "amount": 32214996, "count": 8 },
+            { "name": "Information Technology", "amount": 30165354, "count": 13 },
+            { "name": "Police", "amount": 21436548, "count": 15 },
+            { "name": "Library", "amount": 21364367, "count": 7 },
+            { "name": "Transportation", "amount": 17800000, "count": 5 },
+            { "name": "Sustainability & Mobility", "amount": 9732506, "count": 5 },
+            { "name": "All Departments", "amount": 7200000, "count": 6 },
+            { "name": "Parks & Recreation", "amount": 5925030, "count": 7 },
+            { "name": "Cultural Affairs", "amount": 5490663, "count": 5 },
+            { "name": "City Treasurer", "amount": 3163000, "count": 2 },
+            { "name": "Engineering & Capital Projects", "amount": 3000000, "count": 1 },
+            { "name": "Emergency Medical Services", "amount": 2621479, "count": 1 },
+            { "name": "Office of Emergency Services", "amount": 2592000, "count": 2 },
+            { "name": "Real Estate", "amount": 1975000, "count": 2 },
+            { "name": "City Attorney", "amount": 1428200, "count": 6 },
+            { "name": "Airport Management", "amount": 1132650, "count": 2 },
+            { "name": "Environmental Services", "amount": 1004395, "count": 2 },
+            { "name": "Communications", "amount": 1000000, "count": 1 },
+            { "name": "Office of Boards & Commissions", "amount": 953824, "count": 2 },
+            { "name": "City Planning", "amount": 600025, "count": 4 },
+            { "name": "Stormwater", "amount": 583672, "count": 2 },
+            { "name": "Human Resources", "amount": 574000, "count": 2 },
+            { "name": "Personnel", "amount": 500000, "count": 1 },
+            { "name": "Risk Management", "amount": 492000, "count": 1 },
+            { "name": "Development Services", "amount": 380001, "count": 1 },
+            { "name": "Office of the COO", "amount": 368000, "count": 2 },
+            { "name": "Economic Development", "amount": 356900, "count": 4 },
+            { "name": "Performance & Analytics", "amount": 300000, "count": 1 },
+            { "name": "Office of the City Auditor", "amount": 116531, "count": 1 },
+            { "name": "Financial Management", "amount": 62500, "count": 1 },
+            { "name": "Assistant COO", "amount": 5000, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "72 Hour LLC", "amount": 179000000, "count": 2, "kind": "o" },
+              {
+                "name": "South Coast Fire Equipment Inc",
+                "amount": 70000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Vulcan Materials Company", "amount": 49357884, "count": 2, "kind": "o" },
+              { "name": "Polydyne Inc", "amount": 25983987, "count": 2, "kind": "o" },
+              {
+                "name": "Urban Corps Of San Diego County",
+                "amount": 22078000,
+                "count": 1,
+                "kind": "g"
+              },
+              { "name": "Baker And Taylor Inc", "amount": 15000000, "count": 1, "kind": "o" },
+              { "name": "Allstar Fire Equipment", "amount": 11930068, "count": 2, "kind": "o" },
+              { "name": "Rotorcraft Support Inc", "amount": 10400000, "count": 1, "kind": "o" },
+              { "name": "ADS Corp", "amount": 9041042, "count": 1, "kind": "o" },
+              {
+                "name": "San Diego Police Equipment Co",
+                "amount": 8394176,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "West Coast Arborists Inc", "amount": 8300000, "count": 2, "kind": "o" },
+              {
+                "name": "Jewish Family Service of San Diego",
+                "amount": 7988213,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Downtown San Diego Partnership",
+                "amount": 6782204,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "SWARCO McCain Inc", "amount": 6000000, "count": 2, "kind": "o" },
+              { "name": "Univar Solutions USA LLC", "amount": 6000000, "count": 2, "kind": "o" },
+              { "name": "Procure America LLC", "amount": 5000000, "count": 1, "kind": "o" },
+              { "name": "MYF Holdings LLC", "amount": 4972452, "count": 1, "kind": "o" },
+              {
+                "name": "California Water Technologies LLC",
+                "amount": 4716855,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "SAP America Inc", "amount": 4705000, "count": 1, "kind": "o" },
+              {
+                "name": "Catalyst of San Diego & Imperial Co",
+                "amount": 4605000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "PWGG LP", "amount": 4100000, "count": 1, "kind": "o" },
+              {
+                "name": "Carahsoft Technology Corporation",
+                "amount": 3728199,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "AERIAL & CRANE EXPERTS INC", "amount": 3000000, "count": 1, "kind": "o" },
+              { "name": "Cabrillo Enterprises Inc", "amount": 3000000, "count": 1, "kind": "o" },
+              { "name": "Distinctivetech LLC", "amount": 3000000, "count": 1, "kind": "o" }
+            ],
+            "otherNamed": 108127655,
+            "notNamed": 57355691,
+            "notNamedCount": 25
+          },
+          "byMethod": null
+        },
+        {
+          "year": 2024,
+          "label": "Fiscal year 2024 (July 2023 to June 2024)",
+          "complete": true,
+          "count": 229,
+          "total": 969958545,
+          "byAgency": [
+            { "name": "Parks & Recreation", "amount": 266237149, "count": 24 },
+            { "name": "Public Utilities", "amount": 209343011, "count": 27 },
+            { "name": "All Departments", "amount": 149389470, "count": 17 },
+            { "name": "Police", "amount": 52339665, "count": 18 },
+            { "name": "Information Technology", "amount": 50161490, "count": 17 },
+            { "name": "Multi-Department", "amount": 45130814, "count": 22 },
+            { "name": "Homelessness Strategies & Sol", "amount": 41740462, "count": 8 },
+            { "name": "Emergency Medical Services", "amount": 41694604, "count": 2 },
+            { "name": "Risk Management", "amount": 26930056, "count": 9 },
+            { "name": "Fire-Rescue", "amount": 16291744, "count": 4 },
+            { "name": "Environmental Services", "amount": 15920180, "count": 7 },
+            { "name": "Transportation", "amount": 12800000, "count": 5 },
+            { "name": "Library", "amount": 10679850, "count": 3 },
+            { "name": "Stormwater", "amount": 7635833, "count": 4 },
+            { "name": "Personnel", "amount": 4000000, "count": 1 },
+            { "name": "City Treasurer", "amount": 3513000, "count": 8 },
+            { "name": "Fleet Op & Energy", "amount": 2500000, "count": 1 },
+            { "name": "Economic Development", "amount": 2087431, "count": 5 },
+            { "name": "Sustainability & Mobility", "amount": 2001000, "count": 3 },
+            { "name": "Office of the COO", "amount": 1777017, "count": 3 },
+            { "name": "City Clerk", "amount": 1500000, "count": 1 },
+            { "name": "City Attorney", "amount": 1253571, "count": 10 },
+            { "name": "Human Resources", "amount": 1128658, "count": 4 },
+            { "name": "Communications", "amount": 1115538, "count": 6 },
+            { "name": "Airport Management", "amount": 566325, "count": 1 },
+            { "name": "Cultural Affairs", "amount": 541047, "count": 7 },
+            { "name": "Special Events & Filming", "amount": 425000, "count": 2 },
+            { "name": "Department of Finance", "amount": 300000, "count": 1 },
+            { "name": "City Planning", "amount": 250000, "count": 1 },
+            { "name": "Development Services", "amount": 241800, "count": 1 },
+            { "name": "Performance & Analytics", "amount": 124981, "count": 1 },
+            { "name": "Engineering & Capital Projects", "amount": 119701, "count": 2 },
+            { "name": "Compliance", "amount": 99148, "count": 1 },
+            { "name": "Office of the Mayor", "amount": 50000, "count": 1 },
+            { "name": "Commission on Police Practices", "amount": 35000, "count": 1 },
+            { "name": "Real Estate", "amount": 35000, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              {
+                "name": "San Diego Humane Society and SPCA",
+                "amount": 222413170,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Mansfield Oil Co of Gainesville",
+                "amount": 88000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Inter-Con Security Systems Inc",
+                "amount": 57000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Kemira Water Solutions Inc", "amount": 40350000, "count": 1, "kind": "o" },
+              { "name": "Badger Meter Inc", "amount": 30000000, "count": 1, "kind": "o" },
+              {
+                "name": "American Med Response Ambulance Svc",
+                "amount": 28754604,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Clean Harbors Environmental Service",
+                "amount": 21466000,
+                "count": 2,
+                "kind": "o"
+              },
+              {
+                "name": "California Water Technologies LLC",
+                "amount": 21234000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "West Coast Arborists Inc", "amount": 15929759, "count": 3, "kind": "o" },
+              { "name": "Cadence Rx Inc", "amount": 14259206, "count": 1, "kind": "o" },
+              { "name": "Bell Textron Inc", "amount": 14240714, "count": 1, "kind": "o" },
+              { "name": "White-Cap LP", "amount": 13300000, "count": 1, "kind": "o" },
+              { "name": "Wittman Enterprises LLC", "amount": 12940000, "count": 1, "kind": "o" },
+              { "name": "Axon Enterprise Inc", "amount": 12099384, "count": 1, "kind": "o" },
+              { "name": "Ubicquia Inc", "amount": 11662500, "count": 1, "kind": "o" },
+              {
+                "name": "San Diego Assoc of Governments",
+                "amount": 11000000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "JCI Jones Chemicals Inc", "amount": 10907750, "count": 1, "kind": "o" },
+              { "name": "Univar Solutions USA LLC", "amount": 10436788, "count": 1, "kind": "o" },
+              {
+                "name": "West Air Gases and Equipment Inc",
+                "amount": 9625000,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "Downtown San Diego Partnership",
+                "amount": 9331975,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "UBM ENTERPRISE INC", "amount": 9157070, "count": 1, "kind": "o" },
+              {
+                "name": "Tevora Business Solutions Inc",
+                "amount": 9000000,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "All Around Fence Inc", "amount": 8900000, "count": 1, "kind": "o" },
+              { "name": "Zensar Technologies Inc", "amount": 7661490, "count": 2, "kind": "o" },
+              { "name": "Nossaman LLP", "amount": 7500000, "count": 2, "kind": "o" }
+            ],
+            "otherNamed": 226378191,
+            "notNamed": 46410944,
+            "notNamedCount": 21
+          },
+          "byMethod": null
+        },
+        {
+          "year": 2025,
+          "label": "Fiscal year 2025 (July 2024 to June 2025)",
+          "complete": true,
+          "count": 185,
+          "total": 624882180,
+          "byAgency": [
+            { "name": "Multi-Department", "amount": 101309545, "count": 26 },
+            { "name": "All Departments", "amount": 85000000, "count": 16 },
+            { "name": "Transportation", "amount": 76671531, "count": 14 },
+            { "name": "Environmental Services", "amount": 68975410, "count": 12 },
+            { "name": "Public Utilities", "amount": 63111086, "count": 24 },
+            { "name": "Parks & Recreation", "amount": 36241080, "count": 12 },
+            { "name": "Homelessness Strategies & Sol", "amount": 31613908, "count": 8 },
+            { "name": "Fleet Op & Energy", "amount": 31200000, "count": 8 },
+            { "name": "Information Technology", "amount": 28350000, "count": 9 },
+            { "name": "Police", "amount": 25653266, "count": 15 },
+            { "name": "Fire-Rescue", "amount": 19127042, "count": 7 },
+            { "name": "Engineering & Capital Projects", "amount": 16923987, "count": 2 },
+            { "name": "Risk Management", "amount": 12100000, "count": 3 },
+            { "name": "Stormwater", "amount": 5500000, "count": 2 },
+            { "name": "Human Resources", "amount": 5045970, "count": 2 },
+            { "name": "Library", "amount": 4378380, "count": 3 },
+            { "name": "Office of the City Auditor", "amount": 3205558, "count": 1 },
+            { "name": "Development Services", "amount": 3150000, "count": 2 },
+            { "name": "City Attorney", "amount": 1618829, "count": 4 },
+            { "name": "Publishing Services", "amount": 1250000, "count": 1 },
+            { "name": "Compliance", "amount": 1000000, "count": 1 },
+            { "name": "Council Administration", "amount": 1000000, "count": 1 },
+            { "name": "Sustainability & Mobility", "amount": 561010, "count": 1 },
+            { "name": "Independent Budget Analyst", "amount": 500000, "count": 1 },
+            { "name": "Cultural Affairs", "amount": 478398, "count": 6 },
+            { "name": "City Treasurer", "amount": 393000, "count": 1 },
+            { "name": "Department of Finance", "amount": 233500, "count": 1 },
+            { "name": "Economic Development", "amount": 150000, "count": 1 },
+            { "name": "Personnel", "amount": 140680, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "Aztec Landscaping Inc", "amount": 49721213, "count": 5, "kind": "o" },
+              { "name": "Hawthorne Machinery Co", "amount": 45236760, "count": 3, "kind": "o" },
+              { "name": "Fred Pedroza Trucking Inc", "amount": 30000000, "count": 1, "kind": "o" },
+              {
+                "name": "Invicta Security CA Corporation",
+                "amount": 24500000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "West Coast Arborists Inc", "amount": 24060000, "count": 1, "kind": "o" },
+              { "name": "DLT Solutions LLC", "amount": 23923987, "count": 2, "kind": "o" },
+              {
+                "name": "Clean Harbors Environmental Service",
+                "amount": 20000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "W W Grainger Inc", "amount": 18700000, "count": 1, "kind": "o" },
+              { "name": "Republic Services Inc", "amount": 14500000, "count": 1, "kind": "o" },
+              {
+                "name": "Jewish Family Service of San Diego",
+                "amount": 14090896,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Concentra Health Services Inc",
+                "amount": 12069945,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Atlas Environmental Services Inc",
+                "amount": 11170000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "SavATree LLC", "amount": 11118612, "count": 1, "kind": "o" },
+              { "name": "Axon Enterprise Inc", "amount": 10728000, "count": 2, "kind": "o" },
+              {
+                "name": "Benefit Outsourcing Solutions Inc",
+                "amount": 10000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Urban Corps Of San Diego County",
+                "amount": 10000000,
+                "count": 4,
+                "kind": "g"
+              },
+              { "name": "All American Marine Inc", "amount": 9292678, "count": 1, "kind": "o" },
+              {
+                "name": "Alpha Project for the Homeless",
+                "amount": 8626651,
+                "count": 3,
+                "kind": "o"
+              },
+              { "name": "Environmental Systems", "amount": 8280000, "count": 1, "kind": "o" },
+              {
+                "name": "Trip Stop Sidewalk Repair Inc",
+                "amount": 7500000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Cintas Corporation No 2", "amount": 6300000, "count": 1, "kind": "o" },
+              { "name": "Breakmart LLC", "amount": 6000000, "count": 2, "kind": "o" },
+              { "name": "Clean Companies CA Inc", "amount": 6000000, "count": 2, "kind": "o" },
+              {
+                "name": "Burke Williams and Sorensen LLP",
+                "amount": 5000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "DNV GL Noble Denton USA LLC", "amount": 4719895, "count": 1, "kind": "o" }
+            ],
+            "otherNamed": 218137944,
+            "notNamed": 15205599,
+            "notNamedCount": 15
+          },
+          "byMethod": null
+        },
+        {
+          "year": 2026,
+          "label": "Fiscal year 2026 (July 2025 to June 2026)",
+          "complete": true,
+          "count": 179,
+          "total": 790335881,
+          "byAgency": [
+            { "name": "Public Utilities", "amount": 176011510, "count": 23 },
+            { "name": "Fleet Op & Energy", "amount": 168367861, "count": 8 },
+            { "name": "All Departments", "amount": 104960488, "count": 11 },
+            { "name": "Multi-Department", "amount": 82854593, "count": 16 },
+            { "name": "Parks & Recreation", "amount": 63863183, "count": 26 },
+            { "name": "Information Technology", "amount": 62681456, "count": 17 },
+            { "name": "City Planning", "amount": 32482381, "count": 6 },
+            { "name": "Transportation", "amount": 26048000, "count": 9 },
+            { "name": "Police", "amount": 24957077, "count": 11 },
+            { "name": "Environmental Services", "amount": 17150000, "count": 11 },
+            { "name": "City Treasurer", "amount": 10598966, "count": 2 },
+            { "name": "Homelessness Strategies & Sol", "amount": 6593577, "count": 4 },
+            { "name": "Risk Management", "amount": 4285428, "count": 2 },
+            { "name": "Library", "amount": 2163008, "count": 7 },
+            { "name": "Fire-Rescue", "amount": 1773712, "count": 2 },
+            { "name": "City Attorney", "amount": 1165702, "count": 4 },
+            { "name": "Development Services", "amount": 1000000, "count": 1 },
+            { "name": "Real Estate", "amount": 1000000, "count": 1 },
+            { "name": "Cultural Affairs", "amount": 727313, "count": 6 },
+            { "name": "Economic Development", "amount": 540000, "count": 1 },
+            { "name": "Department of Finance", "amount": 489000, "count": 2 },
+            { "name": "Commission on Police Practices", "amount": 353324, "count": 4 },
+            { "name": "Communications", "amount": 144403, "count": 2 },
+            { "name": "Facilities Services", "amount": 54900, "count": 1 },
+            { "name": "Stormwater", "amount": 45000, "count": 1 },
+            { "name": "Human Resources", "amount": 24999, "count": 1 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "Genuine Parts Company", "amount": 113845102, "count": 2, "kind": "o" },
+              { "name": "72 Hour LLC", "amount": 95153179, "count": 1, "kind": "o" },
+              { "name": "U S Peroxide LLC", "amount": 62442415, "count": 1, "kind": "o" },
+              { "name": "RUNTS TRUCKING INC", "amount": 57155000, "count": 1, "kind": "o" },
+              { "name": "JCI Jones Chemicals Inc", "amount": 33895000, "count": 1, "kind": "o" },
+              { "name": "Silverado Builders Inc", "amount": 25000000, "count": 1, "kind": "o" },
+              {
+                "name": "Consolidated Electrical Distributor",
+                "amount": 24500000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Ferguson Enterprises Inc", "amount": 19170000, "count": 1, "kind": "o" },
+              { "name": "Motorola Solutions Inc", "amount": 18713886, "count": 2, "kind": "o" },
+              { "name": "Treebeard Landscape Inc", "amount": 13951118, "count": 6, "kind": "o" },
+              {
+                "name": "Westturf Landscape Management Inc",
+                "amount": 12043495,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "IPS Group Inc", "amount": 10122550, "count": 1, "kind": "o" },
+              { "name": "NMS Management Inc", "amount": 9000000, "count": 1, "kind": "o" },
+              { "name": "Waxies Enterprises Inc", "amount": 9000000, "count": 1, "kind": "o" },
+              { "name": "Aztec Landscaping Inc", "amount": 8752508, "count": 4, "kind": "o" },
+              { "name": "Pencco Inc", "amount": 6600000, "count": 1, "kind": "o" },
+              {
+                "name": "Brightview Landscape Service Inc",
+                "amount": 6000000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "J A Momaney Services Inc", "amount": 6000000, "count": 2, "kind": "o" },
+              {
+                "name": "Hinderliter De Llamas & Associates",
+                "amount": 5000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Safe USA Inc", "amount": 5000000, "count": 1, "kind": "o" },
+              { "name": "Lusa SD LP", "amount": 4888779, "count": 2, "kind": "o" },
+              {
+                "name": "Konica Minolta Business Solutions U",
+                "amount": 4778000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Government Jobs Com Inc", "amount": 4183203, "count": 1, "kind": "o" },
+              { "name": "4 AI Soft LLC", "amount": 3935428, "count": 1, "kind": "o" },
+              {
+                "name": "Wastebuilt Enviromental Solutions",
+                "amount": 3292131,
+                "count": 1,
+                "kind": "o"
+              }
+            ],
+            "otherNamed": 145693357,
+            "notNamed": 82220730,
+            "notNamedCount": 25
+          },
+          "byMethod": null
+        },
+        {
+          "year": 2027,
+          "label": "Fiscal year 2027 (July 2026 to June 2027)",
+          "complete": false,
+          "count": 72,
+          "total": 391146551,
+          "byAgency": [
+            { "name": "Multi-Department", "amount": 104609712, "count": 8 },
+            { "name": "Public Utilities", "amount": 80079385, "count": 15 },
+            { "name": "Homelessness Strategies & Sol", "amount": 47195971, "count": 6 },
+            { "name": "Emergency Medical Services", "amount": 47000000, "count": 1 },
+            { "name": "Information Technology", "amount": 34387521, "count": 6 },
+            { "name": "Police", "amount": 16330577, "count": 4 },
+            { "name": "Parks & Recreation", "amount": 14092000, "count": 7 },
+            { "name": "Environmental Services", "amount": 9125000, "count": 3 },
+            { "name": "All Departments", "amount": 7000000, "count": 1 },
+            { "name": "Fire-Rescue", "amount": 6249500, "count": 3 },
+            { "name": "Fleet Op & Energy", "amount": 6000000, "count": 2 },
+            { "name": "Stormwater", "amount": 4750000, "count": 2 },
+            { "name": "Economic Development", "amount": 4502024, "count": 4 },
+            { "name": "Library", "amount": 3146077, "count": 3 },
+            { "name": "Development Services", "amount": 2999981, "count": 1 },
+            { "name": "Transportation", "amount": 1350000, "count": 1 },
+            { "name": "Office of the City Auditor", "amount": 900000, "count": 1 },
+            { "name": "City Clerk", "amount": 850000, "count": 1 },
+            { "name": "Communications", "amount": 508803, "count": 1 },
+            { "name": "City Attorney", "amount": 70000, "count": 2 }
+          ],
+          "vendors": {
+            "rows": [
+              { "name": "Vulcan Materials Company", "amount": 63000000, "count": 2, "kind": "o" },
+              { "name": "Wittman Enterprises LLC", "amount": 47000000, "count": 1, "kind": "o" },
+              { "name": "West Coast Arborists Inc", "amount": 30000000, "count": 1, "kind": "o" },
+              { "name": "Aztec Landscaping Inc", "amount": 27354196, "count": 2, "kind": "o" },
+              { "name": "SHI International Corp", "amount": 24928000, "count": 1, "kind": "o" },
+              { "name": "Pacific Star Chemical LLC", "amount": 20570580, "count": 2, "kind": "o" },
+              { "name": "Rowe Solutions Inc", "amount": 13112019, "count": 1, "kind": "o" },
+              {
+                "name": "Patriot Environmental Services",
+                "amount": 12100000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Rotorcraft Support Inc", "amount": 11696200, "count": 1, "kind": "o" },
+              {
+                "name": "Downtown San Diego Partnership",
+                "amount": 10000000,
+                "count": 2,
+                "kind": "o"
+              },
+              { "name": "Bullet Concrete Pumping Inc", "amount": 7500000, "count": 1, "kind": "o" },
+              { "name": "Boot World Inc", "amount": 7000000, "count": 1, "kind": "o" },
+              {
+                "name": "East Co Transitional Living Center",
+                "amount": 5000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Rotork Controls Inc", "amount": 4900000, "count": 1, "kind": "o" },
+              { "name": "Sunbelt Rentals Inc", "amount": 4750000, "count": 2, "kind": "o" },
+              {
+                "name": "N R C Environmental Services Inc",
+                "amount": 4441148,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Carahsoft Technology Corporation",
+                "amount": 4041046,
+                "count": 3,
+                "kind": "o"
+              },
+              {
+                "name": "Focus Psychological Service Inc",
+                "amount": 3895800,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Southern Cal Coast Water Rearch Pr",
+                "amount": 3185000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "AFECO INC", "amount": 3000000, "count": 1, "kind": "o" },
+              {
+                "name": "Arif International Corporation",
+                "amount": 3000000,
+                "count": 1,
+                "kind": "o"
+              },
+              {
+                "name": "Brightview Landscape Service Inc",
+                "amount": 3000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Ingram Library Services", "amount": 3000000, "count": 1, "kind": "o" },
+              {
+                "name": "Institutes of Health Behavioral",
+                "amount": 3000000,
+                "count": 1,
+                "kind": "o"
+              },
+              { "name": "Mar Co Equipment Company", "amount": 3000000, "count": 1, "kind": "o" }
+            ],
+            "otherNamed": 41596398,
+            "notNamed": 27076164,
+            "notNamedCount": 5
+          },
+          "byMethod": null
+        }
+      ],
+      "sourceIds": ["contracts-san-diego-goods-services-contracts"],
+      "notes": [
+        "The file has no totals of its own; every row holds together (its total value is its spent value plus its remaining value, to the cent) and no contract appears twice.",
+        "Early fiscal years hold fewer contracts than later ones; the dataset doesn't say whether contracts that ended before its records begin are in it."
+      ]
+    }
+  ],
+  "notes": [
+    "Contract values are what a contract allows or awards, not money paid: they are never added to the checkbook's payments, and the datasets here are never added to each other."
+  ]
+}

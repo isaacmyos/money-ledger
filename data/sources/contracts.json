@@ -70,6 +70,16 @@
     "terms": "No license is marked on the dataset; a public record of the State of Oregon (attribution: OregonBuys, Department of Administrative Services). The State of Oregon's website Terms and Conditions (https://www.oregon.gov/pages/terms-and-conditions.aspx) say accessing the State's sites is acceptance and ask the user to hold harmless and indemnify Oregon; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
   },
   {
+    "id": "contracts-san-diego-goods-services-contracts",
+    "name": "City of San Diego, Purchasing & Contracting",
+    "dataset": "Goods and Services Contract Spending (https://data.sandiego.gov/datasets/goods-and-services-contract-spend/), as of December 15, 2026: the dataset's CSV file (https://seshat.datasd.org/purchasing_contracting/goods_and_services_contract_spend_datasd.csv), one row per contract, with its data dictionary (https://seshat.datasd.org/purchasing_contracting/goods_and_services_contract_spend_dictionary_datasd.csv)",
+    "url": "https://seshat.datasd.org/purchasing_contracting/goods_and_services_contract_spend_datasd.csv",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "3d2692f762831685f4f13d2b762240d90e7c30e5d5e4b24e8940d7b5f09407fc",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on its page. The City of San Diego open data portal's Terms of Use (https://data.sandiego.gov/help/guides/terms/) say downloading or using the data is acceptance of an agreement with the City (warranty exclusion, limitation of liability, indemnity); terms that bind by use are accepted by the site owner's standing decision of December 17, 2026 (docs/data-terms.md). The file is served from seshat.datasd.org, whose robots.txt answers 403 (read as none). Nothing was clicked or submitted on the portal."
+  },
+  {
     "id": "contracts-san-francisco-supplier-contracts",
     "name": "City and County of San Francisco, Controller's Office",
     "dataset": "Supplier Contracts (https://data.sfgov.org/d/cqi5-hm2d), as of December 14, 2026: summed on the publisher's server: SELECT date_extract_y(term_start_date) AS y, date_extract_m(term_start_date) AS m, department AS agency, prime_contractor AS vendor, contract_type AS method, sum(agreed_amt) AS amount, count(*) AS n WHERE project_team_constituent = 'Prime Contractor' GROUP BY y, m, agency, vendor, method ORDER BY y, m, agency, vendor, method LIMIT 2000000",
