@@ -88,7 +88,7 @@
       "reachable_from_workspace": true,
       "years": "FY2014 through FY2025",
       "update_frequency": "annual (all refreshed 2026-06-12)",
-      "notes": "Fields include agency, contract number, contractor, purpose, start/end dates, federal/state/other amounts and cost of contract. The view API returned a zero-length body from /api/views/<id>.json for one ID, but the catalog and columns worked. Statewide master contract sales: n8q6-4twj.",
+      "notes": "Fields include agency, contract number, contractor, purpose, start/end dates, federal/state/other amounts and cost of contract. The view API returned a zero-length body from /api/views/<id>.json for one ID, but the catalog and columns worked. Statewide master contract sales: n8q6-4twj. Triage 2026-12-17 (pipeline/contracts/triage.ts): robots.txt allowed: the portal's robots.txt has no group naming Claude's agents and doesn't disallow /resource/ or /api/views/metadata/; terms: Public Domain on the older years' datasets, none on FY2025's; the portal sets no State terms (class A); format: Socrata, one dataset per fiscal year (FY2014, FY2017, FY2018, FY2021-FY2025), columns and types differ by year; fields: agency, contract number and amendment, contractor, purpose, effective and performance dates, federal, state and other amounts, cost of contract, procurement type; years: FY2014-FY2025, with years missing; each year lists contracts in effect, so one contract appears in many years; data last changed: 2025-11-12 (FY2025); verdict: not_built. Allowed. Not built in this pass: amounts are text in FY2025, amendments are separate rows whose amounts may repeat the contract's, and the yearly lists overlap.",
       "ids": [
         "6fx9-ncas (FY2025)",
         "s8d5-pj78 (FY2024)",

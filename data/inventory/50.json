@@ -90,11 +90,13 @@
       "reachable_from_workspace": true,
       "years": "FY2014-FY2026",
       "update_frequency": "annual",
-      "notes": "Contracts for Service by fiscal year. The Socrata copies on data.vermont.gov are stale (updated 2017 and 2024), so use the Spotlight page for current years.",
+      "notes": "Contracts for Service by fiscal year. The Socrata copies on data.vermont.gov are stale (updated 2017 and 2024), so use the Spotlight page for current years. Triage 2026-12-17 (pipeline/contracts/triage.ts): robots.txt refused: spotlight.vermont.gov's robots.txt disallows ClaudeBot, Claude-Web and anthropic-ai from the whole site. data.vermont.gov (allowed) holds only stale copies; terms: data.vermont.gov: ODbL 1.0 (class A); format: Spotlight contracts for service lists by fiscal year (HTML); Socrata gxma-s4gw (2014 to 2017) and dz5q-8uqb (contracts executed in FY2022-FY2023); fields: business unit, contract, vendor number, start and expiry dates, maximum amount, amount expended, process, type; vendor_name holds vendor numbers; years: Spotlight FY2014-FY2026; the open data copies stop in 2017 and 2023; data last changed: 2024-01-09 (dz5q-8uqb); verdict: refused. The current lists are on a site whose robots.txt disallows Claude's agents; the open data copies are stale and name vendors only by number.",
       "ids": [
         "gxma-s4gw (2014 to present, last updated 2017)",
         "dz5q-8uqb (Executed Contracts for Service, 2024)"
-      ]
+      ],
+      "blocked": true,
+      "blockedReason": "refused: spotlight.vermont.gov's robots.txt disallows ClaudeBot, Claude-Web and anthropic-ai from the whole site. data.vermont.gov (allowed) holds only stale copies (checked 2026-12-17)"
     },
     "property_tax": {
       "exists": "partial",

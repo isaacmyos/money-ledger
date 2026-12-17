@@ -95,7 +95,7 @@
       "reachable_from_workspace": true,
       "years": "active contracts snapshot (about 625 rows)",
       "update_frequency": "weekly (updated 2026-12-07)",
-      "notes": "Fields include doc_id, doc_dscr, contract_synopsis, ma_prch_lmt_am (authorized limit), ma_itd_ord_am (ordered to date), efbgn_dt/efend_dt, brd_awd_dt (council award date), lgl_nm (vendor), cat_dscr. This is a current-contracts list, not a history of all awards.",
+      "notes": "Fields include doc_id, doc_dscr, contract_synopsis, ma_prch_lmt_am (authorized limit), ma_itd_ord_am (ordered to date), efbgn_dt/efend_dt, brd_awd_dt (council award date), lgl_nm (vendor), cat_dscr. This is a current-contracts list, not a history of all awards. Triage 2026-12-17 (pipeline/contracts/triage.ts): robots.txt allowed: the portal's robots.txt has no group naming Claude's agents and doesn't disallow /resource/ or /api/views/metadata/; terms: Public Domain; City of Austin Open Data Terms of Use ask only credit and no re-identification (class A); format: Socrata 84ih-p28j (Contracts), 625 rows for 341 contracts; fields: doc_id, doc_dscr, ma_prch_lmt_am (authorized limit), ma_itd_ord_am, efbgn_dt, brd_awd_dt, rpt_dscr, cat_dscr, lgl_nm; department as a code only; years: active contracts only, start dates 2008-2024; data last changed: 2026-12-07; verdict: not_built. Allowed. Not built in this pass: one row per vendor line repeats a contract's whole limit, and departments are codes.",
       "ids": ["84ih-p28j", "5bhd-r39s (chart)"]
     },
     "property_tax": {

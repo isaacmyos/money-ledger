@@ -11,6 +11,7 @@ import { ValidationError } from "./validate.ts";
 /**
  * "grants": a place's own grant-award dataset (the Grants page's third record, docs/grants-method.md).
  * "auditor_reports": a state auditor's own report list (the Audits page, docs/findings-method.md).
+ * "contracts": a place's own contract or purchasing data (the Contracts page, docs/contracts-method.md).
  */
 export const GAP_DATASETS = [
   "checkbook",
@@ -20,6 +21,7 @@ export const GAP_DATASETS = [
   "fiscal",
   "grants",
   "auditor_reports",
+  "contracts",
 ] as const;
 export type GapDataset = (typeof GAP_DATASETS)[number];
 
