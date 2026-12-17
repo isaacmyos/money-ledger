@@ -1,0 +1,53 @@
+{
+  "worker": "budget-execution-4819000",
+  "entries": [
+    {
+      "url": "https://www.dallasopendata.com/api/views/e2fs-y4nb.json",
+      "label": "Operating Budget (www.dallasopendata.com e2fs-y4nb): the dataset's description, column definitions and the time its rows were last updated",
+      "path": "data/raw/budgets/4819000/execution/metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "63c7c81ce9f83ed09413c994b26ced0716979b0a396d8e3a1a0eb5fc841b148b",
+      "bytes": 22762
+    },
+    {
+      "url": "https://www.dallasopendata.com/api/views/e2fs-y4nb/files/75c005b3-9bdb-46eb-8053-9a0b1cef9781?download=true&filename=open-budget-data-dictionary%20-%20Expense.pdf",
+      "label": "Open Budget Data Dictionary Expense (PDF), the data dictionary attached to the dataset",
+      "path": "data/raw/budgets/4819000/execution/data-dictionary.pdf",
+      "retrieved": "2026-12-17",
+      "sha256": "d4357ee5a4db03939a5217f36994eed61aeb2566378e0a3051dec06f708262d7",
+      "bytes": 98386
+    },
+    {
+      "url": "https://www.dallasopendata.com/resource/e2fs-y4nb.json?%24query=SELECT%20appropriation%20AS%20label%2C%20sum%28budcurr%29%20AS%20budget%2C%20sum%28expbfy%29%20AS%20spent%2C%20sum%28encbfy%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20bfy%3D%272026%27%20AND%20ftyp%3D%27GNFD%27%20GROUP%20BY%20appropriation%20ORDER%20BY%20appropriation%20LIMIT%2050000",
+      "label": "Operating Budget (www.dallasopendata.com e2fs-y4nb): Current budget and spending by department, General Fund, fiscal year 2026, sums by appropriation (SoQL query)",
+      "path": "data/raw/budgets/4819000/execution/fy2026-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "6aae0ddf5472627c12b495e497a556716a64f007e49d003a1b6223af69dfbaa3",
+      "bytes": 4732
+    },
+    {
+      "url": "https://www.dallasopendata.com/resource/e2fs-y4nb.json?%24query=SELECT%20appropriation%20AS%20label%2C%20sum%28budcurr%29%20AS%20budget%2C%20sum%28expbfy%29%20AS%20spent%2C%20sum%28encbfy%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20bfy%3D%272027%27%20AND%20ftyp%3D%27GNFD%27%20GROUP%20BY%20appropriation%20ORDER%20BY%20appropriation%20LIMIT%2050000",
+      "label": "Operating Budget (www.dallasopendata.com e2fs-y4nb): Current budget and spending by department, General Fund, fiscal year 2027, sums by appropriation (SoQL query)",
+      "path": "data/raw/budgets/4819000/execution/fy2027-general-fund-department-lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "cd92e1eaccb2fc37cae971375ce2c5fc5d0cf47707c226e0d61ccd1b44b5478d",
+      "bytes": 3876
+    },
+    {
+      "url": "https://www.dallasopendata.com/resource/e2fs-y4nb.json?%24query=SELECT%20sum%28budcurr%29%20AS%20budget%2C%20sum%28expbfy%29%20AS%20spent%2C%20sum%28encbfy%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20bfy%3D%272026%27%20AND%20ftyp%3D%27GNFD%27",
+      "label": "Operating Budget (www.dallasopendata.com e2fs-y4nb): Current budget and spending by department, General Fund, fiscal year 2026, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/4819000/execution/fy2026-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "d2fd45b8458d7aa1191d557ea80b007d43fdd0d9f20c3f71f7468010e5b17b44",
+      "bytes": 93
+    },
+    {
+      "url": "https://www.dallasopendata.com/resource/e2fs-y4nb.json?%24query=SELECT%20sum%28budcurr%29%20AS%20budget%2C%20sum%28expbfy%29%20AS%20spent%2C%20sum%28encbfy%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20bfy%3D%272027%27%20AND%20ftyp%3D%27GNFD%27",
+      "label": "Operating Budget (www.dallasopendata.com e2fs-y4nb): Current budget and spending by department, General Fund, fiscal year 2027, sums over the same rows (SoQL query)",
+      "path": "data/raw/budgets/4819000/execution/fy2027-general-fund-department-total.json",
+      "retrieved": "2026-12-17",
+      "sha256": "1436afedbdc730475e659db3abb8c6a4fc4687ac4efc120b98d8d917b405ca2d",
+      "bytes": 82
+    }
+  ]
+}

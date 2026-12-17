@@ -132,14 +132,14 @@
       "ids": []
     },
     "budget_execution": {
-      "exists": "partial",
+      "exists": "yes",
       "url": "https://www.dallasopendata.com/d/e2fs-y4nb",
       "format": "Socrata",
       "machine_readable": true,
       "reachable_from_workspace": true,
       "years": "2026-2027",
       "update_frequency": null,
-      "notes": "Not built this pass. 'Operating Budget' has the current budget with encumbrances (encbfy) and expenditures (expbfy) for budget years 2026 and 2027 only, and defines neither column; FY2027 showed no expenditures at its October 27, 2026 update. A candidate if its columns can be confirmed. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents); ODC-By 1.0.",
+      "notes": "Built (data/budgets/4819000/execution.json): Operating Budget (e2fs-y4nb), current budget against expenses and encumbrances by department (appropriation), General Fund only (fund type GNFD), budget years 2026 and 2027, as of October 27, 2026. The dataset defines only Current Budget; the expense and encumbrance columns are defined in the data dictionary attached to it (Open Budget Data Dictionary Expense, PDF), quoted word for word. Compared with the adopted book: FY2027 equal to the dollar, FY2026 +$20,667,285 (1.05%, the year's amendments). Other fund types left out: internal service fund charges are also departments' expenses, and bond programs carry expenses with no budget. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents); ODC-By 1.0.",
       "dataset_ids": ["e2fs-y4nb"]
     },
     "open_data_portal": {

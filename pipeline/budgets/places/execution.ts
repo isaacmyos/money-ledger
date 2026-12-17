@@ -4,15 +4,23 @@
 // (items.budget_execution) and in the method doc.
 import type { ExecutionPlaceSpec } from "../lib/execution.ts";
 import { austinExecution } from "../austin/execution.ts";
+import { bostonExecution } from "../boston/execution.ts";
+import { dallasExecution } from "../dallas/execution.ts";
+import { delawareExecution } from "../de/execution.ts";
 import { losAngelesExecution } from "../los-angeles/execution.ts";
 import { massachusettsExecution } from "../ma/execution.ts";
 import { mesaExecution } from "../mesa/execution.ts";
+import { nashvilleExecution } from "../nashville/execution.ts";
 import { sanFranciscoExecution } from "../san-francisco/execution.ts";
 
 export const EXECUTION_PLACES: readonly ExecutionPlaceSpec[] = [
   massachusettsExecution,
+  delawareExecution,
   losAngelesExecution,
+  dallasExecution,
   austinExecution,
+  nashvilleExecution,
   mesaExecution,
   sanFranciscoExecution,
+  bostonExecution,
 ];

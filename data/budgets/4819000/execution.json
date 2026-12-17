@@ -1,0 +1,992 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4819000",
+  "placeName": "Dallas",
+  "fiscalYearStartMonth": 10,
+  "publisher": "City of Dallas",
+  "dataset": {
+    "title": "Operating Budget (dallasopendata.com)",
+    "url": "https://www.dallasopendata.com/d/e2fs-y4nb"
+  },
+  "documents": [
+    {
+      "id": "metadata",
+      "title": "Operating Budget (www.dallasopendata.com e2fs-y4nb): the dataset's description, column definitions and the time its rows were last updated",
+      "publisher": "City of Dallas",
+      "url": "https://www.dallasopendata.com/api/views/e2fs-y4nb.json",
+      "format": "json",
+      "sha256": "63c7c81ce9f83ed09413c994b26ced0716979b0a396d8e3a1a0eb5fc841b148b",
+      "bytes": 22762,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4819000-metadata"
+    },
+    {
+      "id": "data-dictionary",
+      "title": "Open Budget Data Dictionary Expense (PDF), the data dictionary attached to the dataset",
+      "publisher": "City of Dallas",
+      "url": "https://www.dallasopendata.com/api/views/e2fs-y4nb/files/75c005b3-9bdb-46eb-8053-9a0b1cef9781?download=true&filename=open-budget-data-dictionary%20-%20Expense.pdf",
+      "format": "pdf",
+      "sha256": "d4357ee5a4db03939a5217f36994eed61aeb2566378e0a3051dec06f708262d7",
+      "bytes": 98386,
+      "retrieved": "2026-12-17",
+      "pages": 1,
+      "sourceId": "budget-execution-4819000-data-dictionary"
+    },
+    {
+      "id": "fy2026-general-fund-department-lines",
+      "title": "Operating Budget (www.dallasopendata.com e2fs-y4nb): Current budget and spending by department, General Fund, fiscal year 2026, sums by appropriation (SoQL query)",
+      "publisher": "City of Dallas",
+      "url": "https://www.dallasopendata.com/resource/e2fs-y4nb.json?%24query=SELECT%20appropriation%20AS%20label%2C%20sum%28budcurr%29%20AS%20budget%2C%20sum%28expbfy%29%20AS%20spent%2C%20sum%28encbfy%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20bfy%3D%272026%27%20AND%20ftyp%3D%27GNFD%27%20GROUP%20BY%20appropriation%20ORDER%20BY%20appropriation%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "6aae0ddf5472627c12b495e497a556716a64f007e49d003a1b6223af69dfbaa3",
+      "bytes": 4732,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4819000-fy2026-general-fund-department-lines"
+    },
+    {
+      "id": "fy2026-general-fund-department-total",
+      "title": "Operating Budget (www.dallasopendata.com e2fs-y4nb): Current budget and spending by department, General Fund, fiscal year 2026, sums over the same rows (SoQL query)",
+      "publisher": "City of Dallas",
+      "url": "https://www.dallasopendata.com/resource/e2fs-y4nb.json?%24query=SELECT%20sum%28budcurr%29%20AS%20budget%2C%20sum%28expbfy%29%20AS%20spent%2C%20sum%28encbfy%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20bfy%3D%272026%27%20AND%20ftyp%3D%27GNFD%27",
+      "format": "json",
+      "sha256": "d2fd45b8458d7aa1191d557ea80b007d43fdd0d9f20c3f71f7468010e5b17b44",
+      "bytes": 93,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4819000-fy2026-general-fund-department-total"
+    },
+    {
+      "id": "fy2027-general-fund-department-lines",
+      "title": "Operating Budget (www.dallasopendata.com e2fs-y4nb): Current budget and spending by department, General Fund, fiscal year 2027, sums by appropriation (SoQL query)",
+      "publisher": "City of Dallas",
+      "url": "https://www.dallasopendata.com/resource/e2fs-y4nb.json?%24query=SELECT%20appropriation%20AS%20label%2C%20sum%28budcurr%29%20AS%20budget%2C%20sum%28expbfy%29%20AS%20spent%2C%20sum%28encbfy%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20bfy%3D%272027%27%20AND%20ftyp%3D%27GNFD%27%20GROUP%20BY%20appropriation%20ORDER%20BY%20appropriation%20LIMIT%2050000",
+      "format": "json",
+      "sha256": "cd92e1eaccb2fc37cae971375ce2c5fc5d0cf47707c226e0d61ccd1b44b5478d",
+      "bytes": 3876,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4819000-fy2027-general-fund-department-lines"
+    },
+    {
+      "id": "fy2027-general-fund-department-total",
+      "title": "Operating Budget (www.dallasopendata.com e2fs-y4nb): Current budget and spending by department, General Fund, fiscal year 2027, sums over the same rows (SoQL query)",
+      "publisher": "City of Dallas",
+      "url": "https://www.dallasopendata.com/resource/e2fs-y4nb.json?%24query=SELECT%20sum%28budcurr%29%20AS%20budget%2C%20sum%28expbfy%29%20AS%20spent%2C%20sum%28encbfy%29%20AS%20encumbered%2C%20count%28*%29%20AS%20rows%20WHERE%20bfy%3D%272027%27%20AND%20ftyp%3D%27GNFD%27",
+      "format": "json",
+      "sha256": "1436afedbdc730475e659db3abb8c6a4fc4687ac4efc120b98d8d917b405ca2d",
+      "bytes": 82,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-4819000-fy2027-general-fund-department-total"
+    }
+  ],
+  "tables": [
+    {
+      "id": "fy2026-general-fund-department",
+      "fiscalYear": 2026,
+      "status": "ended",
+      "asOf": "2026-10-27",
+      "asOfBasis": "the date dallasopendata.com last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "dallas-operating-budget-general-fund",
+      "basis": "The rows whose fund type is \"General Fund\" (GNFD): the data dictionary's \"general operating fund of the City\".",
+      "dimension": "department",
+      "title": "Current budget and spending by department, General Fund",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": { "field": "budcurr", "label": "Current Budget", "definition": "Current Budget" },
+        "spent": {
+          "field": "expbfy",
+          "label": "Expense",
+          "definition": "Total amount expensed to date"
+        },
+        "encumbered": {
+          "field": "encbfy",
+          "label": "Encumbrance",
+          "definition": "Commitment of appropriated funds to purchase an item or service"
+        }
+      },
+      "total": {
+        "budget": 1983739927,
+        "spent": 1870289184,
+        "encumbered": 40300469,
+        "share": 0.9428,
+        "doc": "fy2026-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 3230364,
+          "spent": 2686561,
+          "encumbered": 47421,
+          "share": 0.8317,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "business-development-and-procurement-gf",
+          "name": "Business Development and Procurement GF",
+          "original": "Business Development & Procurement GF"
+        },
+        {
+          "budget": 22579348,
+          "spent": 20717342,
+          "encumbered": 12183,
+          "share": 0.9175,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-attorneys-office-gf",
+          "name": "City Attorney's Office GF",
+          "original": "City Attorney's Office GF"
+        },
+        {
+          "budget": 3338407,
+          "spent": 2524515,
+          "encumbered": 311454,
+          "share": 0.7562,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-auditors-office-gf",
+          "name": "City Auditor's Office GF",
+          "original": "City Auditor's Office GF"
+        },
+        {
+          "budget": 8561623,
+          "spent": 8062113,
+          "encumbered": 54213,
+          "share": 0.9417,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-controllers-office-gf",
+          "name": "City Controller's Office GF",
+          "original": "City Controller's Office GF"
+        },
+        {
+          "budget": 3142773,
+          "spent": 2919993,
+          "encumbered": 66,
+          "share": 0.9291,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-managers-office-gf",
+          "name": "City Manager's Office GF",
+          "original": "City Manager's Office GF"
+        },
+        {
+          "budget": 0,
+          "spent": 2320,
+          "encumbered": 0,
+          "share": null,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-marshals-office",
+          "name": "City Marshal's Office",
+          "original": "City Marshal's Office"
+        },
+        {
+          "budget": 3843376,
+          "spent": 3773515,
+          "encumbered": 22163,
+          "share": 0.9818,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "city-secretarys-office-gf",
+          "name": "City Secretary's Office GF",
+          "original": "City Secretary's Office GF"
+        },
+        {
+          "budget": 2795094,
+          "spent": 2443287,
+          "encumbered": 49332,
+          "share": 0.8741,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "civil-service-gf",
+          "name": "Civil Service GF",
+          "original": "Civil Service GF"
+        },
+        {
+          "budget": 42427284,
+          "spent": 37543342,
+          "encumbered": 306734,
+          "share": 0.8849,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "code-compliance-gf",
+          "name": "Code Compliance GF",
+          "original": "Code Compliance GF"
+        },
+        {
+          "budget": 9284020,
+          "spent": 7953840,
+          "encumbered": 754599,
+          "share": 0.8567,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "communications-and-customer-experience",
+          "name": "Communications and Customer Experience",
+          "original": "Communications and Customer Experience"
+        },
+        {
+          "budget": 34139841,
+          "spent": 30183705,
+          "encumbered": 2981372,
+          "share": 0.8841,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "court-and-detention-services-gf",
+          "name": "Court and Detention Services GF",
+          "original": "Court and Detention Services GF"
+        },
+        {
+          "budget": 22903551,
+          "spent": 21263771,
+          "encumbered": 154597,
+          "share": 0.9284,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "dallas-animal-services-gf",
+          "name": "Dallas Animal Services GF",
+          "original": "Dallas Animal Services GF"
+        },
+        {
+          "budget": 462525770,
+          "spent": 450125890,
+          "encumbered": 4936445,
+          "share": 0.9732,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "dallas-fire-rescue-gf",
+          "name": "Dallas Fire Rescue GF",
+          "original": "Dallas Fire Rescue GF"
+        },
+        {
+          "budget": 3633422,
+          "spent": 4586510,
+          "encumbered": 80717,
+          "share": 1.2623,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "economic-development-gf",
+          "name": "Economic Development GF",
+          "original": "Economic Development GF"
+        },
+        {
+          "budget": 2086998,
+          "spent": 1742199,
+          "encumbered": 284094,
+          "share": 0.8348,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "elections",
+          "name": "Elections",
+          "original": "Elections"
+        },
+        {
+          "budget": 39082537,
+          "spent": 31155864,
+          "encumbered": 2907441,
+          "share": 0.7972,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "facilities-and-real-estate-management",
+          "name": "Facilities and Real Estate Management",
+          "original": "Facilities and Real Estate Management"
+        },
+        {
+          "budget": 5191061,
+          "spent": 4985077,
+          "encumbered": 571,
+          "share": 0.9603,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "general-fund-dbi",
+          "name": "General Fund DBI",
+          "original": "General Fund DBI"
+        },
+        {
+          "budget": 793000,
+          "spent": 681000,
+          "encumbered": 112000,
+          "share": 0.8588,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "gf-ind-audit-contract",
+          "name": "Gf - Ind Audit Contract",
+          "original": "Gf - Ind Audit Contract"
+        },
+        {
+          "budget": 21108940,
+          "spent": 17165054,
+          "encumbered": 1484241,
+          "share": 0.8132,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "housing-and-community-empowerment",
+          "name": "Housing and Community Empowerment",
+          "original": "Housing & Community Empowerment"
+        },
+        {
+          "budget": 0,
+          "spent": 542,
+          "encumbered": 0,
+          "share": null,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "housing-gf",
+          "name": "Housing GF",
+          "original": "Housing GF"
+        },
+        {
+          "budget": 8941392,
+          "spent": 8493708,
+          "encumbered": 99587,
+          "share": 0.9499,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "human-resources-gf",
+          "name": "Human Resources GF",
+          "original": "Human Resources GF"
+        },
+        {
+          "budget": 8590900,
+          "spent": 8578250,
+          "encumbered": 0,
+          "share": 0.9985,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "jail-contract",
+          "name": "Jail Contract",
+          "original": "Jail Contract"
+        },
+        {
+          "budget": 6248805,
+          "spent": 5397006,
+          "encumbered": 8317,
+          "share": 0.8637,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "judiciary-gf",
+          "name": "Judiciary GF",
+          "original": "Judiciary GF"
+        },
+        {
+          "budget": 43410031,
+          "spent": 39420686,
+          "encumbered": 335978,
+          "share": 0.9081,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "library-gf",
+          "name": "Library GF",
+          "original": "Library GF"
+        },
+        {
+          "budget": 7840173,
+          "spent": 6568487,
+          "encumbered": 8353,
+          "share": 0.8378,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "mayor-and-city-council-gf",
+          "name": "Mayor and City Council GF",
+          "original": "Mayor and City Council GF"
+        },
+        {
+          "budget": 5017294,
+          "spent": 4300012,
+          "encumbered": 141424,
+          "share": 0.857,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "mgmt-services-environmental-quaity",
+          "name": "Mgmt Services - Environmental Quaity",
+          "original": "Mgmt Services - Environmental Quaity"
+        },
+        {
+          "budget": 828950,
+          "spent": 775612,
+          "encumbered": 0,
+          "share": 0.9357,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "mgmt-services-intergovernmental-services",
+          "name": "Mgmt Services - Intergovernmental Services",
+          "original": "Mgmt Services - Intergovernmental Services"
+        },
+        {
+          "budget": 131900927,
+          "spent": 126573951,
+          "encumbered": 54016,
+          "share": 0.9596,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "non-departmental",
+          "name": "Non-Departmental",
+          "original": "Non-Departmental"
+        },
+        {
+          "budget": 0,
+          "spent": 5775,
+          "encumbered": 0,
+          "share": null,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "office-of-community-care",
+          "name": "Office of Community Care",
+          "original": "Office of Community Care"
+        },
+        {
+          "budget": 16997767,
+          "spent": 14213947,
+          "encumbered": 2142613,
+          "share": 0.8362,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "office-of-cultural-affairs-gf",
+          "name": "Office of Cultural Affairs GF",
+          "original": "Office of Cultural Affairs GF"
+        },
+        {
+          "budget": 8518116,
+          "spent": 7925491,
+          "encumbered": 129597,
+          "share": 0.9304,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "office-of-emergency-management",
+          "name": "Office of Emergency Management",
+          "original": "Office of Emergency Management"
+        },
+        {
+          "budget": 4435570,
+          "spent": 4006226,
+          "encumbered": 8405,
+          "share": 0.9032,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "office-of-financial-services-gf",
+          "name": "Office of Financial Services GF",
+          "original": "Office of Financial Services GF"
+        },
+        {
+          "budget": 0,
+          "spent": 172,
+          "encumbered": 0,
+          "share": null,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "office-of-homeless-solutions",
+          "name": "Office of Homeless Solutions",
+          "original": "Office of Homeless Solutions"
+        },
+        {
+          "budget": 1398073,
+          "spent": 986086,
+          "encumbered": 210,
+          "share": 0.7053,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "office-of-inspector-general",
+          "name": "Office of Inspector General",
+          "original": "Office of Inspector General"
+        },
+        {
+          "budget": 734715,
+          "spent": 675234,
+          "encumbered": 10233,
+          "share": 0.919,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "office-of-police-oversight",
+          "name": "Office of Police Oversight",
+          "original": "Office of Police Oversight"
+        },
+        {
+          "budget": 118346163,
+          "spent": 111863393,
+          "encumbered": 3181762,
+          "share": 0.9452,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "park-and-recreation-gf",
+          "name": "Park and Recreation GF",
+          "original": "Park and Recreation GF"
+        },
+        {
+          "budget": 6408891,
+          "spent": 5694991,
+          "encumbered": 1499,
+          "share": 0.8886,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "planning-and-development",
+          "name": "Planning and Development",
+          "original": "Planning and Development"
+        },
+        {
+          "budget": 765161853,
+          "spent": 734627201,
+          "encumbered": 4999561,
+          "share": 0.9601,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "police-department-gf",
+          "name": "Police Department GF",
+          "original": "Police Department GF"
+        },
+        {
+          "budget": 156952203,
+          "spent": 138325817,
+          "encumbered": 14679270,
+          "share": 0.8813,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "public-works-gf",
+          "name": "Public Works GF",
+          "original": "Public Works GF"
+        },
+        {
+          "budget": 1340695,
+          "spent": 1340695,
+          "encumbered": 0,
+          "share": 1,
+          "doc": "fy2026-general-fund-department-lines",
+          "key": "reserves-and-transfers",
+          "name": "Reserves and Transfers",
+          "original": "Reserves & Transfers"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fy2027-general-fund-department",
+      "fiscalYear": 2027,
+      "status": "in_progress",
+      "asOf": "2026-10-27",
+      "asOfBasis": "the date dallasopendata.com last updated the dataset's rows",
+      "scope": "general_fund",
+      "basisKey": "dallas-operating-budget-general-fund",
+      "basis": "The rows whose fund type is \"General Fund\" (GNFD): the data dictionary's \"general operating fund of the City\".",
+      "dimension": "department",
+      "title": "Current budget and spending by department, General Fund",
+      "budgetKind": "revised",
+      "columns": {
+        "budget": { "field": "budcurr", "label": "Current Budget", "definition": "Current Budget" },
+        "spent": {
+          "field": "expbfy",
+          "label": "Expense",
+          "definition": "Total amount expensed to date"
+        },
+        "encumbered": {
+          "field": "encbfy",
+          "label": "Encumbrance",
+          "definition": "Commitment of appropriated funds to purchase an item or service"
+        }
+      },
+      "total": {
+        "budget": 2046112405,
+        "spent": 0,
+        "encumbered": 312665,
+        "share": 0,
+        "doc": "fy2027-general-fund-department-total"
+      },
+      "lines": [
+        {
+          "budget": 3436567,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "business-development-and-procurement-gf",
+          "name": "Business Development and Procurement GF",
+          "original": "Business Development & Procurement GF"
+        },
+        {
+          "budget": 23265096,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-attorneys-office-gf",
+          "name": "City Attorney's Office GF",
+          "original": "City Attorney's Office GF"
+        },
+        {
+          "budget": 3352766,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-auditors-office-gf",
+          "name": "City Auditor's Office GF",
+          "original": "City Auditor's Office GF"
+        },
+        {
+          "budget": 8348708,
+          "spent": 0,
+          "encumbered": 98857,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-controllers-office-gf",
+          "name": "City Controller's Office GF",
+          "original": "City Controller's Office GF"
+        },
+        {
+          "budget": 3073964,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-managers-office-gf",
+          "name": "City Manager's Office GF",
+          "original": "City Manager's Office GF"
+        },
+        {
+          "budget": 5290963,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "city-secretarys-office-gf",
+          "name": "City Secretary's Office GF",
+          "original": "City Secretary's Office GF"
+        },
+        {
+          "budget": 3214315,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "civil-service-gf",
+          "name": "Civil Service GF",
+          "original": "Civil Service GF"
+        },
+        {
+          "budget": 42878981,
+          "spent": 0,
+          "encumbered": 2229,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "code-compliance-gf",
+          "name": "Code Compliance GF",
+          "original": "Code Compliance GF"
+        },
+        {
+          "budget": 8386348,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "communications-and-customer-experience",
+          "name": "Communications and Customer Experience",
+          "original": "Communications and Customer Experience"
+        },
+        {
+          "budget": 30150378,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "court-and-detention-services-gf",
+          "name": "Court and Detention Services GF",
+          "original": "Court and Detention Services GF"
+        },
+        {
+          "budget": 23455457,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "dallas-animal-services-gf",
+          "name": "Dallas Animal Services GF",
+          "original": "Dallas Animal Services GF"
+        },
+        {
+          "budget": 470919172,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "dallas-fire-rescue-gf",
+          "name": "Dallas Fire Rescue GF",
+          "original": "Dallas Fire Rescue GF"
+        },
+        {
+          "budget": 2918273,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "economic-development-gf",
+          "name": "Economic Development GF",
+          "original": "Economic Development GF"
+        },
+        {
+          "budget": 1745025,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "elections",
+          "name": "Elections",
+          "original": "Elections"
+        },
+        {
+          "budget": 34886904,
+          "spent": 0,
+          "encumbered": 4421,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "facilities-and-real-estate-management",
+          "name": "Facilities and Real Estate Management",
+          "original": "Facilities and Real Estate Management"
+        },
+        {
+          "budget": 6699601,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "general-fund-dbi",
+          "name": "General Fund DBI",
+          "original": "General Fund DBI"
+        },
+        {
+          "budget": 807000,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "gf-ind-audit-contract",
+          "name": "Gf - Ind Audit Contract",
+          "original": "Gf - Ind Audit Contract"
+        },
+        {
+          "budget": 18019438,
+          "spent": 0,
+          "encumbered": 1497,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "housing-and-community-empowerment",
+          "name": "Housing and Community Empowerment",
+          "original": "Housing & Community Empowerment"
+        },
+        {
+          "budget": 8070859,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "human-resources-gf",
+          "name": "Human Resources GF",
+          "original": "Human Resources GF"
+        },
+        {
+          "budget": 10078250,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "jail-contract",
+          "name": "Jail Contract",
+          "original": "Jail Contract"
+        },
+        {
+          "budget": 6661582,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "judiciary-gf",
+          "name": "Judiciary GF",
+          "original": "Judiciary GF"
+        },
+        {
+          "budget": 44676024,
+          "spent": 0,
+          "encumbered": 78218,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "library-gf",
+          "name": "Library GF",
+          "original": "Library GF"
+        },
+        {
+          "budget": 8085398,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "mayor-and-city-council-gf",
+          "name": "Mayor and City Council GF",
+          "original": "Mayor and City Council GF"
+        },
+        {
+          "budget": 5033025,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "mgmt-services-environmental-quaity",
+          "name": "Mgmt Services - Environmental Quaity",
+          "original": "Mgmt Services - Environmental Quaity"
+        },
+        {
+          "budget": 133094271,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "non-departmental",
+          "name": "Non-Departmental",
+          "original": "Non-Departmental"
+        },
+        {
+          "budget": 13589462,
+          "spent": 0,
+          "encumbered": 10225,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "office-of-cultural-affairs-gf",
+          "name": "Office of Cultural Affairs GF",
+          "original": "Office of Cultural Affairs GF"
+        },
+        {
+          "budget": 8364528,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "office-of-emergency-management",
+          "name": "Office of Emergency Management",
+          "original": "Office of Emergency Management"
+        },
+        {
+          "budget": 4344177,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "office-of-financial-services-gf",
+          "name": "Office of Financial Services GF",
+          "original": "Office of Financial Services GF"
+        },
+        {
+          "budget": 1628296,
+          "spent": 0,
+          "encumbered": 7476,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "office-of-inspector-general",
+          "name": "Office of Inspector General",
+          "original": "Office of Inspector General"
+        },
+        {
+          "budget": 794602,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "office-of-police-oversight",
+          "name": "Office of Police Oversight",
+          "original": "Office of Police Oversight"
+        },
+        {
+          "budget": 119852798,
+          "spent": 0,
+          "encumbered": 104535,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "park-and-recreation-gf",
+          "name": "Park and Recreation GF",
+          "original": "Park and Recreation GF"
+        },
+        {
+          "budget": 5121043,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "planning-and-development",
+          "name": "Planning and Development",
+          "original": "Planning and Development"
+        },
+        {
+          "budget": 823160883,
+          "spent": 0,
+          "encumbered": 3600,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "police-department-gf",
+          "name": "Police Department GF",
+          "original": "Police Department GF"
+        },
+        {
+          "budget": 159464167,
+          "spent": 0,
+          "encumbered": 1608,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "public-works-gf",
+          "name": "Public Works GF",
+          "original": "Public Works GF"
+        },
+        {
+          "budget": 2244084,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "reserves-and-transfers",
+          "name": "Reserves and Transfers",
+          "original": "Reserves & Transfers"
+        },
+        {
+          "budget": 1000000,
+          "spent": 0,
+          "encumbered": 0,
+          "share": 0,
+          "doc": "fy2027-general-fund-department-lines",
+          "key": "salary-and-benefits-reserve",
+          "name": "Salary and Benefits Reserve",
+          "original": "Salary and Benefits Reserve"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "fy2026-adopted-general-fund",
+      "fiscalYear": 2026,
+      "table": "fy2026-general-fund-department",
+      "measure": "budget",
+      "ours": 1983739927,
+      "withEncumbered": false,
+      "other": {
+        "amount": 1963072642,
+        "label": "The adopted budget's General Fund expenses by department, fiscal 2026 (the Budget tab's figure)",
+        "sourceId": "budgets-4819000-adopted-fy2026",
+        "where": "City of Dallas Adopted Annual Operating and Capital Budget, Fiscal Year 2025-26, printed page 48, table \"Expenses by Department, General Fund\", row \"General Fund Total\", column \"FY 2025-26 Budget\" (data/budgets/4819000/fy2026.json)"
+      },
+      "difference": 20667285,
+      "share": 0.0105,
+      "explanation": [
+        "The dataset's current budget is the budget as amended during the year (the dictionary's \"Current Budget\"); the book's figure is the budget as adopted."
+      ]
+    },
+    {
+      "id": "fy2027-adopted-general-fund",
+      "fiscalYear": 2027,
+      "table": "fy2027-general-fund-department",
+      "measure": "budget",
+      "ours": 2046112405,
+      "withEncumbered": false,
+      "other": {
+        "amount": 2046112405,
+        "label": "The adopted budget's General Fund expenses by department, fiscal 2027 (the Budget tab's figure)",
+        "sourceId": "budgets-4819000-adopted-fy2027",
+        "where": "City of Dallas Adopted Annual Operating and Capital Budget, Fiscal Year 2026-27, printed page 49, table \"Expenses by Department, General Fund\", row \"General Fund Total\", column \"FY 2026-27 Budget\" (data/budgets/4819000/fy2027.json)"
+      },
+      "difference": 0,
+      "share": 0,
+      "explanation": [
+        "The current budget at the data's date equals the adopted budget: no amendment had changed the General Fund's total."
+      ]
+    }
+  ],
+  "missing": [],
+  "checks": [
+    {
+      "id": "execution-lines-sum",
+      "description": "Each table's lines add up to the total the portal computed for the same rows (each figure rounded to whole dollars, so within half a dollar a line).",
+      "passed": true
+    },
+    {
+      "id": "execution-share",
+      "description": "Every percent spent is the source's actual spending divided by the budget figure the source states, for the same rows.",
+      "passed": true
+    },
+    {
+      "id": "execution-status",
+      "description": "A year whose data runs to a date before the year ended is marked in progress; a year without data is listed as missing, never shown as zero.",
+      "passed": true
+    },
+    {
+      "id": "execution-scopes",
+      "description": "General Fund figures are never larger than the same year's all-funds figures, and no table mixes scopes.",
+      "passed": true
+    },
+    {
+      "id": "execution-reconciled",
+      "description": "Each comparison with a second published figure states both figures, the difference and why they differ.",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "The column definitions are the data dictionary's, attached to the dataset: the expense column is the total amount expensed to date, and the encumbrance column commitments of appropriated funds to buy an item or service.",
+    "At the data's date the dataset recorded no fiscal 2027 General Fund expenses yet, only encumbrances.",
+    "A few lines are not departments: \"Non-Departmental\" and \"Reserves & Transfers\" are the budget's own lines."
+  ]
+}

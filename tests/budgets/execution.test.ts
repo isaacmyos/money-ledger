@@ -11,6 +11,8 @@ import {
   type ExecutionTable,
 } from "../../schema/budgets.ts";
 import { acfrFigure } from "../../pipeline/budgets/lib/execution-acfr.ts";
+import { arcgisQueryUrl, fieldDefinition } from "../../pipeline/budgets/lib/execution-arcgis.ts";
+import { ckanSql } from "../../pipeline/budgets/lib/execution-ckan.ts";
 import {
   checkExecution,
   reconciliation,
@@ -21,6 +23,7 @@ import {
   sodaAsOf,
   sodaDocuments,
   sodaTable,
+  tableFromSums,
   totalQuery,
   type SodaTableSpec,
 } from "../../pipeline/budgets/lib/execution-soda.ts";
@@ -204,6 +207,68 @@ describe("a Socrata table", () => {
       "fy2025-general-fund-department-total": [{ rows: "0" }],
     });
     expect(sodaTable(empty, SPEC, AS_OF)).toBeNull();
+  });
+});
+
+describe("other portals' answers", () => {
+  const asOf = { date: "2025-07-31", basis: "test", startMonth: 7 };
+  const program: SodaTableSpec = {
+    ...SPEC,
+    id: "fy2025-all-funds-program",
+    scope: "all_funds",
+    dimension: "program",
+    group: "Program",
+    parent: "Dept",
+    where: "1=1",
+    columns: { budget: SPEC.columns.budget, spent: null, encumbered: null },
+  };
+
+  it("scales a dataset kept in thousands to dollars", () => {
+    const t = tableFromSums(
+      { ...program, scale: 1000 },
+      [{ parent: "State", label: "Office", budget: "1.5", rows: "1" }],
+      { budget: "1.5", rows: "1" },
+      asOf,
+    );
+    expect(t?.lines[0]?.budget).toBe(1500);
+    expect(t?.lines[0]?.key).toBe("state--office");
+    expect(t?.total.budget).toBe(1500);
+  });
+
+  it("reads an ArcGIS field description, plain or as JSON", () => {
+    expect(
+      fieldDefinition(
+        '{"value":"Budgeted expenses for fiscal year 2025, in dollars.","fieldValueType":"currency"}',
+      ),
+    ).toBe("Budgeted expenses for fiscal year 2025, in dollars.");
+    expect(fieldDefinition("Current  Budget")).toBe("Current Budget");
+    expect(fieldDefinition(null)).toBe("");
+  });
+
+  it("asks ArcGIS for grouped sums in a stable order, and the total without groups", () => {
+    const layer = { url: "https://example.org/FeatureServer/0", name: "x" };
+    const lines = new URL(arcgisQueryUrl(layer, program, "lines")).searchParams;
+    expect(lines.get("groupByFieldsForStatistics")).toBe("Dept,Program");
+    expect(lines.get("orderByFields")).toBe("Dept,Program");
+    expect(
+      new URL(arcgisQueryUrl(layer, program, "total")).searchParams.has(
+        "groupByFieldsForStatistics",
+      ),
+    ).toBe(false);
+  });
+
+  it("quotes CKAN column names, spaces and all", () => {
+    const r = { api: "https://example.org/api/3/action", pkg: "p", id: "abc", name: "x" };
+    const t = {
+      ...program,
+      columns: { ...program.columns, budget: { ...program.columns.budget, field: "FY27 Budget" } },
+    };
+    expect(ckanSql(r, t, "lines")).toBe(
+      'SELECT "Dept" AS parent, "Program" AS label, sum("FY27 Budget"::numeric) AS budget, count(*) AS rows FROM "abc" WHERE 1=1 GROUP BY 1, 2 ORDER BY 1, 2',
+    );
+    expect(ckanSql(r, t, "total")).toBe(
+      'SELECT sum("FY27 Budget"::numeric) AS budget, count(*) AS rows FROM "abc" WHERE 1=1',
+    );
   });
 });
 

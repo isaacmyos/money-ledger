@@ -134,14 +134,14 @@
       "ids": []
     },
     "budget_execution": {
-      "exists": "unknown",
+      "exists": "partial",
       "url": "https://ssp.nm.gov/budget",
       "format": "Portal table with CSV download",
-      "machine_readable": "unknown (not checked this pass)",
+      "machine_readable": true,
       "reachable_from_workspace": true,
       "years": null,
       "update_frequency": null,
-      "notes": "Not built this pass. The portal shows approved, adjusted and expended amounts by agency and fund, the right shape; whether its CSV is a plain download was not checked. A candidate for the next pass. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents)."
+      "notes": "Held (December 17, 2026). The Sunshine Portal (ssp.nm.gov/budget) gives Approved Budget, Adjusted Budget, Total Expenditures and Budget Balance by branch and agency, fiscal year to date, with plain CSV exports (/api/export/budget, /api/export/budget-agencies; robots.txt allows all). But the columns are defined only by their names and one sentence ('Approved and adjusted budgets, expenditures to date, and the remaining balance'): what Adjusted adds and what the operating view leaves out are not stated, and the About page renders only with scripts. FY2027 operating view, data as of October 31, 2026: approved $23,461,457,758, adjusted $24,900,272,963, expended $7,023,992,309."
     },
     "open_data_portal": {
       "exists": "partial",

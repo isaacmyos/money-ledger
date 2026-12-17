@@ -98,6 +98,24 @@ describe("budget execution reconciliations", () => {
     expect(find("0446000", "fy2025-acfr-budget")?.difference).toBe(0);
     expect(find("0667000", "fy2026-aao-total")?.difference).toBe(0);
     expect(find("0667000", "fy2027-aao-total")?.difference).toBe(0);
+    for (const fy of [2025, 2026]) {
+      expect(find("10", `fy${fy}-general-fund-budget-act`)?.difference).toBe(0);
+      expect(find("10", `fy${fy}-appropriated-funds-budget-act`)?.difference).toBe(0);
+    }
+    expect(find("4819000", "fy2027-adopted-general-fund")?.difference).toBe(0);
+  });
+
+  it("states the differences that come from rounding or the year's amendments", () => {
+    // Boston's book prints its total to a tenth of a million dollars.
+    expect(
+      Math.abs(find("2507000", "fy2027-adopted-general-fund")?.difference ?? 1e9),
+    ).toBeLessThan(50_000);
+    // Dallas's current budget is the adopted one as amended during fiscal 2026.
+    expect(find("4819000", "fy2026-adopted-general-fund")?.share).toBeGreaterThan(0);
+    expect(find("4819000", "fy2026-adopted-general-fund")?.share).toBeLessThan(0.05);
+    // Nashville's budgeted expenses run above the adopted ordinance; the dataset doesn't say why.
+    for (const fy of [2022, 2023, 2024, 2025])
+      expect(find("4752004", `fy${fy}-operating-funds-ordinance`)?.share).toBeLessThan(0.06);
   });
 
   it("comes within a few percent of the audited budgetary-basis spending", () => {

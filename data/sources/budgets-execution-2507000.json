@@ -1,0 +1,32 @@
+[
+  {
+    "id": "budget-execution-2507000-package",
+    "name": "City of Boston, Office of Budget Management",
+    "dataset": "Operating Budget (Analyze Boston): the dataset's record (its description and the resource's last change)",
+    "url": "https://data.boston.gov/api/3/action/package_show?id=operating-budget",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "f35155d3693cc4499c73fcaaab1479940b6be0f33556f2ffa327c85962ff2499",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston; a public record of the City of Boston, Office of Budget Management. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) bind by use with an indemnity; accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "budget-execution-2507000-fy2027-general-fund-program-lines",
+    "name": "City of Boston, Office of Budget Management",
+    "dataset": "Operating Budget (Analyze Boston) (DataStore resource 8f2971f0-7a0d-401d-8376-0289e3b810ba): Adopted budget by program, General Fund, fiscal year 2027, sums by department and program (SQL query)",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT+%22Dept%22+AS+parent%2C+%22Program%22+AS+label%2C+sum%28%22FY27+Budget%22%3A%3Anumeric%29+AS+budget%2C+count%28*%29+AS+rows+FROM+%228f2971f0-7a0d-401d-8376-0289e3b810ba%22+WHERE+%22FY27+Budget%22+%7E+%27%5E-%3F%5B0-9.%5D%2B%24%27+GROUP+BY+1%2C+2+ORDER+BY+1%2C+2",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "4a75270feb0277f2c96f8eeb0ac1182c175d8edf9d6f37d50f716c394369e971",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston; a public record of the City of Boston, Office of Budget Management. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) bind by use with an indemnity; accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "budget-execution-2507000-fy2027-general-fund-program-total",
+    "name": "City of Boston, Office of Budget Management",
+    "dataset": "Operating Budget (Analyze Boston) (DataStore resource 8f2971f0-7a0d-401d-8376-0289e3b810ba): Adopted budget by program, General Fund, fiscal year 2027, sums over the same rows (SQL query)",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT+sum%28%22FY27+Budget%22%3A%3Anumeric%29+AS+budget%2C+count%28*%29+AS+rows+FROM+%228f2971f0-7a0d-401d-8376-0289e3b810ba%22+WHERE+%22FY27+Budget%22+%7E+%27%5E-%3F%5B0-9.%5D%2B%24%27",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "7cd4c3db549f32d649648b26e503c5b17fee89863d0637663264cd1d5e8f44aa",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston; a public record of the City of Boston, Office of Budget Management. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) bind by use with an indemnity; accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). Nothing was clicked or submitted on the portal."
+  }
+]

@@ -25,7 +25,7 @@ The rule that governs every step: **a new year must reconcile to the source's ow
 | Checkbooks (41 places) | No | `lastYear` (the latest complete fiscal year) in each `pipeline/checkbooks/<place>/config.ts` |
 | Payroll (about 40 places) | No | `lastYear` (or the year list) in each `pipeline/payroll/<place>/config.ts` |
 | Budgets (about 100 places) | No | A new cycle in each place file: the proposed book when it is released, the adopted book after passage |
-| Budget and spending so far (5 places, `data/budgets/<id>/execution.json`) | No | Delete `data/raw/budgets/<id>/execution/` (the cached queries), add the new fiscal year to the place's `YEARS` in `pipeline/budgets/<place>/execution.ts` when its dataset has it (Austin's dataset moves to the next year on its own: change `FY` and `QUARTER`), move a comparison year when a newer annual report is out, then `NODE_USE_ENV_PROXY=1 npx tsx pipeline/budgets/run-execution.ts` and the method doc's "Second figures" table |
+| Budget and spending so far (9 places, `data/budgets/<id>/execution.json`) | No | Delete `data/raw/budgets/<id>/execution/` (the cached queries), add the new fiscal year to the place's `YEARS` in `pipeline/budgets/<place>/execution.ts` when its dataset has it (Austin's dataset moves to the next year on its own: change `FY` and `QUARTER`; Boston's dataset holds one adopted year, whose column name and quoted description change each year: change `FY` and the definition; Nashville's layer adds a column once a year; Delaware's adds a year each July), move a comparison year when a newer annual report is out, then `NODE_USE_ENV_PROXY=1 npx tsx pipeline/budgets/run-execution.ts` and the method doc's "Second figures" table |
 
 ## Before you start
 

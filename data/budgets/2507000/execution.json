@@ -1,0 +1,3353 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2507000",
+  "placeName": "Boston",
+  "fiscalYearStartMonth": 7,
+  "publisher": "City of Boston, Office of Budget Management",
+  "dataset": {
+    "title": "Operating Budget (Analyze Boston)",
+    "url": "https://data.boston.gov/dataset/operating-budget"
+  },
+  "documents": [
+    {
+      "id": "package",
+      "title": "Operating Budget (Analyze Boston): the dataset's record (its description and the resource's last change)",
+      "publisher": "City of Boston, Office of Budget Management",
+      "url": "https://data.boston.gov/api/3/action/package_show?id=operating-budget",
+      "format": "json",
+      "sha256": "f35155d3693cc4499c73fcaaab1479940b6be0f33556f2ffa327c85962ff2499",
+      "bytes": 7698,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-2507000-package"
+    },
+    {
+      "id": "fy2027-general-fund-program-lines",
+      "title": "Operating Budget (Analyze Boston) (DataStore resource 8f2971f0-7a0d-401d-8376-0289e3b810ba): Adopted budget by program, General Fund, fiscal year 2027, sums by department and program (SQL query)",
+      "publisher": "City of Boston, Office of Budget Management",
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT+%22Dept%22+AS+parent%2C+%22Program%22+AS+label%2C+sum%28%22FY27+Budget%22%3A%3Anumeric%29+AS+budget%2C+count%28*%29+AS+rows+FROM+%228f2971f0-7a0d-401d-8376-0289e3b810ba%22+WHERE+%22FY27+Budget%22+%7E+%27%5E-%3F%5B0-9.%5D%2B%24%27+GROUP+BY+1%2C+2+ORDER+BY+1%2C+2",
+      "format": "json",
+      "sha256": "4a75270feb0277f2c96f8eeb0ac1182c175d8edf9d6f37d50f716c394369e971",
+      "bytes": 23812,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-2507000-fy2027-general-fund-program-lines"
+    },
+    {
+      "id": "fy2027-general-fund-program-total",
+      "title": "Operating Budget (Analyze Boston) (DataStore resource 8f2971f0-7a0d-401d-8376-0289e3b810ba): Adopted budget by program, General Fund, fiscal year 2027, sums over the same rows (SQL query)",
+      "publisher": "City of Boston, Office of Budget Management",
+      "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT+sum%28%22FY27+Budget%22%3A%3Anumeric%29+AS+budget%2C+count%28*%29+AS+rows+FROM+%228f2971f0-7a0d-401d-8376-0289e3b810ba%22+WHERE+%22FY27+Budget%22+%7E+%27%5E-%3F%5B0-9.%5D%2B%24%27",
+      "format": "json",
+      "sha256": "7cd4c3db549f32d649648b26e503c5b17fee89863d0637663264cd1d5e8f44aa",
+      "bytes": 408,
+      "retrieved": "2026-12-17",
+      "pages": null,
+      "sourceId": "budget-execution-2507000-fy2027-general-fund-program-total"
+    }
+  ],
+  "tables": [
+    {
+      "id": "fy2027-general-fund-program",
+      "fiscalYear": 2027,
+      "status": "in_progress",
+      "asOf": "2026-08-03",
+      "asOfBasis": "the date Analyze Boston last changed the dataset's resource",
+      "scope": "general_fund",
+      "basisKey": "boston-operating-budget-general-fund",
+      "basis": "Every row of the dataset with a fiscal 2027 figure: the expense categories of the City's General Fund appropriations to each department and program.",
+      "dimension": "program",
+      "title": "Adopted budget by program, General Fund",
+      "budgetKind": "adopted",
+      "columns": {
+        "budget": {
+          "field": "FY27 Budget",
+          "label": "FY27 Budget",
+          "definition": "The adopted version reflects the finalized budget accepted by the City Council. The City's budget is planned and built on the program level for each department. This dataset contains expense categories of appropriations to each department and program from the City's General Fund for the year starting July 1, 2026 and ending June 30, 2027."
+        },
+        "spent": null,
+        "encumbered": null
+      },
+      "total": {
+        "budget": 4942387983,
+        "spent": null,
+        "encumbered": null,
+        "share": null,
+        "doc": "fy2027-general-fund-program-total"
+      },
+      "lines": [
+        {
+          "budget": 2027246,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "age-strong--age-strong-administration",
+          "name": "Age Strong Administration",
+          "original": "Age Strong Administration",
+          "parent": { "key": "age-strong", "name": "Age Strong", "original": "Age Strong" }
+        },
+        {
+          "budget": 3292585,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "age-strong--age-strong-operations",
+          "name": "Age Strong Operations",
+          "original": "Age Strong Operations",
+          "parent": { "key": "age-strong", "name": "Age Strong", "original": "Age Strong" }
+        },
+        {
+          "budget": 1743066,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "age-strong--age-strong-transportation",
+          "name": "Age Strong Transportation",
+          "original": "Age Strong Transportation",
+          "parent": { "key": "age-strong", "name": "Age Strong", "original": "Age Strong" }
+        },
+        {
+          "budget": 1708658,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "age-strong--program-and-partnerships",
+          "name": "Program and Partnerships",
+          "original": "Program & Partnerships",
+          "parent": { "key": "age-strong", "name": "Age Strong", "original": "Age Strong" }
+        },
+        {
+          "budget": 750000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "annual-audit-costs--annual-audit-costs",
+          "name": "Annual Audit Costs",
+          "original": "Annual Audit Costs",
+          "parent": {
+            "key": "annual-audit-costs",
+            "name": "Annual Audit Costs",
+            "original": "Annual Audit Costs"
+          }
+        },
+        {
+          "budget": 2952644,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "assessing-department--assessing-operations",
+          "name": "Assessing Operations",
+          "original": "Assessing Operations",
+          "parent": {
+            "key": "assessing-department",
+            "name": "Assessing Department",
+            "original": "Assessing Department"
+          }
+        },
+        {
+          "budget": 1679987,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "assessing-department--executive",
+          "name": "Executive",
+          "original": "Executive",
+          "parent": {
+            "key": "assessing-department",
+            "name": "Assessing Department",
+            "original": "Assessing Department"
+          }
+        },
+        {
+          "budget": 3478296,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "assessing-department--valuation",
+          "name": "Valuation",
+          "original": "Valuation",
+          "parent": {
+            "key": "assessing-department",
+            "name": "Assessing Department",
+            "original": "Assessing Department"
+          }
+        },
+        {
+          "budget": 778642,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "auditing-department--accounting",
+          "name": "Accounting",
+          "original": "Accounting",
+          "parent": {
+            "key": "auditing-department",
+            "name": "Auditing Department",
+            "original": "Auditing Department"
+          }
+        },
+        {
+          "budget": 1033876,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "auditing-department--accounts-payable",
+          "name": "Accounts Payable",
+          "original": "Accounts Payable",
+          "parent": {
+            "key": "auditing-department",
+            "name": "Auditing Department",
+            "original": "Auditing Department"
+          }
+        },
+        {
+          "budget": 1160157,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "auditing-department--auditing-administration",
+          "name": "Auditing Administration",
+          "original": "Auditing Administration",
+          "parent": {
+            "key": "auditing-department",
+            "name": "Auditing Department",
+            "original": "Auditing Department"
+          }
+        },
+        {
+          "budget": 614409,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "auditing-department--central-payroll",
+          "name": "Central Payroll",
+          "original": "Central Payroll",
+          "parent": {
+            "key": "auditing-department",
+            "name": "Auditing Department",
+            "original": "Auditing Department"
+          }
+        },
+        {
+          "budget": 375930,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "auditing-department--grants-monitoring",
+          "name": "Grants Monitoring",
+          "original": "Grants Monitoring",
+          "parent": {
+            "key": "auditing-department",
+            "name": "Auditing Department",
+            "original": "Auditing Department"
+          }
+        },
+        {
+          "budget": 2172866,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "black-male-advancement--black-male-advancement",
+          "name": "Black Male Advancement",
+          "original": "Black Male Advancement",
+          "parent": {
+            "key": "black-male-advancement",
+            "name": "Black Male Advancement",
+            "original": "Black Male Advancement"
+          }
+        },
+        {
+          "budget": 16976480,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-center-for-youth-and-families--administration-and-policy",
+          "name": "Administration and Policy",
+          "original": "Administration & Policy",
+          "parent": {
+            "key": "boston-center-for-youth-and-families",
+            "name": "Boston Center for Youth and Families",
+            "original": "Boston Center for Youth & Families"
+          }
+        },
+        {
+          "budget": 1632081,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-center-for-youth-and-families--child-care-and-out-of-school",
+          "name": "Child Care and Out-of-School",
+          "original": "Child Care & Out-of-School",
+          "parent": {
+            "key": "boston-center-for-youth-and-families",
+            "name": "Boston Center for Youth and Families",
+            "original": "Boston Center for Youth & Families"
+          }
+        },
+        {
+          "budget": 7714122,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-center-for-youth-and-families--sports-and-fitness",
+          "name": "Sports and Fitness",
+          "original": "Sports & Fitness",
+          "parent": {
+            "key": "boston-center-for-youth-and-families",
+            "name": "Boston Center for Youth and Families",
+            "original": "Boston Center for Youth & Families"
+          }
+        },
+        {
+          "budget": 3632288,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-center-for-youth-and-families--youth-and-family-services",
+          "name": "Youth and Family Services",
+          "original": "Youth & Family Services",
+          "parent": {
+            "key": "boston-center-for-youth-and-families",
+            "name": "Boston Center for Youth and Families",
+            "original": "Boston Center for Youth & Families"
+          }
+        },
+        {
+          "budget": 1737489,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--alternative",
+          "name": "Alternative",
+          "original": "Alternative",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 51378558,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--asset",
+          "name": "Asset",
+          "original": "ASSET",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 307761273,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--bps-finance",
+          "name": "BPS Finance",
+          "original": "BPS Finance",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 352239703,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--bps-operations",
+          "name": "BPS Operations",
+          "original": "BPS Operations",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 2180686,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--capital-planning-unit",
+          "name": "Capital Planning Unit",
+          "original": "Capital Planning Unit",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 5760669,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--chief-of-schools",
+          "name": "Chief of Schools",
+          "original": "Chief of Schools",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 18024363,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--early-learning-center",
+          "name": "Early Learning Center",
+          "original": "Early Learning Center",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 228441306,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--elementary",
+          "name": "Elementary",
+          "original": "Elementary",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 55371731,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--exam",
+          "name": "Exam",
+          "original": "Exam",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 184331867,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--high",
+          "name": "High",
+          "original": "High",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 14234959,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--k-12",
+          "name": "K-12",
+          "original": "K-12",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 271184594,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--k-8",
+          "name": "K-8",
+          "original": "K-8",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 56179240,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--middle-high",
+          "name": "Middle/High",
+          "original": "Middle/High",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 402917,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--school-committee",
+          "name": "School Committee",
+          "original": "School Committee",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 20072744,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--special-ed-k-12",
+          "name": "Special Ed, K-12",
+          "original": "Special Ed, K-12",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 42191776,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--strategy",
+          "name": "Strategy",
+          "original": "Strategy",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 109801287,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--student-support-services-c",
+          "name": "Student Support Services (C)",
+          "original": "Student Support Services (C)",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 4225527,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--superintendent",
+          "name": "Superintendent",
+          "original": "Superintendent",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 1044454,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-public-schools--turnaround-and-transformation",
+          "name": "Turnaround and Transformation",
+          "original": "Turnaround and Transformation",
+          "parent": {
+            "key": "boston-public-schools",
+            "name": "Boston Public Schools",
+            "original": "Boston Public Schools"
+          }
+        },
+        {
+          "budget": 4248460,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "boston-vets--veterans-services",
+          "name": "Veterans' Services",
+          "original": "Veterans' Services",
+          "parent": { "key": "boston-vets", "name": "Boston VETS", "original": "Boston VETS" }
+        },
+        {
+          "budget": 848259,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "budget-management--budget-administration",
+          "name": "Budget Administration",
+          "original": "Budget Administration",
+          "parent": {
+            "key": "budget-management",
+            "name": "Budget Management",
+            "original": "Budget Management"
+          }
+        },
+        {
+          "budget": 1281837,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "budget-management--budget-and-management",
+          "name": "Budget and Management",
+          "original": "Budget & Management",
+          "parent": {
+            "key": "budget-management",
+            "name": "Budget Management",
+            "original": "Budget Management"
+          }
+        },
+        {
+          "budget": 515963,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "budget-management--capital-budgeting",
+          "name": "Capital Budgeting",
+          "original": "Capital Budgeting",
+          "parent": {
+            "key": "budget-management",
+            "name": "Budget Management",
+            "original": "Budget Management"
+          }
+        },
+        {
+          "budget": 122419,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "budget-management--external-resources-development",
+          "name": "External Resources Development",
+          "original": "External Resources Development",
+          "parent": {
+            "key": "budget-management",
+            "name": "Budget Management",
+            "original": "Budget Management"
+          }
+        },
+        {
+          "budget": 535700,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "budget-management--revenue-monitoring",
+          "name": "Revenue Monitoring",
+          "original": "Revenue Monitoring",
+          "parent": {
+            "key": "budget-management",
+            "name": "Budget Management",
+            "original": "Budget Management"
+          }
+        },
+        {
+          "budget": 318366,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "budget-management--risk-management",
+          "name": "Risk Management",
+          "original": "Risk Management",
+          "parent": {
+            "key": "budget-management",
+            "name": "Budget Management",
+            "original": "Budget Management"
+          }
+        },
+        {
+          "budget": 2927580,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "central-fleet-management--fleet-services",
+          "name": "Fleet Services",
+          "original": "Fleet Services",
+          "parent": {
+            "key": "central-fleet-management",
+            "name": "Central Fleet Management",
+            "original": "Central Fleet Management"
+          }
+        },
+        {
+          "budget": 306211332,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "charter-school-tuition--charter-school-tuition",
+          "name": "Charter School Tuition",
+          "original": "Charter School Tuition",
+          "parent": {
+            "key": "charter-school-tuition",
+            "name": "Charter School Tuition",
+            "original": "Charter School Tuition"
+          }
+        },
+        {
+          "budget": 621385,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "city-clerk--archives",
+          "name": "Archives",
+          "original": "Archives",
+          "parent": { "key": "city-clerk", "name": "City Clerk", "original": "City Clerk" }
+        },
+        {
+          "budget": 494996,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "city-clerk--document-filing",
+          "name": "Document Filing",
+          "original": "Document Filing",
+          "parent": { "key": "city-clerk", "name": "City Clerk", "original": "City Clerk" }
+        },
+        {
+          "budget": 681481,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "city-clerk--legislative-support",
+          "name": "Legislative Support",
+          "original": "Legislative Support",
+          "parent": { "key": "city-clerk", "name": "City Clerk", "original": "City Clerk" }
+        },
+        {
+          "budget": 692766,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "city-council--city-council-administration",
+          "name": "City Council Administration",
+          "original": "City Council Administration",
+          "parent": { "key": "city-council", "name": "City Council", "original": "City Council" }
+        },
+        {
+          "budget": 7073423,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "city-council--city-councilors",
+          "name": "City Councilors",
+          "original": "City Councilors",
+          "parent": { "key": "city-council", "name": "City Council", "original": "City Council" }
+        },
+        {
+          "budget": 1037609,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "city-council--legislative-financial-support",
+          "name": "Legislative Financial Support",
+          "original": "Legislative Financial Support",
+          "parent": { "key": "city-council", "name": "City Council", "original": "City Council" }
+        },
+        {
+          "budget": 940694,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "commission-for-persons-w-disabilities--disabilities",
+          "name": "Disabilities",
+          "original": "Disabilities",
+          "parent": {
+            "key": "commission-for-persons-w-disabilities",
+            "name": "Commission For Persons W/Disabilities",
+            "original": "Commission For Persons W/Disabilities"
+          }
+        },
+        {
+          "budget": 155228,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "consumer-affairs-and-licensing--consumer-affairs",
+          "name": "Consumer Affairs",
+          "original": "Consumer Affairs",
+          "parent": {
+            "key": "consumer-affairs-and-licensing",
+            "name": "Consumer Affairs and Licensing",
+            "original": "Consumer Affairs & Licensing"
+          }
+        },
+        {
+          "budget": 610552,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "consumer-affairs-and-licensing--consumer-licensing",
+          "name": "Consumer Licensing",
+          "original": "Consumer Licensing",
+          "parent": {
+            "key": "consumer-affairs-and-licensing",
+            "name": "Consumer Affairs and Licensing",
+            "original": "Consumer Affairs & Licensing"
+          }
+        },
+        {
+          "budget": 1383287,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "consumer-affairs-and-licensing--licensing-board",
+          "name": "Licensing Board",
+          "original": "Licensing Board",
+          "parent": {
+            "key": "consumer-affairs-and-licensing",
+            "name": "Consumer Affairs and Licensing",
+            "original": "Consumer Affairs & Licensing"
+          }
+        },
+        {
+          "budget": 296885354,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "debt-service--debt-service",
+          "name": "Debt Service",
+          "original": "Debt Service",
+          "parent": { "key": "debt-service", "name": "Debt Service", "original": "Debt Service" }
+        },
+        {
+          "budget": 1010609,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "department-of-innovation-and-technology--broadband-and-digital-equity",
+          "name": "Broadband and Digital Equity",
+          "original": "Broadband & Digital Equity",
+          "parent": {
+            "key": "department-of-innovation-and-technology",
+            "name": "Department of Innovation and Technology",
+            "original": "Department of Innovation and Technology"
+          }
+        },
+        {
+          "budget": 26257732,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "department-of-innovation-and-technology--core-infrastructure",
+          "name": "Core Infrastructure",
+          "original": "Core Infrastructure",
+          "parent": {
+            "key": "department-of-innovation-and-technology",
+            "name": "Department of Innovation and Technology",
+            "original": "Department of Innovation and Technology"
+          }
+        },
+        {
+          "budget": 4291476,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "department-of-innovation-and-technology--data-and-analytics",
+          "name": "Data and Analytics",
+          "original": "Data & Analytics",
+          "parent": {
+            "key": "department-of-innovation-and-technology",
+            "name": "Department of Innovation and Technology",
+            "original": "Department of Innovation and Technology"
+          }
+        },
+        {
+          "budget": 8479860,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "department-of-innovation-and-technology--digital-engagement-and-services",
+          "name": "Digital Engagement and Services",
+          "original": "Digital Engagement & Services",
+          "parent": {
+            "key": "department-of-innovation-and-technology",
+            "name": "Department of Innovation and Technology",
+            "original": "Department of Innovation and Technology"
+          }
+        },
+        {
+          "budget": 2758953,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "department-of-innovation-and-technology--doit-operations",
+          "name": "DoIT Operations",
+          "original": "DoIT Operations",
+          "parent": {
+            "key": "department-of-innovation-and-technology",
+            "name": "Department of Innovation and Technology",
+            "original": "Department of Innovation and Technology"
+          }
+        },
+        {
+          "budget": 14245984,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "department-of-innovation-and-technology--enterprise-applications",
+          "name": "Enterprise Applications",
+          "original": "Enterprise Applications",
+          "parent": {
+            "key": "department-of-innovation-and-technology",
+            "name": "Department of Innovation and Technology",
+            "original": "Department of Innovation and Technology"
+          }
+        },
+        {
+          "budget": 980905,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "election-department--annual-listing",
+          "name": "Annual Listing",
+          "original": "Annual Listing",
+          "parent": {
+            "key": "election-department",
+            "name": "Election Department",
+            "original": "Election Department"
+          }
+        },
+        {
+          "budget": 4368164,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "election-department--election-activities",
+          "name": "Election Activities",
+          "original": "Election Activities",
+          "parent": {
+            "key": "election-department",
+            "name": "Election Department",
+            "original": "Election Department"
+          }
+        },
+        {
+          "budget": 999135,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "election-department--election-administration",
+          "name": "Election Administration",
+          "original": "Election Administration",
+          "parent": {
+            "key": "election-department",
+            "name": "Election Department",
+            "original": "Election Department"
+          }
+        },
+        {
+          "budget": 460921,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "election-department--voter-registration",
+          "name": "Voter Registration",
+          "original": "Voter Registration",
+          "parent": {
+            "key": "election-department",
+            "name": "Election Department",
+            "original": "Election Department"
+          }
+        },
+        {
+          "budget": 1148758,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "emergency-management--homeland-security",
+          "name": "Homeland Security",
+          "original": "Homeland Security",
+          "parent": {
+            "key": "emergency-management",
+            "name": "Emergency Management",
+            "original": "Emergency Management"
+          }
+        },
+        {
+          "budget": 3775033,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "environment-department--environment",
+          "name": "Environment",
+          "original": "Environment",
+          "parent": {
+            "key": "environment-department",
+            "name": "Environment Department",
+            "original": "Environment Department"
+          }
+        },
+        {
+          "budget": 531812,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "environment-department--office-of-climate-resilience",
+          "name": "Office of Climate Resilience",
+          "original": "Office of Climate Resilience",
+          "parent": {
+            "key": "environment-department",
+            "name": "Environment Department",
+            "original": "Environment Department"
+          }
+        },
+        {
+          "budget": 956069,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "environment-department--office-of-environment-energy-and-open-space",
+          "name": "Office of Environment, Energy and Open Space",
+          "original": "Office of Environment, Energy & Open Space",
+          "parent": {
+            "key": "environment-department",
+            "name": "Environment Department",
+            "original": "Environment Department"
+          }
+        },
+        {
+          "budget": 440455,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "fair-housing-and-equity--fair-housing-commission",
+          "name": "Fair Housing Commission",
+          "original": "Fair Housing Commission",
+          "parent": {
+            "key": "fair-housing-and-equity",
+            "name": "Fair Housing and Equity",
+            "original": "Fair Housing & Equity"
+          }
+        },
+        {
+          "budget": 555379,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "finance-commission--finance-commission",
+          "name": "Finance Commission",
+          "original": "Finance Commission",
+          "parent": {
+            "key": "finance-commission",
+            "name": "Finance Commission",
+            "original": "Finance Commission"
+          }
+        },
+        {
+          "budget": 46551609,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "fire-department--bfd-administration",
+          "name": "BFD Administration",
+          "original": "BFD Administration",
+          "parent": {
+            "key": "fire-department",
+            "name": "Fire Department",
+            "original": "Fire Department"
+          }
+        },
+        {
+          "budget": 17022101,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "fire-department--bfd-fire-prevention",
+          "name": "BFD Fire Prevention",
+          "original": "BFD Fire Prevention",
+          "parent": {
+            "key": "fire-department",
+            "name": "Fire Department",
+            "original": "Fire Department"
+          }
+        },
+        {
+          "budget": 12470069,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "fire-department--bfd-maintenance",
+          "name": "BFD Maintenance",
+          "original": "BFD Maintenance",
+          "parent": {
+            "key": "fire-department",
+            "name": "Fire Department",
+            "original": "Fire Department"
+          }
+        },
+        {
+          "budget": 6574849,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "fire-department--bfd-training",
+          "name": "BFD Training",
+          "original": "BFD Training",
+          "parent": {
+            "key": "fire-department",
+            "name": "Fire Department",
+            "original": "Fire Department"
+          }
+        },
+        {
+          "budget": 238334886,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "fire-department--boston-fire-suppression",
+          "name": "Boston Fire Suppression",
+          "original": "Boston Fire Suppression",
+          "parent": {
+            "key": "fire-department",
+            "name": "Fire Department",
+            "original": "Fire Department"
+          }
+        },
+        {
+          "budget": 14125722,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "fire-department--fire-alarm",
+          "name": "Fire Alarm",
+          "original": "Fire Alarm",
+          "parent": {
+            "key": "fire-department",
+            "name": "Fire Department",
+            "original": "Fire Department"
+          }
+        },
+        {
+          "budget": 1477737,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "fire-department--firefighter-safety-health-and-wellness",
+          "name": "Firefighter Safety, Health and Wellness",
+          "original": "Firefighter Safety, Health and Wellness",
+          "parent": {
+            "key": "fire-department",
+            "name": "Fire Department",
+            "original": "Fire Department"
+          }
+        },
+        {
+          "budget": 295162265,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "health-insurance--health-insurance",
+          "name": "Health Insurance",
+          "original": "Health Insurance",
+          "parent": {
+            "key": "health-insurance",
+            "name": "Health Insurance",
+            "original": "Health Insurance"
+          }
+        },
+        {
+          "budget": 618000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "housing-trust-fund--housing-trust-fund",
+          "name": "Housing Trust Fund",
+          "original": "Housing Trust Fund",
+          "parent": {
+            "key": "housing-trust-fund",
+            "name": "Housing Trust Fund",
+            "original": "Housing Trust Fund"
+          }
+        },
+        {
+          "budget": 747720,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "human-resources--employee-assistance",
+          "name": "Employee Assistance",
+          "original": "Employee Assistance",
+          "parent": {
+            "key": "human-resources",
+            "name": "Human Resources",
+            "original": "Human Resources"
+          }
+        },
+        {
+          "budget": 280502,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "human-resources--employee-relations",
+          "name": "Employee Relations",
+          "original": "Employee Relations",
+          "parent": {
+            "key": "human-resources",
+            "name": "Human Resources",
+            "original": "Human Resources"
+          }
+        },
+        {
+          "budget": 1226043,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "human-resources--health-benefits-and-insurance",
+          "name": "Health Benefits and Insurance",
+          "original": "Health Benefits & Insurance",
+          "parent": {
+            "key": "human-resources",
+            "name": "Human Resources",
+            "original": "Human Resources"
+          }
+        },
+        {
+          "budget": 7677517,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "human-resources--personnel",
+          "name": "Personnel",
+          "original": "Personnel",
+          "parent": {
+            "key": "human-resources",
+            "name": "Human Resources",
+            "original": "Human Resources"
+          }
+        },
+        {
+          "budget": 1043618,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "human-resources--workers-comp",
+          "name": "Workers' Comp",
+          "original": "Workers' Comp",
+          "parent": {
+            "key": "human-resources",
+            "name": "Human Resources",
+            "original": "Human Resources"
+          }
+        },
+        {
+          "budget": 200000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "human-right-commission--human-rights",
+          "name": "Human Rights",
+          "original": "Human Rights",
+          "parent": {
+            "key": "human-right-commission",
+            "name": "Human Right Commission",
+            "original": "Human Right Commission"
+          }
+        },
+        {
+          "budget": 11043099,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "inspectional-services-department--buildings-and-structures",
+          "name": "Buildings and Structures",
+          "original": "Buildings & Structures",
+          "parent": {
+            "key": "inspectional-services-department",
+            "name": "Inspectional Services Department",
+            "original": "Inspectional Services Department"
+          }
+        },
+        {
+          "budget": 9654540,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "inspectional-services-department--field-services",
+          "name": "Field Services",
+          "original": "Field Services",
+          "parent": {
+            "key": "inspectional-services-department",
+            "name": "Inspectional Services Department",
+            "original": "Inspectional Services Department"
+          }
+        },
+        {
+          "budget": 4424057,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "inspectional-services-department--isd-administration-and-finance",
+          "name": "ISD Administration and Finance",
+          "original": "ISD Administration & Finance",
+          "parent": {
+            "key": "inspectional-services-department",
+            "name": "Inspectional Services Department",
+            "original": "Inspectional Services Department"
+          }
+        },
+        {
+          "budget": 661661,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "inspectional-services-department--isd-commissioners-office",
+          "name": "ISD Commissioner's Office",
+          "original": "ISD Commissioner's Office",
+          "parent": {
+            "key": "inspectional-services-department",
+            "name": "Inspectional Services Department",
+            "original": "Inspectional Services Department"
+          }
+        },
+        {
+          "budget": 1195659,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "intergovernmental-relations--intergovernmental-relations",
+          "name": "Intergovernmental Relations",
+          "original": "Intergovernmental Relations",
+          "parent": {
+            "key": "intergovernmental-relations",
+            "name": "Intergovernmental Relations",
+            "original": "Intergovernmental Relations"
+          }
+        },
+        {
+          "budget": 1200649,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "labor-compliance-and-worker-protections--boston-residents-job-policy",
+          "name": "Boston Residents Job Policy",
+          "original": "Boston Residents Job Policy",
+          "parent": {
+            "key": "labor-compliance-and-worker-protections",
+            "name": "Labor Compliance and Worker Protections",
+            "original": "Labor Compliance and Worker Protections"
+          }
+        },
+        {
+          "budget": 683704,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "labor-compliance-and-worker-protections--labor-policy",
+          "name": "Labor Policy",
+          "original": "Labor Policy",
+          "parent": {
+            "key": "labor-compliance-and-worker-protections",
+            "name": "Labor Compliance and Worker Protections",
+            "original": "Labor Compliance and Worker Protections"
+          }
+        },
+        {
+          "budget": 6341184,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "law-department--government-services",
+          "name": "Government Services",
+          "original": "Government Services",
+          "parent": {
+            "key": "law-department",
+            "name": "Law Department",
+            "original": "Law Department"
+          }
+        },
+        {
+          "budget": 1067944,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "law-department--law-operations",
+          "name": "Law Operations",
+          "original": "Law Operations",
+          "parent": {
+            "key": "law-department",
+            "name": "Law Department",
+            "original": "Law Department"
+          }
+        },
+        {
+          "budget": 3445531,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "law-department--litigation",
+          "name": "Litigation",
+          "original": "Litigation",
+          "parent": {
+            "key": "law-department",
+            "name": "Law Department",
+            "original": "Law Department"
+          }
+        },
+        {
+          "budget": 15530263,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "library-department--community-and-neighborhood-services",
+          "name": "Community and Neighborhood Services",
+          "original": "Community & Neighborhood Services",
+          "parent": {
+            "key": "library-department",
+            "name": "Library Department",
+            "original": "Library Department"
+          }
+        },
+        {
+          "budget": 1541440,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "library-department--library-administration",
+          "name": "Library Administration",
+          "original": "Library Administration",
+          "parent": {
+            "key": "library-department",
+            "name": "Library Department",
+            "original": "Library Department"
+          }
+        },
+        {
+          "budget": 17011177,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "library-department--library-operations",
+          "name": "Library Operations",
+          "original": "Library Operations",
+          "parent": {
+            "key": "library-department",
+            "name": "Library Department",
+            "original": "Library Department"
+          }
+        },
+        {
+          "budget": 14097891,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "library-department--library-services",
+          "name": "Library Services",
+          "original": "Library Services",
+          "parent": {
+            "key": "library-department",
+            "name": "Library Department",
+            "original": "Library Department"
+          }
+        },
+        {
+          "budget": 2343551,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "library-department--research-and-special-collections",
+          "name": "Research and Special Collections",
+          "original": "Research & Special Collections",
+          "parent": {
+            "key": "library-department",
+            "name": "Library Department",
+            "original": "Library Department"
+          }
+        },
+        {
+          "budget": 2380580,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "mayors-office--mayors-administration",
+          "name": "Mayor's Administration",
+          "original": "Mayor's Administration",
+          "parent": {
+            "key": "mayors-office",
+            "name": "Mayor's Office",
+            "original": "Mayor's Office"
+          }
+        },
+        {
+          "budget": 2225580,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "mayors-office--mayors-communications",
+          "name": "Mayor's Communications",
+          "original": "Mayor's Communications",
+          "parent": {
+            "key": "mayors-office",
+            "name": "Mayor's Office",
+            "original": "Mayor's Office"
+          }
+        },
+        {
+          "budget": 438333,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "mayors-office--mayors-executive",
+          "name": "Mayor's Executive",
+          "original": "Mayor's Executive",
+          "parent": {
+            "key": "mayors-office",
+            "name": "Mayor's Office",
+            "original": "Mayor's Office"
+          }
+        },
+        {
+          "budget": 894575,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "mayors-office--mayors-policy-and-research",
+          "name": "Mayor's Policy and Research",
+          "original": "Mayor's Policy & Research",
+          "parent": {
+            "key": "mayors-office",
+            "name": "Mayor's Office",
+            "original": "Mayor's Office"
+          }
+        },
+        {
+          "budget": 548056,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "mayors-office--new-urban-mechanics",
+          "name": "New Urban Mechanics",
+          "original": "New Urban Mechanics",
+          "parent": {
+            "key": "mayors-office",
+            "name": "Mayor's Office",
+            "original": "Mayor's Office"
+          }
+        },
+        {
+          "budget": 46361727,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "mayors-office-of-housing--housing-development-and-services",
+          "name": "Housing Development and Services",
+          "original": "Housing Development & Services",
+          "parent": {
+            "key": "mayors-office-of-housing",
+            "name": "Mayor's Office of Housing",
+            "original": "Mayor's Office of Housing"
+          }
+        },
+        {
+          "budget": 3012341,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "mayors-office-of-housing--mayors-office-of-housing-administration",
+          "name": "Mayor's Office of Housing Administration",
+          "original": "Mayor's Office of Housing Administration",
+          "parent": {
+            "key": "mayors-office-of-housing",
+            "name": "Mayor's Office of Housing",
+            "original": "Mayor's Office of Housing"
+          }
+        },
+        {
+          "budget": 2937129,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "mayors-office-of-housing--real-estate-management-and-sales",
+          "name": "Real Estate Management and Sales",
+          "original": "Real Estate Management & Sales",
+          "parent": {
+            "key": "mayors-office-of-housing",
+            "name": "Mayor's Office of Housing",
+            "original": "Mayor's Office of Housing"
+          }
+        },
+        {
+          "budget": 103084257,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "mbta--mbta",
+          "name": "Mbta",
+          "original": "MBTA",
+          "parent": { "key": "mbta", "name": "Mbta", "original": "MBTA" }
+        },
+        {
+          "budget": 17000000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "medicare-payments--medicare-payments",
+          "name": "Medicare Payments",
+          "original": "Medicare Payments",
+          "parent": {
+            "key": "medicare-payments",
+            "name": "Medicare Payments",
+            "original": "Medicare Payments"
+          }
+        },
+        {
+          "budget": 2484567,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "neighborhood-services--boston-311",
+          "name": "Boston 311",
+          "original": "Boston 311",
+          "parent": {
+            "key": "neighborhood-services",
+            "name": "Neighborhood Services",
+            "original": "Neighborhood Services"
+          }
+        },
+        {
+          "budget": 2005316,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "neighborhood-services--neighborhood-services",
+          "name": "Neighborhood Services",
+          "original": "Neighborhood Services",
+          "parent": {
+            "key": "neighborhood-services",
+            "name": "Neighborhood Services",
+            "original": "Neighborhood Services"
+          }
+        },
+        {
+          "budget": 400430,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "neighborhood-services--office-of-civic-organizing",
+          "name": "Office of Civic Organizing",
+          "original": "Office of Civic Organizing",
+          "parent": {
+            "key": "neighborhood-services",
+            "name": "Neighborhood Services",
+            "original": "Neighborhood Services"
+          }
+        },
+        {
+          "budget": 1046029,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "neighborhood-services--ons-administration",
+          "name": "ONS Administration",
+          "original": "ONS Administration",
+          "parent": {
+            "key": "neighborhood-services",
+            "name": "Neighborhood Services",
+            "original": "Neighborhood Services"
+          }
+        },
+        {
+          "budget": 3599523,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-for-immigrant-advancement--immigrant-advancement",
+          "name": "Immigrant Advancement",
+          "original": "Immigrant Advancement",
+          "parent": {
+            "key": "office-for-immigrant-advancement",
+            "name": "Office for Immigrant Advancement",
+            "original": "Office for Immigrant Advancement"
+          }
+        },
+        {
+          "budget": 4169557,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-arts-and-culture--arts-and-culture",
+          "name": "Arts and Culture",
+          "original": "Arts and Culture",
+          "parent": {
+            "key": "office-of-arts-and-culture",
+            "name": "Office of Arts and Culture",
+            "original": "Office of Arts & Culture"
+          }
+        },
+        {
+          "budget": 2145352,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-economic-opportunity-and-inclusion--economic-development",
+          "name": "Economic Development",
+          "original": "Economic Development",
+          "parent": {
+            "key": "office-of-economic-opportunity-and-inclusion",
+            "name": "Office of Economic Opportunity and Inclusion",
+            "original": "Office of Economic Opportunity & Inclusion"
+          }
+        },
+        {
+          "budget": 3770456,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-economic-opportunity-and-inclusion--small-and-local-business",
+          "name": "Small and Local Business",
+          "original": "Small & Local Business",
+          "parent": {
+            "key": "office-of-economic-opportunity-and-inclusion",
+            "name": "Office of Economic Opportunity and Inclusion",
+            "original": "Office of Economic Opportunity & Inclusion"
+          }
+        },
+        {
+          "budget": 3363345,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-equity--equity",
+          "name": "Equity",
+          "original": "Equity",
+          "parent": {
+            "key": "office-of-equity",
+            "name": "Office of Equity",
+            "original": "Office of Equity"
+          }
+        },
+        {
+          "budget": 1456363,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-finance--office-of-finance",
+          "name": "Office of Finance",
+          "original": "Office of Finance",
+          "parent": {
+            "key": "office-of-finance",
+            "name": "Office of Finance",
+            "original": "Office of Finance"
+          }
+        },
+        {
+          "budget": 1372652,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-food-justice--food-justice",
+          "name": "Food Justice",
+          "original": "Food Justice",
+          "parent": {
+            "key": "office-of-food-justice",
+            "name": "Office of Food Justice",
+            "original": "Office of Food Justice"
+          }
+        },
+        {
+          "budget": 1611989,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-historic-preservation--landmarks",
+          "name": "Landmarks",
+          "original": "Landmarks",
+          "parent": {
+            "key": "office-of-historic-preservation",
+            "name": "Office of Historic Preservation",
+            "original": "Office of Historic Preservation"
+          }
+        },
+        {
+          "budget": 599484,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-human-services--coordinated-response-team",
+          "name": "Coordinated Response Team",
+          "original": "Coordinated Response Team",
+          "parent": {
+            "key": "office-of-human-services",
+            "name": "Office of Human Services",
+            "original": "Office of Human Services"
+          }
+        },
+        {
+          "budget": 1363551,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-human-services--human-services-office",
+          "name": "Human Services Office",
+          "original": "Human Services Office",
+          "parent": {
+            "key": "office-of-human-services",
+            "name": "Office of Human Services",
+            "original": "Office of Human Services"
+          }
+        },
+        {
+          "budget": 763468,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-human-services--office-of-early-childhood",
+          "name": "Office of Early Childhood",
+          "original": "Office of Early Childhood",
+          "parent": {
+            "key": "office-of-human-services",
+            "name": "Office of Human Services",
+            "original": "Office of Human Services"
+          }
+        },
+        {
+          "budget": 1015949,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-human-services--office-of-youth-engagement-and-advancement",
+          "name": "Office of Youth Engagement and Advancement",
+          "original": "Office of Youth Engagement & Advancement",
+          "parent": {
+            "key": "office-of-human-services",
+            "name": "Office of Human Services",
+            "original": "Office of Human Services"
+          }
+        },
+        {
+          "budget": 2030484,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-human-services--returning-citizens",
+          "name": "Returning Citizens",
+          "original": "Returning Citizens",
+          "parent": {
+            "key": "office-of-human-services",
+            "name": "Office of Human Services",
+            "original": "Office of Human Services"
+          }
+        },
+        {
+          "budget": 1759991,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-labor-relations--labor-relations",
+          "name": "Labor Relations",
+          "original": "Labor Relations",
+          "parent": {
+            "key": "office-of-labor-relations",
+            "name": "Office of Labor Relations",
+            "original": "Office of Labor Relations"
+          }
+        },
+        {
+          "budget": 2058343,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-language-and-communications-access--language-and-communications-access",
+          "name": "Language and Communications Access",
+          "original": "Language & Communications Access",
+          "parent": {
+            "key": "office-of-language-and-communications-access",
+            "name": "Office of Language and Communications Access",
+            "original": "Office of Language & Communications Access"
+          }
+        },
+        {
+          "budget": 837208,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-lgbtqia2s-advancement--lgbtqia2s-advancement",
+          "name": "LGBTQIA2S+ Advancement",
+          "original": "LGBTQIA2S+ Advancement",
+          "parent": {
+            "key": "office-of-lgbtqia2s-advancement",
+            "name": "Office of LGBTQIA2S+ Advancement",
+            "original": "Office of LGBTQIA2S+ Advancement"
+          }
+        },
+        {
+          "budget": 1891561,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-participatory-budgeting--participatory-budgeting",
+          "name": "Participatory Budgeting",
+          "original": "Participatory Budgeting",
+          "parent": {
+            "key": "office-of-participatory-budgeting",
+            "name": "Office of Participatory Budgeting",
+            "original": "Office of Participatory Budgeting"
+          }
+        },
+        {
+          "budget": 1136588,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-people-operations--people-administration",
+          "name": "People Administration",
+          "original": "People Administration",
+          "parent": {
+            "key": "office-of-people-operations",
+            "name": "Office of People Operations",
+            "original": "Office of People Operations"
+          }
+        },
+        {
+          "budget": 46929,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-police-accountability-and-transparency--civilian-review-board",
+          "name": "Civilian Review Board",
+          "original": "Civilian Review Board",
+          "parent": {
+            "key": "office-of-police-accountability-and-transparency",
+            "name": "Office of Police Accountability and Transparency",
+            "original": "Office of Police Accountability & Transparency"
+          }
+        },
+        {
+          "budget": 26071,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-police-accountability-and-transparency--internal-affairs-oversight-panel",
+          "name": "Internal Affairs Oversight Panel",
+          "original": "Internal Affairs Oversight Panel",
+          "parent": {
+            "key": "office-of-police-accountability-and-transparency",
+            "name": "Office of Police Accountability and Transparency",
+            "original": "Office of Police Accountability & Transparency"
+          }
+        },
+        {
+          "budget": 1348078,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-police-accountability-and-transparency--opat-executive-administration",
+          "name": "OPAT Executive Administration",
+          "original": "OPAT Executive Administration",
+          "parent": {
+            "key": "office-of-police-accountability-and-transparency",
+            "name": "Office of Police Accountability and Transparency",
+            "original": "Office of Police Accountability & Transparency"
+          }
+        },
+        {
+          "budget": 4639520,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-streets--admin-and-finance",
+          "name": "Admin and Finance",
+          "original": "Admin & Finance",
+          "parent": {
+            "key": "office-of-streets",
+            "name": "Office of Streets",
+            "original": "Office of Streets"
+          }
+        },
+        {
+          "budget": 1645455,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-tourism--film-and-special-events",
+          "name": "Film and Special Events",
+          "original": "Film & Special Events",
+          "parent": {
+            "key": "office-of-tourism",
+            "name": "Office of Tourism",
+            "original": "Office of Tourism"
+          }
+        },
+        {
+          "budget": 142456,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-tourism--tourism",
+          "name": "Tourism",
+          "original": "Tourism",
+          "parent": {
+            "key": "office-of-tourism",
+            "name": "Office of Tourism",
+            "original": "Office of Tourism"
+          }
+        },
+        {
+          "budget": 701143,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-tourism--tourism-administration",
+          "name": "Tourism Administration",
+          "original": "Tourism Administration",
+          "parent": {
+            "key": "office-of-tourism",
+            "name": "Office of Tourism",
+            "original": "Office of Tourism"
+          }
+        },
+        {
+          "budget": 3032571,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-workforce-development--office-of-workforce-development",
+          "name": "Office of Workforce Development",
+          "original": "Office of Workforce Development",
+          "parent": {
+            "key": "office-of-workforce-development",
+            "name": "Office of Workforce Development",
+            "original": "Office of Workforce Development"
+          }
+        },
+        {
+          "budget": 2125703,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "office-of-workforce-development--owd-administration",
+          "name": "OWD Administration",
+          "original": "OWD Administration",
+          "parent": {
+            "key": "office-of-workforce-development",
+            "name": "Office of Workforce Development",
+            "original": "Office of Workforce Development"
+          }
+        },
+        {
+          "budget": 40000000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "opeb--opeb",
+          "name": "Opeb",
+          "original": "OPEB",
+          "parent": { "key": "opeb", "name": "Opeb", "original": "OPEB" }
+        },
+        {
+          "budget": 9159171,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "other-state-assessments--other-state-assessments",
+          "name": "Other State Assessments",
+          "original": "Other State Assessments",
+          "parent": {
+            "key": "other-state-assessments",
+            "name": "Other State Assessments",
+            "original": "Other State Assessments"
+          }
+        },
+        {
+          "budget": 2174244,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "parks-and-recreation-department--animal-care-and-control",
+          "name": "Animal Care and Control",
+          "original": "Animal Care & Control",
+          "parent": {
+            "key": "parks-and-recreation-department",
+            "name": "Parks and Recreation Department",
+            "original": "Parks & Recreation Department"
+          }
+        },
+        {
+          "budget": 2896982,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "parks-and-recreation-department--cemetery-division",
+          "name": "Cemetery Division",
+          "original": "Cemetery Division",
+          "parent": {
+            "key": "parks-and-recreation-department",
+            "name": "Parks and Recreation Department",
+            "original": "Parks & Recreation Department"
+          }
+        },
+        {
+          "budget": 1194246,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "parks-and-recreation-department--citywide-recreation",
+          "name": "Citywide Recreation",
+          "original": "Citywide Recreation",
+          "parent": {
+            "key": "parks-and-recreation-department",
+            "name": "Parks and Recreation Department",
+            "original": "Parks & Recreation Department"
+          }
+        },
+        {
+          "budget": 3517630,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "parks-and-recreation-department--parks-design-and-construction",
+          "name": "Parks Design and Construction",
+          "original": "Parks Design & Construction",
+          "parent": {
+            "key": "parks-and-recreation-department",
+            "name": "Parks and Recreation Department",
+            "original": "Parks & Recreation Department"
+          }
+        },
+        {
+          "budget": 20345328,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "parks-and-recreation-department--parks-operations",
+          "name": "Parks Operations",
+          "original": "Parks Operations",
+          "parent": {
+            "key": "parks-and-recreation-department",
+            "name": "Parks and Recreation Department",
+            "original": "Parks & Recreation Department"
+          }
+        },
+        {
+          "budget": 2240861,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "parks-and-recreation-department--parks-and-recreation-administration",
+          "name": "Parks and Recreation Administration",
+          "original": "Parks & Recreation Administration",
+          "parent": {
+            "key": "parks-and-recreation-department",
+            "name": "Parks and Recreation Department",
+            "original": "Parks & Recreation Department"
+          }
+        },
+        {
+          "budget": 4101338,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "parks-and-recreation-department--urban-forestry",
+          "name": "Urban Forestry",
+          "original": "Urban Forestry",
+          "parent": {
+            "key": "parks-and-recreation-department",
+            "name": "Parks and Recreation Department",
+            "original": "Parks & Recreation Department"
+          }
+        },
+        {
+          "budget": 443031667,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "pensions--pensions",
+          "name": "Pensions",
+          "original": "Pensions",
+          "parent": { "key": "pensions", "name": "Pensions", "original": "Pensions" }
+        },
+        {
+          "budget": 5000000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "pensions-and-annuities-city--pensions-and-annuities-city",
+          "name": "Pensions and Annuities - City",
+          "original": "Pensions & Annuities - City",
+          "parent": {
+            "key": "pensions-and-annuities-city",
+            "name": "Pensions and Annuities - City",
+            "original": "Pensions & Annuities - City"
+          }
+        },
+        {
+          "budget": 12495778,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "planning-department--administration-division",
+          "name": "Administration Division",
+          "original": "Administration Division",
+          "parent": {
+            "key": "planning-department",
+            "name": "Planning Department",
+            "original": "Planning Department"
+          }
+        },
+        {
+          "budget": 4956476,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "planning-department--design-division",
+          "name": "Design Division",
+          "original": "Design Division",
+          "parent": {
+            "key": "planning-department",
+            "name": "Planning Department",
+            "original": "Planning Department"
+          }
+        },
+        {
+          "budget": 2388122,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "planning-department--development-review",
+          "name": "Development Review",
+          "original": "Development Review",
+          "parent": {
+            "key": "planning-department",
+            "name": "Planning Department",
+            "original": "Planning Department"
+          }
+        },
+        {
+          "budget": 523074,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "planning-department--planning-coordination",
+          "name": "Planning Coordination",
+          "original": "Planning Coordination",
+          "parent": {
+            "key": "planning-department",
+            "name": "Planning Department",
+            "original": "Planning Department"
+          }
+        },
+        {
+          "budget": 5227434,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "planning-department--planning-and-zoning",
+          "name": "Planning and Zoning",
+          "original": "Planning & Zoning",
+          "parent": {
+            "key": "planning-department",
+            "name": "Planning Department",
+            "original": "Planning Department"
+          }
+        },
+        {
+          "budget": 3884060,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "planning-department--real-estate",
+          "name": "Real Estate",
+          "original": "Real Estate",
+          "parent": {
+            "key": "planning-department",
+            "name": "Planning Department",
+            "original": "Planning Department"
+          }
+        },
+        {
+          "budget": 93077383,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "police-department--bat-admin-and-technology",
+          "name": "BAT-Admin and Technology",
+          "original": "BAT-Admin & Technology",
+          "parent": {
+            "key": "police-department",
+            "name": "Police Department",
+            "original": "Police Department"
+          }
+        },
+        {
+          "budget": 22594611,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "police-department--bat-operations",
+          "name": "BAT-Operations",
+          "original": "BAT-Operations",
+          "parent": {
+            "key": "police-department",
+            "name": "Police Department",
+            "original": "Police Department"
+          }
+        },
+        {
+          "budget": 4348281,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "police-department--bureau-of-community-engagement",
+          "name": "Bureau of Community Engagement",
+          "original": "Bureau of Community Engagement",
+          "parent": {
+            "key": "police-department",
+            "name": "Police Department",
+            "original": "Police Department"
+          }
+        },
+        {
+          "budget": 256207167,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "police-department--bureau-of-field-services",
+          "name": "Bureau of Field Services",
+          "original": "Bureau of Field Services",
+          "parent": {
+            "key": "police-department",
+            "name": "Police Department",
+            "original": "Police Department"
+          }
+        },
+        {
+          "budget": 4180206,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "police-department--bureau-of-intelligence-and-analysis",
+          "name": "Bureau of Intelligence and Analysis",
+          "original": "Bureau of Intelligence & Analysis",
+          "parent": {
+            "key": "police-department",
+            "name": "Police Department",
+            "original": "Police Department"
+          }
+        },
+        {
+          "budget": 73506194,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "police-department--bureau-of-investigative-services",
+          "name": "Bureau of Investigative Services",
+          "original": "Bureau of Investigative Services",
+          "parent": {
+            "key": "police-department",
+            "name": "Police Department",
+            "original": "Police Department"
+          }
+        },
+        {
+          "budget": 15231053,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "police-department--bureau-of-professional-standards",
+          "name": "Bureau of Professional Standards",
+          "original": "Bureau of Professional Standards",
+          "parent": {
+            "key": "police-department",
+            "name": "Police Department",
+            "original": "Police Department"
+          }
+        },
+        {
+          "budget": 15376949,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "police-department--police-commissioners-office",
+          "name": "Police Commissioner's Office",
+          "original": "Police Commissioner's Office",
+          "parent": {
+            "key": "police-department",
+            "name": "Police Department",
+            "original": "Police Department"
+          }
+        },
+        {
+          "budget": 408551,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "procurement--central-services",
+          "name": "Central Services",
+          "original": "Central Services",
+          "parent": { "key": "procurement", "name": "Procurement", "original": "Procurement" }
+        },
+        {
+          "budget": 114960,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "procurement--community-grantmaking",
+          "name": "Community Grantmaking",
+          "original": "Community Grantmaking",
+          "parent": { "key": "procurement", "name": "Procurement", "original": "Procurement" }
+        },
+        {
+          "budget": 726827,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "procurement--goods-procurement",
+          "name": "Goods Procurement",
+          "original": "Goods Procurement",
+          "parent": { "key": "procurement", "name": "Procurement", "original": "Procurement" }
+        },
+        {
+          "budget": 896162,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "procurement--procurement-planning-and-support-services",
+          "name": "Procurement Planning and Support Services",
+          "original": "Procurement Planning and Support Services",
+          "parent": { "key": "procurement", "name": "Procurement", "original": "Procurement" }
+        },
+        {
+          "budget": 1892240,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "procurement--purchasing-administration",
+          "name": "Purchasing Administration",
+          "original": "Purchasing Administration",
+          "parent": { "key": "procurement", "name": "Procurement", "original": "Procurement" }
+        },
+        {
+          "budget": 4003556,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "property-management-department--alterations-and-repair",
+          "name": "Alterations and Repair",
+          "original": "Alterations & Repair",
+          "parent": {
+            "key": "property-management-department",
+            "name": "Property Management Department",
+            "original": "Property Management Department"
+          }
+        },
+        {
+          "budget": 12640357,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "property-management-department--building-operations",
+          "name": "Building Operations",
+          "original": "Building Operations",
+          "parent": {
+            "key": "property-management-department",
+            "name": "Property Management Department",
+            "original": "Property Management Department"
+          }
+        },
+        {
+          "budget": 3630296,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "property-management-department--building-systems",
+          "name": "Building Systems",
+          "original": "Building Systems",
+          "parent": {
+            "key": "property-management-department",
+            "name": "Property Management Department",
+            "original": "Property Management Department"
+          }
+        },
+        {
+          "budget": 4084071,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "property-management-department--enforcement",
+          "name": "Enforcement",
+          "original": "Enforcement",
+          "parent": {
+            "key": "property-management-department",
+            "name": "Property Management Department",
+            "original": "Property Management Department"
+          }
+        },
+        {
+          "budget": 2277267,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "property-management-department--pmd-administration",
+          "name": "PMD Administration",
+          "original": "PMD Administration",
+          "parent": {
+            "key": "property-management-department",
+            "name": "Property Management Department",
+            "original": "Property Management Department"
+          }
+        },
+        {
+          "budget": 931656,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "property-management-department--security-systems",
+          "name": "Security Systems",
+          "original": "Security Systems",
+          "parent": {
+            "key": "property-management-department",
+            "name": "Property Management Department",
+            "original": "Property Management Department"
+          }
+        },
+        {
+          "budget": 10880592,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "public-facilities-department--pfd-capital-construction",
+          "name": "PFD Capital Construction",
+          "original": "PFD Capital Construction",
+          "parent": {
+            "key": "public-facilities-department",
+            "name": "Public Facilities Department",
+            "original": "Public Facilities Department"
+          }
+        },
+        {
+          "budget": 148424838,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "public-health-commission--public-health-commission",
+          "name": "Public Health Commission",
+          "original": "Public Health Commission",
+          "parent": {
+            "key": "public-health-commission",
+            "name": "Public Health Commission",
+            "original": "Public Health Commission"
+          }
+        },
+        {
+          "budget": 2271756,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "public-works-department--bridge-operations-maintenance",
+          "name": "Bridge Operations/Maintenance",
+          "original": "Bridge Operations/Maintenance",
+          "parent": {
+            "key": "public-works-department",
+            "name": "Public Works Department",
+            "original": "Public Works Department"
+          }
+        },
+        {
+          "budget": 3292856,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "public-works-department--building-facility-maintenance",
+          "name": "Building/Facility Maintenance",
+          "original": "Building/Facility Maintenance",
+          "parent": {
+            "key": "public-works-department",
+            "name": "Public Works Department",
+            "original": "Public Works Department"
+          }
+        },
+        {
+          "budget": 3682618,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "public-works-department--construction-management",
+          "name": "Construction Management",
+          "original": "Construction Management",
+          "parent": {
+            "key": "public-works-department",
+            "name": "Public Works Department",
+            "original": "Public Works Department"
+          }
+        },
+        {
+          "budget": 2784366,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "public-works-department--engineering",
+          "name": "Engineering",
+          "original": "Engineering",
+          "parent": {
+            "key": "public-works-department",
+            "name": "Public Works Department",
+            "original": "Public Works Department"
+          }
+        },
+        {
+          "budget": 22179470,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "public-works-department--highway-field-operations",
+          "name": "Highway Field Operations",
+          "original": "Highway Field Operations",
+          "parent": {
+            "key": "public-works-department",
+            "name": "Public Works Department",
+            "original": "Public Works Department"
+          }
+        },
+        {
+          "budget": 2600659,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "public-works-department--pwd-commissioners-office",
+          "name": "PWD Commissioner's Office",
+          "original": "PWD Commissioner's Office",
+          "parent": {
+            "key": "public-works-department",
+            "name": "Public Works Department",
+            "original": "Public Works Department"
+          }
+        },
+        {
+          "budget": 10960512,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "public-works-department--street-lights",
+          "name": "Street Lights",
+          "original": "Street Lights",
+          "parent": {
+            "key": "public-works-department",
+            "name": "Public Works Department",
+            "original": "Public Works Department"
+          }
+        },
+        {
+          "budget": 82293138,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "public-works-department--waste-reduction",
+          "name": "Waste Reduction",
+          "original": "Waste Reduction",
+          "parent": {
+            "key": "public-works-department",
+            "name": "Public Works Department",
+            "original": "Public Works Department"
+          }
+        },
+        {
+          "budget": 1080414,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "registry-division--administration",
+          "name": "Administration",
+          "original": "Administration",
+          "parent": {
+            "key": "registry-division",
+            "name": "Registry Division",
+            "original": "Registry Division"
+          }
+        },
+        {
+          "budget": 320610,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "registry-division--depositions",
+          "name": "Depositions",
+          "original": "Depositions",
+          "parent": {
+            "key": "registry-division",
+            "name": "Registry Division",
+            "original": "Registry Division"
+          }
+        },
+        {
+          "budget": 550482,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "registry-division--public-records",
+          "name": "Public Records",
+          "original": "Public Records",
+          "parent": {
+            "key": "registry-division",
+            "name": "Registry Division",
+            "original": "Registry Division"
+          }
+        },
+        {
+          "budget": 346953,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "registry-division--vital-statistics",
+          "name": "Vital Statistics",
+          "original": "Vital Statistics",
+          "parent": {
+            "key": "registry-division",
+            "name": "Registry Division",
+            "original": "Registry Division"
+          }
+        },
+        {
+          "budget": 21948278,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "reserve-for-collective-bargaining-city--reserve-for-collective-bargaining-city",
+          "name": "Reserve for Collective Bargaining City",
+          "original": "Reserve for Collective Bargaining City",
+          "parent": {
+            "key": "reserve-for-collective-bargaining-city",
+            "name": "Reserve for Collective Bargaining City",
+            "original": "Reserve for Collective Bargaining City"
+          }
+        },
+        {
+          "budget": 3500000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "risk-retention-reserve--risk-retention-reserve",
+          "name": "Risk Retention Reserve",
+          "original": "Risk Retention Reserve",
+          "parent": {
+            "key": "risk-retention-reserve",
+            "name": "Risk Retention Reserve",
+            "original": "Risk Retention Reserve"
+          }
+        },
+        {
+          "budget": 22676037,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "snow-and-winter-management--snow-and-winter-management",
+          "name": "Snow and Winter Management",
+          "original": "Snow & Winter Management",
+          "parent": {
+            "key": "snow-and-winter-management",
+            "name": "Snow and Winter Management",
+            "original": "Snow & Winter Management"
+          }
+        },
+        {
+          "budget": 2888636,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "suffolk-county-sheriff-dept--suffolk-county-sheriff-dept",
+          "name": "Suffolk County Sheriff Dept",
+          "original": "Suffolk County Sheriff Dept",
+          "parent": {
+            "key": "suffolk-county-sheriff-dept",
+            "name": "Suffolk County Sheriff Dept",
+            "original": "Suffolk County Sheriff Dept"
+          }
+        },
+        {
+          "budget": 2141243,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "supplier-diversity--supplier-diversity-administation",
+          "name": "Supplier Diversity Administation",
+          "original": "Supplier Diversity Administation",
+          "parent": {
+            "key": "supplier-diversity",
+            "name": "Supplier Diversity",
+            "original": "Supplier Diversity"
+          }
+        },
+        {
+          "budget": 600000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "tax-title--tax-title",
+          "name": "Tax Title",
+          "original": "Tax Title",
+          "parent": { "key": "tax-title", "name": "Tax Title", "original": "Tax Title" }
+        },
+        {
+          "budget": 9814676,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "transportation-department--parking-clerk",
+          "name": "Parking Clerk",
+          "original": "Parking Clerk",
+          "parent": {
+            "key": "transportation-department",
+            "name": "Transportation Department",
+            "original": "Transportation Department"
+          }
+        },
+        {
+          "budget": 3227576,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "transportation-department--policy-and-planning",
+          "name": "Policy and Planning",
+          "original": "Policy & Planning",
+          "parent": {
+            "key": "transportation-department",
+            "name": "Transportation Department",
+            "original": "Transportation Department"
+          }
+        },
+        {
+          "budget": 2480056,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "transportation-department--traffic-commissioners-office",
+          "name": "Traffic Commissioner's Office",
+          "original": "Traffic Commissioner's Office",
+          "parent": {
+            "key": "transportation-department",
+            "name": "Transportation Department",
+            "original": "Transportation Department"
+          }
+        },
+        {
+          "budget": 17143898,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "transportation-department--traffic-enforcement",
+          "name": "Traffic Enforcement",
+          "original": "Traffic Enforcement",
+          "parent": {
+            "key": "transportation-department",
+            "name": "Transportation Department",
+            "original": "Transportation Department"
+          }
+        },
+        {
+          "budget": 3688900,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "transportation-department--traffic-management-and-engineering",
+          "name": "Traffic Management and Engineering",
+          "original": "Traffic Management & Engineering",
+          "parent": {
+            "key": "transportation-department",
+            "name": "Transportation Department",
+            "original": "Transportation Department"
+          }
+        },
+        {
+          "budget": 7717306,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "transportation-department--traffic-operations",
+          "name": "Traffic Operations",
+          "original": "Traffic Operations",
+          "parent": {
+            "key": "transportation-department",
+            "name": "Transportation Department",
+            "original": "Transportation Department"
+          }
+        },
+        {
+          "budget": 431276,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "treasury-department--accounting-quality-control",
+          "name": "Accounting/Quality Control",
+          "original": "Accounting/Quality Control",
+          "parent": {
+            "key": "treasury-department",
+            "name": "Treasury Department",
+            "original": "Treasury Department"
+          }
+        },
+        {
+          "budget": 329270,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "treasury-department--accounts-receivable",
+          "name": "Accounts Receivable",
+          "original": "Accounts Receivable",
+          "parent": {
+            "key": "treasury-department",
+            "name": "Treasury Department",
+            "original": "Treasury Department"
+          }
+        },
+        {
+          "budget": 1513796,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "treasury-department--general-management",
+          "name": "General Management",
+          "original": "General Management",
+          "parent": {
+            "key": "treasury-department",
+            "name": "Treasury Department",
+            "original": "Treasury Department"
+          }
+        },
+        {
+          "budget": 690510,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "treasury-department--general-service-payroll",
+          "name": "General Service/Payroll",
+          "original": "General Service/Payroll",
+          "parent": {
+            "key": "treasury-department",
+            "name": "Treasury Department",
+            "original": "Treasury Department"
+          }
+        },
+        {
+          "budget": 1175812,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "treasury-department--payment-services",
+          "name": "Payment Services",
+          "original": "Payment Services",
+          "parent": {
+            "key": "treasury-department",
+            "name": "Treasury Department",
+            "original": "Treasury Department"
+          }
+        },
+        {
+          "budget": 506161,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "treasury-department--special-collections",
+          "name": "Special Collections",
+          "original": "Special Collections",
+          "parent": {
+            "key": "treasury-department",
+            "name": "Treasury Department",
+            "original": "Treasury Department"
+          }
+        },
+        {
+          "budget": 397357,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "treasury-department--treasury-accounting",
+          "name": "Treasury Accounting",
+          "original": "Treasury Accounting",
+          "parent": {
+            "key": "treasury-department",
+            "name": "Treasury Department",
+            "original": "Treasury Department"
+          }
+        },
+        {
+          "budget": 744200,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "treasury-department--treasury-administration",
+          "name": "Treasury Administration",
+          "original": "Treasury Administration",
+          "parent": {
+            "key": "treasury-department",
+            "name": "Treasury Department",
+            "original": "Treasury Department"
+          }
+        },
+        {
+          "budget": 328191,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "treasury-department--treasury-finance",
+          "name": "Treasury Finance",
+          "original": "Treasury Finance",
+          "parent": {
+            "key": "treasury-department",
+            "name": "Treasury Department",
+            "original": "Treasury Department"
+          }
+        },
+        {
+          "budget": 758,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "treasury-department--trust",
+          "name": "Trust",
+          "original": "Trust",
+          "parent": {
+            "key": "treasury-department",
+            "name": "Treasury Department",
+            "original": "Treasury Department"
+          }
+        },
+        {
+          "budget": 350000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "unemployment-compensation--unemployment-compensation",
+          "name": "Unemployment Compensation",
+          "original": "Unemployment Compensation",
+          "parent": {
+            "key": "unemployment-compensation",
+            "name": "Unemployment Compensation",
+            "original": "Unemployment Compensation"
+          }
+        },
+        {
+          "budget": 585673,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "womens-advancement--womens-advancement",
+          "name": "Women's Advancement",
+          "original": "Women's Advancement",
+          "parent": {
+            "key": "womens-advancement",
+            "name": "Women's Advancement",
+            "original": "Women's Advancement"
+          }
+        },
+        {
+          "budget": 2000000,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "workers-compensation-fund--workers-compensation-fund",
+          "name": "Workers' Compensation Fund",
+          "original": "Workers' Compensation Fund",
+          "parent": {
+            "key": "workers-compensation-fund",
+            "name": "Workers' Compensation Fund",
+            "original": "Workers' Compensation Fund"
+          }
+        },
+        {
+          "budget": 18210807,
+          "spent": null,
+          "encumbered": null,
+          "share": null,
+          "doc": "fy2027-general-fund-program-lines",
+          "key": "youth-employment-and-opportunity--youth-employment-and-opportunity-admin",
+          "name": "Youth Employment and Opportunity Admin",
+          "original": "Youth Employment and Opportunity Admin",
+          "parent": {
+            "key": "youth-employment-and-opportunity",
+            "name": "Youth Employment and Opportunity",
+            "original": "Youth Employment and Opportunity"
+          }
+        }
+      ],
+      "notes": [
+        "Rows whose fiscal 2027 figure is \"#Missing\" (programs and categories with no fiscal 2027 budget) and the dataset's own total row are left out."
+      ]
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "fy2027-adopted-general-fund",
+      "fiscalYear": 2027,
+      "table": "fy2027-general-fund-program",
+      "measure": "budget",
+      "ours": 4942387983,
+      "withEncumbered": false,
+      "other": {
+        "amount": 4942400000,
+        "label": "The adopted budget book's General Fund total expenditures, fiscal 2027 (the Budget tab's figure)",
+        "sourceId": "budgets-2507000-fy2027-adopted-operating-budget",
+        "where": "City of Boston Fiscal Year 2027 Adopted Budget, Volume I: Operating Budget, Operating Budget chapter, printed page 37, table \"Table 1: Budget Summary: Expenditures\", row \"Total Expenditures\", column \"FY27 Budget\" (data/budgets/2507000/fy2027.json)"
+      },
+      "difference": -12017,
+      "share": 0,
+      "explanation": [
+        "The book's Table 1 prints the total to a tenth of a million dollars ($4,942.4 million); the dataset's lines are in dollars and cents."
+      ]
+    }
+  ],
+  "missing": [],
+  "checks": [
+    {
+      "id": "execution-lines-sum",
+      "description": "Each table's lines add up to the total the portal computed for the same rows (each figure rounded to whole dollars, so within half a dollar a line).",
+      "passed": true
+    },
+    {
+      "id": "execution-share",
+      "description": "Every percent spent is the source's actual spending divided by the budget figure the source states, for the same rows.",
+      "passed": true
+    },
+    {
+      "id": "execution-status",
+      "description": "A year whose data runs to a date before the year ended is marked in progress; a year without data is listed as missing, never shown as zero.",
+      "passed": true
+    },
+    {
+      "id": "execution-scopes",
+      "description": "General Fund figures are never larger than the same year's all-funds figures, and no table mixes scopes.",
+      "passed": true
+    },
+    {
+      "id": "execution-reconciled",
+      "description": "Each comparison with a second published figure states both figures, the difference and why they differ.",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Budget only: the dataset's actual expenses are for fiscal 2024 and 2025 and its fiscal 2026 column is that year's appropriation, so no year has its budget and its spending side by side."
+  ]
+}

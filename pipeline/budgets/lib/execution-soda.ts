@@ -49,9 +49,17 @@ export interface SodaTableSpec {
   /** Renames that need judgment, keyed by the tidied name (normalize.ts). */
   aliases?: Readonly<Record<string, string>>;
   notes?: string[];
+  /** Dollars per unit of the summed column: 1000 for a dataset in thousands (Delaware's). */
+  scale?: number;
+  /**
+   * The publisher's data dictionary, a PDF document of the place, for columns the dataset itself
+   * leaves undefined: each such definition must be printed on that page, word for word.
+   */
+  dictionary?: { doc: string; page: number };
 }
 
-const docId = (t: SodaTableSpec, part: "lines" | "total") => `${t.id}-${part}`;
+/** The ids of a table's two documents, whatever portal answers them. */
+export const docId = (t: { id: string }, part: "lines" | "total") => `${t.id}-${part}`;
 
 const sums = (t: SodaTableSpec): string =>
   [
@@ -108,14 +116,24 @@ export function sodaAsOf(ctx: ExecutionContext): string {
   return new Date(m.rowsUpdatedAt * 1000).toISOString().slice(0, 10);
 }
 
-/** Confirms that each column's quoted definition is the publisher's, word for word. */
+const flat = (s: string): string => s.replace(/\s+/g, " ").trim();
+
+/**
+ * Confirms that each column's quoted definition is the publisher's, word for word: the dataset's
+ * own column description, or, where that is empty, the line of the table's data dictionary.
+ */
 export function confirmDefinitions(ctx: ExecutionContext, t: SodaTableSpec): void {
   const m = checkJson(ctx.json("metadata"), view, "metadata");
   for (const c of [t.columns.budget, t.columns.spent, t.columns.encumbered]) {
     if (c === null) continue;
     const col = m.columns.find((x) => x.fieldName === c.field);
     if (col === undefined) throw new Error(`${t.id}: the dataset has no column ${c.field}`);
-    const own = (col.description ?? "").replace(/\s+/g, " ").trim();
+    const own = flat(col.description ?? "");
+    if (own === "" && c.definition !== null && t.dictionary !== undefined) {
+      if (!flat(ctx.pageText(t.dictionary.doc, t.dictionary.page)).includes(c.definition))
+        throw new Error(`${t.id}: the data dictionary doesn't print "${c.definition}"`);
+      continue;
+    }
     if (c.definition === null ? own !== "" : own !== c.definition)
       throw new Error(`${t.id}: ${c.field}'s definition is "${own}", not "${c.definition ?? ""}"`);
   }
@@ -127,15 +145,11 @@ const row = z.record(z.string(), z.string());
  * A SoQL sum in cents, rounded: the portal sums floating-point columns, so a total can come back as
  * "62494276028.440000573277843104" while its lines carry their own rounding.
  */
-const centsOf = (s: string | undefined): number => {
+const rawCents = (s: string | undefined): number => {
   const n = Number(s ?? "0");
   if (!Number.isFinite(n)) throw new Error(`not a SoQL sum: ${s}`);
   return Math.round(n * 100);
 };
-
-/** Whole dollars from a SoQL sum; null where the rows have no value in the column at all. */
-const dollars = (s: string | undefined): number | null =>
-  s === undefined ? null : Math.round(centsOf(s) / 100);
 
 /** A table's lines and total, read from its two cached queries and checked against each other. */
 export function sodaTable(
@@ -146,7 +160,24 @@ export function sodaTable(
   confirmDefinitions(ctx, t);
   const rows = checkJson(ctx.json(docId(t, "lines")), z.array(row), docId(t, "lines"));
   const totals = checkJson(ctx.json(docId(t, "total")), z.array(row).length(1), docId(t, "total"));
-  const total = totals[0] as Record<string, string>;
+  return tableFromSums(t, rows, totals[0] as Record<string, string>, asOf);
+}
+
+/**
+ * A table from its grouped sums and its total, in the shape the SoQL queries answer (label,
+ * parent, budget, spent, encumbered and rows, as text): shared by the readers of other portals,
+ * which turn their answers into this shape (execution-arcgis.ts, execution-ckan.ts).
+ */
+export function tableFromSums(
+  t: SodaTableSpec,
+  rows: readonly Record<string, string>[],
+  total: Record<string, string>,
+  asOf: { date: string; basis: string; startMonth: number },
+): ExecutionTable | null {
+  const scale = t.scale ?? 1;
+  const centsOf = (s: string | undefined): number => Math.round(rawCents(s) * scale);
+  const dollars = (s: string | undefined): number | null =>
+    s === undefined ? null : Math.round(centsOf(s) / 100);
   if (rows.length === 0 || Number(total.rows ?? "0") === 0) return null;
   const counted = rows.reduce((a, r) => a + Number(r.rows ?? "0"), 0);
   if (counted !== Number(total.rows))

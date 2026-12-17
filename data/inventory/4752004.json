@@ -140,14 +140,14 @@
       "ids": []
     },
     "budget_execution": {
-      "exists": "partial",
-      "url": "https://data.nashville.gov",
+      "exists": "yes",
+      "url": "https://data.nashville.gov/datasets/eed2428238124a05afd72bfa047fdcfa",
       "format": "ArcGIS",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": null,
-      "notes": "Not built this pass. 'Metro Budget to Actual Expenses' has budgeted and actual columns per fiscal year, the right shape, but the inventory pass found no FY2026 or FY2027 columns; a candidate once checked. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents)."
+      "years": "2010-2025",
+      "update_frequency": "annual, after the fiscal year ends",
+      "notes": "Built (data/budgets/4752004/execution.json): Metro Budget to Actual Expenses (FY2010 - Present), budgeted against actual expenses by department, the six funds in the dataset and the GSD General Fund (10101), fiscal 2021-2025, as of the layer's last data edit (February 27, 2026). Columns defined in the layer's field descriptions and its metadata PDF; whether the budget is as adopted or amended is unstated. Compared with the adopted ordinance (FY2022-FY2025): the dataset's budget runs 2.8% to 5.3% above it for the six funds and 5.7% to 10.3% for the GSD General Fund, unexplained by the publisher. FY2026 not yet in the layer. The ArcGIS host answers robots.txt with 403 (none); Metro Open Data Executive Order, Metro terms accepted by the owner (December 15, 2026)."
     },
     "open_data_portal": {
       "exists": "yes",

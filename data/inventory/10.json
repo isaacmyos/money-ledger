@@ -128,14 +128,14 @@
       "notes": "Auditor disclaimed an opinion on business-type activities and the Unemployment Fund."
     },
     "budget_execution": {
-      "exists": "partial",
+      "exists": "yes",
       "url": "https://data.delaware.gov/d/2fby-ie7g",
       "format": "Socrata",
       "machine_readable": true,
       "reachable_from_workspace": true,
       "years": null,
       "update_frequency": null,
-      "notes": "Not built. Appropriated expense and position budgets by department and appropriation unit only; no actual spending in the dataset. A program-level breakdown (appropriation units) is possible later. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents).",
+      "notes": "Built as a program table (data/budgets/10/execution.json): appropriated expense budget by appropriation unit within department, all appropriated funds and the General Fund, fiscal 2025 and 2026, budget only (no spending in the dataset). Amounts are in thousands, rounded to one decimal place (the dataset's description). Each table equals the Budget Act Section 1 totals (the Budget tab) to the dollar. robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents).",
       "dataset_ids": ["2fby-ie7g"]
     },
     "open_data_portal": {

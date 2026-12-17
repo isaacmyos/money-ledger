@@ -136,14 +136,14 @@
       "dataset_ids": []
     },
     "budget_execution": {
-      "exists": "unknown",
+      "exists": "partial",
       "url": "https://statespending.nebraska.gov/CurrentFiscalYearBudget.aspx",
       "format": "HTML with a CSV button",
-      "machine_readable": "unknown (not checked this pass)",
+      "machine_readable": false,
       "reachable_from_workspace": true,
       "years": null,
       "update_frequency": null,
-      "notes": "Not built. The current year's budget by agency and fund; whether it has spending beside it, and whether its CSV is a plain link or a form postback, was not checked this pass (a form submission would be refused). robots.txt allows the path (checked 2026-12-17, including groups naming Claude's agents)."
+      "notes": "Held (December 17, 2026). Nebraska State Spending's Current Fiscal Year Budget (2026-2027) is an HTML table of appropriations by agency and fund (General, Cash, Construction, Federal, Revolving), with no spending beside it and no download link (an ASP.NET page, where a download would be a form postback, which is refused). Budget only, so not budget against actual; a program table would need a file. No robots.txt (HTTP 404)."
     },
     "open_data_portal": {
       "exists": "partial",

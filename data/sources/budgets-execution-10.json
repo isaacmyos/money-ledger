@@ -1,0 +1,92 @@
+[
+  {
+    "id": "budget-execution-10-metadata",
+    "name": "State of Delaware, Office of Management and Budget",
+    "dataset": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov 2fby-ie7g): the dataset's description, column definitions and the time its rows were last updated",
+    "url": "https://data.delaware.gov/api/views/2fby-ie7g.json",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "7cdd129be72ae767c0f789d1eb48c3bb25814f8893cba4c50740f10fbf3d5ee4",
+    "terms": "No license is marked on the dataset; a public record of the State of Delaware (attribution: Office of Management and Budget, Budget Development and Planning). The Delaware Open Data Portal's terms are a plain disclaimer that puts no obligation on the user (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "budget-execution-10-fy2025-all-funds-program-lines",
+    "name": "State of Delaware, Office of Management and Budget",
+    "dataset": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov 2fby-ie7g): Appropriated budget by appropriation unit, all funds appropriated, fiscal year 2025, sums by department and apu (SoQL query)",
+    "url": "https://data.delaware.gov/resource/2fby-ie7g.json?%24query=SELECT%20department%20AS%20parent%2C%20apu%20AS%20label%2C%20sum%28amount%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscalyear%3D2025%20AND%20budgettype%3D%27EXP%27%20GROUP%20BY%20department%2C%20apu%20ORDER%20BY%20department%2C%20apu%20LIMIT%2050000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-17",
+    "sha256": "c747d7aab0ce7e5625c256d82e16635415d1df14194cf0c6d49450d229749b45",
+    "terms": "No license is marked on the dataset; a public record of the State of Delaware (attribution: Office of Management and Budget, Budget Development and Planning). The Delaware Open Data Portal's terms are a plain disclaimer that puts no obligation on the user (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "budget-execution-10-fy2025-all-funds-program-total",
+    "name": "State of Delaware, Office of Management and Budget",
+    "dataset": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov 2fby-ie7g): Appropriated budget by appropriation unit, all funds appropriated, fiscal year 2025, sums over the same rows (SoQL query)",
+    "url": "https://data.delaware.gov/resource/2fby-ie7g.json?%24query=SELECT%20sum%28amount%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscalyear%3D2025%20AND%20budgettype%3D%27EXP%27",
+    "coversYear": 2025,
+    "retrieved": "2026-12-17",
+    "sha256": "ca59828edd2d63d940b5399b38cfadf3f5279bf242f4f6eca676151d096e1f94",
+    "terms": "No license is marked on the dataset; a public record of the State of Delaware (attribution: Office of Management and Budget, Budget Development and Planning). The Delaware Open Data Portal's terms are a plain disclaimer that puts no obligation on the user (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "budget-execution-10-fy2025-general-fund-program-lines",
+    "name": "State of Delaware, Office of Management and Budget",
+    "dataset": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov 2fby-ie7g): Appropriated budget by appropriation unit, General Fund, fiscal year 2025, sums by department and apu (SoQL query)",
+    "url": "https://data.delaware.gov/resource/2fby-ie7g.json?%24query=SELECT%20department%20AS%20parent%2C%20apu%20AS%20label%2C%20sum%28amount%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscalyear%3D2025%20AND%20budgettype%3D%27EXP%27%20AND%20fund%3D%27GF%27%20GROUP%20BY%20department%2C%20apu%20ORDER%20BY%20department%2C%20apu%20LIMIT%2050000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-17",
+    "sha256": "94ddcc931fd097b2e4681da95c9159ba6b5337d1562efc68a38f7284c56e3376",
+    "terms": "No license is marked on the dataset; a public record of the State of Delaware (attribution: Office of Management and Budget, Budget Development and Planning). The Delaware Open Data Portal's terms are a plain disclaimer that puts no obligation on the user (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "budget-execution-10-fy2025-general-fund-program-total",
+    "name": "State of Delaware, Office of Management and Budget",
+    "dataset": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov 2fby-ie7g): Appropriated budget by appropriation unit, General Fund, fiscal year 2025, sums over the same rows (SoQL query)",
+    "url": "https://data.delaware.gov/resource/2fby-ie7g.json?%24query=SELECT%20sum%28amount%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscalyear%3D2025%20AND%20budgettype%3D%27EXP%27%20AND%20fund%3D%27GF%27",
+    "coversYear": 2025,
+    "retrieved": "2026-12-17",
+    "sha256": "37c7ca0065967db9b96b155e0753bcf602f805500298e7965566f23febff7c41",
+    "terms": "No license is marked on the dataset; a public record of the State of Delaware (attribution: Office of Management and Budget, Budget Development and Planning). The Delaware Open Data Portal's terms are a plain disclaimer that puts no obligation on the user (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "budget-execution-10-fy2026-all-funds-program-lines",
+    "name": "State of Delaware, Office of Management and Budget",
+    "dataset": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov 2fby-ie7g): Appropriated budget by appropriation unit, all funds appropriated, fiscal year 2026, sums by department and apu (SoQL query)",
+    "url": "https://data.delaware.gov/resource/2fby-ie7g.json?%24query=SELECT%20department%20AS%20parent%2C%20apu%20AS%20label%2C%20sum%28amount%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscalyear%3D2026%20AND%20budgettype%3D%27EXP%27%20GROUP%20BY%20department%2C%20apu%20ORDER%20BY%20department%2C%20apu%20LIMIT%2050000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "b2893af0a8a12bb10502723f3916d3a29f4737e26d4a4b55c4eafd47232cd21a",
+    "terms": "No license is marked on the dataset; a public record of the State of Delaware (attribution: Office of Management and Budget, Budget Development and Planning). The Delaware Open Data Portal's terms are a plain disclaimer that puts no obligation on the user (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "budget-execution-10-fy2026-all-funds-program-total",
+    "name": "State of Delaware, Office of Management and Budget",
+    "dataset": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov 2fby-ie7g): Appropriated budget by appropriation unit, all funds appropriated, fiscal year 2026, sums over the same rows (SoQL query)",
+    "url": "https://data.delaware.gov/resource/2fby-ie7g.json?%24query=SELECT%20sum%28amount%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscalyear%3D2026%20AND%20budgettype%3D%27EXP%27",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "ae7a5f1de0656e5b75a37d6eca7320b6fa9f74e3f51f34f418a3e97ac1d4d3de",
+    "terms": "No license is marked on the dataset; a public record of the State of Delaware (attribution: Office of Management and Budget, Budget Development and Planning). The Delaware Open Data Portal's terms are a plain disclaimer that puts no obligation on the user (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "budget-execution-10-fy2026-general-fund-program-lines",
+    "name": "State of Delaware, Office of Management and Budget",
+    "dataset": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov 2fby-ie7g): Appropriated budget by appropriation unit, General Fund, fiscal year 2026, sums by department and apu (SoQL query)",
+    "url": "https://data.delaware.gov/resource/2fby-ie7g.json?%24query=SELECT%20department%20AS%20parent%2C%20apu%20AS%20label%2C%20sum%28amount%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscalyear%3D2026%20AND%20budgettype%3D%27EXP%27%20AND%20fund%3D%27GF%27%20GROUP%20BY%20department%2C%20apu%20ORDER%20BY%20department%2C%20apu%20LIMIT%2050000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "35f4426201002ed75eeb32c028c518abf64bf3aee9abaec891096dcc35576ad3",
+    "terms": "No license is marked on the dataset; a public record of the State of Delaware (attribution: Office of Management and Budget, Budget Development and Planning). The Delaware Open Data Portal's terms are a plain disclaimer that puts no obligation on the user (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "budget-execution-10-fy2026-general-fund-program-total",
+    "name": "State of Delaware, Office of Management and Budget",
+    "dataset": "Annual Appropriated Expense and Positions Budgets (data.delaware.gov 2fby-ie7g): Appropriated budget by appropriation unit, General Fund, fiscal year 2026, sums over the same rows (SoQL query)",
+    "url": "https://data.delaware.gov/resource/2fby-ie7g.json?%24query=SELECT%20sum%28amount%29%20AS%20budget%2C%20count%28*%29%20AS%20rows%20WHERE%20fiscalyear%3D2026%20AND%20budgettype%3D%27EXP%27%20AND%20fund%3D%27GF%27",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "33d086de15ba9af88a4fae6fdc43ba50261f153288f375b2ac75ced611aaec25",
+    "terms": "No license is marked on the dataset; a public record of the State of Delaware (attribution: Office of Management and Budget, Budget Development and Planning). The Delaware Open Data Portal's terms are a plain disclaimer that puts no obligation on the user (docs/data-terms.md, class A). The Socrata platform's terms (Tyler Technologies, class B) were accepted by the site owner on December 15, 2026, with every class-B term. Nothing was clicked or submitted on the portal."
+  }
+]
