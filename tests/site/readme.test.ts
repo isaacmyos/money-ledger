@@ -13,9 +13,15 @@ describe("README", () => {
     // by one; the README covers them in one row, checked below, and each page lists its own.
     const local = /^(checkbooks|budgets|payroll)-/;
     expect(readme).toContain("own checkbooks and budget books");
+    expect(readme).toContain("grant lists");
     for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && !local.test(f))) {
-      const sources = JSON.parse(readFileSync(join(dir, file), "utf8")) as { name: string }[];
-      for (const s of sources) publishers.add(s.name.split(",")[0] ?? s.name);
+      const sources = JSON.parse(readFileSync(join(dir, file), "utf8")) as {
+        id?: string;
+        name: string;
+      }[];
+      // A place's own grant lists (grants-portal-*) are covered by the same one row.
+      for (const s of sources.filter((x) => !x.id?.startsWith("grants-portal-")))
+        publishers.add(s.name.split(",")[0] ?? s.name);
     }
     for (const name of publishers) {
       const short = name
