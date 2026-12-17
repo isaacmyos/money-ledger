@@ -43,7 +43,7 @@ export const finding = z
     excerpt: z.string().min(1).max(301), // 300 characters of the finding text from the condition heading, private people and firms redacted
   })
   .refine((f) => (f.summaryBy === "excerpt") === (f.summary !== null), {
-    message: 'summaryBy "excerpt" needs a summary, and "none" needs summary null',
+    error: 'summaryBy "excerpt" needs a summary, and "none" needs summary null',
     path: ["summaryBy"],
   });
 

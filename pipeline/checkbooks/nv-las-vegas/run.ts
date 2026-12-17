@@ -103,7 +103,7 @@ export const fiscalMonths = (fy: number): string[] =>
   Array.from({ length: 12 }, (_, i) => fiscalPeriodMonth(fy, i + 1, LV.fiscalYearStartMonth));
 
 const millions = (cents: number) => `$${(cents / 1e8).toFixed(1)} million`;
-const sumBy = <T extends Sum>(rows: readonly T[]): Sum => ({
+const sumBy = (rows: readonly Sum[]): Sum => ({
   lines: rows.reduce((s, r) => s + r.lines, 0),
   cents: rows.reduce((s, r) => s + r.cents, 0),
 });

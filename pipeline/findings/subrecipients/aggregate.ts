@@ -7,6 +7,7 @@ import type {
   SubrecipientYear,
 } from "../../../schema/subrecipients.ts";
 import type { PassRow, SubFindingRow, SubGeneralRow } from "./fetch.ts";
+import { entry, first, getOrInsert } from "../../../shared/must.ts";
 import { type How, type Matcher, normalize } from "./match.ts";
 import type { Target } from "./targets.ts";
 
@@ -147,17 +148,17 @@ export function aggregateYear(
 
   for (const r of input.pass) {
     const g = general.get(r.report_id);
-    if (g === undefined || r.passthrough_name === null) continue;
-    const hits = m.match(r.passthrough_name, g.auditee_state);
-    const key = normalize(r.passthrough_name).name;
+    const name = r.passthrough_name;
+    if (g === undefined || name === null) continue;
+    const hits = m.match(name, g.auditee_state);
+    const key = normalize(name).name;
     if (hits.length === 0) {
       for (const s of starts)
         if (s.heads.some((h) => key === h || key.startsWith(`${h} `))) {
-          const byKey = near.get(s.t.placeId) ?? new Map();
-          near.set(s.t.placeId, byKey);
-          const e = byKey.get(key) ?? { name: r.passthrough_name, reports: new Set<string>() };
-          e.reports.add(r.report_id);
-          byKey.set(key, e);
+          const byKey = getOrInsert(near, s.t.placeId, () => new Map());
+          getOrInsert(byKey, key, () => ({ name, reports: new Set<string>() })).reports.add(
+            r.report_id,
+          );
         }
       continue;
     }
@@ -167,25 +168,23 @@ export function aggregateYear(
       const subs = places.get(target.placeId) ?? new Map<string, Sub>();
       places.set(target.placeId, subs);
       const uei = g.auditee_uei || g.report_id;
-      const sub = subs.get(uei) ?? { reports: new Map(), awards: new Map(), byKey: new Map() };
-      subs.set(uei, sub);
+      const sub = getOrInsert(subs, uei, (): Sub => ({
+        reports: new Map(),
+        awards: new Map(),
+        byKey: new Map(),
+      }));
       sub.reports.set(g.report_id, g);
-      const awards = sub.awards.get(g.report_id) ?? new Set<string>();
-      awards.add(r.award_reference);
-      sub.awards.set(g.report_id, awards);
-      const k = sub.byKey.get(key) ?? new Map<string, Set<string>>();
-      const ka = k.get(g.report_id) ?? new Set<string>();
-      ka.add(r.award_reference);
-      k.set(g.report_id, ka);
-      sub.byKey.set(key, k);
-      const sp = spellings.get(target.placeId) ?? new Map<string, Map<string, number>>();
-      spellings.set(target.placeId, sp);
-      const raw = sp.get(key) ?? new Map<string, number>();
-      raw.set(r.passthrough_name, (raw.get(r.passthrough_name) ?? 0) + 1);
-      sp.set(key, raw);
-      const hk = hows.get(target.placeId) ?? new Map<string, How>();
+      getOrInsert(sub.awards, g.report_id, () => new Set()).add(r.award_reference);
+      const k = getOrInsert(sub.byKey, key, () => new Map());
+      getOrInsert(k, g.report_id, () => new Set()).add(r.award_reference);
+      const raw = getOrInsert(
+        getOrInsert(spellings, target.placeId, () => new Map()),
+        key,
+        () => new Map(),
+      );
+      raw.set(name, (raw.get(name) ?? 0) + 1);
+      const hk = getOrInsert(hows, target.placeId, () => new Map());
       if (hk.get(key) !== "normalized") hk.set(key, h);
-      hows.set(target.placeId, hk);
     }
   }
 
@@ -235,23 +234,19 @@ export function aggregateYear(
     listed.sort(
       (a, b) => b.totalFederalExpended - a.totalFederalExpended || a.name.localeCompare(b.name),
     );
-    const names: PassThroughName[] = [...(spellings.get(t.placeId) ?? new Map())].map(
-      ([key, raw]) => {
-        const usedBy = [...subs.values()].filter((s) => s.byKey.has(key));
-        const fs = usedBy.flatMap((s) => touching(s.byKey.get(key)!));
-        const spelled = [...(raw as Map<string, number>)].sort(
-          (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
-        )[0]![0];
-        return {
-          name: spelled.trim(),
-          key,
-          how: hows.get(t.placeId)?.get(key) ?? "normalized",
-          subrecipients: usedBy.length,
-          withFindings: usedBy.filter((s) => touching(s.byKey.get(key)!).length > 0).length,
-          counts: countOf(new Map(fs.map((f) => [f.key, f])).values()),
-        };
-      },
-    );
+    const names: PassThroughName[] = [...(spellings.get(t.placeId) ?? [])].map(([key, raw]) => {
+      const usedBy = [...subs.values()].filter((s) => s.byKey.has(key));
+      const fs = usedBy.flatMap((s) => touching(entry(s.byKey, key)));
+      const [spelled] = first([...raw].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])));
+      return {
+        name: spelled.trim(),
+        key,
+        how: hows.get(t.placeId)?.get(key) ?? "normalized",
+        subrecipients: usedBy.length,
+        withFindings: usedBy.filter((s) => touching(entry(s.byKey, key)).length > 0).length,
+        counts: countOf(new Map(fs.map((f) => [f.key, f])).values()),
+      };
+    });
     names.sort((a, b) => b.subrecipients - a.subrecipients || a.key.localeCompare(b.key));
     byPlace.set(t.placeId, {
       auditYear: input.year,

@@ -509,7 +509,10 @@ function adoptedRevenue(ctx: PlaceContext, y: DeYear): { total: BudgetTotal; not
   const res = readRevenueResolution(ctx.pageText(id.revenue, 1), y.fy);
   const heading = res.heading
     .toLowerCase()
-    .replace(/\b(house|senate|joint|resolution|no)\b/g, (w) => w[0]?.toUpperCase() + w.slice(1));
+    .replace(
+      /\b(house|senate|joint|resolution|no)\b/g,
+      (w) => w.charAt(0).toUpperCase() + w.slice(1),
+    );
   const column = `${heading}: estimated net State general fund revenue for Fiscal Year ${y.fy}`;
   return {
     total: {

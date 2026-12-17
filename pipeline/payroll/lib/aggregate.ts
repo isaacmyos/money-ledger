@@ -40,6 +40,7 @@ import type {
 } from "./types.ts";
 import { MONTHS } from "../../../shared/months.ts";
 import { dollarsToCents } from "../../lib/money.ts";
+import { getOrInsert } from "../../../shared/must.ts";
 
 // ---------- Years ----------
 
@@ -430,28 +431,23 @@ export function aggregateYear(input: YearInput): YearResult {
     }
     return a;
   };
-  const at = <T>(m: Map<string, T>, k: string, make: () => T): T => {
-    let v = m.get(k);
-    if (v === undefined) {
-      v = make();
-      m.set(k, v);
-    }
-    return v;
-  };
   const divisionOf = (a: AgencyAcc, p: PositionRow) =>
     p.division === null
       ? null
-      : at(a.divisions, p.division, () => ({ acc: new Acc(p.division!), jobs: new Map() }));
+      : getOrInsert(a.divisions, p.division, () => ({
+          acc: new Acc(p.division!),
+          jobs: new Map(),
+        }));
   const jobOf = (p: PositionRow) =>
-    at(jobs, p.job, () => ({ acc: new Acc(p.job), agencies: new Map<string, number>() }));
+    getOrInsert(jobs, p.job, () => ({ acc: new Acc(p.job), agencies: new Map<string, number>() }));
   // Each breakdown's values; "" is the people with no value.
   const facets = new Map<BreakdownKind, Map<string, Acc>>();
   const facetOf = (kind: BreakdownKind, p: PositionRow): Acc | null => {
     const value = p.facets?.[kind];
     if (value === undefined) return null;
     const name = (value ?? "").trim();
-    return at(
-      at(facets, kind, () => new Map<string, Acc>()),
+    return getOrInsert(
+      getOrInsert(facets, kind, () => new Map<string, Acc>()),
       name,
       () => new Acc(name),
     );
@@ -479,9 +475,9 @@ export function aggregateYear(input: YearInput): YearResult {
       const d = divisionOf(a, primary);
       if (d !== null) {
         d.acc.addPerson(p);
-        at(d.jobs, primary.job, () => ({ acc: new Acc(primary.job) })).acc.addPerson(p);
+        getOrInsert(d.jobs, primary.job, () => ({ acc: new Acc(primary.job) })).acc.addPerson(p);
       }
-      at(a.jobs, primary.job, () => ({ acc: new Acc(primary.job) })).acc.addPerson(p);
+      getOrInsert(a.jobs, primary.job, () => ({ acc: new Acc(primary.job) })).acc.addPerson(p);
       const j = jobOf(primary);
       j.acc.addPerson(p);
       j.agencies.set(a.key, (j.agencies.get(a.key) ?? 0) + 1);
@@ -503,9 +499,9 @@ export function aggregateYear(input: YearInput): YearResult {
         const d = divisionOf(pa, pos);
         if (d !== null) {
           d.acc.rates.push(r);
-          at(d.jobs, pos.job, () => ({ acc: new Acc(pos.job) })).acc.rates.push(r);
+          getOrInsert(d.jobs, pos.job, () => ({ acc: new Acc(pos.job) })).acc.rates.push(r);
         }
-        at(pa.jobs, pos.job, () => ({ acc: new Acc(pos.job) })).acc.rates.push(r);
+        getOrInsert(pa.jobs, pos.job, () => ({ acc: new Acc(pos.job) })).acc.rates.push(r);
         jobOf(pos).acc.rates.push(r);
       }
     }

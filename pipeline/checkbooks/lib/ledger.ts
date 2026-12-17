@@ -194,7 +194,7 @@ export function buildLedgerFile(
           name: r.name,
           kind: "o",
           spellings: [],
-          amounts: new Array(n).fill(0),
+          amounts: new Array<number>(n).fill(0),
           max: 0,
         };
         joined.set(r.key, j);

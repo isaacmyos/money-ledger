@@ -49,7 +49,7 @@ function hiding(module: Module, names: readonly string[]): Module {
     const original = module[name];
     if (typeof original !== "function") continue;
     out[name] = (path: unknown, ...rest: unknown[]): unknown =>
-      Reflect.apply(original, module, [hideRawPath(path), ...rest]);
+      Reflect.apply(original, module, [hideRawPath(path), ...rest]) as unknown;
   }
   return out;
 }

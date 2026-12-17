@@ -148,7 +148,7 @@ export function changeNote(prev: YearFiles, next: YearFiles, top = 5): string {
   const d = next.table.cents - prev.table.cents;
   return `From ${prev.fiscalYear} to ${next.fiscalYear} the total changed by ${signed(d)} (${((d / prev.table.cents) * 100).toFixed(0)}%); the accounts that moved most: ${changes.map((c) => `${c.k} ${signed(c.d)}`).join(", ")}.`;
 }
-const sumBy = <T extends Sum>(rows: readonly T[]): Sum => ({
+const sumBy = (rows: readonly Sum[]): Sum => ({
   lines: rows.reduce((s, r) => s + r.lines, 0),
   cents: rows.reduce((s, r) => s + r.cents, 0),
 });

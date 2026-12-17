@@ -11,6 +11,7 @@ import { chiPayKind } from "./config.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { readSodaRows, soqlCents } from "../../lib/soda.ts";
+import { getOrInsert } from "../../../shared/must.ts";
 
 const COLUMNS = [
   "employee_dataset_id",
@@ -176,8 +177,7 @@ export async function readChiYear(
     out.lines.push({ person, payType: element, amount: paid });
     if (kind !== "regular") continue;
     const key = `${dept}\t${title}`;
-    let m = last.get(person);
-    if (m === undefined) last.set(person, (m = new Map()));
+    const m = getOrInsert(last, person, () => new Map());
     m.set(key, (m.get(key) ?? 0) + Math.round(inLast * 100));
   }
   if (out.rows === 0) throw new Error(`Chicago ${year}: no rows`);

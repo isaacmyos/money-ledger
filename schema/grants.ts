@@ -135,7 +135,7 @@ const portal = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string().min(1),
   publisher: z.string().min(1),
-  url: z.string().url(),
+  url: z.url(),
   /** What the dataset covers and leaves out, in words. */
   coverage: z.string().min(40),
   years: z.array(portalYear).min(1),

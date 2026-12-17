@@ -3,7 +3,7 @@
 // screen, show the numbers in data/findings, and filter and sort without JavaScript.
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import type { FindingsSummary, PlaceFindings } from "../schema/findings.ts";
+import { validateFindingsSummary, validatePlaceFindings } from "../schema/findings.ts";
 import { byProgram, programNames } from "../site/pages/findings-words.ts";
 import { axeProblems } from "./axe.ts";
 
@@ -15,10 +15,10 @@ const PAGES = {
   "a city page with no findings": "/az/phoenix/",
 } as const;
 
-const read = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
-const montana = read<PlaceFindings>("data/findings/30.json");
-const minneapolis = read<PlaceFindings>("data/findings/2743000.json");
-const summary = read<FindingsSummary>("data/findings/summary.json");
+const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
+const montana = validatePlaceFindings(read("data/findings/30.json"));
+const minneapolis = validatePlaceFindings(read("data/findings/2743000.json"));
+const summary = validateFindingsSummary(read("data/findings/summary.json"));
 
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];

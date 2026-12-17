@@ -82,7 +82,7 @@ const dataset = z.strictObject({
   name: z.string().min(1),
   publisher: z.string().min(1),
   /** The dataset's own page. */
-  url: z.string().url(),
+  url: z.url(),
   /** What a row is. */
   record: z.enum(["contracts", "purchase_orders", "purchasing"]),
   /** How a contract is placed in a year. */

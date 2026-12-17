@@ -4,23 +4,32 @@ import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
+import { parseJson } from "../../shared/read-json.ts";
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "../../pipeline/lib/pdf_numbers.py");
 
 /** Run closed() and numbers() from pdf_numbers.py on each line (no pdfplumber needed). */
-function read(lines: string[]): { closed: string; numbers: number[]; closedNumbers: number[] }[] {
+const reading = z.array(
+  z.object({
+    closed: z.string(),
+    numbers: z.array(z.number()),
+    closedNumbers: z.array(z.number()),
+  }),
+);
+
+function read(lines: string[]): z.infer<typeof reading> {
   const code = `
 import importlib.util, json, sys
 spec = importlib.util.spec_from_file_location("pdf_numbers", sys.argv[1])
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 print(json.dumps([{"closed": m.closed(l), "numbers": m.numbers(l), "closedNumbers": m.numbers(m.closed(l))} for l in json.loads(sys.argv[2])]))
 `;
-  return JSON.parse(
-    execFileSync("python3", ["-I", "-c", code, SCRIPT, JSON.stringify(lines)], {
-      encoding: "utf8",
-    }),
-  );
+  const out = execFileSync("python3", ["-I", "-c", code, SCRIPT, JSON.stringify(lines)], {
+    encoding: "utf8",
+  });
+  return parseJson(out, reading, "pdf_numbers.py");
 }
 
 describe("pdf_numbers.py split digits", () => {

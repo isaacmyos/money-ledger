@@ -316,7 +316,7 @@ export function revenueBySourceColumn(pageText: string, fy: number): number {
     .slice(Math.max(0, at - 4), at)
     .filter((l) => !l.includes("Through")) // the table's subtitle "FY 2018 Through FY 2026"
     .flatMap((l) => [...l.matchAll(/FY (\d{4})/g)].map((m) => Number(m[1])));
-  const want = ["Collections", "Collections", "Collections", ...Array(6).fill("Estimate")];
+  const want = ["Collections", "Collections", "Collections", ...Array<string>(6).fill("Estimate")];
   if (JSON.stringify(words) !== JSON.stringify(want) || years.length !== 9 || years[4] !== fy)
     throw new Error(
       `the revenue-by-source columns are not FY ${fy - 4} to FY ${fy + 4} as expected`,

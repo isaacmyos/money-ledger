@@ -108,14 +108,10 @@ type Row = Record<string, string | number | null>;
 /** The rows of a cached statistics answer; statistic fields lower-cased, group fields as named. */
 export function readStats(path: string): { rows: Row[]; exceeded: boolean } {
   const json = readArcgis(path, arcgisStatsAnswer);
-  const rows = json.features.map(
-    (f) =>
-      Object.fromEntries(
-        Object.entries(f.attributes).map(([k, v]) => [
-          GROUP_FIELDS.has(k) ? k : k.toLowerCase(),
-          v,
-        ]),
-      ) as Row,
+  const rows = json.features.map((f) =>
+    Object.fromEntries(
+      Object.entries(f.attributes).map(([k, v]) => [GROUP_FIELDS.has(k) ? k : k.toLowerCase(), v]),
+    ),
   );
   return { rows, exceeded: json.exceededTransferLimit === true };
 }

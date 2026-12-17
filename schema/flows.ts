@@ -120,7 +120,7 @@ export const flowsPlaceFile = z
           f.headline === f.byRecipient.rows.city_government &&
           f.byRecipient.total === f.byType.total
         : f.byRecipient === undefined && f.headline === undefined,
-    { message: "city files need byRecipient and a headline equal to the city government row" },
+    { error: "city files need byRecipient and a headline equal to the city government row" },
   );
 
 const nationalRow = z.strictObject({

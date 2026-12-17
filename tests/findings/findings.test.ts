@@ -447,7 +447,8 @@ describe("program names (QA states-b P7, states-c 7 and 29, cities-a M12)", () =
   it("gives each Assistance Listing one name everywhere, and keeps what was filed", () => {
     const names = new Map<string, Set<string>>();
     for (const { f } of findings)
-      for (const p of f.programs) names.set(p.aln, (names.get(p.aln) ?? new Set()).add(p.name));
+      for (const p of f.programs)
+        names.set(p.aln, (names.get(p.aln) ?? new Set<string>()).add(p.name));
     for (const [aln, set] of names) expect([...set], aln).toHaveLength(1);
     const ky = places.find((p) => p.placeId === "21")!.audits.flatMap((a) => a.findings);
     expect(

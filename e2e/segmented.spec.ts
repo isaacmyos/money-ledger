@@ -41,7 +41,7 @@ async function misses(page: Page): Promise<Miss[]> {
       });
     }
     return out;
-  }) as Promise<Miss[]>;
+  });
 }
 
 // 1100px: the hero's text column is narrower than its control's natural width.

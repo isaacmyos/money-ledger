@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { sha256Hex } from "../../pipeline/lib/hash.ts";
-import { upsertEntry, type Manifest } from "../../pipeline/lib/manifest.ts";
+import { manifestSchema, upsertEntry, type Manifest } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 import type { BudgetFetchOptions } from "../../pipeline/budgets/lib/fetch.ts";
 import {
   prefetchDocuments,
@@ -21,7 +22,7 @@ let root: string;
 let events: string[];
 
 const manifestPath = () => join(root, "data", "raw-manifests", "budgets", `${PLACE}.json`);
-const readManifestFile = (): Manifest => JSON.parse(readFileSync(manifestPath(), "utf8"));
+const readManifestFile = (): Manifest => readJson(manifestPath(), manifestSchema);
 
 function cache(doc: PrefetchDocument, label: string): void {
   const bytes = Buffer.from(`cached ${doc.id}`);

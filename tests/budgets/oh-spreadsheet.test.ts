@@ -143,7 +143,10 @@ describe("Ohio appropriation spreadsheet summaries", () => {
 
   it("refuses a row without an agency code and a total on the wrong page", () => {
     expect(() => splitAgency("Dedicated Purpose Fund Group Subtotal")).toThrow(/not an agency row/);
-    const early = PAGE_1.replace(FOOTER(1), row("General Revenue Fund Total", Array(8).fill("$1")));
+    const early = PAGE_1.replace(
+      FOOTER(1),
+      row("General Revenue Fund Total", Array<string>(8).fill("$1")),
+    );
     expect(() => readSummary(pages(["cover", early, PAGE_2]), "grf", [2, 3])).toThrow(
       /total row on page 2/,
     );

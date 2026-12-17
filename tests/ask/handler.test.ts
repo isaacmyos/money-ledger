@@ -66,7 +66,7 @@ function api(...replies: unknown[]) {
     seen.push({
       url,
       key: new Headers(init.headers).get("x-api-key"),
-      body: JSON.parse(String(init.body)) as Record<string, unknown>,
+      body: JSON.parse(init.body as string) as Record<string, unknown>,
     });
     const next = replies.shift();
     if (next === undefined)
@@ -124,14 +124,14 @@ describe("/api/ask", () => {
     expect(JSON.parse(on.body)).toEqual({ enabled: true });
     const off = await call({ fetchFn, env: {} }, request({ q: "Hi" }));
     expect(off.status).toBe(503);
-    expect(JSON.parse(off.body).code).toBe("off");
+    expect(JSON.parse(off.body)).toMatchObject({ code: "off" });
   });
 
   it("refuses to run without Upstash unless memory limits are allowed", async () => {
     const { fetchFn } = api();
     const r = await call({ fetchFn, env: { ANTHROPIC_API_KEY: "k" } }, request({ q: "Hi" }));
     expect(r.status).toBe(503);
-    expect(JSON.parse(r.body).code).toBe("not_configured");
+    expect(JSON.parse(r.body)).toMatchObject({ code: "not_configured" });
   });
 
   it("answers only questions from the site itself, in JSON, of a sensible length", async () => {
@@ -224,11 +224,11 @@ describe("/api/ask", () => {
     expect((await ask("b", "1.1.1.1")).status).toBe(200);
     const third = await ask("c", "1.1.1.1");
     expect(third.status).toBe(429);
-    expect(JSON.parse(third.body).code).toBe("ip_limit");
+    expect(JSON.parse(third.body)).toMatchObject({ code: "ip_limit" });
     // The fourth question today, from anyone.
     const g = await ask("d", "2.2.2.2");
     expect(g.status).toBe(429);
-    expect(JSON.parse(g.body).code).toBe("daily_limit");
+    expect(JSON.parse(g.body)).toMatchObject({ code: "daily_limit" });
   });
 
   it("stops at the spending cap", async () => {
@@ -237,7 +237,7 @@ describe("/api/ask", () => {
     const { fetchFn, seen } = api();
     const r = await call({ fetchFn, store }, request({ q: "Anything?" }));
     expect(r.status).toBe(429);
-    expect(JSON.parse(r.body).code).toBe("budget");
+    expect(JSON.parse(r.body)).toMatchObject({ code: "budget" });
     expect(seen).toHaveLength(0);
   });
 

@@ -2,7 +2,7 @@
 // at build time, labelled and described, with markup the strict Content-Security-Policy allows;
 // the inbox unlisted, linked from nowhere, and keeping its token out of storage.
 import { readFileSync } from "node:fs";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { feedbackEnabled, MESSAGE_MAX } from "../../site/feedback/config.ts";
 import { feedbackForm, ISSUE_FORMS } from "../../site/feedback/form.ts";
 import { renderInbox } from "../../site/feedback/inbox-page.ts";
@@ -12,10 +12,8 @@ import { page } from "../../site/ui/components/frame.ts";
 
 const KEY = "FEEDBACK_ADMIN_TOKEN";
 const TOKEN = "a-long-inbox-token-for-tests";
-const saved = process.env[KEY];
 afterEach(() => {
-  if (saved === undefined) delete process.env[KEY];
-  else process.env[KEY] = saved;
+  vi.unstubAllEnvs();
 });
 
 const plain = () => page({ title: "T", description: "D", body: "<h1>T</h1>" });
@@ -38,7 +36,7 @@ describe("the off switch", () => {
   });
 
   it("leaves the form out of every page built without a token", () => {
-    delete process.env[KEY];
+    vi.stubEnv(KEY, undefined);
     const html = plain();
     expect(html).not.toContain('class="fb');
     expect(html).not.toContain("foot-grid--fb");
@@ -48,7 +46,7 @@ describe("the off switch", () => {
 
 describe("with a token", () => {
   it("puts a labelled, described form in the footer, CSP-clean", () => {
-    process.env[KEY] = TOKEN;
+    vi.stubEnv(KEY, TOKEN);
     const html = plain();
     const foot = html.slice(html.indexOf('<footer class="site-foot">'), html.indexOf("</footer>"));
     expect(foot).toContain('<div class="wrap foot-grid foot-grid--fb">');
@@ -85,7 +83,7 @@ describe("with a token", () => {
   });
 
   it("can be left off a page, and is never on the inbox", () => {
-    process.env[KEY] = TOKEN;
+    vi.stubEnv(KEY, TOKEN);
     expect(page({ title: "T", description: "D", body: "", feedback: false })).not.toContain(
       "data-feedback",
     );
@@ -103,7 +101,7 @@ describe("the inbox page", () => {
       imageAlt: "Feedback inbox",
     });
     expect(html).toContain('<meta name="robots" content="noindex, nofollow">');
-    process.env[KEY] = TOKEN;
+    vi.stubEnv(KEY, TOKEN);
     expect(plain()).not.toContain('href="/inbox');
   });
 

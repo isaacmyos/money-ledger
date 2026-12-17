@@ -10,6 +10,7 @@ import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { CHI, CHI_ACFR, CHI_BUDGET_DATASETS } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
+import { getOrInsert } from "../../../shared/must.ts";
 
 /** Rows dated in fiscal (calendar) year `fy`: itemized "MM/DD/YYYY" and yearly rollups "YYYY". */
 export const yearWhere = (fy: number) => `(check_date = '${fy}' OR check_date like '%/${fy}')`;
@@ -194,13 +195,12 @@ export async function fetchContracts(
   for await (const r of pagedRecords(pages)) {
     const key = (r.contract_no ?? "").trim();
     if (key === "") continue;
-    const info = contracts.get(key) ?? { departments: new Map(), types: new Map() };
+    const info = getOrInsert(contracts, key, () => ({ departments: new Map(), types: new Map() }));
     const n = int(r.records);
     const dept = (r.contract_dept ?? "").trim();
     const type = (r.ctype ?? "").trim();
     info.departments.set(dept, (info.departments.get(dept) ?? 0) + n);
     info.types.set(type, (info.types.get(type) ?? 0) + n);
-    contracts.set(key, info);
   }
   return { contracts, receipt: soqlUrl(q) };
 }

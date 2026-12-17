@@ -10,27 +10,9 @@ import tseslint from "typescript-eslint";
 const BASELINED = {
   // Being fixed: each leaves this list, and becomes an error, once its count is zero.
   ...Object.fromEntries(
-    [
-      "no-unnecessary-condition",
-      "prefer-optional-chain",
-      "prefer-nullish-coalescing",
-      "no-deprecated",
-      "require-await",
-      "restrict-template-expressions",
-      "no-base-to-string",
-      "no-unsafe-member-access",
-      "no-unsafe-argument",
-      "no-unsafe-assignment",
-      "no-unsafe-call",
-      "no-unsafe-return",
-      "restrict-plus-operands",
-      "no-unnecessary-type-parameters",
-      "no-misused-promises",
-      "no-dynamic-delete",
-      "no-unnecessary-type-assertion",
-      "no-confusing-void-expression",
-      "no-meaningless-void-operator",
-    ].map((rule) => [`@typescript-eslint/${rule}`, "warn"]),
+    ["no-unnecessary-condition", "prefer-optional-chain", "prefer-nullish-coalescing"].map(
+      (rule) => [`@typescript-eslint/${rule}`, "warn"],
+    ),
   ),
   // `x!` is a crash with no message: narrow, or use the helpers in shared/must.ts, which say what
   // was missing.
@@ -90,6 +72,9 @@ export default tseslint.config(
         "error",
         { considerDefaultExhaustiveForUnions: true },
       ],
+      // An async function with no await is how a synchronous body implements a Promise-returning
+      // interface (the memory stores, test fakes and async generators over fixed chunks).
+      "@typescript-eslint/require-await": "off",
       // This one prefers `x!` to `x as T`; both are what BASELINED counts down.
       "@typescript-eslint/non-nullable-type-assertion-style": "off",
       // A leading underscore marks a value left out on purpose (e.g. `const { end: _end, ...rest } = spec`).

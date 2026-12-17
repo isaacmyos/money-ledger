@@ -25,6 +25,7 @@ import {
 } from "./config.ts";
 import { arcgisAnswer, type ArcgisAnswer, refuseArcgisError } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
+import { scalarText } from "../../../shared/must.ts";
 
 export interface Cached {
   path: string;
@@ -75,7 +76,7 @@ export function readCounts(path: string, keys: readonly string[]): Map<string, n
   for (const a of readAnswer(path).features) {
     const n = a.n ?? a.N;
     if (typeof n !== "number") throw new Error(`${path}: bad count row`);
-    out.set(keys.map((k) => String(a[k] ?? "")).join("|"), n);
+    out.set(keys.map((k) => scalarText(a[k] ?? "", k)).join("|"), n);
   }
   return out;
 }

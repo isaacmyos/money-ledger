@@ -12,17 +12,17 @@ import { OUTLAY_LINES, RECEIPT_LINES } from "../../pipeline/federal/mapping.ts";
 import type { FunctionsFile, SummaryFile, YtdFile } from "../../pipeline/federal/types.ts";
 
 const FEDERAL = join(import.meta.dirname, "..", "..", "data", "federal");
-const read = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
+const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
 
 const placeFile = validatePlaceFile(
-  read<unknown>(join(import.meta.dirname, "..", "..", "data", "places", "us.json")),
+  read(join(import.meta.dirname, "..", "..", "data", "places", "us.json")),
 );
 const functionFiles = readdirSync(FEDERAL)
   .filter((name) => /^functions-\d{4}\.json$/.test(name))
   .sort()
-  .map((name) => read<FunctionsFile>(join(FEDERAL, name)));
-const summary = read<SummaryFile>(join(FEDERAL, "summary.json"));
-const ytd = read<YtdFile>(join(FEDERAL, "ytd.json"));
+  .map((name) => read(join(FEDERAL, name)) as FunctionsFile);
+const summary = read(join(FEDERAL, "summary.json")) as SummaryFile;
+const ytd = read(join(FEDERAL, "ytd.json")) as YtdFile;
 
 const sum = (values: number[]): number => values.reduce((total, value) => total + value, 0);
 const dollars = (amounts: Amount[]): number[] =>
@@ -68,7 +68,7 @@ describe("net outlays reconcile to Treasury's reported total", () => {
   it("uses the population series the states use, so 2015-2019 equal the sum of the states and DC (review M1)", () => {
     const states = readdirSync(join(FEDERAL, "..", "places"))
       .filter((name) => /^\d{2}\.json$/.test(name))
-      .map((name) => validatePlaceFile(read<unknown>(join(FEDERAL, "..", "places", name))));
+      .map((name) => validatePlaceFile(read(join(FEDERAL, "..", "places", name))));
     expect(states).toHaveLength(51);
     for (const year of [2015, 2016, 2017, 2018, 2019]) {
       const total = sum(states.map((s) => s.place.population[String(year)] ?? NaN));

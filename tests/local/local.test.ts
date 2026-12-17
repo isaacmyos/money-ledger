@@ -293,7 +293,7 @@ describe("states held back", () => {
         gaps: { placeId: string; dataset: string }[];
       }
     ).gaps.filter((g) => g.dataset === "local");
-    expect(gaps).toEqual(localGaps().map((g) => expect.objectContaining(g)));
+    expect(gaps).toMatchObject(localGaps());
     for (const g of gaps)
       expect(existsSync(join(ROOT, "data", "local", `${g.placeId}.json`))).toBe(false);
   });

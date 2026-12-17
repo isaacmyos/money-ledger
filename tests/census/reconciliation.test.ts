@@ -8,7 +8,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { FinanceRecord, PlaceFile, Source } from "../../schema/types.ts";
+import type { FinanceRecord, PlaceFile } from "../../schema/types.ts";
 import { validateMapping } from "../../schema/mappings.ts";
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { buildRecord, failedChecks, type Check } from "../../pipeline/census/build.ts";
@@ -25,15 +25,15 @@ import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { hasRaw } from "../support/raw.ts";
 
 const REPO = join(import.meta.dirname, "../..");
-const readJson = <T>(path: string): T => JSON.parse(readFileSync(join(REPO, path), "utf8")) as T;
+const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
 const SCOPES: CensusScope[] = ["state_government", "state_and_local"];
 const YEARS = CENSUS_YEARS.map((y) => y.year);
 
 const places = new Map<string, PlaceFile>(
   STATES.map((s) => [s.fips, validatePlaceFile(readJson(`data/places/${s.fips}.json`), s.fips)]),
 );
-const extract = readJson<PublishedExtract>("data/census/published-lines.json");
-const sources = validateSources(readJson<Source[]>("data/sources/census.json"));
+const extract = readJson("data/census/published-lines.json") as PublishedExtract;
+const sources = validateSources(readJson("data/sources/census.json"));
 
 function record(fips: string, year: number, scope: CensusScope): FinanceRecord {
   const r = places.get(fips)!.records.find((x) => x.fiscalYear === year && x.scope === scope);

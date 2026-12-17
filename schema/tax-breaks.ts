@@ -98,9 +98,9 @@ const report = z.strictObject({
   /** When the report or its data was published, if it says. */
   published: isoDate.nullable(),
   /** The report's page on the publisher's site. */
-  pageUrl: z.string().url(),
+  pageUrl: z.url(),
   /** The file read. */
-  fileUrl: z.string().url(),
+  fileUrl: z.url(),
   /** How the file was read: a spreadsheet, the report's own web tables, or a PDF's text. */
   reading: z.enum(["spreadsheet", "html", "pdf"]),
   /** Units as the report gives them, and how this file stores them, in words. */

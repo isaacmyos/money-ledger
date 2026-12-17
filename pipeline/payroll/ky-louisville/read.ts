@@ -68,7 +68,7 @@ export function readPage(
     const year = a.CalYear;
     if (typeof year !== "number") throw new Error(`${where}: no calendar year`);
     // The file's Other column is blank on every row; stop if it ever isn't, so it gets read.
-    if (a.Other !== null) throw new Error(`${where}: Other is filled (${String(a.Other)})`);
+    if (a.Other !== null) throw new Error(`${where}: Other is filled (${JSON.stringify(a.Other)})`);
     if (typeof a.YTD_Total !== "number") throw new Error(`${where}: no YTD_Total`);
     const objectId = amount(a.ObjectId, where);
     rows.push({

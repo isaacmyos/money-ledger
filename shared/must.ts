@@ -1,0 +1,56 @@
+// Values the code is sure of but the compiler can't be: a regex group that always takes part, the
+// last item of a list that is never empty, a map entry made a few lines up. Each helper returns
+// the value with its type narrowed and, if the code turns out to be wrong, throws an error that
+// says what was missing, where `x!` would let undefined through to fail somewhere later.
+
+/** `value`, or an error naming `what` when it is null or undefined. */
+export function must<T>(value: T | null | undefined, what: string): T {
+  if (value === null || value === undefined)
+    throw new Error(`Expected ${what}, found ${value === null ? "null" : "undefined"}`);
+  return value;
+}
+
+/** Item `index` of `items`, counting from the end when negative, like `Array.prototype.at`. */
+export function at<T>(items: readonly T[], index: number): T {
+  const item = items.at(index);
+  if (item === undefined)
+    throw new RangeError(`No item ${index} in a list of ${items.length} (or it is undefined)`);
+  return item;
+}
+
+/** The first item of a list that must not be empty. */
+export const first = <T>(items: readonly T[]): T => at(items, 0);
+
+/** The last item of a list that must not be empty. */
+export const last = <T>(items: readonly T[]): T => at(items, -1);
+
+/** Capture group `n` (a number or a name) of a match; an error when the group didn't take part. */
+export function group(match: RegExpMatchArray, n: number | string): string {
+  const value = typeof n === "number" ? match[n] : match.groups?.[n];
+  if (value === undefined) throw new Error(`Group ${n} is missing from the match "${match[0]}"`);
+  return value;
+}
+
+/** The entry for `key` in a map that never stores undefined, or an error naming the key. */
+export function entry<K, V>(map: ReadonlyMap<K, V>, key: K): V {
+  const value = map.get(key);
+  if (value === undefined) throw new Error(`No entry for ${String(key)}`);
+  return value;
+}
+
+/** The entry for `key` in a map that never stores undefined, made and stored first if missing. */
+export function getOrInsert<K, V>(map: Map<K, V>, key: K, make: () => NoInfer<V>): V {
+  const found = map.get(key);
+  if (found !== undefined) return found;
+  const value = make();
+  map.set(key, value);
+  return value;
+}
+
+/** A JSON scalar (text, a number or a boolean) as text; an error naming `what` for anything else. */
+export function scalarText(value: unknown, what: string): string {
+  if (typeof value === "string") return value;
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  const found = value === null ? "null" : Array.isArray(value) ? "a list" : typeof value;
+  throw new Error(`Expected ${what} to be text or a number, found ${found}`);
+}

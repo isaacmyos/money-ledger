@@ -61,13 +61,12 @@ async function mockAsk(page: Page): Promise<string[]> {
   const asked: string[] = [];
   await page.route("**/api/ask", async (route) => {
     asked.push(route.request().postData() ?? "");
-    const sse = [
+    const events: [string, unknown][] = [
       ["step", { label: "Looked up Minnesota's revenue, spending and debt" }],
       ["answer", ANSWER],
       ["done", {}],
-    ]
-      .map(([e, d]) => `event: ${String(e)}\ndata: ${JSON.stringify(d)}\n\n`)
-      .join("");
+    ];
+    const sse = events.map(([e, d]) => `event: ${e}\ndata: ${JSON.stringify(d)}\n\n`).join("");
     await route.fulfill({
       status: 200,
       headers: { "content-type": "text/event-stream" },
@@ -181,7 +180,7 @@ for (const width of [390, 1280]) {
       await chip.click();
       await expect(page.locator(".ask-q")).toHaveText(q);
       await expect(page.locator(".ask-a .ask-src a").first()).toBeVisible();
-      expect(JSON.parse(asked[0] ?? "{}").page).toBe("/");
+      expect(JSON.parse(asked[0] ?? "{}")).toMatchObject({ page: "/" });
     });
   });
 }
@@ -205,7 +204,7 @@ test("How we count suggests questions about how the site counts, and sends its a
   await expect(chip).toHaveText("How do you count Medicaid spending?");
   await chip.click();
   await expect(page.locator(".ask-q")).toHaveText("How do you count Medicaid spending?");
-  expect(JSON.parse(asked[0] ?? "{}").page).toBe("/methods/");
+  expect(JSON.parse(asked[0] ?? "{}")).toMatchObject({ page: "/methods/" });
 });
 
 test("a server error is shown in words", async ({ page }) => {

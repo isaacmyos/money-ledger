@@ -122,7 +122,7 @@ const thousands = z.number().int().refine(Number.isSafeInteger, "out of range");
 const words = z
   .string()
   .min(1)
-  .refine((s) => !/\d{4}-\d{2}-\d{2}/.test(s), { message: "write dates in words" });
+  .refine((s) => !/\d{4}-\d{2}-\d{2}/.test(s), { error: "write dates in words" });
 
 const financeRow = z.array(thousands).length(FINANCE_ROW_LENGTH);
 const employeeRow = z.array(whole).length(4);

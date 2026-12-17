@@ -76,22 +76,24 @@ function toast(text: string): void {
 }
 
 // Share: the device's share sheet where there is one, else copy the address.
+async function share(): Promise<void> {
+  const url = location.href;
+  try {
+    if (typeof navigator.share === "function") {
+      await navigator.share({ title: document.title, url });
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    toast("Link copied");
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") return;
+    toast("Copy the address bar to share");
+  }
+}
+
 function initShare(): void {
   for (const b of document.querySelectorAll<HTMLButtonElement>(".share"))
-    b.addEventListener("click", async () => {
-      const url = location.href;
-      try {
-        if (typeof navigator.share === "function") {
-          await navigator.share({ title: document.title, url });
-          return;
-        }
-        await navigator.clipboard.writeText(url);
-        toast("Link copied");
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        toast("Copy the address bar to share");
-      }
-    });
+    b.addEventListener("click", () => void share());
 }
 
 // The header search: a combobox over /data/search.json (places and the national pages), and on a
@@ -155,7 +157,10 @@ function initSearch(input: HTMLInputElement): void {
   };
   const render = () => {
     const typed = input.value.trim();
-    if (typed === "" || (site.length === 0 && placeRows.length === 0)) return close();
+    if (typed === "" || (site.length === 0 && placeRows.length === 0)) {
+      close();
+      return;
+    }
     rows = [];
     const groups = rank([...site, ...placeRows], typed, place === null ? 10 : 5, place?.labels);
     const parts = groups.map((g) =>
@@ -206,9 +211,10 @@ function initSearch(input: HTMLInputElement): void {
       row.scrollIntoView({ block: "nearest" });
     }
   };
-  const load = <T>(url: string, use: (data: T) => void) =>
+  // The indexes are the build's own files, written from validated data.
+  const load = (url: string, use: (data: unknown) => void) =>
     fetch(url)
-      .then((r) => r.json() as Promise<T>)
+      .then((r) => r.json())
       .then((data) => {
         use(data);
         if (document.activeElement === input) render();
@@ -217,13 +223,16 @@ function initSearch(input: HTMLInputElement): void {
         // Without an index the form still submits to /places/.
       });
   input.addEventListener("focus", () => {
-    if (asked) return render();
+    if (asked) {
+      render();
+      return;
+    }
     asked = true;
-    void load<SiteEntry[]>(input.dataset.index ?? "", (data) => (site = data.map(fromSite)));
+    void load(input.dataset.index ?? "", (data) => (site = (data as SiteEntry[]).map(fromSite)));
     if (placeUrl !== undefined)
-      void load<PlaceIndex>(placeUrl, (data) => {
-        place = data;
-        placeRows = fromPlace(data);
+      void load(placeUrl, (data) => {
+        place = data as PlaceIndex;
+        placeRows = fromPlace(place);
       });
   });
   input.addEventListener("input", render);
@@ -234,7 +243,10 @@ function initSearch(input: HTMLInputElement): void {
     }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      if (box.hidden) return render();
+      if (box.hidden) {
+        render();
+        return;
+      }
       const step = event.key === "ArrowDown" ? 1 : -1;
       // Past either end the input itself is active again (-1), as in MN's dropdown.
       const next = active + step;

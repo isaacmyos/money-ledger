@@ -26,7 +26,7 @@ const text = (s: unknown) => (typeof s === "string" ? s.trim().replace(/\s+/g, "
 const money = (v: unknown, where: string): number | null => {
   if (v === null || v === undefined) return null;
   if (typeof v !== "number" || !Number.isFinite(v) || v <= 0)
-    throw new Error(`${where}: not an amount: ${String(v)}`);
+    throw new Error(`${where}: not an amount: ${JSON.stringify(v)}`);
   return Math.round(v * 100) / 100;
 };
 

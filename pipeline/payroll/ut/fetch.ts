@@ -14,6 +14,7 @@ import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { entitiesUrl, fileUrl, UT, UT_COLUMNS, UT_YEARS } from "./config.ts";
 import { curl, textTransform } from "../../lib/fetch/index.ts";
+import { scalarText } from "../../../shared/must.ts";
 
 /** The key every pay line carries that names the person, and the columns put in its place. */
 export const NAME_KEY = "employee_name";
@@ -31,7 +32,7 @@ export const WITHHELD_NAMES: readonly string[] = ["NOT PROVIDED", "REDACTED"];
 
 /** The key for a line whose name is withheld: its agency, units (org2 to org4) and title. */
 export const redactedKey = (o: Record<string, unknown>) =>
-  `\u0000${["org1", "org2", "org3", "org4", "title"].map((k) => String(o[k] ?? "")).join("\u0000")}`;
+  `\u0000${["org1", "org2", "org3", "org4", "title"].map((k) => scalarText(o[k] ?? "", k)).join("\u0000")}`;
 
 const quote = (s: string) => (/[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 
@@ -125,8 +126,7 @@ export async function* withoutNames(chunks: AsyncIterable<string>): AsyncGenerat
     const cells = UT_COLUMNS.map((k) => {
       const v = o[k];
       if (v === null || v === undefined) return "";
-      if (typeof v === "object") throw new Error(`Line ${row}: ${k} is not a plain value`);
-      return String(v);
+      return scalarText(v, `line ${row}'s ${k}`);
     });
     yield `${[String(row), String(person), redacted ? "1" : "0", ...cells].map(quote).join(",")}\n`;
   }

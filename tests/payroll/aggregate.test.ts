@@ -14,6 +14,7 @@ import {
 import { assemblePayroll } from "../../pipeline/payroll/lib/assemble.ts";
 import type { EarningsRow, PositionRow } from "../../pipeline/payroll/lib/types.ts";
 import { MIN_GROUP, validatePayrollFile } from "../../schema/payroll.ts";
+import { at } from "../../shared/must.ts";
 
 const NAMES = ["Alice Quarrington", "Bartholomew Zyx", "Cordelia Vantwest"];
 
@@ -189,8 +190,8 @@ describe("privacy", () => {
   it("never puts a name or a person key in the output", () => {
     const { positions, earnings } = sample();
     // Even if an adapter wrongly passed names as keys, the output holds none of them.
-    const named = positions.map((p, i) => ({ ...p, person: NAMES[i % 3]! + i }));
-    const pays = earnings.map((e, i) => ({ ...e, person: NAMES[i % 3]! + i }));
+    const named = positions.map((p, i) => ({ ...p, person: `${at(NAMES, i % 3)}${i}` }));
+    const pays = earnings.map((e, i) => ({ ...e, person: `${at(NAMES, i % 3)}${i}` }));
     const y = aggregateYear({
       period,
       headcountDate: period.periodEnd,

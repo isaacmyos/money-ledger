@@ -13,6 +13,7 @@ import { RAW_REL_DIR, ROOT } from "./config.ts";
 import { fetchCached, type RecordedContext } from "../lib/fetch/index.ts";
 import type { RawFileEntry } from "../lib/manifest.ts";
 import { recipientsOf } from "./subawards.ts";
+import { scalarText } from "../../shared/must.ts";
 
 interface PortalConfig {
   id: string;
@@ -264,7 +265,8 @@ async function readPortal(p: PortalConfig, ctx: RecordedContext) {
   if (p.arcgisLayer === undefined) return { rows: rowsSchema.parse(json), entry: raw.entry };
   const parsed = arcgisSchema.parse(json);
   if (parsed.exceededTransferLimit === true) throw new Error(`${p.id}: more rows than one answer`);
-  const text = (x: unknown) => (x === null || x === undefined ? undefined : String(x));
+  const text = (x: unknown) =>
+    x === null || x === undefined ? undefined : scalarText(x, "a field");
   const rows = parsed.features.map((f) => {
     const a = f.attributes;
     const out: Record<string, string> = {

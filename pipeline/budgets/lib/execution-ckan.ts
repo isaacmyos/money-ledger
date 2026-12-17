@@ -7,6 +7,7 @@ import type { ExecutionTable } from "../../../schema/budgets.ts";
 import { checkJson } from "../../../shared/read-json.ts";
 import type { ExecutionContext, ExecutionDocSpec } from "./execution.ts";
 import { docId, tableFromSums, type SodaTableSpec } from "./execution-soda.ts";
+import { scalarText } from "../../../shared/must.ts";
 
 export interface CkanResource {
   /** "https://data.boston.gov/api/3/action" */
@@ -97,7 +98,8 @@ const answer = z.object({
 function sumsOf(ctx: ExecutionContext, id: string): Record<string, string>[] {
   return checkJson(ctx.json(id), answer, id).result.records.map((rec) => {
     const out: Record<string, string> = {};
-    for (const [k, v] of Object.entries(rec)) if (v !== null && v !== undefined) out[k] = String(v);
+    for (const [k, v] of Object.entries(rec))
+      if (v !== null && v !== undefined) out[k] = scalarText(v, k);
     return out;
   });
 }

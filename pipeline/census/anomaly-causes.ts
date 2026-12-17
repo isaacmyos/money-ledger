@@ -23,6 +23,7 @@ import { THRESHOLDS, type Anomaly, type Cause } from "./anomalies.ts";
 import { DEBT_ITEMS, REVENUE_MAPPING, SPENDING_MAPPING, type CensusScope } from "./mapping.ts";
 import { itemKey, parseStateType } from "./statetype.ts";
 import { CENSUS_YEARS } from "./years.ts";
+import { entry, getOrInsert, group } from "../../shared/must.ts";
 
 export interface Item {
   /** Thousands of dollars. */
@@ -63,9 +64,10 @@ export function loadItemIndex(repo: string, places: readonly PlaceFile[]): ItemI
       const unit = r.notes.map((n) => /Census government ID (\d+)/.exec(n)).find(Boolean);
       if (!survey || !unit) continue;
       const y = Number(survey[1]);
-      const byId = cityRecords.get(y) ?? new Map();
-      byId.set(unit[1]!, { placeId: f.place.id, fiscalYear: r.fiscalYear });
-      cityRecords.set(y, byId);
+      getOrInsert(cityRecords, y, () => new Map()).set(group(unit, 1), {
+        placeId: f.place.id,
+        fiscalYear: r.fiscalYear,
+      });
     }
   }
   for (const y of CENSUS_YEARS) {
@@ -87,13 +89,14 @@ export function loadItemIndex(repo: string, places: readonly PlaceFile[]): ItemI
         index.set(recordKey(f.place.id, scope, y.year), { surveyYear: y.year, unitId: "", items });
       }
     }
-    const wanted = cityRecords.get(y.year) ?? new Map();
+    const wanted =
+      cityRecords.get(y.year) ?? new Map<string, { placeId: string; fiscalYear: number }>();
     const cityEntries = readZip(readFileSync(cityPath));
     const data = findEntry(cityEntries, new RegExp(`^${y.year}FinEstDAT.*\\.txt$`))
       .read()
       .toString("latin1");
     for (const [id, items] of parseUnitItems(data, y.year, new Set(wanted.keys()))) {
-      const { placeId, fiscalYear } = wanted.get(id)!;
+      const { placeId, fiscalYear } = entry(wanted, id);
       index.set(recordKey(placeId, "city_government", fiscalYear), {
         surveyYear: y.year,
         unitId: id,

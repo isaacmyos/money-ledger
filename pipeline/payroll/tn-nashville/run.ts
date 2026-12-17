@@ -203,11 +203,11 @@ async function main(): Promise<void> {
   // The bands' justifications quote these ranges; stop if they stop holding.
   const within = (xs: number[], lo: number, hi: number) => xs.every((x) => x >= lo && x <= hi);
   if (!within(ranges.restHead, 1.11, 1.235))
-    throw new Error(`Census less NES etc.: ${ranges.restHead}`);
+    throw new Error(`Census less NES etc.: ${ranges.restHead.join(",")}`);
   if (!within(ranges.restWage, 10.4, 11.85))
-    throw new Error(`Wages less NES etc.: ${ranges.restWage}`);
-  if (!within(ranges.dept, 11.4, 12.9)) throw new Error(`Departments: ${ranges.dept}`);
-  if (!within(ranges.school, 8.9, 11.15)) throw new Error(`Schools: ${ranges.school}`);
+    throw new Error(`Wages less NES etc.: ${ranges.restWage.join(",")}`);
+  if (!within(ranges.dept, 11.4, 12.9)) throw new Error(`Departments: ${ranges.dept.join(",")}`);
+  if (!within(ranges.school, 8.9, 11.15)) throw new Error(`Schools: ${ranges.school.join(",")}`);
   reconciliation.push(
     ...aspepChecks(years, aspep, NSH_ASPEP_BAND, NSH_WAGE_BAND, "city government"),
   );

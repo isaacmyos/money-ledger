@@ -272,19 +272,20 @@ async function main(): Promise<void> {
   const parksPaid = years.map((y) => y.agencies.find((x) => x.name === PARKS)!.n);
   const parksCensus = SAC_YEARS.map((yr) => censusParks(yr));
   console.log(
-    `March pay ratio ${marchPay.map((x) => x.toFixed(4))}, March people ${marchPeople}, parks ${parksPaid} vs Census ${parksCensus}`,
+    `March pay ratio ${marchPay.map((x) => x.toFixed(4)).join(",")}, March people ${marchPeople.join(",")}, parks ${parksPaid.join(",")} vs Census ${parksCensus.join(",")}`,
   );
   if (ratios.head.length !== SAC_YEARS.length) throw new Error("Census is missing a year");
-  if (!within(ratios.march, 0.965, 1.005)) throw new Error(`March people: ${ratios.march}`);
+  if (!within(ratios.march, 0.965, 1.005))
+    throw new Error(`March people: ${ratios.march.join(",")}`);
   if (Math.min(...marchPeople) !== 4401 || Math.max(...marchPeople) !== 4580)
-    throw new Error(`March people: ${marchPeople}`);
-  if (!within(marchPay, 0.965, 1.015)) throw new Error(`March pay: ${marchPay}`);
+    throw new Error(`March people: ${marchPeople.join(",")}`);
+  if (!within(marchPay, 0.965, 1.015)) throw new Error(`March pay: ${marchPay.join(",")}`);
   if (Math.min(...parksPaid) !== 1335 || Math.max(...parksPaid) !== 1491)
-    throw new Error(`Parks: ${parksPaid}`);
+    throw new Error(`Parks: ${parksPaid.join(",")}`);
   if (Math.min(...parksCensus) !== 729 || Math.max(...parksCensus) !== 923)
-    throw new Error(`Census parks: ${parksCensus}`);
-  if (!within(ratios.head, 1.215, 1.265)) throw new Error(`Headcount: ${ratios.head}`);
-  if (!within(ratios.wage, 11.795, 12.225)) throw new Error(`Wages: ${ratios.wage}`);
+    throw new Error(`Census parks: ${parksCensus.join(",")}`);
+  if (!within(ratios.head, 1.215, 1.265)) throw new Error(`Headcount: ${ratios.head.join(",")}`);
+  if (!within(ratios.wage, 11.795, 12.225)) throw new Error(`Wages: ${ratios.wage.join(",")}`);
   reconciliation.push(
     ...aspepChecks(years, aspep, SAC_ASPEP_BAND, SAC_WAGE_BAND, "city government"),
   );

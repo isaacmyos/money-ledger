@@ -65,7 +65,7 @@ function changeOf(
   const fb = place.prices?.[String(to.year)];
   if (fa !== undefined && fb !== undefined && fb > 0) {
     const before = (a * fa) / fb; // the earlier amount in the later year's dollars
-    out["from_in_" + to.year + "_dollars"] = Math.round(before);
+    out[`from_in_${to.year}_dollars`] = Math.round(before);
     out.change_percent_after_inflation = round1((b / before - 1) * 100);
   }
   return out;

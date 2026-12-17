@@ -82,7 +82,7 @@ const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const words = z
   .string()
   .min(1)
-  .refine((s) => !/\d{4}-\d{2}-\d{2}/.test(s), { message: "write dates in words" });
+  .refine((s) => !/\d{4}-\d{2}-\d{2}/.test(s), { error: "write dates in words" });
 
 /** Full-time annual pay rates of a group's active full-time positions. */
 const salaryStats = z.strictObject({

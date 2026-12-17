@@ -14,7 +14,7 @@ import { allowedFrom, checkNumbers } from "../../site/ask/verify.ts";
 import { loadSiteData } from "../../site/load.ts";
 
 const DATA = join(import.meta.dirname, "..", "..", "data");
-const raw = <T>(path: string): T => JSON.parse(readFileSync(join(DATA, path), "utf8")) as T;
+const raw = (path: string): unknown => JSON.parse(readFileSync(join(DATA, path), "utf8"));
 
 interface RawAmount {
   kind: string;
@@ -32,7 +32,7 @@ interface RawPlace {
   records: RawRecord[];
 }
 const record = (id: string, scope: string, year: number): RawRecord => {
-  const r = raw<RawPlace>(`places/${id}.json`).records.find(
+  const r = (raw(`places/${id}.json`) as RawPlace).records.find(
     (x) => x.scope === scope && x.fiscalYear === year,
   );
   if (r === undefined) throw new Error(`no ${scope} ${year} record for ${id}`);
@@ -43,7 +43,7 @@ const amount = (a: RawAmount): number => {
   return a.amount;
 };
 const pop = (id: string, year: number): number =>
-  raw<RawPlace>(`places/${id}.json`).place.population[String(year)] ?? NaN;
+  (raw(`places/${id}.json`) as RawPlace).place.population[String(year)] ?? NaN;
 
 let facts: Facts;
 type Out = Record<string, unknown>;
@@ -127,7 +127,7 @@ const CASES: Case[] = [
       const ids = readStates();
       const best = ids
         .map((id) => {
-          const p = raw<RawPlace>(`places/${id}.json`);
+          const p = raw(`places/${id}.json`) as RawPlace;
           const r = p.records.find((x) => x.scope === "state_government" && x.fiscalYear === 2024);
           const v = r?.spending.total;
           return v?.kind === "value" && v.amount !== undefined
@@ -170,13 +170,15 @@ const CASES: Case[] = [
     tool: "get_checkbook",
     input: { place: "Minnesota", fiscal_year: 2025 },
     expect: (out) => {
-      const y = raw<{
-        years: {
-          fiscalYear: number;
-          total: number;
-          payees: { rows: { name: string; amount: number }[] };
-        }[];
-      }>("checkbooks/27.json").years.find((x) => x.fiscalYear === 2025);
+      const y = (
+        raw("checkbooks/27.json") as {
+          years: {
+            fiscalYear: number;
+            total: number;
+            payees: { rows: { name: string; amount: number }[] };
+          }[];
+        }
+      ).years.find((x) => x.fiscalYear === 2025);
       const top = (out.largest_payees as Out[])[0];
       expect(top?.name).toBe(y?.payees.rows[0]?.name);
       expect(top?.amount).toBe(y?.payees.rows[0]?.amount);
@@ -188,9 +190,11 @@ const CASES: Case[] = [
     tool: "get_checkbook",
     input: { place: "Minnesota", fiscal_year: 2026 },
     expect: (out) => {
-      const y = raw<{
-        years: { fiscalYear: number; byAgency: { name: string; amount: number }[] }[];
-      }>("checkbooks/27.json").years.find((x) => x.fiscalYear === 2026);
+      const y = (
+        raw("checkbooks/27.json") as {
+          years: { fiscalYear: number; byAgency: { name: string; amount: number }[] }[];
+        }
+      ).years.find((x) => x.fiscalYear === 2026);
       const best = [...(y?.byAgency ?? [])].sort((a, b) => b.amount - a.amount)[0];
       expect((out.largest_agencies as Out[])[0]?.name).toBe(best?.name);
     },
@@ -200,7 +204,7 @@ const CASES: Case[] = [
     tool: "get_federal_money",
     input: { place: "Minneapolis" },
     expect: (out) => {
-      const f = raw<{ byType: { total: number }; headline: number }>("flows/2743000.json");
+      const f = raw("flows/2743000.json") as { byType: { total: number }; headline: number };
       expect(out.total_awards).toBe(f.byType.total);
       expect(out.city_government_received).toBe(f.headline);
     },
@@ -210,9 +214,9 @@ const CASES: Case[] = [
     tool: "get_federal_money",
     input: { place: "Minnesota" },
     expect: (out) => {
-      const f = raw<{ grants: { byProgram: { rows: { name: string; amount: number }[] } } }>(
-        "flows/27.json",
-      );
+      const f = raw("flows/27.json") as {
+        grants: { byProgram: { rows: { name: string; amount: number }[] } };
+      };
       expect((out.largest_grant_programs as Out[])[0]).toEqual({
         name: f.grants.byProgram.rows[0]?.name,
         amount: f.grants.byProgram.rows[0]?.amount,
@@ -224,10 +228,10 @@ const CASES: Case[] = [
     tool: "get_federal_money",
     input: { place: "Minnesota" },
     expect: (out) => {
-      const t = raw<{
+      const t = raw("flows/trend.json") as {
         years: { fiscalYear: number; status: string }[];
         places: { placeId: string; amounts: { total: number[] } }[];
-      }>("flows/trend.json");
+      };
       const totals = t.places.find((p) => p.placeId === "27")?.amounts.total ?? [];
       const settled = t.years.filter((y) => y.status === "complete");
       const first = t.years.indexOf(settled[0]!);
@@ -251,8 +255,8 @@ const CASES: Case[] = [
     tool: "why_missing",
     input: { place: "Ohio", dataset: "fiscal_condition" },
     expect: (out) => {
-      const g = raw<{ gaps: { placeId: string; dataset: string; text: string }[] }>(
-        "gaps.json",
+      const g = (
+        raw("gaps.json") as { gaps: { placeId: string; dataset: string; text: string }[] }
       ).gaps.find((x) => x.placeId === "39" && x.dataset === "fiscal");
       const m = (out.missing as Out[])[0];
       expect(m?.dataset).toBe("fiscal_condition");
@@ -264,13 +268,13 @@ const CASES: Case[] = [
     tool: "get_budget",
     input: { place: "Minnesota", fiscal_year: 2027 },
     expect: (out) => {
-      const cycle = raw<{
+      const cycle = raw("budgets/27/fy2026-2027.json") as {
         snapshots: {
           fiscalYear: number;
           stage: string;
           totals: { measure: string; scope: string; value: { amount: number } }[];
         }[];
-      }>("budgets/27/fy2026-2027.json");
+      };
       const want = cycle.snapshots
         .find((s) => s.fiscalYear === 2027 && s.stage === "adopted")
         ?.totals.find((t) => t.measure === "spending" && t.scope === "all_funds")?.value.amount;
@@ -290,8 +294,8 @@ const CASES: Case[] = [
     tool: "why_missing",
     input: { place: "Texas", dataset: "checkbook" },
     expect: (out) => {
-      const g = raw<{ gaps: { placeId: string; dataset: string; text: string }[] }>(
-        "gaps.json",
+      const g = (
+        raw("gaps.json") as { gaps: { placeId: string; dataset: string; text: string }[] }
       ).gaps.find((x) => x.placeId === "48" && x.dataset === "checkbook");
       const m = (out.missing as Out[])[0];
       expect(m?.explanation).toBe(g?.text);
@@ -313,7 +317,7 @@ function readStates(): string[] {
   return readdirSync(join(DATA, "places"))
     .filter((n) => /^\d{2}\.json$/.test(n))
     .map((n) => n.slice(0, 2))
-    .filter((id) => raw<RawPlace>(`places/${id}.json`).place.kind === "state");
+    .filter((id) => (raw(`places/${id}.json`) as RawPlace).place.kind === "state");
 }
 
 describe("Ask AI accuracy set", () => {
@@ -342,9 +346,10 @@ describe("Ask AI accuracy set", () => {
   });
 
   it("says when a place isn't covered, and asks which one when a name is shared", () => {
-    expect(runTool(facts, "get_finances", { place: "Atlantis" })).toMatchObject({
-      error: expect.stringContaining("no place"),
-    });
+    expect(runTool(facts, "get_finances", { place: "Atlantis" })).toHaveProperty(
+      "error",
+      expect.stringContaining("no place"),
+    );
     expect(runTool(facts, "get_finances", { place: "Charleston" })).toMatchObject({
       candidates: ["Charleston, SC", "Charleston, WV"],
     });

@@ -244,14 +244,17 @@ async function main(): Promise<void> {
   }
   // The bands' justifications quote these figures; stop if they stop holding.
   const within = (xs: number[], lo: number, hi: number) => xs.every((x) => x >= lo && x <= hi);
-  if (!within(ranges.outPeople, 1_108, 1_154)) throw new Error(`Not in file: ${ranges.outPeople}`);
-  if (!within(ranges.outShare, 0.155, 0.17)) throw new Error(`Share: ${ranges.outShare}`);
-  if (!within(ranges.restHead, 0.835, 1.015)) throw new Error(`Less those: ${ranges.restHead}`);
-  if (!within(ranges.restWage, 9.85, 11.4)) throw new Error(`Wages less: ${ranges.restWage}`);
+  if (!within(ranges.outPeople, 1_108, 1_154))
+    throw new Error(`Not in file: ${ranges.outPeople.join(",")}`);
+  if (!within(ranges.outShare, 0.155, 0.17)) throw new Error(`Share: ${ranges.outShare.join(",")}`);
+  if (!within(ranges.restHead, 0.835, 1.015))
+    throw new Error(`Less those: ${ranges.restHead.join(",")}`);
+  if (!within(ranges.restWage, 9.85, 11.4))
+    throw new Error(`Wages less: ${ranges.restWage.join(",")}`);
   if (censusParks.get(2023) !== 1015 || censusParks.get(2024) !== 357)
-    throw new Error(`Census parks: ${[...censusParks]}`);
+    throw new Error(`Census parks: ${[...censusParks].join(",")}`);
   const parks = [2023, 2024, 2025].map((yr) => extra.get(yr)!.parks);
-  if (!within(parks, 508, 591)) throw new Error(`File parks: ${parks}`);
+  if (!within(parks, 508, 591)) throw new Error(`File parks: ${parks.join(",")}`);
   const inc = (yr: number) => extra.get(yr)!.incentive;
   const unl = (yr: number) => extra.get(yr)!.unlabeled;
   const others = LOU_YEARS.filter((yr) => yr !== 2022);
@@ -261,7 +264,9 @@ async function main(): Promise<void> {
     !within(others.map(inc), 12.65e6, 14.85e6) ||
     !within(others.map(unl), 5.35e6, 5.8e6)
   )
-    throw new Error(`Incentive and unlabeled pay: ${others.map(inc)} ${others.map(unl)}`);
+    throw new Error(
+      `Incentive and unlabeled pay: ${others.map(inc).join(",")} ${others.map(unl).join(",")}`,
+    );
   reconciliation.push(
     ...aspepChecks(years, aspep, LOU_ASPEP_BAND, LOU_WAGE_BAND, "city government"),
   );

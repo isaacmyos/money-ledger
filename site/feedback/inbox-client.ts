@@ -123,7 +123,7 @@ function init(): void {
     tools.append(mark, del);
     li.append(meta, el("p", "inbox-msg", it.message), tools);
 
-    mark.addEventListener("click", async () => {
+    const toggleRead = async (): Promise<void> => {
       try {
         await api("POST", { action: "read", id: it.id, read: !it.read });
         it.read = !it.read;
@@ -135,10 +135,11 @@ function init(): void {
       } catch (e) {
         fail(e);
       }
-    });
+    };
+    mark.addEventListener("click", () => void toggleRead());
     // Two presses: the first asks, the second deletes.
     let armed = false;
-    del.addEventListener("click", async () => {
+    const remove = async (): Promise<void> => {
       if (!armed) {
         armed = true;
         del.textContent = "Delete for good?";
@@ -161,7 +162,8 @@ function init(): void {
       } catch (e) {
         fail(e);
       }
-    });
+    };
+    del.addEventListener("click", () => void remove());
     return li;
   }
 

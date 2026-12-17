@@ -1,7 +1,7 @@
 // The Ask button and drawer, in both modes: with ANTHROPIC_API_KEY at build time every page has
 // them, with questions that suit the page; without it (as in every other test) no page does.
 import { join } from "node:path";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { askEnabled, askParts, SUGGESTIONS } from "../../site/ask/mount.ts";
 import type { SiteData } from "../../site/pages/data.ts";
 import { renderHome } from "../../site/pages/home.ts";
@@ -12,11 +12,8 @@ import { loadSiteData } from "../../site/load.ts";
 import { askWhere, page } from "../../site/ui/components/frame.ts";
 
 const KEY = "ANTHROPIC_API_KEY";
-const saved = process.env[KEY];
 afterEach(() => {
-  if (saved === undefined) delete process.env[KEY];
-  else process.env[KEY] = saved;
-  delete process.env.ASK_ENABLED;
+  vi.unstubAllEnvs();
 });
 
 const hasAsk = (html: string): boolean => html.includes('class="ibtn ask-open');
@@ -32,7 +29,7 @@ describe("the off switch", () => {
   });
 
   it("leaves the button, drawer and files out of a page built without a key", () => {
-    delete process.env[KEY];
+    vi.stubEnv(KEY, undefined);
     const html = page({
       title: "T",
       description: "D",
@@ -48,7 +45,7 @@ describe("the off switch", () => {
 
 describe("with a key", () => {
   it("puts the button before share, and the drawer, stylesheet and script on a place page", () => {
-    process.env[KEY] = "test";
+    vi.stubEnv(KEY, "test");
     const html = page({
       title: "T",
       description: "D",
@@ -72,7 +69,7 @@ describe("with a key", () => {
   });
 
   it("shows on a page without tabs too, with questions for the whole country", () => {
-    process.env[KEY] = "test";
+    vi.stubEnv(KEY, "test");
     const plain = page({ title: "T", description: "D", body: "" });
     expect(hasAsk(plain)).toBe(true);
     for (const q of SUGGESTIONS.national) expect(plain).toContain(q.replace(/'/g, "&#39;"));
@@ -94,7 +91,7 @@ describe("with a key", () => {
   });
 
   it("suggests questions about the tab being read, and asks no question twice", () => {
-    process.env[KEY] = "test";
+    vi.stubEnv(KEY, "test");
     const tab = page({
       title: "T",
       description: "D",
@@ -127,7 +124,7 @@ describe("the site's pages, both modes", () => {
   };
 
   it("has Ask on the home page, every place page and the info pages with a key", () => {
-    process.env[KEY] = "test";
+    vi.stubEnv(KEY, "test");
     const r = render();
     expect(hasAsk(r.home)).toBe(true);
     expect(r.place.length).toBeGreaterThan(5);
@@ -140,7 +137,7 @@ describe("the site's pages, both modes", () => {
   });
 
   it("has it on no page without a key", () => {
-    delete process.env[KEY];
+    vi.stubEnv(KEY, undefined);
     const r = render();
     for (const html of [r.home, ...r.place, ...r.info]) expect(hasAsk(html)).toBe(false);
   });

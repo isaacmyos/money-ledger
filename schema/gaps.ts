@@ -86,14 +86,14 @@ const publicText = (min: number, max: number) =>
     .min(min)
     .max(max)
     .refine((s) => !INTERNAL_WORDS.test(s), {
-      message: "uses working-note words (agents, vendor names, robots.txt): say it for readers",
+      error: "uses working-note words (agents, vendor names, robots.txt): say it for readers",
     })
-    .refine((s) => !/\d{4}-\d{2}-\d{2}/.test(s), { message: "write dates in words" });
+    .refine((s) => !/\d{4}-\d{2}-\d{2}/.test(s), { error: "write dates in words" });
 
 export const gapLinkSchema = z.strictObject({
   /** What the page is, as a reader would look for it: "Texas Comptroller's spending dashboard". */
   label: publicText(3, 120),
-  url: z.string().url().startsWith("https://"),
+  url: z.url().startsWith("https://"),
 });
 export type GapLink = z.infer<typeof gapLinkSchema>;
 

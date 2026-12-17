@@ -8,6 +8,7 @@ import type { ExecutionTable } from "../../../schema/budgets.ts";
 import { checkJson } from "../../../shared/read-json.ts";
 import type { ExecutionContext, ExecutionDocSpec } from "./execution.ts";
 import { docId, tableFromSums, type SodaTableSpec } from "./execution-soda.ts";
+import { scalarText } from "../../../shared/must.ts";
 
 export interface ArcgisLayer {
   /** The layer's REST address, ending in /FeatureServer/<n>. */
@@ -117,7 +118,7 @@ function sumsOf(ctx: ExecutionContext, id: string, t: ArcgisTableSpec): Record<s
   return a.features.map((f) => {
     const r: Record<string, string> = {};
     const set = (k: string, v: unknown) => {
-      if (v !== null && v !== undefined) r[k] = String(v);
+      if (v !== null && v !== undefined) r[k] = scalarText(v, k);
     };
     set("label", f.attributes[t.group]);
     if (t.parent !== undefined) set("parent", f.attributes[t.parent]);

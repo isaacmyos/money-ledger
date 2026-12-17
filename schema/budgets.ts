@@ -301,13 +301,13 @@ const receipt = cite.extend({
   derived: z.strictObject({ method: z.string().min(1), inputs: z.array(cite).min(1) }).optional(),
 });
 
-const value = z.strictObject({ amount: z.number().finite(), receipt });
+const value = z.strictObject({ amount: z.number(), receipt });
 
 const line = z.strictObject({
   key: id,
   name: z.string().min(1),
   original: z.string().min(1),
-  amount: z.number().finite(),
+  amount: z.number(),
   receipt,
 });
 
@@ -350,7 +350,7 @@ const document = z.strictObject({
   id,
   title: z.string().min(1),
   publisher: z.string().min(1),
-  url: z.string().url().startsWith("https://"),
+  url: z.url().startsWith("https://"),
   format: z.enum(["pdf", "json", "html", "csv", ...SPREADSHEET_FORMATS]),
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
   bytes: z.number().int().positive(),
@@ -378,7 +378,7 @@ const check = z
       .optional(),
   })
   .refine((c) => c.fingerprint === undefined || c.id === "second-reading", {
-    message: "only the second reading has a fingerprint",
+    error: "only the second reading has a fingerprint",
   });
 
 const bienniumSnapshot = z.strictObject({
@@ -543,17 +543,17 @@ const crosscheckFile = z.strictObject({
     z.strictObject({
       fiscalYear: z.number().int(),
       budget: z.strictObject({
-        amount: z.number().finite(),
+        amount: z.number(),
         snapshot: id,
         cycle: z.string().min(1),
         basis: z.string().min(1),
       }),
       census: z.strictObject({
-        amount: z.number().finite(),
+        amount: z.number(),
         sourceId: z.string().min(1),
         basis: z.string().min(1),
       }),
-      ratio: z.number().finite(),
+      ratio: z.number(),
       differences: z.array(z.string().min(1)).min(1),
     }),
   ),
@@ -758,7 +758,7 @@ const executionAmounts = {
   budget: z.number().int().nullable(),
   spent: z.number().int().nullable(),
   encumbered: z.number().int().nullable(),
-  share: z.number().finite().nullable(),
+  share: z.number().nullable(),
   doc: id,
 };
 
@@ -803,7 +803,7 @@ const executionFile = z
     publisher: z.string().min(1),
     dataset: z.strictObject({
       title: z.string().min(1),
-      url: z.string().url().startsWith("https://"),
+      url: z.url().startsWith("https://"),
     }),
     documents: z.array(document).min(1),
     tables: z.array(executionTable).min(1),
@@ -822,7 +822,7 @@ const executionFile = z
           where: z.string().min(1),
         }),
         difference: z.number().int(),
-        share: z.number().finite(),
+        share: z.number(),
         explanation: z.array(z.string().min(1)).min(1),
       }),
     ),

@@ -57,15 +57,15 @@ const norm = (s: string): string =>
     .replace(/[^a-z0-9 ]+/g, " ");
 
 function init(): void {
-  const app = byId("lg-app");
-  const table = byId<HTMLTableElement>("lg-table");
+  const app = byId("lg-app", HTMLElement);
+  const table = byId("lg-table", HTMLTableElement);
   const body = table?.tBodies[0];
-  const input = byId<HTMLInputElement>("lg-q");
-  const yearSel = byId<HTMLSelectElement>("lg-year");
-  const typeSel = byId<HTMLSelectElement>("lg-type");
-  const status = byId("lg-status");
-  const empty = byId("lg-empty");
-  const more = byId<HTMLButtonElement>("lg-more");
+  const input = byId("lg-q", HTMLInputElement);
+  const yearSel = byId("lg-year", HTMLSelectElement);
+  const typeSel = byId("lg-type", HTMLSelectElement);
+  const status = byId("lg-status", HTMLElement);
+  const empty = byId("lg-empty", HTMLElement);
+  const more = byId("lg-more", HTMLButtonElement);
   if (app === null || body === undefined || input === null || yearSel === null || typeSel === null)
     return;
   const base = app.dataset.base ?? "";
@@ -96,7 +96,7 @@ function init(): void {
         ]
       : ["Government", "Residents or students", "Spending", "Revenue", "Debt", "Employees"];
     label.forEach((text, i) => {
-      const th = byId(`lg-h${i}`);
+      const th = byId(`lg-h${i}`, HTMLElement);
       if (th !== null) th.textContent = text;
     });
     for (const b of perButtons)

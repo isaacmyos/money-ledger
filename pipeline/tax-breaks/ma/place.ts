@@ -11,7 +11,8 @@ import type {
   TaxBreakRow,
   TaxBreakTable,
 } from "../../../schema/tax-breaks.ts";
-import { parseJsonText } from "../../../shared/read-json.ts";
+import { z } from "zod";
+import { checkJson, parseJson } from "../../../shared/read-json.ts";
 import { scaledDollars, sumFigures } from "../lib/cells.ts";
 import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
 import { type Fetched } from "../../lib/fetch/index.ts";
@@ -49,40 +50,62 @@ const DIFFERS: Readonly<Record<string, { by: number; text: string }>> = {
   },
 };
 
-type Row5 = Record<(typeof YEARS)[number], string>;
-interface TaxPage {
-  content: {
-    summaryTable: {
-      total: Row5;
-      data: {
-        taxExpenditures: {
-          summaryTable: {
-            data: (Row5 & { taxExpenditureName: string; taxExpenditureNumber: string })[];
-          };
-        }[];
-      }[];
-    };
-  };
-}
-interface CategoryPage {
-  content: {
-    title: string;
-    summaryTable: { data: Row5[] };
-    detailsTable: {
-      data: { data: { taxItemNumber: string; taxItemName: string; fyThisYear: string } }[];
-    };
-  };
-}
-interface IndexPage {
-  content: {
-    totalTable: { total: Row5 };
-    summaryTable: { data: { taxType: string; total: Row5 }[] };
-  };
-}
-interface TextPage {
-  introduction?: unknown;
-  content?: unknown;
-}
+/** The five fiscal-year columns of a table row; rows carry other fields too. */
+const row5 = z.looseObject({
+  fyFourYearsAgo: z.string(),
+  fyThreeYearsAgo: z.string(),
+  fyTwoYearsAgo: z.string(),
+  fyOneYearsAgo: z.string(),
+  fyThisYear: z.string(),
+} satisfies Record<(typeof YEARS)[number], z.ZodString>);
+const taxPage = z.object({
+  content: z.object({
+    summaryTable: z.object({
+      total: row5,
+      data: z.array(
+        z.object({
+          taxExpenditures: z.array(
+            z.object({
+              summaryTable: z.object({
+                data: z.array(
+                  row5.extend({ taxExpenditureName: z.string(), taxExpenditureNumber: z.string() }),
+                ),
+              }),
+            }),
+          ),
+        }),
+      ),
+    }),
+  }),
+});
+const categoryPage = z.object({
+  content: z.object({
+    title: z.string(),
+    summaryTable: z.object({ data: z.array(row5) }),
+    detailsTable: z.object({
+      data: z.array(
+        z.object({
+          data: z.object({
+            taxItemNumber: z.string(),
+            taxItemName: z.string(),
+            fyThisYear: z.string(),
+          }),
+        }),
+      ),
+    }),
+  }),
+});
+const indexPage = z.object({
+  content: z.object({
+    totalTable: z.object({ total: row5 }),
+    summaryTable: z.object({ data: z.array(z.object({ taxType: z.string(), total: row5 })) }),
+  }),
+});
+/** Only the page's presence matters: its text is quoted from the PDF report. */
+const textPage = z.object({
+  introduction: z.unknown().optional(),
+  content: z.unknown().optional(),
+});
 
 const slug = (s: string): string =>
   s
@@ -93,10 +116,14 @@ const slug = (s: string): string =>
 const dataUrl = (path: string) => `${SITE}/page-data/tax-expenditure-budget/${path}page-data.json`;
 
 /** The site's own data file for a page; only `result.data` is used. */
-function pageData<T>(f: Fetched): T {
-  const raw = parseJsonText(f.bytes.toString("utf8"), f.path) as { result?: { data?: unknown } };
-  if (raw.result?.data === undefined) throw new Error(`${f.path}: no page data`);
-  return raw.result.data as T;
+function pageData<S extends z.ZodType>(f: Fetched, schema: S): z.output<S> {
+  const where = f.path;
+  const page = parseJson(
+    f.bytes.toString("utf8"),
+    z.object({ result: z.object({ data: z.unknown() }) }),
+    where,
+  );
+  return checkJson(page.result.data, schema, where);
 }
 
 /** A printed figure in millions, or one of the budget's marks. */
@@ -142,7 +169,11 @@ export const massachusetts: TaxBreaksPlace = {
   folder: "ma",
   async build(ctx: PlaceContext) {
     const files: Fetched[] = [];
-    const fetchPage = async <T>(path: string, name: string): Promise<T> => {
+    const fetchPage = async <S extends z.ZodType>(
+      path: string,
+      name: string,
+      schema: S,
+    ): Promise<z.output<S>> => {
       const f = await fetchPlaceFile(
         ctx,
         "ma",
@@ -151,17 +182,17 @@ export const massachusetts: TaxBreaksPlace = {
         `FY27 Tax Expenditure Budget page data: ${name}`,
       );
       files.push(f);
-      return pageData<T>(f);
+      return pageData(f, schema);
     };
-    const index = await fetchPage<IndexPage>("", "index");
-    const intro = await fetchPage<TextPage>("introduction/", "introduction");
+    const index = await fetchPage("", "index", indexPage);
+    const intro = await fetchPage("introduction/", "introduction", textPage);
     const text = paragraphs(intro).join(" ");
 
     const checks: TaxBreakCheck[] = [];
     const tables: TaxBreakTable[] = [];
     const taxTotals: TaxBreakCell[][] = [];
     for (const t of TAXES) {
-      const page = await fetchPage<TaxPage>(`${t.slug}/`, t.slug);
+      const page = await fetchPage(`${t.slug}/`, t.slug, taxPage);
       const cats = page.content.summaryTable.data.flatMap((d) =>
         d.taxExpenditures.flatMap((e) => e.summaryTable.data),
       );
@@ -189,9 +220,10 @@ export const massachusetts: TaxBreaksPlace = {
       const rows: TaxBreakRow[] = [];
       const printed: TaxBreakTable["printed"] = [];
       for (const c of cats) {
-        const cat = await fetchPage<CategoryPage>(
+        const cat = await fetchPage(
           `${t.slug}/${slug(c.taxExpenditureName)}/`,
           `${t.slug}--${slug(c.taxExpenditureName)}`,
+          categoryPage,
         );
         if (cat.content.title !== c.taxExpenditureName)
           throw new Error(`${c.taxExpenditureName}: the page is "${cat.content.title}"`);

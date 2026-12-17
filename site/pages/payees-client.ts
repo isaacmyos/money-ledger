@@ -54,17 +54,17 @@ const LINES = [
 ] as const;
 
 function init(): void {
-  const app = byId("pe-app");
-  const table = byId<HTMLTableElement>("pe-table");
+  const app = byId("pe-app", HTMLElement);
+  const table = byId("pe-table", HTMLTableElement);
   const body = table?.tBodies[0];
-  const input = byId<HTMLInputElement>("pe-q");
-  const yearSel = byId<HTMLSelectElement>("pe-year");
-  const agencySel = byId<HTMLSelectElement>("pe-agency");
-  const status = byId("pe-status");
-  const empty = byId("pe-empty");
-  const more = byId<HTMLButtonElement>("pe-more");
-  const lines = byId("pe-lines");
-  const head = byId("pe-h1");
+  const input = byId("pe-q", HTMLInputElement);
+  const yearSel = byId("pe-year", HTMLSelectElement);
+  const agencySel = byId("pe-agency", HTMLSelectElement);
+  const status = byId("pe-status", HTMLElement);
+  const empty = byId("pe-empty", HTMLElement);
+  const more = byId("pe-more", HTMLButtonElement);
+  const lines = byId("pe-lines", HTMLElement);
+  const head = byId("pe-h1", HTMLElement);
   if (app === null || body === undefined || input === null || yearSel === null) return;
   const base = app.dataset.base ?? "";
   const pages = app.dataset.pages ?? "";

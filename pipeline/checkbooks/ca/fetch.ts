@@ -331,7 +331,7 @@ export async function ensureAggregate(
 
 /** Run `tasks` with at most `limit` at a time. */
 async function pool<T>(tasks: (() => Promise<T>)[], limit: number): Promise<T[]> {
-  const results: T[] = new Array(tasks.length);
+  const results = new Array<T>(tasks.length);
   let next = 0;
   const worker = async () => {
     while (next < tasks.length) {

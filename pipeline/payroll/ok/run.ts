@@ -53,6 +53,7 @@ import {
   type PersonRow,
 } from "./read.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { getOrInsert } from "../../../shared/must.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 /** The fiscal year's months, July first. */
@@ -99,10 +100,12 @@ export function completeness(fy: number, rows: readonly PanelRow[]): Completenes
   const byAgency = new Map<string, { name: string; months: number[] }>();
   const byMonth = Array.from({ length: 12 }, () => 0);
   for (const r of rows) {
-    const a = byAgency.get(r.agency) ?? { name: r.agencyName, months: Array(12).fill(0) };
-    a.months[r.month] += r.cents;
+    const a = getOrInsert(byAgency, r.agency, () => ({
+      name: r.agencyName,
+      months: Array<number>(12).fill(0),
+    }));
+    a.months[r.month]! += r.cents;
     if (r.agencyName !== "") a.name = r.agencyName;
-    byAgency.set(r.agency, a);
     byMonth[r.month]! += r.cents;
   }
   const t = panelTotals(rows);

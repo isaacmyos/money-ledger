@@ -12,6 +12,7 @@ import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
 import { sourceOf } from "../../lib/receipts.ts";
 import { toCents } from "../../lib/money.ts";
 import { type Fetched } from "../../lib/fetch/index.ts";
+import { scalarText } from "../../../shared/must.ts";
 
 export interface ArcgisCapital {
   folder: string;
@@ -127,7 +128,7 @@ export async function arcgisCapital(
   if (t === undefined || total.features.length !== 1) throw new Error(`${totalUrl}: not one total`);
 
   const text = (v: unknown): string =>
-    typeof v === "string" ? v : v === null || v === undefined ? "" : String(v);
+    v === null || v === undefined ? "" : scalarText(v, "a field");
   const ls: CapitalLine[] = lines.features.map(({ attributes: a }) => ({
     agency: text(a[s.agency]),
     code: null,

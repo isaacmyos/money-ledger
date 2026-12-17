@@ -238,11 +238,13 @@ async function main(): Promise<void> {
   }
   const within = (xs: number[], lo: number, hi: number) => xs.every((x) => x >= lo && x <= hi);
   console.log(JSON.stringify(ranges));
-  if (!within(ranges.pt, 1.45, 2.5)) throw new Error(`Hourly / part-time: ${ranges.pt}`);
-  if (!within(ranges.ft, 1.03, 1.15)) throw new Error(`Salaried / full-time: ${ranges.ft}`);
+  if (!within(ranges.pt, 1.45, 2.5)) throw new Error(`Hourly / part-time: ${ranges.pt.join(",")}`);
+  if (!within(ranges.ft, 1.03, 1.15))
+    throw new Error(`Salaried / full-time: ${ranges.ft.join(",")}`);
   if (!within(ranges.regularOvertime, 11.2, 11.75))
-    throw new Error(`Base and overtime / March: ${ranges.regularOvertime}`);
-  if (!within(ranges.otherPay, 0.9, 1.55)) throw new Error(`Other pay / March: ${ranges.otherPay}`);
+    throw new Error(`Base and overtime / March: ${ranges.regularOvertime.join(",")}`);
+  if (!within(ranges.otherPay, 0.9, 1.55))
+    throw new Error(`Other pay / March: ${ranges.otherPay.join(",")}`);
   reconciliation.push(...aspepChecks(years, aspep, LV_ASPEP_BAND, LV_WAGE_BAND, "city government"));
 
   const last = years.at(-1)!;

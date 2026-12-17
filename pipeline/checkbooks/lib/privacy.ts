@@ -11,6 +11,7 @@ import { createHash } from "node:crypto";
 import type { RedactionReason } from "../../../schema/checkbook.ts";
 import { classifyName, looksGovernmental } from "./person.ts";
 import { nameKey } from "../../../shared/names.ts";
+import { getOrInsert } from "../../../shared/must.ts";
 
 export interface PrivacyConfig {
   /** Names the state uses in place of a withheld payee ("Undisclosed"). Compared by nameKey. */
@@ -195,11 +196,15 @@ export function buildPayees(
   for (const p of inputs) {
     const name = clean(p.name);
     const key = nameKey(name);
-    const g = groups.get(key) ?? { key, spellings: new Map(), types: new Set(), cents: 0 };
+    const g = getOrInsert(groups, key, () => ({
+      key,
+      spellings: new Map(),
+      types: new Set<string>(),
+      cents: 0,
+    }));
     g.cents += p.cents;
     g.spellings.set(name, (g.spellings.get(name) ?? 0) + p.cents);
     if (p.stateType) g.types.add(p.stateType);
-    groups.set(key, g);
   }
 
   const withheld: { key: string; reason: RedactionReason; rule: string; cents: number }[] = [];
@@ -324,11 +329,10 @@ export function buildPayees(
     { payees: number; cents: number; rules: Map<string, number> }
   >();
   for (const w of withheld) {
-    const r = byReason.get(w.reason) ?? { payees: 0, cents: 0, rules: new Map() };
+    const r = getOrInsert(byReason, w.reason, () => ({ payees: 0, cents: 0, rules: new Map() }));
     r.payees += 1;
     r.cents += w.cents;
     r.rules.set(w.rule, (r.rules.get(w.rule) ?? 0) + 1);
-    byReason.set(w.reason, r);
   }
   const redaction = [...byReason.entries()]
     .sort((a, b) => a[0].localeCompare(b[0]))

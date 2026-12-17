@@ -298,7 +298,8 @@ function yearColumn(
 ): number {
   const years = headerYears(ctx, doc, page, start);
   const index = years.indexOf(yy(fiscalYear));
-  if (index < 0) throw new Error(`${doc} p${page}: no FY${yy(fiscalYear)} column (${years})`);
+  if (index < 0)
+    throw new Error(`${doc} p${page}: no FY${yy(fiscalYear)} column (${years.join(",")})`);
   return index;
 }
 

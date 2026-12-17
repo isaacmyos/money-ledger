@@ -25,7 +25,7 @@ const packageShow = z.object({
   success: z.literal(true),
   result: z.object({
     resources: z.array(
-      z.object({ id: z.string(), url: z.string().url(), last_modified: z.string().nullable() }),
+      z.object({ id: z.string(), url: z.url(), last_modified: z.string().nullable() }),
     ),
   }),
 });

@@ -167,7 +167,8 @@ describe("answer", () => {
     );
     const msgs = m.calls[0]?.messages ?? [];
     expect(msgs.map((x) => x.role)).toEqual(["user", "assistant", "user"]);
-    expect(String(msgs[0]?.content)).toContain(
+    const first = msgs[0]?.content;
+    expect(typeof first === "string" ? first : "").toContain(
       "The reader is on the site's home page. Today is December 14, 2026.",
     );
     expect(msgs[2]?.content).toBe("And in 2022?");

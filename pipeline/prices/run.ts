@@ -165,7 +165,7 @@ export function pausedStatus(reason: string, file: CpiFile, sources: readonly So
 }
 
 /** Skip the refresh: keep the committed data, say so in the log and the job summary, exit 0. */
-async function skipPaused(reason: string): Promise<void> {
+function skipPaused(reason: string): void {
   const file = validateCpi(JSON.parse(readFileSync(join(ROOT, OUTPUT_PATH), "utf8")), OUTPUT_PATH);
   const sources = validateSources(
     JSON.parse(readFileSync(join(ROOT, SOURCES_PATH), "utf8")),
@@ -179,7 +179,10 @@ async function skipPaused(reason: string): Promise<void> {
 
 async function main(): Promise<void> {
   const offline = process.argv.includes("--offline");
-  if (!offline && REFRESH_PAUSED !== null) return skipPaused(REFRESH_PAUSED);
+  if (!offline && REFRESH_PAUSED !== null) {
+    skipPaused(REFRESH_PAUSED);
+    return;
+  }
   const today = new Date().toISOString().slice(0, 10);
   const manifest = readManifest(join(ROOT, MANIFEST_PATH), WORKER);
   const lastYear = Number(today.slice(0, 4));

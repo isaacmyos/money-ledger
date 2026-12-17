@@ -15,7 +15,7 @@ export const auditorReport = z.strictObject({
   agencies: z.array(z.string().min(2)).max(12),
   /** The auditor's kind of report, as the list labels it ("Performance audit"); null if none. */
   kind: z.string().min(2).nullable(),
-  url: z.string().url().startsWith("https://"),
+  url: z.url().startsWith("https://"),
 });
 
 export const auditorReportsFile = z.strictObject({
@@ -23,9 +23,9 @@ export const auditorReportsFile = z.strictObject({
   placeId: z.string().regex(/^\d{2}$/),
   name: z.string().min(1), // the state
   office: z.string().min(3), // "California State Auditor"
-  officeUrl: z.string().url().startsWith("https://"),
+  officeUrl: z.url().startsWith("https://"),
   /** The list the index is read from, as a reader can open it. */
-  listUrl: z.string().url().startsWith("https://"),
+  listUrl: z.url().startsWith("https://"),
   /** What the list covers: "Every report the office has posted since 2023", "The 7 latest". */
   covers: z.string().min(10),
   sourceIds: z.array(z.string().min(1)).min(1), // ids in data/sources/auditor-reports.json

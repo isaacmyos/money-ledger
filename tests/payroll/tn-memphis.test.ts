@@ -139,7 +139,9 @@ describe("Memphis payroll", () => {
         "repeated-names-part-time.json",
         "repeated-names-same-job.json",
       ])
-        expect(Object.keys(JSON.parse(readFileSync(join(RAW, n), "utf8")))).toEqual(["count"]);
+        expect(JSON.parse(readFileSync(join(RAW, n), "utf8"))).toEqual({
+          count: expect.anything() as unknown,
+        });
     },
     60_000,
   );

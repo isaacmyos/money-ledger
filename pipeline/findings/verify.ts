@@ -131,9 +131,7 @@ async function sample(
   mkdirSync(VERIFY_DIR, { recursive: true });
   const out = join(VERIFY_DIR, `${name}.json`);
   const prior = existsSync(out)
-    ? new Map(
-        (JSON.parse(readFileSync(out, "utf8")).entries as SampleEntry[]).map((e) => [e.key, e]),
-      )
+    ? new Map(readJson(out, sampleFile).entries.map((e) => [e.key, e]))
     : new Map<string, SampleEntry>();
   const entries: SampleEntry[] = picked.map(({ r, stratum }) => ({
     key: r.f.key,

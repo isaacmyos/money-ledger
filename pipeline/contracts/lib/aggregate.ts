@@ -11,6 +11,7 @@ import {
 } from "../../../schema/contracts.ts";
 import { nameKey } from "../../../shared/names.ts";
 import { classifyName, looksGovernmental } from "../../checkbooks/lib/person.ts";
+import { getOrInsert } from "../../../shared/must.ts";
 
 /** One row of a source, or one group of rows the publisher's server summed. */
 export interface ContractRow {
@@ -77,11 +78,16 @@ function groupBy(
     const raw = nameOf(r);
     const name = raw === null || clean(raw) === "" ? NOT_RECORDED : clean(raw);
     const key = name === NOT_RECORDED ? "" : nameKey(name);
-    const g = out.get(key) ?? { name, bestCents: 0, cents: 0, count: 0, spellings: new Map() };
+    const g = getOrInsert(out, key, () => ({
+      name,
+      bestCents: 0,
+      cents: 0,
+      count: 0,
+      spellings: new Map(),
+    }));
     g.cents += r.cents;
     g.count += r.count;
     g.spellings.set(name, (g.spellings.get(name) ?? 0) + r.cents);
-    out.set(key, g);
   }
   for (const g of out.values()) {
     const [best] = [...g.spellings.entries()].sort(

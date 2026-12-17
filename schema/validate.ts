@@ -12,7 +12,7 @@ import {
 } from "./types.ts";
 
 const amount = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("value"), amount: z.number().finite() }).strict(),
+  z.object({ kind: z.literal("value"), amount: z.number() }).strict(),
   z.object({ kind: z.literal("not_reported") }).strict(),
   z.object({ kind: z.literal("not_applicable") }).strict(),
   z.object({ kind: z.literal("outside_basis") }).strict(),
@@ -50,7 +50,7 @@ const sourceRef = z
     note: z.string().optional(),
   })
   .refine((r) => r.items.length > 0 || r.mapping !== undefined, {
-    message: "a receipt needs items or a mapping",
+    error: "a receipt needs items or a mapping",
   });
 
 const financeRecord = z.strictObject({
@@ -76,9 +76,9 @@ const financeRecord = z.strictObject({
       dollarShare: z.number().min(0).max(1),
       mostlyEstimated: z.boolean(),
     })
-    .refine((e) => e.imputedItems <= e.totalItems, { message: "more imputed items than items" })
+    .refine((e) => e.imputedItems <= e.totalItems, { error: "more imputed items than items" })
     .refine((e) => e.mostlyEstimated === (e.itemShare >= 0.5 || e.dollarShare >= 0.5), {
-      message: "mostlyEstimated must follow the shares",
+      error: "mostlyEstimated must follow the shares",
     })
     .optional(),
   understates: z
@@ -125,7 +125,7 @@ const source = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string().min(1),
   dataset: z.string().min(1),
-  url: z.string().url().startsWith("https://"),
+  url: z.url().startsWith("https://"),
   coversYear: z.number().int(),
   retrieved: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   sha256: z

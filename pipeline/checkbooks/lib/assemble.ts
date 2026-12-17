@@ -15,6 +15,7 @@ import { nameKey, slug } from "../../../shared/names.ts";
 import type { PayeeTotals } from "./privacy.ts";
 import { collectLedgerYear, type LedgerYear } from "./ledger.ts";
 import { collectGrantRows } from "./grant-rows.ts";
+import { getOrInsert } from "../../../shared/must.ts";
 
 export interface AgencyInput {
   /** The state's own agency label. */
@@ -75,11 +76,15 @@ function agencies(input: YearInput, total: number): CheckbookYear["byAgency"] {
   for (const a of input.agencies) {
     const name = input.agencyName(a.name);
     const key = nameKey(name);
-    const g = groups.get(key) ?? { name, originals: new Map(), cents: 0, count: 0 };
+    const g = getOrInsert(groups, key, () => ({
+      name,
+      originals: new Map(),
+      cents: 0,
+      count: 0,
+    }));
     g.cents += a.cents;
     g.originals.set(a.name, (g.originals.get(a.name) ?? 0) + a.cents);
     g.count = g.count === null || a.count === null ? null : g.count + a.count;
-    groups.set(key, g);
   }
   const list = [...groups.values()].sort(
     (a, b) => b.cents - a.cents || a.name.localeCompare(b.name),

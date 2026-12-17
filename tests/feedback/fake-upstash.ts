@@ -105,8 +105,9 @@ export function fakeUpstash(): FakeUpstash {
     }
   };
   const fetchFn = (async (url: string | URL | Request, init?: RequestInit) => {
-    if (String(url) !== `${UPSTASH_ENV.UPSTASH_REDIS_REST_URL}/pipeline`)
-      throw new Error(`unexpected URL ${String(url)}`);
+    const address = url instanceof Request ? url.url : url.toString();
+    if (address !== `${UPSTASH_ENV.UPSTASH_REDIS_REST_URL}/pipeline`)
+      throw new Error(`unexpected URL ${address}`);
     if ((init?.headers as Record<string, string>).Authorization !== "Bearer fake-token")
       return new Response("unauthorized", { status: 401 });
     if (fail !== 0) {
@@ -114,7 +115,7 @@ export function fakeUpstash(): FakeUpstash {
       fail = 0;
       return new Response("down", { status });
     }
-    const batch = JSON.parse(String(init?.body)) as string[][];
+    const batch = JSON.parse(init?.body as string) as string[][];
     commands.push(...batch);
     return Response.json(batch.map((c) => ({ result: run(c) })));
   }) as typeof fetch;

@@ -11,6 +11,7 @@ import { joinAudits } from "./join.ts";
 import { placeAudits } from "./places.ts";
 import { readSummaries, SUMMARIES_PATH } from "./summaries.ts";
 import { redact, writeRedactions, type RedactionEntry } from "./redact.ts";
+import { scalarText } from "../../shared/must.ts";
 
 /** Contact and certifying names in a report's FAC header: never to appear in a summary. */
 export function personNames(g: GeneralRow): string[] {
@@ -20,7 +21,9 @@ export function personNames(g: GeneralRow): string[] {
     "auditor_contact_name",
     "auditor_certify_name",
   ];
-  return fields.map((f) => String(g[f] ?? "").trim()).filter((n) => n.length > 4 && /\s/.test(n));
+  return fields
+    .map((f) => scalarText(g[f] ?? "", f).trim())
+    .filter((n) => n.length > 4 && /\s/.test(n));
 }
 
 async function main(): Promise<void> {

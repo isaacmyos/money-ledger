@@ -42,7 +42,7 @@ export function initFeedback(form: HTMLFormElement): void {
     field.focus();
   };
   let sending = false;
-  form.addEventListener("submit", async (e) => {
+  const submit = async (e: SubmitEvent): Promise<void> => {
     e.preventDefault();
     if (sending) return;
     msg.removeAttribute("aria-invalid");
@@ -82,5 +82,6 @@ export function initFeedback(form: HTMLFormElement): void {
       sending = false;
       send.removeAttribute("aria-disabled");
     }
-  });
+  };
+  form.addEventListener("submit", (e) => void submit(e));
 }

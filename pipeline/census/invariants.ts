@@ -51,7 +51,8 @@ function partsProblems(
       problems.push(`${label} parts sum to ${sum}, total is ${total.amount}`);
     const unreported = parts.filter(([k, a]) => a.kind === "not_reported" && !ruled(k, a));
     const keys = unreported.map(([k]) => k);
-    if (keys.length > 0) problems.push(`${label} has a total but unreported parts: ${keys}`);
+    if (keys.length > 0)
+      problems.push(`${label} has a total but unreported parts: ${keys.join(",")}`);
   }
   return problems;
 }

@@ -75,7 +75,7 @@ const dataset = z.strictObject({
   name: z.string().min(1),
   publisher: z.string().min(1),
   /** The dataset's own page. */
-  url: z.string().url(),
+  url: z.url(),
   /** What a line is. */
   record: z.enum(["capital_budget", "capital_plan", "active_projects"]),
   /** The amount column, in a few words for a table head: "Appropriation", "Total project budget". */
