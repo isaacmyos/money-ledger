@@ -1,0 +1,62 @@
+[
+  {
+    "id": "capital-austin-ad5y-pg42",
+    "name": "City of Austin, Budget Office",
+    "dataset": "Capital Open Budget (data.austintexas.gov, dataset ad5y-pg42, data updated 2026-12-16): summed on the portal's server: y=SELECT fiscal_year AS period, department_name AS agency, project_name AS name, project_id AS code, sum(appropriation_to_date) AS amount, sum(expenses_to_date) AS second WHERE fiscal_year IS NOT NULL GROUP BY fiscal_year, department_name, project_name, project_id ORDER BY fiscal_year, department_name, project_name, project_id LIMIT 200000",
+    "url": "https://data.austintexas.gov/resource/ad5y-pg42.json?%24query=SELECT%20fiscal_year%20AS%20period%2C%20department_name%20AS%20agency%2C%20project_name%20AS%20name%2C%20project_id%20AS%20code%2C%20sum%28appropriation_to_date%29%20AS%20amount%2C%20sum%28expenses_to_date%29%20AS%20second%20WHERE%20fiscal_year%20IS%20NOT%20NULL%20GROUP%20BY%20fiscal_year%2C%20department_name%2C%20project_name%2C%20project_id%20ORDER%20BY%20fiscal_year%2C%20department_name%2C%20project_name%2C%20project_id%20LIMIT%20200000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "68d104d600e8073c2953c79e808b4f2138d4b8b858bb9ff9253c16f18af32990",
+    "terms": "License: Public Domain (the dataset's own license). The City of Austin Open Data Terms of Use (https://data.austintexas.gov/stories/s/ranj-cccq) put the portal's datasets in the public domain unless their metadata says otherwise, ask for credit to the City and to the department that is the data's source (City of Austin, Texas - data.austintexas.gov), and forbid re-identifying the data. No indemnity, venue or law clause (docs/data-terms.md, class A). Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "capital-boston-dictionary",
+    "name": "City of Boston, Office of Budget Management",
+    "dataset": "FY27-31 Capital Plan data dictionary (PDF on Analyze Boston), for the columns' definitions",
+    "url": "https://data.boston.gov/dataset/capital-budget",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "72cf725f80b4148dbc5a7c53b05a0803ca0c2e0e292e361f9c61e6fb5d2f9ef5",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). The package was read through the CKAN API (reviewed exemption in pipeline/lib/robots.ts). Nothing was clicked or submitted."
+  },
+  {
+    "id": "capital-boston-plan",
+    "name": "City of Boston, Office of Budget Management",
+    "dataset": "FY27-31 Adopted Capital Plan (CSV on Analyze Boston, resource c62d666e-27ea-4c03-9cb1-d3a81a1fb641, updated 2026-08-03)",
+    "url": "https://data.boston.gov/dataset/capital-budget",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "ba8c05975d3e9b91d773d0e0a1c33927c255830b7abd14e50b14982b11ed3920",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL), the dataset's license on Analyze Boston. The City of Boston's Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say \"By using Boston.gov or any digital City service, you agree to our Terms of Use\" and ask the user to \"indemnify, hold harmless, and assume the defense of the City\"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). The package was read through the CKAN API (reviewed exemption in pipeline/lib/robots.ts). Nothing was clicked or submitted."
+  },
+  {
+    "id": "capital-mesa-9bk7-3e9s",
+    "name": "City of Mesa, Office of Management and Budget",
+    "dataset": "CIP Budget (data.mesaaz.gov, dataset 9bk7-3e9s, data updated 2026-12-16): summed on the portal's server: y=SELECT fiscal_year AS period, major_program_category_name AS agency, major_program_name AS name, major_program AS code, sum(project_budget) AS amount, sum(project_actuals) AS second WHERE fiscal_year IS NOT NULL GROUP BY fiscal_year, major_program_category_name, major_program_name, major_program ORDER BY fiscal_year, major_program_category_name, major_program_name, major_program LIMIT 200000",
+    "url": "https://data.mesaaz.gov/resource/9bk7-3e9s.json?%24query=SELECT%20fiscal_year%20AS%20period%2C%20major_program_category_name%20AS%20agency%2C%20major_program_name%20AS%20name%2C%20major_program%20AS%20code%2C%20sum%28project_budget%29%20AS%20amount%2C%20sum%28project_actuals%29%20AS%20second%20WHERE%20fiscal_year%20IS%20NOT%20NULL%20GROUP%20BY%20fiscal_year%2C%20major_program_category_name%2C%20major_program_name%2C%20major_program%20ORDER%20BY%20fiscal_year%2C%20major_program_category_name%2C%20major_program_name%2C%20major_program%20LIMIT%20200000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "980030cfcf3c4d3a982828ed1fe57e8d50ab2f5e4b008d4e746cb5a7d278c9ca",
+    "terms": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States: the dataset's license is \"See Terms of Use\", and the City's copyright notice (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer) puts content on City of Mesa websites under this license; this site is noncommercial. The data portal's license agreement (https://data.mesaaz.gov/stories/s/Terms-of-Use-page/2dcd-j2nx/) is accepted by viewing, downloading or using the data and asks the user to indemnify, defend and hold harmless the City; accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). Attribution: City of Mesa open data portal, Office of Management and Budget. Nothing was clicked or submitted on the portal."
+  },
+  {
+    "id": "capital-nyc-46m8-77gv",
+    "name": "City of New York, Mayor's Office of Management and Budget",
+    "dataset": "Capital Budget (data.cityofnewyork.us, dataset 46m8-77gv, data updated 2026-07-13): summed on the portal's server: y=SELECT pub_date AS period, proj_type_name AS agency, budline_title AS name, budline AS code, sum(year1_amt) AS amount WHERE yr1_fy >= 2019 GROUP BY pub_date, proj_type_name, budline_title, budline ORDER BY pub_date, proj_type_name, budline_title, budline LIMIT 200000",
+    "url": "https://data.cityofnewyork.us/resource/46m8-77gv.json?%24query=SELECT%20pub_date%20AS%20period%2C%20proj_type_name%20AS%20agency%2C%20budline_title%20AS%20name%2C%20budline%20AS%20code%2C%20sum%28year1_amt%29%20AS%20amount%20WHERE%20yr1_fy%20%3E%3D%202019%20GROUP%20BY%20pub_date%2C%20proj_type_name%2C%20budline_title%2C%20budline%20ORDER%20BY%20pub_date%2C%20proj_type_name%2C%20budline_title%2C%20budline%20LIMIT%20200000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-17",
+    "sha256": "f5e1e1964bec38be5c6b03e83e150b44e11ac73fbcf5d73d6a136bd7d837d056",
+    "terms": "Public data published by the City of New York on NYC Open Data (Mayor's Office of Management and Budget); the dataset carries no license. NYC Open Data's Terms of Use page answers automated requests with a 403, so they couldn't be read (docs/data-terms.md, class C); nothing was accepted or clicked."
+  },
+  {
+    "id": "capital-san-francisco-qf4b-pv4d",
+    "name": "City and County of San Francisco, Office of Resilience and Capital Planning",
+    "dataset": "Capital Budget for General Fund Departments (data.sf.gov, dataset qf4b-pv4d, data updated 2026-10-21): summed on the portal's server: y=SELECT budget_fy AS period, dept_standardized AS agency, project_title_display AS name, sum(dollar_amount) AS amount WHERE budget_fy IS NOT NULL GROUP BY budget_fy, dept_standardized, project_title_display ORDER BY budget_fy, dept_standardized, project_title_display LIMIT 200000",
+    "url": "https://data.sf.gov/resource/qf4b-pv4d.json?%24query=SELECT%20budget_fy%20AS%20period%2C%20dept_standardized%20AS%20agency%2C%20project_title_display%20AS%20name%2C%20sum%28dollar_amount%29%20AS%20amount%20WHERE%20budget_fy%20IS%20NOT%20NULL%20GROUP%20BY%20budget_fy%2C%20dept_standardized%2C%20project_title_display%20ORDER%20BY%20budget_fy%2C%20dept_standardized%2C%20project_title_display%20LIMIT%20200000",
+    "coversYear": 2028,
+    "retrieved": "2026-12-17",
+    "sha256": "9ea68543925d3ac102e46cadda31c4d6f1ee47bcef520da8f2e44cdf4899b7f3",
+    "terms": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0, as the dataset's license field says; attribution given by the publisher: The Office of Resilience and Capital Planning. DataSF's Terms of Use (https://www.sf.gov/reports--april-2017--datasf-terms-use, dated April 21, 2017) say downloading or using the data is acceptance and require the user to indemnify and defend the City, with exclusive venue in the Northern District of California; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). Nothing was clicked or submitted on the portal."
+  }
+]

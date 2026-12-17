@@ -1,0 +1,11 @@
+// Reuse terms of the portals the capital pipeline reads, as docs/data-terms.md classes them.
+// Nothing was clicked or submitted on any portal.
+
+const NOTHING_CLICKED = "Nothing was clicked or submitted on the portal.";
+
+export const TERMS = {
+  sanFrancisco: `Open Data Commons Public Domain Dedication and License (PDDL) 1.0, as the dataset's license field says; attribution given by the publisher: The Office of Resilience and Capital Planning. DataSF's Terms of Use (https://www.sf.gov/reports--april-2017--datasf-terms-use, dated April 21, 2017) say downloading or using the data is acceptance and require the user to indemnify and defend the City, with exclusive venue in the Northern District of California; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). ${NOTHING_CLICKED}`,
+  austin: `License: Public Domain (the dataset's own license). The City of Austin Open Data Terms of Use (https://data.austintexas.gov/stories/s/ranj-cccq) put the portal's datasets in the public domain unless their metadata says otherwise, ask for credit to the City and to the department that is the data's source (City of Austin, Texas - data.austintexas.gov), and forbid re-identifying the data. No indemnity, venue or law clause (docs/data-terms.md, class A). ${NOTHING_CLICKED}`,
+  mesa: `Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States: the dataset's license is "See Terms of Use", and the City's copyright notice (https://www.mesaaz.gov/Government/ADA-Policies-Disclaimer) puts content on City of Mesa websites under this license; this site is noncommercial. The data portal's license agreement (https://data.mesaaz.gov/stories/s/Terms-of-Use-page/2dcd-j2nx/) is accepted by viewing, downloading or using the data and asks the user to indemnify, defend and hold harmless the City; accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). Attribution: City of Mesa open data portal, Office of Management and Budget. ${NOTHING_CLICKED}`,
+  newYorkCity: `Public data published by the City of New York on NYC Open Data (Mayor's Office of Management and Budget); the dataset carries no license. NYC Open Data's Terms of Use page answers automated requests with a 403, so they couldn't be read (docs/data-terms.md, class C); nothing was accepted or clicked.`,
+} as const;

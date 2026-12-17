@@ -1,0 +1,125 @@
+{
+  "worker": "capital",
+  "entries": [
+    {
+      "url": "https://data.austintexas.gov/api/views/metadata/v1/ad5y-pg42",
+      "label": "ad5y-pg42: metadata",
+      "path": "data/raw/capital/austin/ad5y-pg42-metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "d755a28c1d7995f51ff9c244e342a0422026907da21be9455838e42673866157",
+      "bytes": 2303
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/ad5y-pg42.json?%24query=SELECT%20fiscal_year%20AS%20period%2C%20department_name%20AS%20agency%2C%20project_name%20AS%20name%2C%20project_id%20AS%20code%2C%20sum%28appropriation_to_date%29%20AS%20amount%2C%20sum%28expenses_to_date%29%20AS%20second%20WHERE%20fiscal_year%20IS%20NOT%20NULL%20GROUP%20BY%20fiscal_year%2C%20department_name%2C%20project_name%2C%20project_id%20ORDER%20BY%20fiscal_year%2C%20department_name%2C%20project_name%2C%20project_id%20LIMIT%20200000",
+      "label": "Capital Open Budget: lines by period, agency and project",
+      "path": "data/raw/capital/austin/lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "68d104d600e8073c2953c79e808b4f2138d4b8b858bb9ff9253c16f18af32990",
+      "bytes": 56882
+    },
+    {
+      "url": "https://data.austintexas.gov/resource/ad5y-pg42.json?%24query=SELECT%20fiscal_year%20AS%20period%2C%20sum%28appropriation_to_date%29%20AS%20amount%2C%20sum%28expenses_to_date%29%20AS%20second%20WHERE%20fiscal_year%20IS%20NOT%20NULL%20GROUP%20BY%20fiscal_year%20ORDER%20BY%20fiscal_year%20LIMIT%201000",
+      "label": "Capital Open Budget: the publisher's sums by period",
+      "path": "data/raw/capital/austin/totals.json",
+      "retrieved": "2026-12-17",
+      "sha256": "9ac64871fa61848fcbbf6c3b2989d4652106977388b064dee52f2fda00b16b5b",
+      "bytes": 77
+    },
+    {
+      "url": "https://data.boston.gov/api/3/action/package_show?id=capital-budget",
+      "label": "Capital Plan: package",
+      "path": "data/raw/capital/boston/package.json",
+      "retrieved": "2026-12-17",
+      "sha256": "52b3961ac2d75bacbecb683e9082a4753eb067374137ec8f3f800842d6b35cbf",
+      "bytes": 6508
+    },
+    {
+      "url": "https://data.boston.gov/dataset/bb903d90-eacb-4c42-8c03-e25ede06317a/resource/6dc98699-e7fe-454b-8d52-9afb38e31809/download/fy27-31-capital-plan-data-dictionary.pdf",
+      "label": "Capital Plan data dictionary (PDF)",
+      "path": "data/raw/capital/boston/data-dictionary.pdf",
+      "retrieved": "2026-12-17",
+      "sha256": "72cf725f80b4148dbc5a7c53b05a0803ca0c2e0e292e361f9c61e6fb5d2f9ef5",
+      "bytes": 48475
+    },
+    {
+      "url": "https://data.boston.gov/dataset/bb903d90-eacb-4c42-8c03-e25ede06317a/resource/c62d666e-27ea-4c03-9cb1-d3a81a1fb641/download/fy27-31-adopted-capital-plan-open-data-portal.csv",
+      "label": "FY27-31 Adopted Capital Plan (CSV)",
+      "path": "data/raw/capital/boston/capital-plan.csv",
+      "retrieved": "2026-12-17",
+      "sha256": "ba8c05975d3e9b91d773d0e0a1c33927c255830b7abd14e50b14982b11ed3920",
+      "bytes": 102059
+    },
+    {
+      "url": "https://data.cityofnewyork.us/api/views/metadata/v1/46m8-77gv",
+      "label": "46m8-77gv: metadata",
+      "path": "data/raw/capital/nyc/46m8-77gv-metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "7881b7e848c9a54c0470499ecdd187ff100afe8d3fd7e55c81e7cebdfb996f9d",
+      "bytes": 2042
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/46m8-77gv.json?%24query=SELECT%20pub_date%20AS%20period%2C%20proj_type_name%20AS%20agency%2C%20budline_title%20AS%20name%2C%20budline%20AS%20code%2C%20sum%28year1_amt%29%20AS%20amount%20WHERE%20yr1_fy%20%3E%3D%202019%20GROUP%20BY%20pub_date%2C%20proj_type_name%2C%20budline_title%2C%20budline%20ORDER%20BY%20pub_date%2C%20proj_type_name%2C%20budline_title%2C%20budline%20LIMIT%20200000",
+      "label": "Capital Budget: lines by period, agency and project",
+      "path": "data/raw/capital/nyc/lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "f5e1e1964bec38be5c6b03e83e150b44e11ac73fbcf5d73d6a136bd7d837d056",
+      "bytes": 1974937
+    },
+    {
+      "url": "https://data.cityofnewyork.us/resource/46m8-77gv.json?%24query=SELECT%20pub_date%20AS%20period%2C%20sum%28year1_amt%29%20AS%20amount%20WHERE%20yr1_fy%20%3E%3D%202019%20GROUP%20BY%20pub_date%20ORDER%20BY%20pub_date%20LIMIT%201000",
+      "label": "Capital Budget: the publisher's sums by period",
+      "path": "data/raw/capital/nyc/totals.json",
+      "retrieved": "2026-12-17",
+      "sha256": "711c08d307eb9e64d15f6925ca966ca2093dad34f7d8b7407b675ff498269c24",
+      "bytes": 1241
+    },
+    {
+      "url": "https://data.mesaaz.gov/api/views/metadata/v1/9bk7-3e9s",
+      "label": "9bk7-3e9s: metadata",
+      "path": "data/raw/capital/mesa/9bk7-3e9s-metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "217241bb68e06cdf9f164bfac31346b3ccc5678038b556766941fbd1846c774e",
+      "bytes": 3157
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/9bk7-3e9s.json?%24query=SELECT%20fiscal_year%20AS%20period%2C%20major_program_category_name%20AS%20agency%2C%20major_program_name%20AS%20name%2C%20major_program%20AS%20code%2C%20sum%28project_budget%29%20AS%20amount%2C%20sum%28project_actuals%29%20AS%20second%20WHERE%20fiscal_year%20IS%20NOT%20NULL%20GROUP%20BY%20fiscal_year%2C%20major_program_category_name%2C%20major_program_name%2C%20major_program%20ORDER%20BY%20fiscal_year%2C%20major_program_category_name%2C%20major_program_name%2C%20major_program%20LIMIT%20200000",
+      "label": "CIP Budget: lines by period, agency and project",
+      "path": "data/raw/capital/mesa/lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "980030cfcf3c4d3a982828ed1fe57e8d50ab2f5e4b008d4e746cb5a7d278c9ca",
+      "bytes": 41493
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/9bk7-3e9s.json?%24query=SELECT%20fiscal_year%20AS%20period%2C%20sum%28project_budget%29%20AS%20amount%2C%20sum%28project_actuals%29%20AS%20second%20WHERE%20fiscal_year%20IS%20NOT%20NULL%20GROUP%20BY%20fiscal_year%20ORDER%20BY%20fiscal_year%20LIMIT%201000",
+      "label": "CIP Budget: the publisher's sums by period",
+      "path": "data/raw/capital/mesa/totals.json",
+      "retrieved": "2026-12-17",
+      "sha256": "6093a7ec58e9cf988d10dba51ddd6ed84dd1667fdca87746bf86f0c85609206c",
+      "bytes": 70
+    },
+    {
+      "url": "https://data.sf.gov/api/views/metadata/v1/qf4b-pv4d",
+      "label": "qf4b-pv4d: metadata",
+      "path": "data/raw/capital/san-francisco/qf4b-pv4d-metadata.json",
+      "retrieved": "2026-12-17",
+      "sha256": "ebf0ec523d088ba61c9b656802bcca524b7463f1731fe376e8923fbc22a9d336",
+      "bytes": 6205
+    },
+    {
+      "url": "https://data.sf.gov/resource/qf4b-pv4d.json?%24query=SELECT%20budget_fy%20AS%20period%2C%20dept_standardized%20AS%20agency%2C%20project_title_display%20AS%20name%2C%20sum%28dollar_amount%29%20AS%20amount%20WHERE%20budget_fy%20IS%20NOT%20NULL%20GROUP%20BY%20budget_fy%2C%20dept_standardized%2C%20project_title_display%20ORDER%20BY%20budget_fy%2C%20dept_standardized%2C%20project_title_display%20LIMIT%20200000",
+      "label": "Capital Budget for General Fund Departments: lines by period, agency and project",
+      "path": "data/raw/capital/san-francisco/lines.json",
+      "retrieved": "2026-12-17",
+      "sha256": "9ea68543925d3ac102e46cadda31c4d6f1ee47bcef520da8f2e44cdf4899b7f3",
+      "bytes": 348626
+    },
+    {
+      "url": "https://data.sf.gov/resource/qf4b-pv4d.json?%24query=SELECT%20budget_fy%20AS%20period%2C%20sum%28dollar_amount%29%20AS%20amount%20WHERE%20budget_fy%20IS%20NOT%20NULL%20GROUP%20BY%20budget_fy%20ORDER%20BY%20budget_fy%20LIMIT%201000",
+      "label": "Capital Budget for General Fund Departments: the publisher's sums by period",
+      "path": "data/raw/capital/san-francisco/totals.json",
+      "retrieved": "2026-12-17",
+      "sha256": "da73236fcc2d5d4a24fc60b650ee8802bc3045d9259d632a32fcde5de8ebe934",
+      "bytes": 988
+    }
+  ]
+}
