@@ -196,7 +196,7 @@ Federal awards (USAspending).
 - **By hand.** `npx tsx pipeline/flows/trend-spotcheck.ts`: after FISCAL_YEAR moves: compares every year with USAspending's Spending over Time and rewrites section 6 of docs/flows-spotchecks.md; a row off by more than a dollar needs an explanation there
 - **By hand.** `npx tsx pipeline/flows/spotcheck.ts`: the place spot checks in docs/flows-spotchecks.md
 - **Note.** The run rewrites the trend (data/flows/trend.json) from 2019 to FISCAL_YEAR and refuses to write unless the new year equals the year's state files to the dollar.
-- **Note.** Agencies correct past years late. Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Note.** Agencies correct past years late. Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.
 - **Tests.** `tests/flows/*.test.ts`
 - **Method.** [docs/flows-spotchecks.md](flows-spotchecks.md)
 
@@ -286,7 +286,7 @@ State auditors' reports.
 - **Gaps.** its `auditor_reports` entries in `data/gaps.json`
 - **Setting.** `OFFICES` in `pipeline/auditor-reports/offices.ts`: each office's lists, robots.txt and terms
 - **By hand.** `npx tsx pipeline/auditor-reports/record.ts`: after changing offices.ts: records the triage in data/inventory/ and data/gaps.json
-- **Note.** The lists change as reports come out. Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Note.** The lists change as reports come out. Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.
 - **Tests.** `tests/auditor-reports/*.test.ts`
 - **Method.** [docs/findings-method.md#state-auditor-reports](findings-method.md#state-auditor-reports)
 
@@ -358,7 +358,7 @@ Budget and spending so far.
 - **Setting.** `YEARS` in `pipeline/budgets/{folder}/execution.ts`: add the new fiscal year when the dataset has it (Austin: FY and QUARTER; Boston: FY and the quoted definition; San Diego: FIRST, LAST and NOT_IN_ACTUALS)
 - **Due.** 2 months after the next year begins, our allowance because a dataset usually adds the new fiscal year within its first months
 - **Note.** Read each comparison line the run prints: a difference that grows needs a reason in the place's spec before merging, and a newer annual report can move a comparison year.
-- **Note.** Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Note.** Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.
 - **Needs.** `pdftotext`
 - **Tests.** `tests/budgets/execution*.test.ts`
 - **Method.** [docs/budgets-method.md#budget-and-spending-so-far](budgets-method.md#budget-and-spending-so-far)
@@ -407,7 +407,7 @@ Grants.
 - **Setting.** `csvFiles` in `pipeline/grants/portals.ts`: California's Grants Portal posts one award file a fiscal year: add its address, read from the dataset's page
 - **Due.** 12 months after the next year ends, our allowance because primes report a federal year's subawards over the following year
 - **By hand.** `npx tsx pipeline/grants/spotcheck.ts`: the subaward spot check; update its table in docs/grants-method.md
-- **Note.** Primes report subawards for past years late. Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Note.** Primes report subawards for past years late. Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.
 - **Tests.** `tests/grants/*.test.ts`
 - **Method.** [docs/grants-method.md](grants-method.md)
 
@@ -423,7 +423,7 @@ Contracts and purchasing.
 - **Setting.** `LA_YEARS` in `pipeline/contracts/louisiana/place.ts`: when Louisiana's Office of State Procurement posts a new year's workbook and annual report; the other datasets' years move with their data
 - **Check.** `pipeline/contracts/record.ts --check` runs with every refresh
 - **By hand.** `npx tsx pipeline/contracts/record.ts`: after rereading the candidates' robots.txt and terms and updating triage.ts (and its date)
-- **Note.** Each run stops unless its sums equal the publisher's totals by year. Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Note.** Each run stops unless its sums equal the publisher's totals by year. Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.
 - **Needs.** `pdftotext`
 - **Tests.** `tests/contracts/*.test.ts`
 - **Method.** [docs/contracts-method.md](contracts-method.md)
@@ -439,7 +439,7 @@ Capital budgets.
 - **Gaps.** its `capital` entries in `data/gaps.json`
 - **Setting.** `resource ids` in `pipeline/capital/boston/place.ts`: Boston posts each spring's plan as a new file
 - **Check.** `pipeline/capital/gaps.ts --check` runs with every refresh
-- **Note.** The periods move with each dataset (New York City adds each July's adopted budget, San Francisco each summer's two-year budget, San Diego each adopted year), and each period must equal the portal's own sum. Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).
+- **Note.** The periods move with each dataset (New York City adds each July's adopted budget, San Francisco each summer's two-year budget, San Diego each adopted year), and each period must equal the portal's own sum. Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.
 - **Needs.** `pdftotext`
 - **Tests.** `tests/capital/*.test.ts`
 - **Method.** [docs/capital-method.md](capital-method.md)

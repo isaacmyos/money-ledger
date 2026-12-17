@@ -13,7 +13,7 @@ import type { Source } from "../../schema/types.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { sha256Hex } from "../lib/hash.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
-import { robotsFetch } from "../lib/robots.ts";
+import { robotsFetch } from "../lib/fetch/robots.ts";
 import { requestHeaders } from "../lib/useragent.ts";
 import { readManifest, sortedManifest, type Manifest } from "../lib/manifest.ts";
 import {

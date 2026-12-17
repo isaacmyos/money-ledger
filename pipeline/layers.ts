@@ -373,11 +373,12 @@ export const PAYROLL_FOLDERS: Readonly<Record<string, string>> = {
 };
 
 const FETCH_NOTE =
-  "Cached answers are reused while their sha256 matches; `--fresh` refetches them once the layer reads ML_FETCH_MODE (until then, delete its folder under data/raw/ first).";
+  "Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.";
 
 export const LAYERS: readonly Layer[] = [
   {
     id: "census",
+    fetchModes: true,
     title: "State finances (Census)",
     group: "quarterly",
     runner: "ci",
@@ -418,6 +419,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "cities",
+    fetchModes: true,
     title: "City finances (Census)",
     group: "quarterly",
     runner: "ci",
@@ -449,6 +451,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "federal",
+    fetchModes: true,
     title: "Federal budget (Treasury)",
     group: "monthly",
     runner: "ci",
@@ -493,6 +496,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "flows",
+    fetchModes: true,
     title: "Federal awards (USAspending)",
     group: "monthly",
     runner: "ci",
@@ -539,6 +543,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "geo",
+    fetchModes: true,
     title: "State boundaries (Census)",
     group: "yearly",
     runner: "ci",
@@ -553,6 +558,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "findings",
+    fetchModes: true,
     title: "Audit findings (FAC)",
     group: "weekly",
     runner: "ci",
@@ -583,6 +589,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "transparency-fac",
+    fetchModes: true,
     title: "Single audit dates (FAC)",
     group: "weekly",
     runner: "ci",
@@ -635,6 +642,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "subrecipients",
+    fetchModes: true,
     title: "Subrecipients' single audits (FAC)",
     group: "yearly",
     runner: "local",
@@ -679,6 +687,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "auditor-reports",
+    fetchModes: true,
     title: "State auditors' reports",
     group: "yearly",
     runner: "local",
@@ -716,6 +725,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "workforce",
+    fetchModes: true,
     title: "Public employment (Census ASPEP)",
     group: "yearly",
     runner: "ci",
@@ -748,6 +758,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "pensions",
+    fetchModes: true,
     title: "Public pensions (Census ASPP)",
     group: "yearly",
     runner: "ci",
@@ -779,6 +790,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "local",
+    fetchModes: true,
     title: "Local governments (Census)",
     group: "yearly",
     runner: "local",
@@ -808,6 +820,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "budgets",
+    fetchModes: true,
     title: "Budgets (budget books)",
     group: "release",
     runner: "local",
@@ -846,6 +859,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "budget-execution",
+    fetchModes: true,
     title: "Budget and spending so far",
     group: "monthly",
     runner: "ci",
@@ -880,6 +894,9 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "checkbooks",
+    // Arizona and California keep only the sums of their yearly files, made as they stream, so
+    // --fresh streams them again only once their sums are deleted.
+    fetchModes: true,
     title: "Checkbooks (payments)",
     group: "yearly",
     runner: "local",
@@ -923,6 +940,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "payroll",
+    fetchModes: true,
     title: "Payroll",
     group: "yearly",
     runner: "local",
@@ -959,6 +977,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "grants",
+    fetchModes: true,
     title: "Grants",
     group: "monthly",
     runner: "ci",
@@ -1001,6 +1020,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "contracts",
+    fetchModes: true,
     title: "Contracts and purchasing",
     group: "monthly",
     runner: "ci",
@@ -1034,6 +1054,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "capital",
+    fetchModes: true,
     title: "Capital budgets",
     group: "monthly",
     runner: "ci",
@@ -1063,6 +1084,7 @@ export const LAYERS: readonly Layer[] = [
   },
   {
     id: "tax-breaks",
+    fetchModes: true,
     title: "Tax breaks (tax expenditure reports)",
     group: "release",
     runner: "ci",

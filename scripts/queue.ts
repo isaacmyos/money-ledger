@@ -1,8 +1,10 @@
 // Regenerate docs/agents/queue.md from data/inventory/*.json and the data present.
 //
-//   npx tsx scripts/queue.ts
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+//   npx tsx scripts/queue.ts           # rewrite it
+//   npx tsx scripts/queue.ts --check   # fail if it is out of step
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { checkOnly, writeGenerated } from "../pipeline/lib/generated.ts";
 import { readJson } from "../pipeline/lib/read-json.ts";
 import {
   inventoryFileSchema,
@@ -59,6 +61,11 @@ const rows = ids.map((id) => {
 
 const table =
   "| placeId | Place | Budget | Budget source | Checkbook | Checkbook source |\n| --- | --- | --- | --- | --- | --- |\n";
-mkdirSync(join(ROOT, "docs", "agents"), { recursive: true });
-writeFileSync(join(ROOT, "docs", "agents", "queue.md"), `${HEAD}${table}${rows.join("\n")}\n`);
-console.log(`${rows.length} places; ${budgets} budgets done; ${checkbooks} checkbooks done`);
+const check = checkOnly();
+writeGenerated(
+  join(ROOT, "docs", "agents", "queue.md"),
+  `${HEAD}${table}${rows.join("\n")}\n`,
+  check,
+);
+if (!check)
+  console.log(`${rows.length} places; ${budgets} budgets done; ${checkbooks} checkbooks done`);

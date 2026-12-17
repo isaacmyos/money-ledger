@@ -15,7 +15,7 @@ import { DC_FIPS, STATES } from "../census/states.ts";
 import { sha256Hex } from "../lib/hash.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
-import { robotsFetch } from "../lib/robots.ts";
+import { robotsFetch } from "../lib/fetch/robots.ts";
 import { requestHeaders } from "../lib/useragent.ts";
 import type { Source } from "../../schema/types.ts";
 import { z } from "zod";
