@@ -18,6 +18,7 @@ import {
   type ExecutionTable,
 } from "../../../schema/budgets.ts";
 import { csvRecords } from "../../lib/csv.ts";
+import { MONTHS } from "../../lib/months.ts";
 import { adoptedBookTotal } from "../lib/execution-book.ts";
 import {
   reconciliation,
@@ -26,6 +27,12 @@ import {
   type ExecutionPlaceSpec,
 } from "../lib/execution.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
+
+/** "2026-07-31" as "July 31, 2026": reader text never shows ISO dates. */
+const inWords = (iso: string): string => {
+  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
+  return `${MONTHS[(m ?? 1) - 1]} ${d}, ${y}`;
+};
 
 const SESHAT = "https://seshat.datasd.org";
 const PORTAL = "https://data.sandiego.gov/datasets";
@@ -304,7 +311,7 @@ export const sanDiegoExecution: ExecutionPlaceSpec = {
           fiscalYear: fy,
           scope,
           what: "year",
-          reason: `The Operating Actuals dataset, last updated ${asOf}, has no year after fiscal ${LAST}, so fiscal ${fy}'s spending isn't published as data yet (its budget is).`,
+          reason: `The Operating Actuals dataset, last updated ${inWords(asOf)}, has no year after fiscal ${LAST}, so fiscal ${fy}'s spending isn't published as data yet (its budget is).`,
         })),
       ),
       notes: [
