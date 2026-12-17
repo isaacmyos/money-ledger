@@ -76,7 +76,8 @@ export async function cachedGet<S extends z.ZodType>(
 ): Promise<z.output<S>[]> {
   const ctx = { repoRoot: ROOT, manifest, today: new Date().toISOString().slice(0, 10), offline };
   const { bytes } = await fetchCached(ctx, url, relPath, label, FAC_OPTIONS);
-  // Saved after every request, so a stop at DEMO_KEY's hourly limit keeps what was fetched.
-  if (!offline) await saveManifest(manifest);
+  // Saved after every request, so a stop at DEMO_KEY's hourly limit keeps what was fetched; offline
+  // too, where only a label the code has since changed can differ (writeJsonIfChanged).
+  await saveManifest(manifest);
   return parseJson(bytes.toString("utf8"), z.array(row), relPath);
 }

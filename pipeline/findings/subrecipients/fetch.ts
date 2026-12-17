@@ -1,5 +1,5 @@
 // The FAC reads behind the subrecipient layer, for each audit year: the pass-through rows whose
-// pass-through name starts with a covered government's name (three groups of prefixes), every
+// pass-through name starts with a covered government's name (in groups of prefixes), every
 // report's general record, and every finding row. All are wide, paged reads of api.fac.gov, cached
 // under data/raw/findings-subrecipients/ with their sha256 in
 // data/raw-manifests/findings-subrecipients.json; a cached page is never requested again.
