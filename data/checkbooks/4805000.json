@@ -28,7 +28,7 @@
     "censusRatioBand": {
       "min": 0.6,
       "max": 1.1,
-      "justification": "Census city-government general expenditure counts City payroll, which is not in the vendor payments, and Austin Energy's fuel and purchased power are left out of both; the checkbook holds what general expenditure leaves out: Austin Energy's and Austin Water's purchases and construction, debt principal and housing loans. Payroll is the larger, so the checkbook sits below Census. This is the band set in pipeline/checkbooks/austin/run.ts."
+      "justification": "Census city-government general expenditure counts City payroll, which is not in the vendor payments, and Austin Energy's fuel and purchased power are left out of both; the checkbook holds what general expenditure leaves out: Austin Energy's and Austin Water's purchases and construction, debt principal and housing loans. Payroll is the larger, so the checkbook sits below Census. This is the band set in pipeline/checkbooks/tx-austin/run.ts."
     }
   },
   "years": [
@@ -2689,7 +2689,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2009",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2009'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2009",
@@ -5415,7 +5415,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2010",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2010'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2010",
@@ -8147,7 +8147,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2011",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2011'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2011",
@@ -10876,7 +10876,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2012",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2012'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2012",
@@ -13637,7 +13637,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2013",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2013'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2013",
@@ -16379,7 +16379,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2014",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2014'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2014",
@@ -19187,7 +19187,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2015",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2015'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2015",
@@ -22067,7 +22067,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2016",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2016'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2016",
@@ -24914,7 +24914,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2017",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2017'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2017",
@@ -27755,7 +27755,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2018",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2018'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2018",
@@ -30647,7 +30647,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2019",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2019'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2019",
@@ -33548,7 +33548,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2020",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2020'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2020",
@@ -36389,7 +36389,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2021",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2021'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2021",
@@ -39215,7 +39215,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2022",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2022'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2022",
@@ -42175,7 +42175,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2023",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2023'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2023",
@@ -45147,7 +45147,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2024",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2024'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2024",
@@ -48147,7 +48147,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2025",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2025'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2025",
@@ -51079,7 +51079,7 @@
         "byCategory": {
           "sourceId": "austin-echeckbook-fy2026",
           "query": "https://data.austintexas.gov/resource/8c6z-qnmj.csv?$query=SELECT%20dept_nm%20AS%20dept%2C%20obj_cd%20AS%20object_no%2C%20obj_nm%20AS%20object_label%2C%20lgl_nm%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy_dc%20%3D%20'2026'%20GROUP%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20ORDER%20BY%20dept_nm%2C%20obj_cd%2C%20obj_nm%2C%20lgl_nm%20LIMIT%201000000",
-          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/austin/categories.ts; grants and rebates are split by payee."
+          "note": "Objects (obj_cd and obj_nm) are mapped by the rules in pipeline/checkbooks/tx-austin/categories.ts; grants and rebates are split by payee."
         },
         "payees": {
           "sourceId": "austin-echeckbook-fy2026",

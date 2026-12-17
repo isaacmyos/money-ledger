@@ -71,7 +71,7 @@ export const TRIAGE: readonly ContractsTriage[] = [
   {
     placeId: "2507000",
     robots:
-      "allowed: the CKAN Action API is on the reviewed API list (pipeline/lib/robots.ts); no group names Claude's agents",
+      "allowed: the CKAN Action API is on the reviewed API list (pipeline/lib/fetch/robots.ts); no group names Claude's agents",
     terms:
       "license not specified on Analyze Boston; the City of Boston Terms of Use bind by use with an indemnity; class B, accepted by the site owner on December 15, 2026",
     format:

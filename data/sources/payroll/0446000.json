@@ -12,7 +12,7 @@
   {
     "id": "payroll-mesa-departments",
     "name": "City of Mesa, Employee Demographics: Job Title (Public)",
-    "dataset": "Employees by department and sworn status, counted on the City's server (SoQL GROUP BY), which the department and title counts equal department by department; a second query counts the rows, filled cells, departments and job titles (data/raw-manifests/payroll-mesa.json lists each query's address and SHA-256)",
+    "dataset": "Employees by department and sworn status, counted on the City's server (SoQL GROUP BY), which the department and title counts equal department by department; a second query counts the rows, filled cells, departments and job titles (data/raw-manifests/payroll/0446000.json lists each query's address and SHA-256)",
     "url": "https://data.mesaaz.gov/resource/tvk9-xjpp.json?%24query=SELECT%20department%2C%20sworn%2C%20count%28*%29%20AS%20n%20GROUP%20BY%20department%2C%20sworn%20ORDER%20BY%20department%2C%20sworn%20LIMIT%201000",
     "coversYear": 2026,
     "retrieved": "2026-12-16",

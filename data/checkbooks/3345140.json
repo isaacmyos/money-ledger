@@ -12,7 +12,7 @@
     "missingYears": [],
     "sourceTotal": {
       "kind": "none",
-      "reason": "The City's lists print no total, row count or date range: each is a table of rows only. The yearly totals are summed by hand in tests/checkbooks/manchester.test.ts, and FY2025 is checked against the departments' own lists, which publish the same rows again."
+      "reason": "The City's lists print no total, row count or date range: each is a table of rows only. The yearly totals are summed by hand in tests/checkbooks/nh-manchester.test.ts, and FY2025 is checked against the departments' own lists, which publish the same rows again."
     },
     "scope": {
       "includes": [
@@ -35,7 +35,7 @@
     "censusRatioBand": {
       "min": 0.15,
       "max": 0.5,
-      "justification": "The list holds only a vendor's yearly total within a department when it is $10,000 or more, so Census city-government general expenditure is three to four times larger. Census counts what the list leaves out: payroll and benefits of every City department, the Manchester School District's spending (about $270 million in FY2024, almost half of Census's figure; the district's payments are not in the list), and all smaller vendor amounts. The list holds some things Census leaves out of general expenditure: bond and loan principal, Manchester Water Works' purchases through FY2023 (Census counts the water utility apart), and payments between City departments. The checkbook sits between a sixth and a half of Census. This is the band set in pipeline/checkbooks/manchester/run.ts."
+      "justification": "The list holds only a vendor's yearly total within a department when it is $10,000 or more, so Census city-government general expenditure is three to four times larger. Census counts what the list leaves out: payroll and benefits of every City department, the Manchester School District's spending (about $270 million in FY2024, almost half of Census's figure; the district's payments are not in the list), and all smaller vendor amounts. The list holds some things Census leaves out of general expenditure: bond and loan principal, Manchester Water Works' purchases through FY2023 (Census counts the water utility apart), and payments between City departments. The checkbook sits between a sixth and a half of Census. This is the band set in pipeline/checkbooks/nh-manchester/run.ts."
     }
   },
   "years": [
@@ -2231,7 +2231,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2010",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2010-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2010",
@@ -4309,7 +4309,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2011",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2011-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2011",
@@ -6662,7 +6662,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2012",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2012-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2012",
@@ -8924,7 +8924,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2013",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2013-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2013",
@@ -11190,7 +11190,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2014",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2014-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2014",
@@ -13474,7 +13474,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2015",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2015-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2015",
@@ -15782,7 +15782,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2016",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2016-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2016",
@@ -18136,7 +18136,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2017",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2017-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2017",
@@ -20402,7 +20402,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2018",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2018-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2018",
@@ -22761,7 +22761,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2019",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2019-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2019",
@@ -25117,7 +25117,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2020",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2020-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2020",
@@ -27522,7 +27522,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2021",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2021-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2021",
@@ -29975,7 +29975,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2022",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2022-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2022",
@@ -32422,7 +32422,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2023",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2023-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2023",
@@ -34813,7 +34813,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2024",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2024-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2024",
@@ -37322,7 +37322,7 @@
         "byCategory": {
           "sourceId": "manchester-departmental-expenditures-2025",
           "query": "https://www.manchesternh.gov/Government/Departmental-Expenditures/2025-Expenditures: every row of the table (a plain GET; the list has no paging), Amount summed by Description, Department Name and Vendor",
-          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/manchester/categories.ts."
+          "note": "The list has no account codes; categories are mapped from the Description, the department and the vendor by the rules in pipeline/checkbooks/nh-manchester/categories.ts."
         },
         "payees": {
           "sourceId": "manchester-departmental-expenditures-2025",

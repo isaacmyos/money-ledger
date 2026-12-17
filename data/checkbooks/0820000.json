@@ -30,7 +30,7 @@
     "censusRatioBand": {
       "min": 0.45,
       "max": 0.85,
-      "justification": "Census city-government general expenditure counts City payroll and bond interest, which are not in the checkbook, and Denver's whole consolidated city-county government; the checkbook holds what Census leaves out of general expenditure or counts as pay: pension and health contributions withheld from pay and passed on, the wastewater utility, and money held for others. Payroll is the larger part, so the checkbook sits well below Census: observed 2018-2022 0.58-0.61, 2023 0.69. This is the band set in pipeline/checkbooks/denver/run.ts."
+      "justification": "Census city-government general expenditure counts City payroll and bond interest, which are not in the checkbook, and Denver's whole consolidated city-county government; the checkbook holds what Census leaves out of general expenditure or counts as pay: pension and health contributions withheld from pay and passed on, the wastewater utility, and money held for others. Payroll is the larger part, so the checkbook sits well below Census: observed 2018-2022 0.58-0.61, 2023 0.69. This is the band set in pipeline/checkbooks/co-denver/run.ts."
     }
   },
   "years": [
@@ -3512,7 +3512,7 @@
         "byCategory": {
           "sourceId": "denver-checkbook-2018",
           "query": "https://opendata-geospatialdenver.hub.arcgis.com/api/download/v1/items/e3fd8ff006c74f1b9081e3064eb05a1e/csv?layers=34: rows summed by ExpenseCategory and ExpenseSubCategory",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/denver/categories.ts; grant-like categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/co-denver/categories.ts; grant-like categories are split by payee."
         },
         "payees": {
           "sourceId": "denver-checkbook-2018",
@@ -7035,7 +7035,7 @@
         "byCategory": {
           "sourceId": "denver-checkbook-2019",
           "query": "https://opendata-geospatialdenver.hub.arcgis.com/api/download/v1/items/f26c0c60db124862978f6fbb65505e2d/csv?layers=35: rows summed by ExpenseCategory and ExpenseSubCategory",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/denver/categories.ts; grant-like categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/co-denver/categories.ts; grant-like categories are split by payee."
         },
         "payees": {
           "sourceId": "denver-checkbook-2019",
@@ -10632,7 +10632,7 @@
         "byCategory": {
           "sourceId": "denver-checkbook-2020",
           "query": "https://opendata-geospatialdenver.hub.arcgis.com/api/download/v1/items/8751b6eced9b423f8b93799a0c0ddf57/csv?layers=36: rows summed by ExpenseCategory and ExpenseSubCategory",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/denver/categories.ts; grant-like categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/co-denver/categories.ts; grant-like categories are split by payee."
         },
         "payees": {
           "sourceId": "denver-checkbook-2020",
@@ -14120,7 +14120,7 @@
         "byCategory": {
           "sourceId": "denver-checkbook-2021",
           "query": "https://opendata-geospatialdenver.hub.arcgis.com/api/download/v1/items/2eaca84771fb4cd4be9dae369c79845b/csv?layers=37: rows summed by ExpenseCategory and ExpenseSubCategory",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/denver/categories.ts; grant-like categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/co-denver/categories.ts; grant-like categories are split by payee."
         },
         "payees": {
           "sourceId": "denver-checkbook-2021",
@@ -17685,7 +17685,7 @@
         "byCategory": {
           "sourceId": "denver-checkbook-2022",
           "query": "https://opendata-geospatialdenver.hub.arcgis.com/api/download/v1/items/b8b1aaf546344ced89797e60dc6f5cda/csv?layers=38: rows summed by ExpenseCategory and ExpenseSubCategory",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/denver/categories.ts; grant-like categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/co-denver/categories.ts; grant-like categories are split by payee."
         },
         "payees": {
           "sourceId": "denver-checkbook-2022",
@@ -21401,7 +21401,7 @@
         "byCategory": {
           "sourceId": "denver-checkbook-2023",
           "query": "https://opendata-geospatialdenver.hub.arcgis.com/api/download/v1/items/641303d7be0b445e9069f3b8ae8a1292/csv?layers=39: rows summed by ExpenseCategory and ExpenseSubCategory",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/denver/categories.ts; grant-like categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/co-denver/categories.ts; grant-like categories are split by payee."
         },
         "payees": {
           "sourceId": "denver-checkbook-2023",
@@ -25085,7 +25085,7 @@
         "byCategory": {
           "sourceId": "denver-checkbook-2024",
           "query": "https://opendata-geospatialdenver.hub.arcgis.com/api/download/v1/items/f849b2a44a974645b487d6532bc1d8c1/csv?layers=0: rows summed by ExpenseCategory and ExpenseSubCategory",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/denver/categories.ts; grant-like categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/co-denver/categories.ts; grant-like categories are split by payee."
         },
         "payees": {
           "sourceId": "denver-checkbook-2024",

@@ -33,7 +33,7 @@
     "censusRatioBand": {
       "min": 0.75,
       "max": 1.25,
-      "justification": "Census city-government general expenditure counts City payroll, which is not in the vendor payments, and leaves out what the checkbook holds beyond general spending: the electric and gas utilities' purchases and construction, debt principal, refunds and money collected for others. The two roughly offset. This is the band set in pipeline/checkbooks/mesa/run.ts."
+      "justification": "Census city-government general expenditure counts City payroll, which is not in the vendor payments, and leaves out what the checkbook holds beyond general spending: the electric and gas utilities' purchases and construction, debt principal, refunds and money collected for others. The two roughly offset. This is the band set in pipeline/checkbooks/az-mesa/run.ts."
     }
   },
   "years": [
@@ -2441,7 +2441,7 @@
         "byCategory": {
           "sourceId": "mesa-vendor-payments-fy2016",
           "query": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY15-16'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
+          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/az-mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
         },
         "payees": {
           "sourceId": "mesa-vendor-payments-fy2016",
@@ -4695,7 +4695,7 @@
         "byCategory": {
           "sourceId": "mesa-vendor-payments-fy2017",
           "query": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY16-17'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
+          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/az-mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
         },
         "payees": {
           "sourceId": "mesa-vendor-payments-fy2017",
@@ -7039,7 +7039,7 @@
         "byCategory": {
           "sourceId": "mesa-vendor-payments-fy2018",
           "query": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY17-18'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
+          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/az-mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
         },
         "payees": {
           "sourceId": "mesa-vendor-payments-fy2018",
@@ -9318,7 +9318,7 @@
         "byCategory": {
           "sourceId": "mesa-vendor-payments-fy2019",
           "query": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY18-19'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
+          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/az-mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
         },
         "payees": {
           "sourceId": "mesa-vendor-payments-fy2019",
@@ -11631,7 +11631,7 @@
         "byCategory": {
           "sourceId": "mesa-vendor-payments-fy2020",
           "query": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY19-20'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
+          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/az-mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
         },
         "payees": {
           "sourceId": "mesa-vendor-payments-fy2020",
@@ -13850,7 +13850,7 @@
         "byCategory": {
           "sourceId": "mesa-vendor-payments-fy2021",
           "query": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY20-21'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
+          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/az-mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
         },
         "payees": {
           "sourceId": "mesa-vendor-payments-fy2021",
@@ -16170,7 +16170,7 @@
         "byCategory": {
           "sourceId": "mesa-vendor-payments-fy2022",
           "query": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY21-22'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
+          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/az-mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
         },
         "payees": {
           "sourceId": "mesa-vendor-payments-fy2022",
@@ -18527,7 +18527,7 @@
         "byCategory": {
           "sourceId": "mesa-vendor-payments-fy2023",
           "query": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY22-23'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
+          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/az-mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
         },
         "payees": {
           "sourceId": "mesa-vendor-payments-fy2023",
@@ -20807,7 +20807,7 @@
         "byCategory": {
           "sourceId": "mesa-vendor-payments-fy2024",
           "query": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY23-24'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
+          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/az-mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
         },
         "payees": {
           "sourceId": "mesa-vendor-payments-fy2024",
@@ -23115,7 +23115,7 @@
         "byCategory": {
           "sourceId": "mesa-vendor-payments-fy2025",
           "query": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY24-25'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
+          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/az-mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
         },
         "payees": {
           "sourceId": "mesa-vendor-payments-fy2025",
@@ -25418,7 +25418,7 @@
         "byCategory": {
           "sourceId": "mesa-vendor-payments-fy2026",
           "query": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY25-26'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
+          "note": "Expense accounts (code and name) are mapped by the rules in pipeline/checkbooks/az-mesa/categories.ts; contributions from Centralized Appropriations are split by payee."
         },
         "payees": {
           "sourceId": "mesa-vendor-payments-fy2026",

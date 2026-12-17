@@ -17,7 +17,7 @@
     ],
     "sourceTotal": {
       "kind": "none",
-      "reason": "The portal publishes no total for a year: its CKAN API and datastore (/api/, /datastore/), which could sum the files, are disallowed by its robots.txt, and only six of the 117 files end with a total row of their own. Yearly totals were summed by hand from the files with a separate script (tests/checkbooks/phoenix.test.ts)."
+      "reason": "The portal publishes no total for a year: its CKAN API and datastore (/api/, /datastore/), which could sum the files, are disallowed by its robots.txt, and only six of the 117 files end with a total row of their own. Yearly totals were summed by hand from the files with a separate script (tests/checkbooks/az-phoenix.test.ts)."
     },
     "scope": {
       "includes": [
@@ -36,7 +36,7 @@
     "censusRatioBand": {
       "min": 0.7,
       "max": 1.2,
-      "justification": "Census city-government general expenditure counts City payroll (police, fire and the other departments), which is not in the checkbook; the checkbook holds what Census leaves out of general expenditure: the water utility, debt principal and refunding escrows, insurance, and money passed on to the State. Payroll weighs more, so the checkbook usually sits below Census. This is the band set in pipeline/checkbooks/phoenix/run.ts."
+      "justification": "Census city-government general expenditure counts City payroll (police, fire and the other departments), which is not in the checkbook; the checkbook holds what Census leaves out of general expenditure: the water utility, debt principal and refunding escrows, insurance, and money passed on to the State. Payroll weighs more, so the checkbook usually sits below Census. This is the band set in pipeline/checkbooks/az-phoenix/run.ts."
     }
   },
   "years": [
@@ -4654,7 +4654,7 @@
         "byCategory": {
           "sourceId": "phoenix-city-checkbook-fy2016",
           "query": "https://www.phoenixopendata.com/dataset/city-checkbook (city-checkbook/resource/9ac4229c-54e1-4032-a627-3a09a8cc5f9e, city-checkbook/resource/3cc188df-2c9b-4f4b-bfc4-f5ac105bdf2f): rows with a payment date from 2015-07-01 to 2016-06-30, summed by commitment item",
-          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/phoenix/categories.ts; grant accounts are split by payee."
+          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/az-phoenix/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "phoenix-city-checkbook-fy2016",
@@ -7897,7 +7897,7 @@
         "byCategory": {
           "sourceId": "phoenix-city-checkbook-fy2017",
           "query": "https://www.phoenixopendata.com/dataset/city-checkbook (city-checkbook/resource/6864065e-86cd-453d-a9bd-91fabfb07137, city-checkbook/resource/262e77e9-eb1a-46bc-83c3-affcbdff15d3): rows with a payment date from 2016-07-01 to 2017-06-30, summed by commitment item",
-          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/phoenix/categories.ts; grant accounts are split by payee."
+          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/az-phoenix/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "phoenix-city-checkbook-fy2017",
@@ -11064,7 +11064,7 @@
         "byCategory": {
           "sourceId": "phoenix-city-checkbook-fy2018",
           "query": "https://www.phoenixopendata.com/dataset/city-checkbook (city-checkbook/resource/61e17beb-2550-4f2d-b7b3-d58276d20e33, city-checkbook/resource/cc4dfb5b-186e-413c-8553-cf14432bbf3d, city-checkbook/resource/decc2a4a-b814-47be-86fe-0379c6416d4e, city-checkbook/resource/c415b943-f9c6-499d-a051-be860b0c6012, city-checkbook/resource/60e4f75d-3363-44fe-991d-f2c80451029d, city-checkbook/resource/6d48966c-bc58-4341-9212-6a8a2c77324c, city-checkbook/resource/39152e39-8a96-4f5e-b005-561607d64762, city-checkbook/resource/1d9f34c8-f56e-461a-8a12-094683446fa9, city-checkbook/resource/ec4e3ea8-54a2-4503-b0c1-20d867db992b, city-checkbook/resource/74f38130-a5e6-44fc-815f-2ce0fe867c0c): rows with a payment date from 2017-07-01 to 2018-06-30, summed by commitment item",
-          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/phoenix/categories.ts; grant accounts are split by payee."
+          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/az-phoenix/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "phoenix-city-checkbook-fy2018",
@@ -14251,7 +14251,7 @@
         "byCategory": {
           "sourceId": "phoenix-city-checkbook-fy2019",
           "query": "https://www.phoenixopendata.com/dataset/city-checkbook (city-checkbook/resource/f50c616d-d96d-4da5-b568-72b81137bdb4, city-checkbook/resource/e563d14a-188a-400f-907d-cd58c7929ae4, city-checkbook/resource/8ca3a0ae-a46c-40e6-b955-e54f375288a2, city-checkbook/resource/8547dd33-8f66-435c-be3f-d9e422ad3731, city-checkbook/resource/dfa4fa0c-5fae-4f44-9b10-1e4946233657, city-checkbook/resource/780124f3-e7c4-4047-9c88-29016abb21fe, city-checkbook/resource/53648f2c-922a-4ac4-97e4-306adc0e71d1, city-checkbook/resource/5d6cbb8f-ac96-439d-8416-02cb7a4bf405, city-checkbook/resource/b4e2068c-7a70-4ecf-83a7-e5b89cff1640, city-checkbook/resource/8206d956-8ae1-4302-8044-d5ab05cabe33, city-checkbook/resource/a7c80532-b3b4-4a5d-abe8-82b5abbbe769, city-checkbook/resource/140936f2-3cca-49c6-bcda-2489ef0f3f10): rows with a payment date from 2018-07-01 to 2019-06-30, summed by commitment item",
-          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/phoenix/categories.ts; grant accounts are split by payee."
+          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/az-phoenix/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "phoenix-city-checkbook-fy2019",
@@ -17467,7 +17467,7 @@
         "byCategory": {
           "sourceId": "phoenix-city-checkbook-fy2020",
           "query": "https://www.phoenixopendata.com/dataset/city-checkbook (city-checkbook/resource/12f179ea-d348-4746-99e7-f5b79d9436cc, city-checkbook/resource/a72397c7-392d-4d92-9645-3bccfcc7104e, city-checkbook/resource/a79f83e4-be93-41d8-bf44-ee1987f2cb52, city-checkbook/resource/bccd28e3-2598-4cb2-b36d-e5410d406937, city-checkbook/resource/69501b52-c9ad-4674-bcaa-b09675ddbbeb, city-checkbook/resource/da3a4bac-0340-447c-acc8-ff54092d01e5, city-checkbook/resource/e10ac082-0bc9-4a31-b1bb-4106a86756af, city-checkbook/resource/83d47a2d-a272-4974-9ea8-49ff1f1a69fc, city-checkbook/resource/c09445dc-452e-4141-b9ac-06d18a93287a, city-checkbook/resource/9c0679b4-125a-401d-b1ce-6e2321dc54ae, city-checkbook/resource/f72f5ac0-0a99-4964-8f1d-7beebcef0d93, city-checkbook/resource/b2bf8ca5-2910-4bf5-94d5-1d7d45b8d5ab): rows with a payment date from 2019-07-01 to 2020-06-30, summed by commitment item",
-          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/phoenix/categories.ts; grant accounts are split by payee."
+          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/az-phoenix/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "phoenix-city-checkbook-fy2020",
@@ -20710,7 +20710,7 @@
         "byCategory": {
           "sourceId": "phoenix-city-checkbook-fy2021",
           "query": "https://www.phoenixopendata.com/dataset/city-checkbook (city-checkbook/resource/aff3b1df-a54a-4f8b-9680-c3dada3998a4, city-checkbook/resource/cba16a1f-edb0-4545-9deb-3ea6cb38a417, city-checkbook/resource/22bd672d-5976-49e7-ba0a-0fa5cb091fb6, city-checkbook/resource/81b038a5-229d-4b61-93e5-593606dd2a9f, city-checkbook/resource/d195357c-51dd-4fd0-a9cc-d5a14b99c2b7, city-checkbook/resource/2417a98e-cb97-4638-b030-880036ac345a, city-checkbook/resource/6683cc8f-183a-44e7-a0e2-3ca1d2c8a5aa, city-checkbook/resource/cdfbaea4-fc4d-42f1-bf4b-6a4155c0f1bb, city-checkbook/resource/6a49c1ea-9d9c-4313-ae94-29c90b8c5368, city-checkbook/resource/3b26a776-49ab-4dcb-9ba4-bc1f25c33d0d, city-checkbook/resource/e3030e2b-7a12-4cff-b8ee-c71e51d0a904, city-checkbook/resource/49aed730-32d7-473f-9eb7-3aa5459f951e): rows with a payment date from 2020-07-01 to 2021-06-30, summed by commitment item",
-          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/phoenix/categories.ts; grant accounts are split by payee."
+          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/az-phoenix/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "phoenix-city-checkbook-fy2021",
@@ -24035,7 +24035,7 @@
         "byCategory": {
           "sourceId": "phoenix-city-checkbook-fy2022",
           "query": "https://www.phoenixopendata.com/dataset/city-checkbook (city-checkbook/resource/ae149b6f-4d7e-499d-89d5-44c30e726d37, city-checkbook/resource/7c1d255d-26a8-4342-8fb5-26fc32c1cdae, city-checkbook/resource/692751a8-9d72-4511-ab1f-c89d1a55b10f, city-checkbook/resource/7e50abbe-50db-4273-a28a-8ce0e33087f3, city-checkbook/resource/0911477d-836a-4b61-b6f6-9cfdbe82739c, city-checkbook/resource/3444095d-0055-4111-843e-7e02b9a745d6, city-checkbook/resource/d243a2da-effd-43ae-b601-866c1a6fa751, city-checkbook/resource/c10b7022-e6d9-4bf2-a7cd-2f1c623e8a0b, city-checkbook/resource/f73ebdd3-e0ee-48a7-8d53-5b2859509028, city-checkbook/resource/1d24bd35-f815-40b5-893e-8294d1f5f94e, city-checkbook/resource/5eaae9a4-517b-491a-a853-37d6e87c57a5, city-checkbook/resource/292aea39-c272-4606-8960-defeb4b0f84d): rows with a payment date from 2021-07-01 to 2022-06-30, summed by commitment item",
-          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/phoenix/categories.ts; grant accounts are split by payee."
+          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/az-phoenix/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "phoenix-city-checkbook-fy2022",
@@ -27362,7 +27362,7 @@
         "byCategory": {
           "sourceId": "phoenix-city-checkbook-fy2023",
           "query": "https://www.phoenixopendata.com/dataset/city-checkbook (city-checkbook/resource/b597ab80-30f7-4e60-ad32-ef126b113abc, city-checkbook/resource/c38e5bfd-a069-4f0a-ada4-1477205c89ef, city-checkbook/resource/502bfc2a-7012-4984-87eb-233ee23bdd47, city-checkbook/resource/0d67493d-a9df-4180-a5d5-0a0805df39d5, city-checkbook/resource/d5175021-7d73-4df4-8b76-6e448981b98a, city-checkbook/resource/7df9abfc-4e64-4f36-b248-f4bf3f31805a, city-checkbook/resource/bc34504a-10d6-45a2-9bce-468e6873aa18, city-checkbook/resource/94503615-69ba-43e2-a3d7-fd2e98478813, city-checkbook/resource/9655b5c0-fd75-41f2-9efd-1b58a3da6d53, city-checkbook/resource/3015f43c-b974-4135-bfe3-a35b4c435180, city-checkbook/resource/65aee985-c99c-4e7b-b613-a08299f9d895, city-checkbook/resource/20d6837e-502d-470b-85b4-d1994ab0afc2): rows with a payment date from 2022-07-01 to 2023-06-30, summed by commitment item",
-          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/phoenix/categories.ts; grant accounts are split by payee."
+          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/az-phoenix/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "phoenix-city-checkbook-fy2023",
@@ -30678,7 +30678,7 @@
         "byCategory": {
           "sourceId": "phoenix-city-checkbook-fy2024",
           "query": "https://www.phoenixopendata.com/dataset/city-checkbook (city-checkbook/resource/d733a8b3-8b62-4ffe-a5a2-26ca0a825484, city-checkbook/resource/80c7c992-91e6-42e3-87af-2d45935d0fa3, city-checkbook/resource/dcd5049c-959e-4ff2-babe-da066c314867, city-checkbook/resource/08f46d1c-ce32-4afe-9344-ca907b120079, city-checkbook/resource/5ea6c76f-257b-4757-8395-0da746208f1e, city-checkbook/resource/580b2d67-6415-4468-bf06-11b745baf6f5, city-checkbook/resource/b74736a7-a90b-447d-8d17-54283b7663ce, city-checkbook/resource/54e17fe0-7100-47ab-8b39-b6fcc0e7d9ed, city-checkbook/resource/f66ba49b-f238-4f53-a7ae-64c75648e372, city-checkbook/resource/cd32d2f0-b865-4fd7-a809-b18d1ca55874, city-checkbook/resource/280fce4c-f305-423c-bc6a-92508974b96b, city-checkbook/resource/c75ab7a3-9c52-4a7c-8ae5-ca5a80e9d23a): rows with a payment date from 2023-07-01 to 2024-06-30, summed by commitment item",
-          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/phoenix/categories.ts; grant accounts are split by payee."
+          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/az-phoenix/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "phoenix-city-checkbook-fy2024",
@@ -34062,7 +34062,7 @@
         "byCategory": {
           "sourceId": "phoenix-city-checkbook-fy2025",
           "query": "https://www.phoenixopendata.com/dataset/city-checkbook (city-checkbook/resource/4c8b6200-18f0-412e-bb74-46745d162733, city-checkbook/resource/b90765e1-b803-4b6d-a6ff-33fe4803f80a, city-checkbook/resource/0249deba-3d57-4881-a84e-dbe1c36df07f, city-checkbook/resource/4a1ddd19-92b9-4134-bd20-3ff1aad157d9, city-checkbook/resource/caa8aabf-ea31-4058-85b1-83fb8e496961, city-checkbook/resource/13f086d7-8a50-42d6-8ff3-90bdbfd84c2f, city-checkbook/resource/62772491-0506-4003-8a22-75109b930447, city-checkbook/resource/2509fec1-e9fc-4be6-8878-9d793fa67fe5, city-checkbook/resource/37a3d96e-7631-47fb-b150-d9b0da3ed671, city-checkbook/resource/68fb83ed-f37e-4e28-89e7-3d5cc6f575e7, city-checkbook/resource/fbd7d365-5847-4bd3-880a-2e8d608217f1, city-checkbook/resource/a5f9b71f-4ca3-41bc-8160-01a91a71cc0f): rows with a payment date from 2024-07-01 to 2025-06-30, summed by commitment item",
-          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/phoenix/categories.ts; grant accounts are split by payee."
+          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/az-phoenix/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "phoenix-city-checkbook-fy2025",
@@ -37520,7 +37520,7 @@
         "byCategory": {
           "sourceId": "phoenix-city-checkbook-fy2026",
           "query": "https://www.phoenixopendata.com/dataset/city-checkbook (city-checkbook/resource/7b1cc6a2-3691-4ca4-bef4-5bbf6a9152af, city-checkbook/resource/8a1132fe-2bf7-4c18-b941-be541f0844ee, city-checkbook/resource/58392a64-3425-481a-a42e-e965c714083a, city-checkbook/resource/e76eccc1-c4e0-4823-ba33-a23d2a6d1397, city-checkbook/resource/2cd0bb67-4c53-4dbb-acf8-3c230d8d6cac, city-checkbook/resource/290b8b4b-8053-4429-ae88-09d315915ac6, city-checkbook26/resource/a1fdbfa5-b811-432f-a9dd-81294e0a4550, city-checkbook26/resource/077a647a-a157-4fb8-8137-c022b222e802, city-checkbook26/resource/62b96cb0-e292-48f4-89e7-8a03151f980e, city-checkbook26/resource/4d1f7297-2c49-4c2f-bf07-584a47e993ef, city-checkbook26/resource/fcfe8aed-2d56-43ab-bcb9-795841eb88f0, city-checkbook26/resource/47792375-013f-4748-b69c-8c59e83766a8): rows with a payment date from 2025-07-01 to 2026-06-30, summed by commitment item",
-          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/phoenix/categories.ts; grant accounts are split by payee."
+          "note": "Commitment items are mapped by the rules in pipeline/checkbooks/az-phoenix/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "phoenix-city-checkbook-fy2026",

@@ -33,7 +33,7 @@
     "censusRatioBand": {
       "min": 0.2,
       "max": 0.5,
-      "justification": "Census city-government general expenditure counts City payroll and benefits, debt interest and the City's pension contributions, none of which is in the vendor payments (payroll is not in the dataset, and debt service and pension contributions are paid by wire), as well as transactions withheld for vendor anonymity; the checkbook holds what general expenditure leaves out (Dallas Water Utilities' purchases and construction, loans made). Payroll, benefits and debt service are the larger, so the checkbook sits at about a third of Census. This is the band set in pipeline/checkbooks/dallas/run.ts."
+      "justification": "Census city-government general expenditure counts City payroll and benefits, debt interest and the City's pension contributions, none of which is in the vendor payments (payroll is not in the dataset, and debt service and pension contributions are paid by wire), as well as transactions withheld for vendor anonymity; the checkbook holds what general expenditure leaves out (Dallas Water Utilities' purchases and construction, loans made). Payroll, benefits and debt service are the larger, so the checkbook sits at about a third of Census. This is the band set in pipeline/checkbooks/tx-dallas/run.ts."
     }
   },
   "years": [
@@ -2315,7 +2315,7 @@
         "byCategory": {
           "sourceId": "dallas-vendor-payments-fy2016",
           "query": "https://www.dallasopendata.com/resource/x5ih-idh7.csv?$query=SELECT%20dpt%20AS%20dept_code%2C%20department%20AS%20dept_name%2C%20ogrp%20AS%20group_code%2C%20obj%20AS%20object_no%2C%20object%20AS%20object_label%2C%20vendor%20AS%20payee%2C%20vcode%20AS%20payee_code%2C%20sum(chksubtot)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy%20%3D%202016%20GROUP%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20ORDER%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20LIMIT%201000000",
-          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/dallas/categories.ts, with the object group (ogrp); grants are split by payee."
+          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/tx-dallas/categories.ts, with the object group (ogrp); grants are split by payee."
         },
         "payees": {
           "sourceId": "dallas-vendor-payments-fy2016",
@@ -4695,7 +4695,7 @@
         "byCategory": {
           "sourceId": "dallas-vendor-payments-fy2017",
           "query": "https://www.dallasopendata.com/resource/x5ih-idh7.csv?$query=SELECT%20dpt%20AS%20dept_code%2C%20department%20AS%20dept_name%2C%20ogrp%20AS%20group_code%2C%20obj%20AS%20object_no%2C%20object%20AS%20object_label%2C%20vendor%20AS%20payee%2C%20vcode%20AS%20payee_code%2C%20sum(chksubtot)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy%20%3D%202017%20GROUP%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20ORDER%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20LIMIT%201000000",
-          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/dallas/categories.ts, with the object group (ogrp); grants are split by payee."
+          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/tx-dallas/categories.ts, with the object group (ogrp); grants are split by payee."
         },
         "payees": {
           "sourceId": "dallas-vendor-payments-fy2017",
@@ -7020,7 +7020,7 @@
         "byCategory": {
           "sourceId": "dallas-vendor-payments-fy2018",
           "query": "https://www.dallasopendata.com/resource/x5ih-idh7.csv?$query=SELECT%20dpt%20AS%20dept_code%2C%20department%20AS%20dept_name%2C%20ogrp%20AS%20group_code%2C%20obj%20AS%20object_no%2C%20object%20AS%20object_label%2C%20vendor%20AS%20payee%2C%20vcode%20AS%20payee_code%2C%20sum(chksubtot)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy%20%3D%202018%20GROUP%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20ORDER%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20LIMIT%201000000",
-          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/dallas/categories.ts, with the object group (ogrp); grants are split by payee."
+          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/tx-dallas/categories.ts, with the object group (ogrp); grants are split by payee."
         },
         "payees": {
           "sourceId": "dallas-vendor-payments-fy2018",
@@ -9359,7 +9359,7 @@
         "byCategory": {
           "sourceId": "dallas-vendor-payments-fy2019",
           "query": "https://www.dallasopendata.com/resource/x5ih-idh7.csv?$query=SELECT%20dpt%20AS%20dept_code%2C%20department%20AS%20dept_name%2C%20ogrp%20AS%20group_code%2C%20obj%20AS%20object_no%2C%20object%20AS%20object_label%2C%20vendor%20AS%20payee%2C%20vcode%20AS%20payee_code%2C%20sum(chksubtot)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy%20%3D%202019%20GROUP%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20ORDER%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20LIMIT%201000000",
-          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/dallas/categories.ts, with the object group (ogrp); grants are split by payee."
+          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/tx-dallas/categories.ts, with the object group (ogrp); grants are split by payee."
         },
         "payees": {
           "sourceId": "dallas-vendor-payments-fy2019",
@@ -11685,7 +11685,7 @@
         "byCategory": {
           "sourceId": "dallas-vendor-payments-fy2020",
           "query": "https://www.dallasopendata.com/resource/x5ih-idh7.csv?$query=SELECT%20dpt%20AS%20dept_code%2C%20department%20AS%20dept_name%2C%20ogrp%20AS%20group_code%2C%20obj%20AS%20object_no%2C%20object%20AS%20object_label%2C%20vendor%20AS%20payee%2C%20vcode%20AS%20payee_code%2C%20sum(chksubtot)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy%20%3D%202020%20GROUP%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20ORDER%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20LIMIT%201000000",
-          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/dallas/categories.ts, with the object group (ogrp); grants are split by payee."
+          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/tx-dallas/categories.ts, with the object group (ogrp); grants are split by payee."
         },
         "payees": {
           "sourceId": "dallas-vendor-payments-fy2020",
@@ -14051,7 +14051,7 @@
         "byCategory": {
           "sourceId": "dallas-vendor-payments-fy2021",
           "query": "https://www.dallasopendata.com/resource/x5ih-idh7.csv?$query=SELECT%20dpt%20AS%20dept_code%2C%20department%20AS%20dept_name%2C%20ogrp%20AS%20group_code%2C%20obj%20AS%20object_no%2C%20object%20AS%20object_label%2C%20vendor%20AS%20payee%2C%20vcode%20AS%20payee_code%2C%20sum(chksubtot)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy%20%3D%202021%20GROUP%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20ORDER%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20LIMIT%201000000",
-          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/dallas/categories.ts, with the object group (ogrp); grants are split by payee."
+          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/tx-dallas/categories.ts, with the object group (ogrp); grants are split by payee."
         },
         "payees": {
           "sourceId": "dallas-vendor-payments-fy2021",
@@ -16461,7 +16461,7 @@
         "byCategory": {
           "sourceId": "dallas-vendor-payments-fy2022",
           "query": "https://www.dallasopendata.com/resource/x5ih-idh7.csv?$query=SELECT%20dpt%20AS%20dept_code%2C%20department%20AS%20dept_name%2C%20ogrp%20AS%20group_code%2C%20obj%20AS%20object_no%2C%20object%20AS%20object_label%2C%20vendor%20AS%20payee%2C%20vcode%20AS%20payee_code%2C%20sum(chksubtot)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy%20%3D%202022%20GROUP%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20ORDER%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20LIMIT%201000000",
-          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/dallas/categories.ts, with the object group (ogrp); grants are split by payee."
+          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/tx-dallas/categories.ts, with the object group (ogrp); grants are split by payee."
         },
         "payees": {
           "sourceId": "dallas-vendor-payments-fy2022",
@@ -18817,7 +18817,7 @@
         "byCategory": {
           "sourceId": "dallas-vendor-payments-fy2023",
           "query": "https://www.dallasopendata.com/resource/x5ih-idh7.csv?$query=SELECT%20dpt%20AS%20dept_code%2C%20department%20AS%20dept_name%2C%20ogrp%20AS%20group_code%2C%20obj%20AS%20object_no%2C%20object%20AS%20object_label%2C%20vendor%20AS%20payee%2C%20vcode%20AS%20payee_code%2C%20sum(chksubtot)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy%20%3D%202023%20GROUP%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20ORDER%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20LIMIT%201000000",
-          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/dallas/categories.ts, with the object group (ogrp); grants are split by payee."
+          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/tx-dallas/categories.ts, with the object group (ogrp); grants are split by payee."
         },
         "payees": {
           "sourceId": "dallas-vendor-payments-fy2023",
@@ -21140,7 +21140,7 @@
         "byCategory": {
           "sourceId": "dallas-vendor-payments-fy2024",
           "query": "https://www.dallasopendata.com/resource/x5ih-idh7.csv?$query=SELECT%20dpt%20AS%20dept_code%2C%20department%20AS%20dept_name%2C%20ogrp%20AS%20group_code%2C%20obj%20AS%20object_no%2C%20object%20AS%20object_label%2C%20vendor%20AS%20payee%2C%20vcode%20AS%20payee_code%2C%20sum(chksubtot)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy%20%3D%202024%20GROUP%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20ORDER%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20LIMIT%201000000",
-          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/dallas/categories.ts, with the object group (ogrp); grants are split by payee."
+          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/tx-dallas/categories.ts, with the object group (ogrp); grants are split by payee."
         },
         "payees": {
           "sourceId": "dallas-vendor-payments-fy2024",
@@ -23525,7 +23525,7 @@
         "byCategory": {
           "sourceId": "dallas-vendor-payments-fy2025",
           "query": "https://www.dallasopendata.com/resource/x5ih-idh7.csv?$query=SELECT%20dpt%20AS%20dept_code%2C%20department%20AS%20dept_name%2C%20ogrp%20AS%20group_code%2C%20obj%20AS%20object_no%2C%20object%20AS%20object_label%2C%20vendor%20AS%20payee%2C%20vcode%20AS%20payee_code%2C%20sum(chksubtot)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy%20%3D%202025%20GROUP%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20ORDER%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20LIMIT%201000000",
-          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/dallas/categories.ts, with the object group (ogrp); grants are split by payee."
+          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/tx-dallas/categories.ts, with the object group (ogrp); grants are split by payee."
         },
         "payees": {
           "sourceId": "dallas-vendor-payments-fy2025",
@@ -25949,7 +25949,7 @@
         "byCategory": {
           "sourceId": "dallas-vendor-payments-fy2026",
           "query": "https://www.dallasopendata.com/resource/x5ih-idh7.csv?$query=SELECT%20dpt%20AS%20dept_code%2C%20department%20AS%20dept_name%2C%20ogrp%20AS%20group_code%2C%20obj%20AS%20object_no%2C%20object%20AS%20object_label%2C%20vendor%20AS%20payee%2C%20vcode%20AS%20payee_code%2C%20sum(chksubtot)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fy%20%3D%202026%20GROUP%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20ORDER%20BY%20dpt%2C%20department%2C%20ogrp%2C%20obj%2C%20object%2C%20vendor%2C%20vcode%20LIMIT%201000000",
-          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/dallas/categories.ts, with the object group (ogrp); grants are split by payee."
+          "note": "Objects (obj and object) are mapped by the rules in pipeline/checkbooks/tx-dallas/categories.ts, with the object group (ogrp); grants are split by payee."
         },
         "payees": {
           "sourceId": "dallas-vendor-payments-fy2026",

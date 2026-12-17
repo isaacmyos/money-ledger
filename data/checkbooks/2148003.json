@@ -27,7 +27,7 @@
     "censusRatioBand": {
       "min": 0.1,
       "max": 0.3,
-      "justification": "Census city-government general expenditure counts Louisville Metro's payroll (most of its operating spending, with the police, fire and EMS, corrections and public works staff of a consolidated city-county), pension and health contributions, and bond interest, none of which is in these tables; the tables hold vendor, contract, grant and loan payments only. So the checkbook sits far below Census: observed FY2015-FY2024 about 0.12-0.25. This is the band set in pipeline/checkbooks/louisville/run.ts."
+      "justification": "Census city-government general expenditure counts Louisville Metro's payroll (most of its operating spending, with the police, fire and EMS, corrections and public works staff of a consolidated city-county), pension and health contributions, and bond interest, none of which is in these tables; the tables hold vendor, contract, grant and loan payments only. So the checkbook sits far below Census: observed FY2015-FY2024 about 0.12-0.25. This is the band set in pipeline/checkbooks/ky-louisville/run.ts."
     }
   },
   "years": [
@@ -3425,7 +3425,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2015",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/50d983a7f72e4338a6f96820426c99d5/csv?layers=0: rows summed by Category and Sub_Category",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2015",
@@ -6995,7 +6995,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2016",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/333bef28704941f18da160b0d076999e/csv?layers=0: rows summed by Category and Sub_Category",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2016",
@@ -10520,7 +10520,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2017",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/a6a1adb07fd74c829fee349843b7b1cd/csv?layers=0: rows summed by Category and Sub_Category",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2017",
@@ -14050,7 +14050,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2018",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/ce4886ba813b45d5bbec526ce333deac/csv?layers=0: rows summed by expenditure_category, spend_category and expenditure_type",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2018",
@@ -17567,7 +17567,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2019",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/3eb35456511f43fbb1b868010b687050/csv?layers=0: rows summed by expenditure_category, spend_category and expenditure_type",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2019",
@@ -21014,7 +21014,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2020",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/4d13ea7e6b394fa2b39dbc518176e3d9/csv?layers=0: rows summed by expenditure_category, spend_category and expenditure_type",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2020",
@@ -24257,7 +24257,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2021",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/9508453e80564778a6cf3ee9db68a293/csv?layers=0: rows summed by expenditure_category, spend_category and expenditure_type",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2021",
@@ -27519,7 +27519,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2022",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/fa1c478cbb8744b097ea9e62cb8d56fa/csv?layers=0: rows summed by expenditure_category, spend_category and expenditure_type",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2022",
@@ -31469,7 +31469,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2023",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/9951a61b869c496082512fb56187c07b/csv?layers=0: rows summed by expenditure_category, spend_category and expenditure_type",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2023",
@@ -35434,7 +35434,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2024",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/44e69aac32eb49dc9948448824d6f002/csv?layers=0: rows summed by expenditure_category, spend_category and expenditure_type",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2024",
@@ -39952,7 +39952,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2025",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/260d9a7e84dc4460b75915a264d3a2f6/csv?layers=0: rows summed by expenditure_category, spend_category and expenditure_type",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2025",
@@ -43898,7 +43898,7 @@
         "byCategory": {
           "sourceId": "louisville-expenditures-2026",
           "query": "https://data.louisvilleky.gov/api/download/v1/items/3fa7db06f0ff41b8a9debef5f03f9b1e/csv?layers=0: rows summed by expenditure_category, spend_category and expenditure_type",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/louisville/categories.ts; grant-like spend categories are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/ky-louisville/categories.ts; grant-like spend categories are split by payee."
         },
         "payees": {
           "sourceId": "louisville-expenditures-2026",

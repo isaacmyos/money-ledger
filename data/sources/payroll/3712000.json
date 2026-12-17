@@ -2,7 +2,7 @@
   {
     "id": "payroll-charlotte-counts",
     "name": "City of Charlotte, City of Charlotte Salary Data",
-    "dataset": "Counts on the City's server: rows by year and quarter and by year, quarter and department (outStatistics; this is the latter's address), full-time regular rows under each minimum-pay level, and each year's number of different names (returnCountOnly with distinct values: a number, no name). data/raw-manifests/payroll-charlotte.json lists each answer's SHA-256.",
+    "dataset": "Counts on the City's server: rows by year and quarter and by year, quarter and department (outStatistics; this is the latter's address), full-time regular rows under each minimum-pay level, and each year's number of different names (returnCountOnly with distinct values: a number, no name). data/raw-manifests/payroll/3712000.json lists each answer's SHA-256.",
     "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Year%2CQuarter%2CUnit&f=json",
     "coversYear": 2026,
     "retrieved": "2026-12-16",
@@ -12,7 +12,7 @@
   {
     "id": "payroll-charlotte-groups",
     "name": "City of Charlotte, City of Charlotte Salary Data",
-    "dataset": "Each year's fourth-quarter snapshot, 2020 to 2026, counted on the City's server (outStatistics) by Unit, Dept, Job_Title, Annual_Rt, Full_or_Part_Time, Regular_or_Temp, one department and year at a time, without names: 162 answers (0 split by annual rate where an answer could be cut short; this is the 2026 Police answer's address). data/raw-manifests/payroll-charlotte.json lists each answer's SHA-256.",
+    "dataset": "Each year's fourth-quarter snapshot, 2020 to 2026, counted on the City's server (outStatistics) by Unit, Dept, Job_Title, Annual_Rt, Full_or_Part_Time, Regular_or_Temp, one department and year at a time, without names: 162 answers (0 split by annual rate where an answer could be cut short; this is the 2026 Police answer's address). data/raw-manifests/payroll/3712000.json lists each answer's SHA-256.",
     "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1/query?where=Year%3D2026+AND+Quarter%3D4+AND+Unit%3D%27POL%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=Unit%2CDept%2CJob_Title%2CAnnual_Rt%2CFull_or_Part_Time%2CRegular_or_Temp&f=json",
     "coversYear": 2026,
     "retrieved": "2026-12-16",

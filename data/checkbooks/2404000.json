@@ -61,7 +61,7 @@
     "censusRatioBand": {
       "min": 0.2,
       "max": 0.5,
-      "justification": "Census city-government general expenditure counts the City's payroll and the pension and health contributions paid with it, bond interest, and Baltimore City Public Schools, a school system Census counts with the City's government, none of which is in the supplier payments (the City's own payments for education, $417-423 million a year in FY2024-FY2025 in the ACFR's governmental funds, appear in the checkbook as at most $18.2 million a year paid to Baltimore City Public Schools). The checkbook holds money Census leaves out of general expenditure: the water utility's purchases (Census counts water supply as utility spending), taxes and surcharges collected for others, and amounts withheld from pay and passed on. Payroll and the schools are much the larger, so the checkbook sits at about a third of Census. This is the band set in pipeline/checkbooks/baltimore/run.ts."
+      "justification": "Census city-government general expenditure counts the City's payroll and the pension and health contributions paid with it, bond interest, and Baltimore City Public Schools, a school system Census counts with the City's government, none of which is in the supplier payments (the City's own payments for education, $417-423 million a year in FY2024-FY2025 in the ACFR's governmental funds, appear in the checkbook as at most $18.2 million a year paid to Baltimore City Public Schools). The checkbook holds money Census leaves out of general expenditure: the water utility's purchases (Census counts water supply as utility spending), taxes and surcharges collected for others, and amounts withheld from pay and passed on. Payroll and the schools are much the larger, so the checkbook sits at about a third of Census. This is the band set in pipeline/checkbooks/md-baltimore/run.ts."
     }
   },
   "years": [
@@ -2523,7 +2523,7 @@
         "byCategory": {
           "sourceId": "baltimore-open-checkbook-2023",
           "query": "https://data.baltimorecity.gov/api/download/v1/items/f11a8992be0e4b8e8c80fd846b776114/csv?layers=0: rows with Payment_Date from July 1, 2022 to June 30, 2023, Payment_Amount_split summed by Spend_Category and Spend_Category_Description",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/baltimore/categories.ts; grant codes and some agencies' payments to sub-contractors are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/md-baltimore/categories.ts; grant codes and some agencies' payments to sub-contractors are split by payee."
         },
         "payees": {
           "sourceId": "baltimore-open-checkbook-2023",
@@ -4991,7 +4991,7 @@
         "byCategory": {
           "sourceId": "baltimore-open-checkbook-2024",
           "query": "https://data.baltimorecity.gov/api/download/v1/items/f11a8992be0e4b8e8c80fd846b776114/csv?layers=0: rows with Payment_Date from July 1, 2023 to June 30, 2024, Payment_Amount_split summed by Spend_Category and Spend_Category_Description",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/baltimore/categories.ts; grant codes and some agencies' payments to sub-contractors are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/md-baltimore/categories.ts; grant codes and some agencies' payments to sub-contractors are split by payee."
         },
         "payees": {
           "sourceId": "baltimore-open-checkbook-2024",
@@ -7512,7 +7512,7 @@
         "byCategory": {
           "sourceId": "baltimore-open-checkbook-2025",
           "query": "https://data.baltimorecity.gov/api/download/v1/items/f11a8992be0e4b8e8c80fd846b776114/csv?layers=0: rows with Payment_Date from July 1, 2024 to June 30, 2025, Payment_Amount_split summed by Spend_Category and Spend_Category_Description",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/baltimore/categories.ts; grant codes and some agencies' payments to sub-contractors are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/md-baltimore/categories.ts; grant codes and some agencies' payments to sub-contractors are split by payee."
         },
         "payees": {
           "sourceId": "baltimore-open-checkbook-2025",
@@ -10029,7 +10029,7 @@
         "byCategory": {
           "sourceId": "baltimore-open-checkbook-2026",
           "query": "https://data.baltimorecity.gov/api/download/v1/items/f11a8992be0e4b8e8c80fd846b776114/csv?layers=0: rows with Payment_Date from July 1, 2025 to June 30, 2026, Payment_Amount_split summed by Spend_Category and Spend_Category_Description",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/baltimore/categories.ts; grant codes and some agencies' payments to sub-contractors are split by payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/md-baltimore/categories.ts; grant codes and some agencies' payments to sub-contractors are split by payee."
         },
         "payees": {
           "sourceId": "baltimore-open-checkbook-2026",

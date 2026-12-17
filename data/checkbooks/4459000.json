@@ -37,7 +37,7 @@
     "censusRatioBand": {
       "min": 0.15,
       "max": 0.45,
-      "justification": "Census city-government general expenditure counts the City's and the School Department's payroll and benefits (teachers, police and fire), pension contributions and debt interest, none of which is in the vendor payments; the checkbook holds what general expenditure leaves out (retirees' annuity payments and rollovers, health premiums paid from the benefit funds, money moved between funds). Payroll is by far the larger, so the checkbook sits at about a quarter of Census. This is the band set in pipeline/checkbooks/providence/run.ts."
+      "justification": "Census city-government general expenditure counts the City's and the School Department's payroll and benefits (teachers, police and fire), pension contributions and debt interest, none of which is in the vendor payments; the checkbook holds what general expenditure leaves out (retirees' annuity payments and rollovers, health premiums paid from the benefit funds, money moved between funds). Payroll is by far the larger, so the checkbook sits at about a quarter of Census. This is the band set in pipeline/checkbooks/ri-providence/run.ts."
     }
   },
   "years": [
@@ -2849,7 +2849,7 @@
         "byCategory": {
           "sourceId": "providence-expenditures-fy2017",
           "query": "https://data.providenceri.gov/resource/u4ks-kiwa.csv?$query=SELECT%20service%20AS%20service_name%2C%20department%20AS%20dept_name%2C%20expense_category%20AS%20expense_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202017%20GROUP%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20ORDER%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/providence/categories.ts; grants are split by payee."
+          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/ri-providence/categories.ts; grants are split by payee."
         },
         "payees": {
           "sourceId": "providence-expenditures-fy2017",
@@ -5720,7 +5720,7 @@
         "byCategory": {
           "sourceId": "providence-expenditures-fy2018",
           "query": "https://data.providenceri.gov/resource/u4ks-kiwa.csv?$query=SELECT%20service%20AS%20service_name%2C%20department%20AS%20dept_name%2C%20expense_category%20AS%20expense_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202018%20GROUP%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20ORDER%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/providence/categories.ts; grants are split by payee."
+          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/ri-providence/categories.ts; grants are split by payee."
         },
         "payees": {
           "sourceId": "providence-expenditures-fy2018",
@@ -8570,7 +8570,7 @@
         "byCategory": {
           "sourceId": "providence-expenditures-fy2019",
           "query": "https://data.providenceri.gov/resource/u4ks-kiwa.csv?$query=SELECT%20service%20AS%20service_name%2C%20department%20AS%20dept_name%2C%20expense_category%20AS%20expense_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202019%20GROUP%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20ORDER%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/providence/categories.ts; grants are split by payee."
+          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/ri-providence/categories.ts; grants are split by payee."
         },
         "payees": {
           "sourceId": "providence-expenditures-fy2019",
@@ -11321,7 +11321,7 @@
         "byCategory": {
           "sourceId": "providence-expenditures-fy2020",
           "query": "https://data.providenceri.gov/resource/u4ks-kiwa.csv?$query=SELECT%20service%20AS%20service_name%2C%20department%20AS%20dept_name%2C%20expense_category%20AS%20expense_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202020%20GROUP%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20ORDER%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/providence/categories.ts; grants are split by payee."
+          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/ri-providence/categories.ts; grants are split by payee."
         },
         "payees": {
           "sourceId": "providence-expenditures-fy2020",
@@ -14080,7 +14080,7 @@
         "byCategory": {
           "sourceId": "providence-expenditures-fy2021",
           "query": "https://data.providenceri.gov/resource/u4ks-kiwa.csv?$query=SELECT%20service%20AS%20service_name%2C%20department%20AS%20dept_name%2C%20expense_category%20AS%20expense_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202021%20GROUP%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20ORDER%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/providence/categories.ts; grants are split by payee."
+          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/ri-providence/categories.ts; grants are split by payee."
         },
         "payees": {
           "sourceId": "providence-expenditures-fy2021",
@@ -16941,7 +16941,7 @@
         "byCategory": {
           "sourceId": "providence-expenditures-fy2022",
           "query": "https://data.providenceri.gov/resource/u4ks-kiwa.csv?$query=SELECT%20service%20AS%20service_name%2C%20department%20AS%20dept_name%2C%20expense_category%20AS%20expense_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202022%20GROUP%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20ORDER%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/providence/categories.ts; grants are split by payee."
+          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/ri-providence/categories.ts; grants are split by payee."
         },
         "payees": {
           "sourceId": "providence-expenditures-fy2022",
@@ -19735,7 +19735,7 @@
         "byCategory": {
           "sourceId": "providence-expenditures-fy2023",
           "query": "https://data.providenceri.gov/resource/u4ks-kiwa.csv?$query=SELECT%20service%20AS%20service_name%2C%20department%20AS%20dept_name%2C%20expense_category%20AS%20expense_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202023%20GROUP%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20ORDER%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/providence/categories.ts; grants are split by payee."
+          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/ri-providence/categories.ts; grants are split by payee."
         },
         "payees": {
           "sourceId": "providence-expenditures-fy2023",
@@ -22452,7 +22452,7 @@
         "byCategory": {
           "sourceId": "providence-expenditures-fy2024",
           "query": "https://data.providenceri.gov/resource/u4ks-kiwa.csv?$query=SELECT%20service%20AS%20service_name%2C%20department%20AS%20dept_name%2C%20expense_category%20AS%20expense_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202024%20GROUP%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20ORDER%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/providence/categories.ts; grants are split by payee."
+          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/ri-providence/categories.ts; grants are split by payee."
         },
         "payees": {
           "sourceId": "providence-expenditures-fy2024",
@@ -25178,7 +25178,7 @@
         "byCategory": {
           "sourceId": "providence-expenditures-fy2025",
           "query": "https://data.providenceri.gov/resource/u4ks-kiwa.csv?$query=SELECT%20service%20AS%20service_name%2C%20department%20AS%20dept_name%2C%20expense_category%20AS%20expense_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202025%20GROUP%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20ORDER%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/providence/categories.ts; grants are split by payee."
+          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/ri-providence/categories.ts; grants are split by payee."
         },
         "payees": {
           "sourceId": "providence-expenditures-fy2025",
@@ -27872,7 +27872,7 @@
         "byCategory": {
           "sourceId": "providence-expenditures-fy2026",
           "query": "https://data.providenceri.gov/resource/u4ks-kiwa.csv?$query=SELECT%20service%20AS%20service_name%2C%20department%20AS%20dept_name%2C%20expense_category%20AS%20expense_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202026%20GROUP%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20ORDER%20BY%20service%2C%20department%2C%20expense_category%2C%20vendor_name%20LIMIT%201000000",
-          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/providence/categories.ts; grants are split by payee."
+          "note": "Expense accounts (expense_category) are mapped by their names with the rules in pipeline/checkbooks/ri-providence/categories.ts; grants are split by payee."
         },
         "payees": {
           "sourceId": "providence-expenditures-fy2026",

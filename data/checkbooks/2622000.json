@@ -28,7 +28,7 @@
     "censusRatioBand": {
       "min": 0.5,
       "max": 0.95,
-      "justification": "Census city-government general expenditure counts City payroll (salaries and wages are not in the checkbook, which the City says excludes payroll and benefits expenses, though it holds health premiums and amounts withheld from pay) and leaves out the water and sewer utility; the checkbook holds what Census leaves out of general expenditure: property taxes collected for the school district, Wayne County, the Library and tax-increment authorities and passed on (about $420 million a year), the water and sewer department's payments, and refunds. Payroll is the larger part, so the checkbook sits below Census: observed FY2018-FY2020 0.69-0.78. This is the band set in pipeline/checkbooks/detroit/run.ts."
+      "justification": "Census city-government general expenditure counts City payroll (salaries and wages are not in the checkbook, which the City says excludes payroll and benefits expenses, though it holds health premiums and amounts withheld from pay) and leaves out the water and sewer utility; the checkbook holds what Census leaves out of general expenditure: property taxes collected for the school district, Wayne County, the Library and tax-increment authorities and passed on (about $420 million a year), the water and sewer department's payments, and refunds. Payroll is the larger part, so the checkbook sits below Census: observed FY2018-FY2020 0.69-0.78. This is the band set in pipeline/checkbooks/mi-detroit/run.ts."
     }
   },
   "years": [
@@ -2929,7 +2929,7 @@
         "byCategory": {
           "sourceId": "detroit-checkbook-fy2018",
           "query": "https://hub.arcgis.com/api/v3/datasets/b064cbf3fd4c4ebc9ca74d15739a0820_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1: rows with fiscal_year=2018, invoice_payment_dist_amount summed by object_desc_shorthand and object_desc",
-          "note": "Objects are mapped by the rules in pipeline/checkbooks/detroit/categories.ts; pass-through and grant objects are split by payee."
+          "note": "Objects are mapped by the rules in pipeline/checkbooks/mi-detroit/categories.ts; pass-through and grant objects are split by payee."
         },
         "payees": {
           "sourceId": "detroit-checkbook-fy2018",
@@ -5867,7 +5867,7 @@
         "byCategory": {
           "sourceId": "detroit-checkbook-fy2019",
           "query": "https://hub.arcgis.com/api/v3/datasets/b064cbf3fd4c4ebc9ca74d15739a0820_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1: rows with fiscal_year=2019, invoice_payment_dist_amount summed by object_desc_shorthand and object_desc",
-          "note": "Objects are mapped by the rules in pipeline/checkbooks/detroit/categories.ts; pass-through and grant objects are split by payee."
+          "note": "Objects are mapped by the rules in pipeline/checkbooks/mi-detroit/categories.ts; pass-through and grant objects are split by payee."
         },
         "payees": {
           "sourceId": "detroit-checkbook-fy2019",
@@ -8697,7 +8697,7 @@
         "byCategory": {
           "sourceId": "detroit-checkbook-fy2020",
           "query": "https://hub.arcgis.com/api/v3/datasets/b064cbf3fd4c4ebc9ca74d15739a0820_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1: rows with fiscal_year=2020, invoice_payment_dist_amount summed by object_desc_shorthand and object_desc",
-          "note": "Objects are mapped by the rules in pipeline/checkbooks/detroit/categories.ts; pass-through and grant objects are split by payee."
+          "note": "Objects are mapped by the rules in pipeline/checkbooks/mi-detroit/categories.ts; pass-through and grant objects are split by payee."
         },
         "payees": {
           "sourceId": "detroit-checkbook-fy2020",

@@ -30,7 +30,7 @@
     "censusRatioBand": {
       "min": 0.3,
       "max": 0.7,
-      "justification": "Against Census city government general expenditure (data/places/0203000.json); the one year that overlaps gives 2023 0.47. Census counts the Anchorage School District as part of the city government, so its general expenditure holds the District's own spending ($848 million of $1,699 million in 2023), city payroll and capital outlay, none of which this checkbook lists (it holds only the Municipality's contribution to the District, about $260 million a year, and no capital project payments). In turn the checkbook holds what Census leaves out: transfers between the Municipality's funds, bond principal, Police and Fire retirement benefits paid from trust funds, the self-insured health plan's claims on top of the departments' premiums, and accounting entries. No ACFR comparison: the Municipality publishes its Annual Comprehensive Financial Report on www.muni.org, whose robots.txt disallows Claude's agents (ClaudeBot, anthropic-ai, Claude-Web) on every path; the Federal Audit Clearinghouse's app.fac.gov disallows every path to all agents, and emma.msrb.org answers robots.txt with a 403 (checked December 14, 2026). The ArcGIS items hold no ACFR. This is the band set in pipeline/checkbooks/anchorage/run.ts."
+      "justification": "Against Census city government general expenditure (data/places/0203000.json); the one year that overlaps gives 2023 0.47. Census counts the Anchorage School District as part of the city government, so its general expenditure holds the District's own spending ($848 million of $1,699 million in 2023), city payroll and capital outlay, none of which this checkbook lists (it holds only the Municipality's contribution to the District, about $260 million a year, and no capital project payments). In turn the checkbook holds what Census leaves out: transfers between the Municipality's funds, bond principal, Police and Fire retirement benefits paid from trust funds, the self-insured health plan's claims on top of the departments' premiums, and accounting entries. No ACFR comparison: the Municipality publishes its Annual Comprehensive Financial Report on www.muni.org, whose robots.txt disallows Claude's agents (ClaudeBot, anthropic-ai, Claude-Web) on every path; the Federal Audit Clearinghouse's app.fac.gov disallows every path to all agents, and emma.msrb.org answers robots.txt with a 403 (checked December 14, 2026). The ArcGIS items hold no ACFR. This is the band set in pipeline/checkbooks/ak-anchorage/run.ts."
     }
   },
   "years": [
@@ -2154,7 +2154,7 @@
         "byCategory": {
           "sourceId": "anchorage-open-checkbook-2023",
           "query": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2023'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Business_Area,Fund,G_L_Account&orderByFields=Business_Area,Fund,G_L_Account&resultOffset=0&resultRecordCount=2000&f=json",
-          "note": "The table's statistics query over rows with Duplicate='No' and Fiscal_Year='2023': count and sum of Amount by Business_Area, Fund and G_L_Account, read in 2 pages of 2000 groups (resultOffset). Mapped by the G/L account number with the rules in pipeline/checkbooks/anchorage/categories.ts."
+          "note": "The table's statistics query over rows with Duplicate='No' and Fiscal_Year='2023': count and sum of Amount by Business_Area, Fund and G_L_Account, read in 2 pages of 2000 groups (resultOffset). Mapped by the G/L account number with the rules in pipeline/checkbooks/ak-anchorage/categories.ts."
         },
         "payees": {
           "sourceId": "anchorage-open-checkbook-2023",
@@ -4261,7 +4261,7 @@
         "byCategory": {
           "sourceId": "anchorage-open-checkbook-2024",
           "query": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2024'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Business_Area,Fund,G_L_Account&orderByFields=Business_Area,Fund,G_L_Account&resultOffset=0&resultRecordCount=2000&f=json",
-          "note": "The table's statistics query over rows with Duplicate='No' and Fiscal_Year='2024': count and sum of Amount by Business_Area, Fund and G_L_Account, read in 2 pages of 2000 groups (resultOffset). Mapped by the G/L account number with the rules in pipeline/checkbooks/anchorage/categories.ts."
+          "note": "The table's statistics query over rows with Duplicate='No' and Fiscal_Year='2024': count and sum of Amount by Business_Area, Fund and G_L_Account, read in 2 pages of 2000 groups (resultOffset). Mapped by the G/L account number with the rules in pipeline/checkbooks/ak-anchorage/categories.ts."
         },
         "payees": {
           "sourceId": "anchorage-open-checkbook-2024",
@@ -6398,7 +6398,7 @@
         "byCategory": {
           "sourceId": "anchorage-open-checkbook-2025",
           "query": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0/query?where=Duplicate%3D'No'%20AND%20Fiscal_Year%3D'2025'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Amount%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=Business_Area,Fund,G_L_Account&orderByFields=Business_Area,Fund,G_L_Account&resultOffset=0&resultRecordCount=2000&f=json",
-          "note": "The table's statistics query over rows with Duplicate='No' and Fiscal_Year='2025': count and sum of Amount by Business_Area, Fund and G_L_Account, read in 2 pages of 2000 groups (resultOffset). Mapped by the G/L account number with the rules in pipeline/checkbooks/anchorage/categories.ts."
+          "note": "The table's statistics query over rows with Duplicate='No' and Fiscal_Year='2025': count and sum of Amount by Business_Area, Fund and G_L_Account, read in 2 pages of 2000 groups (resultOffset). Mapped by the G/L account number with the rules in pipeline/checkbooks/ak-anchorage/categories.ts."
         },
         "payees": {
           "sourceId": "anchorage-open-checkbook-2025",

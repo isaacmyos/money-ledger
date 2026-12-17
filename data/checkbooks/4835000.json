@@ -28,7 +28,7 @@
     "censusRatioBand": {
       "min": 0.8,
       "max": 1.3,
-      "justification": "Census city-government general expenditure counts City payroll, which is not in the checkbook; the checkbook holds what Census leaves out of general expenditure or counts as pay: the water and sewer utility, debt principal and short-term note repayments, payroll withholdings passed on, and refunds. The two roughly offset. Observed FY2018-FY2023: 1.09-1.21; FY2024: 0.95, the year Census's fire spending rose from $0.51 billion to $1.20 billion while checkbook payments rose 1%. The drift allowed from the usual ratio is 0.2 for that year. This is the band set in pipeline/checkbooks/houston/run.ts."
+      "justification": "Census city-government general expenditure counts City payroll, which is not in the checkbook; the checkbook holds what Census leaves out of general expenditure or counts as pay: the water and sewer utility, debt principal and short-term note repayments, payroll withholdings passed on, and refunds. The two roughly offset. Observed FY2018-FY2023: 1.09-1.21; FY2024: 0.95, the year Census's fire spending rose from $0.51 billion to $1.20 billion while checkbook payments rose 1%. The drift allowed from the usual ratio is 0.2 for that year. This is the band set in pipeline/checkbooks/tx-houston/run.ts."
     }
   },
   "years": [
@@ -3387,7 +3387,7 @@
         "byCategory": {
           "sourceId": "houston-checkbook-fy2018",
           "query": "https://data.houstontx.gov/dataset/4417c99b-bbba-4ecc-ba60-1a36ff4d8226/resource/970b96f3-7374-4ada-9792-7be990c272b0/download/checkbook-2018.csv: rows summed by GL Account Number and GL Account Description, vendor-account lines folded into their invoice's lines",
-          "note": "Accounts are mapped by the rules in pipeline/checkbooks/houston/categories.ts; grant accounts are split by payee."
+          "note": "Accounts are mapped by the rules in pipeline/checkbooks/tx-houston/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "houston-checkbook-fy2018",
@@ -6806,7 +6806,7 @@
         "byCategory": {
           "sourceId": "houston-checkbook-fy2019",
           "query": "https://data.houstontx.gov/dataset/4417c99b-bbba-4ecc-ba60-1a36ff4d8226/resource/55221fae-507d-4535-aaa8-ac82848c956e/download/checkbook-2019.csv: rows summed by GL Account Number and GL Account Description, vendor-account lines folded into their invoice's lines",
-          "note": "Accounts are mapped by the rules in pipeline/checkbooks/houston/categories.ts; grant accounts are split by payee."
+          "note": "Accounts are mapped by the rules in pipeline/checkbooks/tx-houston/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "houston-checkbook-fy2019",
@@ -10172,7 +10172,7 @@
         "byCategory": {
           "sourceId": "houston-checkbook-fy2020",
           "query": "https://data.houstontx.gov/dataset/4417c99b-bbba-4ecc-ba60-1a36ff4d8226/resource/3e943d91-c03f-4871-a934-9d0b05c09d23/download/checkbook-2020.csv: rows summed by GL Account Number and GL Account Description, vendor-account lines folded into their invoice's lines",
-          "note": "Accounts are mapped by the rules in pipeline/checkbooks/houston/categories.ts; grant accounts are split by payee."
+          "note": "Accounts are mapped by the rules in pipeline/checkbooks/tx-houston/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "houston-checkbook-fy2020",
@@ -13481,7 +13481,7 @@
         "byCategory": {
           "sourceId": "houston-checkbook-fy2021",
           "query": "https://data.houstontx.gov/dataset/4417c99b-bbba-4ecc-ba60-1a36ff4d8226/resource/c215e952-dcdf-4313-b707-f6720eb5767c/download/checkbook-2021.csv: rows summed by GL Account Number and GL Account Description, vendor-account lines folded into their invoice's lines",
-          "note": "Accounts are mapped by the rules in pipeline/checkbooks/houston/categories.ts; grant accounts are split by payee."
+          "note": "Accounts are mapped by the rules in pipeline/checkbooks/tx-houston/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "houston-checkbook-fy2021",
@@ -16861,7 +16861,7 @@
         "byCategory": {
           "sourceId": "houston-checkbook-fy2022",
           "query": "https://data.houstontx.gov/dataset/4417c99b-bbba-4ecc-ba60-1a36ff4d8226/resource/9824304c-c11d-48bb-88d8-8870396d06b4/download/checkbook-2022.csv: rows summed by GL Account Number and GL Account Description, vendor-account lines folded into their invoice's lines",
-          "note": "Accounts are mapped by the rules in pipeline/checkbooks/houston/categories.ts; grant accounts are split by payee."
+          "note": "Accounts are mapped by the rules in pipeline/checkbooks/tx-houston/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "houston-checkbook-fy2022",
@@ -20223,7 +20223,7 @@
         "byCategory": {
           "sourceId": "houston-checkbook-fy2023",
           "query": "https://data.houstontx.gov/dataset/4417c99b-bbba-4ecc-ba60-1a36ff4d8226/resource/95120746-428c-4f7b-a601-fa46270c976e/download/checkbook-2023.csv: rows summed by GL Account Number and GL Account Description, vendor-account lines folded into their invoice's lines",
-          "note": "Accounts are mapped by the rules in pipeline/checkbooks/houston/categories.ts; grant accounts are split by payee."
+          "note": "Accounts are mapped by the rules in pipeline/checkbooks/tx-houston/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "houston-checkbook-fy2023",
@@ -23574,7 +23574,7 @@
         "byCategory": {
           "sourceId": "houston-checkbook-fy2024",
           "query": "https://data.houstontx.gov/dataset/4417c99b-bbba-4ecc-ba60-1a36ff4d8226/resource/e625535f-4e24-4527-a234-9e6f4ef93e3f/download/checkbook-2024.csv: rows summed by GL Account Number and GL Account Description, vendor-account lines folded into their invoice's lines",
-          "note": "Accounts are mapped by the rules in pipeline/checkbooks/houston/categories.ts; grant accounts are split by payee."
+          "note": "Accounts are mapped by the rules in pipeline/checkbooks/tx-houston/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "houston-checkbook-fy2024",
@@ -26936,7 +26936,7 @@
         "byCategory": {
           "sourceId": "houston-checkbook-fy2025",
           "query": "https://data.houstontx.gov/dataset/4417c99b-bbba-4ecc-ba60-1a36ff4d8226/resource/f8f743f5-d190-4d5a-b183-027082dc088f/download/checkbook-2025.csv: rows summed by GL Account Number and GL Account Description, vendor-account lines folded into their invoice's lines",
-          "note": "Accounts are mapped by the rules in pipeline/checkbooks/houston/categories.ts; grant accounts are split by payee."
+          "note": "Accounts are mapped by the rules in pipeline/checkbooks/tx-houston/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "houston-checkbook-fy2025",
@@ -30258,7 +30258,7 @@
         "byCategory": {
           "sourceId": "houston-checkbook-fy2026",
           "query": "https://data.houstontx.gov/dataset/4417c99b-bbba-4ecc-ba60-1a36ff4d8226/resource/371cca67-de22-4207-b5af-31cb3d567f04/download/checkbook-2026.csv: rows summed by GL Account Number and GL Account Description, vendor-account lines folded into their invoice's lines",
-          "note": "Accounts are mapped by the rules in pipeline/checkbooks/houston/categories.ts; grant accounts are split by payee."
+          "note": "Accounts are mapped by the rules in pipeline/checkbooks/tx-houston/categories.ts; grant accounts are split by payee."
         },
         "payees": {
           "sourceId": "houston-checkbook-fy2026",

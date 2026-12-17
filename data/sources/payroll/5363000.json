@@ -2,7 +2,7 @@
   {
     "id": "payroll-seattle-counts",
     "name": "City of Seattle, City of Seattle Wage Data",
-    "dataset": "How many distinct name pairs the file holds, counted on the City's server (this is that query's address); a second query counts name pairs on more than one row by rows, departments and titles, and a third the rows, hourly rates, departments and titles. Counts only: no name is returned. data/raw-manifests/payroll-seattle.json lists each query's address and SHA-256.",
+    "dataset": "How many distinct name pairs the file holds, counted on the City's server (this is that query's address); a second query counts name pairs on more than one row by rows, departments and titles, and a third the rows, hourly rates, departments and titles. Counts only: no name is returned. data/raw-manifests/payroll/5363000.json lists each query's address and SHA-256.",
     "url": "https://data.seattle.gov/resource/2khk-5ukd.json?%24query=SELECT%20last_name%2C%20first_name%2C%20count%28*%29%20AS%20c%20GROUP%20BY%20last_name%2C%20first_name%20%7C%3E%20SELECT%20count%28*%29%20AS%20names%2C%20sum%28c%29%20AS%20n",
     "coversYear": 2026,
     "retrieved": "2026-12-15",

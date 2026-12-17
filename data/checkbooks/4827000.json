@@ -37,7 +37,7 @@
     ],
     "sourceTotal": {
       "kind": "none",
-      "reason": "The City publishes no dollar total for its payment registers: the FY2023-FY2026 workbooks print only their row count and payment date range (both checked), and FY2021-FY2022 print nothing above the header. The yearly totals are summed by hand in tests/checkbooks/fortworth.test.ts."
+      "reason": "The City publishes no dollar total for its payment registers: the FY2023-FY2026 workbooks print only their row count and payment date range (both checked), and FY2021-FY2022 print nothing above the header. The yearly totals are summed by hand in tests/checkbooks/tx-fort-worth.test.ts."
     },
     "scope": {
       "includes": [
@@ -57,7 +57,7 @@
     "censusRatioBand": {
       "min": 0.75,
       "max": 1.2,
-      "justification": "Census city-government general expenditure counts the City's payroll (net pay is not in the register) and leaves out the water and sewer utility's spending (Census counts it as utility expenditure), debt principal and money passed on for others. The register holds what Census leaves out: the water and sewer fund's purchases and capital work, bond principal and interest paid to the paying agent, taxes, court costs and hotel tax passed on, and payroll withholdings sent on (retirement contributions to the Employees' Retirement Fund, federal taxes, benefit plans), which stand in for part of payroll. The two roughly offset, so the register sits near Census, between three quarters and six fifths of it. This is the band set in pipeline/checkbooks/fortworth/run.ts."
+      "justification": "Census city-government general expenditure counts the City's payroll (net pay is not in the register) and leaves out the water and sewer utility's spending (Census counts it as utility expenditure), debt principal and money passed on for others. The register holds what Census leaves out: the water and sewer fund's purchases and capital work, bond principal and interest paid to the paying agent, taxes, court costs and hotel tax passed on, and payroll withholdings sent on (retirement contributions to the Employees' Retirement Fund, federal taxes, benefit plans), which stand in for part of payroll. The two roughly offset, so the register sits near Census, between three quarters and six fifths of it. This is the band set in pipeline/checkbooks/tx-fort-worth/run.ts."
     }
   },
   "years": [
@@ -3091,7 +3091,7 @@
         "byCategory": {
           "sourceId": "fortworth-payment-register-2021",
           "query": "https://www.fortworthtexas.gov/files/assets/public/v/1/finance/documents/accounts-payable/fiscal-year-2021.xlsx: rows below the header with Payment Status \"Paid\", Amount summed by Account and Acct Descr",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/fortworth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/tx-fort-worth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
         },
         "payees": {
           "sourceId": "fortworth-payment-register-2021",
@@ -6206,7 +6206,7 @@
         "byCategory": {
           "sourceId": "fortworth-payment-register-2022",
           "query": "https://www.fortworthtexas.gov/files/assets/public/v/1/finance/documents/accounts-payable/fiscal_2022.xlsx: rows below the header with Payment Status \"Paid\", Amount summed by Account and Acct Descr",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/fortworth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/tx-fort-worth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
         },
         "payees": {
           "sourceId": "fortworth-payment-register-2022",
@@ -9303,7 +9303,7 @@
         "byCategory": {
           "sourceId": "fortworth-payment-register-2023",
           "query": "https://www.fortworthtexas.gov/files/assets/public/v/3/finance/documents/accounts-payable/fiscal-2023.xlsx: rows below the header with Payment Status \"Paid\", Amount summed by Account and Acct Descr",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/fortworth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/tx-fort-worth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
         },
         "payees": {
           "sourceId": "fortworth-payment-register-2023",
@@ -12408,7 +12408,7 @@
         "byCategory": {
           "sourceId": "fortworth-payment-register-2024",
           "query": "https://www.fortworthtexas.gov/files/assets/public/v/1/finance/documents/accounts-payable/z_ap_checkbook-fy24-vchrlines.xlsx: rows below the header with Payment Status \"Paid\", Amount summed by Account and Acct Descr",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/fortworth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/tx-fort-worth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
         },
         "payees": {
           "sourceId": "fortworth-payment-register-2024",
@@ -15571,7 +15571,7 @@
         "byCategory": {
           "sourceId": "fortworth-payment-register-2025",
           "query": "https://www.fortworthtexas.gov/files/assets/public/v/1/finance/documents/accounts-payable/z_ap_checkbook-fy25-vchrlines.xlsx: rows below the header with Payment Status \"Paid\", Amount summed by Account and Acct Descr",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/fortworth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/tx-fort-worth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
         },
         "payees": {
           "sourceId": "fortworth-payment-register-2025",
@@ -18739,7 +18739,7 @@
         "byCategory": {
           "sourceId": "fortworth-payment-register-2026",
           "query": "https://www.fortworthtexas.gov/files/assets/public/v/1/finance/documents/accounts-payable/fy2026-yearly-register/z_ap_checkbook-fy26_ran-2026.11.24.xlsx: rows below the header with Payment Status \"Paid\", Amount summed by Account and Acct Descr",
-          "note": "Categories are mapped by the rules in pipeline/checkbooks/fortworth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/tx-fort-worth/categories.ts; grant-fund, incentive and contractual accounts are split by fund and payee."
         },
         "payees": {
           "sourceId": "fortworth-payment-register-2026",

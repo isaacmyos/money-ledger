@@ -56,7 +56,7 @@
     "censusRatioBand": {
       "min": 0.5,
       "max": 0.9,
-      "justification": "Census general expenditure counts City payroll, which is paid outside the Payments dataset, and leaves out the water and sewer utilities, debt principal, the City's contributions to its own pension funds and payroll deductions forwarded to third parties, which the Payments dataset includes. Observed 2022-2023: 0.65-0.67. This is the band set in pipeline/checkbooks/chicago/run.ts."
+      "justification": "Census general expenditure counts City payroll, which is paid outside the Payments dataset, and leaves out the water and sewer utilities, debt principal, the City's contributions to its own pension funds and payroll deductions forwarded to third parties, which the Payments dataset includes. Observed 2022-2023: 0.65-0.67. This is the band set in pipeline/checkbooks/il-chicago/run.ts."
     }
   },
   "years": [
@@ -1623,7 +1623,7 @@
         "byCategory": {
           "sourceId": "chicago-payments-fy2022",
           "query": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20department_name%20AS%20dept%2C%20contract_number%20AS%20contract_no%2C%20vendor_name%20AS%20payee%2C%20substring(voucher_number%2C%201%2C%204)%20AS%20voucher_prefix%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2022'%20OR%20check_date%20like%20'%25%2F2022')%20GROUP%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20ORDER%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20LIMIT%201000000",
-          "note": "Each contract's type comes from the Contracts dataset; contract types, direct vouchers and payees are mapped by the rules in pipeline/checkbooks/chicago/categories.ts."
+          "note": "Each contract's type comes from the Contracts dataset; contract types, direct vouchers and payees are mapped by the rules in pipeline/checkbooks/il-chicago/categories.ts."
         },
         "payees": {
           "sourceId": "chicago-payments-fy2022",
@@ -3187,7 +3187,7 @@
         "byCategory": {
           "sourceId": "chicago-payments-fy2023",
           "query": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20department_name%20AS%20dept%2C%20contract_number%20AS%20contract_no%2C%20vendor_name%20AS%20payee%2C%20substring(voucher_number%2C%201%2C%204)%20AS%20voucher_prefix%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2023'%20OR%20check_date%20like%20'%25%2F2023')%20GROUP%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20ORDER%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20LIMIT%201000000",
-          "note": "Each contract's type comes from the Contracts dataset; contract types, direct vouchers and payees are mapped by the rules in pipeline/checkbooks/chicago/categories.ts."
+          "note": "Each contract's type comes from the Contracts dataset; contract types, direct vouchers and payees are mapped by the rules in pipeline/checkbooks/il-chicago/categories.ts."
         },
         "payees": {
           "sourceId": "chicago-payments-fy2023",
@@ -4774,7 +4774,7 @@
         "byCategory": {
           "sourceId": "chicago-payments-fy2024",
           "query": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20department_name%20AS%20dept%2C%20contract_number%20AS%20contract_no%2C%20vendor_name%20AS%20payee%2C%20substring(voucher_number%2C%201%2C%204)%20AS%20voucher_prefix%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2024'%20OR%20check_date%20like%20'%25%2F2024')%20GROUP%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20ORDER%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20LIMIT%201000000",
-          "note": "Each contract's type comes from the Contracts dataset; contract types, direct vouchers and payees are mapped by the rules in pipeline/checkbooks/chicago/categories.ts."
+          "note": "Each contract's type comes from the Contracts dataset; contract types, direct vouchers and payees are mapped by the rules in pipeline/checkbooks/il-chicago/categories.ts."
         },
         "payees": {
           "sourceId": "chicago-payments-fy2024",
@@ -6374,7 +6374,7 @@
         "byCategory": {
           "sourceId": "chicago-payments-fy2025",
           "query": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20department_name%20AS%20dept%2C%20contract_number%20AS%20contract_no%2C%20vendor_name%20AS%20payee%2C%20substring(voucher_number%2C%201%2C%204)%20AS%20voucher_prefix%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2025'%20OR%20check_date%20like%20'%25%2F2025')%20GROUP%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20ORDER%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20LIMIT%201000000",
-          "note": "Each contract's type comes from the Contracts dataset; contract types, direct vouchers and payees are mapped by the rules in pipeline/checkbooks/chicago/categories.ts."
+          "note": "Each contract's type comes from the Contracts dataset; contract types, direct vouchers and payees are mapped by the rules in pipeline/checkbooks/il-chicago/categories.ts."
         },
         "payees": {
           "sourceId": "chicago-payments-fy2025",

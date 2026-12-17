@@ -19,7 +19,7 @@ const CSV_ID = "c62d666e-27ea-4c03-9cb1-d3a81a1fb641";
 const DICT_ID = "6dc98699-e7fe-454b-8d52-9afb38e31809";
 const PUBLISHER = "City of Boston, Office of Budget Management";
 const TERMS =
-  'Open Data Commons Public Domain Dedication and License (PDDL), the dataset\'s license on Analyze Boston. The City of Boston\'s Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say "By using Boston.gov or any digital City service, you agree to our Terms of Use" and ask the user to "indemnify, hold harmless, and assume the defense of the City"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). The package was read through the CKAN API (reviewed exemption in pipeline/lib/robots.ts). Nothing was clicked or submitted.';
+  'Open Data Commons Public Domain Dedication and License (PDDL), the dataset\'s license on Analyze Boston. The City of Boston\'s Terms of Use (https://www.boston.gov/government/cabinets/innovation-and-technology/terms-use-and-privacy-policy-city-boston-digital) say "By using Boston.gov or any digital City service, you agree to our Terms of Use" and ask the user to "indemnify, hold harmless, and assume the defense of the City"; they were accepted by the site owner on December 15, 2026 (docs/data-terms.md, class B). The package was read through the CKAN API (reviewed exemption in pipeline/lib/fetch/robots.ts). Nothing was clicked or submitted.';
 
 const packageShow = z.object({
   success: z.literal(true),

@@ -32,7 +32,7 @@
   {
     "id": "payroll-nashville-earnings-rows",
     "name": "Metropolitan Government of Nashville and Davidson County, Metro Government Employee Earnings",
-    "dataset": "Every row of the table, fiscal 2015 to 2025, without names, in 153 pages of 2,000 rows by OBJECTID (resultOffset 0 to 304,000; this is the first page's address), with a person key computed on Metro's server: the lowest OBJECTID among the rows with the same name. data/raw-manifests/payroll-nashville.json lists each page's SHA-256.",
+    "dataset": "Every row of the table, fiscal 2015 to 2025, without names, in 153 pages of 2,000 rows by OBJECTID (resultOffset 0 to 304,000; this is the first page's address), with a person key computed on Metro's server: the lowest OBJECTID among the rows with the same name. data/raw-manifests/payroll/4752004.json lists each page's SHA-256.",
     "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Government_Employee_Earnings_Table_view/FeatureServer/0/queryAnalytic?where=1%3D1&outFields=OBJECTID%2CFiscal_Year%2CHome_Business_Unit%2CJob_Class%2CRegular_Pay%2COvertime_Pay%2CSupplemental_Pay%2CLongevity%2CBonuses%2CPayouts%2COther_Pay%2CTotal_Pay&outAnalytics=%5B%7B%22analyticType%22%3A%22MIN%22%2C%22onAnalyticField%22%3A%22OBJECTID%22%2C%22analyticParameters%22%3A%7B%22partitionBy%22%3A%22Employee_Name%22%7D%2C%22outAnalyticFieldName%22%3A%22person_key%22%7D%5D&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&dataFormat=json&f=json",
     "coversYear": 2025,
     "retrieved": "2026-12-15",
