@@ -107,6 +107,8 @@ import { payrollPages } from "./payroll.ts";
 import { payeePages } from "./payees.ts";
 import { grantsPage } from "./grants.ts";
 import { contractsPage } from "./contracts.ts";
+import { taxBreaksLine, taxBreaksPage } from "./tax-breaks.ts";
+import { capitalPage } from "./capital.ts";
 import { agencyPages } from "./agencies.ts";
 import { localGapTab, localPages, localTab } from "./local.ts";
 import { agenciesGapTab, budgetGapTab, gapFor, gapSentence, seeIt } from "./gap-tabs.ts";
@@ -852,6 +854,7 @@ function renderCategoryTab(c: Context, kind: "spending" | "revenue"): string {
   const body = `${head}${stack(
     grid(2, hundred, trendCard(c, kind)),
     kind === "revenue" ? revenueMix(c) : responsibilities(c),
+    kind === "revenue" ? taxBreaksLine(c) : "",
     everyRow(c, kind),
     kind === "revenue" ? federalAidPointer(c) : "",
   )}`;
@@ -1364,6 +1367,23 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
         pages.push({
           path: contracts.path,
           html: frame(c, "agencies", contracts.title, contracts.description, contracts.body),
+        });
+      // Tax breaks, under the Revenue tab: a state's tax expenditure report (pages/tax-breaks.ts).
+      const taxBreaks =
+        tab.key === "revenue" && c.scope === "state_government" && html !== ""
+          ? taxBreaksPage(c)
+          : null;
+      if (taxBreaks !== null)
+        pages.push({
+          path: taxBreaks.path,
+          html: frame(c, "revenue", taxBreaks.title, taxBreaks.description, taxBreaks.body),
+        });
+      // Capital budgets, plans and projects, under the Budget tab (pages/capital.ts).
+      const capital = tab.key === "budget" && html !== "" ? capitalPage(c) : null;
+      if (capital !== null)
+        pages.push({
+          path: capital.path,
+          html: frame(c, "budget", capital.title, capital.description, capital.body),
         });
       // The payee ledger's pages under the Payees tab: every payee, and the largest payees.
       const checkbook = tab.key === "agencies" ? extras(data, file).checkbook : null;

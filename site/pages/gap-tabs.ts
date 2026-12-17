@@ -11,6 +11,7 @@ import type { Context } from "./place.ts";
 import { cityGovernment, possessiveName } from "./names.ts";
 import { grantsFile, grantsHref } from "./grants.ts";
 import { contractsLine } from "./contracts.ts";
+import { capitalLine } from "./capital.ts";
 import { tabsFor, type TabKey } from "./tabs.ts";
 
 /** The reader-facing reason a place has no checkbook, budget or payroll file, if one is recorded. */
@@ -110,6 +111,9 @@ function instead(c: Context, dataset: GapDataset): string {
   // The place's own contract data, or why it isn't here (pages/contracts.ts).
   const contracts = dataset === "checkbook" ? contractsLine(c) : "";
   if (contracts !== "") items.push(`<li>${contracts.replace(/^<p[^>]*>|<\/p>$/g, "")}</li>`);
+  // The place's own capital budget data, or why it isn't here (pages/capital.ts).
+  const capital = dataset === "budget" ? capitalLine(c) : "";
+  if (capital !== "") items.push(`<li>${capital.replace(/^<p[^>]*>|<\/p>$/g, "")}</li>`);
   items.push(
     link("sources", "Sources", "Every dataset behind these pages, and what each covers: ", "."),
   );

@@ -28,6 +28,8 @@ import { leadYear, localFile, localHref, localPlan, typeWord } from "./local.ts"
 import { placeSearchPath } from "./place-search-path.ts";
 import { grantsFile, grantsHref } from "./grants.ts";
 import { contractsFile, contractsHref, contractsTitle } from "./contracts-data.ts";
+import { rowAnchor, taxBreaksFile, taxBreaksHref } from "./tax-breaks-data.ts";
+import { capitalFile, capitalHref, capitalTitle } from "./capital-data.ts";
 import { depthSearchRows } from "./findings-depth.ts";
 import { agencyFilterHref, payeeLedger, payeePageHref, payeePlan, payeesHref } from "./payees.ts";
 import {
@@ -233,6 +235,25 @@ function buildIndex(data: SiteData, file: PlaceFile): PlaceIndex | null {
       contractsTitle(contracts),
       "Payees tab, contracts by year, agency and vendor",
       contractsHref({ file }),
+    ]);
+  // A state's tax expenditure report, and each tax break in it, by its row on the page.
+  const taxBreaks = taxBreaksFile(data, file.place.id);
+  if (taxBreaks !== null) {
+    const href = taxBreaksHref({ file });
+    rows.push(["t", "Tax breaks", "Revenue tab, the state's tax expenditure report", href]);
+    for (const t of taxBreaks.tables)
+      t.rows.forEach((r, i) =>
+        rows.push(["t", r.name, `Tax break, ${t.tax}`, `${href}#${rowAnchor(t, i)}`]),
+      );
+  }
+  // The place's own capital budget, plan or projects.
+  const capital = capitalFile(data, file.place.id);
+  if (capital !== null)
+    rows.push([
+      "t",
+      capitalTitle(capital),
+      "Budget tab, capital projects by year and agency",
+      capitalHref({ file }),
     ]);
   if (find.j !== undefined && p !== null)
     rows.push(["t", `Every ${p.labels.job.one}`, "Workforce tab, the whole list", find.j]);

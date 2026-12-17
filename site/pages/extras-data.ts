@@ -11,6 +11,8 @@ import type {
 import type { PayeeLedgerFile } from "../../schema/checkbook-payees.ts";
 import type { GrantsFile } from "../../schema/grants.ts";
 import type { ContractsFile } from "../../schema/contracts.ts";
+import type { TaxBreaksFile } from "../../schema/tax-breaks.ts";
+import type { CapitalFile } from "../../schema/capital.ts";
 import type { SubrecipientsFile } from "../../schema/subrecipients.ts";
 import type { AuditorReportsFile } from "../../schema/auditor-reports.ts";
 import type { CheckbookFile } from "../../schema/checkbook.ts";
@@ -45,6 +47,10 @@ export interface ExtraData {
   grants?: ReadonlyMap<string, GrantsFile>;
   /** A place's own contract or purchasing data (data/contracts/), where it is built. */
   contracts?: ReadonlyMap<string, ContractsFile>;
+  /** A state's tax expenditure report (data/tax-breaks/), where it is built. */
+  taxBreaks?: ReadonlyMap<string, TaxBreaksFile>;
+  /** A place's own capital budget, plan or projects (data/capital/), where it is built. */
+  capital?: ReadonlyMap<string, CapitalFile>;
   /** Single audits of the organizations a place passed federal money to (data/subrecipients/). */
   subrecipients?: ReadonlyMap<string, SubrecipientsFile>;
   /** A state's own auditor's recent reports (data/auditor-reports/), where the list is readable. */

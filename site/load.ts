@@ -41,6 +41,8 @@ import { validatePayrollFile, type PayrollFile } from "../schema/payroll.ts";
 import { validateLocalFile } from "../schema/local.ts";
 import { validateGrantsFile, type GrantsFile } from "../schema/grants.ts";
 import { validateContractsFile, type ContractsFile } from "../schema/contracts.ts";
+import { validateTaxBreaksFile, type TaxBreaksFile } from "../schema/tax-breaks.ts";
+import { validateCapitalFile, type CapitalFile } from "../schema/capital.ts";
 import { validateSubrecipientsFile, type SubrecipientsFile } from "../schema/subrecipients.ts";
 import { validateAuditorReportsFile, type AuditorReportsFile } from "../schema/auditor-reports.ts";
 import { validateAgencyCrosswalk, type AgencyCrosswalk } from "../schema/agencies.ts";
@@ -312,6 +314,9 @@ async function loadExtras(
   const grantFiles = read<GrantsFile>("grants", validateGrantsFile);
   // Contracts and purchasing (data/contracts/), for the Contracts page under the Payees tab.
   const contractFiles = read<ContractsFile>("contracts", validateContractsFile);
+  // Tax expenditure reports (data/tax-breaks/) and capital budgets (data/capital/).
+  const taxBreakFiles = read<TaxBreaksFile>("tax-breaks", validateTaxBreaksFile);
+  const capitalFiles = read<CapitalFile>("capital", validateCapitalFile);
   // Subrecipients' single audits and state auditors' report indexes, for the Audits page.
   const subFiles = read<SubrecipientsFile>("subrecipients", validateSubrecipientsFile);
   const reportFiles = read<AuditorReportsFile>("auditor-reports", validateAuditorReportsFile);
@@ -384,6 +389,8 @@ async function loadExtras(
     payees: new Map(payees),
     grants: new Map(await grantFiles),
     contracts: new Map(await contractFiles),
+    taxBreaks: new Map(await taxBreakFiles),
+    capital: new Map(await capitalFiles),
     subrecipients: new Map(await subFiles),
     auditorReports: new Map(await reportFiles),
     workforce: new Map(workforce),

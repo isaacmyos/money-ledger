@@ -17,6 +17,7 @@ import { payeeLedger, payeePlan, payeesHref } from "../pages/payees.ts";
 import { askGrants, type AskGrants } from "./grants-facts.ts";
 import { askAudits, type AskAudits } from "./audits-facts.ts";
 import { askContracts, type AskContracts } from "./contracts-facts.ts";
+import { askTaxBreaks, type AskTaxBreaks } from "./tax-breaks-facts.ts";
 import { askLocal, type AskLocal } from "./local-facts.ts";
 import { askAgencies, type AskAgencies } from "./agency-facts.ts";
 import { deflator } from "../pages/inflation.ts";
@@ -281,6 +282,8 @@ export interface AskPlace extends AskIndexEntry {
   audits?: AskAudits | null;
   /** Its own contract or purchasing data, or why it isn't here (get_contracts). */
   contracts?: AskContracts | null;
+  /** A state's tax expenditure report, or why it isn't here (get_tax_breaks). */
+  taxBreaks?: AskTaxBreaks | null;
   sourcesPage: string;
 }
 
@@ -868,6 +871,7 @@ function placeOf(data: SiteData, file: PlaceFile, entry: AskIndexEntry): AskPlac
     grants: file.place.kind === "federal" ? null : askGrants(data, file),
     audits: file.place.kind === "federal" ? null : askAudits(data, file),
     contracts: file.place.kind === "federal" ? null : askContracts(data, file),
+    taxBreaks: askTaxBreaks(data, file),
   };
 }
 

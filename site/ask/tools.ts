@@ -19,6 +19,7 @@ import type {
 import { getLocal, LOCAL_TOOL } from "./local.ts";
 import { grantsResult } from "./grants-tool.ts";
 import { contractsResult } from "./contracts-tool.ts";
+import { taxBreaksResult } from "./tax-breaks-tool.ts";
 import { auditsResult } from "./audits-tool.ts";
 import { AGENCY_TOOL, getAgency } from "./agency.ts";
 import type { AskAgencies } from "./agency-facts.ts";
@@ -656,6 +657,26 @@ export function getContracts(facts: Facts, input: Record<string, unknown>): Tool
     };
   const year = clampInt(input["year"], 1900, 2100, 0);
   return contractsResult(place.name, place.contracts, year === 0 ? null : year, dollars);
+}
+
+// ---------- tax breaks ----------
+
+export function getTaxBreaks(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const place = load(facts, input["place"]);
+  if ("error" in place) return place;
+  if (place.kind !== "state")
+    return { error: `Tax expenditure reports are a state's; ${place.name} is not a state.` };
+  if (place.taxBreaks === undefined || place.taxBreaks === null)
+    return {
+      error: `The site has no tax expenditure report for ${place.name}, and no recorded reason; it may not have been read yet.`,
+    };
+  return taxBreaksResult(
+    place.name,
+    place.taxBreaks,
+    str(input["search"], 60),
+    str(input["tax"], 60),
+    dollars,
+  );
 }
 
 // ---------- what auditors found ----------
@@ -1608,6 +1629,23 @@ export const TOOL_DEFS: readonly ToolDef[] = [
     },
   },
   {
+    name: "get_tax_breaks",
+    description:
+      "A state's tax breaks (exemptions, exclusions, deductions, credits and special rates), from its own tax expenditure report where the site has it: the report, its definitions in its own words, its words on adding estimates, and the tax breaks asked about (by a word in their names, or by tax), or each tax's largest, with the revenue each is estimated to forgo by year. Estimates are never added up: a total only where the report prints one, with its caveat. Never add or compare two states' reports. Where the site has none, says why.",
+    input_schema: {
+      type: "object",
+      properties: {
+        place,
+        search: {
+          type: "string",
+          description: 'Words in the tax break\'s name, such as "film" or "social security".',
+        },
+        tax: { type: "string", description: 'A tax, such as "sales" or "income".' },
+      },
+      required: ["place"],
+    },
+  },
+  {
     name: "get_audits",
     description:
       "What auditors found for a state or city, from three records kept apart: its own federal single audits (findings, material weaknesses, repeat findings, questioned costs), the single audits of the nonprofits, local governments and other organizations it passed federal money to (by audit year, with the largest that reported findings; only those big enough to need a single audit, and federal money only), and, for a state, its own auditor's latest reports where the site lists them. Records, not scores; never add the three together.",
@@ -1700,6 +1738,7 @@ const RUN: Record<string, (facts: Facts, input: Record<string, unknown>) => Tool
   get_grants: getGrants,
   get_audits: getAudits,
   get_contracts: getContracts,
+  get_tax_breaks: getTaxBreaks,
   compare_places: comparePlaces,
   rank_places: rankPlaces,
   why_missing: whyMissing,
@@ -1730,6 +1769,8 @@ export function stepLabel(name: string, input: Record<string, unknown>): string 
       return `Looked up grants ${p} made to organizations`;
     case "get_contracts":
       return `Looked up ${p}'s contracts`;
+    case "get_tax_breaks":
+      return `Read ${p}'s tax expenditure report`;
     case "get_audits":
       return `Looked up what auditors found for ${p}`;
     case "get_federal_money":
