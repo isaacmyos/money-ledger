@@ -3,7 +3,7 @@
 // figure (figure({ receipt })), so tapping a number shows its value and its source together.
 import type { Source, SourceRef } from "../../../schema/types.ts";
 import { date } from "../format.ts";
-import { esc, stableId } from "../html.ts";
+import { cleanText, esc, stableId } from "../html.ts";
 import { icon } from "../icons.ts";
 import { popover } from "../popover.ts";
 import { noteHtml } from "../words.ts";
@@ -26,16 +26,13 @@ function row(key: string, value: string): string {
  * The source's name, table, lines, fingerprint, note and link, as phrasing content for a popover.
  * Receipts that point to a mapping table must be resolved (items filled in) before they get here.
  */
-/** Runs of spaces in a source's own text ("<sha256>  <path>") collapse, as HTML would show them. */
-const squeeze = (t: string): string => t.replace(/ {2,}/g, " ");
-
 export function receiptBody(source: Source, ref: SourceRef): string {
   const fingerprint =
     source.sha256 === null
       ? "Not recorded yet"
       : `<span class="mono" title="${esc(source.sha256)}">${esc(source.sha256.slice(0, 12))}</span>`;
   const rows = [
-    row("Table", noteHtml(squeeze(source.dataset), { urls: false })),
+    row("Table", noteHtml(cleanText(source.dataset), { urls: false })),
     row("Covers", esc(String(source.coversYear))),
     ref.items.length === 0
       ? ""
@@ -47,7 +44,7 @@ export function receiptBody(source: Source, ref: SourceRef): string {
   const note =
     ref.note === undefined
       ? ""
-      : `<span class="pop-text">${noteHtml(squeeze(ref.note), { urls: false })}</span>`;
+      : `<span class="pop-text">${noteHtml(cleanText(ref.note), { urls: false })}</span>`;
   return `<span class="pop-title">${esc(source.name)}</span>
 <span class="pop-rows">${rows}</span>${note}
 <a class="pop-link" href="${esc(source.url)}">Open the source${icon("external")}</a>`;

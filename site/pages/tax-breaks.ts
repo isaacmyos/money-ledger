@@ -8,9 +8,8 @@
 // of different states are never added or compared: their definitions differ.
 import type { TaxBreakRow, TaxBreaksFile, TaxBreakTable } from "../../schema/tax-breaks.ts";
 import { card, grid, note, pageHead, stack } from "../ui/components/kit.ts";
-import { count, money } from "../ui/format.ts";
+import { count, dateWords, money } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
-import { reportDateWords } from "./findings-depth-data.ts";
 import { seeIt } from "./gap-tabs.ts";
 import type { Context } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
@@ -101,10 +100,7 @@ function reportCard(c: Context, f: TaxBreaksFile): string {
   const rows = [
     ["Report", `<a href="${esc(r.pageUrl)}">${esc(r.title)}</a>`],
     ["Published by", esc(r.publisher)],
-    [
-      "Edition",
-      `${r.edition}${r.published === null ? "" : `, ${esc(reportDateWords(r.published))}`}`,
-    ],
+    ["Edition", `${r.edition}${r.published === null ? "" : `, ${esc(dateWords(r.published))}`}`],
     [
       "Lines",
       `${esc(count(taxBreakCount(f)))} in ${esc(count(f.tables.length))} ${f.tables.length === 1 ? "tax" : "taxes"}`,

@@ -8,7 +8,6 @@ import type { AuditorReport, AuditorReportsFile } from "../../schema/auditor-rep
 import type { PassThroughName, SubrecipientsFile } from "../../schema/subrecipients.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { agencyKey } from "../../pipeline/agencies/normalize.ts";
-import { MONTHS } from "../../pipeline/lib/months.ts";
 import type { SiteData } from "./data.ts";
 import { extraData } from "./extras-data.ts";
 
@@ -18,15 +17,6 @@ export function subrecipientsOf(data: SiteData, placeId: string): SubrecipientsF
 
 export function auditorReportsOf(data: SiteData, placeId: string): AuditorReportsFile | null {
   return extraData(data).auditorReports?.get(placeId) ?? null;
-}
-
-/** "2026-12-10" -> "December 10, 2026"; "2026-11" -> "November 2026"; "2026" stays. */
-export function reportDateWords(d: string): string {
-  const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(d);
-  if (m === null) return d;
-  const month = m[2] === undefined ? undefined : MONTHS[Number(m[2]) - 1];
-  if (month === undefined) return m[1]!;
-  return m[3] === undefined ? `${month} ${m[1]}` : `${month} ${Number(m[3])}, ${m[1]}`;
 }
 
 /** The words the crosswalk sets aside for a place (pipeline/agencies/layers.ts). */

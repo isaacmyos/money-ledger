@@ -6,6 +6,7 @@ import {
   compare,
   count,
   date,
+  dateWords,
   fiscalYear,
   money,
   people,
@@ -241,6 +242,13 @@ describe("dates", () => {
   it("refuses things that aren't dates", () => {
     expect(() => date("yesterday")).toThrow(RangeError);
     expect(() => date("2026-13-01")).toThrow(RangeError);
+  });
+  it("says a source's date only as precisely as the source gives it", () => {
+    expect(dateWords("2026-12-10")).toBe("December 10, 2026");
+    expect(dateWords("2026-11")).toBe("November 2026");
+    expect(dateWords("2026")).toBe("2026");
+    expect(dateWords("2026-13")).toBe("2026");
+    expect(dateWords("Spring 2026")).toBe("Spring 2026");
   });
 });
 

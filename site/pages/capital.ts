@@ -10,7 +10,7 @@
 import type { AgencyEntry } from "../../schema/agencies.ts";
 import type { CapitalDataset, CapitalPeriod, CapitalProject } from "../../schema/capital.ts";
 import { card, grid, note, pageHead, stack } from "../ui/components/kit.ts";
-import { count, money } from "../ui/format.ts";
+import { count, dateWords, money } from "../ui/format.ts";
 import { dataRow, dataTable, linkOr, muted } from "../ui/components/data-table.ts";
 import { esc, escText } from "../ui/html.ts";
 import { agencyPageHref } from "./agencies-paths.ts";
@@ -25,7 +25,6 @@ import {
   leadCapitalPeriod,
 } from "./capital-data.ts";
 import { extraData } from "./extras-data.ts";
-import { reportDateWords } from "./findings-depth-data.ts";
 import { seeIt } from "./gap-tabs.ts";
 import type { Context } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
@@ -153,7 +152,7 @@ function datasetSection(c: Context, d: CapitalDataset, agencyHref: (n: string) =
     // One line of source, then the tables; what's counted and the amounts' definitions fold under
     // it, so the first table is on the first screen on desktop.
     `<h2 class="gr-h2" id="cap-${escText(d.id)}">${escText(d.name)}</h2>
-<p class="cap">Published by the ${escText(d.publisher)}; the data as of ${escText(reportDateWords(d.asOf))}.</p>
+<p class="cap">Published by the ${escText(d.publisher)}; the data as of ${escText(dateWords(d.asOf))}.</p>
 <details class="note-more"><summary>What's counted and what the amounts are</summary><div class="note-more-body"><p class="cap">${escText(d.coverage)}</p>
 <p class="cap"><strong>${escText(d.amountLabel)}:</strong> ${escText(d.amountDefinition)}${d.secondDefinition === null ? "" : ` <strong>${escText(d.secondLabel ?? "")}:</strong> ${escText(d.secondDefinition)}`}</p></div></details>`,
     grid(2, periodsCard(c, d), agenciesCard(d, p, agencyHref)),

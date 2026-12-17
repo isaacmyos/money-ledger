@@ -5,11 +5,8 @@
 // a person's.
 import type { PlaceFile } from "../../schema/types.ts";
 import type { SiteData } from "../pages/data.ts";
-import {
-  auditorReportsOf,
-  reportDateWords,
-  subrecipientsOf,
-} from "../pages/findings-depth-data.ts";
+import { auditorReportsOf, subrecipientsOf } from "../pages/findings-depth-data.ts";
+import { dateWords } from "../ui/format.ts";
 import { findingsPath } from "../pages/findings-words.ts";
 
 /** Reports and subrecipients kept per place: enough to answer from; the page has the rest. */
@@ -78,7 +75,7 @@ export function askAudits(data: SiteData, file: PlaceFile): AskAudits | null {
       sub === null
         ? null
         : {
-            asOf: reportDateWords(sub.retrieved),
+            asOf: dateWords(sub.retrieved),
             years: sub.years.map((y) => ({
               auditYear: y.auditYear,
               subrecipients: y.subrecipients,
@@ -108,7 +105,7 @@ export function askAudits(data: SiteData, file: PlaceFile): AskAudits | null {
             covers: reports.covers,
             latest: reports.reports
               .slice(0, ASK_REPORTS)
-              .map((r) => [r.title, reportDateWords(r.date), r.kind, r.agencies, r.url]),
+              .map((r) => [r.title, dateWords(r.date), r.kind, r.agencies, r.url]),
           },
     reportsWhyNot: reports === null && gap !== undefined ? gap.text : null,
   };

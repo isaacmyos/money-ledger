@@ -246,6 +246,19 @@ export function date(iso: string, form: "long" | "short" = "long"): string {
   return `${name}${NBSP}${Number(d)}, ${y}`;
 }
 
+/**
+ * A date as precise as its source gives it: "2026-12-10" -> "December 10, 2026", "2026-11" ->
+ * "November 2026", "2026" -> "2026". Anything else is shown as it is.
+ */
+export function dateWords(d: string): string {
+  const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(d);
+  if (m === null) return d;
+  const [, year, mm, dd] = m;
+  const month = mm === undefined ? undefined : MONTHS[Number(mm) - 1];
+  if (month === undefined) return year ?? d;
+  return dd === undefined ? `${month} ${year}` : `${month} ${Number(dd)}, ${year}`;
+}
+
 export interface Comparison {
   text: string;
   direction: "up" | "down" | "same";

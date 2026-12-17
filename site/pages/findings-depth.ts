@@ -9,16 +9,11 @@ import type { PlaceFile } from "../../schema/types.ts";
 import { OFFICES } from "../../pipeline/auditor-reports/offices.ts";
 import { card, grid, jump } from "../ui/components/kit.ts";
 import { dataTable } from "../ui/components/data-table.ts";
-import { money } from "../ui/format.ts";
+import { dateWords, money } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import type { SiteData } from "./data.ts";
-import {
-  auditorReportsOf,
-  reportDateWords,
-  subrecipientsOf,
-  type AgencyDepth,
-} from "./findings-depth-data.ts";
+import { auditorReportsOf, subrecipientsOf, type AgencyDepth } from "./findings-depth-data.ts";
 import { seeIt, WHY_TITLE } from "./gap-tabs.ts";
 import { possessiveName } from "./names.ts";
 import { chips, sourceChip } from "./receipts.ts";
@@ -110,7 +105,7 @@ export function subrecipientsCard(data: SiteData, file: PlaceFile, sub: Subrecip
 <li>Only federal money ${esc(who)} passed through. State or city money given to the same organizations isn't in a single audit.</li>
 <li>A subrecipient counts when its audit names ${esc(who)}, or one of its offices, as the source of an award, in a spelling the method accepts exactly or through a reviewed list. Names given only as initials aren't matched.</li>
 <li>Findings count once each, and only in programs whose money came through ${esc(who)}. An audit year holds the subrecipients' fiscal years that ended in that year; the latest can still grow as late audits arrive.</li>
-<li>Counts as of ${esc(reportDateWords(sub.retrieved))}. They show what auditors reported, not a score: larger programs get audited more deeply.</li>
+<li>Counts as of ${esc(dateWords(sub.retrieved))}. They show what auditors reported, not a score: larger programs get audited more deeply.</li>
 </ul><p><a href="${REPO_URL}/blob/main/docs/findings-method.md#subrecipients">How the subrecipients are found</a></p></details>`;
   return card({
     id: SUBRECIPIENTS_ID,
@@ -125,7 +120,7 @@ export function subrecipientsCard(data: SiteData, file: PlaceFile, sub: Subrecip
 export function auditorReportsCard(data: SiteData, file: PlaceFile, r: AuditorReportsFile): string {
   const items = r.reports.slice(0, REPORTS_SHOWN).map((x) => {
     const meta = [
-      reportDateWords(x.date),
+      dateWords(x.date),
       x.kind,
       x.agencies.length > 0 && !x.title.startsWith(x.agencies[0]!)
         ? x.agencies.slice(0, 2).join("; ")
@@ -201,7 +196,7 @@ export function agencyDepthCard(
           .slice(0, REPORTS_SHOWN)
           .map(
             (r) =>
-              `<li><p><a href="${esc(r.url)}">${esc(r.title)}</a></p><p class="cap">${esc([reportDateWords(r.date), r.kind].filter((t) => t !== null).join(" · "))}</p></li>`,
+              `<li><p><a href="${esc(r.url)}">${esc(r.title)}</a></p><p class="cap">${esc([dateWords(r.date), r.kind].filter((t) => t !== null).join(" · "))}</p></li>`,
           )
           .join("")}</ul>`;
   const reportFile = auditorReportsOf(data, file.place.id);

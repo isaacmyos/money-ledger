@@ -10,7 +10,7 @@
 // agency to its agency page when the crosswalk's exact keys join it (contracts-data.ts).
 import type { ContractDataset, ContractPeriod } from "../../schema/contracts.ts";
 import { card, grid, note, pageHead, stack } from "../ui/components/kit.ts";
-import { count, money } from "../ui/format.ts";
+import { count, dateWords, money } from "../ui/format.ts";
 import { dataRow, dataTable, linkOr, muted } from "../ui/components/data-table.ts";
 import { esc, escText } from "../ui/html.ts";
 import { agencyPageHref } from "./agencies-paths.ts";
@@ -28,7 +28,6 @@ import {
 } from "./contracts-data.ts";
 import { seeIt } from "./gap-tabs.ts";
 import { extraData } from "./extras-data.ts";
-import { reportDateWords } from "./findings-depth-data.ts";
 import { payeeHrefs } from "./payees.ts";
 import type { Context } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
@@ -182,7 +181,7 @@ function datasetSection(
     // One line of source, then the tables; what's counted and what the amounts mean fold under
     // it, so the first table is on the first screen on desktop (the definitions run to 100 words).
     `<h2 class="gr-h2" id="ct-${escText(d.id)}">${escText(d.name)}</h2>
-<p class="cap">Published by the ${escText(d.publisher)}; the data as of ${escText(reportDateWords(d.asOf))}.</p>
+<p class="cap">Published by the ${escText(d.publisher)}; the data as of ${escText(dateWords(d.asOf))}.</p>
 <details class="note-more"><summary>What's counted and what the amounts are</summary><div class="note-more-body"><p class="cap">${escText(d.coverage)}</p>
 <p class="cap"><strong>What the amounts are:</strong> ${escText(d.valueDefinition)}</p></div></details>`,
     // Shorter lists beside each other first, then the long vendor list beside the methods.
