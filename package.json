@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build": "tsx site/build.ts",
+    "serve": "tsx e2e/serve.ts",
     "test": "vitest run --project unit",
     "test:site": "vitest run --project site",
     "test:raw": "ML_RAW_TESTS=1 vitest run --project unit",
@@ -19,6 +20,7 @@
     "format": "prettier --write --cache .",
     "format:check": "prettier --check --cache .",
     "e2e": "playwright test",
+    "verify": "bash scripts/verify.sh",
     "refresh": "tsx pipeline/refresh/cli.ts",
     "pipeline:census": "tsx pipeline/census/run.ts",
     "pipeline:federal": "tsx pipeline/federal/run.ts",
