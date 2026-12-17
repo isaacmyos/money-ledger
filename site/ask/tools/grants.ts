@@ -1,15 +1,23 @@
 // get_grants: grants to organizations for one state or city, from each record that shows them
 // (site/ask/grants-facts.ts), kept apart as the Grants page keeps them: the records overlap, so
 // they are never added together. Organizations only.
-import type { AskGrants } from "./grants-facts.ts";
+import { z } from "zod";
+import type { AskGrants } from "../grants-facts.ts";
+import { findPlace } from "../places.ts";
+import {
+  clip,
+  defineTool,
+  placeName,
+  whole,
+  within,
+  type Facts,
+  type ToolOutput,
+  type ToolResult,
+} from "./define.ts";
+import { dollars } from "./words.ts";
 
 /** What get_grants answers, given the place's name and its grants facts. */
-export function grantsResult(
-  name: string,
-  grants: AskGrants,
-  fiscalYear: number | null,
-  dollars: (n: number) => string,
-): Record<string, unknown> & { summary: string[]; sources: { label: string; href: string }[] } {
+function grantsResult(name: string, grants: AskGrants, fiscalYear: number | null): ToolResult {
   const summary: string[] = [];
   const records = grants.records.map((r) => {
     const year = fiscalYear === null ? undefined : r.years.find(([y]) => y === fiscalYear);
@@ -63,3 +71,26 @@ export function grantsResult(
     sources: [{ label: `${name}: grants to organizations`, href: grants.href }],
   };
 }
+
+const input = { place: placeName, fiscal_year: whole().optional() };
+type Input = z.output<z.ZodObject<typeof input>>;
+
+function run(facts: Facts, input: Input): ToolOutput {
+  const place = findPlace(facts, input.place);
+  if ("error" in place) return place;
+  if (place.kind === "federal" || place.grants === undefined || place.grants === null)
+    return { error: `The site has no grants file for ${place.name}.` };
+  const fy = within(input.fiscal_year, 1900, 2100, 0);
+  return grantsResult(place.name, place.grants, fy === 0 ? null : fy);
+}
+
+export const getGrants = defineTool({
+  name: "get_grants",
+  description:
+    "Grants to organizations (nonprofits, businesses and others) a state or city government made, from each record that shows them, kept apart: its checkbook under the source's own grant codes, federal grant money it passed on (subawards reported to USAspending, incomplete), and its own grant dataset where one is published. By year, with the largest recipients and, for the checkbook, the paying agencies. People are never named. The records overlap: never add them together.",
+  prompt:
+    "For grants a state or city made to nonprofits, businesses or other organizations, call get_grants; it keeps its records (checkbook grant codes, federal subawards, the place's own grant data) apart, and so do you: never add them.",
+  input,
+  step: ({ place }) => `Looked up grants ${clip(place)} made to organizations`,
+  run,
+});

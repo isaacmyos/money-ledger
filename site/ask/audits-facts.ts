@@ -1,4 +1,4 @@
-// What auditors found, for Ask AI's get_audits (site/ask/audits-tool.ts), from the same files as
+// What auditors found, for Ask AI's get_audits (tools/audits.ts), from the same files as
 // the Audits page: the place's own single audits (data/findings/), its subrecipients' single
 // audits (data/subrecipients/) and its state auditor's latest reports (data/auditor-reports/).
 // Organizations only: FAC's auditees are entities, and the lists leave out any name that could be

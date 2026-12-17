@@ -4,9 +4,11 @@
 // findings that name it. Each layer keeps its own year; a missing layer says why.
 //
 // This file is in the server's bundle, so it imports no schema or page code.
-import type { AskAgencies, AskAgency } from "./agency-facts.ts";
-import type { AskIndexEntry } from "./facts.ts";
-import type { Facts, ToolDef, ToolOutput } from "./tools.ts";
+import { z } from "zod";
+import type { AskAgencies, AskAgency } from "../agency-facts.ts";
+import { resolvePlace } from "../places.ts";
+import { clip, defineTool, text, type Facts, type ToolOutput } from "./define.ts";
+import { dollars, fy } from "./words.ts";
 
 const norm = (s: string): string =>
   s
@@ -24,7 +26,7 @@ const words = (s: string): string[] =>
     .filter((w) => w !== "" && !STOP.has(w));
 
 /** The agencies whose names hold every word asked for, best first (an exact name first). */
-export function findAgency(file: AskAgencies, query: string): AskAgency[] {
+function findAgency(file: AskAgencies, query: string): AskAgency[] {
   const want = words(query);
   if (want.length === 0) return [];
   return file.agencies
@@ -44,32 +46,14 @@ export function findAgency(file: AskAgencies, query: string): AskAgency[] {
     .map((x) => x.a);
 }
 
-export const AGENCY_TOOL: ToolDef = {
-  name: "get_agency",
-  description:
-    'Everything the site joins for one agency or department of a state or city: what its checkbook paid it each year and the organizations it paid most, its lines in the latest budget (proposed and adopted), its staff and pay from the payroll file, and the federal single-audit findings that name it. Each part has its own year; a part the site doesn\'t have says why. Give the agency as people name it: "human services", "police".',
-  input_schema: {
-    type: "object",
-    properties: {
-      place: { type: "string", description: 'A state or city: "Minnesota", "New York City".' },
-      agency: { type: "string", description: 'Agency or department words: "corrections".' },
-    },
-    required: ["place", "agency"],
-  },
+const input = {
+  place: text('A state or city: "Minnesota", "New York City".'),
+  agency: text('Agency or department words: "corrections".'),
 };
+type Input = z.output<z.ZodObject<typeof input>>;
 
-const fy = (y: number) => `fiscal ${y}`;
-
-export function getAgency(
-  facts: Facts,
-  input: Record<string, unknown>,
-  resolve: (
-    f: Facts,
-    q: string,
-  ) => { place: AskIndexEntry } | { error: string; candidates: string[] },
-  dollars: (n: number) => string,
-): ToolOutput {
-  const found = resolve(facts, typeof input["place"] === "string" ? input["place"] : "");
+function run(facts: Facts, input: Input): ToolOutput {
+  const found = resolvePlace(facts, input.place);
   if ("error" in found) return { error: found.error, candidates: found.candidates };
   const place = found.place;
   const file = facts.agencies?.(place.id) ?? null;
@@ -77,7 +61,7 @@ export function getAgency(
     return {
       error: `The site doesn't join ${place.name}'s agencies across its records yet. get_checkbook, get_budget and get_workforce read each record on its own.`,
     };
-  const q = typeof input["agency"] === "string" ? input["agency"].slice(0, 80) : "";
+  const q = input.agency;
   const hits = findAgency(file, q);
   const a = hits[0];
   if (a === undefined)
@@ -130,3 +114,14 @@ export function getAgency(
     sources: [{ label: `${a.name}: everything the site has`, href: a.page }],
   };
 }
+
+export const getAgency = defineTool({
+  name: "get_agency",
+  description:
+    'Everything the site joins for one agency or department of a state or city: what its checkbook paid it each year and the organizations it paid most, its lines in the latest budget (proposed and adopted), its staff and pay from the payroll file, and the federal single-audit findings that name it. Each part has its own year; a part the site doesn\'t have says why. Give the agency as people name it: "human services", "police".',
+  prompt:
+    "For everything about one agency or department at once (payments, budget, staff, audit findings), call get_agency.",
+  input,
+  step: ({ place, agency }) => `Looked up ${clip(agency, 30)} in ${clip(place)}'s records`,
+  run,
+});

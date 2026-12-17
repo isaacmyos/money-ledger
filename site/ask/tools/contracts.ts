@@ -2,7 +2,20 @@
 // (site/ask/contracts-facts.ts), each dataset with its own definitions. Contract values are what a
 // contract allows or awards, not money paid: never added to checkbook payments, and datasets are
 // never added to each other. Organizations only.
-import type { AskContracts } from "./contracts-facts.ts";
+import { z } from "zod";
+import type { AskContracts } from "../contracts-facts.ts";
+import { findPlace } from "../places.ts";
+import {
+  clip,
+  defineTool,
+  placeName,
+  whole,
+  within,
+  type Facts,
+  type ToolOutput,
+  type ToolResult,
+} from "./define.ts";
+import { dollars } from "./words.ts";
 
 const BASIS: Record<string, string> = {
   awarded: "counted in the year awarded or approved",
@@ -12,12 +25,7 @@ const BASIS: Record<string, string> = {
 };
 
 /** What get_contracts answers, given the place's name and its contracts facts. */
-export function contractsResult(
-  name: string,
-  contracts: AskContracts,
-  year: number | null,
-  dollars: (n: number) => string,
-): Record<string, unknown> & { summary: string[]; sources: { label: string; href: string }[] } {
+function contractsResult(name: string, contracts: AskContracts, year: number | null): ToolResult {
   if (contracts.href === null)
     return {
       place: name,
@@ -85,3 +93,28 @@ export function contractsResult(
     sources: [{ label: `${name}: contracts`, href: contracts.href }],
   };
 }
+
+const input = { place: placeName, year: whole().optional() };
+type Input = z.output<z.ZodObject<typeof input>>;
+
+function run(facts: Facts, input: Input): ToolOutput {
+  const place = findPlace(facts, input.place);
+  if ("error" in place) return place;
+  if (place.kind === "federal" || place.contracts === undefined || place.contracts === null)
+    return {
+      error: `The site has no contract data for ${place.name}, and no recorded reason; it may not have been looked at yet.`,
+    };
+  const year = within(input.year, 1900, 2100, 0);
+  return contractsResult(place.name, place.contracts, year === 0 ? null : year);
+}
+
+export const getContracts = defineTool({
+  name: "get_contracts",
+  description:
+    "A state's or city's contracts or purchasing, from its own published data where the site has it: by year (each dataset's own definition: the year awarded, the year the term starts, the year purchasing was committed, or one list of open contracts), with the count, the total value, the largest vendors, the agencies and the procurement method or type. Values are what contracts allow or award (often a ceiling over the whole term), not money paid: never add them to checkbook payments. Where the site has none, says why. People are never named.",
+  prompt:
+    "For a place's contracts or purchase orders (who it contracted with, for how much, by agency or method), call get_contracts. Contract values are what a contract allows or awards, not money paid: never add them to checkbook payments, and say which the figure is.",
+  input,
+  step: ({ place }) => `Looked up ${clip(place)}'s contracts`,
+  run,
+});

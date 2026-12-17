@@ -1,6 +1,6 @@
 // Ask AI's data: a compact file per place, written by the build next to the function
 // (dist/_ask/places/<id>.json, with dist/_ask/index.json), holding only what the site's pages
-// publish. The tools (tools.ts) compute every answer from these files, so the model never sees a
+// publish. The tools (tools/) compute every answer from these files, so the model never sees a
 // figure that the site doesn't show, and never a private person's name: payee rows are the
 // checkbook's organizations, and payments to people stay the one total the pages show.
 import type { Amount, FinanceRecord, PlaceFile, Scope } from "../../schema/types.ts";

@@ -14,8 +14,9 @@ import {
 } from "../../schema/local.ts";
 import { askData } from "../../site/ask/facts.ts";
 import { memoryFacts } from "../../site/ask/handler.ts";
-import { TYPE_LETTER as ASK_LETTER, TYPE_WORDS as ASK_WORDS } from "../../site/ask/local.ts";
-import { isError, runTool, type Facts, type ToolResult } from "../../site/ask/tools.ts";
+import { TYPE_LETTER as ASK_LETTER, TYPE_WORDS as ASK_WORDS } from "../../site/ask/tools/local.ts";
+import { isError, type Facts, type ToolResult } from "../../site/ask/tools/define.ts";
+import { runTool } from "../../site/ask/tools/index.ts";
 import { allowedFrom, checkNumbers } from "../../site/ask/verify.ts";
 import { loadSiteData } from "../../site/load.ts";
 import { RereadFiles } from "../../site/reread-files.ts";

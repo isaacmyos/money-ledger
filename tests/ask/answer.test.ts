@@ -9,7 +9,7 @@ import {
   type ModelRequest,
   type ModelResponse,
 } from "../../site/ask/answer.ts";
-import { runTool } from "../../site/ask/tools.ts";
+import { runTool } from "../../site/ask/tools/index.ts";
 import { facts } from "./fixture.ts";
 
 const toolUse = (name: string, input: unknown, id = "t1"): ModelResponse => ({

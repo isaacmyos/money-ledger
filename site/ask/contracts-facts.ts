@@ -1,4 +1,4 @@
-// Contracts and purchasing for Ask AI's get_contracts (site/ask/contracts-tool.ts), from the same
+// Contracts and purchasing for Ask AI's get_contracts (tools/contracts.ts), from the same
 // file as the Contracts page (data/contracts/<id>.json, site/pages/contracts.ts): each dataset's
 // definitions and years, and for each year the largest vendors, agencies and methods.
 // Organizations only. Where the place has no contract data, the reason from data/gaps.json.

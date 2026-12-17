@@ -1,4 +1,4 @@
-// Grants to organizations for Ask AI's get_grants (site/ask/grants-tool.ts), from the same file
+// Grants to organizations for Ask AI's get_grants (tools/grants.ts), from the same file
 // as the Grants page (data/grants/<id>.json, site/pages/grants.ts): each record's years and, for
 // its latest settled year, the largest recipients and paying agencies. Organizations only.
 import type { GrantRecipients, GrantsFile } from "../../schema/grants.ts";

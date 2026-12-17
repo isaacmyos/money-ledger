@@ -8,7 +8,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { INDIVIDUALS_LABEL } from "../../schema/checkbook.ts";
 import { askData } from "../../site/ask/facts.ts";
 import { memoryFacts } from "../../site/ask/handler.ts";
-import { runTool, type Facts } from "../../site/ask/tools.ts";
+import type { Facts } from "../../site/ask/tools/define.ts";
+import { runTool } from "../../site/ask/tools/index.ts";
 import { allowedFrom, checkNumbers } from "../../site/ask/verify.ts";
 import { loadSiteData } from "../../site/load.ts";
 

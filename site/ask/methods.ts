@@ -6,7 +6,7 @@
 // sentences and `sources` (answer.ts), so the number check and the links work the same way.
 import { z } from "zod";
 import type { AskLink } from "./facts.ts";
-import type { ToolDef, ToolOutput } from "./tools.ts";
+import type { ToolDef, ToolOutput } from "./tools/define.ts";
 
 export const methodsGuideSchema = z.object({
   sections: z.array(

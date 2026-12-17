@@ -1,4 +1,4 @@
-// A state's tax breaks for Ask AI's get_tax_breaks (site/ask/tax-breaks-tool.ts), from the same
+// A state's tax breaks for Ask AI's get_tax_breaks (tools/tax-breaks.ts), from the same
 // file as the Tax breaks page (data/tax-breaks/<fips>.json, site/pages/tax-breaks.ts): the report,
 // its definitions and its words on adding, and every line with its estimates, compactly. Where the
 // state's report isn't on the site, the reason from data/gaps.json.

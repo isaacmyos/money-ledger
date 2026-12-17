@@ -5,9 +5,20 @@
 //
 // This file is in the server's bundle, so it imports no schema or page code: the few words it
 // needs are repeated here, and tests/local/ask.test.ts holds them to schema/local.ts.
-import type { AskLink, AskPlace } from "./facts.ts";
-import type { AskLocal } from "./local-facts.ts";
-import type { Facts, ToolOutput } from "./tools.ts";
+import { z } from "zod";
+import type { AskLink, AskPlace } from "../facts.ts";
+import type { AskLocal } from "../local-facts.ts";
+import { resolvePlace } from "../places.ts";
+import {
+  clip,
+  defineTool,
+  oneOf,
+  text,
+  whole,
+  within,
+  type Facts,
+  type ToolOutput,
+} from "./define.ts";
 
 type LocalType = "county" | "municipality" | "township" | "special_district" | "school_district";
 export const LOCAL_TYPES: readonly LocalType[] = [
@@ -34,24 +45,29 @@ export const TYPE_LETTER: Readonly<Record<LocalType, string>> = {
 
 // ---------- the tool ----------
 
-const KINDS: Record<string, LocalType> = {
-  county: "county",
+/** The kinds the model may ask for, in readers' words, and the words it may use for each. */
+const KIND_WORDS = ["county", "city", "township", "special_district", "school_district"] as const;
+type KindWord = (typeof KIND_WORDS)[number];
+const KIND_SYNONYMS: Readonly<Record<string, KindWord>> = {
   counties: "county",
-  city: "municipality",
-  cities: "municipality",
-  town: "municipality",
-  municipality: "municipality",
-  township: "township",
+  cities: "city",
+  town: "city",
+  municipality: "city",
   townships: "township",
-  special_district: "special_district",
   special: "special_district",
-  school_district: "school_district",
   school: "school_district",
   schools: "school_district",
 };
+const TYPE_OF: Readonly<Record<KindWord, LocalType>> = {
+  county: "county",
+  city: "municipality",
+  township: "township",
+  special_district: "special_district",
+  school_district: "school_district",
+};
 const LETTER_TYPE = new Map(LOCAL_TYPES.map((t) => [TYPE_LETTER[t], t] as const));
 
-export const RANK_MEASURES = [
+const RANK_MEASURES = [
   "spending",
   "spending_per_resident",
   "revenue",
@@ -63,6 +79,31 @@ export const RANK_MEASURES = [
   "spending_per_student",
 ] as const;
 type Measure = (typeof RANK_MEASURES)[number];
+
+const input = {
+  place: text('A state: "Minnesota", "MN".'),
+  query: text(
+    'One or two words of the government\'s name: "Hennepin", "Anoka-Hennepin", "Duluth".',
+  ).optional(),
+  kind: z
+    .preprocess(
+      (v) =>
+        typeof v === "string"
+          ? (KIND_SYNONYMS[v.trim().toLowerCase().replace(/\s+/g, "_")] ??
+            v.trim().toLowerCase().replace(/\s+/g, "_"))
+          : v,
+      z.enum(KIND_WORDS),
+    )
+    .optional(),
+  rank_by: oneOf(RANK_MEASURES).optional(),
+  order: oneOf(["desc", "asc"]).optional(),
+  year: whole(
+    "A Census survey year; defaults to the latest that lists every government.",
+  ).optional(),
+  min_population: whole().optional(),
+  limit: whole().optional(),
+};
+type Input = z.output<z.ZodObject<typeof input>>;
 
 const norm = (s: string): string =>
   s
@@ -82,7 +123,7 @@ const usd = (thousands: number): string => {
         : `$${Math.round(abs).toLocaleString("en-US")}`;
   return `${n < 0 ? "-" : ""}${body}`;
 };
-const whole = (n: number): string => `$${Math.round(n).toLocaleString("en-US")}`;
+const wholeDollars = (n: number): string => `$${Math.round(n).toLocaleString("en-US")}`;
 const num = (n: number): string => n.toLocaleString("en-US");
 
 interface Unit {
@@ -205,26 +246,13 @@ function valueOf(l: AskLocal, u: Unit, m: Measure, year: number): number | null 
   }
 }
 
-const clamp = (v: unknown, lo: number, hi: number, d: number): number => {
-  const n = typeof v === "number" ? v : typeof v === "string" ? Number(v) : NaN;
-  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n))) : d;
-};
-const text = (v: unknown, max = 80): string => (typeof v === "string" ? v.slice(0, max) : "");
-
 /**
  * get_local: a state's local governments. With `query`, the governments whose names match; with
  * `rank_by`, a ranking (optionally of one kind, in one year, above a population); with neither, the
  * state's totals by kind and its largest governments.
  */
-export function getLocal(
-  facts: Facts,
-  input: Record<string, unknown>,
-  resolve: (
-    facts: Facts,
-    q: string,
-  ) => { place: { id: string } } | { error: string; candidates: string[] },
-): ToolOutput {
-  const got = resolve(facts, text(input["place"], 80));
+function run(facts: Facts, input: Input): ToolOutput {
+  const got = resolvePlace(facts, input.place);
   if ("error" in got) return { error: got.error, candidates: got.candidates };
   const stateId = got.place.id.slice(0, 2);
   const state: AskPlace | null = facts.place(stateId);
@@ -242,19 +270,14 @@ export function getLocal(
     };
   }
   const units = unitsOf(l);
-  const kindIn = text(input["kind"], 30).toLowerCase().replace(/\s+/g, "_");
-  const kind = kindIn === "" ? null : (KINDS[kindIn] ?? null);
-  if (kindIn !== "" && kind === null)
-    return {
-      error: `Unknown kind "${kindIn}". Use county, city, township, special_district or school_district.`,
-    };
+  const kind = input.kind === undefined ? null : TYPE_OF[input.kind];
   const sources: AskLink[] = [{ label: `${state.name}: local governments`, href: l.href }];
   const notes = [
     `Census figures. ${l.complete.join(", ")} list every local government; other years list a sample (the largest, and every school district).`,
     "Amounts in whole dollars. General revenue and spending: utilities, liquor stores and pension funds are outside them.",
   ];
 
-  const query = text(input["query"]);
+  const query = input.query ?? "";
   if (query !== "") {
     const find = (words: string[]) =>
       units
@@ -275,14 +298,14 @@ export function getLocal(
       return {
         error: `No local government in ${state.name} matches "${query}". Census spells names its own way ("St" for Saint): try one distinctive word.`,
       };
-    const matches = hits.slice(0, clamp(input["limit"], 1, 5, 3)).map((u) => unitFacts(l, u));
+    const matches = hits.slice(0, within(input.limit, 1, 5, 3)).map((u) => unitFacts(l, u));
     const summary = matches.map((m) => {
       const last = m.years.at(-1);
       if (last === undefined) return `${m.name}: no finances in Census's files.`;
       const per =
         last.spending_per_resident === null
           ? ""
-          : ` (${whole(last.spending_per_resident)} per resident)`;
+          : ` (${wholeDollars(last.spending_per_resident)} per resident)`;
       const ch =
         m.spending_change_pct === null
           ? ""
@@ -303,17 +326,15 @@ export function getLocal(
     };
   }
 
-  const rank = text(input["rank_by"], 30) as Measure;
+  const rank = input.rank_by;
   const year = (() => {
-    const y = clamp(input["year"], 2000, 2100, l.lead);
+    const y = within(input.year, 2000, 2100, l.lead);
     return l.years.includes(y) ? y : l.lead;
   })();
-  if (rank !== ("" as Measure)) {
-    if (!RANK_MEASURES.includes(rank))
-      return { error: `rank_by must be one of: ${RANK_MEASURES.join(", ")}.` };
-    const minPop = clamp(input["min_population"], 0, 1e8, 0);
-    const order = text(input["order"]) === "asc" ? 1 : -1;
-    const limit = clamp(input["limit"], 1, 25, 10);
+  if (rank !== undefined) {
+    const minPop = within(input.min_population, 0, 1e8, 0);
+    const order = input.order === "asc" ? 1 : -1;
+    const limit = within(input.limit, 1, 25, 10);
     const list = units
       .filter((u) => kind === null || u.type === kind)
       .filter((u) => minPop === 0 || (rowIn(l, u.i, year)?.[1] ?? 0) >= minPop)
@@ -329,7 +350,7 @@ export function getLocal(
           : (vals[vals.length / 2 - 1]! + vals[vals.length / 2]!) / 2;
     const money = !["residents", "employees", "students"].includes(rank);
     const fmt = (v: number) =>
-      money ? (rank.includes("per_") ? whole(v) : usd(v / 1000)) : num(Math.round(v));
+      money ? (rank.includes("per_") ? wholeDollars(v) : usd(v / 1000)) : num(Math.round(v));
     const results = list.slice(0, limit).map((x, k) => ({
       rank: k + 1,
       name: x.u.name,
@@ -400,32 +421,16 @@ export function getLocal(
   };
 }
 
-export const LOCAL_TOOL = {
+export const getLocal = defineTool({
   name: "get_local",
   description:
     "A state's local governments (counties, cities and towns, townships, special districts, school districts) from Census: with query, one government's spending, revenue, debt, residents, employees and (schools) students and spending per student, every year Census lists it; with rank_by, a ranking within the state (optionally of one kind, one year, above a population), with the median; with neither, the state's local totals by kind and the largest. Give a state, or a city to mean its state.",
-  input_schema: {
-    type: "object",
-    properties: {
-      place: { type: "string", description: 'A state: "Minnesota", "MN".' },
-      query: {
-        type: "string",
-        description:
-          'One or two words of the government\'s name: "Hennepin", "Anoka-Hennepin", "Duluth".',
-      },
-      kind: {
-        type: "string",
-        enum: ["county", "city", "township", "special_district", "school_district"],
-      },
-      rank_by: { type: "string", enum: [...RANK_MEASURES] },
-      order: { type: "string", enum: ["desc", "asc"] },
-      year: {
-        type: "integer",
-        description: "A Census survey year; defaults to the latest that lists every government.",
-      },
-      min_population: { type: "integer" },
-      limit: { type: "integer" },
-    },
-    required: ["place"],
-  },
-} as const;
+  prompt:
+    "For what a local government itself spends, raises, owes or employs (a county, city, township, special district or school district in a state, or a ranking of them), call get_local. search_payees is what the state or city paid to it.",
+  input,
+  step: ({ place, query }) =>
+    query === undefined || query === ""
+      ? `Looked up ${clip(place)}'s local governments`
+      : `Looked up “${clip(query, 30)}” among ${clip(place)}'s local governments`,
+  run,
+});

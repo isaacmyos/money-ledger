@@ -28,7 +28,7 @@ import type { AskLocal } from "./local-facts.ts";
 import type { AskAgencies } from "./agency-facts.ts";
 import { METHODS_FILE, methodsGuideSchema, type MethodsGuide } from "./methods.ts";
 import { storeFor, type Store } from "./store.ts";
-import type { Facts } from "./tools.ts";
+import type { Facts } from "./tools/define.ts";
 
 type Env = Record<string, string | undefined>;
 

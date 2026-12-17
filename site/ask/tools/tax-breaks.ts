@@ -1,9 +1,22 @@
-// get_tax_breaks: a state's tax expenditure report, from its own words (site/ask/tax-breaks-facts.ts):
-// the report, its definitions, and the tax breaks a reader asks about (by a word in their names or
-// by tax), or each tax's largest in its lead year. Never a sum: a total only where the report
-// prints one, with its caveat; reports of different states are never added or compared.
-import type { TaxBreakCell } from "../../schema/tax-breaks.ts";
-import type { AskTaxBreaks, AskTaxBreakTable } from "./tax-breaks-facts.ts";
+// get_tax_breaks: a state's tax expenditure report, from its own words
+// (site/ask/tax-breaks-facts.ts): the report, its definitions, and the tax breaks a reader asks
+// about (by a word in their names or by tax), or each tax's largest in its lead year. Never a sum:
+// a total only where the report prints one, with its caveat; reports of different states are
+// never added or compared.
+import { z } from "zod";
+import type { TaxBreakCell } from "../../../schema/tax-breaks.ts";
+import { findPlace } from "../places.ts";
+import type { AskTaxBreaks, AskTaxBreakTable } from "../tax-breaks-facts.ts";
+import {
+  clip,
+  defineTool,
+  placeName,
+  text,
+  type Facts,
+  type ToolOutput,
+  type ToolResult,
+} from "./define.ts";
+import { dollars } from "./words.ts";
 
 /** Lines returned for a search, or per tax without one. */
 const MATCHES = 25;
@@ -17,7 +30,7 @@ const leadOf = (t: AskTaxBreakTable): number => {
 
 const valueOf = (v: TaxBreakCell | undefined): number => (typeof v === "number" ? v : -Infinity);
 
-function cellWords(v: TaxBreakCell, small: string | null, dollars: (n: number) => string): string {
+function cellWords(v: TaxBreakCell, small: string | null): string {
   if (typeof v === "number") return dollars(v);
   if (v === "small") return (small ?? "below the report's floor").toLowerCase();
   if (v === "na") return "no estimate";
@@ -25,13 +38,7 @@ function cellWords(v: TaxBreakCell, small: string | null, dollars: (n: number) =
   return "counted in another line";
 }
 
-export function taxBreaksResult(
-  name: string,
-  t: AskTaxBreaks,
-  search: string,
-  tax: string,
-  dollars: (n: number) => string,
-): Record<string, unknown> & { summary: string[]; sources: { label: string; href: string }[] } {
+function taxBreaksResult(name: string, t: AskTaxBreaks, search: string, tax: string): ToolResult {
   if (t.href === null)
     return {
       place: name,
@@ -55,10 +62,7 @@ export function taxBreaksResult(
     name: r[1],
     heading: r[2],
     estimates: Object.fromEntries(
-      x.columns.map(([key, label], i) => [
-        `${key} (${label})`,
-        cellWords(r[3][i]!, t.small, dollars),
-      ]),
+      x.columns.map(([key, label], i) => [`${key} (${label})`, cellWords(r[3][i]!, t.small)]),
     ),
     page: `${href}#${r[4]}`,
   });
@@ -117,3 +121,33 @@ export function taxBreaksResult(
     sources: [{ label: t.title, href }],
   };
 }
+
+const input = {
+  place: placeName,
+  search: text('Words in the tax break\'s name, such as "film" or "social security".').optional(),
+  tax: text('A tax, such as "sales" or "income".').optional(),
+};
+type Input = z.output<z.ZodObject<typeof input>>;
+
+function run(facts: Facts, input: Input): ToolOutput {
+  const place = findPlace(facts, input.place);
+  if ("error" in place) return place;
+  if (place.kind !== "state")
+    return { error: `Tax expenditure reports are a state's; ${place.name} is not a state.` };
+  if (place.taxBreaks === undefined || place.taxBreaks === null)
+    return {
+      error: `The site has no tax expenditure report for ${place.name}, and no recorded reason; it may not have been read yet.`,
+    };
+  return taxBreaksResult(place.name, place.taxBreaks, input.search ?? "", input.tax ?? "");
+}
+
+export const getTaxBreaks = defineTool({
+  name: "get_tax_breaks",
+  description:
+    "A state's tax breaks (exemptions, exclusions, deductions, credits and special rates), from its own tax expenditure report where the site has it: the report, its definitions in its own words, its words on adding estimates, and the tax breaks asked about (by a word in their names, or by tax), or each tax's largest, with the revenue each is estimated to forgo by year. Estimates are never added up: a total only where the report prints one, with its caveat. Never add or compare two states' reports. Where the site has none, says why.",
+  prompt:
+    "For a state's tax breaks (exemptions, credits, deductions in its tax expenditure report), call get_tax_breaks. Quote the report's own definitions; never add its estimates (a total only where the report prints one, with its caveat), and never add or compare two states' reports.",
+  input,
+  step: ({ place }) => `Read ${clip(place)}'s tax expenditure report`,
+  run,
+});

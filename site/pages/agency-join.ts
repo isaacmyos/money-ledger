@@ -1,9 +1,10 @@
 // What the site knows about one agency, joined across its layers by the place's crosswalk
 // (data/agencies/<id>.json): what the checkbook paid it each year and whom it paid, its lines in
 // the latest budget (proposed and adopted), its payroll figures, and the single-audit findings
-// whose text names it. The agency page (agencies.ts) and Ask AI's get_agency (site/ask/agency.ts)
-// both read this, so they can't disagree. Nothing is added across layers: each block keeps its
-// own year and source, and a layer the agency isn't in is null, never zero.
+// whose text names it. The agency page (agencies.ts) and Ask AI's get_agency
+// (site/ask/tools/agency.ts) both read this, so they can't disagree. Nothing is added across
+// layers: each block keeps its own year and source, and a layer the agency isn't in is null,
+// never zero.
 import type { AgencyCrosswalk, AgencyEntry } from "../../schema/agencies.ts";
 import {
   BUDGET_STAGES,

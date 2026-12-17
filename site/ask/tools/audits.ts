@@ -1,7 +1,18 @@
 // get_audits: what auditors found for one state or city, from three records kept apart as the
 // Audits page keeps them (site/ask/audits-facts.ts): its own federal single audits, the single
 // audits of the organizations it passed federal money to, and its state auditor's latest reports.
-import type { AskAudits } from "./audits-facts.ts";
+import { z } from "zod";
+import type { AskAudits } from "../audits-facts.ts";
+import { findPlace } from "../places.ts";
+import {
+  clip,
+  defineTool,
+  placeName,
+  type Facts,
+  type ToolOutput,
+  type ToolResult,
+} from "./define.ts";
+import { dollars } from "./words.ts";
 
 const KIND: Record<string, string> = {
   local: "local government",
@@ -12,11 +23,7 @@ const KIND: Record<string, string> = {
   unknown: "organization",
 };
 
-export function auditsResult(
-  name: string,
-  a: AskAudits,
-  dollars: (n: number) => string,
-): Record<string, unknown> & { summary: string[]; sources: { label: string; href: string }[] } {
+function auditsResult(name: string, a: AskAudits): ToolResult {
   const summary: string[] = [];
   const latest = a.own[0];
   if (latest !== undefined)
@@ -95,3 +102,25 @@ export function auditsResult(
     sources: [{ label: `${name}: what auditors found`, href: a.href }],
   };
 }
+
+const input = { place: placeName };
+type Input = z.output<z.ZodObject<typeof input>>;
+
+function run(facts: Facts, input: Input): ToolOutput {
+  const place = findPlace(facts, input.place);
+  if ("error" in place) return place;
+  if (place.kind === "federal" || place.audits === undefined || place.audits === null)
+    return { error: `The site has no audit records for ${place.name}.` };
+  return auditsResult(place.name, place.audits);
+}
+
+export const getAudits = defineTool({
+  name: "get_audits",
+  description:
+    "What auditors found for a state or city, from three records kept apart: its own federal single audits (findings, material weaknesses, repeat findings, questioned costs), the single audits of the nonprofits, local governments and other organizations it passed federal money to (by audit year, with the largest that reported findings; only those big enough to need a single audit, and federal money only), and, for a state, its own auditor's latest reports where the site lists them. Records, not scores; never add the three together.",
+  prompt:
+    "For audit findings, a place's subrecipients' single audits or its state auditor's reports, call get_audits; its three records stay apart, and so do yours.",
+  input,
+  step: ({ place }) => `Looked up what auditors found for ${clip(place)}`,
+  run,
+});
