@@ -11,12 +11,14 @@ describe("README", () => {
     const publishers = new Set<string>();
     // Each state's and city's own publications (checkbooks, budget books, payroll files) are too many to list one
     // by one; the README covers them in one row, checked below, and each page lists its own.
-    const local = /^(checkbooks|budgets|payroll)-|^(tax-breaks|capital)\.json$/;
+    const local = /^(checkbooks|budgets|payroll)[-/]|^(tax-breaks|capital)\.json$/;
     expect(readme).toContain("own checkbooks and budget books");
     expect(readme).toContain("grant lists");
     expect(readme).toContain("contract lists");
     expect(readme).toContain("tax expenditure reports and capital budgets");
-    for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && !local.test(f))) {
+    for (const file of readdirSync(dir, { recursive: true, encoding: "utf8" }).filter(
+      (f) => f.endsWith(".json") && !local.test(f),
+    )) {
       const sources = JSON.parse(readFileSync(join(dir, file), "utf8")) as {
         id?: string;
         name: string;

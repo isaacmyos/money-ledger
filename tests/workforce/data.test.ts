@@ -245,8 +245,8 @@ describe("receipts and tables", () => {
   });
 
   it("don't reuse another pipeline's source ids", () => {
-    const others = readdirSync(join(REPO, "data/sources"))
-      .filter((n) => n !== "workforce.json")
+    const others = readdirSync(join(REPO, "data/sources"), { recursive: true, encoding: "utf8" })
+      .filter((n) => n.endsWith(".json") && n !== "workforce.json")
       .flatMap((n) => (readJson(`data/sources/${n}`) as Source[]).map((s) => s.id));
     for (const s of sources) expect(others).not.toContain(s.id);
   });

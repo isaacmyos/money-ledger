@@ -126,7 +126,7 @@ function buildYear(d: SdYearData) {
 }
 
 async function main(): Promise<void> {
-  const options = runOptions(SD.st);
+  const options = runOptions(SD);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -268,7 +268,7 @@ async function main(): Promise<void> {
       "BFM's interactive Open Checkbook (southdakota.spending.socrata.com) shows FY2026 and FY2027 by department, program and expense category, filed by accounting period; its expense categories are not in the detail files and cannot be joined to their rows, so this file does not use them.",
     ],
   };
-  await writeOutputs(SD.st, file, sources, options.manifest);
+  await writeOutputs(SD, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${SD.fips}.json: ${years.length} years, ${failed.length} failed checks`,

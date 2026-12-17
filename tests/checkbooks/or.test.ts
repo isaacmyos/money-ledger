@@ -107,7 +107,7 @@ describe("Oregon", () => {
     "matches totals recomputed from the cached raw pages, whose hashes match the manifest",
     async () => {
       const manifest = JSON.parse(
-        readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-or.json"), "utf8"),
+        readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "41.json"), "utf8"),
       ) as { entries: { path: string; sha256: string }[] };
       const hashes = new Map(manifest.entries.map((e) => [e.path, e.sha256]));
       // Whole cents from a decimal string, without the pipeline's parser.

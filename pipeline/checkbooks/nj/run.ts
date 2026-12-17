@@ -178,7 +178,7 @@ function buildYear(d: NjYearData, grantRows: readonly NjGrantPayeeRow[]) {
 
 async function main(): Promise<void> {
   checkRules(NJ_CATEGORY_RULES);
-  const options = runOptions(NJ.st);
+  const options = runOptions(NJ);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -265,7 +265,7 @@ async function main(): Promise<void> {
     reconciliation,
     notes: NJ_NOTES,
   };
-  await writeOutputs(NJ.st, file, sources, options.manifest);
+  await writeOutputs(NJ, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${NJ.fips}.json: ${years.length} years, ${failed.length} failed checks`,

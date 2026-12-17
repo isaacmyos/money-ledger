@@ -103,7 +103,7 @@ function buildYear(d: NyYearData, summaryCents: number) {
 
 async function main(): Promise<void> {
   checkRules(NY_CATEGORY_RULES);
-  const options = runOptions(NY.st);
+  const options = runOptions(NY);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -207,7 +207,7 @@ async function main(): Promise<void> {
     reconciliation,
     notes: NY_NOTES,
   };
-  await writeOutputs(NY.st, file, sources, options.manifest);
+  await writeOutputs(NY, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${NY.fips}.json: ${years.length} years, ${failed.length} failed checks`,

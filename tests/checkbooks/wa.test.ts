@@ -233,7 +233,7 @@ describe("Washington raw files", () => {
   } catch {
     hasUnzip = false;
   }
-  const manifestPath = join(ROOT, "data", "raw-manifests", "checkbooks-wa.json");
+  const manifestPath = join(ROOT, "data", "raw-manifests", "checkbooks", "53.json");
   const manifest = existsSync(manifestPath)
     ? (JSON.parse(readFileSync(manifestPath, "utf8")) as {
         entries: { path: string; sha256: string }[];

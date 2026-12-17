@@ -83,7 +83,7 @@ const dollars = z.number().int().refine(Number.isSafeInteger, "amount out of ran
 const fiscalYear = z.number().int().min(1990).max(2100);
 const sha256 = z.string().regex(/^[0-9a-f]{64}$/);
 
-/** Where a figure came from: a source in data/sources/checkbooks-<st>.json and the exact query or
+/** Where a figure came from: a source in data/sources/checkbooks/<id>.json and the exact query or
  *  file selection that reproduces it. */
 const receipt = z.strictObject({
   sourceId: z.string().regex(/^[a-z0-9-]+$/),

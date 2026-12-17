@@ -136,7 +136,7 @@ function aggregateAgencies(d: VaYearData) {
 
 async function main(): Promise<void> {
   checkRules(VA_CATEGORY_RULES);
-  const options = runOptions(VA.st);
+  const options = runOptions(VA);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -244,7 +244,7 @@ async function main(): Promise<void> {
       `Medicaid (the Department of Medical Assistance Services' claims and managed care premiums) is counted under People's medical care: ${billions(medicaid(2015) * 100)} in fiscal year 2015 and ${billions(medicaid(2019) * 100)} in fiscal year 2019.`,
     ],
   };
-  await writeOutputs(VA.st, file, sources, options.manifest);
+  await writeOutputs(VA, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${VA.fips}.json: ${years.length} years, ${failed.length} failed checks`,

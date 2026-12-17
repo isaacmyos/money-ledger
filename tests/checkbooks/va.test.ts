@@ -91,7 +91,9 @@ describe("Virginia", () => {
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "51");
   const manifest = () =>
-    JSON.parse(readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-va.json"), "utf8")) as {
+    JSON.parse(
+      readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "51.json"), "utf8"),
+    ) as {
       entries: { path: string; sha256: string }[];
     };
 

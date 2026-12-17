@@ -143,9 +143,9 @@ describe("North Dakota", () => {
   } catch {
     hasUnzip = false;
   }
-  const manifest = existsSync(join(ROOT, "data", "raw-manifests", "checkbooks-nd.json"))
+  const manifest = existsSync(join(ROOT, "data", "raw-manifests", "checkbooks", "38.json"))
     ? (JSON.parse(
-        readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-nd.json"), "utf8"),
+        readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "38.json"), "utf8"),
       ) as { entries: { path: string; sha256: string }[] })
     : { entries: [] };
   const hashes = new Map(manifest.entries.map((e) => [e.path, e.sha256]));

@@ -1,5 +1,5 @@
-// Write a state's checkbook outputs: the validated file data/checkbooks/<fips>.json, its sources
-// data/sources/checkbooks-<st>.json and the raw-file manifest data/raw-manifests/checkbooks-<st>.json.
+// Write a place's checkbook outputs: the validated file data/checkbooks/<id>.json, its sources
+// data/sources/checkbooks/<id>.json and the raw-file manifest data/raw-manifests/checkbooks/<id>.json.
 // Nothing is written unless the checkbook file validates, so a failed check never lands in data/.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,8 +16,26 @@ import type { FetchContext } from "../../lib/fetch/index.ts";
 
 export const REPO_ROOT = join(import.meta.dirname, "..", "..", "..");
 
-export function runOptions(st: string, argv: readonly string[] = process.argv): FetchContext {
-  const manifest = readManifest(manifestPath(st), `checkbooks-${st}`);
+/**
+ * A place's config, as far as its receipts need it: its id (a city's place id or a state's FIPS
+ * code) and the short code its raw manifest is labeled with ("checkbooks-sf").
+ */
+export type CheckbookPlace =
+  | { readonly placeId: string; readonly code: string }
+  | { readonly fips: string; readonly st: string };
+
+const idOf = (place: CheckbookPlace): string => ("placeId" in place ? place.placeId : place.fips);
+const codeOf = (place: CheckbookPlace): string => ("code" in place ? place.code : place.st);
+
+/** data/raw-manifests/checkbooks/<id>.json */
+export const checkbookManifestPath = (place: CheckbookPlace): string =>
+  join(REPO_ROOT, "data", "raw-manifests", "checkbooks", `${idOf(place)}.json`);
+
+export function runOptions(
+  place: CheckbookPlace,
+  argv: readonly string[] = process.argv,
+): FetchContext {
+  const manifest = readManifest(checkbookManifestPath(place), `checkbooks-${codeOf(place)}`);
   return {
     repoRoot: REPO_ROOT,
     manifest,
@@ -27,13 +45,9 @@ export function runOptions(st: string, argv: readonly string[] = process.argv): 
   };
 }
 
-function manifestPath(st: string): string {
-  return join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${st}.json`);
-}
-
 /** Save the raw-file manifest now (sorted, and only if it changed), e.g. after each download. */
-export const saveManifest = (st: string, manifest: Manifest): Promise<boolean> =>
-  writeJsonIfChanged(manifestPath(st), sortedManifest(manifest));
+export const saveManifest = (place: CheckbookPlace, manifest: Manifest): Promise<boolean> =>
+  writeJsonIfChanged(checkbookManifestPath(place), sortedManifest(manifest));
 
 /**
  * With --review, print the names held back as unverified top payees, for a person to check and
@@ -60,14 +74,15 @@ export interface LedgerOptions {
 }
 
 export async function writeOutputs(
-  st: string,
+  place: CheckbookPlace,
   file: CheckbookFile,
   sources: Source[],
   manifest: Manifest,
   ledgerOptions: LedgerOptions = {},
 ): Promise<void> {
   // The manifest records what was downloaded, so it is kept even when a check below fails.
-  await writeJsonIfChanged(manifestPath(st), sortedManifest(manifest));
+  await saveManifest(place, manifest);
+  const st = codeOf(place);
   for (const r of file.reconciliation.filter((c) => c.status === "fail"))
     console.error(
       `FAILED ${r.check} FY${r.fiscalYear}: ours ${r.ours}, theirs ${r.theirs}. ${r.note}`,
@@ -112,5 +127,8 @@ export async function writeOutputs(
       `Grant rows: ${grants.years.length} years, ${grants.payees.length.toLocaleString("en-US")} named payees, ${(text.length / 1e6).toFixed(2)} MB`,
     );
   }
-  await writeJsonIfChanged(join(REPO_ROOT, "data", "sources", `checkbooks-${st}.json`), sorted);
+  await writeJsonIfChanged(
+    join(REPO_ROOT, "data", "sources", "checkbooks", `${idOf(place)}.json`),
+    sorted,
+  );
 }

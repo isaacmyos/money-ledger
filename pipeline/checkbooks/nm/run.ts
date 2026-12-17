@@ -125,7 +125,7 @@ function buildYear(d: NmYearData) {
 }
 
 async function main(): Promise<void> {
-  const options = runOptions(NM.st);
+  const options = runOptions(NM);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -230,7 +230,7 @@ async function main(): Promise<void> {
       "The Sunshine Portal is run by the Department of Information Technology with the Department of Finance and Administration, from SHARE, the state's accounting system.",
     ],
   };
-  await writeOutputs(NM.st, file, sources, options.manifest);
+  await writeOutputs(NM, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${NM.fips}.json: ${years.length} years, ${failed.length} failed checks`,

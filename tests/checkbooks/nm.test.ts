@@ -27,7 +27,7 @@ const nm = validateCheckbookFile(
 );
 const YEARS = [2022, 2023, 2024, 2025, 2026];
 const manifest = JSON.parse(
-  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-nm.json"), "utf8"),
+  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "35.json"), "utf8"),
 ) as { entries: { url: string; path: string; sha256: string }[] };
 
 describe("New Mexico", () => {

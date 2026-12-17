@@ -159,7 +159,7 @@ function buildYear(d: MaYearData, grantRows: readonly MaGrantPayeeRow[]) {
 
 async function main(): Promise<void> {
   checkRules(MA_CATEGORY_RULES);
-  const options = runOptions(MA.st);
+  const options = runOptions(MA);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -277,7 +277,7 @@ async function main(): Promise<void> {
       "CTHRU records no payee type and withholds no names, so payments to people are found by the name detector; transfers between state accounts are payments one department makes to another, which spends the money again.",
     ],
   };
-  await writeOutputs(MA.st, file, sources, options.manifest);
+  await writeOutputs(MA, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${MA.fips}.json: ${years.length} years, ${failed.length} failed checks`,

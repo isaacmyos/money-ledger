@@ -312,7 +312,7 @@ const SCOPE = {
 
 async function main(): Promise<void> {
   checkRules(WA_CATEGORY_RULES);
-  const options = runOptions(WA.st);
+  const options = runOptions(WA);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -400,7 +400,7 @@ async function main(): Promise<void> {
     reconciliation,
     notes: NOTES,
   };
-  await writeOutputs(WA.st, file, sources, options.manifest);
+  await writeOutputs(WA, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${WA.fips}.json: ${years.length} years, ${failed.length} failed checks`,

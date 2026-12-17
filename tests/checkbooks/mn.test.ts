@@ -30,7 +30,7 @@ describe("Minnesota", () => {
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "mn");
   it.skipIf(!existsSync(join(raw, "index.html")))("matches the cached site files", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks-mn.json")) as {
+    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "27.json")) as {
       entries: { path: string; sha256: string }[];
     };
     for (const e of manifest.entries)

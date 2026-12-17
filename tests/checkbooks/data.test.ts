@@ -12,6 +12,7 @@ import {
 } from "../../schema/checkbook.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
+import { loadPlaces, placeFolder } from "../../pipeline/lib/places.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data", "checkbooks");
@@ -29,24 +30,21 @@ const loaded = readdirSync(DIR)
     }
   });
 const files: CheckbookFile[] = loaded.flatMap((l) => (l.file ? [l.file] : []));
-const sourcesByFile = new Map(
-  readdirSync(join(ROOT, "data", "sources"))
+const allSourceIds = new Set(
+  readdirSync(join(ROOT, "data", "sources"), { recursive: true, encoding: "utf8" })
     .filter((f) => f.endsWith(".json"))
-    .map((f) => [f, validateSources(read(join(ROOT, "data", "sources", f)), f)] as const),
+    .flatMap((f) => validateSources(read(join(ROOT, "data", "sources", f)), f).map((s) => s.id)),
 );
-const allSourceIds = new Set([...sourcesByFile.values()].flatMap((l) => l.map((s) => s.id)));
 
 const isCity = (f: CheckbookFile) => f.placeId.length === 7;
 
-/** A state's test file is named for its postal code; a city's for its code (data/sources/checkbooks-<code>.json). */
+const PLACES = loadPlaces(ROOT);
+
+/** A place's test file is named for its pipeline folder: "mn.test.ts", "ca-san-francisco.test.ts". */
 function testFileFor(f: CheckbookFile): string {
-  if (!isCity(f)) return `${f.state.toLowerCase()}.test.ts`;
-  const id = f.years[0]!.receipts.total.sourceId;
-  for (const [name, list] of sourcesByFile) {
-    const m = /^checkbooks-(.+)\.json$/.exec(name);
-    if (m && list.some((s) => s.id === id)) return `${m[1]}.test.ts`;
-  }
-  throw new Error(`No checkbooks-<code> sources file holds ${id} (place ${f.placeId})`);
+  const place = PLACES.find((p) => p.id === f.placeId);
+  if (place === undefined) throw new Error(`${f.placeId} is not a place the site covers`);
+  return `${placeFolder(place)}.test.ts`;
 }
 
 type PlaceRecords = {

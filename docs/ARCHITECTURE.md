@@ -66,7 +66,7 @@ The national datasets (Census finances, federal, flows, findings, prices) and bu
 | --- | --- | --- |
 | See how a number gets from a source to a page | "Shape" above | `pipeline/census/run.ts` (a full national pipeline), `site/load.ts`, `site/pages/place.ts` |
 | Refresh a dataset or bump its year | [REFRESH.md](REFRESH.md) | `npm run refresh -- status`, the dataset's entry in `pipeline/layers.ts` |
-| Add a place's budget, checkbook or payroll | [budgets-adding-a-place.md](budgets-adding-a-place.md), [checkbooks-adding-a-state.md](checkbooks-adding-a-state.md), [agents/payroll-place.md](agents/payroll-place.md) | one finished place, such as `pipeline/budgets/mn/`, `pipeline/checkbooks/houston/`, `pipeline/payroll/mn/` |
+| Add a place's budget, checkbook or payroll | [budgets-adding-a-place.md](budgets-adding-a-place.md), [checkbooks-adding-a-state.md](checkbooks-adding-a-state.md), [agents/payroll-place.md](agents/payroll-place.md) | one finished place, such as `pipeline/budgets/mn/`, `pipeline/checkbooks/tx-houston/`, `pipeline/payroll/mn/` |
 | Add a place to capital, contracts or tax breaks | that dataset's method doc | `pipeline/lib/place-layer.ts`, one `pipeline/capital/<place>/` folder |
 | Add a dataset | "The three registries" above, [CONTRIBUTING.md](../CONTRIBUTING.md) | the `capital` entries in `pipeline/layers.ts` and `site/layers.ts`, `site/pages/capital.ts`, `site/ask/tools/contracts.ts` |
 | Change a page or the design system | `site/ui/styleguide.ts`; [redesign-2026-12.md](redesign-2026-12.md) for the history of its decisions | `site/pages/`, `site/ui/components/` |

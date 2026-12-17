@@ -28,7 +28,7 @@ const placeIds = readdirSync(join(DATA, "budgets"))
 
 /** Every source id the site build knows (it merges data/sources/*.json). */
 const known = new Set(
-  readdirSync(join(DATA, "sources"))
+  readdirSync(join(DATA, "sources"), { recursive: true, encoding: "utf8" })
     .filter((n) => n.endsWith(".json"))
     .flatMap((n) => validateSources(readJson(join(DATA, "sources", n))).map((s) => s.id)),
 );

@@ -98,7 +98,7 @@ describe("Delaware", () => {
   it.skipIf(!existsSync(raw))(
     "matches totals recomputed from the cached raw pages, and the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks-de.json")) as {
+      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "10.json")) as {
         entries: { path: string; sha256: string }[];
       };
       for (const e of manifest.entries)

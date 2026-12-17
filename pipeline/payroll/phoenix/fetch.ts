@@ -63,7 +63,7 @@ export async function* withoutNames(chunks: AsyncIterable<string>): AsyncGenerat
 /**
  * A download through curl whose body is the file without names (`withoutNames`): the names never
  * reach the disk. Node's fetch through the workspace proxy crashed between crawl-delayed requests on
- * this portal (pipeline/checkbooks/phoenix/fetch.ts). The body errors if curl fails, so a cut file
+ * this portal (pipeline/checkbooks/az-phoenix/fetch.ts). The body errors if curl fails, so a cut file
  * is never cached.
  */
 export const strippingFetch = curl({ transform: textTransform(withoutNames) });

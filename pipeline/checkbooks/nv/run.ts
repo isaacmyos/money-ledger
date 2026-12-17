@@ -159,7 +159,7 @@ function buildYear(d: NvYearData) {
 
 async function main(): Promise<void> {
   checkRules(NV_CATEGORY_RULES);
-  const options = runOptions(NV.st);
+  const options = runOptions(NV);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -277,7 +277,7 @@ async function main(): Promise<void> {
       `Nevada Open Budget offers the files from FY2006. ${NV_PARTIAL_YEAR_NOTE}`,
     ],
   };
-  await writeOutputs(NV.st, file, sources, options.manifest);
+  await writeOutputs(NV, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${NV.fips}.json: ${years.length} years, ${failed.length} failed checks`,

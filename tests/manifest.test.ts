@@ -45,20 +45,19 @@ describe("upsertEntry", () => {
 
 describe("committed raw-file manifests", () => {
   const dir = join(import.meta.dirname, "..", "data", "raw-manifests");
-  it.each(readdirSync(dir).filter((f) => f.endsWith(".json")))(
-    "%s has the manifest shape and lists each cached path once",
-    (file) => {
-      // federal.json fingerprints responses without keeping them, so its entries have no path.
-      const schema =
-        file === "federal.json"
-          ? z.strictObject({
-              worker: z.string(),
-              entries: z.array(rawFileEntrySchema.omit({ path: true })),
-            })
-          : manifestSchema;
-      const m = readJson(join(dir, file), schema);
-      const paths = m.entries.flatMap((e) => ("path" in e ? [e.path] : []));
-      expect(paths.filter((p, i) => paths.indexOf(p) !== i)).toEqual([]);
-    },
-  );
+  it.each(
+    readdirSync(dir, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".json")),
+  )("%s has the manifest shape and lists each cached path once", (file) => {
+    // federal.json fingerprints responses without keeping them, so its entries have no path.
+    const schema =
+      file === "federal.json"
+        ? z.strictObject({
+            worker: z.string(),
+            entries: z.array(rawFileEntrySchema.omit({ path: true })),
+          })
+        : manifestSchema;
+    const m = readJson(join(dir, file), schema);
+    const paths = m.entries.flatMap((e) => ("path" in e ? [e.path] : []));
+    expect(paths.filter((p, i) => paths.indexOf(p) !== i)).toEqual([]);
+  });
 });

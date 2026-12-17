@@ -17,7 +17,7 @@ export interface PlaceStatus {
   state: State;
   /** What is due and why, or when it will be. */
   says: string;
-  /** The settings to change: "lastYear in pipeline/checkbooks/detroit/config.ts". */
+  /** The settings to change: "lastYear in pipeline/checkbooks/mi-detroit/config.ts". */
   change: readonly string[];
 }
 

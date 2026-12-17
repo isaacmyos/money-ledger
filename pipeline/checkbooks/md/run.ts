@@ -109,7 +109,7 @@ function buildYear(d: MdYearData) {
 
 async function main(): Promise<void> {
   checkRules(MD_CATEGORY_RULES);
-  const options = runOptions(MD.st);
+  const options = runOptions(MD);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -222,7 +222,7 @@ async function main(): Promise<void> {
       "FY2027 (July 2026 to June 2027) is in the data but still in progress, so it is left out.",
     ],
   };
-  await writeOutputs(MD.st, file, sources, options.manifest);
+  await writeOutputs(MD, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${MD.fips}.json: ${years.length} years, ${failed.length} failed checks`,

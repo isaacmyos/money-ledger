@@ -21,7 +21,7 @@
 //
 // Checked on December 15, 2026, with the project's User-Agent: services1.arcgis.com answers
 // /robots.txt with ArcGIS's own HTTP 403 "Invalid URL" (no robots.txt; not a CDN bot block; allowed
-// under RFC 9309, as Louisville's checkbook records in pipeline/checkbooks/louisville/config.ts);
+// under RFC 9309, as Louisville's checkbook records in pipeline/checkbooks/ky-louisville/config.ts);
 // www.arcgis.com/robots.txt has an empty "User-agent: *" group. No group names our agent or any of
 // Claude's. The query endpoints answer directly: no login, form, banner or terms to click. The
 // Department's salary FAQ (louisvilleky.gov/government/human-resources/salary-data-faq) is on

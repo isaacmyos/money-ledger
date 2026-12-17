@@ -538,7 +538,7 @@ describe.skipIf(!existsSync(RAW))("District of Columbia raw files", () => {
   }, 60_000);
 
   it("match the manifest's sha256 for every cached file", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks-dc.json")) as {
+    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "11.json")) as {
       entries: { path: string; sha256: string }[];
     };
     expect(manifest.entries.length).toBeGreaterThan(100);

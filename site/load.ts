@@ -144,11 +144,17 @@ async function loadMappings(DATA: string): Promise<Map<string, MappingFile>> {
   return new Map(entries);
 }
 
-/** Merges data/sources/*.json; a duplicate id across files is an error. */
+/**
+ * Merges every receipts file: data/sources/<layer>.json, and data/sources/<layer>/<id>.json for
+ * the layers that keep one per place. A duplicate id across files is an error.
+ */
 async function loadSources(DATA: string): Promise<Map<string, Source>> {
   const dir = join(DATA, "sources");
   const merged = new Map<string, Source>();
-  for (const name of await jsonNames(dir)) {
+  const names = (await exists(dir))
+    ? await readdir(dir, { recursive: true, encoding: "utf8" })
+    : [];
+  for (const name of names.filter((n) => n.endsWith(".json")).sort()) {
     const label = `data/sources/${name}`;
     for (const source of validateSources(await readJson(join(dir, name)), label)) {
       const first = merged.get(source.id);

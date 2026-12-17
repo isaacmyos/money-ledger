@@ -4,7 +4,7 @@ A recipe for one agent per state. Read [`checkbooks-method.md`](checkbooks-metho
 
 ## Rules
 
-- **Touch only** `pipeline/checkbooks/<st>/`, `data/checkbooks/<fips>.json`, `data/sources/checkbooks-<st>.json`, `data/raw-manifests/checkbooks-<st>.json`, `data/raw/checkbooks/<st>/` (not committed) and `tests/checkbooks/<st>.test.ts`. A change to `schema/checkbook.ts` or `pipeline/checkbooks/lib/` is a request to the lead, unless the lead assigned it.
+- **Touch only** `pipeline/checkbooks/<st>/`, `data/checkbooks/<fips>.json`, `data/sources/checkbooks/<fips>.json`, `data/raw-manifests/checkbooks/<fips>.json`, `data/raw/checkbooks/<st>/` (not committed) and `tests/checkbooks/<st>.test.ts`. A change to `schema/checkbook.ts` or `pipeline/checkbooks/lib/` is a request to the lead, unless the lead assigned it.
 - **Fetch with scripts** (Node fetch with `NODE_USE_ENV_PROXY=1`, or curl). Never get around bot protection, CAPTCHAs or logins. If the source blocks the workspace, stop and record it in the state's `config.ts` and in the coverage notes; ask the lead whether a published copy (as for Minnesota) exists.
 - **Never print a payee name in a committed file** other than listed organizations. Review held names in the console only (`--review`).
 - **Missing is never zero.** A section or year the source doesn't publish is `not_reported` or a `missingYears` entry with the reason.
@@ -113,7 +113,7 @@ npx prettier --write pipeline/checkbooks/<st> tests/checkbooks/<st>.test.ts data
 npx tsc --noEmit && npx eslint pipeline/checkbooks/<st> tests/checkbooks
 npx vitest run tests/checkbooks
 git add pipeline/checkbooks/<st> tests/checkbooks/<st>.test.ts data/checkbooks/<fips>.json \
-  data/sources/checkbooks-<st>.json data/raw-manifests/checkbooks-<st>.json
+  data/sources/checkbooks/<fips>.json data/raw-manifests/checkbooks/<fips>.json
 git diff --cached --stat   # nothing outside the list above; no data/raw/
 ```
 

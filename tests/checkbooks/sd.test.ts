@@ -26,7 +26,7 @@ const sd = validateCheckbookFile(
 );
 const YEARS = [2025, 2026];
 const manifest = JSON.parse(
-  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-sd.json"), "utf8"),
+  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "46.json"), "utf8"),
 ) as { entries: { url: string; path: string; sha256: string }[] };
 
 /**

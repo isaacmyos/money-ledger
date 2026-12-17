@@ -24,7 +24,8 @@ import { parseArgs } from "node:util";
 import { LAYERS, layerById, type Layer } from "../layers.ts";
 import { writeDocs } from "./docs.ts";
 import type { FetchMode } from "../lib/fetch/mode.ts";
-import { loadPlaces, placeLabel, resolvePlace, type Place } from "./places.ts";
+import { loadPlaces, type Place } from "../lib/places.ts";
+import { placeLabel, resolvePlace } from "./places.ts";
 import {
   builtPlaces,
   commandLine,

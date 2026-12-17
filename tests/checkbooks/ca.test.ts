@@ -15,7 +15,7 @@ const ca = validateCheckbookFile(
   JSON.parse(readFileSync(join(ROOT, "data", "checkbooks", "06.json"), "utf8")),
 );
 const manifest = JSON.parse(
-  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-ca.json"), "utf8"),
+  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "06.json"), "utf8"),
 ) as { entries: { url: string; path: string; sha256: string; bytes: number }[] };
 
 // Recomputing totals from the cached monthly sums takes a while on a busy machine.

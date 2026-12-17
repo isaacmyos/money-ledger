@@ -257,7 +257,7 @@ function fileSource(
   return {
     id,
     ...base,
-    dataset: `${base.dataset}; sha256 is of the sorted "<sha256>  <path>" lines of its ${entries.length} files in data/raw-manifests/checkbooks-ca.json (the sha256 of each source file as downloaded)`,
+    dataset: `${base.dataset}; sha256 is of the sorted "<sha256>  <path>" lines of its ${entries.length} files in data/raw-manifests/checkbooks/06.json (the sha256 of each source file as downloaded)`,
     retrieved: entries.map((e) => e.retrieved).sort()[0]!,
     sha256: filesDigest(entries),
   };
@@ -265,7 +265,7 @@ function fileSource(
 
 async function main(): Promise<void> {
   checkRules(CA_CATEGORY_RULES);
-  const options = runOptions(CA.st);
+  const options = runOptions(CA);
   const i = process.argv.indexOf("--concurrency");
   const files = await ensureAllAggregates(options, i > 0 ? Number(process.argv[i + 1]) : 4);
 
@@ -424,7 +424,7 @@ async function main(): Promise<void> {
     reconciliation,
     notes: CA_NOTES,
   };
-  await writeOutputs(CA.st, file, sources, options.manifest);
+  await writeOutputs(CA, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${CA.fips}.json: ${years.length} years, ${failed.length} failed checks`,

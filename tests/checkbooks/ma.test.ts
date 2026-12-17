@@ -87,7 +87,7 @@ describe("Massachusetts", { timeout: 60_000 }, () => {
   it.skipIf(!existsSync(raw))(
     "matches totals recomputed from the cached raw pages, and the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks-ma.json")) as {
+      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "25.json")) as {
         entries: { path: string; sha256: string }[];
       };
       for (const e of manifest.entries)

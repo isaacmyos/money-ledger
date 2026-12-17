@@ -223,7 +223,7 @@ function buildYear(d: OrYearData) {
 
 async function main(): Promise<void> {
   checkRules(OR_CATEGORY_RULES);
-  const options = runOptions(OR.st);
+  const options = runOptions(OR);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -301,7 +301,7 @@ async function main(): Promise<void> {
     reconciliation,
     notes: OR_NOTES,
   };
-  await writeOutputs(OR.st, file, sources, options.manifest);
+  await writeOutputs(OR, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${OR.fips}.json: ${years.length} years, ${failed.length} failed checks`,

@@ -30,7 +30,7 @@ const nc = validateCheckbookFile(
 );
 const YEARS = [2020, 2021, 2022, 2023];
 const manifest = JSON.parse(
-  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-nc.json"), "utf8"),
+  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "37.json"), "utf8"),
 ) as { entries: { url: string; path: string; sha256: string }[] };
 
 /**

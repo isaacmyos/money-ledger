@@ -263,7 +263,7 @@ function sources(d: MnData): Source[] {
 }
 
 async function main(): Promise<void> {
-  const options = runOptions(MN.st);
+  const options = runOptions(MN);
   const d = await fetchMn(options);
   const years: CheckbookYear[] = [];
   const redactions = [];
@@ -327,7 +327,7 @@ async function main(): Promise<void> {
       "Payees MMB masks as not public data are counted with payments to individuals, as is the Minnesota site's own combined row of payees it judged to be private individuals (one row in its file, so the count of withheld payees is a floor).",
     ],
   };
-  await writeOutputs(MN.st, file, sources(d), options.manifest, {
+  await writeOutputs(MN, file, sources(d), options.manifest, {
     sourceThreshold: 5_000,
     basisNote:
       "Payees by year come from the Minnesota site's file of every payee paid $5,000 or more in a fiscal year (FY2019 to FY2026); who each agency paid comes from its FY2026 agency-to-payee file.",

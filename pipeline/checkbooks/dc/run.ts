@@ -22,14 +22,19 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { join } from "node:path";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { censusScopeFor, censusStateSpending } from "../lib/census.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import {
+  checkbookManifestPath,
+  printHeldForReview,
+  REPO_ROOT,
+  runOptions,
+  writeOutputs,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
@@ -284,17 +289,14 @@ function laterYearsNote(files: DcFiles): string {
 
 async function main(): Promise<void> {
   checkRules(DC_CATEGORY_RULES);
-  const options = runOptions(DC.code);
+  const options = runOptions(DC);
   let files: DcFiles;
   try {
     files = await fetchDc(options);
   } finally {
     // Keep what was downloaded even when a later step fails.
     if (!options.offline)
-      await writeJsonIfChanged(
-        join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${DC.code}.json`),
-        sortedManifest(options.manifest),
-      );
+      await writeJsonIfChanged(checkbookManifestPath(DC), sortedManifest(options.manifest));
   }
   if (!/creativecommons\.org[:\d]*\/licenses\/by\/4\.0/.test(files.item.licenseInfo ?? ""))
     throw new Error("The item's license is no longer CC BY 4.0: check DC.terms");
@@ -424,7 +426,7 @@ async function main(): Promise<void> {
       "Amounts are dollars and cents, summed exactly: every year's lines and dollars equal the table's own count and sum.",
     ],
   };
-  await writeOutputs(DC.code, file, sources, options.manifest);
+  await writeOutputs(DC, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${DC.placeId}.json: ${years.length} years, ${failed.length} failed checks`,

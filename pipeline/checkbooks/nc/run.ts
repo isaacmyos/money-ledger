@@ -159,7 +159,7 @@ function buildYear(d: NcYearData) {
 
 async function main(): Promise<void> {
   checkRules(NC_CATEGORY_RULES);
-  const options = runOptions(NC.st);
+  const options = runOptions(NC);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -313,7 +313,7 @@ async function main(): Promise<void> {
       "Grant accounts are mapped by budget code and by what the payee's name says it is: payments to another state agency are transfers between state accounts, to counties, cities and other public bodies aid to local governments. A few rows carry account numbers instead of titles (such as 53690P, payments to the behavioral health managed care organizations); they are mapped by hand from their budget codes and payees.",
     ],
   };
-  await writeOutputs(NC.st, file, sources, options.manifest);
+  await writeOutputs(NC, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${NC.fips}.json: ${years.length} years, ${failed.length} failed checks`,

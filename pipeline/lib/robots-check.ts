@@ -11,7 +11,7 @@ import { checkRobots } from "./fetch/index.ts";
 const DIR = join(import.meta.dirname, "..", "..", "data", "raw-manifests");
 
 const urls = new Map<string, string[]>();
-for (const f of readdirSync(DIR)
+for (const f of readdirSync(DIR, { recursive: true, encoding: "utf8" })
   .filter((n) => n.endsWith(".json"))
   .sort()) {
   const m = readJson(join(DIR, f), z.object({ entries: z.array(z.object({ url: z.string() })) }));

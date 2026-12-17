@@ -16,7 +16,7 @@ const az = validateCheckbookFile(
   JSON.parse(readFileSync(join(ROOT, "data", "checkbooks", "04.json"), "utf8")),
 );
 const manifest = JSON.parse(
-  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-az.json"), "utf8"),
+  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "04.json"), "utf8"),
 ) as { entries: { url: string; path: string; sha256: string; bytes: number }[] };
 
 /**

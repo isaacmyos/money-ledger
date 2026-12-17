@@ -245,7 +245,7 @@ describe("Minnesota", () => {
 
   it("cites only sources the site has", () => {
     const ids = new Set(
-      readdirSync(join(ROOT, "data", "sources"))
+      readdirSync(join(ROOT, "data", "sources"), { recursive: true, encoding: "utf8" })
         .filter((n) => n.endsWith(".json"))
         .flatMap((n) =>
           (

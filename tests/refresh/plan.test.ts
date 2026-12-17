@@ -3,7 +3,8 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { GROUPS, LAYERS, layerById, type Layer } from "../../pipeline/layers.ts";
-import { loadPlaces, resolvePlace } from "../../pipeline/refresh/places.ts";
+import { loadPlaces } from "../../pipeline/lib/places.ts";
+import { resolvePlace } from "../../pipeline/refresh/places.ts";
 import {
   invocations,
   layersOf,
@@ -31,7 +32,7 @@ describe("--place", () => {
     ["Minnesota", undefined, "27"],
     ["san-francisco", undefined, "0667000"],
     ["San Francisco", undefined, "0667000"],
-    ["sf", "checkbooks", "0667000"],
+    ["ca-san-francisco", "checkbooks", "0667000"],
     ["saltlakecity", "payroll", "4967000"],
     ["la", undefined, "22"],
     ["la", "budgets", "22"],
@@ -40,8 +41,8 @@ describe("--place", () => {
   });
 
   it("refuses a spelling that means two places", () => {
-    expect(() => resolvePlace(places, "la", layer("checkbooks"))).toThrow(
-      /Louisiana .* or checkbooks's folder la, Los Angeles/,
+    expect(() => resolvePlace(places, "la", layer("payroll"))).toThrow(
+      /Louisiana .* or payroll's folder la, Los Angeles/,
     );
     expect(() => resolvePlace(places, "Portland", undefined)).toThrow(
       /could be [a-z]{2}\/portland \(\d+\) or [a-z]{2}\/portland/,
@@ -65,7 +66,7 @@ describe("each script's own arguments", () => {
     ]);
     expect(run("auditor-reports", ["27"])).toEqual(["pipeline/auditor-reports/run.ts --state=27"]);
     expect(run("local", ["27", "55"], true)).toEqual(["pipeline/local/run.ts MN WI --offline"]);
-    expect(run("checkbooks", ["4805000"])).toEqual(["pipeline/checkbooks/austin/run.ts"]);
+    expect(run("checkbooks", ["4805000"])).toEqual(["pipeline/checkbooks/tx-austin/run.ts"]);
     expect(run("payroll", ["27"], true)).toEqual(["pipeline/payroll/mn/run.ts --offline"]);
   });
 
@@ -143,7 +144,7 @@ describe("status", () => {
     );
     expect(due.state).toBe("due");
     expect(due.says).toMatch(/^2026 ended 2026-09-30; due since 2026-12/);
-    expect(due.change).toEqual(["lastYear in pipeline/checkbooks/austin/config.ts"]);
+    expect(due.change).toEqual(["lastYear in pipeline/checkbooks/tx-austin/config.ts"]);
     const early = placeStatus(
       ROOT,
       layer("checkbooks"),

@@ -528,7 +528,7 @@ export async function ensureAll(
 }
 
 async function main(): Promise<void> {
-  const options = runOptions(AZ.st);
+  const options = runOptions(AZ);
   const i = process.argv.indexOf("--only");
   const only = i > 0 ? process.argv[i + 1]!.split(",") : null;
   const keep = process.argv.includes("--keep");

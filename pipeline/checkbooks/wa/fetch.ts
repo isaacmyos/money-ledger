@@ -5,7 +5,7 @@
 import { join } from "node:path";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
-import { REPO_ROOT, runOptions } from "../lib/output.ts";
+import { checkbookManifestPath, runOptions } from "../lib/output.ts";
 import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 // The streaming .xlsx reader written for North Dakota; a request to move it to lib/ is in
 // docs/checkbooks-requests.md.
@@ -124,13 +124,10 @@ export async function* waRows(repoRoot: string, firstFy: number): AsyncGenerator
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const options = runOptions(WA.st);
+  const options = runOptions(WA);
   for (const b of BIENNIA) {
     await cacheWaBiennium(options, b);
     console.log(`cached ${workbookPath(b)}`);
   }
-  await writeJsonIfChanged(
-    join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${WA.st}.json`),
-    sortedManifest(options.manifest),
-  );
+  await writeJsonIfChanged(checkbookManifestPath(WA), sortedManifest(options.manifest));
 }

@@ -7,7 +7,7 @@ import { validateCheckbookFile } from "../../schema/checkbook.ts";
 import { censusStateSpending } from "../../pipeline/checkbooks/lib/census.ts";
 import { acfrTotals, cityRatioChecks } from "../../pipeline/checkbooks/lib/city-ratios.ts";
 import { ratioChecks } from "../../pipeline/checkbooks/lib/reconcile.ts";
-import { HOU, HOU_ACFR } from "../../pipeline/checkbooks/houston/config.ts";
+import { HOU, HOU_ACFR } from "../../pipeline/checkbooks/tx-houston/config.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const hou = validateCheckbookFile(

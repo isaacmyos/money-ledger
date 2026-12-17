@@ -11,7 +11,7 @@
 // layer define no column further; meanings below are checked against the values (run.ts).
 //
 // ONE COPY OF EACH YEAR. The City's checkbook table on the same host holds about 75 copies of the
-// checkbook (pipeline/checkbooks/lasvegas/config.ts), so we checked this one for repeats on
+// checkbook (pipeline/checkbooks/nv-las-vegas/config.ts), so we checked this one for repeats on
 // December 15, 2026: 41,491 rows, each year a single run of ObjectIds loaded in one go (one
 // CreationDate a year; two ObjectIds missing in 2016 and 2019 and one in 2023, rows deleted after
 // loading), with as many distinct names as rows in six years and one or two fewer in

@@ -62,7 +62,7 @@ describe("New York", () => {
     "matches totals recomputed from the cached exports, which match the manifest",
     async () => {
       const manifest = JSON.parse(
-        readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-ny.json"), "utf8"),
+        readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "36.json"), "utf8"),
       ) as { entries: { path: string; sha256: string }[] };
       for (const y of ny.years) {
         const rel = `data/raw/checkbooks/36/fy${y.fiscalYear}.txt.zip`;

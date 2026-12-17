@@ -22,7 +22,7 @@ import type { PrivacyConfig } from "../lib/privacy.ts";
 import { nameKey } from "../lib/normalize.ts";
 
 export const DC = {
-  /** Code for file names (data/sources/checkbooks-dc.json and the raw manifest). */
+  /** The raw manifest's label ("checkbooks-dc"), kept from the first run. */
   code: "dc",
   placeId: "11",
   state: "DC",

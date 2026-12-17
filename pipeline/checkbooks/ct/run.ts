@@ -145,7 +145,7 @@ function buildYear(d: CtYearData): {
 
 async function main(): Promise<void> {
   checkRules(CT_CATEGORY_RULES);
-  const options = runOptions(CT.st);
+  const options = runOptions(CT);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -251,7 +251,7 @@ async function main(): Promise<void> {
       "Payees the Comptroller withholds (HIPAA, minors, statutory protections) are recorded as 'Undisclosed' and counted with payments to individuals.",
     ],
   };
-  await writeOutputs(CT.st, file, sources, options.manifest);
+  await writeOutputs(CT, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${CT.fips}.json: ${years.length} years, ${failed.length} failed checks`,

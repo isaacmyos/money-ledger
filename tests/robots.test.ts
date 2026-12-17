@@ -347,7 +347,9 @@ describe("raw-file manifests", () => {
   it("record no download that a known robots.txt disallows", () => {
     const dir = join(ROOT, "data", "raw-manifests");
     const refused: string[] = [];
-    for (const f of readdirSync(dir).filter((n) => n.endsWith(".json"))) {
+    for (const f of readdirSync(dir, { recursive: true, encoding: "utf8" }).filter((n) =>
+      n.endsWith(".json"),
+    )) {
       const m = JSON.parse(readFileSync(join(dir, f), "utf8")) as { entries?: { url: string }[] };
       for (const e of m.entries ?? []) {
         const u = new URL(e.url);

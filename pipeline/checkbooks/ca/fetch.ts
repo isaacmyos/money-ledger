@@ -18,7 +18,7 @@ import { sortedManifest, type RawFileEntry, upsertEntry } from "../../lib/manife
 import { robotsFetch } from "../../lib/fetch/robots.ts";
 import { requestHeaders } from "../../lib/useragent.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
-import { REPO_ROOT, runOptions } from "../lib/output.ts";
+import { checkbookManifestPath, REPO_ROOT, runOptions } from "../lib/output.ts";
 import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { CA, fileYear } from "./config.ts";
 import { fastCsvRows } from "./fast-csv.ts";
@@ -386,10 +386,10 @@ export async function ensureAllAggregates(
 }
 
 async function main(): Promise<void> {
-  const options = runOptions(CA.st);
+  const options = runOptions(CA);
   const i = process.argv.indexOf("--concurrency");
   const concurrency = i > 0 ? Number(process.argv[i + 1]) : 4;
-  const manifestFile = join(REPO_ROOT, "data", "raw-manifests", `checkbooks-${CA.st}.json`);
+  const manifestFile = checkbookManifestPath(CA);
   let saving = Promise.resolve();
   const save = () => {
     saving = saving.then(async () => {

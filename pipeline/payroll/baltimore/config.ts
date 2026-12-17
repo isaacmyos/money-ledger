@@ -19,7 +19,7 @@
 // Checked on December 15, 2026, with the project's User-Agent:
 // - services1.arcgis.com answers /robots.txt with HTTP 403 "Invalid URL" from the ArcGIS service
 //   itself, not a bot-protection page: no robots.txt (RFC 9309: 4xx), as Baltimore's checkbook
-//   (pipeline/checkbooks/baltimore/config.ts) found on December 14, 2026. The service's query
+//   (pipeline/checkbooks/md-baltimore/config.ts) found on December 14, 2026. The service's query
 //   endpoint is its documented REST API; we keep 1.5 seconds between requests.
 // - www.arcgis.com/robots.txt has an empty "User-agent: *" group: the item metadata is allowed.
 // - data.baltimorecity.gov (the Hub; robots.txt "Crawl-delay: 60") isn't used.

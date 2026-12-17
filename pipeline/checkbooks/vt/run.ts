@@ -186,7 +186,7 @@ function buildYear(d: VtYearData): {
 
 async function main(): Promise<void> {
   checkRules(VT_CATEGORY_RULES);
-  const options = runOptions(VT.st);
+  const options = runOptions(VT);
   const data: VtYearData[] = [];
   for (let fy = VT.firstYear; fy <= VT.lastYear; fy++) data.push(await fetchVtYear(options, fy));
   for (const d of data)
@@ -279,7 +279,7 @@ async function main(): Promise<void> {
       "The quarterly dataset begins in the quarter ending 2009-09-30. An older dataset (46p3-uzzp, calendar 2008-2012) lists payments by payee and date but not by department or account, so it is not used.",
     ],
   };
-  await writeOutputs(VT.st, file, sources, options.manifest);
+  await writeOutputs(VT, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${VT.fips}.json: ${years.length} years, ${failed.length} failed checks`,

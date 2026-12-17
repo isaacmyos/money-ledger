@@ -204,7 +204,7 @@ function detailCrosscheck(y: CheckbookYear, theirsMills: number): CheckbookRecon
 
 async function main(): Promise<void> {
   checkRules(DE_CATEGORY_RULES);
-  const options = runOptions(DE.st);
+  const options = runOptions(DE);
   const years: CheckbookYear[] = [];
   const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
@@ -321,7 +321,7 @@ async function main(): Promise<void> {
       "Grants are split by who received them, read from the payee's name: a county, city or town; a state unit or public corporation; a university; a person; or an organization.",
     ],
   };
-  await writeOutputs(DE.st, file, sources, options.manifest);
+  await writeOutputs(DE, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${DE.fips}.json: ${years.length} years, ${failed.length} failed checks`,

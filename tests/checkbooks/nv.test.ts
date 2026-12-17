@@ -34,7 +34,7 @@ const nv = validateCheckbookFile(
 );
 const YEARS = Array.from({ length: 19 }, (_, i) => 2006 + i);
 const manifest = JSON.parse(
-  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-nv.json"), "utf8"),
+  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "32.json"), "utf8"),
 ) as { entries: { url: string; path: string; sha256: string }[] };
 
 /**

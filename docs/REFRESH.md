@@ -370,7 +370,7 @@ Checkbooks (payments).
 - **Run.** `npm run refresh -- checkbooks [--place <place>]`: by hand, because a full run downloads gigabytes behind crawl delays (Baltimore asks for 60 seconds between requests)
 - **Entry point.** `pipeline/checkbooks/{folder}/run.ts`
 - **Writes.** `data/checkbooks/*.json`, `data/checkbooks/payees/*.json`, `data/checkbooks/grants/*.json`, `data/checkbooks/LICENSES.md`
-- **Receipts.** `data/sources/checkbooks-*.json`, `data/raw-manifests/checkbooks-*.json`
+- **Receipts.** `data/sources/checkbooks/*.json`, `data/raw-manifests/checkbooks/*.json`, `data/raw-manifests/checkbooks-names.json`
 - **Gaps.** its `checkbook` entries in `data/gaps.json`
 - **Setting.** `lastYear` in `pipeline/checkbooks/{folder}/config.ts`: the latest complete fiscal year, once the portal has all of it
 - **Due.** 3 months after the next year ends, our allowance because a portal posts a year's last payments within a few months of the year's end

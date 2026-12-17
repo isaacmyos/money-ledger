@@ -282,7 +282,7 @@ function fileSource(y: YearData): Source {
   return {
     id: sourceId(y.fiscalYear),
     name: "Arizona Department of Administration, General Accounting Office, Arizona Financial Transparency Portal Fiscal Year Downloads",
-    dataset: `${names} (every AFIS transaction of fiscal year ${y.fiscalYear}; expenditure lines used), each file summed while streaming (pipeline/checkbooks/az/fetch.ts)${entries.length > 1 ? `; sha256 is of the sorted "<sha256>  <id>" lines of its ${entries.length} files (each file's sha256 as downloaded is in data/raw-manifests/checkbooks-az.json)` : "; sha256 of the file as downloaded"}`,
+    dataset: `${names} (every AFIS transaction of fiscal year ${y.fiscalYear}; expenditure lines used), each file summed while streaming (pipeline/checkbooks/az/fetch.ts)${entries.length > 1 ? `; sha256 is of the sorted "<sha256>  <id>" lines of its ${entries.length} files (each file's sha256 as downloaded is in data/raw-manifests/checkbooks/04.json)` : "; sha256 of the file as downloaded"}`,
     url: AZ.datasetPage,
     coversYear: y.fiscalYear,
     retrieved: y.files.map((f) => f.side.retrieved).sort()[0]!,
@@ -325,7 +325,7 @@ export function explorerCheck(y: CheckbookYear): CheckbookReconciliation | null 
 
 async function main(): Promise<void> {
   checkRules(AZ_CATEGORY_RULES);
-  const options = runOptions(AZ.st);
+  const options = runOptions(AZ);
   const all = await ensureAll(options);
 
   const data: YearData[] = [];
@@ -428,7 +428,7 @@ async function main(): Promise<void> {
     reconciliation,
     notes: AZ_NOTES,
   };
-  await writeOutputs(AZ.st, file, sources, options.manifest);
+  await writeOutputs(AZ, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${AZ.fips}.json: ${years.length} years, ${failed.length} failed checks`,
